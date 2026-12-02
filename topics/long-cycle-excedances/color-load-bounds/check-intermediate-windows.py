@@ -1,4 +1,4 @@
-"""Check the bounds for ratios of unequal original coefficients in the intermediate root windows."""
+"""Compile the signed-root theorem for the original intermediate permutations."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -7,9 +7,13 @@ import runpy
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent / "lean"
 BASE = runpy.run_path(str(LEAN / "angular-interlacing/check.py"))
-ROOT = "IntermediateRankSuppression"
-CHECKED = {ROOT, "IntermediateWindowRatios", "IntermediateRatioConstant", "IntermediateRankDecay"}
-FINAL = "RepositoryQuotientAudit.original_intermediate_rank_suppression"
+ROOT = "IntermediateOriginalWindow"
+CHECKED = {
+    ROOT, "IntermediateRankSuppression", "IntermediateWindowRatios", "IntermediateRatioConstant",
+    "IntermediateRankDecay", "IntermediateSignedWindow", "IntermediateTailSums",
+    "IntermediateCharges", "IntermediateRowAlgebra", "IntermediateCoefficientWeights",
+}
+FINAL = "RepositoryQuotientAudit.original_intermediate_signed_window"
 
 
 def main():
