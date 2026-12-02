@@ -270,6 +270,7 @@ def main():
     parser.add_argument("--start", type=int, default=0, help="first emitted row, zero-based")
     parser.add_argument("--stop", type=int, default=146, help="one past the last emitted row")
     parser.add_argument("--supplemental", type=Path, help="separately pinned cutoff-200 fixture")
+    parser.add_argument("--adaptive", type=Path, help="separately pinned adaptive-cutoff fixture")
     parser.add_argument("--cached", action="store_true",
                         help="emit the kernel-verified shared radial lookups")
     parser.add_argument("--split", action="store_true",
@@ -279,8 +280,8 @@ def main():
                         help="also emit the indexed slab dispatch modules")
     args = parser.parse_args()
     data = json.loads(args.fixture.read_text())
-    rows = data["slabs"]
-    assert data["scale"] == SCALE and Counter(row["region"] for row in rows) == REGIONS
+    rows = dict(enumerate(data["slabs"]))
+    assert data["scale"] == SCALE and Counter(row["region"] for row in rows.values()) == REGIONS
     if args.supplemental:
         extra = json.loads(args.supplemental.read_text())
         assert extra["scale"] == SCALE and len(extra["slabs"]) == 9
@@ -288,8 +289,17 @@ def main():
             assert row["region"] == "supplemental_cutoff_200"
             assert Q(row["lower_aspect"]) == lower and Q(row["upper_aspect"]) == lower + 1
             assert row["min_cutoff"] == 200
-        rows += extra["slabs"]
-    assert 0 <= args.start < args.stop <= len(rows)
+        rows.update(enumerate(extra["slabs"], start=146))
+    if args.adaptive:
+        extra = json.loads(args.adaptive.read_text())
+        assert extra["scale"] == SCALE and len(extra["slabs"]) == 14
+        for lower, row in enumerate(extra["slabs"], start=4):
+            assert row["region"] == "adaptive_cutoff"
+            assert Q(row["lower_aspect"]) == lower and Q(row["upper_aspect"]) == lower + 1
+            assert row["max_cutoff"] is None and row["min_k_sin"] == 0
+        rows.update(enumerate(extra["slabs"], start=155))
+    if not (0 <= args.start < args.stop and all(i in rows for i in range(args.start, args.stop))):
+        parser.error("the requested span includes rows without a supplied fixture")
     args.output.mkdir(parents=True, exist_ok=True)
     for i in range(args.start, args.stop):
         split = args.split or (args.split_from is not None and args.split_from <= i)

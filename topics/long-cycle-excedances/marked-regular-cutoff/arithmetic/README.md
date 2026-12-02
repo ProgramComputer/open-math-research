@@ -43,6 +43,13 @@ additional rows use IDs 146 through 154. The fixture SHA-256 is
 `f4e2b69a188cd0b86c5f5aa8f356db4b6d4d06151647eb5cac8e8b94e9744d6d`.
 Their generated selector is `cutoff_200_certificate`. [Independent scalar review](supplemental-review.md)
 
+The [adaptive-cutoff fixture](https://github.com/ProgramComputer/open-math-research/blob/589dd310dce74697d7c21e52963a53de6cbd9d9f/topics/long-cycle-excedances/marked-regular-cutoff/occupancy-adaptive-results.json)
+supplies rows 155 through 168 for aspect intervals from four to eighteen.
+Its SHA-256 is `2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27`.
+The split check verifies the linear coefficients, recurrence and five
+costs separately at each distinguished pole. It then verifies their sum.
+[Split arithmetic proof](OccupationSplitArithmetic.lean)
+
 ## Reproduction
 
 Use Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib
@@ -55,7 +62,9 @@ replay exit status.
 git fetch --no-tags origin b78513fc3ea36310093c02ada56cc88964b15303
 driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
 python3 -Bu "$driver" /tmp/occupation-boundary --start 0 --stop 19 --dispatch whole
-python3 -Bu "$driver" /tmp/occupation-high-angle --start 19 --stop 146 --cached --dispatch high
+python3 -Bu "$driver" /tmp/occupation-high-angle --start 19 --stop 146 --cached --split-from 78 --dispatch high
 git fetch --no-tags origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
 python3 -Bu "$driver" /tmp/occupation-200 --start 146 --stop 155 --cached --dispatch cutoff200
+git fetch --no-tags origin 589dd310dce74697d7c21e52963a53de6cbd9d9f
+python3 -Bu "$driver" /tmp/occupation-adaptive --start 155 --stop 169 --split --retain /tmp/occupation-adaptive-objects
 ~~~
