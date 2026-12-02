@@ -52,10 +52,8 @@ private theorem intermediate_color_marks {r : ℝ} (hr : 0 ≤ r) (hR : r ≤ 3/
       (div_le_div_of_nonneg_right hp hr1.le).trans
         (div_le_div_of_nonneg_left (by positivity) (by norm_num) (by linarith))
     have hd : (2*(b:ℝ)-1)/(b:ℝ) ≤ 2 := (div_le_iff₀ hb0).2 (by linarith)
-    have hd0 : 0 ≤ (2*(b:ℝ)-1)/(b:ℝ) := by
-      have hb1 : (1:ℝ) ≤ b := by exact_mod_cast (show 1 ≤ b by omega)
-      exact div_nonneg (by linarith) hb0.le
-    have ht := mul_le_mul hd hm (by positivity) hd0
+    have ht := mul_le_mul hd hm (div_nonneg (pow_nonneg hr _) hr1.le)
+      (by norm_num : (0:ℝ) ≤ 2)
     exact ht.trans (by norm_num)
 
 private theorem intermediate_color_transform_loss {n p k : ℕ} (hn : 0 < n)
@@ -67,10 +65,11 @@ private theorem intermediate_color_transform_loss {n p k : ℕ} (hn : 0 < n)
   have hμ : (83:ℝ) ≤ (n:ℝ)/p := (le_div_iff₀ hp0).2 (by exact_mod_cast hmin)
   have hbase : (1:ℝ)-1/(p:ℝ) ≤ exp (-(1/(p:ℝ))) := by
     linarith only [add_one_le_exp (-(1/(p:ℝ)))]
+  have hbase0 : 0 ≤ 1-1/(p:ℝ) := sub_nonneg.mpr ((div_le_one hp0).2 hp1)
   have he : (1-1/(p:ℝ))^n ≤ exp (-((n:ℝ)/p)) := by
     calc
       _ ≤ (exp (-(1/(p:ℝ))))^n :=
-        pow_le_pow_left₀ (sub_nonneg.mpr ((div_le_one hp0).2 hp1)) hbase n
+        pow_le_pow_left₀ hbase0 hbase n
       _ = _ := by rw [←exp_nat_mul]; congr 1; ring
   have hE : (2:ℝ)^50 ≤ exp ((n:ℝ)/p) := by
     have h2 : (2:ℝ) ≤ exp 1 := by linarith [Real.add_one_le_exp 1]
@@ -85,10 +84,12 @@ private theorem intermediate_color_transform_loss {n p k : ℕ} (hn : 0 < n)
   have hgap := (original_color_acceptance_error hn hp hk).2
   rw [sub_div] at hgap
   calc
-    _ ≤ d*(2*(n:ℝ)*(1-1/(p:ℝ))^n) := mul_le_mul_of_nonneg_left hgap hd
-    _ ≤ 72*(2*10000*((1:ℝ)/2^50)) := by
-      apply mul_le_mul hD _ (by positivity) (by norm_num)
-      exact mul_le_mul (by linarith) (he.trans hb) (by positivity) (by norm_num)
+    _ ≤ d*(2*((n:ℝ)*(1-1/(p:ℝ))^n)) := mul_le_mul_of_nonneg_left hgap hd
+    _ ≤ 72*(2*(10000*((1:ℝ)/2^50))) := by
+      have hp' := pow_nonneg hbase0 n
+      have hprod := mul_le_mul hN' (he.trans hb) hp' (by norm_num : (0:ℝ) ≤ 10000)
+      exact mul_le_mul hD (mul_le_mul_of_nonneg_left hprod (by norm_num))
+        (by positivity) (by norm_num)
     _ ≤ _ := by norm_num
 
 /-- Uniform lower bound for actual exterior coefficients down to size 1000.
