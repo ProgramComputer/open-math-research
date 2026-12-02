@@ -30,7 +30,6 @@ theorem intermediate_residual_count_bound {m i k : ℕ} (hk : 2 ≤ k)
     apply hbound.trans_eq
     rw [hpow]
     field_simp
-    <;> ring
 
 /-- An independent second grid bound for the same literal coefficient.
 Here n−1 is the sample size of the binomial grid. -/
@@ -62,7 +61,6 @@ theorem intermediate_original_residual_grid {n k p : ℕ} (hk : 2 ≤ k) (hp : 0
   have hpR : (0:ℝ) < p := by positivity
   have hNR : (0:ℝ) < (N+1:ℕ) := by positivity
   field_simp
-  <;> ring
 
 /-- The residual lag comparison holds for all near ranks from size 840
 at aspect at least four. -/
