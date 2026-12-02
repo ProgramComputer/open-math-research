@@ -50,6 +50,30 @@ theorem small_height_middle {n : ℕ} (hn : 10000 ≤ n) {s r : ℝ} (hs : 0 ≤
   rw [div_pow,←mul_div_assoc,le_div_iff₀ (sq_pos_of_pos hr),hsq]
   nlinarith only [mul_le_mul_of_nonneg_right hn' (sq_nonneg π),hπ,pow_le_pow_left₀ hs hs2 2]
 
+/-- The central height bound follows from the aspect ratio even for shorter rows. -/
+theorem small_height_middle_of_aspect {n k : ℕ} (ha : 100*k ≤ n) (hk : 8 ≤ k) (hK : k ≤ 99)
+    {s r : ℝ} (hs : 0 ≤ s) (hs2 : s ≤ 40 ∨ s ≤ 2*((k-1:ℕ):ℝ))
+    (hr : 0 < r) (hsq : r^2 = s^2 + π^2) : 12/5 ≤ (n:ℝ)*(π/r)^2 := by
+  have ha' : (100:ℝ)*k ≤ n := by exact_mod_cast ha
+  have hk8 : (8:ℝ) ≤ k := by exact_mod_cast hk
+  have hk99 : (k:ℝ) ≤ 99 := by exact_mod_cast hK
+  have hp : (3.14:ℝ)^2 ≤ π^2 :=
+    pow_le_pow_left₀ (by norm_num) (by linarith only [pi_gt_d4]) 2
+  rw [div_pow,←mul_div_assoc,le_div_iff₀ (sq_pos_of_pos hr),hsq]
+  rcases hs2 with h40 | h2k
+  · have ht := pow_le_pow_left₀ hs h40 2
+    have hc : (800:ℝ) ≤ n := by linarith only [ha',hk8]
+    have hh := mul_nonneg (show (0:ℝ) ≤ (n:ℝ)-12/5 by linarith only [hc])
+      (sub_nonneg.mpr hp)
+    nlinarith only [hc,ht,hh]
+  · have h2 : s ≤ 2*(k:ℝ) := by
+      exact h2k.trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (Nat.sub_le k 1)) (by norm_num))
+    have ht := pow_le_pow_left₀ hs h2 2
+    have hl := mul_nonneg (show (0:ℝ) ≤ (n:ℝ)-12/5 by linarith only [ha',hk8])
+      (sub_nonneg.mpr hp)
+    have hq := mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (sub_nonneg.mpr hk99)
+    nlinarith only [ht,ha',hk8,hl,hq]
+
 /-- The two height estimates both give the same exponential bound for an
 enclosed positive minor pole. -/
 theorem small_joint_residue_exponent {j : ℕ} (hj : 1 ≤ j) {t D : ℝ}
@@ -65,5 +89,6 @@ theorem small_joint_residue_exponent {j : ℕ} (hj : 1 ≤ j) {t D : ℝ}
 
 #print axioms small_enclosed_radius_decay
 #print axioms small_height_middle
+#print axioms small_height_middle_of_aspect
 #print axioms small_joint_residue_exponent
 end OpenMathResearch.LongCycleExcedances

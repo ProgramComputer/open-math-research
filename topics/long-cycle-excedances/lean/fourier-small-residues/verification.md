@@ -11,3 +11,11 @@ python3 -Bu topics/long-cycle-excedances/lean/fourier-small-residues/check.py /t
 ~~~
 
 Intermediate replays identified simplification differences in the geometry, exact radius identity and the equality between the two definitions of the principal pole. The final run checked the original bounds with these steps explicit. Transfer to ordered roots uses separate boundary and phase estimates.
+
+## Aspect-ratio extension
+
+`RepositoryQuotientAudit.original_small_cutoff_minor_sums_of_aspect` gives the same normalized old-row and signed successor sums when $100k\le n$, $8\le k\le99$, and the original radius and sine hypotheses hold. The proof uses the actual row exponent $n+1$ in the normalized sum. It calls the original tilt theorem through the finite log-numerator chord estimates. [Exact statement](RepositorySmallMinorSums.lean)
+
+The extended proof was checked from source commit `639472d603a8928ec98dbba95603c29ac67ad3ca` by the build command above with Lean 4.33.1 and the same toolchain, mathlib and upstream source pins. The report records 39 repository compiler inputs, 23 bundled `leanchecker` replays and 98 named axiom reports. All 39 input digests match the source commit. The terminal theorem uses `propext`, `Classical.choice` and `Quot.sound`. [Hosted run](https://github.com/ProgramComputer/open-math-research/actions/runs/46937665001)
+
+Artifact `15639341810` has archive SHA-256 `c71caac5d23314ccf640d734f542646a0e514376e7e9af86cbd8b1194bfee4a9`. The log SHA-256 is `8fff0d1b4f09907d1e9c86f6074d94f426f21b3a8d49a894e0aebd7dbeb4961e`.
