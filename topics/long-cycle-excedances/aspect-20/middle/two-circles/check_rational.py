@@ -73,7 +73,7 @@ QUARTER_NEG_UP=dyadic(1/exp_lower(Fraction(1, 4)))
 LOG_TICK=exp_lower(Fraction(1, 8))
 LOG_PREFIX=[LOG_TICK**j for j in range(300)]
 
-def heights(a, b):
+def heights(a, b, trace=None):
     """Input endpoints a/2,b/2. Return upper radius and 64-bit dyadic majorants."""
     assert 0<=a<b
     v2=Fraction(b*b, 4)
@@ -86,6 +86,9 @@ def heights(a, b):
     em=pow_up(HALF_NEG_UP, a)
     em_fixed=fixed_up(em)
     costs=[0, ceil_div(r*em_fixed, S+em_fixed)]
+    poisson = []
+    last = 0
+    half_power = (0, 0)
     if a>=4:
         freq=ceil_div(4*DEGREE+40, a)+2
         step=[j*r for j in range(1, freq+2)]
@@ -93,20 +96,32 @@ def heights(a, b):
         for _ in range(freq):
             ex.append(mul_up(ex[-1], em))
         poisson=[mul_ratio(x, r, S) for x in ex]
-        emhalf=fixed_up(pow_up(QUARTER_NEG_UP, a))
+        half_power = pow_up(QUARTER_NEG_UP, a)
+        emhalf = fixed_up(half_power)
         last=ceil_div(S*S, S-emhalf)
     else:
         freq=0
+    if trace is not None:
+        trace["parameters"] = (r, rho, tail, rho[-1], last)
+        trace["exponentials"] = (em, half_power)
+        trace["states"] = {}
+        trace["last_poisson_degree"] = 1
     for degree in range(2, DEGREE+1):
+        if trace is not None:
+            trace["states"][degree] = (values, power, poisson)
         lattice=ceil_div(2*(sum(values)+ceil_div(tail*power, S)), degree)
         if freq:
             den=degree*S
             poisson=[mul_ratio(value, ratio, den) for value, ratio in zip(poisson, step)]
             freq_bound=sum(fixed_up(x) for x in poisson[:-1])+ceil_div(fixed_up(poisson[-1])*last, S)
+            if trace is not None and freq_bound < lattice:
+                trace["last_poisson_degree"] = degree
             lattice=min(lattice, freq_bound)
         costs.append(lattice)
         values=[ceil_div(value*q, S) for value, q in zip(values, rho)]
         power=ceil_div(power*rho[-1], S)
+    if trace is not None:
+        trace["states"][DEGREE + 1] = (values, power, poisson)
     return Fraction(r, S), costs
 
 def groups():
@@ -126,20 +141,32 @@ def groups():
 def lower_log(gain, k):
     return gain / (k + gain / 2)
 
+def isolated_box(last_height, first_cutoff):
+    pi_squared = PI_LO**2
+    height_squared = Fraction(last_height**2, 4)
+    return 1 + 8 * pi_squared / (height_squared + pi_squared) > (
+        1 + Fraction(4, first_cutoff)
+    )**2
+
+
+def prefactor_tick(radius, last_cutoff, isolated):
+    linear = 2 if isolated else Fraction(200, 3)
+    prefix = max(4 * radius**2 / PI_LO, linear * last_cutoff * radius / PI_LO)
+    if not isolated:
+        prefix = max(prefix, 2 * radius**3 / PI_LO**3)
+    tick = bisect_left(LOG_PREFIX, prefix)
+    assert tick < len(LOG_PREFIX)
+    return tick
+
+
 def test(a, b, group_list):
     r, c=heights(a, b)
     low=max(Fraction(1000), 1+Fraction(a*a, 4)/PI_HI**2)
-    pi2=PI_LO**2
-    v2=Fraction(b*b, 4)
     outcomes=[]
     for k, z, factors in group_list:
-        isolated=1+8*pi2/(v2+pi2)>(1+Fraction(4, k))**2
+        isolated = isolated_box(b, k)
         gain=Fraction(3) if isolated else Fraction(14, 5)
-        prefix=max(4*r*r/PI_LO, (2 if isolated else Fraction(200, 3))*z*r/PI_LO)
-        if not isolated:
-            prefix=max(prefix, 2*r**3/PI_LO**3)
-        tick=bisect_left(LOG_PREFIX, prefix)
-        assert tick<len(LOG_PREFIX)
+        tick = prefactor_tick(r, z, isolated)
         amplitude=Fraction(sum(x*y for x, y in zip(c[1:z], factors)), S*S)
         penalty=max(low*lower_log(gain, z), 20*k*lower_log(gain, k))
         logerr=Fraction(tick, 8)+amplitude-penalty
