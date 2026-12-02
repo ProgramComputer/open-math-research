@@ -7,7 +7,6 @@ import json
 import os
 from pathlib import Path
 import re
-import resource
 import runpy
 import shutil
 import signal
@@ -17,7 +16,6 @@ import sys
 HERE = Path(__file__).resolve().parent
 FIRST = runpy.run_path(str(HERE.parent / "finite-halfaxis" / "check.py"))
 ARCHIVE = HERE.parents[3] / FIRST["ARCHIVE"]
-MEMORY = 6 * 1024**3
 TIMEOUT = 180
 SUPPORT = {
     "ShortInsertion": {"shortExactStep_eq", "compactCycleWeight_support"},
@@ -27,15 +25,11 @@ SUPPORT = {
 }
 
 
-def limit_address_space():
-    resource.setrlimit(resource.RLIMIT_AS, (MEMORY, MEMORY))
-
-
 def guarded(project, module, phase, *command):
     proc = subprocess.Popen(
         ["/usr/bin/time", "-v", *command], cwd=project, text=True,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-        start_new_session=True, preexec_fn=limit_address_space,
+        start_new_session=True,
     )
     try:
         log, _ = proc.communicate(timeout=TIMEOUT)
@@ -46,7 +40,7 @@ def guarded(project, module, phase, *command):
         raise TimeoutError(f"{module} {phase} exceeded {TIMEOUT} seconds") from None
     print(log, end="", flush=True)
     if proc.returncode:
-        raise RuntimeError(f"{module} {phase} exited {proc.returncode} at AS cap {MEMORY} bytes")
+        raise RuntimeError(f"{module} {phase} exited {proc.returncode}")
     print(f"phase_exit=0 {module} {phase}", flush=True)
     return log
 
@@ -55,7 +49,7 @@ def build(project, name, source, audit, replay):
     target = project / (name + ".lean")
     shutil.copyfile(source, target)
     digest = sha256(target.read_bytes()).hexdigest()
-    print(f"Compile {name} sha256={digest} AS_cap={MEMORY} timeout={TIMEOUT}", flush=True)
+    print(f"Compile {name} sha256={digest} timeout={TIMEOUT}", flush=True)
     out = project / ".lake/build/lib/lean" / (name + ".olean")
     log = guarded(project, name, "compile", "lake", "env", "lean", "--threads=1",
                   "-DwarningAsError=true", "-o", str(out), str(target))

@@ -19,8 +19,10 @@ insertion check used 18.34 user seconds and 2.32 GB RSS. The single-process
 check of the old-size-249 windows, including the odd center, used 101.15 user
 seconds and 2.88 GB RSS. These local arithmetic measurements used a
 compatibility environment. The hosted pilot tests the production pin with a
-six-GiB process address-space limit and a three-minute wall-clock limit per
-compile or replay.
+six-GiB memory cgroup with swap disabled and a three-minute wall-clock limit
+per pilot compile or replay. The cgroup accounts for physical memory charges
+across the process tree while allowing Lean to map its import objects into
+sparse virtual address ranges.
 
 Run from the repository root with Lean 4.33.1 and GNU `time` on Linux.
 

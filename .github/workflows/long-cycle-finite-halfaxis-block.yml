@@ -38,12 +38,19 @@ jobs:
       - name: Compile and replay the high-rank arithmetic pilot
         run: |
           set -euo pipefail
-          ulimit -Sn 65536
           args=("$RUNNER_TEMP/finite-halfaxis-block")
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=("$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
-          python3 -Bu topics/long-cycle-excedances/lean/finite-halfaxis-block/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-halfaxis-block.log"
+          # Lean imports map .olean files into sparse virtual address ranges.
+          # Limit charged memory for the service and its entire process tree.
+          sudo systemd-run --unit=cutoff-eight-pilot --wait --pipe --collect \
+            --uid="$(id -u)" --gid="$(id -g)" --working-directory="$PWD" \
+            --setenv="PATH=$PATH" --setenv="LEAN_NUM_THREADS=$LEAN_NUM_THREADS" \
+            --property=MemoryMax=6G --property=MemorySwapMax=0 \
+            --property=LimitNOFILE=65536 \
+            /usr/bin/python3 -Bu topics/long-cycle-excedances/lean/finite-halfaxis-block/check.py "${args[@]}" \
+            2>&1 | tee "$RUNNER_TEMP/finite-halfaxis-block.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
