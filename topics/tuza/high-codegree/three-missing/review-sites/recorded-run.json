@@ -1,0 +1,58 @@
+{
+  "verdict": "pass",
+  "domains": {
+    "triangle": {
+      "contact_multisets": 99,
+      "contact_orbits": 32,
+      "site_types": 4353,
+      "labelled_admissible_sites": 2107229,
+      "tip_automorphisms": 6
+    },
+    "path4": {
+      "contact_multisets": 199,
+      "contact_orbits": 113,
+      "site_types": 22472,
+      "labelled_admissible_sites": 4609019,
+      "tip_automorphisms": 2
+    },
+    "path3edge": {
+      "contact_multisets": 414,
+      "contact_orbits": 182,
+      "site_types": 32175,
+      "labelled_admissible_sites": 10083309,
+      "tip_automorphisms": 4
+    }
+  },
+  "total_site_types": 59000,
+  "direct_singleton_certificates": 54,
+  "required_per_shape": {
+    "triangle": 19,
+    "path4": 11,
+    "path3edge": 24
+  },
+  "singleton_modes": {
+    "ordinary": 53,
+    "augmented": 1
+  },
+  "augmented_type": [
+    "path3edge",
+    0,
+    1,
+    3,
+    2,
+    4,
+    4
+  ],
+  "read_only_default": true,
+  "caps_used": "degree<=11 at universal centers and codegree<=5 only on their incident edges",
+  "scope": "contact-first domain completeness and54 literal positive removals; no mixture arithmetic",
+  "formal_verification": "none; no Lean/Rocq proof",
+  "fresh_singleton_reconstructions": 54,
+  "file_sha256": {
+    "check.py": "b9a6c5b7f32595365ea6b4f461981dce7c5c391d21d60787571a44daea4958a2",
+    "singletons.cpp": "2e96bdb881e1cfaa027e7a2ace7418db2ee563af85c855d6d2ae078473e2b4c2",
+    "required-singletons.json": "2842d03ad791da12bace2ab17e30ee286b8ee20c291ad24af944f17754ded59d",
+    "singleton-certificates.json": "674c844c9d9c47f7fc89fd4cb5921aa3ae12b3bc620118ef5fcbdb47cf880c43"
+  },
+  "elapsed_seconds": 5.024
+}
