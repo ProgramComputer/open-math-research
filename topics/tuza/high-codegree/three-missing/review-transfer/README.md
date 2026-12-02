@@ -167,7 +167,8 @@ python3 check.py
 Python 3.10 or later and a C++20 compiler are sufficient. The compiler writes
 only to a temporary directory. The default command does not modify this package
 or generate bytecode caches. An optional `--output PATH` explicitly saves the
-report. A complete replay took about fourteen seconds on the review machine.
+report. A complete replay took about fifteen to twenty seconds on the review
+machine.
 
 [results.json](results.json) records counts and source/input SHA-256 values.
 [sha256.json](sha256.json) records the final package and prerequisite hashes.

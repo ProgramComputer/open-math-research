@@ -99,11 +99,11 @@
   "direct_local_recipes": 1167016,
   "input_sha256": {
     "review-transfer/check.py": "9a290bc9109760b5a11178095d1c951467f9df3489bcdcef3790b3b3e253a65e",
-    "review-transfer/pricing.cpp": "16abf5d09f22525d4a3fdc6d64541bed3b83ce9bf52df75b6c83f809877cd847",
+    "review-transfer/pricing.cpp": "865fe7b22d9022ec898d54862d70903f4409939bf1511dc0c6cda1f9bac57310",
     "mixtures.json": "c02736076dfd5d37819e78119378598863b8ad2bdc798f25bb14ad40b58980d8",
     "review-sites/check.py": "b9a6c5b7f32595365ea6b4f461981dce7c5c391d21d60787571a44daea4958a2",
     "review-sites/required-singletons.json": "2842d03ad791da12bace2ab17e30ee286b8ee20c291ad24af944f17754ded59d",
     "review-sites/singleton-certificates.json": "674c844c9d9c47f7fc89fd4cb5921aa3ae12b3bc620118ef5fcbdb47cf880c43"
   },
-  "elapsed_seconds": 16.908
+  "elapsed_seconds": 12.871
 }
