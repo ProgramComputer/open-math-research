@@ -95,6 +95,7 @@ MODULES = (
     "LiteralLinearTable",
     "PrimitiveNumeratorInputs",
     "LinearSlabs",
+    "IntermediateRegularInputs",
     "RepositoryPrincipalSlab",
     "FiniteWeightedBinCost",
     "NonprincipalPoleValue",
