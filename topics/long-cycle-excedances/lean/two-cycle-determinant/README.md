@@ -1,6 +1,6 @@
 # A direct determinant for the two-cycle range
 
-For permutations with minimum cycle length $k$, let $E_{m,k}(t)$ be the strict-excedance enumerator. Lean checks strict interlacing of the complete reduced root lists and weak interlacing after restoring zero for the adjacent rows with $251\le n$, $2k\le n\le3k-2$. Among the pairs in the cutoff-1000 finite criterion, this range contains 493,334 pairs. The repository's [written two-cycle theorem](../../two-cycle-band.md) proves interlacing using a derivative estimate. The argument here uses the original successor directly. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
+For permutations with minimum cycle length $k$, let $E_{m,k}(t)$ be the strict-excedance enumerator. Lean checks strict interlacing of the complete reduced root lists and weak interlacing after restoring zero for the adjacent rows with $251\le n<10000$, $k\ge8$, and $2k\le n\le3k-2$. Among the pairs in the cutoff-1000 finite criterion, this range contains 493,334 pairs. The repository's [written two-cycle theorem](../../two-cycle-band.md) proves interlacing using a derivative estimate. The argument here uses the original successor directly. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
 
 Fix $0<\theta\le\pi/2$ with $n\sin^2\theta\ge6/5$. Put $S=\sin\theta$, $r=\pi/S$, $t=-\exp(-r\cos\theta)$, and
 
