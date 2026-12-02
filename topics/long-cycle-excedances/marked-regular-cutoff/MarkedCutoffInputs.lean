@@ -1,4 +1,6 @@
 import MarkedRegular
+import AtomDegree
+import OccupationBin
 import FirstRegularBin
 import LiteralPrincipalTilt
 import RegularNumeratorBin
@@ -19,7 +21,8 @@ theorem regular_cutoff_probability_cap {k s : ℕ} {d : ℕ → ℝ} (hd : Spec 
   have he : s-1+1-0=s := by omega
   have h := regular_numerator_strict_bin (n:=s-1) (t:=0) (lower:=0) (b:=0) hd hk
     (by simp) (by simp) (by omega)
-  simpa only [he,regularBinWeight,regularBlockIndex] using h
+  rw [he] at h
+  exact h.trans_eq (by norm_num [regularBinWeight,regularBlockIndex])
 
 /-- The original occupied product differs from its all-cutoff part by terms
 with a regular marked factor. The mass and pointwise pole envelopes are explicit. -/
@@ -38,8 +41,7 @@ theorem marked_cutoff_inputs {k : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (hk : 2
   simp only [cutoffAtomFactor,add_sub_add_left_eq_sub,map_sub,PowerSeries.coeff_monomial]
   by_cases he : j=k
   · subst j
-    simp only [if_pos rfl,sub_self,norm_zero]
-    exact hδ q hq
+    simpa using hδ q hq
   · rw [if_neg he,sub_zero]
     by_cases h : k<j
     · exact reg q hq j hj h
