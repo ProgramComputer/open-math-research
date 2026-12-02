@@ -64,3 +64,13 @@ The exact numerical plan covers all 540,468 target gaps below lower size 1,000. 
 python3 -Bu topics/long-cycle-excedances/lean/intermediate-sign-reflection/check.py /tmp/omr-adaptive-signs --adaptive-prefix --gap-block 64 --block 24
 python3 -Bu topics/long-cycle-excedances/lean/intermediate-sign-reflection/estimate-prefix-cost.py
 ```
+
+## Radix-packed insertion checks
+
+The optional recurrence backend multiplies the Eulerian weight prefix and the decoded lag prefix as integers in a power-of-two radix. Lean checks that each convolution coefficient below the retained width is smaller than the radix. The low digits therefore give the exact convolution. The adapter transfers the packed check to the rounded insertion step used by the existing induction. [No-carry theorem](PackedConvolutionSound.lean) · [Insertion adapter](PackedRecurrenceCheck.lean)
+
+The Lean 4.33.1 replay at `be0dee7f8717b98bdbfb2e9133b3e84fc89d563c` passed all 247 transitions and 956 original-row signs at cutoff 13. All 18 generated source hashes match, and the row checker and terminal theorem use `propext`, `Classical.choice` and `Quot.sound`. The five sign leaves and terminal theorem source are identical to the grouped adaptive control. Row-check compilation and replay took 247.315 seconds, compared with 271.357 seconds in that control. [Packed replay](https://github.com/ProgramComputer/open-math-research/actions/runs/46968553789) · [Log and source pins](https://github.com/ProgramComputer/open-math-research/actions/runs/46968553789/artifacts/15655345529)
+
+```sh
+python3 -Bu topics/long-cycle-excedances/lean/intermediate-sign-reflection/check.py /tmp/omr-packed-recurrence --adaptive-prefix --gap-block 64 --block 24 --packed-recurrence
+```
