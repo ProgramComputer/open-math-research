@@ -1,0 +1,136 @@
+{
+  "method": "matching enumeration plus branching vertex cover of H-M",
+  "generator_command": "geng -cq -D3 n",
+  "max_order": 11,
+  "row_count": 8095,
+  "matching_candidates_checked": 27763,
+  "counts": [
+    {
+      "order": 1,
+      "connected_subcubic": 1,
+      "non_wke": 0
+    },
+    {
+      "order": 2,
+      "connected_subcubic": 1,
+      "non_wke": 0
+    },
+    {
+      "order": 3,
+      "connected_subcubic": 2,
+      "non_wke": 0
+    },
+    {
+      "order": 4,
+      "connected_subcubic": 6,
+      "non_wke": 0
+    },
+    {
+      "order": 5,
+      "connected_subcubic": 10,
+      "non_wke": 0
+    },
+    {
+      "order": 6,
+      "connected_subcubic": 29,
+      "non_wke": 0
+    },
+    {
+      "order": 7,
+      "connected_subcubic": 64,
+      "non_wke": 0
+    },
+    {
+      "order": 8,
+      "connected_subcubic": 194,
+      "non_wke": 0
+    },
+    {
+      "order": 9,
+      "connected_subcubic": 531,
+      "non_wke": 0
+    },
+    {
+      "order": 10,
+      "connected_subcubic": 1733,
+      "non_wke": 2
+    },
+    {
+      "order": 11,
+      "connected_subcubic": 5524,
+      "non_wke": 1
+    }
+  ],
+  "non_wke": [
+    {
+      "graph6": "I?`cspoX?",
+      "order": 10,
+      "matching_count": 320,
+      "identity": {
+        "name": "R",
+        "census_to_template": {
+          "3": 8,
+          "8": 9,
+          "0": 2,
+          "1": 4,
+          "2": 5,
+          "4": 3,
+          "5": 6,
+          "6": 0,
+          "7": 1,
+          "9": 7
+        }
+      },
+      "triangle_signatures": {
+        "(1, 2, 2)": 4
+      }
+    },
+    {
+      "graph6": "ICOf@pSb?",
+      "order": 10,
+      "matching_count": 332,
+      "identity": {
+        "name": "Petersen",
+        "census_to_template": {
+          "0": 0,
+          "1": 1,
+          "2": 4,
+          "3": 7,
+          "4": 5,
+          "5": 2,
+          "6": 9,
+          "7": 3,
+          "8": 6,
+          "9": 8
+        }
+      },
+      "triangle_signatures": {}
+    },
+    {
+      "graph6": "J?`@`eoRAW?",
+      "order": 11,
+      "matching_count": 512,
+      "identity": {
+        "name": "R_bridge_subdivision",
+        "census_to_template": {
+          "0": 10,
+          "4": 8,
+          "8": 9,
+          "1": 2,
+          "2": 4,
+          "3": 5,
+          "5": 3,
+          "6": 6,
+          "7": 7,
+          "9": 0,
+          "10": 1
+        }
+      },
+      "triangle_signatures": {
+        "(1, 2, 2)": 4
+      }
+    }
+  ],
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "enumeration_limit": "Completeness up to isomorphism relies on nauty geng."
+}
