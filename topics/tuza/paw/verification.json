@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-02",
+  "status": "producer replay and partial independent computational check passed",
+  "claim": "paw common-neighbor core, at most six private vertices in each endpoint core-containing link component: local edge reduction",
+  "counts": {
+    "raw_side_patterns": 63873,
+    "joint_profiles": 8207,
+    "no_contact_triangle_patterns": 58452,
+    "contact_triangle_patterns": 5421,
+    "no_contact_frontier": 49,
+    "contact_joint_frontier": 5,
+    "core_packing_edge_states": 68,
+    "ordinary_core_boundary_states": 3200,
+    "contact_core_boundary_states": 2176,
+    "pair_rules": 1470,
+    "rules_using_contact_triangle": 7,
+    "core_templates": 39,
+    "worst_deficit": 0
+  },
+  "coverage": [
+    {
+      "private_order": 0,
+      "isomorphism_classes": 1,
+      "labelled_degree_at_most_four": 1,
+      "admissible_patterns": 1,
+      "contact_triangle_patterns": 0
+    },
+    {
+      "private_order": 1,
+      "isomorphism_classes": 1,
+      "labelled_degree_at_most_four": 1,
+      "admissible_patterns": 7,
+      "contact_triangle_patterns": 2
+    },
+    {
+      "private_order": 2,
+      "isomorphism_classes": 2,
+      "labelled_degree_at_most_four": 2,
+      "admissible_patterns": 56,
+      "contact_triangle_patterns": 12
+    },
+    {
+      "private_order": 3,
+      "isomorphism_classes": 4,
+      "labelled_degree_at_most_four": 8,
+      "admissible_patterns": 306,
+      "contact_triangle_patterns": 44
+    },
+    {
+      "private_order": 4,
+      "isomorphism_classes": 11,
+      "labelled_degree_at_most_four": 64,
+      "admissible_patterns": 1864,
+      "contact_triangle_patterns": 208
+    },
+    {
+      "private_order": 5,
+      "isomorphism_classes": 34,
+      "labelled_degree_at_most_four": 1024,
+      "admissible_patterns": 9075,
+      "contact_triangle_patterns": 876
+    },
+    {
+      "private_order": 6,
+      "isomorphism_classes": 122,
+      "labelled_degree_at_most_four": 27449,
+      "admissible_patterns": 52564,
+      "contact_triangle_patterns": 4279
+    }
+  ],
+  "checks": {
+    "frontier_rows_recomputed_matching_first": 54,
+    "assembled_pair_certificates_checked": 1470,
+    "packing_cover_sizes": {
+      "7,12": 2,
+      "7,13": 6,
+      "7,14": 2,
+      "8,12": 1,
+      "8,13": 2,
+      "8,14": 11,
+      "8,15": 87,
+      "8,16": 30,
+      "9,15": 11,
+      "9,16": 52,
+      "9,17": 346,
+      "9,18": 177,
+      "10,17": 1,
+      "10,18": 75,
+      "10,19": 366,
+      "10,20": 301
+    }
+  },
+  "producer_summary": "raw 154654 accepted 63873 profiles 8207",
+  "python": "3.13.5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "geng_binary_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642",
+  "source_sha256": {
+    "enumerate_side_profiles.cpp": "d470093de3a95e90c0b11844ddacb17522b58cbeaa8e0be58ee5bafc32258d6f",
+    "verify_paw_reduction.py": "10b472cf533ccb527c75ec69fe9a663bd1e235776dd2e3a2bb4634c95f672766",
+    "core_transfers.py": "d7ec7a804c6433738b83c8f6a5a7d65982232253ddbbd03d4c3b75e5087ab77b",
+    "exact_graph_checks.py": "811b281ebcd813e97a2c10ac251cf2c3176e6d754c665b3770a081e96eabd89c",
+    "matching_profile_check.py": "9c03ee02074707919ad5193c7533461e63f1e8a458b66e1136be233ae0542102",
+    "certificates.json": "98826f7357c561e6a93361fec7474bd556153cacf3559adaed51abd03ed2c74c"
+  },
+  "independent_scope": "All labelled-graph coverage/contact counts, all 54 frontier profiles by matching-first search, and all 1470 assembled certificates; raw nonfrontier profile values are producer replay only.",
+  "formal_verification": "None: no Lean or Rocq proof checked",
+  "elapsed_seconds": 5.346
+}

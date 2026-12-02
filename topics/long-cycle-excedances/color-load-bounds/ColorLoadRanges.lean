@@ -62,48 +62,76 @@ theorem color_short_load_budget (n p k b : ℕ) (hp : 0 < p)
     _ = (s.card:ℝ)*exp (-(k:ℝ)/15) := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right hcast (exp_pos _).le
 
-/-- The lower comparison requires one geometric series over marked orbit
-lengths. The factor 1/b comes from the exact 1/j first moment. -/
-theorem color_long_load_budget (n p k b : ℕ) (hp : 0 < p) (hn : 0 < n) (hb : 0 < b)
+/-- Keep the lower limit on the marked orbit lengths in the geometric budget. -/
+theorem color_long_load_budget_from_cutoff (n p k b : ℕ) (hp : 0 < p) (hn : 0 < n)
+    (hb : 0 < b)
     (hmean : ∀ j, b ≤ j → j ≤ p → (k:ℝ) ≤ 3*(n:ℝ)*((j:ℝ)/p)/4) :
     let r := exp (-(n:ℝ)/(32*(p:ℝ)))
-    expectedColorMarks n p (fun j i => b ≤ j ∧ i < k) ≤ (1/b)*(r/(1-r)) := by
+    expectedColorMarks n p (fun j i => b ≤ j ∧ i < k) ≤ (1/b)*(r^b/(1-r)) := by
   dsimp only
   rw [expected_color_marks_product]
   let r := exp (-(n:ℝ)/(32*(p:ℝ)))
   have hr : 0 < r := exp_pos _
-  have hr1 : r < 1 := Real.exp_lt_one_iff.mpr (by exact div_neg_of_neg_of_pos (neg_lt_zero.mpr (by positivity)) (by positivity))
+  have hr1 : r < 1 := exp_lt_one_iff.mpr (by
+    exact div_neg_of_neg_of_pos (neg_lt_zero.mpr (by positivity)) (by positivity))
   let s := (range (p+1)).filter (fun j => 0 < j ∧ b≤j)
-  let U (j : ℕ) : ℝ := if j=0 then 0 else (1/b)*r^j
   have hjj (j : ℕ) (hj : j∈s) :
-      (∑ i ∈ (range (n+1)).filter (· < k), colorLoad n i ((j:ℝ)/p))/(j:ℝ) ≤ U j := by
-    obtain ⟨hjp,hj0,hbj⟩ := mem_filter.mp hj
+      (∑ i ∈ (range (n+1)).filter (· < k), colorLoad n i ((j:ℝ)/p))/(j:ℝ) ≤ (1/b)*r^j := by
+    obtain ⟨hjp,_,hbj⟩ := mem_filter.mp hj
     have hjp' : j≤p := Nat.lt_succ_iff.mp (mem_range.mp hjp)
     have he := color_load_lower_tail n k (x:=(j:ℝ)/p) (by positivity)
       ((div_le_one (by positivity)).2 (by exact_mod_cast hjp')) (hmean j hbj hjp')
     have hpow : exp (-(n:ℝ)*((j:ℝ)/p)/32) = r^j := by
       dsimp [r]; rw [←exp_nat_mul]; congr 1; ring
     rw [hpow] at he
-    simp only [U,if_neg hj0.ne']
     calc
       _ ≤ r^j/(j:ℝ) := div_le_div_of_nonneg_right he (by positivity)
-      _ ≤ r^j/(b:ℝ) := div_le_div_of_nonneg_left (pow_nonneg hr.le _) (by positivity) (by exact_mod_cast hbj)
+      _ ≤ r^j/(b:ℝ) := div_le_div_of_nonneg_left (pow_nonneg hr.le _) (by positivity)
+        (by exact_mod_cast hbj)
       _ = _ := by ring
-  have hsum : (∑ j ∈ range (p+1), U j) = (1/b)*r*(∑ i ∈ range p, r^i) := by
-    rw [sum_range_succ']; simp only [U,Nat.succ_ne_zero,if_false,if_true,add_zero]
-    rw [mul_sum]; apply sum_congr rfl
-    intro i _; rw [pow_succ]; ring
-  have hg := geom_sum_mul r p
-  have hge : (1-r)*(∑ i ∈ range p, r^i) ≤ 1 := by nlinarith [pow_nonneg hr.le p]
-  have hfin : (∑ i ∈ range p, r^i) ≤ 1/(1-r) := (le_div_iff₀ (sub_pos.mpr hr1)).2 (by linarith)
+  have hs : s ⊆ Ico b (p+1) := by
+    intro j hj
+    obtain ⟨hjp,_,hbj⟩ := mem_filter.mp hj
+    exact mem_Ico.mpr ⟨hbj,mem_range.mp hjp⟩
+  have hsum : (∑ j ∈ Ico b (p+1), (1/(b:ℝ))*r^j) =
+      ((1/(b:ℝ))*r^b)*(∑ i ∈ range (p+1-b), r^i) := by
+    rw [sum_Ico_eq_sum_range,mul_sum]
+    apply sum_congr rfl
+    intro i _
+    rw [pow_add]
+    ring
+  have hg := geom_sum_mul r (p+1-b)
+  have hge : (1-r)*(∑ i ∈ range (p+1-b), r^i) ≤ 1 :=
+    by nlinarith [pow_nonneg hr.le (p+1-b)]
+  have hfin : (∑ i ∈ range (p+1-b), r^i) ≤ 1/(1-r) :=
+    (le_div_iff₀ (sub_pos.mpr hr1)).2 (by linarith)
   calc
-    _ ≤ ∑ j ∈ s, U j := sum_le_sum hjj
-    _ ≤ ∑ j ∈ range (p+1), U j := sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun j _ _ => by
-      dsimp [U]; split <;> positivity)
+    _ ≤ ∑ j ∈ s, (1/(b:ℝ))*r^j := sum_le_sum hjj
+    _ ≤ ∑ j ∈ Ico b (p+1), (1/(b:ℝ))*r^j :=
+      sum_le_sum_of_subset_of_nonneg hs (fun j _ _ => by positivity)
     _ = _ := hsum
-    _ ≤ (1/b)*r*(1/(1-r)) := mul_le_mul_of_nonneg_left hfin (by positivity)
+    _ ≤ ((1/(b:ℝ))*r^b)*(1/(1-r)) := mul_le_mul_of_nonneg_left hfin (by positivity)
     _ = _ := by ring
 
+/-- The size-uniform lower comparison uses the geometric budget starting at one. -/
+theorem color_long_load_budget (n p k b : ℕ) (hp : 0 < p) (hn : 0 < n) (hb : 0 < b)
+    (hmean : ∀ j, b ≤ j → j ≤ p → (k:ℝ) ≤ 3*(n:ℝ)*((j:ℝ)/p)/4) :
+    let r := exp (-(n:ℝ)/(32*(p:ℝ)))
+    expectedColorMarks n p (fun j i => b ≤ j ∧ i < k) ≤ (1/b)*(r/(1-r)) := by
+  let r := exp (-(n:ℝ)/(32*(p:ℝ)))
+  have hr : 0 < r := exp_pos _
+  have hr1 : r < 1 := exp_lt_one_iff.mpr (by
+    exact div_neg_of_neg_of_pos (neg_lt_zero.mpr (by positivity)) (by positivity))
+  have hpow : r^b ≤ r := by
+    rw [show b=b-1+1 by omega,pow_succ]
+    calc
+      _ ≤ 1*r := mul_le_mul_of_nonneg_right (pow_le_one₀ hr.le hr1.le) hr.le
+      _ = _ := one_mul r
+  exact (color_long_load_budget_from_cutoff n p k b hp hn hb hmean).trans
+    (mul_le_mul_of_nonneg_left
+      (div_le_div_of_nonneg_right hpow (sub_nonneg.mpr hr1.le)) (by positivity))
+
+#print axioms color_long_load_budget_from_cutoff
 #print axioms color_long_load_budget
 #print axioms expected_color_marks_product
 #print axioms color_short_load_budget
