@@ -29,7 +29,7 @@ If $|w-p_l|<d$ and $|w|=R$, then $|R-|p_l||<d$ and $R+|p_l|<2R+d$. Their product
 
 ## Boundary estimate
 
-On an old row $1000\le n<10000$ with $8\le k$ and $20k\le n$, assume $n(\pi/r)^2\ge1$. When the first nonprincipal radius exceeds $(1+4/k)r$, use the outer radius $(1+3/k)r$ with pole distance at least $r/k$. Else use the two-candidate choice above. After capping its pole distance at $1/2$, the prefactor in the existing estimate of the circle error divided by $S=\pi/r$ is at most
+On an old row $1000\le n\lt 10000$ with $8\le k$ and $20k\le n$, assume $n(\pi/r)^2\ge1$. When the first nonprincipal radius exceeds $(1+4/k)r$, use the outer radius $(1+3/k)r$ with pole distance at least $r/k$. Else use the two-candidate choice above. After capping its pole distance at $1/2$, the prefactor in the existing estimate of the circle error divided by $S=\pi/r$ is at most
 
 $$
 \max\{4r^2/\pi,(200/3)kr/\pi,2r^3/\pi^3\}.
@@ -59,13 +59,13 @@ At `6c8b8dd1263b8b40829e3527c3045256099aac89`, Lean 4.33.1 (`819816b2e0a3bf405af
 ## Original consecutive rows
 
 [`original_intermediate_aspect20_interlacing`](OriginalIntermediateTwoCircleInterlacing.lean)
-states strict interlacing of the original quotient rows and weak interlacing
-of the original rows for $1000\le n<10000$, $8\le k$, and $20k\le n$.
+proves strict interlacing of the original quotient rows and weak interlacing
+of the original rows in Lean 4.33.1 for $1000\le n\lt 10000$, $8\le k$, and $20k\le n$.
 The two-circle scalar and coefficient bounds give $W|f(x)|\le S/100$ for
 the original trace $f$ on one circle. The normalization cancels the original
 numerator at the principal pole. [Pointwise verification](verification-pointwise.md)
 The [boundary and root transfer](../centered/README.md)
-uses that circle for both adjacent sizes.
+uses that circle for both adjacent sizes. [Full verification record for this range](verification.md)
 
 Rebuild the original analytic dependencies, regenerate all ledger modules,
 and replay the endpoint on the common research pin.
