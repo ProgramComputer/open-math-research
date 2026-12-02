@@ -61,8 +61,8 @@ def main():
                    "SharpSmallAspectDeterminant", "IntermediateOrderedExterior", "LiteralCycleLengthStatement"}
         final = "LargeSizeStatementComparison.literal_all_cutoffs_iff_remaining_pairs"
     if args.thousand:
-        root = "ThousandAllSizes"
-        checked |= {root, "UpperFourDeterminant", "UpperSix1000Determinant"}
+        root = "ThousandFiniteCriterion"
+        checked |= {root, "ThousandAllSizes", "UpperFourDeterminant", "UpperSix1000Determinant"}
         final = "LargeSizeStatementComparison.literal_all_cutoffs_iff_remaining_below_1000"
     dirs = (HERE, FIRST_DIR, LEAN / "all-large-sizes", LEAN / "small-aspect-interlacing",
             LEAN / "early-sector", *BASE["SOURCE_DIRS"],
