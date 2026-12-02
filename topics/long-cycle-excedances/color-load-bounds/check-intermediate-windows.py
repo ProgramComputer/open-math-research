@@ -24,7 +24,8 @@ def main():
     parser.add_argument("--ordered", action="store_true", help="also check ordering and the integer seam")
     args = parser.parse_args()
     root = "IntermediateOrderedExterior" if args.ordered else ROOT
-    checked = CHECKED | {"IntermediateScaleOrder", root} if args.ordered else CHECKED
+    checked = CHECKED | {"IntermediateScaleOrder", root, "LowAspectOriginalBudget",
+                         "LowAspectIncrementBudget", "LowAspectRowBudget", "LowAspectRelativeStep"} if args.ordered else CHECKED
     final = "RepositoryQuotientAudit.original_intermediate_exterior_roots" if args.ordered else FINAL
     ordered, frozen = BASE["plan"](root, checked)
     if args.plan:

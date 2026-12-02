@@ -1,6 +1,7 @@
 import IntermediateCoefficientWeights
 import IntermediateRankSuppression
 import IntermediateRelativeStep
+import LowAspectRelativeStep
 import IntermediateFarColor
 import AdaptiveFrontWeights
 
@@ -27,8 +28,9 @@ private theorem window_one_extra {n h : ℕ} (hn : 1000 ≤ n) (hH : h ≤ ⌊(7
 
 /-- Each intermediate exterior balance contains an actual old negative root.
 The sign of the literal successor there is strict in the required direction. -/
-theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN : n < 10000)
-    (hc : 4*k ≤ n) (hK : n ≤ 20*k) (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
+theorem original_signed_window_on_both_ranges {n k h : ℕ} (hn : 1000 ≤ n) (hN : n < 10000)
+    (sector : (4*k ≤ n ∧ n ≤ 20*k) ∨ (6000 ≤ n ∧ 2*k ≤ n ∧ n ≤ 4*k))
+    (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
     let P := enumerator n k
     let Q := enumerator (n+1) k
     let u := (windowAlpha P n h/windowAlpha P n (h+1))*((h:ℝ)/((h:ℝ)+1))^n
@@ -41,13 +43,14 @@ theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN 
   let J := ⌊sqrt (n:ℝ)/2⌋₊
   let ρ := α h/α (h+1)
   let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
+  have hc : 2*k ≤ n := by omega
   have hk : 2 ≤ k := by omega
   have h21 : n ≤ 21*k := by omega
   have hhH : h ≤ H := hH
   have hJ : h+2 ≤ J := window_one_extra hn hH
   have positive (q : ℕ) (hq : 0<q) (hcen : q ≤ H+1) : 0 < α q :=
     (show 0 < 99/(100*(1+(8/3:ℝ)*((k:ℝ)*q/n))) by positivity).trans_le
-      (original_intermediate_front_alpha_lower_at_rank hn hN.le hq hc h21 hcen)
+      (original_intermediate_front_alpha_lower_at_rank_from_two hn hN.le hq hc h21 hcen)
   have hα := positive h hh (by omega)
   have hβ := positive (h+1) (by omega) (by omega)
   have hρ : 0<ρ := div_pos hα hβ
@@ -57,21 +60,33 @@ theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN 
   have budget : max ρ (1/ρ)*exp (-((n:ℝ)/((h:ℝ)+1)^2)) < 1/150 := by
     dsimp only [ρ]
     rw [one_div_div]
-    exact original_intermediate_rank_suppression hn hN.le hc h21 hh hH
+    exact original_intermediate_rank_suppression_from_two hn hN.le hc h21 hh hH
   have rel (p q : ℕ) (hp : 0<p) (hq : 0<q) (hm : p ≤ J) (hcen : q ≤ H+1) :
-      -(1/1000:ℝ) < δ p/α q ∧ δ p/α q < 46/100 :=
-    intermediate_relative_step hn hN hc hK hp hq (window_mesh hm) hcen
+      -(1/1000:ℝ) < δ p/α q ∧ δ p/α q < 67/100 := by
+    rcases sector with old|low
+    · have e := intermediate_relative_step hn hN old.1 old.2 hp hq (window_mesh hm) hcen
+      exact ⟨e.1,e.2.trans (by norm_num)⟩
+    · have e := low_aspect_relative_step low.1 hN.le low.2.1 low.2.2 hp hq (window_mesh hm) hcen
+      exact ⟨e.1,e.2.1⟩
+  have atCenter : δ h/α h < 57/100 := by
+    rcases sector with old|low
+    · have e := intermediate_relative_step (p:=h) (q:=h) hn hN old.1 old.2 hh hh
+        (window_mesh (show h ≤ J by omega)) (by omega : h ≤ H+1)
+      exact e.2.trans (by norm_num)
+    · have e := low_aspect_relative_step (p:=h) (q:=h) low.1 hN.le low.2.1 low.2.2 hh hh
+        (window_mesh (show h ≤ J by omega)) (by omega : h ≤ H+1)
+      exact e.2.2 hH hH
   have absolute (p q : ℕ) (hp : 0<p) (hq : 0<q) (hm : p ≤ J) (hcen : q ≤ H+1) :
-      |δ p/α q| ≤ 46/100 := by
+      |δ p/α q| ≤ 67/100 := by
     have e := rel p q hp hq hm hcen
     exact abs_le.mpr ⟨by linarith only [e.1],e.2.le⟩
   have nonnegative (p : ℕ) : 0 ≤ α p :=
     div_nonneg (RunColors.original_coeff_envelope n k p hk).1 (by positivity)
   have rat (p q : ℕ) (hp : 0<p) (hq : 0<q) (hm : p ≤ J) (hcen : q ≤ H+1) :
       α p/α q ≤ (128/25:ℝ)*max 1 ((q:ℝ)/p) :=
-    original_intermediate_window_ratio hn hN.le hc h21 hp hq (window_mesh hm) hcen
+    original_intermediate_window_ratio_from_two hn hN.le hc h21 hp hq (window_mesh hm) hcen
   have centers := intermediate_shift_at_centers P Q n hh bal hα hβ
-    (rel h h hh hh (by omega) (by omega)).2
+    atCenter
     (rel (h+1) (h+1) (by omega) (by omega) (by omega) (by omega)).1
   let W := frontCoefficientWeight h (17/20*u) (23/20*u)
   let S := Q-C (h:ℝ)*P
@@ -100,7 +115,7 @@ theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN 
         apply (div_le_iff₀ hpos).mpr
         nlinarith only [mul_nonneg (sub_nonneg.mpr hj1) (sub_nonneg.mpr hle)]
       rw [max_eq_right ((one_le_div hpos).mpr hle)] at q
-      exact intermediate_left_weights P Q n hh hj0 hj hα (div_nonneg (nonnegative j) hα.le)
+      exact intermediate_left_weights_wider P Q n hh hj0 hj hα (div_nonneg (nonnegative j) hα.le)
         (q.trans (mul_le_mul_of_nonneg_left r (by norm_num)))
         (absolute j h hj0 hh (by omega) (by omega))
         (front_intermediate_bare_left_weight hh hj.le hρ budget)
@@ -111,32 +126,46 @@ theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN 
     have hl : 0<l := by dsimp [l]; omega
     have hlR : (1:ℝ)≤l := by exact_mod_cast hl
     have jpos : (0:ℝ)<j := Nat.cast_pos.mpr (by omega)
-    apply intermediate_right_weights P Q n hj hu hβ bal (div_nonneg (nonnegative j) hβ.le)
+    apply intermediate_right_weights_wider P Q n hj hu hβ bal (div_nonneg (nonnegative j) hβ.le)
     · by_cases near : j ≤ J
       · have r := rat j (h+1) (by omega) (by omega) near (by omega)
         rw [max_eq_left ((div_le_one jpos).mpr (by exact_mod_cast hj.le))] at r
         change α j/α (h+1) ≤ (128/25)*((l:ℝ)+1)
         linarith only [r,hlR]
-      · have f := (original_intermediate_far_color_ratios hn hN.le hc h21 hH (by omega : J<j)).2.2.2.2.1
-        change α j/α (h+1) ≤ 3*((l:ℝ)+1) at f
-        change α j/α (h+1) ≤ (128/25)*((l:ℝ)+1)
-        linarith only [f,hlR]
+      · rcases sector with old|low
+        · have f := (original_intermediate_far_color_ratios hn hN.le old.1 h21 hH (by omega : J<j)).2.2.2.2.1
+          change α j/α (h+1) ≤ 3*((l:ℝ)+1) at f
+          change α j/α (h+1) ≤ (128/25)*((l:ℝ)+1)
+          linarith only [f,hlR]
+        · exact (original_low_aspect_intermediate_far_ratios low.1 hN.le low.2.1 low.2.2 hH
+            (by omega : J<j)).2.2.2.2.1
     · change |δ j/α (h+1)| ≤ 15*(l:ℝ)*((l:ℝ)+1)
       by_cases near : j ≤ J
       · have e := absolute j (h+1) (by omega) (by omega) near (by omega)
         nlinarith only [e,hlR,sq_nonneg (l:ℝ)]
-      · have f := (original_intermediate_far_color_ratios hn hN.le hc h21 hH (by omega : J<j)).2.2.2.2.2
-        rw [abs_div,abs_of_pos hβ]
-        exact f
+      · rw [abs_div,abs_of_pos hβ]
+        rcases sector with old|low
+        · exact (original_intermediate_far_color_ratios hn hN.le old.1 h21 hH (by omega : J<j)).2.2.2.2.2
+        · exact (original_low_aspect_intermediate_far_ratios low.1 hN.le low.2.1 low.2.2 hH
+            (by omega : J<j)).2.2.2.2.2
     · intro one
       have near : j ≤ J := by omega
       have r := rat j (h+1) (by omega) (by omega) near (by omega)
       rw [max_eq_left ((div_le_one jpos).mpr (by exact_mod_cast hj.le)),mul_one] at r
       exact ⟨r,absolute j (h+1) (by omega) (by omega) near (by omega)⟩
     · exact front_intermediate_bare_right_weight hh hj.le hρ budget
-  exact signed_root_from_intermediate_tails P Q ha hu rfl bal
+  exact signed_root_from_low_aspect_tails P Q ha hu rfl bal
     ⟨fun j hj => (left j hj).1,fun j hj => (right j hj).1⟩ centers.1 centers.2
     ⟨fun j hj => (left j hj).2,fun j hj => (right j hj).2⟩
 
+theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN : n < 10000)
+    (hc : 4*k ≤ n) (hK : n ≤ 20*k) (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
+    let P := enumerator n k
+    let Q := enumerator (n+1) k
+    let u := (windowAlpha P n h/windowAlpha P n (h+1))*((h:ℝ)/((h:ℝ)+1))^n
+    ∃ w ∈ Ioo (17/20*u) (23/20*u), P.eval (-w)=0 ∧ 0<(-1:ℝ)^(h+1)*Q.eval (-w) :=
+  original_signed_window_on_both_ranges hn hN (Or.inl ⟨hc,hK⟩) hh hH
+
+#print axioms original_signed_window_on_both_ranges
 #print axioms original_intermediate_signed_window
 end RepositoryQuotientAudit
