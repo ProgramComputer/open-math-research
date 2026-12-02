@@ -1,7 +1,7 @@
 name: Long-cycle all-size interlacing at high cutoff
 on:
   push:
-    branches: [review/long-cycle-all-sizes-high-cutoff]
+    branches: [review/long-cycle-all-sizes-high-cutoff, review/long-cycle-all-sizes-1667]
     paths:
       - '.github/workflows/long-cycle-all-sizes-high-cutoff.yml'
       - 'topics/long-cycle-excedances/**/*.lean'
@@ -47,6 +47,9 @@ jobs:
           set -euo pipefail
           ulimit -Sn 65536
           args=("$RUNNER_TEMP/all-sizes-high-cutoff")
+          if [[ "$GITHUB_REF_NAME" == review/long-cycle-all-sizes-1667 ]]; then
+            args+=(--sharp)
+          fi
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi

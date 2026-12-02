@@ -1,6 +1,6 @@
 # Formal exterior witnesses before the fractional sample
 
-Let $E_{n,k}(t)$ enumerate permutations on $n$ labels with minimum cycle length $k$, weighted by their number of strict excedances. For $1000\le n<10000$, $k\ge2$ and $20k\le n$, write $H=\lfloor7\sqrt n/20\rfloor$ and $\theta_*=(H+5/6)\pi/n$. The proposed Lean theorem chooses increasing positive numbers $w_1,\ldots,w_H$ satisfying
+Let $E_{n,k}(t)$ enumerate permutations on $n$ labels with minimum cycle length $k$, weighted by their number of strict excedances. For $1000\le n<10000$, $k\ge2$ and $20k\le n$, write $H=\lfloor7\sqrt n/20\rfloor$ and $\theta_*=(H+5/6)\pi/n$. The checked Lean theorem chooses increasing positive numbers $w_1,\ldots,w_H$ satisfying
 
 $$
 w_h<\exp(-\pi\cot\theta_*),\qquad E_{n,k}(-w_h)=0,\qquad
@@ -15,7 +15,9 @@ The far-rank and adjacent-ratio bounds supply the other hypotheses of the signed
 
 ## Reproduction
 
-The research pin is Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, with mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The combined hosted audit is pending. The driver also rechecks the finite integer-sample theorem after factoring out the ordered selection lemma.
+The research pin is Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, with mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Lean checked the composed theorem at commit `f8369c0c1fa8bf7e2f9a851ebd46b9b04e4c1fd7` using supplying project `46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554`. Reconstructing the inputs matched all 100 repository and staged hash pairs. Lean’s bundled checker replayed nine modules. All ten audited declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The raw log SHA-256 is `595d8c6352484345b43734b2716a28712cbb9d2474c8df0f2724379071f6a043`. An independent agent-assisted review checked the orientation, cutoff range, and fractional-angle cap. [Hosted audit](https://github.com/ProgramComputer/open-math-research/actions/runs/46939224113) · [Log artifact](https://github.com/ProgramComputer/open-math-research/actions/runs/46939224113/artifacts/15640242727) · [Source review](https://github.com/ProgramComputer/open-math-research/pull/389#pullrequestreview-6156449265)
+
+The driver also rechecks the finite integer-sample theorem after factoring out the ordered selection lemma.
 
 ```sh
 python3 -B topics/long-cycle-excedances/aspect-20/high-exterior/check-lean.py --plan

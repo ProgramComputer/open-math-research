@@ -1,0 +1,77 @@
+{
+  "old": {
+    "packing_masks": 320,
+    "covers": 23320,
+    "compatible_core_pairs": 5036522,
+    "distinct_role_triples": 1245184,
+    "uniform_tip_average_numerator": 8,
+    "uniform_tip_average_denominator": 8,
+    "maximum_adaptive_deficit": 1,
+    "failing_orientations": [
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        2,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        2,
+        2,
+        1
+      ]
+    ]
+  },
+  "augmented": {
+    "packing_masks": 320,
+    "covers": 23320,
+    "compatible_core_pairs": 5036522,
+    "distinct_role_triples": 1245184,
+    "uniform_tip_average_numerator": 4,
+    "uniform_tip_average_denominator": 8,
+    "maximum_adaptive_deficit": 0,
+    "failing_orientations": []
+  },
+  "completion": {
+    "vertices": 22,
+    "edges": 80,
+    "maximum_degree": 11,
+    "codegree_histogram": {
+      "2": 39,
+      "3": 8,
+      "4": 12,
+      "5": 21
+    },
+    "added_cross_edges": [
+      [
+        10,
+        15
+      ],
+      [
+        11,
+        21
+      ],
+      [
+        16,
+        20
+      ]
+    ],
+    "explicit_tip3_singleton_deficit": -2,
+    "interpretation": "bounded old-method regression; graph has a separate singleton reduction"
+  },
+  "site": [
+    127,
+    5,
+    6,
+    24,
+    24
+  ]
+}

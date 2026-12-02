@@ -48,11 +48,20 @@ def main():
     parser.add_argument("project", nargs="?", type=Path)
     parser.add_argument("--retained-imports", type=Path)
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--sharp", action="store_true",
+                        help="check the cutoff-1667 theorem and the finite criterion outside the four bands")
     args = parser.parse_args()
+    root, checked, final = ROOT, CHECKED, FINAL
+    if args.sharp:
+        root = "SharpFiniteCriterion"
+        checked = {root, "SharpAllSizes", "OriginalAllSizesHighCutoff", "ReducedFiniteCriterion",
+                   "IntermediateLiteralInterlacing", "IntermediateOriginalInterlacing",
+                   "SharpSmallAspectDeterminant", "IntermediateOrderedExterior", "LiteralCycleLengthStatement"}
+        final = "LargeSizeStatementComparison.literal_all_cutoffs_iff_remaining_pairs"
     dirs = (HERE, FIRST_DIR, LEAN / "all-large-sizes", LEAN / "small-aspect-interlacing",
             LEAN / "early-sector", *BASE["SOURCE_DIRS"],
             *(path for path in sorted(LEAN.glob("fourier-*")) if path.is_dir()))
-    ordered, frozen = BASE["plan"](ROOT, CHECKED, dirs, provided={"FirstSplitFinite"})
+    ordered, frozen = BASE["plan"](root, checked, dirs, provided={"FirstSplitFinite"})
     WIDE["apply_fourier_ports"](ordered)
     if args.plan:
         for module, (source, data) in ordered.items():
@@ -67,7 +76,7 @@ def main():
     common = runpy.run_path(str(LEAN / "common-pin/check.py"))
     BASE["start"](project, archive, common)
     first_split_objects(project, common)
-    BASE["compile_closure"](project, ordered, frozen, new=CHECKED, final=FINAL, strict=True)
+    BASE["compile_closure"](project, ordered, frozen, new=checked, final=final, strict=True)
 
 
 if __name__ == "__main__":

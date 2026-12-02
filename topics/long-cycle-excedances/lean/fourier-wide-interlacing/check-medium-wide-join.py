@@ -11,5 +11,5 @@ if __name__ == "__main__":
     WIDE["main"](
         root=root,
         checked={root, "MediumWideJoinAngle"},
-        final="RepositoryQuotientAudit.original_medium_wide_interlacing_of_exterior",
+        final="RepositoryQuotientAudit.original_wide_interlacing_of_centered_and_exterior_of_aspect20",
     )

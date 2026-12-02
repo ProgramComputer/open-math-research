@@ -1,7 +1,8 @@
 name: Long-cycle medium wide middle join
 on:
   push:
-    branches: [review/long-cycle-medium-wide-middle]
+    branches: [review/long-cycle-medium-wide-middle, review/long-cycle-intermediate-aspect20-phase]
+  workflow_dispatch:
 
 permissions:
   actions: read
