@@ -7,6 +7,9 @@ For the research checks, Lean is pinned to 4.33.1, commit `819816b2e0a3bf405af45
 ~~~sh
 lean -DwarningAsError=true -o ThreeCycleCosineFloor.olean ThreeCycleCosineFloor.lean
 lean -DwarningAsError=true -o Subdivision.olean Subdivision.lean
+lean -DwarningAsError=true -o PointedCycleExp.olean PointedCycleExp.lean
 ~~~
 
-Both commands passed on macOS arm64. The four declarations `companion_kept_square`, `weighted_cosine_floor`, `commonSubdivision_first` and `commonSubdivision_sum` print only `propext`, `Classical.choice` and `Quot.sound`. The first two give the lower bound on a perturbed companion product and a weighted cosine sum. The second file identifies the bin of each integer subcell and proves the soundness of a binwise upper bound. The complete application to the original adjacent permutation rows is pending.
+All three commands passed on macOS arm64. The four declarations `companion_kept_square`, `weighted_cosine_floor`, `commonSubdivision_first` and `commonSubdivision_sum` print only `propext`, `Classical.choice` and `Quot.sound`. The first two give the lower bound on a perturbed companion product and a weighted cosine sum. The second file identifies the bin of each integer subcell and proves the soundness of a binwise upper bound. The complete application to the original adjacent permutation rows is pending.
+
+The pointed exponential theorem `pointed_truncated_cycle_exp` expresses row size times a finite exponential-formula coefficient as a sum with one distinguished cycle. That theorem, `coeff_cyclePoint`, and `cyclePoint_pow` also printed only the three axioms listed above. The separate mathematical reviewer checked the multiplicities independently from labeled permutations and replicated both scalar minima. [Pointed series](PointedCycleExp.lean) · [Review](https://github.com/ProgramComputer/open-math-research/pull/410#pullrequestreview-6159115090)
