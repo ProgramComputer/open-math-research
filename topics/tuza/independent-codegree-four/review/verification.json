@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-02",
+  "status": "Independent computational and paper-bridge review passed",
+  "claim": "Every finite simple graph with maximum degree<=11, maximum edge triangle-codegree<=4, and independent common neighborhoods on every codegree-four edge satisfies tau<=2nu.",
+  "pruning": {
+    "component_domain": {
+      "coverage": [
+        {
+          "order": 3,
+          "generated": 1,
+          "structurally_selected": 1
+        },
+        {
+          "order": 4,
+          "generated": 3,
+          "structurally_selected": 3
+        },
+        {
+          "order": 5,
+          "generated": 11,
+          "structurally_selected": 4
+        },
+        {
+          "order": 6,
+          "generated": 38,
+          "structurally_selected": 12
+        },
+        {
+          "order": 7,
+          "generated": 163,
+          "structurally_selected": 29
+        },
+        {
+          "order": 8,
+          "generated": 884,
+          "structurally_selected": 115
+        },
+        {
+          "order": 9,
+          "generated": 5621,
+          "structurally_selected": 474
+        },
+        {
+          "order": 10,
+          "generated": 41971,
+          "structurally_selected": 2623
+        },
+        {
+          "order": 11,
+          "generated": 355823,
+          "structurally_selected": 17151
+        }
+      ],
+      "structural_candidates": 20412,
+      "ordinary_full_singleton_removals": 20321,
+      "components_after_ordinary_test": 91,
+      "additional_full_triangle_packing_removals": 3,
+      "retained_types": 88,
+      "explicit_small_component_removals": {
+        "3": 1,
+        "4": 3
+      },
+      "retained_orders": {
+        "9": 5,
+        "10": 3,
+        "11": 80
+      }
+    },
+    "pair_profiles": {
+      "root_records": 955,
+      "independent_roots": 927,
+      "pair_triangle_packings_used": false,
+      "map_counts": {
+        "2": {
+          "compatible_before_certificates": 1722,
+          "retained": 600
+        },
+        "3": {
+          "compatible_before_certificates": 360606,
+          "retained": 12958
+        },
+        "4": {
+          "compatible_before_certificates": 3505680,
+          "retained": 137750
+        }
+      }
+    },
+    "triangle_consistency": {
+      "initial_types": 88,
+      "root_records": 955,
+      "oriented_wedges": 3364,
+      "initial_glues": 151308,
+      "rounds": [
+        {
+          "maps_before": 151308,
+          "maps_after": 40239,
+          "types_after": 53
+        },
+        {
+          "maps_before": 40239,
+          "maps_after": 9250,
+          "types_after": 12
+        },
+        {
+          "maps_before": 9250,
+          "maps_after": 4232,
+          "types_after": 5
+        },
+        {
+          "maps_before": 4232,
+          "maps_after": 3192,
+          "types_after": 2
+        },
+        {
+          "maps_before": 3192,
+          "maps_after": 3192,
+          "types_after": 2
+        }
+      ],
+      "final_glues": 3192,
+      "final_types": [
+        "J?B@xzoyEo?",
+        "J?bFF`wN?{?"
+      ],
+      "regular_triangle_free_order_eleven": true
+    }
+  },
+  "models": {
+    "raw_glue_combinations": {
+      "J?B@xzoyEo?": 170496,
+      "J?bFF`wN?{?": 447488
+    },
+    "distinct_labelled_models": 36364,
+    "center_fixed_colored_graph_classes": 368,
+    "supplied_positive_classes": 368,
+    "all_generated_models_covered": true,
+    "all_supplied_classes_regenerated": true,
+    "transported_certificates_directly_checked": 36364,
+    "sector_class_counts": {
+      "J?B@xzoyEo?": 24,
+      "J?bFF`wN?{?": 344
+    },
+    "packing_cover_sizes": {
+      "(12, 24)": 207,
+      "(13, 26)": 122,
+      "(14, 28)": 20,
+      "(15, 30)": 18,
+      "(16, 32)": 1
+    },
+    "optional_invisible_edges_checked_per_model": 54,
+    "full_three_center_star_targets_per_model": 55,
+    "all_witnesses_have_nonpositive_budget": true
+  },
+  "mathematical_bridge": "The peer report checks ambient completeness of the fixed-angle models, certificate extension over invisible/outside edges, heredity and edge-count induction.",
+  "formal_verification": "None: no Lean or Rocq theorem checked; this is an agent-assisted independent review.",
+  "enumeration_limit": "Connected graph isomorphism classes through order11 rely on nauty geng. All eliminations, root/glue arithmetic, model coverage and positive witnesses are checked by separately written programs.",
+  "python": "3.13.5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "geng_binary_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642",
+  "source_sha256": {
+    "verify.py": "9e8a3e653d7246e633526704ad44c574ba8b41a8fb23af5ea802b3b10a3cb457",
+    "pruning.py": "7aff43af7ab8fd84efa58d26e7d91fecb1c30f0857447fd0b6434f428d322ebb",
+    "models.py": "56053096b435dbb08d143ffa21e3e54980210a230b519916b45eebac216ce978",
+    "singleton.cpp": "e9bb44fcdee48f95154a1acf2f51ecd7cdd1b2f2770681058ccd0709119906a3",
+    "profiles.cpp": "b6fed70919de99002cd5969fdbdb87816dba66074c8338c869d71b6bba21a249",
+    "maps.cpp": "6fbe1b6ffbb807a3733a4367753c53ee79e81ac992291a67fab9f5b2d1eea3f2",
+    "pruning-data.json": "4ee372fe654fd86c97850fd6191935e3487c87c62d260204cdcb4fe5ee8f2748",
+    "certificates.json": "9de68ccbd7e43a052146d84991ecaba6561b192c51704b80d76834d55b6daa5b"
+  },
+  "elapsed_seconds": 122.673
+}

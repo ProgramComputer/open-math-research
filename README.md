@@ -18,6 +18,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Effective high-cap sectors for balanced arrays](topics/balanced-arrays/effective-sectors/README.md) | Every height when $4d\ge n$ and $10r\ge9d$, plus near-full caps at explicit square-root dimension $`d^2\ge16384n\log(n+1)`$ | ⬜ None |
 | [Simple negative zeros for four balanced columns with row cap two](topics/balanced-arrays/four-columns/README.md) | Proof for every row count | ⬜ None |
 | [Ribbon Schur positivity for balanced arrays](topics/balanced-arrays/koszul-ribbons/README.md) | Partial theorem giving strong Koszulness and positivity for every ribbon specialization | ⬜ None |
+| [Tuza’s inequality for independent common neighbors at codegree four](topics/tuza/independent-codegree-four/README.md) | Partial theorem for maximum degree eleven and at most four triangles per edge, including every $K_4$-free graph in this range | ⬜ None |
 | [An effective sparse-rank bound for balanced arrays](topics/balanced-arrays/sparse-rank-curvature/README.md) | Partial theorem giving all simple negative zeros under a factor-four criterion with effective rank $r-\sqrt{r\log r}/8$ | ⬜ None |
 | [Fixed balanced-array minors and positivity through 18 cells](topics/balanced-arrays/fixed-shapes/README.md) | Exact decision for each skew shape and universal binomial-basis positivity through 18 cells at unit weights | ⬜ None |
 | [Simple negative zeros for balanced arrays in growing dimensions](topics/balanced-arrays/dense-regime/README.md) | All roots for $d\ge Cn/\log n$ at large $n$ and in a rank-dependent range, plus all 508,000 simple negative roots in one million-row instance | ⬜ None |
@@ -27,7 +28,6 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Real-rootedness and strict consecutive interlacing at every row count for $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Ordinary descents of permutations with long cycles](topics/long-cycle-descents/README.md) | Repository partial theorem for single cycles and large-cutoff cycle-type mixtures | ⬜ None |
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
-| [Structure of codegree-four edges in Tuza’s conjecture](topics/tuza/README.md) | At maximum degree eleven and triangle codegree four, a minimal counterexample is five-clique-free and the four common neighbors of any edge in four triangles induce a matching | ⬜ None |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
 
@@ -36,6 +36,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 ## Partial work
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
+- Earlier [structural reductions for Tuza’s conjecture](topics/tuza/README.md) show the four common neighbors induce a matching in any minimal counterexample under the same two degree bounds.
 - The [uniform outer-rank theorem for ordered partitions](topics/ordered-large-blocks/outer-ranks/README.md) gives one eventual cutoff across every threshold for any fixed number of outer ranks.
 - The [growing outer-rank theorems for ordered partitions](topics/ordered-large-blocks/growing-outer-ranks/README.md) give strict consecutive order in the theta and moving-pole regimes.
 - The [first degree increase for ordered partitions](topics/ordered-large-blocks/first-degree-increase/README.md) completes the consecutive comparisons with a linear old row at every threshold.
