@@ -180,7 +180,7 @@ theorem original_low_aspect_intermediate_far_ratios {n k h j : ℕ}
       _ = ((k:ℝ)/n)*p := by dsimp [a]; ring
       _ ≤ (1/2:ℝ)*p := mul_le_mul_of_nonneg_right hkq (Nat.cast_nonneg p)
       _ = _ := by dsimp only [p]; push_cast; ring
-  have hDc : D ≤ 79*((7/2:ℝ)*((l:ℝ)+1)) := by
+  have hDc : D ≤ 99*((7/2:ℝ)*((l:ℝ)+1)) := by
     dsimp only [D]
     linarith only [hal,hrel,hlR]
   have hinv : 1/α n p ≤ (7/2)*((l:ℝ)+1) := by
