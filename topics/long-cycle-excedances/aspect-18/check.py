@@ -16,7 +16,7 @@ LEDGER = "Aspect18AllHeights"
 UPDATED = {
     "IntermediateAspect18Contour", "Aspect18MinorArithmetic", "Aspect18OriginalMinorSums",
     "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
-    "FourierParametricMargin", "FourierContourReadout", "FourierPairedRows",
+    "FourierMinorSum", "FourierParametricMargin", "FourierContourReadout", "FourierPairedRows",
     "RepositoryFourierPairedRows", "RepositoryWidePhaseTransfer", "RepositoryMediumWideRootTransfer",
     "OriginalWideScaledTraceBoundary", "IntermediateScaledTrace", "OriginalIntermediateTwoCircleTrace",
     "RationalAmplitudeArithmetic", "RationalAmplitudeScalar", "RationalAmplitudeScalarRead",

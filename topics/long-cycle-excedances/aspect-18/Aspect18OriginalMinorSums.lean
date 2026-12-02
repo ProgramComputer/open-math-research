@@ -88,7 +88,7 @@ theorem original_intermediate_aspect18_minor_caps {n k : ℕ}
       linarith [Nat.cast_nonneg (α:=ℝ) i]
     rw [hw]
     exact neighbor_pole_displacement pi_pos hr hm' hr2
-  exact normalized_minor_residue_sums hr.le (div_pos pi_pos hr).le (s/r:ℝ) w
+  exact normalized_minor_residue_sums_at (n := n) hr.le (div_pos pi_pos hr).le (s/r:ℝ) w
     (fun i => T (w i)) (T p) I (fun i _ => principal_radius_le_minor s i)
     (fun i _ => hr.trans_le (principal_radius_le_minor s i)) hc hplain hweighted
 
