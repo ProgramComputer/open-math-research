@@ -56,7 +56,7 @@ theorem actualIntermediateTwoCircleBudget {n k : ℕ} {s : ℝ}
     (hs : 0 ≤ s) (hphase : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2) :
     TwoCircleBudget n k s (numeratorRadius s)
       (radialAmplitudeCost k (fun j => ‖numeratorLogSeries s j‖)) :=
-  (AllHeights.budget checkedFrequencies).actual hk hnlo hnhi haspect hs hphase
+  HeightBudget.actual (AllHeights.budget checkedFrequencies) hk hnlo hnhi haspect hs hphase
 
 #print axioms actualIntermediateTwoCircleBudget
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude
