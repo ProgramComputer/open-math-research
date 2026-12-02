@@ -5,7 +5,7 @@ from pathlib import Path
 import runpy
 
 HERE = Path(__file__).resolve().parent
-LEAN = HERE.parent / "lean"
+LEAN = HERE.parent
 BASE = runpy.run_path(str(LEAN / "angular-interlacing/check.py"))
 ROOT = "AdaptiveFrontWeights"
 CHECKED = {ROOT, "AdaptiveFrontBounds"}
