@@ -4,6 +4,10 @@
 
 For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)
 
+## A graph class satisfying Tuza’s inequality
+
+The factor-two inequality holds for graphs of maximum degree at most eleven and book number at most four when the four common neighbors of each edge in four triangles are pairwise nonadjacent. This includes the $K_4$-free graphs under these two bounds. The proof leaves two possible links at a nonisolated vertex of an irreducible graph, then rules out both by marking three centers. A separate checker reconstructed 36,364 labelled configurations and verified the transported packings and covers. [Theorem, proof and replay](independent-codegree-four/README.md) · [Independent review](independent-codegree-four/review/README.md)
+
 ## Reviewed reductions
 
 In an edge-minimal counterexample with maximum degree at most eleven and at most four triangles per edge, **the four common neighbors of any edge in four triangles induce a matching**. They can span zero, one, or two disjoint edges. The graph is also **$K_5$-free**.

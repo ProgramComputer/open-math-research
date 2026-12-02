@@ -94,9 +94,9 @@ private theorem intermediate_color_transform_loss {n p k : ℕ} (hn : 0 < n)
 
 /-- Uniform lower bound for actual exterior coefficients down to size 1000.
 The rank condition comes from p ≤ floor(7 sqrt(n)/20)+1. -/
-theorem original_intermediate_front_alpha_lower {n p k : ℕ}
+theorem original_intermediate_front_alpha_lower_from_two {n p k : ℕ}
     (hn : 1000 ≤ n) (hN : n ≤ 10000) (hp : 0 < p)
-    (hlo : 4*k ≤ n) (hhi : n ≤ 21*k) (hrank : 400*(p-1)^2 ≤ 49*n) :
+    (hlo : 2*k ≤ n) (hhi : n ≤ 21*k) (hrank : 400*(p-1)^2 ≤ 49*n) :
     let a : ℝ := (k:ℝ)*p/n
     99/(100*(1+(8/3:ℝ)*a)) ≤ (enumerator n k).coeff p/(p:ℝ)^n := by
   let a : ℝ := (k:ℝ)*p/n
@@ -126,11 +126,12 @@ theorem original_intermediate_front_alpha_lower {n p k : ℕ}
   have hd : 0 < d := by dsimp [d]; linarith
   have hble : b ≤ p := by
     apply Nat.ceil_le.mpr
-    have hk' : 4*(k:ℝ) ≤ n := by exact_mod_cast hlo
+    have hk' : 2*(k:ℝ) ≤ n := by exact_mod_cast hlo
     have hh := mul_le_mul_of_nonneg_right hk' (show (0:ℝ) ≤ p by positivity)
     change (4/3:ℝ)*((k:ℝ)*p/n) ≤ (p:ℝ)
     rw [←mul_div_assoc]
-    exact (div_le_iff₀ hnpos).mpr (by nlinarith only [hh])
+    have hkp : 0 ≤ (k:ℝ)*(p:ℝ) := by positivity
+    exact (div_le_iff₀ hnpos).mpr (by nlinarith only [hh,hkp])
   have hmean (j : ℕ) (hbj : b ≤ j) (_ : j ≤ p) :
       (k:ℝ) ≤ 3*(n:ℝ)*((j:ℝ)/p)/4 := by
     have hj : (b:ℝ) ≤ j := by exact_mod_cast hbj
@@ -198,13 +199,13 @@ theorem original_intermediate_front_alpha_lower {n p k : ℕ}
     nlinarith only [h]
 
 /-- The same bound in the floor-rank form used at the exterior join. -/
-theorem original_intermediate_front_alpha_lower_at_rank {n p k : ℕ}
+theorem original_intermediate_front_alpha_lower_at_rank_from_two {n p k : ℕ}
     (hn : 1000 ≤ n) (hN : n ≤ 10000) (hp : 0 < p)
-    (hlo : 4*k ≤ n) (hhi : n ≤ 21*k)
+    (hlo : 2*k ≤ n) (hhi : n ≤ 21*k)
     (hrank : p ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊+1) :
     let a : ℝ := (k:ℝ)*p/n
     99/(100*(1+(8/3:ℝ)*a)) ≤ (enumerator n k).coeff p/(p:ℝ)^n := by
-  apply original_intermediate_front_alpha_lower hn hN hp hlo hhi
+  apply original_intermediate_front_alpha_lower_from_two hn hN hp hlo hhi
   have hc : ((p-1:ℕ):ℝ) ≤ (⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊:ℕ) := by
     exact_mod_cast (show p-1 ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊ by omega)
   have hf : ((⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊:ℕ):ℝ) ≤ (7/20:ℝ)*sqrt (n:ℝ) :=
@@ -213,6 +214,25 @@ theorem original_intermediate_front_alpha_lower_at_rank {n p k : ℕ}
   have hz := sq_sqrt (show (0:ℝ) ≤ n by positivity)
   exact_mod_cast (show (400:ℝ)*((p-1:ℕ):ℝ)^2 ≤ 49*(n:ℝ) by nlinarith only [hs,hz])
 
+/-- The original bounded-aspect interface. -/
+theorem original_intermediate_front_alpha_lower {n p k : ℕ}
+    (hn : 1000 ≤ n) (hN : n ≤ 10000) (hp : 0 < p)
+    (hlo : 4*k ≤ n) (hhi : n ≤ 21*k) (hrank : 400*(p-1)^2 ≤ 49*n) :
+    let a : ℝ := (k:ℝ)*p/n
+    99/(100*(1+(8/3:ℝ)*a)) ≤ (enumerator n k).coeff p/(p:ℝ)^n :=
+  original_intermediate_front_alpha_lower_from_two hn hN hp (by omega) hhi hrank
+
+/-- The original bounded-aspect floor-rank interface. -/
+theorem original_intermediate_front_alpha_lower_at_rank {n p k : ℕ}
+    (hn : 1000 ≤ n) (hN : n ≤ 10000) (hp : 0 < p)
+    (hlo : 4*k ≤ n) (hhi : n ≤ 21*k)
+    (hrank : p ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊+1) :
+    let a : ℝ := (k:ℝ)*p/n
+    99/(100*(1+(8/3:ℝ)*a)) ≤ (enumerator n k).coeff p/(p:ℝ)^n :=
+  original_intermediate_front_alpha_lower_at_rank_from_two hn hN hp (by omega) hhi hrank
+
+#print axioms original_intermediate_front_alpha_lower_from_two
+#print axioms original_intermediate_front_alpha_lower_at_rank_from_two
 #print axioms original_intermediate_front_alpha_lower
 #print axioms original_intermediate_front_alpha_lower_at_rank
 end RepositoryQuotientAudit

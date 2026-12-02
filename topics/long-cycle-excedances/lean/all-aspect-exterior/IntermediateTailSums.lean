@@ -71,7 +71,7 @@ private theorem window_norm_of_linear_bounds (P : ℝ[X]) {h : ℕ} {L U a : ℝ
 
 private theorem window_norm_of_quadratic_bounds (P : ℝ[X]) {h : ℕ} {L U a : ℝ} (ha : 0 < a)
     (bounds : windowTailBounds P h L U a 13 13 24 2) :
-    frontCoefficientNorm (withoutWindowPair P h) h L U < (19/50)*a := by
+    frontCoefficientNorm (withoutWindowPair P h) h L U < (1/4)*a := by
   have hg {l : ℕ} (hl : 0 < l) : a*windowTail 13 24 2 l ≤ (a*(13/18))*(18/125)^l := by
     simpa only [mul_assoc] using mul_le_mul_of_nonneg_left (window_quadratic_geometric hl) ha.le
   have e := front_norm_of_two_geometric_tails (withoutWindowPair P h) (h:=h) (L:=L) (U:=U)
@@ -87,6 +87,16 @@ private theorem window_norm_of_quadratic_bounds (P : ℝ[X]) {h : ℕ} {L U a : 
       exact (bounds.2 j hj).trans (hg (by omega)))
   exact e.trans_lt (by linarith only [ha])
 
+theorem signed_root_from_low_aspect_tails (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
+    (ha : 0 < a) (hu : 0 < u) (hc : P.coeff h=a) (hb : u*P.coeff (h+1)=a)
+    (ho : windowTailBounds P h (17/20*u) (23/20*u) a 11 6 6 1)
+    (hs₀ : (Q-C (h:ℝ)*P).coeff h ≤ (57/100)*a)
+    (hs₁ : (999/1000)*a ≤ u*(Q-C (h:ℝ)*P).coeff (h+1))
+    (hs : windowTailBounds (Q-C (h:ℝ)*P) h (17/20*u) (23/20*u) a 13 13 24 2) :
+    ∃ w ∈ Ioo (17/20*u) (23/20*u), P.eval (-w) = 0 ∧ 0 < (-1:ℝ)^(h+1)*Q.eval (-w) :=
+  signed_root_in_window_of_margin P Q ha hu hc hb
+    (window_norm_of_linear_bounds P ha ho) hs₀ hs₁ (window_norm_of_quadratic_bounds _ ha hs) (by norm_num)
+
 theorem signed_root_from_intermediate_tails (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
     (ha : 0 < a) (hu : 0 < u) (hc : P.coeff h=a) (hb : u*P.coeff (h+1)=a)
     (ho : windowTailBounds P h (17/20*u) (23/20*u) a 11 6 6 1)
@@ -94,8 +104,9 @@ theorem signed_root_from_intermediate_tails (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
     (hs₁ : (999/1000)*a ≤ u*(Q-C (h:ℝ)*P).coeff (h+1))
     (hs : windowTailBounds (Q-C (h:ℝ)*P) h (17/20*u) (23/20*u) a 13 13 24 2) :
     ∃ w ∈ Ioo (17/20*u) (23/20*u), P.eval (-w) = 0 ∧ 0 < (-1:ℝ)^(h+1)*Q.eval (-w) :=
-  signed_root_in_intermediate_window P Q ha hu hc hb
-    (window_norm_of_linear_bounds P ha ho) hs₀ hs₁ (window_norm_of_quadratic_bounds _ ha hs)
+  signed_root_in_window_of_margin P Q ha hu hc hb
+    (window_norm_of_linear_bounds P ha ho) hs₀ hs₁ (window_norm_of_quadratic_bounds _ ha hs) (by norm_num)
 
+#print axioms signed_root_from_low_aspect_tails
 #print axioms signed_root_from_intermediate_tails
 end OpenMathResearch.LongCycleExcedances

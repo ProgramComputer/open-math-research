@@ -9,8 +9,8 @@ open Finset Real CycleProbability
 open private cutoff_mass_rounding cutoff_star_rounding from CutoffSingleSlabs
 open private cast_regularBinWeightRat from CoarseBinHeads
 
-theorem small_aspect_single_of_spec {lower n k : ℕ} (hl : lower = 2 ∨ lower = 3)
-    {d : ℕ → ℝ} (hd : Spec k d) (hn : 10000 ≤ n) (hlo : lower*k ≤ n)
+theorem small_aspect_single_of_spec_of_slab_size {lower n k : ℕ} (hl : lower = 2 ∨ lower = 3)
+    {d : ℕ → ℝ} (hd : Spec k d) (hsize : 10000 ≤ linearSlabX 0*k) (hlo : lower*k ≤ n)
     (hhi : n ≤ linearSlabX 0*k) {θ : ℝ} (hS : 0 < sin θ)
     (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) :
     singleCutoffPrimitiveCost k n d θ A ≤ (smallAspectSingle lower : ℝ) := by
@@ -33,7 +33,7 @@ theorem small_aspect_single_of_spec {lower n k : ℕ} (hl : lower = 2 ∨ lower 
   have hv (a : ℤ) := cutoff_star_rounding A a hi.1 hi.2
   rw [hO] at hm
   simp_rw [hI] at hv
-  obtain ⟨hk,hA⟩ := linearSlabInputs 0 hn hhi hS hU
+  obtain ⟨hk,hA⟩ := linearSlabInputs 0 hsize le_rfl hS (cutoff_virtual_angle 0 hhi hU)
   have h := single_cutoff_primitive_lattice_from_two hd (by decide : 193 ≤ linearSlabK 0) hk
     (by omega : 2 ≤ lower) hlo (by norm_num [linearSlabX] : 0 < (linearSlabX 0:ℝ))
     (by exact_mod_cast hhi) (by norm_num : (0:ℝ) ≤ 6/5) hS hU
@@ -44,6 +44,13 @@ theorem small_aspect_single_of_spec {lower n k : ℕ} (hl : lower = 2 ∨ lower 
   push_cast
   rw [cast_regularBinWeightRat]
   exact h
+
+theorem small_aspect_single_of_spec {lower n k : ℕ} (hl : lower = 2 ∨ lower = 3)
+    {d : ℕ → ℝ} (hd : Spec k d) (hn : 10000 ≤ n) (hlo : lower*k ≤ n)
+    (hhi : n ≤ linearSlabX 0*k) {θ : ℝ} (hS : 0 < sin θ)
+    (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) :
+    singleCutoffPrimitiveCost k n d θ A ≤ (smallAspectSingle lower : ℝ) :=
+  small_aspect_single_of_spec_of_slab_size hl hd (hn.trans hhi) hlo hhi hS hU A
 
 theorem small_aspect_multiple_head_le (lower upper : ℕ) (q : ℕ → ℕ)
     (hq : q 0 = linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,

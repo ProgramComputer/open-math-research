@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "status": "all positive witnesses passed read-only replay",
+  "canonical_side_graphs": 123,
+  "checked_model_representatives": 368,
+  "angle_family_counts": {
+    "0": 24,
+    "1": 344
+  },
+  "packing_cover_histogram": {
+    "12,24": 207,
+    "13,26": 122,
+    "14,28": 20,
+    "15,30": 18,
+    "16,32": 1
+  },
+  "deficit_histogram": {
+    "0": 368
+  },
+  "fully_marked_center_edges_per_model": 30,
+  "hidden_edges_added_per_model": 54,
+  "chosen_angle_orbits_checked_by_rooted_isomorphism": true,
+  "coverage_scope": "This checker validates all bundled positive witnesses. A separate producer proves coverage of all fixed-angle compatible model orbits.",
+  "formal_verification": "None: no Lean or Rocq proof checked",
+  "sha256": {
+    "check.py": "12eb8ce66fb3d0792458f9d9b482a06f56f99e8a765c64554bbc6f70c621f817",
+    "model-sides.json": "eef5b34f7cb178d93b67a28e80b389dd2a1403c391657e6479c92bd857b05d00",
+    "positive-witnesses.json": "c5c656732da066d861da2fb3143776c00f5ee3874a50fd4716e4a611e07ae6f5"
+  },
+  "elapsed_seconds": 0.252
+}

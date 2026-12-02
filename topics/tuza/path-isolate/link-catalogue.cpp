@@ -32,8 +32,8 @@ struct Graph {
     if (record.empty())
       throw std::invalid_argument("empty graph6 record");
     int order = static_cast<unsigned char>(record[0]) - 63;
-    if (order < 5 || order > max_order)
-      throw std::invalid_argument("expected graph order between 5 and 11");
+    if (order < 3 || order > max_order)
+      throw std::invalid_argument("expected graph order between 3 and 11");
     int edge_bits = order * (order - 1) / 2;
     if (record.size() != 1 + static_cast<std::size_t>((edge_bits + 5) / 6))
       throw std::invalid_argument("wrong short graph6 record length");
@@ -53,7 +53,8 @@ struct Graph {
     for (int a = 0; a < order; ++a) {
       int degree = std::popcount(graph.neighbors[a]);
       if (degree < 2 || degree > 4)
-        throw std::invalid_argument("expected minimum degree 2 and maximum degree 4");
+        throw std::invalid_argument(
+            "expected minimum degree 2 and maximum degree 4");
     }
     VertexMask reached = 1;
     while (true) {
@@ -135,7 +136,8 @@ public:
     int a = std::countr_zero(available);
     VertexMask rest = available & (available - 1);
     answer = maximum(rest); // a is unmatched.
-    for (VertexMask choices = graph_.neighbors[a] & rest; choices; choices &= choices - 1) {
+    for (VertexMask choices = graph_.neighbors[a] & rest; choices;
+         choices &= choices - 1) {
       VertexMask b = choices & -choices;
       answer = std::max(answer, 1 + maximum(rest ^ b));
     }
@@ -181,7 +183,8 @@ bool full_component_reduction(const Graph &graph, int packed_link_triangles) {
 }
 
 bool augmented_full_component_reduction(const Graph &original) {
-  const auto edges = original.edges(); // At most 22 for a subquartic 11-vertex graph.
+  const auto edges =
+      original.edges(); // At most 22 for a subquartic 11-vertex graph.
   std::array<std::array<int, max_order>, max_order> edge_index{};
   for (auto &row : edge_index)
     row.fill(-1);
@@ -193,7 +196,8 @@ bool augmented_full_component_reduction(const Graph &original) {
   for (int a = 0; a < original.order; ++a)
     for (int b = a + 1; b < original.order; ++b)
       for (int c = b + 1; c < original.order; ++c)
-        if (edge_index[a][b] >= 0 && edge_index[a][c] >= 0 && edge_index[b][c] >= 0)
+        if (edge_index[a][b] >= 0 && edge_index[a][c] >= 0 &&
+            edge_index[b][c] >= 0)
           triangles.push_back((EdgeMask{1} << edge_index[a][b]) |
                               (EdgeMask{1} << edge_index[a][c]) |
                               (EdgeMask{1} << edge_index[b][c]));
@@ -230,7 +234,10 @@ struct Counts {
 };
 } // namespace
 
-int main() {
+int main(int argc, char **argv) {
+  const bool independent = argc == 2 && std::string(argv[1]) == "--independent";
+  if (argc != 1 && !independent)
+    return 1;
   std::array<Counts, max_order + 1> counts{};
   std::string record;
   std::uint64_t line = 0;
@@ -244,9 +251,26 @@ int main() {
       Graph graph = Graph::from_graph6(record);
       Counts &count = counts[graph.order];
       ++count.input;
-      int roots = graph.path_isolate_roots();
-      if (roots == 0)
-        continue;
+      int roots = 0;
+      if (independent) {
+        bool valid = true;
+        for (int v = 0; v < graph.order; ++v) {
+          auto common = graph.neighbors[v];
+          if (std::popcount(common) == 4) {
+            ++roots;
+            if (graph.induced_edges(common))
+              valid = false;
+          }
+        }
+        if (!valid)
+          continue;
+      } else {
+        if (graph.order < 5)
+          throw std::invalid_argument("path root requires order at least five");
+        roots = graph.path_isolate_roots();
+        if (!roots)
+          continue;
+      }
       ++count.relevant;
       if (!graph.admissible_cone())
         continue;
@@ -266,16 +290,18 @@ int main() {
     if (std::cin.bad())
       throw std::runtime_error("input read failed");
   } catch (const std::exception &error) {
-    std::cerr << "link-catalogue: line " << line << ": " << error.what() << '\n';
+    std::cerr << "link-catalogue: line " << line << ": " << error.what()
+              << '\n';
     return 1;
   }
-  std::cerr << "order input relevant cone ordinary augmented retained rooted-sides\n";
-  for (int n = 5; n <= max_order; ++n) {
+  std::cerr
+      << "order input relevant cone ordinary augmented retained rooted-sides\n";
+  for (int n = independent ? 3 : 5; n <= max_order; ++n) {
     const auto &c = counts[n];
     if (c.input)
-      std::cerr << n << ' ' << c.input << ' ' << c.relevant << ' ' << c.cone << ' '
-                << c.ordinary << ' ' << c.augmented << ' ' << c.retained << ' '
-                << c.rooted_sides << '\n';
+      std::cerr << n << ' ' << c.input << ' ' << c.relevant << ' ' << c.cone
+                << ' ' << c.ordinary << ' ' << c.augmented << ' ' << c.retained
+                << ' ' << c.rooted_sides << '\n';
   }
   return 0;
 }
