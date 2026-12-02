@@ -36,8 +36,31 @@ def WideMinorBounds (n k : ℕ) (s : ℝ) : Prop :=
     ‖∑ i ∈ I, u i‖ ≤ 1/12 ∧ ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ (π/r)/4
 
 
-theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s : ℝ} (hs : 0 ≤ s)
-    (hx : 48 ≤ (n:ℝ)/k) (hb : WideBoundaryBounds n k s) (hminor : WideMinorBounds n k s) :
+/-- The two original normalized boundary terms on a specified circle. -/
+def OriginalFourierBoundaryPair (n k : ℕ) (s R : ℝ) : Prop :=
+  let p := fourierRowPole s 0
+  let r := ‖p‖
+  let T := contourNumerator k s
+  let F := normalizedFourierIntegral (originalFourierTrace k s R)
+  let W := r/(2*‖T p‖)*(r/R)^n
+  W*‖F n‖ < 1/25 ∧
+    W*‖((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(s/r:ℝ)*F n‖ < (π/r)/25
+
+/-- The original centered pair from the two boundary estimates and the
+actual minor sums on any regular circle enclosing the principal pole. -/
+theorem centered_rows_at_original_fourier_contour {n k : ℕ} (hk : 2 ≤ k) {s R : ℝ} (hs : 0 ≤ s)
+    (hR : 0 < R) (hpr : ‖fourierRowPole s 0‖ < R)
+    (hregular : ∀ l : ℤ, ‖fourierRowPole s l‖ ≠ R)
+    (hboundary : OriginalFourierBoundaryPair n k s R)
+    (hminor : ∀ I : Finset ℕ,
+      let p := fourierRowPole s 0
+      let r := ‖p‖
+      let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
+      let T := contourNumerator k s
+      let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
+      (∀ i ∈ I, ‖w i‖ ≤ R) →
+        ‖∑ i ∈ I, u i‖ ≤ 1/12 ∧
+          ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ (π/r)/4) :
     let p := fourierRowPole s 0
     let r := ‖p‖
     let S := π/r
@@ -47,12 +70,10 @@ theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s
     let a := T p/(U:ℂ)*((r:ℂ)/p)^(n+1)
     let Y := fun q : ℕ => r^(q+1)/(2*U) *
       ((enumerator q k).eval (-Real.exp (-s))/((1+Real.exp (-s))^(q+1)*q.factorial))
-    1 ≤ (n:ℝ)*S^2 →
     |Y n-a.re| < 37/300 ∧ |Y (n+1)-C*Y n-S*a.im| < (29/100)*S ∧
       ((enumerator n k).eval (-Real.exp (-s))=0 →
         99/100 < |a.im| ∧ 0<(enumerator (n+1) k).eval (-Real.exp (-s))*a.im) := by
-  intro p r S C T U a Y hmid
-  have hp : p=(s:ℂ)+(π:ℂ)*Complex.I := by simp [p,fourierRowPole]
+  intro p r S C T U a Y
   have him : p.im=π := by simp [p,fourierRowPole]
   have hr : 0<r := Real.pi_pos.trans_le (him ▸ (le_abs_self p.im).trans (Complex.abs_im_le_norm p))
   have hU : 0<U := by
@@ -63,10 +84,7 @@ theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s
     dsimp only [T,contourNumerator]
     rw [seriesValue_original_coherentTilt (by omega : 2 ≤ k),seriesValue_original_coherentTilt (by omega : 2 ≤ k),←Complex.exp_conj]
     simp only [map_sum,map_mul,map_pow,Complex.conj_ofReal]
-  dsimp only [WideBoundaryBounds] at hb
-  rw [←hp] at hb
-  obtain ⟨shift,hshift,R,hR,hR2,hgap,hF,hG⟩ := hb hmid
-  obtain ⟨hpr,hcap,hregular⟩ := selected_radius_geometry (by omega) hx hr hR (fourierRowPole s) hshift hR2 hgap
+  obtain ⟨hF,hG⟩ := hboundary
   obtain ⟨P,hP⟩ := finite_poles_in_circle s R
   let I := Finset.range (enclosedPositiveCount s R-1)
   have henc (i : ℕ) (hi : i ∈ I) : ‖fourierRowPole s ((i+1:ℕ):ℤ)‖ ≤ R := by
@@ -75,7 +93,7 @@ theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s
     change i ∈ Finset.range (enclosedPositiveCount s R-1) at hi
     have := Finset.mem_range.mp hi
     omega
-  obtain ⟨hv,hv'⟩ := hminor hR.le I hcap hmid henc
+  obtain ⟨hv,hv'⟩ := hminor I henc
   let old := (contourCoeff n k s).re
   let next := (contourCoeff (n+1) k s).re
   let F := normalizedFourierIntegral (originalFourierTrace k s R)
@@ -107,6 +125,32 @@ theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s
   rw [he'] at hn
   exact pos_of_mul_pos_right hn hw.le
 
+theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s : ℝ} (hs : 0 ≤ s)
+    (hx : 48 ≤ (n:ℝ)/k) (hb : WideBoundaryBounds n k s) (hminor : WideMinorBounds n k s) :
+    let p := fourierRowPole s 0
+    let r := ‖p‖
+    let S := π/r
+    let C := s/r
+    let T := contourNumerator k s
+    let U := ‖T p‖
+    let a := T p/(U:ℂ)*((r:ℂ)/p)^(n+1)
+    let Y := fun q : ℕ => r^(q+1)/(2*U) *
+      ((enumerator q k).eval (-Real.exp (-s))/((1+Real.exp (-s))^(q+1)*q.factorial))
+    1 ≤ (n:ℝ)*S^2 →
+    |Y n-a.re| < 37/300 ∧ |Y (n+1)-C*Y n-S*a.im| < (29/100)*S ∧
+      ((enumerator n k).eval (-Real.exp (-s))=0 →
+        99/100 < |a.im| ∧ 0<(enumerator (n+1) k).eval (-Real.exp (-s))*a.im) := by
+  intro p r S C T U a Y hmid
+  have hp : p=(s:ℂ)+(π:ℂ)*Complex.I := by simp [p,fourierRowPole]
+  have hr : 0 < r := pi_pos.trans_le (pi_le_row_pole_norm s 0)
+  dsimp only [WideBoundaryBounds] at hb
+  rw [←hp] at hb
+  obtain ⟨shift,hshift,R,hR,hR2,hgap,hF,hG⟩ := hb hmid
+  obtain ⟨hpr,hcap,hregular⟩ :=
+    selected_radius_geometry (by omega) hx hr hR (fourierRowPole s) hshift hR2 hgap
+  exact centered_rows_at_original_fourier_contour hk hs hR hpr hregular ⟨hF,hG⟩
+    (fun I henc => hminor hR.le I hcap hmid henc)
+
 theorem original_wide_centered_rows {n k : ℕ} (hk : 100 ≤ k) {s : ℝ} (hs : 0 ≤ s)
     (hx : 48 ≤ (n:ℝ)/k) :
     let p := fourierRowPole s 0
@@ -133,6 +177,7 @@ theorem original_wide_centered_rows {n k : ℕ} (hk : 100 ≤ k) {s : ℝ} (hs :
     exact hm
   · exact fun hR I => original_fourier_minor_sums hk hs hR I
 
+#print axioms centered_rows_at_original_fourier_contour
 #print axioms centered_rows_from_original_fourier_bounds
 #print axioms original_wide_centered_rows
 end RepositoryQuotientAudit
