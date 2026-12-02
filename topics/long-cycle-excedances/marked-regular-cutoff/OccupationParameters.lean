@@ -9,7 +9,7 @@ open Real Finset CycleProbability OccupationCertificate
 /-- Every quantity passed from the slab arithmetic to the analytic proof is
 bounded by the actual parameters of the permutation rows. -/
 theorem occupation_slab_load (s : Slab) (hs : s.geometry) {n k : ℕ} {θ : ℝ}
-    (hK : s.minCutoff ≤ k) (hK' : s.minAngle ≠ 0 → k ≤ s.maxCutoff)
+    (hK : s.minCutoff ≤ k) (hK' : s.maxCutoff=0 ∨ k ≤ s.maxCutoff)
     (hl : (s.lower:ℝ)*(k:ℝ) ≤ n) (hx : (n:ℝ) ≤ (s.upper:ℝ)*k)
     (hz : 0 < sin θ) (hu : (6/5:ℝ) ≤ (n:ℝ)*sin θ^2)
     (ha : (s.minAngle:ℝ) ≤ (k:ℝ)*sin θ) :
@@ -26,7 +26,10 @@ theorem occupation_slab_load (s : Slab) (hs : s.geometry) {n k : ℕ} {θ : ℝ}
     · simp only [if_neg h₀,Rat.cast_max,Rat.cast_div,Rat.cast_ofNat,Rat.cast_mul,Rat.cast_pow,
         Rat.cast_natCast,max_le_iff]
       refine ⟨hu,?_⟩
-      have hm : (k:ℝ) ≤ s.maxCutoff := by exact_mod_cast hK' h₀
+      rcases hK' with hm₀ | hm₁
+      · rw [hm₀,Nat.cast_zero,div_zero]
+        exact mul_nonneg (Nat.cast_nonneg _) (sq_nonneg _)
+      have hm : (k:ℝ) ≤ s.maxCutoff := by exact_mod_cast hm₁
       apply (div_le_iff₀ (hk₀.trans_le hm)).mpr
       calc
         _ ≤ (s.lower:ℝ)*((k:ℝ)*sin θ)^2 :=

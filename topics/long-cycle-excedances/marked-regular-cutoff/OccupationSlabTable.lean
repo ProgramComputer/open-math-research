@@ -76,7 +76,8 @@ def occupation_slab_table {n k : ℕ} (s : Slab) (c : SlabCertificate s)
     change (if j<4 then 0 else degreeMass s.minCutoff j*gap s A g/s.angle) ≤ tickValue l[j]! at hnum
     rw [if_neg (by omega : ¬j<4)] at hnum
     have hreal : (degreeMass s.minCutoff j:ℝ)*(gap s A g:ℝ)/(s.angle:ℝ) ≤ (l[j]!:ℝ)/scale := by
-      exact_mod_cast (show degreeMass s.minCutoff j*gap s A g/s.angle ≤ tickValue l[j]! from hnum)
+      have hh := (Rat.cast_le (K:=ℝ)).mpr hnum
+      simpa only [tickValue,Rat.cast_div,Rat.cast_mul,Rat.cast_natCast] using hh
     rw [occupation_degree_mass_cast h₄] at hreal
     have ⟨_,h₁,h₂,h₃,h₄'⟩ := primitive_checker_numerator_inputs (originalProbability_spec (by omega : 2 ≤ k))
       (by omega : 2 ≤ k)

@@ -1,5 +1,5 @@
 import MarkedRegular
-import OriginalOccupationDeterminant
+import OriginalOccupationInterlacing
 import OccupationHeadBin
 import OccupationSlabTable
 import OccupationSlabWeights
