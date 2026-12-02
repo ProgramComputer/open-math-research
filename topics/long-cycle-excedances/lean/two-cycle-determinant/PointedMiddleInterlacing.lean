@@ -48,8 +48,10 @@ theorem original_interlacing_from_pointed_middle {n k : ℕ} (hn : 144 ≤ n) (h
     have h := hD θ hS hC hU
     dsimp only at h
     rw [two_cycle_angular_eval (by omega : 0<n),two_cycle_angular_eval (by omega : 0<n+1)] at h
-    change 0 < (1:ℝ)/sin θ*(sin ((n:ℝ)*θ+θ)*_ - sin ((n:ℝ)*θ)*_)
-    convert h using 1 <;> ring)
+    norm_num only [Nat.cast_one]
+    dsimp only [P,Q]
+    convert h using 1
+    ring)
   obtain ⟨f,hf,front⟩ := hfront
   have H (i) : exp (-exteriorIntegerSeamLog n) < m i ∧ m i < 1 ∧
       (enumerator n k).eval (-m i)=0 ∧
