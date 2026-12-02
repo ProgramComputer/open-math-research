@@ -1,5 +1,5 @@
 import CutoffSinglePrimitive
-import LinearSlabs
+import CutoffAtomGeometry
 
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
@@ -60,13 +60,13 @@ private theorem cutoff_star_rounding (A : Finset ℤ) (a : ℤ) {c : ℚ}
 
 /-- Nine exact slab bounds for the single primitive at the cutoff atom.
 The hierarchy uses the actual cutoff coefficients of the original row. -/
-theorem single_cutoff_slab_of_spec (j : Fin 9) {n k : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hlo : cutoffSlabLower j*k ≤ n) (hhi : n ≤ linearSlabX j*k)
+theorem single_cutoff_slab_of_spec_of_virtual_size (j : Fin 9) {n k : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX j*k) (hlo : cutoffSlabLower j*k ≤ n) (hhi : n ≤ linearSlabX j*k)
     {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
     (A : Finset ℤ) :
     singleCutoffPrimitiveCost k n d θ A ≤
       (cutoffSingleSlabCap j:ℝ) := by
-  obtain ⟨hKk,hAlinear⟩ := linearSlabInputs j hn hhi hS hU
+  obtain ⟨hKk,hAlinear⟩ := linearSlabInputs j hNv le_rfl hS (cutoff_virtual_angle j hhi hU)
   have hK : 193 ≤ linearSlabK j := by fin_cases j <;> norm_num [linearSlabK,linearSlabX]
   have hl : 4 ≤ cutoffSlabLower j := by fin_cases j <;> norm_num [cutoffSlabLower]
   have hX : 0 < (linearSlabX j:ℝ) := by fin_cases j <;> norm_num [linearSlabX]
@@ -103,5 +103,14 @@ theorem single_cutoff_slab_of_spec (j : Fin 9) {n k : ℕ} {d : ℕ→ℝ} (hd :
   push_cast
   exact h
 
+theorem single_cutoff_slab_of_spec (j : Fin 9) {n k : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hlo : cutoffSlabLower j*k ≤ n) (hhi : n ≤ linearSlabX j*k)
+    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
+    (A : Finset ℤ) :
+    singleCutoffPrimitiveCost k n d θ A ≤
+      (cutoffSingleSlabCap j:ℝ) :=
+  single_cutoff_slab_of_spec_of_virtual_size j hd (hn.trans hhi) hlo hhi hS hU A
+
+#print axioms single_cutoff_slab_of_spec_of_virtual_size
 #print axioms single_cutoff_slab_of_spec
 end OpenMathResearch.LongCycleExcedances

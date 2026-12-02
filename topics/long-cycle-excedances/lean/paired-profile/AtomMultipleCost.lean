@@ -27,8 +27,8 @@ def atomMultiplePoleBudgetOnRange
     A₀*upper/(6/5)*(((q b:ℝ)-(l b:ℝ))/linearScale)*
       valueKernel lower kernelUpper b a else 0
 
-theorem atom_multiple_bin_on_range (slab : Fin 9) {k n lower upper b t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+theorem atom_multiple_bin_on_range_of_virtual_size (slab : Fin 9) {k n lower upper b t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX slab*k) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) {uCap : ℝ}
     (huCap : (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ) ≤ uCap)
     (A : Finset ℤ) (a : ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
@@ -41,14 +41,14 @@ theorem atom_multiple_bin_on_range (slab : Fin 9) {k n lower upper b t : ℕ} {d
   let u := A₀/((k:ℝ)*sin θ)
   have hx : linearSlabX slab ≤ 48 := by fin_cases slab <;> norm_num [linearSlabX]
   have hnSlab := hnX.trans (Nat.mul_le_mul_right k hupper)
-  have hk : 192 ≤ k := by have := hnSlab.trans (Nat.mul_le_mul_right k hx); omega
+  have hk : 192 ≤ k := by have := hNv.trans (Nat.mul_le_mul_right k hx); omega
   have hA : 0 < A₀ := by dsimp [A₀]; fin_cases slab <;> norm_num [linearSlabLower,linearSlabQuarter]
   have hKS : 0 < (k:ℝ)*sin θ := by positivity
   have hu : 0 < u := div_pos hA hKS
   have hcap : 0 ≤ uCap := hu.le.trans huCap
   by_cases hm : 4*(lower-1) < b ∧ b+5 ≤ 5*upper
   · rw [atomMultiplePoleBudgetOnRange,if_pos hm]
-    have hbin := literal_multiple_scaled_square_bound slab hd hn hnSlab hS hU A a t q hq hrec
+    have hbin := literal_multiple_scaled_square_bound_of_virtual_size slab hd hNv hnSlab hS hU A a t q hq hrec
       (show 0 < b by omega) (by omega)
     have hgap : 0 ≤ gap := nonneg_of_mul_nonneg_right
       ((literal_multiple_at_nonnegative k n b t θ A a).trans hbin) (sq_pos_of_pos hu)
@@ -77,6 +77,17 @@ theorem atom_multiple_bin_on_range (slab : Fin 9) {k n lower upper b t : ℕ} {d
     change literalMultipleAt k n b t θ A a=0 at hzero
     rw [atomMultipleWeight,hzero,zero_mul,zero_div,atomMultiplePoleBudgetOnRange,if_neg hm,mul_zero]
 
+theorem atom_multiple_bin_on_range (slab : Fin 9) {k n lower upper b t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+    (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) {uCap : ℝ}
+    (huCap : (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ) ≤ uCap)
+    (A : Finset ℤ) (a : ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
+    (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    atomMultipleWeight k b n t θ A a ≤
+      uCap * atomMultiplePoleBudgetOnRange lower (linearSlabX slab) upper b (linearSlabLower slab) q (linearSlabTable slab) a :=
+  atom_multiple_bin_on_range_of_virtual_size slab hd (hn.trans (hnX.trans (Nat.mul_le_mul_right k hupper))) hupper hnX hl hlo he hS hU huCap A a q hq hrec
+
 theorem atom_multiple_bin (slab : Fin 9) {k n lower b t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
     (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
@@ -95,6 +106,7 @@ theorem atom_multiple_bin (slab : Fin 9) {k n lower b t : ℕ} {d : ℕ→ℝ} (
   simpa only [atomMultiplePoleBudgetOnRange, atomMultiplePoleBudget, one_mul] using
     atom_multiple_bin_on_range slab hd hn le_rfl hnX hl hlo he hS hU hu A a q hq hrec
 
+#print axioms atom_multiple_bin_on_range_of_virtual_size
 #print axioms atom_multiple_bin_on_range
 #print axioms atom_multiple_bin
 end OpenMathResearch.LongCycleExcedances
