@@ -1,0 +1,364 @@
+{
+  "commit": "3a23e78952cf9ecb736f88e3e1029c41916633b8",
+  "cutoff_ledger_sha256": "7c6ce6fe7a7612ffc71e299c7a2ef2049fe71e1db09f0b360383b3c2ff24f739",
+  "frozen_source_commit": "46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554",
+  "generated_measurements": {
+    "LedgerCutoff13Data": {
+      "olean_bytes": 1071400,
+      "seconds": 15.841
+    },
+    "LedgerCutoff13Gaps251": {
+      "olean_bytes": 231016,
+      "seconds": 25.774
+    },
+    "LedgerCutoff13Gaps252": {
+      "olean_bytes": 231688,
+      "seconds": 25.642
+    },
+    "LedgerCutoff13Gaps253": {
+      "olean_bytes": 231352,
+      "seconds": 25.577
+    },
+    "LedgerCutoff13Gaps254": {
+      "olean_bytes": 231352,
+      "seconds": 24.643
+    },
+    "LedgerCutoff13Gaps255": {
+      "olean_bytes": 238600,
+      "seconds": 25.867
+    },
+    "LedgerCutoff13Gaps256": {
+      "olean_bytes": 237928,
+      "seconds": 26.358
+    },
+    "LedgerCutoff13Gaps257": {
+      "olean_bytes": 239272,
+      "seconds": 26.618
+    },
+    "LedgerCutoff13Gaps258": {
+      "olean_bytes": 238600,
+      "seconds": 26.09
+    },
+    "LedgerCutoff13Gaps259": {
+      "olean_bytes": 238936,
+      "seconds": 26.285
+    },
+    "LedgerCutoff13Original": {
+      "olean_bytes": 557000,
+      "seconds": 14.144
+    },
+    "LedgerCutoff13Steps0013": {
+      "olean_bytes": 55824,
+      "seconds": 25.725
+    },
+    "LedgerCutoff13Steps0025": {
+      "olean_bytes": 56024,
+      "seconds": 30.567
+    },
+    "LedgerCutoff13Steps0037": {
+      "olean_bytes": 56024,
+      "seconds": 30.685
+    },
+    "LedgerCutoff13Steps0049": {
+      "olean_bytes": 56024,
+      "seconds": 31.117
+    },
+    "LedgerCutoff13Steps0061": {
+      "olean_bytes": 56024,
+      "seconds": 30.582
+    },
+    "LedgerCutoff13Steps0073": {
+      "olean_bytes": 56024,
+      "seconds": 29.48
+    },
+    "LedgerCutoff13Steps0085": {
+      "olean_bytes": 56024,
+      "seconds": 29.636
+    },
+    "LedgerCutoff13Steps0097": {
+      "olean_bytes": 56024,
+      "seconds": 30.155
+    },
+    "LedgerCutoff13Steps0109": {
+      "olean_bytes": 56024,
+      "seconds": 30.384
+    },
+    "LedgerCutoff13Steps0121": {
+      "olean_bytes": 56024,
+      "seconds": 30.422
+    },
+    "LedgerCutoff13Steps0133": {
+      "olean_bytes": 56024,
+      "seconds": 31.38
+    },
+    "LedgerCutoff13Steps0145": {
+      "olean_bytes": 56024,
+      "seconds": 30.722
+    },
+    "LedgerCutoff13Steps0157": {
+      "olean_bytes": 56024,
+      "seconds": 30.406
+    },
+    "LedgerCutoff13Steps0169": {
+      "olean_bytes": 56024,
+      "seconds": 30.712
+    },
+    "LedgerCutoff13Steps0181": {
+      "olean_bytes": 56024,
+      "seconds": 30.714
+    },
+    "LedgerCutoff13Steps0193": {
+      "olean_bytes": 56024,
+      "seconds": 30.325
+    },
+    "LedgerCutoff13Steps0205": {
+      "olean_bytes": 56024,
+      "seconds": 30.753
+    },
+    "LedgerCutoff13Steps0217": {
+      "olean_bytes": 56024,
+      "seconds": 30.472
+    },
+    "LedgerCutoff13Steps0229": {
+      "olean_bytes": 56024,
+      "seconds": 30.734
+    },
+    "LedgerCutoff13Steps0241": {
+      "olean_bytes": 56024,
+      "seconds": 30.794
+    },
+    "LedgerCutoff13Steps0253": {
+      "olean_bytes": 56024,
+      "seconds": 23.942
+    }
+  },
+  "generated_sha256": {
+    "LedgerCutoff13Data.lean": "a4618d9af1834300d794b5aef425e954769ef28688891305eef41b9cf70192a4",
+    "LedgerCutoff13Gaps251.lean": "cfa23f3502b618735334a6692d3ad7f22e8177a76b429b97136508aae0d64dad",
+    "LedgerCutoff13Gaps252.lean": "1216c3e739db858c711b33782bd46c95286cbe60083d36cdf8e69fe20d78ce2b",
+    "LedgerCutoff13Gaps253.lean": "fd456711034ee2dee73e6173cd95e0084165d12514b06cd1dcecf19f7593e210",
+    "LedgerCutoff13Gaps254.lean": "62a7438e4c5a7f2c8c41987ce26aa87dd6c0386e44a4ed31f81161fcd2b04db7",
+    "LedgerCutoff13Gaps255.lean": "130ed945fc091400e77179a0a10d86a2f736ded3b2e6b1d6f9f354caa4a1d2b8",
+    "LedgerCutoff13Gaps256.lean": "8b0bfd4b612c593529d8a555227a1638fa2eced5a7deb45ae65c3f4857d52826",
+    "LedgerCutoff13Gaps257.lean": "962d2f3cce249872e31f2dad60c44524db4eb89935320a6a20a003dd39cfa395",
+    "LedgerCutoff13Gaps258.lean": "0cf13894e0e332003e35d26ff2fda29182aafd04156be00f2b24fc3359c15876",
+    "LedgerCutoff13Gaps259.lean": "e76e3899143813eb16ce68924edc1748302a0d2f040a56bf6e193bb5625fa903",
+    "LedgerCutoff13Original.lean": "2a2c58278d149eb28d06ac4f77f5353b3a11acb36938efc6ae50a627f7c5893a",
+    "LedgerCutoff13Steps0013.lean": "2ec0d852836f42e69d2a63eca8825ab07a81d0a09a5654a34beaec61b67e31f1",
+    "LedgerCutoff13Steps0025.lean": "f567a32696dea7ecae2ba68490aafa234a79d4bdd10db656f7e2d96a106395c1",
+    "LedgerCutoff13Steps0037.lean": "98403f8761fc3379062e9495cfe8522a4bf13ccefb44a3336eb3e2a1f7f14b4b",
+    "LedgerCutoff13Steps0049.lean": "66b0b425ed73e08e30c9c852601caf7041b7565e50f46dd6d31ae28acb246f51",
+    "LedgerCutoff13Steps0061.lean": "909fc3c4fe274ecc6e8a4d7ba14861708c8840e28f2580421625f9d3fc77b47a",
+    "LedgerCutoff13Steps0073.lean": "2e1e42a845f62186668173c13caa09cf88ccc896b53070ef28c0b447108e7449",
+    "LedgerCutoff13Steps0085.lean": "949f5a524fe4df4945882410ecd2fa7703589c92bd8fc32b5442498c44c51b40",
+    "LedgerCutoff13Steps0097.lean": "45ea00d6f64354fe4b83295e4713bf98c70409e7d0b926ac50d158020c7905a2",
+    "LedgerCutoff13Steps0109.lean": "81a06c871768e7a3280689a7b6db041caf526c04ec27d5d5218aa99fef7adc46",
+    "LedgerCutoff13Steps0121.lean": "16dd4596d6575ca0365a550686fbb2c70a2436df33f47a0910796b43cf2135de",
+    "LedgerCutoff13Steps0133.lean": "554ec8dd632e06e6c7e41bb219537140f05a5d1c6f24778b0839eed174e75402",
+    "LedgerCutoff13Steps0145.lean": "91194e3691f7160aec0ca3d8931f4ee5accca478f13144224fdcac1bf6f98d5a",
+    "LedgerCutoff13Steps0157.lean": "77d8bd606d93b6127a305a6db1f6fd39f78085a5a6133398fd702b567a3f2365",
+    "LedgerCutoff13Steps0169.lean": "d59f5962b5efe5d811c46d5340512374fd7b13cb7d575c7c7e9e8d6084f76e3a",
+    "LedgerCutoff13Steps0181.lean": "38c945d771a2c6b38eece79a7a4f799b01155893fbfad262732adc291467dbd3",
+    "LedgerCutoff13Steps0193.lean": "4681515edcfd98f67f9f53532c8a5b52420db3d2af153a68aa4c01839428ce98",
+    "LedgerCutoff13Steps0205.lean": "3318c07fef0539bab0f4253c6847ad2835a02377ef8ec06460bdca750af1d30a",
+    "LedgerCutoff13Steps0217.lean": "5e0be93dc30bffa3a9ba448e3ab0c451050a20084dc5839d11f6fc9fe09a7ced",
+    "LedgerCutoff13Steps0229.lean": "6814554482189bf54652f330ad549e5d979580782448bc14f98e15415a4580f6",
+    "LedgerCutoff13Steps0241.lean": "f5e40d51410087305e1a14c2e078e79ad6020e5146dbb39ba69f5122a0161dab",
+    "LedgerCutoff13Steps0253.lean": "2e6af7c7f0acb869e050f8bc494f78d849e92b4084203b8809c73f37c384d27f"
+  },
+  "hosted_run": 46952011795,
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_version": "4.33.1",
+  "log_sha256": "a5ce3677245ce91c541092c09e8e4e2d23f83b9364fdce664fa5f9c0001f3811",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "replayed": [
+    "PackedRowsParameterized",
+    "RepositoryLedgerGapSigns",
+    "LedgerCutoff13Data",
+    "LedgerCutoff13Steps0013",
+    "LedgerCutoff13Steps0025",
+    "LedgerCutoff13Steps0037",
+    "LedgerCutoff13Steps0049",
+    "LedgerCutoff13Steps0061",
+    "LedgerCutoff13Steps0073",
+    "LedgerCutoff13Steps0085",
+    "LedgerCutoff13Steps0097",
+    "LedgerCutoff13Steps0109",
+    "LedgerCutoff13Steps0121",
+    "LedgerCutoff13Steps0133",
+    "LedgerCutoff13Steps0145",
+    "LedgerCutoff13Steps0157",
+    "LedgerCutoff13Steps0169",
+    "LedgerCutoff13Steps0181",
+    "LedgerCutoff13Steps0193",
+    "LedgerCutoff13Steps0205",
+    "LedgerCutoff13Steps0217",
+    "LedgerCutoff13Steps0229",
+    "LedgerCutoff13Steps0241",
+    "LedgerCutoff13Steps0253",
+    "LedgerCutoff13Gaps251",
+    "LedgerCutoff13Gaps252",
+    "LedgerCutoff13Gaps253",
+    "LedgerCutoff13Gaps254",
+    "LedgerCutoff13Gaps255",
+    "LedgerCutoff13Gaps256",
+    "LedgerCutoff13Gaps257",
+    "LedgerCutoff13Gaps258",
+    "LedgerCutoff13Gaps259",
+    "LedgerCutoff13Original"
+  ],
+  "theorem": "RepositoryQuotientAudit.LedgerCutoff13.ledgerOriginalSigns",
+  "theorem_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "tracked_sources": {
+    ".github/workflows/long-cycle-fast-packed-checks.yml": {
+      "source_sha256": "f24f86c9b8c38f936247d951abd38487c4ae29a14bce1a13225f3eafbb0d3cc4"
+    },
+    "shared/lean/OpenMathResearch/AlternatingSignRoots.lean": {
+      "compiler_input_sha256": "70f73a6756115c9fddbf133fe87ccf79676a62ccdc05db543c00d39691b8700f",
+      "source_sha256": "e8fe39a3c019f76292e21a9123f2d4c896d804083193897a089c5cbcf0ad7d28"
+    },
+    "shared/lean/OpenMathResearch/DiskUniqueness.lean": {
+      "compiler_input_sha256": "1a9a7a01e83da3714253ffaa87ad249eb927d0836b5a6a3a1ef434bcfc19c996",
+      "source_sha256": "1a9a7a01e83da3714253ffaa87ad249eb927d0836b5a6a3a1ef434bcfc19c996"
+    },
+    "shared/lean/OpenMathResearch/OrientedNegativeInterlace.lean": {
+      "compiler_input_sha256": "76d0716e67cca5a725be0585efd8537a48dede6835696bfd73b48be3ad099bda",
+      "source_sha256": "7d628b62d6569ff6968b6830f47bb17ef490fffe28c1a345695651c1e0c3defb"
+    },
+    "shared/lean/publication/ports/OpenMathResearch.AlternatingSignRoots.patch": {
+      "source_sha256": "a1b10024efacec5668c5a6ea162ff84368d69dbeda974bc9764056d8333e4303"
+    },
+    "shared/lean/publication/ports/OpenMathResearch.OrientedNegativeInterlace.patch": {
+      "source_sha256": "26df7605bd1b0c0ff8cbe75902121d99927275b46b7c407239210a048d6d5ed4"
+    },
+    "topics/long-cycle-excedances/intermediate/witness-ledger/WitnessLedger.lean": {
+      "compiler_input_sha256": "595c6237d7cef6b88eda7bd9072ea4dafde1cb649da672e3100e872027058cf2",
+      "source_sha256": "595c6237d7cef6b88eda7bd9072ea4dafde1cb649da672e3100e872027058cf2"
+    },
+    "topics/long-cycle-excedances/intermediate/witness-ledger/shards/manifest.json": {
+      "source_sha256": "c5697fb98e3fb3e6c886092e8b45dc00c756ab27c9c280a5a1c58a696f2b14db"
+    },
+    "topics/long-cycle-excedances/lean/LongCycleMixedRootWitnesses.lean": {
+      "compiler_input_sha256": "fa63b2fb119c341a78df488d4c38997baf88467bbe7f932aca137192df1600d8",
+      "source_sha256": "fa63b2fb119c341a78df488d4c38997baf88467bbe7f932aca137192df1600d8"
+    },
+    "topics/long-cycle-excedances/lean/LongCyclePrefixTail.lean": {
+      "compiler_input_sha256": "dc92b785b6745620cb3423e7ece3190290408eca0a89b9c50ba032b1df7981ff",
+      "source_sha256": "98399f62e0f90b1802a9418cf6858973970d48b1f30406c94202c4dfbb6abfce"
+    },
+    "topics/long-cycle-excedances/lean/LongCycleReducedRow.lean": {
+      "compiler_input_sha256": "e55e0859323f8badbb2fafe1ebf8d0b0cc6ac4a7af531b9f4795173d6c29325f",
+      "source_sha256": "e55e0859323f8badbb2fafe1ebf8d0b0cc6ac4a7af531b9f4795173d6c29325f"
+    },
+    "topics/long-cycle-excedances/lean/LongCycleRunColors.lean": {
+      "compiler_input_sha256": "d1159dce747b814c0f66ec5b43e3bf5b4ffedda902818e871078f75dbcd4a54a",
+      "source_sha256": "907c04f2cd04fcf6a850b3c41aef7bcf76c7ab16b8f24a4a2973aa1cc160660d"
+    },
+    "topics/long-cycle-excedances/lean/angular-interlacing/check.py": {
+      "source_sha256": "a9729df719d78ddfe56d38241a6c8406bd876b7437b895c1e9fbef5eab2d1f91"
+    },
+    "topics/long-cycle-excedances/lean/common-pin/RationalPointSound.lean": {
+      "compiler_input_sha256": "47a65a8c0823317c45f231fd56c66fff9c90234865886a53ec3ea366dff7405f",
+      "source_sha256": "47a65a8c0823317c45f231fd56c66fff9c90234865886a53ec3ea366dff7405f"
+    },
+    "topics/long-cycle-excedances/lean/common-pin/RepositoryQuotientShape.lean": {
+      "compiler_input_sha256": "a5b038dc449865b1910899ba5a509f63611455f2ba532568587467c8d10550fe",
+      "source_sha256": "a5b038dc449865b1910899ba5a509f63611455f2ba532568587467c8d10550fe"
+    },
+    "topics/long-cycle-excedances/lean/common-pin/check.py": {
+      "source_sha256": "7e84b9d12de504eed189831357ebd714655d4577e21b882bf4b695d68a6f441b"
+    },
+    "topics/long-cycle-excedances/lean/compact-rows/CompactRowModel.lean": {
+      "compiler_input_sha256": "8a59779b341e6a27f54b476581117229cd1f74527f45c70652a57bddd99a81e4",
+      "source_sha256": "8a59779b341e6a27f54b476581117229cd1f74527f45c70652a57bddd99a81e4"
+    },
+    "topics/long-cycle-excedances/lean/compact-rows/OriginalRoundedRows.lean": {
+      "compiler_input_sha256": "03787aeb83defd6d63eceff6974578fae7c106f36232ede785a6172bb99cbb45",
+      "source_sha256": "03787aeb83defd6d63eceff6974578fae7c106f36232ede785a6172bb99cbb45"
+    },
+    "topics/long-cycle-excedances/lean/compact-rows/RepositoryCompactRows.lean": {
+      "compiler_input_sha256": "742ff5fd5374776f446be84db32a73ab56957938c32e9946b20fb843177c5686",
+      "source_sha256": "742ff5fd5374776f446be84db32a73ab56957938c32e9946b20fb843177c5686"
+    },
+    "topics/long-cycle-excedances/lean/compact-rows/TruncatedRows.lean": {
+      "compiler_input_sha256": "1347d42538dcff4fb6eaa217340e5cb92a95cabd6573b8f06fa8b60260ac8169",
+      "source_sha256": "1347d42538dcff4fb6eaa217340e5cb92a95cabd6573b8f06fa8b60260ac8169"
+    },
+    "topics/long-cycle-excedances/lean/compact-rows/check.py": {
+      "source_sha256": "2d541b24625953ff76b949d2459c8eb4682f5c7c65ceceb55ef540fdf8ee7dd6"
+    },
+    "topics/long-cycle-excedances/lean/fast-insertion/IntegerTail.lean": {
+      "compiler_input_sha256": "54087397cba42da15554f17b06e973774656903b865ef1b5f3f311d5d71b6742",
+      "source_sha256": "54087397cba42da15554f17b06e973774656903b865ef1b5f3f311d5d71b6742"
+    },
+    "topics/long-cycle-excedances/lean/fast-insertion/RoundedHorner.lean": {
+      "compiler_input_sha256": "024c1645e91a8e54d1a9e563117b784e7f974c689cd36d9249940875109eb02c",
+      "source_sha256": "024c1645e91a8e54d1a9e563117b784e7f974c689cd36d9249940875109eb02c"
+    },
+    "topics/long-cycle-excedances/lean/fast-packed-checks/CoarseCheck.lean": {
+      "compiler_input_sha256": "95edcd964592f71bbf4030186ef99d214344e42add32cf6d0614edb48d56c785",
+      "source_sha256": "95edcd964592f71bbf4030186ef99d214344e42add32cf6d0614edb48d56c785"
+    },
+    "topics/long-cycle-excedances/lean/fast-packed-checks/CoarseTail.lean": {
+      "compiler_input_sha256": "6b167b50ff6d967ddba984aa8716415b3537ea2a1cbf783e41743ed7a749de0d",
+      "source_sha256": "6b167b50ff6d967ddba984aa8716415b3537ea2a1cbf783e41743ed7a749de0d"
+    },
+    "topics/long-cycle-excedances/lean/fast-packed-checks/FastPackedPoint.lean": {
+      "compiler_input_sha256": "3168a15fedef8ea59d910346ff8c14ed02ed3fdc7387bd3150f4d82739acd45b",
+      "source_sha256": "3168a15fedef8ea59d910346ff8c14ed02ed3fdc7387bd3150f4d82739acd45b"
+    },
+    "topics/long-cycle-excedances/lean/fast-packed-checks/RepositoryFastPackedPoint.lean": {
+      "compiler_input_sha256": "97cd5b86cb5be5f8b255ff89c380232d74f27cbf954fa11e3a1b20160f7d25c0",
+      "source_sha256": "97cd5b86cb5be5f8b255ff89c380232d74f27cbf954fa11e3a1b20160f7d25c0"
+    },
+    "topics/long-cycle-excedances/lean/fast-packed-checks/RowWordStorage.lean": {
+      "compiler_input_sha256": "97971148013475990da75c44a573402ca2b619869fb1d002d42d76a66596ac4e",
+      "source_sha256": "97971148013475990da75c44a573402ca2b619869fb1d002d42d76a66596ac4e"
+    },
+    "topics/long-cycle-excedances/lean/intermediate-sign-reflection/PackedRowsParameterized.lean": {
+      "compiler_input_sha256": "6afdf41edea9635ba93a925bf4752a6a0488c04d71f45d2cf6c0c5ac4fb69c3c",
+      "source_sha256": "6afdf41edea9635ba93a925bf4752a6a0488c04d71f45d2cf6c0c5ac4fb69c3c"
+    },
+    "topics/long-cycle-excedances/lean/intermediate-sign-reflection/RepositoryLedgerGapSigns.lean": {
+      "compiler_input_sha256": "7cd0b891501875baf0bf0f80eeacfe6092689b4564a206dbce2fb17e0de04bf9",
+      "source_sha256": "7cd0b891501875baf0bf0f80eeacfe6092689b4564a206dbce2fb17e0de04bf9"
+    },
+    "topics/long-cycle-excedances/lean/intermediate-sign-reflection/check.py": {
+      "source_sha256": "5e0488d5580fb7de8cfbcb67bb6841118223b15f5fe56f1ab6d80cd4e5829831"
+    },
+    "topics/long-cycle-excedances/lean/intermediate-sign-reflection/generate.py": {
+      "source_sha256": "10f9a6dff2eba8f2aaa75c3b22758862a393bff9c0397d6d5e1b1a8ff68db1d9"
+    },
+    "topics/long-cycle-excedances/lean/packed-endpoints/CompactPoint.lean": {
+      "compiler_input_sha256": "ffbaa85ee85ac4b25cfef263698156d8fff6d9fbacd4900f448858952a81998f",
+      "source_sha256": "ffbaa85ee85ac4b25cfef263698156d8fff6d9fbacd4900f448858952a81998f"
+    },
+    "topics/long-cycle-excedances/lean/packed-endpoints/PositiveCeilHorner.lean": {
+      "compiler_input_sha256": "5971e6b21b8a10c2e89c7b714de620882526c800189c9085bd256c0685f9e2b8",
+      "source_sha256": "5971e6b21b8a10c2e89c7b714de620882526c800189c9085bd256c0685f9e2b8"
+    },
+    "topics/long-cycle-excedances/lean/packed-endpoints/RepositoryPackedPoint.lean": {
+      "compiler_input_sha256": "174e85a0b223e0b8d420b3ef7a734e422277cb574b2e6ebba46fd31e61082f55",
+      "source_sha256": "174e85a0b223e0b8d420b3ef7a734e422277cb574b2e6ebba46fd31e61082f55"
+    },
+    "topics/long-cycle-excedances/lean/packed-shard/PackedRowCore.lean": {
+      "compiler_input_sha256": "46b5e8b0c4d6187a100e72ec508f5bade67ff0d2d23cbd9805d5804c60f3cecf",
+      "source_sha256": "46b5e8b0c4d6187a100e72ec508f5bade67ff0d2d23cbd9805d5804c60f3cecf"
+    },
+    "topics/long-cycle-excedances/lean/packed-shard/generate-packed-shard.py": {
+      "source_sha256": "aeb3103387de03cf2331b48e9a64e9c48bde08432c5766d71b4225da681f9e01"
+    },
+    "topics/long-cycle-excedances/lean/paired-profile/check.py": {
+      "source_sha256": "e52a45362881324f98db88d6a6ffd02d6c4edb52fef5709c425e89bb3f1f4cd9"
+    },
+    "topics/long-cycle-excedances/lean/pinned-quotient/RepositoryQuotientAdapter.lean": {
+      "compiler_input_sha256": "2fb70f65b42718dcdd196555966d72fb0e20753d8f8c259a870b93a43346c3aa",
+      "source_sha256": "2fb70f65b42718dcdd196555966d72fb0e20753d8f8c259a870b93a43346c3aa"
+    }
+  },
+  "upstream_import_archive_sha256": "000f5b74d9fe3aa351b19b0db90b4ab23b1e6329cbe6f6129b355f68b285cc05"
+}

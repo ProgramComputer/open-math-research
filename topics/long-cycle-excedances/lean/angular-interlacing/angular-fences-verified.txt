@@ -1,0 +1,27 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release) 
+mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+12795 reduced angles, 540468 windows, 82261 nonempty pairs
+AngularFenceData source-sha256=13305b0d1fa9f521f545e4a9f06a94bd893cf7271f39deb584bf887f218e7531
+replaying AngularFenceData
+AngularPlacementEnvelope source-sha256=60bf689cde00ec9466b64dcea0400f089dbda90f6f0f95b770b713f5d218df3e
+'OpenMathResearch.LongCycleExcedances.phase_cotangent_height_envelope' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying AngularPlacementEnvelope
+ArchivedAngularFences source-sha256=2b0b8d0424a19058b7a6168812f1c5ad65c60441c69b373d35f2f8c530221d52
+'OpenMathResearch.LongCycleExcedances.ArchivedAngles.blocks_ok' depends on axioms: [propext]
+replaying ArchivedAngularFences
+AngularPlacementCheck source-sha256=587fe58e3116d30fd1a5069aafee64a9dccbceeb863763ea70928209fcf5e041
+'OpenMathResearch.LongCycleExcedances.angularFence_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AngularPlacementCheck
+ArchivedAngularPlacement source-sha256=0f36f6af1cc0db98273fbd02658a1f0636e4eb2f37b91630db6e6e48e3b58658
+'OpenMathResearch.LongCycleExcedances.ArchivedAngles.archivedAngularPlacement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying ArchivedAngularPlacement
+AngularPlacementGeometry source-sha256=78da11f51a908a9a3d0fb4021f7b3f07093357dbe88c781022117d276fd51c23
+'OpenMathResearch.LongCycleExcedances.original_phase_bracket_of_fences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+replaying AngularPlacementGeometry
+PASS: 12,795 closed angular fences, six module replays, five axiom reports
