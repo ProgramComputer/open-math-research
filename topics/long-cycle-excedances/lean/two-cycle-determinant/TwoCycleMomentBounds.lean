@@ -51,7 +51,7 @@ theorem two_cycle_moment_bounds {n m d : ℕ} (hd : 3 ≤ d) (hm : 2*d ≤ m)
       have him : w.im = p*sin θ := by
         simp only [w,Complex.add_im,Complex.mul_im,Complex.mul_re,Complex.ofReal_re,
           Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,mul_zero,one_mul,
-          add_zero,zero_add,sub_zero]
+          zero_add,sub_zero]
       rw [him,Complex.zero_im] at hi
       exact (mul_ne_zero hp₀.ne' hS.ne') hi
     have h := two_cycle_project_norm hS.ne' hp (rfl : w = _) hw m (α:=α)

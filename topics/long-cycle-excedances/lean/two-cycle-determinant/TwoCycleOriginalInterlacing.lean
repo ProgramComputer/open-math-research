@@ -26,7 +26,6 @@ private theorem two_cycle_angular_eval {m k : ℕ} (hm : 0 < m) (θ : ℝ) :
   rw [twoCycleNormalizedRow,hfac]
   have hm' : (m:ℝ) ≠ 0 := by exact_mod_cast hm.ne'
   field_simp [hm',show ((m-1).factorial:ℝ) ≠ 0 by exact_mod_cast (m-1).factorial_ne_zero]
-  <;> ring
 
 /-- Whole-polynomial interlacing for the actual intermediate two-cycle
 range, using the original successor at unchanged cutoff. -/
