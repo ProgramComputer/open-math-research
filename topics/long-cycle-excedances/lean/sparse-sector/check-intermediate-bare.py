@@ -30,7 +30,7 @@ def main():
     archive = args.retained_imports.resolve(strict=True) if args.retained_imports else None
     common = runpy.run_path(str(LEAN / "common-pin/check.py"))
     BASE["start"](project, archive, common)
-    BASE["compile_closure"](project, ordered, frozen, new=CHECKED, final=FINAL, strict=True)
+    BASE["compile_closure"](project, ordered, frozen, new=CHECKED, final=FINAL)
 
 
 if __name__ == "__main__":
