@@ -1,6 +1,6 @@
 # Completing the bounded range from middle intervals
 
-Let $E_{n,k}$ count permutations of $n$ labels whose cycles all have length at least $k$, by strict excedances. Put $P=E_{n,k}/t$ and $Q=E_{n+1,k}/t$. The proposed Lean theorem reduces the original interlacing statement for $251\le n<10000$, $8\le k$, and $2k\le n\le20k$ to one interval in each middle angular cell. It uses the checked signed exterior roots on both sides of size 1000. [Original-row criterion](OriginalIntermediateSignCompletion.lean) · [Exterior roots below size 1000](../../small-row-windows/README.md) · [Exterior roots from size 1000](../all-aspect-exterior/IntermediateOrderedExterior.lean)
+Let $E_{n,k}$ count permutations of $n$ labels whose cycles all have length at least $k$, by strict excedances. Put $P=E_{n,k}/t$ and $Q=E_{n+1,k}/t$. The Lean theorem reduces the original interlacing statement for $251\le n<10000$, $8\le k$, and $2k\le n\le20k$ to one interval in each middle angular cell. It uses the checked signed exterior roots on both sides of size 1000. [Original-row criterion](OriginalIntermediateSignCompletion.lean) · [Exterior roots below size 1000](../../small-row-windows/README.md) · [Exterior roots from size 1000](../all-aspect-exterior/IntermediateOrderedExterior.lean)
 
 Write $H=\lfloor7\sqrt{n}/20\rfloor$ and $y_j=\exp(-\pi\cot(j\pi/n))$. For each $H+1\le j<\lfloor n/2\rfloor$, supply an interval $[l,u]$ strictly inside $(y_j,y_{j+1})$. The old row must have a zero at $-l$ if $l=u$, or opposite signs at $-l$ and $-u$ if $l<u$. The successor must satisfy
 
@@ -26,4 +26,4 @@ python3 -B topics/long-cycle-excedances/lean/angular-interlacing/check-mixed.py 
 python3 -Bu topics/long-cycle-excedances/lean/angular-interlacing/check-mixed.py /tmp/long-cycle-mixed-windows
 ```
 
-The endpoint is a conditional theorem. Full formal verification of the conjecture is pending.
+On 2 December 2026 the focused Linux build at `b013cbd5187730da11f396a256ed661fab96c979` compiled all 140 repository modules. The bundled Lean checker replayed five modules, including the original-row endpoint, and all nine audited declarations used only standard Lean axioms. The exact pins were Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and supplying permutation development `46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554`. The raw report in artifact `15643533412` has SHA-256 `013456461cb0d70fa0e75597dd5178cef0326789c9382cdd7f970491ee34d54c`. The endpoint remains conditional on the specified intervals. Full Lean verification of all cutoffs is pending. [Hosted build and axiom audit](https://github.com/ProgramComputer/open-math-research/actions/runs/46947558550)
