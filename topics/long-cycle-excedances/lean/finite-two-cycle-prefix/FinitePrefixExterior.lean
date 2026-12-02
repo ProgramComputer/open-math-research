@@ -18,8 +18,7 @@ private theorem join_rank_of_squared_bounds {n h : ℕ}
   constructor
   · apply (sq_le_sq₀ (Nat.cast_nonneg h) (by positivity)).mp
     nlinarith only [hlo',show ((7/20:ℝ)*sqrt n)^2 = (49/400:ℝ)*n by rw [mul_pow,hs]; ring]
-  · push_cast
-    apply (sq_lt_sq₀ (by positivity) (by positivity)).mp
+  · apply (sq_lt_sq₀ (by positivity) (by positivity)).mp
     nlinarith only [hhi',show ((7/20:ℝ)*sqrt n)^2 = (49/400:ℝ)*n by rw [mul_pow,hs]; ring]
 
 theorem finite_two_cycle_front_rank {n : ℕ} (hn : 192 ≤ n) (hN : n ≤ 250) :
@@ -64,21 +63,23 @@ private theorem one_window {n k a b bits : ℕ} (hk : 2 ≤ k) (hn : 0 < n)
       0 < (-1:ℝ)^(rank+2)*(enumerator (n+1) k).eval (-r) := by
   let L := dyadicModulus a bits
   let U := dyadicModulus b bits
-  let F := fun r : ℝ => sign (odd rank)*(canonicalReducedRow n k).eval (-r)
+  let F := fun r : ℝ => FiniteSigns.sign (odd rank)*(canonicalReducedRow n k).eval (-r)
   have hpos' : 0 < L := div_pos (by exact_mod_cast hpos) (by positivity)
   have hor : L < U := (div_lt_div_iff_of_pos_right (by positivity)).mpr (by exact_mod_cast hord)
   have hleft : 0 < F L := original_sign_on_interval hk p hp a a bits _ hL ⟨le_rfl,le_rfl⟩
   have hright : F U < 0 := by
     have hright := original_sign_on_interval hk p hp b b bits _ hR ⟨le_rfl,le_rfl⟩
-    change 0 < sign (!odd rank)*(canonicalReducedRow n k).eval (-U) at hright
-    change sign (odd rank)*(canonicalReducedRow n k).eval (-U) < 0
-    cases h : odd rank <;> simp [h,sign] at hright ⊢ <;> linarith only [hright]
+    have hsign : FiniteSigns.sign (!odd rank) = -FiniteSigns.sign (odd rank) := by
+      cases odd rank <;> norm_num [FiniteSigns.sign]
+    rw [hsign,neg_mul] at hright
+    exact neg_pos.mp hright
   have hcont : ContinuousOn F (Icc L U) :=
     (continuous_const.mul ((canonicalReducedRow n k).continuous.comp continuous_neg)).continuousOn
   obtain ⟨r,hr,hzero⟩ := intermediate_value_Icc' hor.le hcont
     (show (0:ℝ) ∈ Icc (F U) (F L) from ⟨hright.le,hleft.le⟩)
   have hz : (canonicalReducedRow n k).eval (-r)=0 := by
-    have hsign : sign (odd rank) ≠ 0 := by cases h : odd rank <;> simp [h,sign]
+    have hsign : FiniteSigns.sign (odd rank) ≠ 0 := by
+      cases odd rank <;> norm_num [FiniteSigns.sign]
     exact (mul_eq_zero.mp hzero).resolve_left hsign
   have hsucc := original_sign_on_interval hk q hq a b bits _ hS hr
   rw [sign_odd] at hsucc
@@ -87,9 +88,11 @@ private theorem one_window {n k a b bits : ℕ} (hk : 2 ≤ k) (hn : 0 < n)
     original_eq_X_mul_canonical (n+1) k (by omega) hk
   refine ⟨r,hr,by rw [facP,eval_mul,hz,mul_zero],?_⟩
   rw [facQ,eval_mul,eval_X]
-  convert mul_pos (hpos'.trans_le hr.1) hsucc using 1
-  rw [show rank+2=rank+1+1 by omega,pow_succ]
-  ring
+  have he (qval : ℝ) : (-1:ℝ)^(rank+2)*(-r*qval) = r*((-1:ℝ)^(rank+1)*qval) := by
+    rw [show rank+2=rank+1+1 by omega,pow_succ]
+    ring
+  rw [he]
+  exact mul_pos (hpos'.trans_le hr.1) hsucc
 
 /-- A short prefix per row suffices for the exterior root list, using the
 successor sign over each entire window and a common strict seam bound. -/
