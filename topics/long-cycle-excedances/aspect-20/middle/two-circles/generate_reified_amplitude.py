@@ -3,7 +3,7 @@
 import argparse
 from pathlib import Path
 
-from check_rational import HEIGHT_ENDPOINTS, S, groups, heights, isolated_box, prefactor_tick
+from check_rational import DEGREE, HEIGHT_ENDPOINTS, S, groups, heights, isolated_box, prefactor_tick
 
 
 NAMESPACE = "OpenMathResearch.LongCycleExcedances.RationalAmplitude"
@@ -22,9 +22,10 @@ def write_weights(output, cutoff_groups):
         f"namespace {NAMESPACE}.Weights",
         "",
     ]
-    for first, _, factors in cutoff_groups:
+    for first, last, factors in cutoff_groups:
         definitions.extend([
             f"def at{first} : List Nat := {natural_list(factors)}",
+            f"theorem at{first}_length : at{first}.length = {last-1} := by decide +kernel",
             f"theorem at{first}_valid : factorsValid {first} at{first} = true := by decide +kernel",
             "",
         ])
@@ -46,6 +47,7 @@ def write_height(output, index, cutoff_groups):
         f"namespace {NAMESPACE}.{height_name}",
         "",
         f"def costs : List Nat := {natural_list(costs)}",
+        f"theorem cost_count : costs.length = {DEGREE} := by decide +kernel",
         "",
         "def boxes : List (ScalarBox × List Nat) := [",
     ]

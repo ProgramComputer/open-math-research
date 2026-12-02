@@ -63,9 +63,20 @@ def write_height_blocks(output, index, block_size, links):
     if last_poisson > 1:
         source.append(f"theorem dropPoisson : state{last_poisson+1}WithPoisson.dropPoisson = "
                       f"state{last_poisson+1} := rfl")
+    chain = ".done"
+    for degree in reversed(block_starts):
+        if degree == last_poisson + 1 and last_poisson > 1:
+            chain = f".drop (.next step{degree} ({chain}))"
+        else:
+            chain = f".next step{degree} ({chain})"
+    chunks = ", ".join(f"costs{degree}" for degree in block_starts)
+    source.extend([
+        f"theorem certifiedTrace : HeightTrace inputs 2 state2 ([{chunks}] : List (List Nat)).flatten := by",
+        f"  exact {chain}",
+    ])
     # Lean references are lexical. Place definitions before their checked transitions.
-    definitions = [line for line in source if not line.startswith("theorem ")]
-    checks = [line for line in source if line.startswith("theorem ")]
+    definitions = [line for line in source if not line.startswith(("theorem ", "  exact "))]
+    checks = [line for line in source if line.startswith(("theorem ", "  exact "))]
     source = definitions + checks + [f"end {NAMESPACE}.Height{index:03}Trace"]
     (output / f"{module}.lean").write_text("\n".join(source) + "\n")
 

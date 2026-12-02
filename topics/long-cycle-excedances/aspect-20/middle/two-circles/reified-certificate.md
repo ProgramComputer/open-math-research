@@ -18,10 +18,12 @@ and height endpoints.
 
 Each generated numerical comparison uses `decide +kernel`. Python
 generates the inputs. The proofs compare them against the Lean definitions.
-The [reader](RationalAmplitudeScalarRead.lean) interprets validated weights and
-dot products in real units. This is the numerical part of the argument. The
-analytic relation to the actual log-numerator uses separate coefficient and
-trace bounds.
+The [scalar reader](RationalAmplitudeScalarRead.lean) interprets validated weights
+and dot products in real units. The [coefficient reader](RationalAmplitudeHeightRead.lean)
+starts from a validated seed and preserves the upward lattice and Poisson
+bounds through the complete trace. It takes real bounds for the original
+log-numerator coefficients as input. The analytic and original-row bounds
+are separate from these arithmetic checks.
 
 ## Reproduction
 
@@ -34,7 +36,7 @@ build=$(mktemp -d)
 export LEAN_PATH="$build:$LEAN_PATH"
 python3 -B "$topic/generate_reified_amplitude.py" "$build"
 python3 -B "$topic/generate_height_blocks.py" "$build" --links
-for module in RationalAmplitudeArithmetic RationalAmplitudeReaders RationalAmplitudeScalar RationalAmplitudeScalarRead RationalAmplitudeHeightStep; do
+for module in RationalAmplitudeArithmetic RationalAmplitudeReaders RationalAmplitudeScalar RationalAmplitudeScalarRead RationalAmplitudeHeightStep RationalAmplitudeHeightRead; do
   lean -DwarningAsError=true --root="$topic" -o "$build/$module.olean" "$topic/$module.lean" || exit
 done
 lean -DwarningAsError=true --root="$build" -o "$build/RationalAmplitudeWeights.olean" "$build/RationalAmplitudeWeights.lean" || exit

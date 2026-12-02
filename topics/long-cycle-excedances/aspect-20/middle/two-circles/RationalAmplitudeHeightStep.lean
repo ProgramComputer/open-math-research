@@ -90,4 +90,16 @@ def HeightInputs.advanceBlock (inputs : HeightInputs) (degree : Nat) :
     let (costs,last) := inputs.advanceBlock (degree+1) count next
     (cost::costs,last)
 
+/-- A proof object for consecutive verified blocks. The only permitted
+change of method drops a Poisson state while leaving the lattice alone. -/
+inductive HeightTrace (inputs : HeightInputs) : Nat → HeightState → List Nat → Prop
+  | done {degree state} : HeightTrace inputs degree state []
+  | next {degree count state next headCosts tail}
+      (check : inputs.advanceBlock degree count state = (headCosts,next))
+      (rest : HeightTrace inputs (degree+count) next tail) :
+      HeightTrace inputs degree state (headCosts ++ tail)
+  | drop {degree state costs}
+      (rest : HeightTrace inputs degree state.dropPoisson costs) :
+      HeightTrace inputs degree state costs
+
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude
