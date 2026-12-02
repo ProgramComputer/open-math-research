@@ -1,0 +1,34 @@
+{
+  "verdict": "pass",
+  "domain": {
+    "contact_multisets": 969,
+    "contact_orbits": 190,
+    "site_types": 42684,
+    "labelled_admissible_sites": 32834689,
+    "tip_automorphisms": 8
+  },
+  "total_site_types": 42684,
+  "positive_singleton_removals": 31599,
+  "positive_modes": {
+    "ordinary": 25904,
+    "augmented": 5695
+  },
+  "credit_slack_histogram": {
+    "0": 31093,
+    "1": 506
+  },
+  "retained_sites": 11085,
+  "boundary_permutations_checked": 8,
+  "domain_order_sha256": "83b328edf95ecd022d5d9f5f618b8695a2873008625b9811fa8e2e6378fffb9a",
+  "read_only_default": true,
+  "scope": "complete geometry/labels and31599 positive witnesses; no price or adaptive coverage claim",
+  "formal_verification": "none; no Lean/Rocq proof",
+  "file_sha256": {
+    "check.py": "2064a41a9e784916ac46d5e2cfc424133ce7cc7abdb50e58a156cd9219b7f96b",
+    "singletons.cpp": "2e96bdb881e1cfaa027e7a2ace7418db2ee563af85c855d6d2ae078473e2b4c2",
+    "positive-hints.json": "cc6b67b64085f97fee5209ba98c435b528324e5b37e86b165f7b9d5ff2798c12",
+    "retained-sites.json": "fc847c4df51db58e7451058dda812e2e2ac93df00e55261925e816c1d2057363",
+    "boundary-maps.json": "f591ec6906c3869de9858a9307b5d2008b358d587809c1d1c716489ff94ac996"
+  },
+  "elapsed_seconds": 4.145
+}
