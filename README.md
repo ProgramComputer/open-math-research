@@ -36,6 +36,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 ## Partial work
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
+- For Tuza’s conjecture, a [six-clique with distinct exterior pages](topics/tuza/high-codegree/six-clique-pages/README.md), [true twins with a ten-vertex subquartic common graph](topics/tuza/high-codegree/subquartic-twins/README.md), and [a twelve-vertex block missing at most five edges](topics/tuza/high-codegree/dense-block/README.md) have reviewed local reductions.
 - An [independent-common-neighborhood proof](topics/tuza/independent-codegree-four/README.md) handles the branch where the common neighbors of every edge in four triangles are independent. The [earlier reductions](topics/tuza/README.md#reviewed-reductions) handle the denser local configurations.
 - The [uniform outer-rank theorem for ordered partitions](topics/ordered-large-blocks/outer-ranks/README.md) gives one eventual cutoff across every threshold for any fixed number of outer ranks.
 - The [growing outer-rank theorems for ordered partitions](topics/ordered-large-blocks/growing-outer-ranks/README.md) give strict consecutive order in the theta and moving-pole regimes.

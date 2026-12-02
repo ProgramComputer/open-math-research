@@ -1,0 +1,74 @@
+{
+  "status": "Direct separated-page examples, local rules and repaired witnesses passed",
+  "order": 27,
+  "maximum_degree": 11,
+  "maximum_triangle_codegree": 5,
+  "fixed_page_packing": {
+    "packing": 15,
+    "selected": 31,
+    "marked_triangles": 101,
+    "defect": 1
+  },
+  "fixed_page_packing_minimum_selected_edges": 31,
+  "minimum_lower_bound_scope": "Paper argument in README, not an independent optimization program",
+  "one_triangle_repair": {
+    "packing": 16,
+    "selected": 32,
+    "marked_triangles": 101,
+    "defect": 0
+  },
+  "uniform_construction": {
+    "packing": 17,
+    "selected": 34,
+    "marked_triangles": 101,
+    "defect": 0
+  },
+  "local_uniform_rule": {
+    "residual_local_cases": 84,
+    "crossing_presence_patterns": 512
+  },
+  "missing_page_examples": [
+    {
+      "missing": 1,
+      "low_centers": 2,
+      "missing_core_triangles": 0,
+      "exterior_triangles": 6,
+      "packing": 20,
+      "selected": 40,
+      "marked_triangles": 52,
+      "defect": 0
+    },
+    {
+      "missing": 2,
+      "low_centers": 4,
+      "missing_core_triangles": 0,
+      "exterior_triangles": 6,
+      "packing": 19,
+      "selected": 38,
+      "marked_triangles": 51,
+      "defect": 0
+    },
+    {
+      "missing": 3,
+      "low_centers": 4,
+      "missing_core_triangles": 1,
+      "exterior_triangles": 6,
+      "packing": 19,
+      "selected": 38,
+      "marked_triangles": 50,
+      "defect": 0
+    },
+    {
+      "missing": 4,
+      "low_centers": 6,
+      "missing_core_triangles": 1,
+      "exterior_triangles": 6,
+      "packing": 18,
+      "selected": 36,
+      "marked_triangles": 49,
+      "defect": 0
+    }
+  ],
+  "scope": "Fixed-packing obstruction and positive separated-page reductions; not a Tuza counterexample or a general book-five theorem",
+  "formal_verification": "None"
+}

@@ -1,0 +1,57 @@
+{
+  "verdict": "pass",
+  "scope": "all ten-vertex common graphs of maximum degree four",
+  "reconstruction": "bipartite degree-two maximum flows over vertex cuts",
+  "generated_graphs": 108376,
+  "checked_reductions": 108376,
+  "counts": {
+    "Z_size_0": 1,
+    "Z_size_1": 108308,
+    "Z_size_2": 67,
+    "beyond_lemma46": 105812,
+    "lemma46": 2564
+  },
+  "edge_histogram": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 11,
+    "5": 25,
+    "6": 62,
+    "7": 149,
+    "8": 367,
+    "9": 883,
+    "10": 2024,
+    "11": 4319,
+    "12": 8333,
+    "13": 13974,
+    "14": 19703,
+    "15": 22322,
+    "16": 19221,
+    "17": 11649,
+    "18": 4419,
+    "19": 846,
+    "20": 60
+  },
+  "credit_slack_histogram": {
+    "0": 54899,
+    "1": 53477
+  },
+  "generator_command": [
+    "geng",
+    "-q",
+    "-D4",
+    "10"
+  ],
+  "generator_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642",
+  "catalogue_sha256": "ab4ce2bb3bbd5d15e9597e786372b386d942cc632e23fa901fe7c795c8167e7f",
+  "reconstructed_witness_sha256": "e9c1c5814353767bcc907afb08b7958012c8dc01ead63efb6ce11b26cf3d2c7f",
+  "source_sha256": {
+    "check.py": "75764a33febb7e9d72e328531aaa074a8c2bd480cdf743789f48e7f74ef41bdf",
+    "reconstruct.cpp": "833a0ad49c7aef8e3ff8339d3b59f2eeef88bd3c119e4fca3e7918f9c3ab0868"
+  },
+  "elapsed_seconds": 40.489,
+  "formal_verification": "none; no Lean or Rocq proof",
+  "repository_read_only_default_checked": true
+}

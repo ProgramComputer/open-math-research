@@ -8,6 +8,10 @@ For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)
 
 Every finite simple graph of maximum degree at most eleven in which each edge belongs to at most four triangles satisfies Tuza’s inequality. The proof allows arbitrary intersections among the four-triangle edges. One independent reconstruction leaves only three triangle-containing endpoint links in a hypothetical minimal counterexample. A second reviewer checked the resulting four-center packing and cover on all 83,521 labelled configurations. Together with the independent-neighborhood case this proves the degree- and book-bounded theorem. [Theorem and computational proof](book-four-eleven/README.md) · [Independent incidence review](book-four-eleven/review-incidence/README.md) · [Independent four-center review](book-four-eleven/review-four-centers/README.md)
 
+## Edges in five or more triangles
+
+At book number five, splitting a six-clique into two triples gives a direct six-center reduction when every edge has its own exterior page. At book number ten, endpoints must be true twins under the maximum degree bound. A two-center reduction covers every subquartic common graph, and a whole-block reduction covers the opposite extreme of at most five edges missing from a twelve-clique. [Three local theorems, proofs and independent reviews](high-codegree/README.md)
+
 ## The independent-common-neighbor branch
 
 The factor-two inequality holds for graphs of maximum degree at most eleven and book number at most four when the four common neighbors of each edge in four triangles are pairwise nonadjacent. This includes the $K_4$-free graphs under these two bounds. The proof leaves two possible links at a nonisolated vertex of an irreducible graph, then rules out both by marking three centers. A separate checker reconstructed 36,364 labelled configurations and verified the transported packings and covers. [Theorem, proof and replay](independent-codegree-four/README.md) · [Independent review](independent-codegree-four/review/README.md)
