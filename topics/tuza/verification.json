@@ -108,7 +108,7 @@
     "star/side-profiles.cpp": "c64a0c4b45b9cc61396eaf784714cac7bb7864aafc8fa1aa1f8048f3f4d69748",
     "star/verify.py": "7c932f131594a54ee030dafc3070a81d1aa32301e6092aad16a97e352096fddd",
     "path-isolate/README.md": "84e6a64fc9a0164712944c0f99ae56352ab4c2e6b2e05a73af3561a4429d8daf",
-    "path-isolate/link-catalogue.cpp": "9568b276185b011b58e56d2ed6b4b9b960a22fb28ec370747a058bbe6483c875",
+    "path-isolate/link-catalogue.cpp": "332eef40b40577fe6c8ad6083649964d90c7f48f8df7065d6bff72a2dc602c32",
     "path-isolate/pair-support.cpp": "e31be1ce2fc13f20c2fe76eaee25a6fdaf697327ffd880b17e2389b7f8118ff7",
     "path-isolate/profiles.cpp": "045f63f9fb1b70f05688c1f64ad9d184201e57b22e8741f714e760d95b443110",
     "path-isolate/results.json": "60f1efc0e512f4ad1978cd40bca28833b36c217f4bfc91e1af7fe4465f0c1551",
@@ -123,7 +123,27 @@
     "path-isolate/review-triple/reconstructed-certificates.json": "b9a7f0ee7f49fb0dd2ba4236d4385c67cc56bcc2f6230ef5bb7e54f443dbe623",
     "path-isolate/review-triple/results.json": "128149991ca3b0d1421c7820c48d4930767a66ec8633fecac8013f0da4c97d32",
     "path-isolate/triple-templates.json": "b0cda650ad31584ff1a3ce83f0b6b4e62eefeacb26f218711c124809d972bdab",
-    "path-isolate/verify.py": "f68f30bbe310d02d0b4dacd2deaa7e955ca4bc9e045707b5e43a9e6078a89bfe"
+    "path-isolate/verify.py": "f68f30bbe310d02d0b4dacd2deaa7e955ca4bc9e045707b5e43a9e6078a89bfe",
+    "independent-codegree-four/README.md": "84419fbf78cd01a5e4ebd0f7f6b27ce39ad7a854a8671e123bedf16548ea4817",
+    "independent-codegree-four/certificates/README.md": "27335b2367247251caa9740d4bc88683d8a3d0f387f99bbd32f5c7e950793f25",
+    "independent-codegree-four/certificates/check.py": "12eb8ce66fb3d0792458f9d9b482a06f56f99e8a765c64554bbc6f70c621f817",
+    "independent-codegree-four/certificates/model-sides.json": "eef5b34f7cb178d93b67a28e80b389dd2a1403c391657e6479c92bd857b05d00",
+    "independent-codegree-four/certificates/positive-witnesses.json": "c5c656732da066d861da2fb3143776c00f5ee3874a50fd4716e4a611e07ae6f5",
+    "independent-codegree-four/certificates/results.json": "84f77daa039f6aa1f20f9b54dfef3eee5c1148cb3385344f018c3ed50a4e8d06",
+    "independent-codegree-four/compatibility.cpp": "1e9765692bc04804523c55716fc74534d0c1a8629a2a9b75c826f1533ec56a6e",
+    "independent-codegree-four/results.json": "2bc037125f59fe1e3169b6420c8a16b7747a42715e20cf89dee6a830ff133a95",
+    "independent-codegree-four/review/README.md": "887961b3f4b67c0332743e5e43e9acec0b5ab99a87c964abd57437d40db44a2c",
+    "independent-codegree-four/review/certificates.json": "9de68ccbd7e43a052146d84991ecaba6561b192c51704b80d76834d55b6daa5b",
+    "independent-codegree-four/review/maps.cpp": "6fbe1b6ffbb807a3733a4367753c53ee79e81ac992291a67fab9f5b2d1eea3f2",
+    "independent-codegree-four/review/models.py": "56053096b435dbb08d143ffa21e3e54980210a230b519916b45eebac216ce978",
+    "independent-codegree-four/review/peer-review.md": "b9940c4d52bf4ea5a7a2b5487052e34e098bee0fa2dda8354cfea4643a489c54",
+    "independent-codegree-four/review/profiles.cpp": "b6fed70919de99002cd5969fdbdb87816dba66074c8338c869d71b6bba21a249",
+    "independent-codegree-four/review/pruning-data.json": "4ee372fe654fd86c97850fd6191935e3487c87c62d260204cdcb4fe5ee8f2748",
+    "independent-codegree-four/review/pruning.py": "7aff43af7ab8fd84efa58d26e7d91fecb1c30f0857447fd0b6434f428d322ebb",
+    "independent-codegree-four/review/singleton.cpp": "e9bb44fcdee48f95154a1acf2f51ecd7cdd1b2f2770681058ccd0709119906a3",
+    "independent-codegree-four/review/verification.json": "1a554c36d9a81f57b3f89b04e03b471d0da42e82f7b3dccf918ab14a2630b91a",
+    "independent-codegree-four/review/verify.py": "9e8a3e653d7246e633526704ad44c574ba8b41a8fb23af5ea802b3b10a3cb457",
+    "independent-codegree-four/verify.py": "70c63e191c3f322e7d2a70c77280718487107a9a5290c74bbe545d7fb8d661cf"
   },
   "next_approach_test": {
     "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
@@ -236,5 +256,19 @@
       "ordered_labelled_triples_checked": 1792,
       "formal_verification": "None"
     }
+  },
+  "independent_codegree_four": {
+    "claim": "Tuza inequality for maximum degree at most 11, maximum edge triangle-codegree at most 4, and an independent common neighborhood at every codegree-four edge.",
+    "formal_verification": "None",
+    "full_original_conjecture": false,
+    "review_type": "Independent, non-blind, agent-assisted, mathematical scope and exact computational replay",
+    "proof": "independent-codegree-four/README.md",
+    "producer": "independent-codegree-four/results.json",
+    "review": "independent-codegree-four/review/README.md",
+    "review_results": "independent-codegree-four/review/verification.json",
+    "initial_types": 88,
+    "final_types": 2,
+    "positive_certificates": 368,
+    "independently_checked_labelled_models": 36364
   }
 }
