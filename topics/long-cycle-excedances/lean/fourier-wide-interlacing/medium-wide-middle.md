@@ -18,3 +18,33 @@ python3 -Bu topics/long-cycle-excedances/lean/fourier-wide-interlacing/check-med
 ```
 
 The narrower proof at size 4,800 first compiled and replayed at `c63dbead09f219021656c7afcc1d0bbc894f7931`. The generalized source has an independent agent-assisted review of the seam, phase signs, root-list join, and literal theorem scope. The reviewer disclosed work on existing supplying results. [Earlier run](https://github.com/ProgramComputer/open-math-research/actions/runs/46936907685) · [Independent review](https://github.com/ProgramComputer/open-math-research/pull/387#pullrequestreview-6156548363)
+
+## Fractional seam at aspect twenty
+
+For $n\ge1000$, the same fractional seam satisfies
+$b>(12/5)\sqrt n$. Use $\cos\theta>99/100$ and
+$\theta\sqrt n\le(19/50)\pi$ in
+$b=\pi\cos\theta/\sin\theta$. If $20k\le n$, then
+$(12/5)\sqrt n\ge10\sqrt k$, so the principal phase estimate applies
+at the seam. The existing phase cells supply the signed middle list.
+
+`RepositoryQuotientAudit.original_wide_interlacing_of_centered_and_exterior_of_aspect20`
+gives the original strict quotient and weak literal interlacing conclusions
+for $n\ge1000$, $k\ge8$ and $20k\le n$, with the centered rows and the
+ordered exterior witnesses as hypotheses.
+
+The aspect-twenty replay checked source commit
+`fcc90ee744fee22402e0187fc03ba8670e936e25` with Lean 4.33.1
+(`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+The 193 repository compiler inputs, eight Fourier patch digests and
+effective staged inputs match. The bundled checker replayed both
+changed modules. The nine declaration audits, including the
+aspect-twenty theorem, use `propext`, `Classical.choice`, and `Quot.sound`.
+[Hosted run](https://github.com/ProgramComputer/open-math-research/actions/runs/46945458809) ·
+[Independent source and scope review](https://github.com/ProgramComputer/open-math-research/pull/395#pullrequestreview-6157219905)
+
+The log SHA-256 is
+`a23f79de659a28c84f4dce40dd5a724c00f2a51d2a0366026a6325f253819ec3`.
+Artifact `15641533436` has archive SHA-256
+`4076cebde71abae97b939989d3238ba4d4000ed57388c0785d64d337150a3fd3`.
