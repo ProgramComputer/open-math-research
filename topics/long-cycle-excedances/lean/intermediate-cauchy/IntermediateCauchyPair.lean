@@ -24,7 +24,7 @@ theorem intermediate_cauchy_pair {n : ℕ} {M r R U C S : ℝ}
   have hW : 0≤W := by dsimp [W]; positivity
   have hW_eq : W*B=(10000:ℝ)^2*exp M*(r/R)^n := by
     dsimp only [W,B]
-    field_simp <;> ring
+    field_simp
   have small' : W*B < 1/5000 := hW_eq.trans_lt small
   have hratio : ‖(r:ℂ)/(R:ℂ)‖ ≤ 1 := by
     rw [norm_div,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs,
