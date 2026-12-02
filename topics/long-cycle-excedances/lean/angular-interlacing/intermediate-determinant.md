@@ -26,7 +26,29 @@ uses reciprocity to recover the complete root lists.
 [Higher sizes](../all-aspect-exterior/IntermediateOrderedExterior.lean) ·
 [Original seam theorem](../all-sizes-high-cutoff/IntermediateLiteralInterlacing.lean)
 
-The pinned build and replay for this composition are pending.
+## Verification
+
+The [hosted run](https://github.com/ProgramComputer/open-math-research/actions/runs/46983096269)
+compiled 366 repository modules at source
+`af690878da37d22677ed34e0a8ac59416f1cdf70`. It used Lean 4.33.1 at
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, mathlib at
+`0df444a360eaa60ab8c11dca51a86af692955474` and supplying sources at
+`46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554`. Lean's bundled checker
+replayed `OriginalIntermediateDeterminant`. Its endpoint
+`RepositoryQuotientAudit.original_bounded_intermediate_interlacing_of_determinant`
+uses only `propext`, `Classical.choice` and `Quot.sound`.
+
+An independent agent-assisted scope review checked the size split at
+999 and 1000, including the upper endpoint 9999. Both exterior sources
+place their ordered original old roots below the same integer seam and
+supply the signs of the original successor at fixed cutoff. The review
+also checked the row-specific factorial normalization and the degree,
+common zero and interlacing conventions in the conclusion.
+
+The [archived log](https://github.com/ProgramComputer/open-math-research/actions/runs/46983096269/artifacts/15663712574)
+has SHA-256 `52c45d9c1277c2d8c63a82400ab12abe3cabac8583bb0cb65e7bb3b88ddca019`.
+The artifact archive digest is
+`d60eb4b0c8a340bab93aa50d9d6cc3e1b08db99a0f4e2025c5544e2f713bdb4b`.
 
 ~~~sh
 driver=topics/long-cycle-excedances/lean/angular-interlacing/check-intermediate-determinant.py
