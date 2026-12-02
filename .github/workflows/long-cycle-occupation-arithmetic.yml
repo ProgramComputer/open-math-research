@@ -1,0 +1,60 @@
+name: Long-cycle occupation arithmetic
+on:
+  workflow_dispatch:
+    inputs:
+      high_angle:
+        description: Check the 127 high-angle slabs
+        type: boolean
+        default: false
+  push:
+    branches: [review/long-cycle-occupancy-arithmetic-full]
+  pull_request:
+    branches: [research]
+    paths:
+      - '.github/workflows/long-cycle-occupation-arithmetic.yml'
+      - 'topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/**'
+
+permissions:
+  contents: read
+
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        span: ${{ fromJSON((inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full') && '["19:35", "35:51", "51:67", "67:83", "83:99", "99:115", "115:131", "131:146"]' || '["0:5", "5:12", "12:19"]') }}
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch the reviewed occupancy rows
+        run: git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if [[ "$RUNNER_ENVIRONMENT" = github-hosted ]] && (( $(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}') < 45*1024*1024 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          fi
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and replay exact occupation slabs
+        env:
+          SPAN: ${{ matrix.span }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
+          python3 -Bu "$driver" "$RUNNER_TEMP/occupation-proof" --start "${SPAN%:*}" --stop "${SPAN#*:}" 2>&1 | tee "$RUNNER_TEMP/occupation-check.log"
+      - name: Preserve axiom and replay report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: occupation-arithmetic-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/occupation-check.log
+          retention-days: 30
