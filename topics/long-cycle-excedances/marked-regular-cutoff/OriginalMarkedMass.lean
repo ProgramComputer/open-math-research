@@ -53,7 +53,7 @@ theorem original_marked_residual_mass {k N n : ℕ} (hk : 2 ≤ k) (hn : n ≤ N
       · subst t
         simp [show k ≠ 0 by omega]
       · by_cases ht₀ : t=0
-        · subst t; simp [Nat.zero_ne_of_pos (by omega : 0 < k)]
+        · subst t; simp [show (0:ℕ) ≠ k by omega]
         · simp [he,ht₀])
     (by
       intro q _ t ht

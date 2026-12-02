@@ -45,7 +45,7 @@ theorem occupation_forced_mark {k s : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (hk
   calc
     _ = ((k:ℝ)^2*b)*(R/gap)/((k:ℝ)*sin θ)^2 := by
       rw [mul_pow,div_eq_mul_inv,div_eq_mul_inv,mul_inv_rev]
-      field_simp <;> ring
+      field_simp
     _ ≤ (v*(W/gap))/((k:ℝ)*sin θ)^2 := div_le_div_of_nonneg_right hcmp (sq_nonneg _)
     _ ≤ _ := div_le_div_of_nonneg_left (mul_nonneg hv₀ (div_nonneg (hR.trans hW) hgap))
       (sq_pos_of_pos hA) (pow_le_pow_left₀ hA.le hc 2)

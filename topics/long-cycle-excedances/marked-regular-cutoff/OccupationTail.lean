@@ -76,7 +76,7 @@ theorem occupation_signed_tail {e : ℕ} (he : 3 ≤ e) {c : ℝ} (hc : 0 ≤ c)
     dsimp only [g,occupationTailWeight]
     have h₁ : (1:ℝ) ≤ 33+2*(i:ℝ) := by linarith [Nat.cast_nonneg (α:=ℝ) i]
     have h₂ := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1) h₁ 2
-    have : 0 ≤ (33+2*(i:ℝ))^2-1 := by norm_num at h₂; linarith
+    have : 0 ≤ (33+2*(i:ℝ))^2-1 := sub_nonneg.mpr (by simpa only [one_pow] using h₂)
     positivity
   have pref (N : ℕ) : ∑ i ∈ range N, g i ≤ U := by
     have tel (n : ℕ) : (∑ i ∈ range n, (1/((i:ℝ)+1)-1/((i:ℝ)+2))) = 1-1/((n:ℝ)+1) := by
@@ -103,6 +103,7 @@ theorem occupation_signed_tail {e : ℕ} (he : 3 ≤ e) {c : ℝ} (hc : 0 ≤ c)
   have upper : ∑ q ∈ H,f q ≤ U := by
     apply finite_tail_limb H (fun q => (q-16).toNat) f g U _ _ hg pref
     · intro q h r h' eq
+      dsimp only at eq
       have := (mem_filter.mp h).2; have := (mem_filter.mp h').2
       omega
     · intro q h
@@ -113,6 +114,7 @@ theorem occupation_signed_tail {e : ℕ} (he : 3 ≤ e) {c : ℝ} (hc : 0 ≤ c)
   have lower : ∑ q ∈ L,f q ≤ U := by
     apply finite_tail_limb L (fun q => (-q-17).toNat) f g U _ _ hg pref
     · intro q h r h' eq
+      dsimp only at eq
       have := (mem_filter.mp h).2; have := (mem_filter.mp h').2
       omega
     · intro q h
