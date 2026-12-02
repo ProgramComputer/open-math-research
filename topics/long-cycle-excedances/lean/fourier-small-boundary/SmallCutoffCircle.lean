@@ -14,7 +14,7 @@ theorem small_cutoff_circle_decay {k r R a : ℝ} (hk : 8 ≤ k) (hr : 0 < r) (h
   let t := R/r
   have ht : 0 < t := div_pos hR hr
   have hsq : t^2=1+a/k := by
-    dsimp only [t]; rw [div_pow,hR2]; field_simp <;> ring
+    dsimp only [t]; rw [div_pow,hR2]; field_simp
   have hv : a/k ≤ 1/4 := (div_le_iff₀ hk0).mpr (by linarith)
   have hThi : t ≤ 9/8 := by nlinarith only [hsq,hv,sq_nonneg (t-9/8)]
   have hden : t*(1+t) ≤ 12/5 := by linarith only [hsq,hv,hThi,show t*(1+t)=t+t^2 by ring]
@@ -71,7 +71,7 @@ theorem small_cutoff_selected_circle_of_aspect {n k s r : ℝ} (hX : 100*k ≤ n
     apply (mul_le_mul_of_nonneg_left hsum hd.le).trans
     apply le_of_eq
     rw [hc]
-    dsimp only [x]; field_simp <;> ring
+    dsimp only [x]; field_simp
   have hsquared (l : ℤ) : c*r^2/k ≤ |R^2-‖(s:ℂ)+(2*(l:ℂ)+1)*π*Complex.I‖^2| := by
     have e : (s:ℂ)+(2*(l:ℂ)+1)*π*Complex.I = (⟨s,(2*(l:ℝ)+1)*π⟩ : ℂ) := by
       apply Complex.ext <;> simp [Complex.mul_re,Complex.mul_im]
