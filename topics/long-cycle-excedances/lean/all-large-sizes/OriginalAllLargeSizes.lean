@@ -5,7 +5,7 @@ import RepositoryWideInterlacing
 set_option autoImplicit false
 noncomputable section
 namespace RepositoryQuotientAudit
-open LongCycles OpenMathResearch.LongCycleExcedances
+open LongCycles LongCycleBounds LongCycleFinite OpenMathResearch.LongCycleExcedances
 
 private theorem large_cutoff_before_two_cycles {n k : ℕ}
     (hk : 55 ≤ k) (hkn : k ≤ n) (h : n < 2*k) :
