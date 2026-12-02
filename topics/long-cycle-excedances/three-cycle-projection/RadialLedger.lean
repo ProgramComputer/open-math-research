@@ -52,8 +52,7 @@ theorem cycle_table_via_units {n m : ℕ} (hn : 0<n) (lo : n≤4*m) (hi : m≤n)
   have ix : 24+i.val=96*m/n := by dsimp only [i]; omega
   rw [ix] at h
   change (↑⌈(10^7:ℚ)*twoCycleBudget (96*m/n) w⌉:ℚ)/10^7 = (cycleRadialUnits i w:ℚ)/10^7
-  rw [←h]
-  norm_cast
+  simp only [←h,Int.cast_natCast]
 
 #print axioms cycle_table_via_units
 #print axioms cycle_radial_units_antitone

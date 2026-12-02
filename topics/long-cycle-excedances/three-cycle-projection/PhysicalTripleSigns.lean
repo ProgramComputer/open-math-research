@@ -17,8 +17,8 @@ theorem physical_triple_loss {n k i j : ℕ} (hn : 251 ≤ n) (h4 : n ≤ 4*k)
     let r := π/sin θ
     let M := scaledMoment r (-exp (-(r*cos θ)))
     let d := twoCycleContrast (sin (α+θ)/sin θ) (sin α/sin θ) M
-    -tripleMomentCost (cycleTableBudget n i false) (cycleTableBudget n j false)
-      (cycleTableBudget n (n-i-j) true) ≤ M i*M j*d (n-i-j) := by
+    (-(tripleMomentCost (cycleTableBudget n i false) (cycleTableBudget n j false)
+      (cycleTableBudget n (n-i-j) true))) ≤ M i*M j*d (n-i-j) := by
   let α := (n:ℝ)*θ
   have x := (three_cycle_physical (m:=i) hn (by omega) hS hC ha α).1
   have y := (three_cycle_physical (m:=j) hn (by omega) hS hC ha α).1
