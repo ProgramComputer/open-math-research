@@ -48,7 +48,11 @@ theorem two_cycle_moment_bounds {n m d : ℕ} (hd : 3 ≤ d) (hm : 2*d ≤ m)
     have hw : w ≠ 0 := by
       intro hz
       have hi := congrArg Complex.im hz
-      simp [w,Complex.mul_im,Complex.mul_re] at hi
+      have him : w.im = p*sin θ := by
+        simp only [w,Complex.add_im,Complex.mul_im,Complex.mul_re,Complex.ofReal_re,
+          Complex.ofReal_im,Complex.I_re,Complex.I_im,zero_mul,mul_zero,one_mul,
+          add_zero,zero_add,sub_zero]
+      rw [him,Complex.zero_im] at hi
       exact (mul_ne_zero hp₀.ne' hS.ne') hi
     have h := two_cycle_project_norm hS.ne' hp (rfl : w = _) hw m (α:=α)
     have hf : f (i+1) = w⁻¹ := by
@@ -62,7 +66,8 @@ theorem two_cycle_moment_bounds {n m d : ℕ} (hd : 3 ≤ d) (hm : 2*d ≤ m)
       rw [Complex.ofReal_div,Complex.ofReal_div]
       ring
     rw [hlin]
-    simpa only [abs_of_pos hp₀,mul_comm,Bool.true_eq,if_true] using h
+    change _ ≤ p*‖w⁻¹‖^(m+1)
+    rwa [abs_of_pos hp₀,mul_comm (‖w⁻¹‖^(m+1)) p] at h
   have H := (two_cycle_first_mode ht).2
   have sumG : HasSum g ((u:ℂ)*A m-(v:ℂ)*A (m+1)) :=
     (h₀.1.hasSum.mul_left (u:ℂ)).sub (h₁.1.hasSum.mul_left (v:ℂ))

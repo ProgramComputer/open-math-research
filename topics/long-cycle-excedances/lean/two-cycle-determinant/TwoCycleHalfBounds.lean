@@ -37,7 +37,8 @@ theorem two_cycle_physical_prefix {n m d : ℕ} (hd : 3 ≤ d) (hm : 2*d ≤ m)
       ring
     rw [hid] at hp
     apply mul_le_mul_of_nonneg_left hp
-    cases weighted <;> simp <;> positivity
+    cases weighted <;> simp
+    positivity
   · unfold twoCycleBudget twoCycleKernel
     push_cast
     rfl
@@ -46,7 +47,15 @@ theorem two_cycle_budget_margins :
     (twoCycleBudget 32 false:ℝ) ≤ 1/4 ∧ (twoCycleBudget 32 true:ℝ) ≤ 7/10 ∧
     (twoCycleBudget 96 true:ℝ) ≤ 1/25 := by
   obtain ⟨h₀,h₁,h₂⟩ := two_cycle_kernel_scalar_checks
-  exact ⟨by exact_mod_cast h₀.le,by exact_mod_cast h₁.le,by exact_mod_cast h₂.le⟩
+  change twoCycleBudget 32 false < 1/4 at h₀
+  change twoCycleBudget 32 true < 7/10 at h₁
+  change twoCycleBudget 96 true < 1/25 at h₂
+  have castBound {a b : ℚ} (h : a < b) : (a : ℝ) ≤ (b : ℝ) :=
+    Rat.cast_le.mpr h.le
+  refine ⟨?_,?_,?_⟩
+  · simpa only [Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using castBound h₀
+  · simpa only [Rat.cast_div,Rat.cast_ofNat] using castBound h₁
+  · simpa only [Rat.cast_div,Rat.cast_one,Rat.cast_ofNat] using castBound h₂
 
 private theorem positive_mode_index (i : ℕ) : 2*((i+1:ℕ):ℝ)+1 = 3+2*(i:ℝ) := by
   push_cast

@@ -44,8 +44,8 @@ theorem original_intermediate_two_cycle_interlacing {n k : ℕ} (hn : 251 ≤ n)
     dsimp only at h
     rw [two_cycle_angular_eval (by omega : 0<n),two_cycle_angular_eval (by omega : 0<n+1)] at h
     dsimp only at h
-    simpa only [P,Q,Nat.cast_one,div_eq_mul_inv,mul_sub] using (by
-      convert h using 1 <;> ring))
+    change 0 < (1:ℝ)/sin θ*(sin ((n:ℝ)*θ+θ)*_ - sin ((n:ℝ)*θ)*_)
+    convert h using 1 <;> ring)
   have hfront : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
       0 < f i ∧ f i < exp (-exteriorIntegerSeamLog n) ∧ (enumerator n k).eval (-f i) = 0 ∧
       0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i) := by
