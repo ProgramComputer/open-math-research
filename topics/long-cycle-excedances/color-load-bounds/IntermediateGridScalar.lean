@@ -58,19 +58,22 @@ theorem original_intermediate_grid_scalar {n k p q : ℕ}
       _ ≤ (v/2)/((n:ℝ)+1) :=
         div_le_div_of_nonneg_right (by linarith only [h2p]) (by positivity)
       _ ≤ (v/2)/(n:ℝ) := div_le_div_of_nonneg_left (by positivity) hn0 (by linarith)
-      _ = _ := by rw [←hv2]; field_simp [hv.ne']; ring
+      _ = _ := by rw [←hv2]; field_simp [hv.ne']
   have hD : 0 < D := by dsimp only [D]; positivity
   have hR : D ≤ R := by
     have hterm : (k:ℝ)*q/n ≤ (153/400:ℝ)*((k:ℝ)/v) := by
       calc
         _ ≤ ((k:ℝ)*((153/400:ℝ)*v))/(n:ℝ) :=
           div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hqv (by positivity)) hn0.le
-        _ = _ := by rw [←hv2]; field_simp [hv.ne']; ring
+        _ = _ := by rw [←hv2]; field_simp [hv.ne']
     dsimp only [D,R]
     linarith only [hterm]
   have hR27 : R ≤ 27 := by dsimp only [R]; linarith only [hkv]
   have hU : B ≤ U := by dsimp only [B,U]; linarith only [hmesh']
-  have hU0 : 0 ≤ U := by dsimp only [U,ε]; positivity
+  have hB0 : 0 ≤ B := by
+    have hp0 : (0:ℝ) < p := by exact_mod_cast hp
+    dsimp only [B,ε]
+    positivity
   have hR0 : 0 ≤ R := hD.le.trans hR
   have hproduct : U*R =
       1/(2*v)+(47/100:ℝ)/u+ε+(51/100:ℝ)*((k:ℝ)/n)+
@@ -98,14 +101,15 @@ theorem original_intermediate_grid_scalar {n k p q : ℕ}
   have hα : 0 < α :=
     pos_of_mul_pos_left ((by norm_num : (0:ℝ) < 99/100).trans_le hscaled) hD.le
   refine ⟨hα,?_,?_⟩
-  · apply (mul_lt_mul_iff_right₀ hD).1
+  · apply lt_of_mul_lt_mul_right _ hD.le
     calc
-      B*D ≤ U*R := mul_le_mul hU hR hD.le hU0
+      B*D ≤ B*R := mul_le_mul_of_nonneg_left hR hB0
+      _ ≤ U*R := mul_le_mul_of_nonneg_right hU hR0
       _ < (46/100:ℝ)*(99/100) := hbudget
       _ ≤ (46/100:ℝ)*α*D := by
         rw [mul_assoc]
         exact mul_le_mul_of_nonneg_left hscaled (by norm_num)
-  · apply (mul_lt_mul_iff_right₀ hD).1
+  · apply lt_of_mul_lt_mul_right _ hD.le
     calc
       ε*D ≤ ε*27 := mul_le_mul_of_nonneg_left (hR.trans hR27) (by positivity)
       _ < (1/1000:ℝ)*(99/100) := by norm_num [ε]
