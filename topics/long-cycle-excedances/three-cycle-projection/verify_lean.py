@@ -7,7 +7,7 @@ LEAN = HERE.parent / "lean"
 AUDIT = runpy.run_path(str(LEAN / "fourier-wide-interlacing" / "check.py"))
 ROOT = "OriginalThreeCycleProjection"
 MODULES = {
-    ROOT, "OriginalFourTerms", "OriginalPointedRows", "FirstCycleCoefficients",
+    ROOT, "CycleSupport", "PhysicalCompanionSigns", "PhysicalTripleSigns", "BoxGeometry", "RadialLedger", "OriginalFourTerms", "OriginalPointedRows", "FirstCycleCoefficients",
     "PointedCycleExp", "NeighborConvolution", "ProjectedFourTerms", "Subdivision",
     "ThreeCyclePhysical", "ThreeCycleProducts", "ThreeCycleCosineFloor", "ThreeCycleWeightedSum",
 }
