@@ -8,8 +8,8 @@ open LongCycles Real OpenMathResearch.LongCycleExcedances
 
 /-- At every adjacent central balance, both directions of the original
 coefficient ratio preserve geometric suppression by a factor below 1/150. -/
-theorem original_intermediate_rank_suppression {n k h : ℕ} (hn : 1000 ≤ n) (hN : n ≤ 10000)
-    (hc : 4*k ≤ n) (hK : n ≤ 21*k) (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
+theorem original_intermediate_rank_suppression_from_two {n k h : ℕ} (hn : 1000 ≤ n) (hN : n ≤ 10000)
+    (hc : 2*k ≤ n) (hK : n ≤ 21*k) (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
     let α (r : ℕ) := (enumerator n k).coeff r/(r:ℝ)^n
     max (α h/α (h+1)) (α (h+1)/α h) * exp (-((n:ℝ)/((h:ℝ)+1)^2)) < 1/150 := by
   let v := sqrt (n:ℝ)
@@ -29,8 +29,8 @@ theorem original_intermediate_rank_suppression {n k h : ℕ} (hn : 1000 ≤ n) (
   have mesh' : 4*h^2 ≤ n := (Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (Nat.le_succ h) 2)).trans mesh
   have hpR : (0:ℝ) < h := Nat.cast_pos.mpr hh
   have hpN : (0:ℝ) < (h:ℝ)+1 := by positivity
-  have forward := original_intermediate_window_ratio hn hN hc hK hh (Nat.succ_pos h) mesh' (by omega)
-  have back := original_intermediate_window_ratio hn hN hc hK (Nat.succ_pos h) hh mesh (by omega)
+  have forward := original_intermediate_window_ratio_from_two hn hN hc hK hh (Nat.succ_pos h) mesh' (by omega)
+  have back := original_intermediate_window_ratio_from_two hn hN hc hK (Nat.succ_pos h) hh mesh (by omega)
   change α h/α (h+1) ≤ (128/25:ℝ)*max 1 (((h+1:ℕ):ℝ)/h) at forward
   change α (h+1)/α h ≤ (128/25:ℝ)*max 1 ((h:ℝ)/(h+1:ℕ)) at back
   push_cast at forward back
@@ -48,5 +48,12 @@ theorem original_intermediate_rank_suppression {n k h : ℕ} (hn : 1000 ≤ n) (
       linarith)
     exact max_le (by linarith only [forward,hr6]) (by linarith only [back])
 
+theorem original_intermediate_rank_suppression {n k h : ℕ} (hn : 1000 ≤ n) (hN : n ≤ 10000)
+    (hc : 4*k ≤ n) (hK : n ≤ 21*k) (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
+    let α (r : ℕ) := (enumerator n k).coeff r/(r:ℝ)^n
+    max (α h/α (h+1)) (α (h+1)/α h) * exp (-((n:ℝ)/((h:ℝ)+1)^2)) < 1/150 :=
+  original_intermediate_rank_suppression_from_two hn hN (by omega) hK hh hH
+
+#print axioms original_intermediate_rank_suppression_from_two
 #print axioms original_intermediate_rank_suppression
 end RepositoryQuotientAudit
