@@ -46,3 +46,5 @@ Lean 4.33.1 checked the two-grid lag bound, the exact coefficient-window tests a
 python3 -I topics/long-cycle-excedances/lean/all-aspect-exterior/check-half.py
 python3 -I topics/long-cycle-excedances/lean/front-envelope-sums/check.py /tmp/all-aspect-exterior
 ~~~
+
+The change between the actual intermediate rows is bounded relative to each positive central coefficient. [Statement and verification](intermediate-insertion.md)
