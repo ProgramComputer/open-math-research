@@ -109,7 +109,7 @@ def read(name):
     return subprocess.check_output(["git", "show", REVISION + ":" + SHARDS + name], cwd=ROOT)
 
 
-def main():
+def archived_bounds():
     manifest = json.loads(read("manifest.json"))
     digest = sha256()
     # Each reduced rational angle needs just the tightest bound on each side.
@@ -140,13 +140,18 @@ def main():
             pairs.add((n, k))
     require(digest.hexdigest() == manifest["stream_sha256"] == STREAM, "archive identity")
     require(records == 540468 and len(pairs) == 82261, "restricted scope")
+    return bounds, records, len(pairs)
+
+
+def main():
+    bounds, records, pair_count = archived_bounds()
     a, b = atan_inverse(5)
     c, d = atan_inverse(239)
     pi = 16*a - 4*d, 16*b - 4*c
     for t, (lower, upper) in sorted(bounds.items()):
         yl, yu = angle_sample(t, pi)
         require(lower < yl <= yu < upper, f"angular placement failed at {t}")
-    print(f"{records} windows, {len(pairs)} nonempty pairs, {len(bounds)} distinct angles")
+    print(f"{records} windows, {pair_count} nonempty pairs, {len(bounds)} distinct angles")
     print(f"Strict placement passed using {BITS}-bit outward-rounded integer arithmetic.")
 
 
