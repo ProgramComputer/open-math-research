@@ -31,8 +31,8 @@ def occupiedMultipleResidual (k t : ℕ) (θ : ℝ) (A : Finset ℤ) (a : ℤ) :
   let F := occupiedPrimitive k (cos θ) (sin θ) a
   PowerSeries.coeff (R := ℂ) t ((∏ v ∈ A.erase a, (1+F v))-1-∑ v ∈ A.erase a, F v)
 
-theorem atom_multiple_one_pole_on_range (slab : Fin 9) {k n lower upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+theorem atom_multiple_one_pole_on_range_of_virtual_size (slab : Fin 9) {k n lower upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX slab*k) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
     {uCap : ℝ} (huCap : (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ) ≤ uCap)
     (A : Finset ℤ) (a : ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
@@ -41,9 +41,8 @@ theorem atom_multiple_one_pole_on_range (slab : Fin 9) {k n lower upper t : ℕ}
     ‖occupiedMultipleResidual k t θ A a‖*‖(pairedPoleDenom (cos θ) (sin θ) a)⁻¹‖^k/sin θ ≤
       uCap * ∑ b ∈ range 241,
         atomMultiplePoleBudgetOnRange lower (linearSlabX slab) upper b (linearSlabLower slab) q (linearSlabTable slab) a := by
-  have hx : upper ≤ 48 := hupper.trans
-    (by fin_cases slab <;> norm_num [linearSlabX])
-  have hk : 192 ≤ k := by have := hnX.trans (Nat.mul_le_mul_right k hx); omega
+  have hx : linearSlabX slab ≤ 48 := by fin_cases slab <;> norm_num [linearSlabX]
+  have hk : 192 ≤ k := by have := hNv.trans (Nat.mul_le_mul_right k hx); omega
   let P := markedMultiple (A.erase a) (literalMarkedPrimitive k (n+1) (cos θ) (sin θ) a)
   let ρ := ‖(pairedPoleDenom (cos θ) (sin θ) a)⁻¹‖
   have hp : ‖occupiedMultipleResidual k t θ A a‖ ≤ (P.eval 1).coeff t :=
@@ -57,8 +56,19 @@ theorem atom_multiple_one_pole_on_range (slab : Fin 9) {k n lower upper t : ℕ}
   rw [finite_marked_degree P 240 t hcut] at hp
   apply (div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right hp (pow_nonneg (norm_nonneg _) k)) hS.le).trans
   rw [sum_mul,sum_div,mul_sum]
-  exact sum_le_sum (fun b _ => atom_multiple_bin_on_range slab hd hn hupper hnX hl hlo he hS hU huCap A a q hq hrec)
+  exact sum_le_sum (fun b _ => atom_multiple_bin_on_range_of_virtual_size slab hd hNv hupper hnX hl hlo he hS hU huCap A a q hq hrec)
 
+theorem atom_multiple_one_pole_on_range (slab : Fin 9) {k n lower upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+    (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
+    {uCap : ℝ} (huCap : (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ) ≤ uCap)
+    (A : Finset ℤ) (a : ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
+    (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    ‖occupiedMultipleResidual k t θ A a‖*‖(pairedPoleDenom (cos θ) (sin θ) a)⁻¹‖^k/sin θ ≤
+      uCap * ∑ b ∈ range 241,
+        atomMultiplePoleBudgetOnRange lower (linearSlabX slab) upper b (linearSlabLower slab) q (linearSlabTable slab) a :=
+  atom_multiple_one_pole_on_range_of_virtual_size slab hd (hn.trans (hnX.trans (Nat.mul_le_mul_right k hupper))) hupper hnX hl hlo he hS hU huCap A a q hq hrec
 
 theorem atom_multiple_one_pole (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
     (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
@@ -78,6 +88,7 @@ theorem atom_multiple_one_pole (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→ℝ
   simpa only [atomMultiplePoleBudgetOnRange, atomMultiplePoleBudget, one_mul] using
     atom_multiple_one_pole_on_range slab hd hn le_rfl hnX hl hlo he hS hU hu A a q hq hrec
 
+#print axioms atom_multiple_one_pole_on_range_of_virtual_size
 #print axioms rounded_gap_nonnegative
 #print axioms atom_multiple_one_pole_on_range
 #print axioms atom_multiple_one_pole
