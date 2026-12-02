@@ -128,7 +128,20 @@ def endpoint_groups(archive, limit):
         yield group
 
 
-def write(output, k, width, block, adaptive=False, gap_block=0):
+def packed_radix_schedule(k, last, width, weights, rows):
+    decode = SOURCE["decode"]
+    weight_bits = max(weights).bit_length()
+    packed = 0
+    for n in range(k, last):
+        lag = rows[n+1-k]
+        bits = weight_bits + max(map(decode, lag)).bit_length() + width.bit_length()
+        if bits >= 1 << 16:
+            raise ValueError(f"Radix width exceeds 16-bit storage at size {n}")
+        packed |= bits << (16*(n-k))
+    return packed
+
+
+def write(output, k, width, block, adaptive=False, gap_block=0, packed_recurrence=False):
     archive = read_cutoff(k)
     last = max(archive) + 1
     weights, rows = rounded_rows(k, width, last)
@@ -160,7 +173,26 @@ def write(output, k, width, block, adaptive=False, gap_block=0):
     data = prefix + "Data"
     packed = [sum(word << (64*i) for i, word in enumerate(row)) for row in rows]
     storage = "\n".join(f"private def row{n} : ℕ := {packed[n]:#x}" for n in range(k, last + 1))
-    module(data, ["RepositoryCompactRows", "PackedRowsParameterized"], f"""
+    data_imports = ["RepositoryCompactRows", "PackedRowsParameterized"]
+    data_axioms = ["ledgerSeed", "ledgerWeightAgrees"]
+    step_backend = ""
+    step_check = "ledgerStep"
+    step_readout = "List.all_eq_true.mp checks n hmem"
+    if packed_recurrence:
+        data_imports.append("PackedRecurrenceCheck")
+        data_axioms.append("ledgerPackedStep_sound")
+        radix = packed_radix_schedule(k, last, width, weights, rows)
+        step_backend = f"""private def radixSchedule : ℕ := {radix:#x}
+private def radixBits (n : ℕ) : ℕ := (radixSchedule >>> (16 * (n-{k}))) % (1 <<< 16)
+def ledgerPackedStep (n : ℕ) : Bool :=
+  packedRecurrenceCheck {k} n ledgerWidth (radixBits n) ledgerWeights
+    (ledgerRow n) (ledgerRow (n+1-{k})) (ledgerRow (n+1))
+theorem ledgerPackedStep_sound (n : ℕ) (h : ledgerPackedStep n = true) : ledgerStep n = true :=
+  packedRecurrenceCheck_sound {k} n ledgerWidth (radixBits n) ledgerWeights _ _ _ h
+"""
+        step_check = "ledgerPackedStep"
+        step_readout = "ledgerPackedStep_sound n (List.all_eq_true.mp checks n hmem)"
+    module(data, data_imports, f"""
 {storage}
 def ledgerWidth : ℕ := {width}
 def ledgerWeights : List ℕ := {weights}
@@ -176,12 +208,12 @@ theorem ledgerRow_length (n : ℕ) : (ledgerRow n).length ≤ ledgerWidth := by
 def ledgerStep (n : ℕ) : Bool :=
   rowCheck ledgerWidth (roundedStepValue {k} n ledgerWeights
     (ledgerRow n) (ledgerRow (n+1-{k}))) (ledgerRow (n+1))
-theorem ledgerSeed : rowCheck ledgerWidth (readWeight ledgerWeights) (ledgerRow {k}) = true := by decide
+{step_backend}theorem ledgerSeed : rowCheck ledgerWidth (readWeight ledgerWeights) (ledgerRow {k}) = true := by decide
 theorem ledgerWeightAgrees (i : ℕ) (hi : i < ledgerWidth) :
     readWeight ledgerWeights i = compactCycleWeight {k} i := by
   have h : ∀ i : Fin ledgerWidth, readWeight ledgerWeights i = compactCycleWeight {k} i := by decide
   exact h ⟨i, hi⟩
-""", "ledgerSeed", "ledgerWeightAgrees")
+""", *data_axioms)
     steps = []
     step_tactic = "decide +kernel" if adaptive else "decide"
     for lo in range(k, last, block):
@@ -190,11 +222,11 @@ theorem ledgerWeightAgrees (i : ℕ) (hi : i < ledgerWidth) :
         theorem = f"ledgerSteps{lo}"
         steps.append((name, theorem, hi))
         module(name, [data], f"""
-private theorem checks : ((List.range {hi-lo}).map (fun i => {lo}+i)).all ledgerStep = true := by {step_tactic}
+private theorem checks : ((List.range {hi-lo}).map (fun i => {lo}+i)).all {step_check} = true := by {step_tactic}
 theorem {theorem} (n : ℕ) (lo : {lo} ≤ n) (hi : n < {hi}) : ledgerStep n = true := by
   have hmem : n ∈ (List.range {hi-lo}).map (fun i => {lo}+i) :=
     List.mem_map.mpr ⟨n-{lo}, List.mem_range.mpr (by omega), by omega⟩
-  exact List.all_eq_true.mp checks n hmem
+  exact {step_readout}
 """, theorem)
 
     endpoint_checks = []
@@ -292,9 +324,11 @@ if __name__ == "__main__":
     parser.add_argument("--adaptive-prefix", action="store_true")
     parser.add_argument("--gap-block", type=int, default=0,
                         help="target gaps per module, keeping each lower size intact")
+    parser.add_argument("--packed-recurrence", action="store_true")
     args = parser.parse_args()
     if args.width < 1 or args.block < 1:
         parser.error("width and block must be positive")
     if args.gap_block < 0 or (args.gap_block and not args.adaptive_prefix):
         parser.error("a positive gap block is available only for adaptive prefixes")
-    write(args.output, args.cutoff, args.width, args.block, args.adaptive_prefix, args.gap_block)
+    write(args.output, args.cutoff, args.width, args.block,
+          args.adaptive_prefix, args.gap_block, args.packed_recurrence)
