@@ -9,6 +9,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | 🟨 Partial · Lean 4 (support, degree, one-column identity, sign reduction, phase first-hit radii and quantitative tilt) |
 | [Uniform eventual interlacing for ordered large-block partitions](topics/ordered-large-blocks/uniform-eventual/README.md) | Reviewed partial theorem with one eventual cutoff across every threshold and rank | ⬜ None |
+| [Tuza’s triangle packing–covering inequality for degree eleven and book number four](topics/tuza/book-four-eleven/README.md) | Reviewed partial theorem for every finite simple graph with maximum degree at most eleven and at most four triangles per edge | ⬜ None |
 | [Sharp coefficient thresholds for counting polynomial zeros in disks](topics/balanced-arrays/root-distributions/single-sign/README.md) | Sharp angular thresholds and disk-count bounds independent of degree, with optimal order at weak curvature | ⬜ None |
 | [Binomial normalization for weighted binary matrices](topics/balanced-arrays/weighted-normalization/README.md) | Partial theorem for arbitrary cell weights and row intervals, giving an explicit real-rootedness range | ⬜ None |
 | [Strict ordered-partition interlacing through the first quintic row](topics/ordered-large-blocks/bounded-degree/README.md) | Reviewed partial theorem for every old size below five times the block threshold | ⬜ None |
@@ -27,7 +28,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Real-rootedness and strict consecutive interlacing at every row count for $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Ordinary descents of permutations with long cycles](topics/long-cycle-descents/README.md) | Repository partial theorem for single cycles and large-cutoff cycle-type mixtures | ⬜ None |
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
-| [Structure of codegree-four edges in Tuza’s conjecture](topics/tuza/README.md) | At maximum degree eleven and triangle codegree four, a minimal counterexample is five-clique-free and the four common neighbors of any edge in four triangles induce a matching | ⬜ None |
+| [One missing exterior page on a six-clique](topics/tuza/high-codegree/one-missing-page/README.md) | Local reduction toward Tuza’s inequality at degree eleven and book number five | ⬜ None |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
 
@@ -36,6 +37,8 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 ## Partial work
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
+- For Tuza’s conjecture, six-cliques with [all fifteen exterior pages](topics/tuza/high-codegree/six-clique-pages/README.md) or [exactly one missing page](topics/tuza/high-codegree/one-missing-page/README.md), [true twins with a ten-vertex subquartic common graph](topics/tuza/high-codegree/subquartic-twins/README.md), and [a twelve-vertex block missing at most five edges](topics/tuza/high-codegree/dense-block/README.md) have reviewed local reductions.
+- An [independent-common-neighborhood proof](topics/tuza/independent-codegree-four/README.md) handles the branch where the common neighbors of every edge in four triangles are independent. The [earlier reductions](topics/tuza/README.md#reviewed-reductions) handle the denser local configurations.
 - The [uniform outer-rank theorem for ordered partitions](topics/ordered-large-blocks/outer-ranks/README.md) gives one eventual cutoff across every threshold for any fixed number of outer ranks.
 - The [growing outer-rank theorems for ordered partitions](topics/ordered-large-blocks/growing-outer-ranks/README.md) give strict consecutive order in the theta and moving-pole regimes.
 - The [first degree increase for ordered partitions](topics/ordered-large-blocks/first-degree-increase/README.md) completes the consecutive comparisons with a linear old row at every threshold.

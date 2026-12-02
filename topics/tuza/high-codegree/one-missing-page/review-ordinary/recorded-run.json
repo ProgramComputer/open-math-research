@@ -1,0 +1,42 @@
+{
+  "verdict": "pass",
+  "ordinary_types": 305,
+  "admissible_labelled_patterns": 19941,
+  "orbit_size_histogram": {
+    "1": 2,
+    "5": 3,
+    "10": 16,
+    "12": 2,
+    "15": 6,
+    "20": 12,
+    "30": 43,
+    "60": 140,
+    "120": 81
+  },
+  "positive_removal_certificates": 183,
+  "removal_types": {
+    "ordinary": 135,
+    "augmented": 48
+  },
+  "credit_slack_histogram": {
+    "0": 183
+  },
+  "retained_types": 122,
+  "retained_order_histogram": {
+    "11": 119,
+    "10": 3
+  },
+  "identifier_export_types": 305,
+  "read_only_default": true,
+  "formal_verification": "none; no Lean/Rocq proof",
+  "independently_rediscovered_removals": 183,
+  "file_sha256": {
+    "check.py": "d2a932cb00abcbb8df0170c77edc45ba417503aebe7d2680fe2aeeacf126693e",
+    "reconstruct-singletons.cpp": "2e96bdb881e1cfaa027e7a2ace7418db2ee563af85c855d6d2ae078473e2b4c2",
+    "positive-witnesses.json": "02aaa00684dd9c0b1870896bbbb36bbd17a60f378ffc6d5a80e08c0619c6a802",
+    "retained-types.json": "728cae654d176105aa71423f68e67b53f786882105fbbeb0feeae5ed48dd48c2",
+    "retained-links.g6": "77070439522c70f83a246cc390f8f32ea3075ba49212f1fde6553010a0738681",
+    "type-identifiers.json": "0a2bb1347f9fe5a2e85c0330c0007904b63a44cc9a0071319889aef47aafaf9a"
+  },
+  "elapsed_seconds": 10.799
+}

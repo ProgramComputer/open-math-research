@@ -1,0 +1,136 @@
+{
+  "status": "pass",
+  "independent_missing_graph_classes": 46,
+  "counts_by_missing_edges": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 5,
+    "4": 11,
+    "5": 26
+  },
+  "checked_packing_sizes": {
+    "18": 46
+  },
+  "degree_eleven_slack_distribution": {
+    "1": 26,
+    "2": 11,
+    "3": 5,
+    "4": 2,
+    "5": 1,
+    "6": 1
+  },
+  "producer_branch_counts": {
+    "five_edge_star": 3,
+    "three_missing_matching_edges": 15,
+    "triangle": 18,
+    "triangle_free_matching_two": 10
+  },
+  "six_edge_path": {
+    "block_edges": 60,
+    "odd_vertices": 10,
+    "packing_upper_bound": 18,
+    "exact_packing_number": 18,
+    "checked_packing": [
+      [
+        3,
+        7,
+        9
+      ],
+      [
+        1,
+        3,
+        8
+      ],
+      [
+        0,
+        3,
+        10
+      ],
+      [
+        3,
+        6,
+        11
+      ],
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        2,
+        4,
+        10
+      ],
+      [
+        4,
+        9,
+        11
+      ],
+      [
+        4,
+        6,
+        8
+      ],
+      [
+        0,
+        2,
+        7
+      ],
+      [
+        5,
+        7,
+        11
+      ],
+      [
+        2,
+        5,
+        9
+      ],
+      [
+        1,
+        2,
+        6
+      ],
+      [
+        2,
+        8,
+        11
+      ],
+      [
+        1,
+        5,
+        10
+      ],
+      [
+        0,
+        5,
+        8
+      ],
+      [
+        0,
+        1,
+        11
+      ],
+      [
+        0,
+        6,
+        9
+      ],
+      [
+        8,
+        9,
+        10
+      ]
+    ],
+    "maximum_cut": 35,
+    "balanced_maximum_cut": 35,
+    "exact_triangle_cover_by_Mantel_argument": 25,
+    "full_boundary_charge": 12,
+    "charged_budget": 37,
+    "packing_credit_upper": 36
+  },
+  "input_sha256": "4bc219b0d6d1ed5f409c3ff4086db63bc6bedb53010471aa24113a938658afb8",
+  "checker_sha256": "67316f81af3c73f13df5c5b0dc334e9756a1b42e8f933a3a7af0b4c24d9f7754",
+  "repository_read_only_default_checked": true
+}

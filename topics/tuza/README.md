@@ -4,6 +4,18 @@
 
 For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)
 
+## Maximum degree eleven and book number four
+
+Every finite simple graph of maximum degree at most eleven in which each edge belongs to at most four triangles satisfies Tuza’s inequality. The proof allows arbitrary intersections among the four-triangle edges. One independent reconstruction leaves only three triangle-containing endpoint links in a hypothetical minimal counterexample. A second reviewer checked the resulting four-center packing and cover on all 83,521 labelled configurations. Together with the independent-neighborhood case this proves the degree- and book-bounded theorem. [Theorem and computational proof](book-four-eleven/README.md) · [Independent incidence review](book-four-eleven/review-incidence/README.md) · [Independent four-center review](book-four-eleven/review-four-centers/README.md)
+
+## Edges in five or more triangles
+
+At book number five, splitting a six-clique into two triples gives a direct six-center reduction when every edge has its own exterior page. At book number ten, endpoints must be true twins under the maximum degree bound. A two-center reduction covers every subquartic common graph, and a whole-block reduction covers the opposite extreme of at most five edges missing from a twelve-clique. The case with exactly one of the fifteen pages missing is now also excluded, even if all six centers have degree eleven. [One-missing-page proof and reviews](high-codegree/one-missing-page/README.md) · [Other local theorems and reviews](high-codegree/README.md)
+
+## The independent-common-neighbor branch
+
+The factor-two inequality holds for graphs of maximum degree at most eleven and book number at most four when the four common neighbors of each edge in four triangles are pairwise nonadjacent. This includes the $K_4$-free graphs under these two bounds. The proof leaves two possible links at a nonisolated vertex of an irreducible graph, then rules out both by marking three centers. A separate checker reconstructed 36,364 labelled configurations and verified the transported packings and covers. [Theorem, proof and replay](independent-codegree-four/README.md) · [Independent review](independent-codegree-four/review/README.md)
+
 ## Reviewed reductions
 
 In an edge-minimal counterexample with maximum degree at most eleven and at most four triangles per edge, **the four common neighbors of any edge in four triangles induce a matching**. They can span zero, one, or two disjoint edges. The graph is also **$K_5$-free**.
@@ -17,7 +29,7 @@ In an edge-minimal counterexample with maximum degree at most eleven and at most
 - If an edge has four common neighbors inducing a diamond, and each endpoint's link component containing the opposite endpoint has at most six private vertices, the two sets of spokes into those components reduce. Every edge of the ambient graph must be in at most four triangles. The endpoint condition holds for maximum degree eleven. Two explicit core packings handle all 3,620 admissible side patterns. [Proof and reproduction](diamond-neighborhood.md) · [Independent review](review/diamond-independent-review.md)
 - Under the same triangle bound, if $x$ has octahedral link and its degree-eleven neighbor $u$ has connected link, then $\{u\}$ or $\{x,u\}$ reduces. The independent audit covers all 111,448 admissible contact patterns, including 716 patterns represented by 56 residual orbits. [Proof and reproduction](octahedral-neighbor.md) · [Independent review](review/octahedral-independent-review.md)
 
-The [current investigation](next-step.md) concerns the three remaining matchings with zero, one or two edges. An induced double-star in a link gives a one-center reduction, which forces an additional edge in certain sparse neighborhoods. [Double-star proof and computation](double-star-link/README.md) · [Independent check](double-star-link/review/README.md) A [failed arbitrary-pair approach](codegree-four-obstruction.md) illustrates the role of the structural hypotheses. [Verification record](verification.json)
+The [current investigation](next-step.md) concerns edges in five or more triangles after completion of the book-four proof. An induced double-star in a link gives a one-center reduction, which forces an additional edge in certain sparse neighborhoods. [Double-star proof and computation](double-star-link/README.md) · [Independent check](double-star-link/review/README.md) A [failed arbitrary-pair approach](codegree-four-obstruction.md) illustrates the role of the structural hypotheses. [Verification record](verification.json)
 
 ## Subcubic replication
 
