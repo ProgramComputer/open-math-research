@@ -42,3 +42,14 @@ Run the checker from the repository root with python-flint installed. Lean 4.33.
 ```sh
 python -I -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check.py
 ```
+
+## Coefficient estimates in Lean
+
+The lattice estimate keeps the first sixteen pairs of odd poles. It bounds the remaining sum by a telescoping series, uniformly on a height interval. The frequency estimate uses the expansion of the original cutoff logarithm at positive height. Once the successive positive terms have ratio at most $e^{-u/2}$ for the interval's lower endpoint $u$, the first omitted term bounds the entire tail after division by $1-e^{-u/2}$. These estimates supply the two alternatives used in the scalar ledger. [Lattice estimate](IntermediateLatticeBound.lean) · [Positive-frequency estimate](IntermediateFrequencyBound.lean) · [Tail comparison](IntermediatePoissonTail.lean)
+
+The following driver uses the same pinned toolchain and checks the new modules with warnings treated as errors. It also runs the bundled Lean kernel checker and audits the reported axioms.
+
+```sh
+python3 -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py --plan
+python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py /tmp/long-cycle-two-circles
+```
