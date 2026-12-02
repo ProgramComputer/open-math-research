@@ -57,7 +57,7 @@ private theorem intermediate_color_marks {r : ℝ} (hr : 0 ≤ r) (hR : r ≤ 3/
     exact ht.trans (by norm_num)
 
 private theorem intermediate_color_transform_loss {n p k : ℕ} (hn : 0 < n)
-    (hN : n ≤ 10000) (hp : 0 < p) (hP : p ≤ 36) (hmin : 83*p ≤ n) (hk : 2 ≤ k)
+    (hN : n ≤ 10000) (hp : 0 < p) (hmin : 83*p ≤ n) (hk : 2 ≤ k)
     {d : ℝ} (hd : 0 ≤ d) (hD : d ≤ 72) :
     d*(realCount n p k/(p:ℝ)^n-(enumerator n k).coeff p/(p:ℝ)^n) ≤ 1/1000000 := by
   have hp0 : (0:ℝ) < p := by positivity
@@ -150,7 +150,7 @@ theorem original_intermediate_front_alpha_lower {n p k : ℕ}
   change _ ≤ f at hcomparison
   have hmarks := color_long_load_budget_from_cutoff n p k b hp hn0 hb hmean
   have hscaled : d*(f-α) ≤ 1/1000000 :=
-    intermediate_color_transform_loss hn0 hN hp hP hmin hk hd.le (by
+    intermediate_color_transform_loss hn0 hN hp hmin hk hd.le (by
       have hb' : (b:ℝ) ≤ 36 := by exact_mod_cast (hble.trans hP)
       dsimp [d]; linarith)
   by_cases hOne : b=1
