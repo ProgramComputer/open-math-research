@@ -4,6 +4,8 @@ Fix $`251\le n\le1000`$ and $`7\le k`$ with $`4\le n/k<20`$. Put $`P_N=E_{N,k}/t
 
 The [coefficient-free witness ledger](witness-ledger/README.md) stores the separating dyadic points, with independent coverage and order checks and a Lean metadata replay for one genuine shard.
 
+The [principal-pair high-angle estimate](high-angle-principal-budget.md) gives a simpler determinant bound in the angular sector needed by the nine archived cutoff-13 pairs. Its new bounds are being integrated in Lean.
+
 ## Selecting the entrance
 
 Let $`H=\lfloor7\sqrt n/20\rfloor`$ and set $`\theta_j=j\pi/n`$. The [exterior certificate](../aspect-20/finite-exterior/README.md) verifies $`H`$ negative simple roots, their signs in the actual $`P_{n+1}`$, and their position before $`(H+5/6)\pi/n`$. From the [high-angle table](../bounded-aspect/high-251.md) use cutoff $`A=7`$ for $`4\le n/k\le15/2`$, $`A=5`$ for $`15/2<n/k\le10`$, and for $`10<n/k<20`$ use $`A=5`$ if $`k\le100`$ and $`A=6`$ otherwise. Let $`J`$ be the first tested integer $`j\ge H+1`$ for which
