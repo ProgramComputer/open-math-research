@@ -50,14 +50,20 @@ def main():
     parser.add_argument("--plan", action="store_true")
     parser.add_argument("--sharp", action="store_true",
                         help="check the cutoff-1667 theorem and the finite criterion outside the four bands")
+    parser.add_argument("--thousand", action="store_true",
+                        help="check the cutoff-1000 theorem and its remaining finite criterion")
     args = parser.parse_args()
     root, checked, final = ROOT, CHECKED, FINAL
-    if args.sharp:
+    if args.sharp or args.thousand:
         root = "SharpFiniteCriterion"
         checked = {root, "SharpAllSizes", "OriginalAllSizesHighCutoff", "ReducedFiniteCriterion",
                    "IntermediateLiteralInterlacing", "IntermediateOriginalInterlacing",
                    "SharpSmallAspectDeterminant", "IntermediateOrderedExterior", "LiteralCycleLengthStatement"}
         final = "LargeSizeStatementComparison.literal_all_cutoffs_iff_remaining_pairs"
+    if args.thousand:
+        root = "ThousandAllSizes"
+        checked |= {root, "UpperFourDeterminant", "UpperSix1000Determinant"}
+        final = "LargeSizeStatementComparison.literal_all_cutoffs_iff_remaining_below_1000"
     dirs = (HERE, FIRST_DIR, LEAN / "all-large-sizes", LEAN / "small-aspect-interlacing",
             LEAN / "early-sector", *BASE["SOURCE_DIRS"],
             *(path for path in sorted(LEAN.glob("fourier-*")) if path.is_dir()))
