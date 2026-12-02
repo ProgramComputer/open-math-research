@@ -16,9 +16,9 @@ def doubledPrincipalError (j n : ℕ) (d : ℕ→ℝ) (A : Finset ℤ) (θ : ℝ
 def principalHeadEstimate (lower : ℕ) (q : ℕ→ℕ) : ℝ :=
   2*(∑ b ∈ range 241, centeredErrorBound (centeredBinIndex lower b)*((q b:ℝ)/linearScale))+1/10000
 
-theorem slab_principal_head_tail_of_spec (slab : Fin 9) {j n lower : ℕ} {d : ℕ→ℝ}
-    (hd : Spec (j+2) d) (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*(j+2)) (hlo : lower*(j+2) ≤ n)
-    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
+theorem slab_principal_head_tail_of_spec (slab : Fin 9) {j n angleSize lower : ℕ} {d : ℕ→ℝ}
+    (hd : Spec (j+2) d) (hn : 10000 ≤ angleSize) (hnX : angleSize ≤ linearSlabX slab*(j+2)) (hlo : lower*(j+2) ≤ n)
+    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (angleSize:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
     (hq : q 0=linearScale)
     (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
       (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
@@ -32,9 +32,9 @@ theorem slab_principal_head_tail_of_spec (slab : Fin 9) {j n lower : ℕ} {d : �
 
 /-- For the original unweighted permutation enumerator only the rounded product
 recurrence remains as a numerical hypothesis. -/
-theorem original_slab_principal_head_tail (slab : Fin 9) {j n lower : ℕ}
-    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*(j+2)) (hlo : lower*(j+2) ≤ n)
-    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
+theorem original_slab_principal_head_tail (slab : Fin 9) {j n angleSize lower : ℕ}
+    (hn : 10000 ≤ angleSize) (hnX : angleSize ≤ linearSlabX slab*(j+2)) (hlo : lower*(j+2) ≤ n)
+    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (angleSize:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
     (hq : q 0=linearScale)
     (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
       (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :

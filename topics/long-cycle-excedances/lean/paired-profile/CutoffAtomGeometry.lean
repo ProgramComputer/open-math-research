@@ -1,4 +1,5 @@
 import NonprincipalValueCost
+import LinearSlabs
 
 set_option autoImplicit false
 noncomputable section
@@ -64,6 +65,13 @@ theorem atom_angle_scale {k n upper : ℕ} (hk : 0 < k) (hhi : n ≤ upper*k)
   rw [div_div,div_le_div_iff₀ (by positivity) hU]
   nlinarith only [mul_le_mul_of_nonneg_left (hUs.trans hprod) hA]
 
+/-- Increase only the angular auxiliary size to the slab upper endpoint. -/
+theorem cutoff_virtual_angle {n k : ℕ} (slab : Fin 9) (hnX : n ≤ linearSlabX slab*k)
+    {θ : ℝ} (hU : (6/5:ℝ) ≤ (n:ℝ)*sin θ^2) :
+    (6/5:ℝ) ≤ ((linearSlabX slab*k:ℕ):ℝ)*sin θ^2 :=
+  hU.trans (mul_le_mul_of_nonneg_right (by exact_mod_cast hnX) (sq_nonneg _))
+
+#print axioms cutoff_virtual_angle
 #print axioms atom_bin_interval
 #print axioms atom_kernel_on_bin
 #print axioms atom_angle_scale

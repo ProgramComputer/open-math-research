@@ -45,8 +45,8 @@ def finiteRegularCost (k n : ℕ) (d : ℕ→ℝ) (θ : ℝ) (A : Finset ℤ) : 
 def regularHeadEstimate (slab : Fin 9) (lower : ℕ) (q : ℕ→ℕ) : ℝ :=
   ∑ b ∈ range 241, regularBinCost lower (linearSlabX slab) b (linearSlabLower slab)*((q b:ℝ)/linearScale)
 
-theorem regular_slab_head_of_spec (slab : Fin 9) {k n lower : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+theorem regular_slab_head_of_spec_of_slab_size (slab : Fin 9) {k n lower : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hsize : 10000 ≤ linearSlabX slab*k) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
     (hq : q 0=linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
       (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
@@ -54,23 +54,40 @@ theorem regular_slab_head_of_spec (slab : Fin 9) {k n lower : ℕ} {d : ℕ→�
   have h48 : linearSlabX slab ≤ 48 := by fin_cases slab <;> norm_num [linearSlabX]
   have hpos : 0 < linearSlabX slab := by fin_cases slab <;> norm_num [linearSlabX]
   have hA : 0 < (linearSlabLower slab:ℝ) := by fin_cases slab <;> norm_num [linearSlabLower,linearSlabQuarter]
-  apply (sum_le_sum (s:=A) (fun a _ => regular_one_pole slab hd hn hnX hl hlo hS hU A a q hq hrec)).trans
+  apply (sum_le_sum (s:=A) (fun a _ => regular_one_pole_of_slab_size slab hd hsize hnX hl hlo hS hU A a q hq hrec)).trans
   rw [sum_comm]
   apply sum_le_sum
   intro b _
   rw [←sum_mul]
   exact mul_le_mul_of_nonneg_right (regular_bin_lattice lower b hpos h48 hA A) (by positivity)
 
-theorem original_regular_numerator_head (slab : Fin 9) {k n lower : ℕ}
-    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+theorem original_regular_numerator_head_of_slab_size (slab : Fin 9) {k n lower : ℕ}
+    (hsize : 10000 ≤ linearSlabX slab*k) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
     (hq : q 0=linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
       (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
     finiteRegularCost k n (originalProbability k) θ A ≤ regularHeadEstimate slab lower q := by
   have hx : linearSlabX slab ≤ 48 := by fin_cases slab <;> norm_num [linearSlabX]
-  have hmax := hnX.trans (Nat.mul_le_mul_right k hx)
-  exact regular_slab_head_of_spec slab (originalProbability_spec (by omega)) hn hnX hl hlo hS hU A q hq hrec
+  have hmax := Nat.mul_le_mul_right k hx
+  exact regular_slab_head_of_spec_of_slab_size slab (originalProbability_spec (by omega)) hsize hnX hl hlo hS hU A q hq hrec
 
+theorem regular_slab_head_of_spec (slab : Fin 9) {k n lower : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
+    (hq : q 0=linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    finiteRegularCost k n d θ A ≤ regularHeadEstimate slab lower q :=
+  regular_slab_head_of_spec_of_slab_size slab hd (hn.trans hnX) hnX hl hlo hS hU A q hq hrec
+
+theorem original_regular_numerator_head (slab : Fin 9) {k n lower : ℕ}
+    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (q : ℕ→ℕ)
+    (hq : q 0=linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    finiteRegularCost k n (originalProbability k) θ A ≤ regularHeadEstimate slab lower q :=
+  original_regular_numerator_head_of_slab_size slab (hn.trans hnX) hnX hl hlo hS hU A q hq hrec
+
+#print axioms original_regular_numerator_head_of_slab_size
 #print axioms original_regular_numerator_head
 #print axioms all_pole_zeroth_moment
 #print axioms regular_bin_lattice
