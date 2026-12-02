@@ -117,7 +117,18 @@ def prefix_schedule(archive, rows, width):
     return schedule
 
 
-def write(output, k, width, block, adaptive=False):
+def endpoint_groups(archive, limit):
+    group = []
+    for n, gaps in sorted(archive.items()):
+        if group and (not limit or len(group) + len(gaps) > limit):
+            yield group
+            group = []
+        group.extend((n, *record) for record in gaps)
+    if group:
+        yield group
+
+
+def write(output, k, width, block, adaptive=False, gap_block=0):
     archive = read_cutoff(k)
     last = max(archive) + 1
     weights, rows = rounded_rows(k, width, last)
@@ -172,13 +183,14 @@ theorem ledgerWeightAgrees (i : ℕ) (hi : i < ledgerWidth) :
   exact h ⟨i, hi⟩
 """, "ledgerSeed", "ledgerWeightAgrees")
     steps = []
+    step_tactic = "decide +kernel" if adaptive else "decide"
     for lo in range(k, last, block):
         hi = min(lo + block, last)
         name = prefix + f"Steps{lo:04}"
         theorem = f"ledgerSteps{lo}"
         steps.append((name, theorem, hi))
         module(name, [data], f"""
-private theorem checks : ((List.range {hi-lo}).map (fun i => {lo}+i)).all ledgerStep = true := by decide
+private theorem checks : ((List.range {hi-lo}).map (fun i => {lo}+i)).all ledgerStep = true := by {step_tactic}
 theorem {theorem} (n : ℕ) (lo : {lo} ≤ n) (hi : n < {hi}) : ledgerStep n = true := by
   have hmem : n ∈ (List.range {hi-lo}).map (fun i => {lo}+i) :=
     List.mem_map.mpr ⟨n-{lo}, List.mem_range.mpr (by omega), by omega⟩
@@ -186,9 +198,10 @@ theorem {theorem} (n : ℕ) (lo : {lo} ≤ n) (hi : n < {hi}) : ledgerStep n = t
 """, theorem)
 
     endpoint_checks = []
-    for n, gaps in sorted(archive.items()):
-        gap_defs = [f"⟨{n}, {k}, {rank}, ⟨{a}, {ab}⟩, ⟨{b}, {bb}⟩⟩"
-                    for rank, a, ab, b, bb in gaps]
+    for group in endpoint_groups(archive, gap_block if adaptive else 0):
+        n = group[0][0]
+        gap_defs = [f"⟨{size}, {k}, {rank}, ⟨{a}, {ab}⟩, ⟨{b}, {bb}⟩⟩"
+                    for size, rank, a, ab, b, bb in group]
         name = prefix + f"Gaps{n}"
         endpoint_checks.append((name, n))
         if widths is None:
@@ -203,7 +216,8 @@ theorem ledgerChecks{n} :
       decide (g.k = {k} ∧ g.n + 1 ≤ {last}) && packedLedgerGap ledgerRow g) = true := by decide
 """, f"ledgerChecks{n}")
         else:
-            entries = ",\n".join(f"  ({gap}, {widths[n, row[0]]})" for gap, row in zip(gap_defs, gaps))
+            entries = ",\n".join(f"  ({gap}, {widths[size, rank]})"
+                                  for gap, (size, rank, *_) in zip(gap_defs, group))
             module(name, [data, "AdaptiveLedgerPrefix"], f"""
 open WitnessLedger
 
@@ -212,7 +226,7 @@ def ledgerTasks{n} : List (Gap × ℕ) := [
 theorem ledgerChecks{n} :
     (ledgerTasks{n}).all (fun p =>
       decide (p.1.k = {k} ∧ p.1.n + 1 ≤ {last}) &&
-        packedLedgerGapPrefix ledgerRow p.2 p.1) = true := by decide
+        packedLedgerGapPrefix ledgerRow p.2 p.1) = true := by {step_tactic}
 """, f"ledgerChecks{n}")
 
     proof = "".join(f"  by_cases h{hi} : n < {hi}\n  · exact {theorem} n (by omega) h{hi}\n"
@@ -274,7 +288,11 @@ if __name__ == "__main__":
     parser.add_argument("--width", type=int, default=60)
     parser.add_argument("--block", type=int, default=12)
     parser.add_argument("--adaptive-prefix", action="store_true")
+    parser.add_argument("--gap-block", type=int, default=0,
+                        help="target gaps per module, keeping each lower size intact")
     args = parser.parse_args()
     if args.width < 1 or args.block < 1:
         parser.error("width and block must be positive")
-    write(args.output, args.cutoff, args.width, args.block, args.adaptive_prefix)
+    if args.gap_block < 0 or (args.gap_block and not args.adaptive_prefix):
+        parser.error("a positive gap block is available only for adaptive prefixes")
+    write(args.output, args.cutoff, args.width, args.block, args.adaptive_prefix, args.gap_block)

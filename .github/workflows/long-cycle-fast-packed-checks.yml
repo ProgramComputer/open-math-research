@@ -6,6 +6,14 @@ on:
         description: Check the cutoff-thirteen archive using adaptive coefficient prefixes
         type: boolean
         default: false
+      adaptive_gap_block:
+        description: Target group size in gaps for adaptive replay, or zero to check each lower size separately
+        type: number
+        default: 0
+      adaptive_row_block:
+        description: Row transitions per compiled module for the adaptive replay
+        type: number
+        default: 12
       signed_windows:
         description: Check all cutoff-thirteen intervals inside their actual phase cells
         type: boolean
@@ -75,7 +83,8 @@ jobs:
             git fetch --no-tags --depth=1 origin 97b252e4e9a8c53cda29bff6c95fb0bcbd8d8c37
             driver="topics/long-cycle-excedances/lean/angular-interlacing/check-cutoff13-windows.py"
           elif [[ "${{ inputs.adaptive_prefix }}" == true ]]; then
-            args+=(--adaptive-prefix)
+            args+=(--adaptive-prefix --gap-block "${{ inputs.adaptive_gap_block }}")
+            args+=(--block "${{ inputs.adaptive_row_block }}")
           fi
           python3 -Bu "$driver" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/ledger-signs.log"
       - name: Preserve ledger source pins and verification report
