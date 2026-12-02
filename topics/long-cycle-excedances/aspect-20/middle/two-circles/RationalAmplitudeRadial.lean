@@ -218,8 +218,10 @@ theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
     (hcoeff : ∀ j < k-1, 0 ≤ c (j+1) ∧ c (j+1) ≤ fixedValue (costs[j]?.getD 0)) :
     TwoCircleBudget n k s r (radialAmplitudeCost k c) := by
   have kpos : (0:ℝ) < k := by exact_mod_cast (show 0 < k by omega)
-  have hfirst : 0 < box.firstCutoff :=
-    of_decide_eq_true (Bool.and_eq_true.mp hweights).1
+  have hfirst : 0 < box.firstCutoff := by
+    have hw := hweights
+    simp only [factorsValid,Bool.and_eq_true,decide_eq_true_eq] at hw
+    exact hw.1
   let g : ℝ := (gain box.isolated:ℝ)
   have gpos : 0 < g := by
     unfold g gain

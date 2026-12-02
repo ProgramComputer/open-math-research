@@ -10,12 +10,12 @@ private theorem sum_range_list (f : ℕ → ℝ) (n : ℕ) :
     ((List.range n).map f).sum = ∑ i ∈ range n, f i := by
   induction n with
   | zero => simp
-  | succ n ih => rw [List.range_succ,List.map_append,List.sum_append,sum_range_succ,ih]; simp
+  | succ n ih => rewrite [List.range_succ,List.map_append,List.sum_append,sum_range_succ,ih]; simp
 
 private theorem ratio_index (f : ℕ → ℕ) :
     (((List.range 16).map f)[15]?.getD 0) = f 15 := by
-  rw [List.getElem?_map,List.getElem?_range (by decide : 15 < 16)]
-  rfl
+  simp only [List.getElem?_map,List.getElem?_range (by decide : 15 < 16),
+    Option.map_some,Option.getD_some]
 
 private theorem sqrt_round_radius {s : ℝ} {last : ℕ} (hs : 0 ≤ s)
     (hv : s ≤ (last:ℝ)/2) :
@@ -59,31 +59,31 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
   let bound (j : ℕ) := if j < k then ‖numeratorLogSeries s j‖ else 0
   have h := inputs.initial_rational_facts hvalid
   have hR : List.Forall₂ (fun x p => 0 ≤ x ∧ x ≤ fixedValue p) data.ratios inputs.ratios := by
-    rw [h.2.1]
+    rewrite [h.2.1]
     dsimp only [data]
     generalize List.range 16 = indices
     induction indices with
     | nil => exact .nil
     | cons i indices ih =>
       exact .cons ⟨sqrt_nonneg _,ratioArgument_upper last i⟩ ih
-  have hr : r ≤ fixedValue inputs.radius := by rw [h.1]; exact sqrt_round_radius hs hv
+  have hr : r ≤ fixedValue inputs.radius := by rewrite [h.1]; exact sqrt_round_radius hs hv
   have htailC : data.tailCoefficient ≤ fixedValue inputs.tailCoefficient := by
-    rw [h.2.2.1]
+    rewrite [h.2.2.1]
     exact tailArgument_upper last
   have htail₀ : 0 ≤ data.tailRatio := sqrt_nonneg _
   have htailR : data.tailRatio ≤ fixedValue inputs.tailRatio := by
-    rw [h.2.2.2.1,h.2.1]
-    rw [ratio_index]
+    rewrite [h.2.2.2.1,h.2.1]
+    rewrite [ratio_index]
     exact ratioArgument_upper last 15
   have he : data.exponential ≤ q.value := by
     change exp (-u) ≤ q.value
-    rw [show -u = (first:ℝ)*(-(1/2)) by dsimp only [u]; ring]
+    rewrite [show -u = (first:ℝ)*(-(1/2)) by dsimp only [u]; ring]
     exact halfPower_upper first h.2.2.2.2.1
   have hfirst : bound 1 ≤ fixedValue c₁ := by
     have hq : exp (-s) ≤ fixedValue q.toFixed :=
       ((exp_le_exp.mpr (neg_le_neg hu)).trans he).trans q.toFixed_upper
-    rw [show bound 1 = ‖numeratorLogSeries s 1‖ by simp [bound,show 1 < k by omega]]
-    rw [h.2.2.2.2.2.1]
+    rewrite [show bound 1 = ‖numeratorLogSeries s 1‖ by simp [bound,show 1 < k by omega]]
+    rewrite [h.2.2.2.2.2.1]
     calc
       _ ≤ r*exp (-s)/(1+exp (-s)) :=
         numerator_log_linear_rectangle (le_refl r) (le_refl (exp (-s)))
@@ -101,9 +101,9 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
       data.tailFactor ≤ fixedValue inputs.finalFactor := by
     obtain ⟨_,hqHalf,hsmall,heq⟩ := h.2.2.2.2.2.2 ha.1
     have hQ : exp (-u/2) ≤ qHalf.value := by
-      rw [show -u/2 = (first:ℝ)*(-(1/4)) by dsimp only [u]; ring]
+      rewrite [show -u/2 = (first:ℝ)*(-(1/4)) by dsimp only [u]; ring]
       exact quarterPower_upper first hqHalf
-    rw [heq]
+    rewrite [heq]
     exact tailFactor_upper hsmall (hQ.trans qHalf.toFixed_upper)
   have hlattice (j : ℕ) (hj : 2 ≤ j) :
       bound j ≤ (2/(j:ℝ))*
@@ -122,7 +122,7 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
     · have he₁ : -u = -(first:ℝ)/2 := by dsimp only [u]; ring
       have he₂ : -u/2 = -(first:ℝ)/4 := by dsimp only [u]; ring
       simpa only [bound,if_pos hk',data,r,he₁,he₂] using hfrequency j hj hk' ha.2
-    · rw [show bound j = 0 by simp [bound,hk']]
+    · rewrite [show bound j = 0 by simp [bound,hk']]
       apply add_nonneg (sum_nonneg (fun _ _ => ?_)) (mul_nonneg ?_ (hfactor₀ ha))
       all_goals
         unfold poissonCoefficient
