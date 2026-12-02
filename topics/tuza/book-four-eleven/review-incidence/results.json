@@ -1,0 +1,270 @@
+{
+  "date": "2026-12-02",
+  "verdict": "independent census, positive boundary checks, incidence closures and triangle bridge passed",
+  "incidence": {
+    "full_generator_graphs": 404515,
+    "generator_counts": [
+      {
+        "order": 3,
+        "graphs": 1
+      },
+      {
+        "order": 4,
+        "graphs": 3
+      },
+      {
+        "order": 5,
+        "graphs": 11
+      },
+      {
+        "order": 6,
+        "graphs": 38
+      },
+      {
+        "order": 7,
+        "graphs": 163
+      },
+      {
+        "order": 8,
+        "graphs": 884
+      },
+      {
+        "order": 9,
+        "graphs": 5621
+      },
+      {
+        "order": 10,
+        "graphs": 41971
+      },
+      {
+        "order": 11,
+        "graphs": 355823
+      }
+    ],
+    "census": [
+      {
+        "order": 3,
+        "raw": 1,
+        "necessary": 1,
+        "ordinary_removed": 1,
+        "augmented_removed": 0,
+        "retained": 0
+      },
+      {
+        "order": 4,
+        "raw": 3,
+        "necessary": 3,
+        "ordinary_removed": 3,
+        "augmented_removed": 0,
+        "retained": 0
+      },
+      {
+        "order": 5,
+        "raw": 11,
+        "necessary": 5,
+        "ordinary_removed": 5,
+        "augmented_removed": 0,
+        "retained": 0
+      },
+      {
+        "order": 6,
+        "raw": 38,
+        "necessary": 19,
+        "ordinary_removed": 19,
+        "augmented_removed": 0,
+        "retained": 0
+      },
+      {
+        "order": 7,
+        "raw": 163,
+        "necessary": 68,
+        "ordinary_removed": 68,
+        "augmented_removed": 0,
+        "retained": 0
+      },
+      {
+        "order": 8,
+        "raw": 884,
+        "necessary": 349,
+        "ordinary_removed": 349,
+        "augmented_removed": 0,
+        "retained": 0
+      },
+      {
+        "order": 9,
+        "raw": 5621,
+        "necessary": 2187,
+        "ordinary_removed": 2125,
+        "augmented_removed": 35,
+        "retained": 27
+      },
+      {
+        "order": 10,
+        "raw": 41971,
+        "necessary": 16577,
+        "ordinary_removed": 16560,
+        "augmented_removed": 10,
+        "retained": 7
+      },
+      {
+        "order": 11,
+        "raw": 355823,
+        "necessary": 146080,
+        "ordinary_removed": 142387,
+        "augmented_removed": 2614,
+        "retained": 1079
+      }
+    ],
+    "retained_matching_regime_types": 1113,
+    "two_edge_matching_stage": {
+      "optimization": {
+        "roots": 613,
+        "matching_cases": 306512,
+        "positive_boundary_witnesses_checked": 156928
+      },
+      "incidence": {
+        "types": 367,
+        "roots": 613,
+        "automorphisms": 8,
+        "core_states": 5376,
+        "bijections": 1505528,
+        "uncovered_bijections": 28,
+        "supported_unordered_root_pairs": 7,
+        "comparisons": 12635328
+      },
+      "core_packing_states": 21
+    },
+    "two_edge_pruning_round_sizes": [
+      362
+    ],
+    "two_edge_final_types": [
+      "H?zVf_{",
+      "J?Bcv@WNED?",
+      "J?BeeOwM@k?",
+      "J?`eeg{MfO?",
+      "J?`fBpwfCk?"
+    ],
+    "one_edge_stage": {
+      "optimization": {
+        "roots": 3259,
+        "matching_cases": 1602683,
+        "positive_boundary_witnesses_checked": 834304
+      },
+      "incidence": {
+        "types": 663,
+        "roots": 3259,
+        "automorphisms": 4,
+        "core_states": 2816,
+        "bijections": 21248680,
+        "uncovered_bijections": 7177,
+        "supported_unordered_root_pairs": 2416,
+        "comparisons": 214051317
+      },
+      "core_packing_states": 11
+    },
+    "unified_pruning_round_sizes": [
+      658
+    ],
+    "final_total_types": 93,
+    "final_unconstrained_types": 88,
+    "final_one_edge_positive_types": [
+      "HCrfbo{",
+      "J?B@eJGK`p?",
+      "J?B@vC{uEo?",
+      "J?BF@w{u@s?",
+      "J?Bcv@[MVC?"
+    ],
+    "final_two_edge_matching_types": [],
+    "zero_shared_rim_contacts_independently_verified": true,
+    "elapsed_seconds": 12.976
+  },
+  "wedge_closure": {
+    "date": "2026-12-02",
+    "independent_empty_profiles": {
+      "roots": 553,
+      "matching_cases": 198213,
+      "positive_partial_state_witnesses": 35392,
+      "active_zero_states": 4194
+    },
+    "empty_pair_supports": {
+      "roots": 553,
+      "bijections": 3676344,
+      "retained_bijections": 177110
+    },
+    "initial_types": 93,
+    "roots": 1008,
+    "ordered_wedges": 3560,
+    "initial_glues": 550848,
+    "initial_glues_by_codegree": {
+      "2": 1724,
+      "3": 371378,
+      "4": 177746
+    },
+    "wedge_closure": {
+      "initial_types": 93,
+      "roots": 1008,
+      "ordered_wedges": 3560,
+      "rounds": [
+        [
+          550848,
+          375481,
+          82
+        ],
+        [
+          375481,
+          348249,
+          77
+        ],
+        [
+          348249,
+          348021,
+          77
+        ],
+        [
+          348021,
+          348021,
+          77
+        ]
+      ]
+    },
+    "final_glues": 348021,
+    "final_types": 77,
+    "final_positive_types": [
+      "HCrfbo{",
+      "J?BF@w{u@s?",
+      "J?Bcv@[MVC?"
+    ],
+    "final_two_edge_matching_types": 0,
+    "final_triangle_free_types": 74,
+    "positive_link_triangles_checked": 7,
+    "every_positive_triangle_vertex_is_degree4_one_edge_root": true,
+    "low_codegree_scope": "All degree-two/three common-graph isomorphisms retained; no low-codegree reducer assumed.",
+    "formal_verification": "None: no Lean or Rocq proof checked",
+    "elapsed_seconds": 8.274,
+    "sha256": {
+      "empty_profiles.cpp": "98433fce4da7f6b5fbe0de78fa968220f08ce6c9f23dd522211df6c1c13f6fb5",
+      "empty_supports.cpp": "cdeea767751c317e82ab7cc6336312455445d41e19584bce8a6ce42f0dfda54c",
+      "wedge_closure.cpp": "20dad408a2faa987c0cf0a94810b5d43ae23c16c4254de2e8978741e571edb31",
+      "stage_wedges.py": "20614255b8eccfc7e1d9c8f8dc24a0e47bc28e99aa4b7ed5be94d6d4ca02d420"
+    }
+  },
+  "coverage": "Regenerates every link domain from geng; no producer catalogue, profile or support file is an input.",
+  "enumeration_dependency": "Completeness up to isomorphism relies on nauty geng at orders3..11.",
+  "formal_verification": "None: no Lean or Rocq proof checked",
+  "python": "3.13.5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "geng_binary_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642",
+  "source_sha256": {
+    "census.cpp": "5ec53c7b95584991b0ef08925549639ad24a37ed6b3462f4f9a63bc68584d714",
+    "profiles.cpp": "0c65149daca14010949c089be461f724813217bb619fff92cb2b65776e8fdb36",
+    "supports.cpp": "fa0c5024429afb8a34b188b3aa88b4ce9bd37deac4847212721bf157992609a8",
+    "empty_profiles.cpp": "98433fce4da7f6b5fbe0de78fa968220f08ce6c9f23dd522211df6c1c13f6fb5",
+    "empty_supports.cpp": "cdeea767751c317e82ab7cc6336312455445d41e19584bce8a6ce42f0dfda54c",
+    "wedge_closure.cpp": "20dad408a2faa987c0cf0a94810b5d43ae23c16c4254de2e8978741e571edb31",
+    "stage_incidence.py": "1fba55cf72af82f0fb20dabbf3a1f63282b152f3ef51555254ec7c06b1c350b6",
+    "stage_wedges.py": "20614255b8eccfc7e1d9c8f8dc24a0e47bc28e99aa4b7ed5be94d6d4ca02d420",
+    "check.py": "dc7ff12f26445b456f98e37d313e2796792841a77a0caf3ff19edab2602a0c01",
+    "final77-links.g6": "e114a165ff396392fbf0d9981e76b075a64bee7a3b1f897eadbf890e817b5c4f"
+  },
+  "elapsed_seconds": 21.78
+}

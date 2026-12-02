@@ -4,9 +4,11 @@
 #include <array>
 #include <bit>
 #include <bitset>
+#include <fstream>
 #include <iostream>
 #include <set>
 #include <string>
+#include <tuple>
 #include <vector>
 
 using Mask = unsigned;
@@ -128,7 +130,34 @@ bool preserves_edges(const Root &a, const Root &b, const Permutation &p) {
   return true;
 }
 
-int main() {
+using NamedMap = std::tuple<std::string, int, std::string, int, Permutation>;
+
+int main(int argc, char **argv) {
+  // An optional incidence result lists the surviving nonempty degree-four maps.
+  std::set<NamedMap> incidence;
+  const bool restrict_maps = argc == 3 && std::string(argv[1]) == "--one-edge-maps";
+  if (argc != 1 && !restrict_maps)
+    return 1;
+  if (restrict_maps) {
+    std::ifstream file(argv[2]);
+    if (!file) return 1;
+    std::string a, b, word;
+    int r, s;
+    while (file >> a) {
+      if (!(file >> r >> b >> s >> word) || word.size() != 4) return 1;
+      Permutation p{}, inverse{};
+      std::string sorted = word;
+      std::sort(sorted.begin(), sorted.end());
+      if (sorted != "0123") return 1;
+      for (int i = 0; i < 4; ++i) {
+        p[i] = word[i] - '0';
+        inverse[p[i]] = i;
+      }
+      incidence.emplace(a, r, b, s, p);
+      incidence.emplace(b, s, a, r, inverse);
+    }
+    if (incidence.empty() || !file.eof()) return 1;
+  }
   std::vector<std::string> types;
   std::vector<Root> roots;
   std::vector<int> reverse;
@@ -186,6 +215,9 @@ int main() {
         continue;
       Permutation p = {0, 1, 2, 3};
       do {
+        if (restrict_maps && n == 4 && !a.independent &&
+            !incidence.contains({types[a.type], a.vertex, types[b.type], b.vertex, p}))
+          continue;
         if (preserves_edges(a, b, p) && !certified(a, b, p))
           glues.push_back({i, j, p});
       } while (std::next_permutation(p.begin(), p.begin() + n));

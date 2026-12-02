@@ -1,0 +1,44 @@
+{
+  "input_graphs": 404515,
+  "catalogue": 1113,
+  "stages": {
+    "2": {
+      "types_initial": 1113,
+      "rooted_types_initial": 367,
+      "roots": 613,
+      "core_templates": 5376,
+      "bijections": 1505528,
+      "uncovered_bijections": 28,
+      "supported_root_pairs": 7,
+      "rounds": [{"number": 1, "removed": 362, "remaining": 751}],
+      "types_final": 751,
+      "rooted_types_final": 5,
+      "retained_rooted_types": [
+        "H?zVf_{",
+        "J?Bcv@WNED?",
+        "J?BeeOwM@k?",
+        "J?`eeg{MfO?",
+        "J?`fBpwfCk?"
+      ]
+    },
+    "1": {
+      "types_initial": 751,
+      "rooted_types_initial": 663,
+      "roots": 3259,
+      "core_templates": 2816,
+      "bijections": 21248680,
+      "uncovered_bijections": 7177,
+      "supported_root_pairs": 2416,
+      "rounds": [{"number": 1, "removed": 658, "remaining": 93}],
+      "types_final": 93,
+      "rooted_types_final": 5,
+      "retained_rooted_types": [
+        "HCrfbo{",
+        "J?B@eJGK`p?",
+        "J?B@vC{uEo?",
+        "J?BF@w{u@s?",
+        "J?Bcv@[MVC?"
+      ]
+    }
+  }
+}

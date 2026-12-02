@@ -1,0 +1,47 @@
+{
+  "independent_neighborhood_representatives": 368,
+  "matching_catalogue": 1113,
+  "post_incidence_types": 93,
+  "one_edge_maps": 636,
+  "three_corner_trace": [
+    "Allowed maps before triangle consistency 195918",
+    "After consistency 106274 maps, 82 types",
+    "After consistency 88385 maps, 77 types",
+    "After consistency 75047 maps, 63 types",
+    "After consistency 66735 maps, 56 types",
+    "After consistency 64052 maps, 54 types",
+    "After consistency 61580 maps, 50 types",
+    "After consistency 60647 maps, 49 types",
+    "After consistency 60413 maps, 48 types",
+    "After consistency 59857 maps, 47 types",
+    "After consistency 59693 maps, 46 types",
+    "After consistency 59657 maps, 46 types",
+    "After consistency 59548 maps, 45 types",
+    "After consistency 59548 maps, 45 types"
+  ],
+  "final_types": 45,
+  "final_maps": 59548,
+  "triangle_containing_links": {
+    "HCrfbo{": 3,
+    "J?BF@w{u@s?": 1,
+    "J?Bcv@[MVC?": 3
+  },
+  "four_centers": {
+    "site_types": 17,
+    "ordered_quadruples": 83521,
+    "positive_certificates": 188,
+    "packing_sizes": {
+      "13": 1,
+      "14": 20,
+      "15": 43,
+      "16": 46,
+      "17": 35,
+      "18": 22,
+      "19": 10,
+      "20": 5,
+      "21": 2,
+      "22": 1,
+      "23": 3
+    }
+  }
+}

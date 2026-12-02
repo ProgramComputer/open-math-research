@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-02",
+  "status": "Independent four-center configuration and certificate check passed",
+  "input_link_types": [
+    "HCrfbo{",
+    "J?BF@w{u@s?",
+    "J?Bcv@[MVC?"
+  ],
+  "link_triangle_counts": {
+    "HCrfbo{": 3,
+    "J?BF@w{u@s?": 1,
+    "J?Bcv@[MVC?": 3
+  },
+  "site_patterns": 17,
+  "site_patterns_by_private_order": {
+    "0": 8,
+    "2": 9
+  },
+  "ordered_configurations": 83521,
+  "positive_orbit_representatives": 188,
+  "explicit_global_symmetry_maps_per_representative": 1536,
+  "transported_labelled_certificates_checked": 83521,
+  "packing_cover_histogram": {
+    "(13, 26)": 1,
+    "(14, 27)": 1,
+    "(14, 28)": 19,
+    "(15, 29)": 1,
+    "(15, 30)": 42,
+    "(16, 32)": 46,
+    "(17, 34)": 35,
+    "(18, 36)": 22,
+    "(19, 38)": 10,
+    "(20, 40)": 5,
+    "(21, 42)": 2,
+    "(22, 44)": 1,
+    "(23, 46)": 3
+  },
+  "representative_orders": {
+    "16": 11,
+    "18": 18,
+    "20": 40,
+    "22": 50,
+    "24": 69
+  },
+  "invisible_edge_counts": {
+    "12": 11,
+    "24": 18,
+    "40": 40,
+    "60": 50,
+    "84": 69
+  },
+  "all_representatives_have_zero_defect": false,
+  "scope": "Local K4 four-center reduction conditional on the separately audited three-type incidence classification and complete center links. All configurations and unknown center-invisible edges are covered.",
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "source_sha256": {
+    "verify.py": "fe1c7abe9117e6b4969d62db13e388ad23e3103026093dc4b5e128fcfa4bb5be",
+    "witnesses.json": "0922f1f327eeaffe2fcc79c0cb46978693e87c8cdedf69a405508f180ca0fe07"
+  },
+  "elapsed_seconds": 19.738
+}
