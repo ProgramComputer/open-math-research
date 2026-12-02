@@ -1,5 +1,11 @@
 name: Ordered exterior roots of the finite intermediate permutation rows
 on:
+  workflow_dispatch:
+    inputs:
+      mixed_windows:
+        description: Check the complete bounded intermediate criterion
+        type: boolean
+        default: false
   push:
     branches: [review/long-cycle-finite-ordered-roots]
 
@@ -38,7 +44,11 @@ jobs:
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
-          python3 -Bu topics/long-cycle-excedances/small-row-windows/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-ordered-roots.log"
+          driver=topics/long-cycle-excedances/small-row-windows/check.py
+          if [[ "${{ inputs.mixed_windows }}" == true ]]; then
+            driver=topics/long-cycle-excedances/lean/angular-interlacing/check-mixed.py
+          fi
+          python3 -Bu "$driver" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-ordered-roots.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
