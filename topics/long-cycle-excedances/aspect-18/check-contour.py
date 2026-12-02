@@ -9,18 +9,20 @@ WIDE = runpy.run_path(str(TOPIC / "lean/fourier-wide-interlacing/check.py"))
 
 
 if __name__ == "__main__":
-    root = "IntermediateAspect18Contour"
+    root = "Aspect18OriginalMinorSums"
     WIDE["main"](
         root=root,
         checked={
-            root, "FourierParametricMargin", "FourierContourReadout", "FourierPairedRows",
+            root, "IntermediateAspect18Contour", "Aspect18MinorArithmetic",
+            "IntermediateMinorArithmetic", "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
+            "FourierParametricMargin", "FourierContourReadout", "FourierPairedRows",
             "RepositoryFourierPairedRows", "RepositoryWidePhaseTransfer",
             "RepositoryMediumWideRootTransfer", "OriginalWideScaledTraceBoundary",
             "IntermediateScaledTrace", "OriginalIntermediateTwoCircleTrace",
         },
-        final="RepositoryQuotientAudit.original_intermediate_aspect18_of_contour",
+        final="RepositoryQuotientAudit.original_intermediate_aspect18_minor_caps",
         extra_dirs=(
-            HERE, MIDDLE / "centered", MIDDLE / "two-circles", TOPIC / "aspect-20/high-exterior",
+            HERE, MIDDLE / "centered", MIDDLE / "minor-residues", MIDDLE / "two-circles", TOPIC / "aspect-20/high-exterior",
             TOPIC / "small-row-windows", TOPIC / "finite-suppression",
             TOPIC / "finite-increment-grid", TOPIC / "weighted-cycle-bound",
         ),

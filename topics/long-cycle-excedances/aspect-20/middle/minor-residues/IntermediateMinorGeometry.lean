@@ -98,9 +98,9 @@ theorem box_support {b : Box} {k p : ℕ} {s r W : ℝ} (hb : b.Admissible) (hbo
   exact hh.trans (mul_le_mul (shift_antitone (by omega) hK) (add_le_add (le_refl (1:ℝ)) hu)
     (by positivity) (by positivity))
 
-theorem box_size {b : Box} {n k : ℕ} {s r : ℝ} (hn : 1000 ≤ n) (ha : 20*k ≤ n)
+theorem box_size_at {b : Box} {n k aspect : ℕ} {s r : ℝ} (hn : 1000 ≤ n) (ha : aspect*k ≤ n)
     (hbox : b.Contains k s) (hr : 0 < r) (hrsq : r^2=s^2+π^2)
-    (hm : 1 ≤ (n:ℝ)*(π/r)^2) : (b.sizeLower:ℝ) ≤ n := by
+    (hm : 1 ≤ (n:ℝ)*(π/r)^2) : (b.sizeLowerAt aspect:ℝ) ≤ n := by
   obtain ⟨hkl,_,hsl,_⟩ := hbox
   have hs := height_size hr hrsq hm
   have hh : 1+(s/π)^2 ≤ n := by
@@ -109,16 +109,21 @@ theorem box_size {b : Box} {n k : ℕ} {s r : ℝ} (hn : 1000 ≤ n) (ha : 20*k 
     rw [he]
     exact (div_le_iff₀ (sq_pos_of_pos pi_pos)).mpr hs
   have he := (ratio_sq_mono (Nat.cast_nonneg b.lo) (by norm_num : (0:ℝ)<22/7) pi_pos hsl pi_upper)
-  unfold Box.sizeLower Box.upperPi
+  unfold Box.sizeLowerAt Box.upperPi
   simp only [Rat.cast_max,Rat.cast_mul,Rat.cast_pow,Rat.cast_div,Rat.cast_natCast,Rat.cast_ofNat,
     Rat.cast_add,Rat.cast_one]
-  exact max_le (by exact_mod_cast hn) (max_le (by exact_mod_cast (show 20*b.kLo≤n by omega))
+  exact max_le (by exact_mod_cast hn) (max_le (by exact_mod_cast (show aspect*b.kLo≤n from (Nat.mul_le_mul_left aspect hkl).trans ha))
     ((add_le_add (le_refl (1:ℝ)) he).trans hh))
 
-theorem box_radial {b : Box} {n p : ℕ} {s r W : ℝ} (hp : 1 ≤ p) (hs : 0 ≤ s)
+theorem box_size {b : Box} {n k : ℕ} {s r : ℝ} (hn : 1000 ≤ n) (ha : 20*k ≤ n)
+    (hbox : b.Contains k s) (hr : 0 < r) (hrsq : r^2=s^2+π^2)
+    (hm : 1 ≤ (n:ℝ)*(π/r)^2) : (b.sizeLower:ℝ) ≤ n :=
+  box_size_at hn ha hbox hr hrsq hm
+
+theorem box_radial_at {b : Box} {n p aspect : ℕ} {s r W : ℝ} (hp : 1 ≤ p) (hs : 0 ≤ s)
     (hr : 0 < r) (hW : 0 < W) (hrsq : r^2=s^2+π^2) (hWsq : W^2=s^2+((p:ℝ)*π)^2)
-    (hhi : s ≤ (b.hi:ℝ)) (hn : (b.sizeLower:ℝ) ≤ n) :
-    (r/W)^n ≤ exp (-(b.geometric p:ℝ)) := by
+    (hhi : s ≤ (b.hi:ℝ)) (hn : (b.sizeLowerAt aspect:ℝ) ≤ n) :
+    (r/W)^n ≤ exp (-(b.geometricAt p aspect:ℝ)) := by
   have hπ2 := pow_le_pow_left₀ (by norm_num : (0:ℝ)≤157/50) pi_lower 2
   have hs2 := pow_le_pow_left₀ hs hhi 2
   have hσ : (b.sigma:ℝ) ≤ (π/r)^2 := by
@@ -157,13 +162,19 @@ theorem box_radial {b : Box} {n p : ℕ} {s r W : ℝ} (hp : 1 ≤ p) (hs : 0 �
   have hN := mul_le_mul_of_nonneg_right hn (div_nonneg hu hu1.le)
   apply (log_le_log_iff (pow_pos (div_pos hr hW) _) (exp_pos _)).mp
   rw [log_pow,log_exp]
-  unfold Box.geometric
+  unfold Box.geometricAt
   push_cast
-  change (n:ℝ)*log (r/W) ≤ -((b.sizeLower:ℝ)*u/(2*(1+u)))
-  have he : (b.sizeLower:ℝ)*u/(2*(1+u)) = (b.sizeLower:ℝ)*(u/(1+u))/2 := by
+  change (n:ℝ)*log (r/W) ≤ -((b.sizeLowerAt aspect:ℝ)*u/(2*(1+u)))
+  have he : (b.sizeLowerAt aspect:ℝ)*u/(2*(1+u)) = (b.sizeLowerAt aspect:ℝ)*(u/(1+u))/2 := by
     field_simp
   rw [he]
   nlinarith only [hL,hN]
+
+theorem box_radial {b : Box} {n p : ℕ} {s r W : ℝ} (hp : 1 ≤ p) (hs : 0 ≤ s)
+    (hr : 0 < r) (hW : 0 < W) (hrsq : r^2=s^2+π^2) (hWsq : W^2=s^2+((p:ℝ)*π)^2)
+    (hhi : s ≤ (b.hi:ℝ)) (hn : (b.sizeLower:ℝ) ≤ n) :
+    (r/W)^n ≤ exp (-(b.geometric p:ℝ)) :=
+  box_radial_at hp hs hr hW hrsq hWsq hhi hn
 
 /-- The radius majorant uses the tighter of the actual pole height and
 the enclosing disk. The rounded exponent is a natural power. -/
