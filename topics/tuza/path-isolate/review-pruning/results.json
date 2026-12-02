@@ -1,0 +1,231 @@
+{
+  "coverage": [
+    {
+      "order": 5,
+      "generated_connected_min2_max4": 11,
+      "structurally_selected_P3_types": 0
+    },
+    {
+      "order": 6,
+      "generated_connected_min2_max4": 38,
+      "structurally_selected_P3_types": 3
+    },
+    {
+      "order": 7,
+      "generated_connected_min2_max4": 163,
+      "structurally_selected_P3_types": 28
+    },
+    {
+      "order": 8,
+      "generated_connected_min2_max4": 884,
+      "structurally_selected_P3_types": 217
+    },
+    {
+      "order": 9,
+      "generated_connected_min2_max4": 5621,
+      "structurally_selected_P3_types": 1637
+    },
+    {
+      "order": 10,
+      "generated_connected_min2_max4": 41971,
+      "structurally_selected_P3_types": 13673
+    },
+    {
+      "order": 11,
+      "generated_connected_min2_max4": 355823,
+      "structurally_selected_P3_types": 122613
+    }
+  ],
+  "selected_types": 138171,
+  "singleton_certificates_checked": 136428,
+  "retained_types": 1743,
+  "retained_orders": {
+    "9": 45,
+    "10": 7,
+    "11": 1691
+  },
+  "P3_root_occurrences": 4593,
+  "side_keys": 8157,
+  "common_labelings": 9186,
+  "producer_catalog_exactly_matches": true,
+  "singleton_certificate_output_sha256": "c4f546a16610a1b6a4cde993617be574ff61482014c964440e38f54bc9ac557a",
+  "pair_check": {
+    "side_profiles_independently_recomputed": 8157,
+    "unique_profiles": 7022,
+    "all_256_entries_per_profile": true,
+    "core_boundary_states": 5376,
+    "unordered_side_pairs_checked": 33272403,
+    "failed_side_pairs": 425,
+    "producer_failure_relation_exactly_matches": true,
+    "pair_output_sha256": "18dcda04a795fdc6f5a2f85253797d9ff725558f141532b8d11d418e05ce4639"
+  },
+  "global_pruning": {
+    "peeling_iterations": [
+      [
+        1743,
+        8
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        4,
+        4
+      ]
+    ],
+    "surviving_types": [
+      {
+        "graph6": "J?`adgymC[?",
+        "order": 11,
+        "P3_roots": [
+          0,
+          4
+        ],
+        "middle_map": {
+          "0": 4,
+          "4": 0
+        },
+        "universal_leaves_in_link": [
+          9,
+          10
+        ],
+        "exterior_spikes": [
+          7,
+          8
+        ],
+        "spike_edge": false,
+        "surviving_supports": {
+          "0": [
+            "J?`adgymC[?",
+            "J?b@bTYlDg?",
+            "JCOf?zofBW?"
+          ],
+          "4": [
+            "J?`adgymC[?",
+            "J?b@bTYlDg?",
+            "JCOf?zofBW?"
+          ]
+        }
+      },
+      {
+        "graph6": "J?b@bTYlDg?",
+        "order": 11,
+        "P3_roots": [
+          0,
+          5
+        ],
+        "middle_map": {
+          "0": 5,
+          "5": 0
+        },
+        "universal_leaves_in_link": [
+          9,
+          10
+        ],
+        "exterior_spikes": [
+          4,
+          1
+        ],
+        "spike_edge": false,
+        "surviving_supports": {
+          "0": [
+            "J?`adgymC[?",
+            "J?b@bTYlDg?",
+            "JCOf?zofBW?"
+          ],
+          "5": [
+            "J?`adgymC[?",
+            "J?b@bTYlDg?",
+            "JCOf?zofBW?"
+          ]
+        }
+      },
+      {
+        "graph6": "JCOf?zofBW?",
+        "order": 11,
+        "P3_roots": [
+          0,
+          3
+        ],
+        "middle_map": {
+          "0": 3,
+          "3": 0
+        },
+        "universal_leaves_in_link": [
+          8,
+          9
+        ],
+        "exterior_spikes": [
+          6,
+          7
+        ],
+        "spike_edge": false,
+        "surviving_supports": {
+          "0": [
+            "J?`adgymC[?",
+            "J?b@bTYlDg?",
+            "JCOf?zofBW?"
+          ],
+          "3": [
+            "J?`adgymC[?",
+            "J?b@bTYlDg?",
+            "JCOf?zofBW?"
+          ]
+        }
+      },
+      {
+        "graph6": "JCOfBfKNCw?",
+        "order": 11,
+        "P3_roots": [
+          6,
+          7
+        ],
+        "middle_map": {
+          "6": 7,
+          "7": 6
+        },
+        "universal_leaves_in_link": [
+          1,
+          2
+        ],
+        "exterior_spikes": [
+          0,
+          3
+        ],
+        "spike_edge": true,
+        "surviving_supports": {
+          "6": [
+            "JCOfBfKNCw?"
+          ],
+          "7": [
+            "JCOfBfKNCw?"
+          ]
+        }
+      }
+    ],
+    "all_survivors_order_eleven": true,
+    "exactly_two_adjacent_P3_roots_per_survivor": true,
+    "other_root_is_path_middle": true,
+    "pair_support_separates_spike_flags": true
+  },
+  "status": "Independent singleton, labeling, pair-support and global pruning check passed",
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "enumeration_limit": "Connected component coverage through11 relies on nauty geng; singleton witnesses and pair arithmetic are independently checked.",
+  "generator_command": "geng -cq -d2 -D4 n, n=5,...,11",
+  "geng_binary_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642",
+  "python": "3.13.5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "source_sha256": {
+    "review.py": "ddab386c30bdde3da5ebf31ffa0e35ec8c3d7d5d44bb888db39f79b41678fce6",
+    "singleton.cpp": "7b8dc853e5a42f5011818b616555f91696a5b0e9a27394dfa68b7433b4a78ecd",
+    "pairs.cpp": "9f75bc23b56499f8fac7c51ff02fcab380345ff484f0963390a1e8196812f9e9",
+    "root-data.json": "7b5f43db894e73bcb4db5400eacc8ed21d6329fe705038d6083ecb9686e3096b",
+    "failures.txt": "17252e31d6406abc93d65efde9304fd01fdf98ab134338827b90ae66a5124965"
+  },
+  "elapsed_seconds": 40.641
+}

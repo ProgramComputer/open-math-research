@@ -156,10 +156,10 @@ def start(project, archive, common):
         print(f"Reused verified common-pin archive sha256={digest}", flush=True)
 
 
-def production(project, archive, ordered, frozen):
+def production(project, archive, ordered, frozen, *, new=NEW, final=FINAL):
     common = runpy.run_path(str(LEAN / "common-pin/check.py"))
     start(project, archive, common)
-    compile_closure(project, ordered, frozen)
+    compile_closure(project, ordered, frozen, new=new, final=final)
 
 
 def compile_closure(project, ordered, frozen, *, new=NEW, final=FINAL,
@@ -237,19 +237,19 @@ def compile_closure(project, ordered, frozen, *, new=NEW, final=FINAL,
           f"{len(expected)} original-proof declarations audited", flush=True)
 
 
-def main():
+def main(root=ROOT, new=NEW, final=FINAL, source_dirs=SOURCE_DIRS):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", nargs="?", type=Path)
     parser.add_argument("--import-archive", type=Path)
     parser.add_argument("--plan", action="store_true")
     opts = parser.parse_args()
-    ordered, frozen = plan()
+    ordered, frozen = plan(root, new, source_dirs)
     if opts.plan:
         for module, (path, data) in ordered.items():
             print(f"{module} {path.relative_to(REPO)} {sha256(data).hexdigest()}")
         print("Frozen imports:", " ".join(sorted(frozen)))
     elif opts.project:
-        production(opts.project.resolve(), opts.import_archive.resolve() if opts.import_archive else None, ordered, frozen)
+        production(opts.project.resolve(), opts.import_archive.resolve() if opts.import_archive else None, ordered, frozen, new=new, final=final)
     else:
         parser.error("a fresh project directory is required unless --plan is given")
 

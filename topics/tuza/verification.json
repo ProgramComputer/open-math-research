@@ -106,7 +106,24 @@
     "star/core-families.json": "9306387239989111e98390b235cc39eacfdd149c11acfa807d8a2b2668a20bcc",
     "star/results.json": "01c995aeffe25207bac2cf4c5e02dacca282a01dd08c7a2e269c65de9b1bf44e",
     "star/side-profiles.cpp": "c64a0c4b45b9cc61396eaf784714cac7bb7864aafc8fa1aa1f8048f3f4d69748",
-    "star/verify.py": "7c932f131594a54ee030dafc3070a81d1aa32301e6092aad16a97e352096fddd"
+    "star/verify.py": "7c932f131594a54ee030dafc3070a81d1aa32301e6092aad16a97e352096fddd",
+    "path-isolate/README.md": "84e6a64fc9a0164712944c0f99ae56352ab4c2e6b2e05a73af3561a4429d8daf",
+    "path-isolate/link-catalogue.cpp": "9568b276185b011b58e56d2ed6b4b9b960a22fb28ec370747a058bbe6483c875",
+    "path-isolate/pair-support.cpp": "e31be1ce2fc13f20c2fe76eaee25a6fdaf697327ffd880b17e2389b7f8118ff7",
+    "path-isolate/profiles.cpp": "045f63f9fb1b70f05688c1f64ad9d184201e57b22e8741f714e760d95b443110",
+    "path-isolate/results.json": "60f1efc0e512f4ad1978cd40bca28833b36c217f4bfc91e1af7fe4465f0c1551",
+    "path-isolate/review-pruning/README.md": "89b031815c46146479abd6813df1f957522848d5e2bef31402c0fdfab952992d",
+    "path-isolate/review-pruning/pairs.cpp": "9f75bc23b56499f8fac7c51ff02fcab380345ff484f0963390a1e8196812f9e9",
+    "path-isolate/review-pruning/results.json": "d5fd639deff40a0bdd19ec2a82f5c599294097bfbe8ce31ed1d71a1b2fcb6b54",
+    "path-isolate/review-pruning/review.py": "ddab386c30bdde3da5ebf31ffa0e35ec8c3d7d5d44bb888db39f79b41678fce6",
+    "path-isolate/review-pruning/singleton.cpp": "7b8dc853e5a42f5011818b616555f91696a5b0e9a27394dfa68b7433b4a78ecd",
+    "path-isolate/review-triple/README.md": "5b014761ec75b5009bc6cd029a8428980cc2567970fabc0b72d4453ad7c920bd",
+    "path-isolate/review-triple/check_triple.py": "a4ca838e0cca602af32929788c242455750d8e77dd91f6ae7cf50021f7592f55",
+    "path-isolate/review-triple/core-templates.json": "2bbc09683a9a312f2fbaa4dd2713adfcd7c8ab74cfc88fb44c08b3892dbb19a7",
+    "path-isolate/review-triple/reconstructed-certificates.json": "b9a7f0ee7f49fb0dd2ba4236d4385c67cc56bcc2f6230ef5bb7e54f443dbe623",
+    "path-isolate/review-triple/results.json": "128149991ca3b0d1421c7820c48d4930767a66ec8633fecac8013f0da4c97d32",
+    "path-isolate/triple-templates.json": "b0cda650ad31584ff1a3ce83f0b6b4e62eefeacb26f218711c124809d972bdab",
+    "path-isolate/verify.py": "f68f30bbe310d02d0b4dacd2deaa7e955ca4bc9e045707b5e43a9e6078a89bfe"
   },
   "next_approach_test": {
     "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
@@ -174,7 +191,7 @@
     "status": "Independent agent-assisted review passed",
     "full_original_conjecture": false,
     "formal_verification": "None",
-    "claim": "In an edge-minimal Tuza counterexample within maximum degree at most 11 and at most four triangles per edge, all common neighborhoods of four vertices at an edge span at most two edges, and the graph contains no K5.",
+    "claim": "In an edge-minimal Tuza counterexample within maximum degree at most 11 and at most four triangles per edge, the four common neighbors of every codegree-four edge induce a matching, and the graph contains no K5.",
     "three_edge_cases": {
       "path": {
         "proof": "path-four/proof.md",
@@ -202,6 +219,22 @@
       "review": "independent-common/peer-review.md",
       "packings_checked": 245064,
       "minimum_deficit": 1
+    },
+    "path_isolate": {
+      "proof": "path-isolate/README.md",
+      "reviews": [
+        "path-isolate/review-pruning/README.md",
+        "path-isolate/review-triple/README.md"
+      ],
+      "producer": "path-isolate/results.json",
+      "pruning_rounds": [
+        1743,
+        8,
+        6,
+        4
+      ],
+      "ordered_labelled_triples_checked": 1792,
+      "formal_verification": "None"
     }
   }
 }

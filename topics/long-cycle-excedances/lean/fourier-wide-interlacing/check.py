@@ -42,15 +42,15 @@ def apply_fourier_ports(ordered):
             ordered[module] = source, compiled
 
 
-def main():
+def main(root=ROOT, checked=CHECKED, final=FINAL, extra_dirs=()):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", nargs="?", type=Path)
     parser.add_argument("--retained-imports", type=Path)
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
-    directories = (*BASE["SOURCE_DIRS"], *(path for path in sorted(LEAN.glob("fourier-*"))
+    directories = (*extra_dirs, *BASE["SOURCE_DIRS"], *(path for path in sorted(LEAN.glob("fourier-*"))
                                           if path.is_dir()))
-    ordered, frozen = BASE["plan"](ROOT, CHECKED, directories)
+    ordered, frozen = BASE["plan"](root, checked, directories)
     apply_fourier_ports(ordered)
     if args.plan:
         for module, (source, data) in ordered.items():
@@ -63,7 +63,7 @@ def main():
     archive = args.retained_imports.resolve(strict=True) if args.retained_imports else None
     common = runpy.run_path(str(LEAN / "common-pin/check.py"))
     BASE["start"](project, archive, common)
-    BASE["compile_closure"](project, ordered, frozen, new=CHECKED, final=FINAL, strict=True)
+    BASE["compile_closure"](project, ordered, frozen, new=checked, final=final, strict=True)
 
 
 if __name__ == "__main__":

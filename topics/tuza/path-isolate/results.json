@@ -1,0 +1,43 @@
+{
+  "connected_graphs_by_order_5_to_11": [
+    11,
+    38,
+    163,
+    884,
+    5621,
+    41971,
+    355823
+  ],
+  "link_types": 1743,
+  "root_labellings": 9186,
+  "encoded_sides": 8157,
+  "core_pair_states": 5376,
+  "failed_unordered_side_pairs": 425,
+  "type_counts_after_pruning": [
+    1743,
+    8,
+    6,
+    4
+  ],
+  "surviving_graph6": [
+    "J?`adgymC[?",
+    "J?b@bTYlDg?",
+    "JCOf?zofBW?",
+    "JCOfBfKNCw?"
+  ],
+  "labelled_triple_side_options": 16,
+  "three_center_tests": [
+    {
+      "spike_edges": false,
+      "templates": 1,
+      "profiles": 5,
+      "ordered_triples_checked": 125
+    },
+    {
+      "spike_edges": true,
+      "templates": 6,
+      "profiles": 2,
+      "ordered_triples_checked": 8
+    }
+  ]
+}
