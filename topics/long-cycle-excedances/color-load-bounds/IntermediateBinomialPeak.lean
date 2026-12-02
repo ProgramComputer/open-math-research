@@ -111,14 +111,14 @@ theorem intermediate_mode_bound {n k : ℕ} (hk : 50 ≤ k) (hn : 4*k ≤ n) :
 
 /-- The same modal mass bound from the two-cycle threshold, with a larger
 cutoff allowing tighter control of the adjustment from k-1 to k. -/
-theorem intermediate_mode_bound_two_cycles {n k : ℕ} (hk : 1500 ≤ k) (hn : 2*k ≤ n) :
+theorem intermediate_mode_bound_two_cycles_of_cutoff {n k : ℕ} (hk : 250 ≤ k) (hn : 2*k ≤ n) :
     let d := k-1
     (n.choose d:ℝ)*((d:ℝ)/n)^d*(1-(d:ℝ)/n)^(n-d) ≤ (57/100)/√(k:ℝ) := by
   have hd : (((k-1:ℕ):ℝ)) = (k:ℝ)-1 := by rw [Nat.cast_sub (by omega),Nat.cast_one]
   have hb : (((n-(k-1):ℕ):ℝ)) = (n:ℝ)-((k-1:ℕ):ℝ) := by rw [Nat.cast_sub (by omega)]
-  have nums : (1500:ℝ) ≤ k := by exact_mod_cast hk
+  have nums : (250:ℝ) ≤ k := by exact_mod_cast hk
   have cuts : (2:ℝ)*k ≤ n := by exact_mod_cast hn
-  have kd : √(k:ℝ) ≤ (1001/1000)*√((k-1:ℕ):ℝ) := by
+  have kd : √(k:ℝ) ≤ (1003/1000)*√((k-1:ℕ):ℝ) := by
     rw [Real.sqrt_le_iff]
     exact ⟨by positivity, by rw [mul_pow, Real.sq_sqrt (by positivity), hd]; linarith only [nums]⟩
   have nb : √(n:ℝ) ≤ (99/70)*√((n-(k-1):ℕ):ℝ) := by
@@ -127,7 +127,14 @@ theorem intermediate_mode_bound_two_cycles {n k : ℕ} (hk : 1500 ≤ k) (hn : 2
   exact (mode_bound_of_root_ratios (by omega) (by omega) kd nb).trans
     (div_le_div_of_nonneg_right (by norm_num) (sqrt_nonneg _))
 
+theorem intermediate_mode_bound_two_cycles {n k : ℕ} (hk : 1500 ≤ k) (hn : 2*k ≤ n) :
+    let d := k-1
+    (n.choose d:ℝ)*((d:ℝ)/n)^d*(1-(d:ℝ)/n)^(n-d) ≤ (57/100)/√(k:ℝ) :=
+  intermediate_mode_bound_two_cycles_of_cutoff (by omega) hn
+
+
 #print axioms binomial_mode_two_fifths
 #print axioms intermediate_mode_bound
+#print axioms intermediate_mode_bound_two_cycles_of_cutoff
 #print axioms intermediate_mode_bound_two_cycles
 end OpenMathResearch.LongCycleExcedances
