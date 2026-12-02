@@ -1,5 +1,6 @@
 import FinitePrefixIntervalSound
 import IntermediateIntegerSeam
+import RepositoryActualRationalPoint
 
 set_option autoImplicit false
 

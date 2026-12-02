@@ -67,13 +67,13 @@ def windows(old,new,n):
             return H,checked
     return H,checked
 
-def expression(table, first, last):
+def expression(table, first, last, indent="  "):
     if first == last:
-        return repr(table[first])
+        return indent + repr(table[first])
     middle = (first+last+1)//2
-    smaller = expression(table,first,middle-1)
-    larger = expression(table,middle,last)
-    return f'(if n < {middle} then {smaller} else {larger})'
+    smaller = expression(table, first, middle-1, indent+"  ")
+    larger = expression(table, middle, last, indent+"  ")
+    return f'{indent}if n < {middle} then\n{smaller}\n{indent}else\n{larger}'
 
 
 def numerical(k, first, last):
@@ -90,7 +90,7 @@ open OpenMathResearch.LongCycleExcedances.FinitePrefix
 
 def row (n : Nat) : List Nat :=
   if n < {k} then [] else
-  {expression(table,k,last+1)}
+{expression(table,k,last+1,"    ")}
 ''']
     for n in range(first,last+1):
         needed, certificate = windows(table[n],table[n+1],n)
