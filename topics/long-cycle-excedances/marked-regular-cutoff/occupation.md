@@ -1,0 +1,41 @@
+# One determinant bound from the occupied pole coefficients
+
+The original strict-excedance rows are $E_{n,k}$ and $E_{n+1,k}$, with the same cutoff on cycle lengths. In the normalization of the [topic README](README.md), the following positive lower bounds hold for their determinant when $S=\sin\theta>0$, $\cos\theta\ge0$, and $nS^2\ge6/5$. Each bound is in millionths. The fourth group also requires the indicated lower bound on $kS$. [Exact calculation](occupancy_certificate.py) · [Machine-readable records](occupancy-results.json)
+
+| Range | Slabs | Margin floor |
+| --- | ---: | ---: |
+| $n=3k-1$, $n\ge251$ | 1 | 144486 |
+| $3k\le n\le4k$, $n\ge251$ | 4 | 164701 |
+| $4k\le n\le18k$, $k\ge250$ | 14 | 80704 |
+| $251\le n\le999$, $4k\le n\le20k$, $kS\ge7$ up to aspect $7$ and $kS\ge5$ from aspect $7$ | 127 | 461968 |
+
+Both ranges stated at aspect $7$ include equality. The latter bound applies there as well. The first three groups give the required middle determinant at every admissible angle. The fourth group supplies the high-angle part of each indicated case. The [transfer to original interlacing](https://github.com/ProgramComputer/open-math-research/pull/415) and the [tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4) describe the remaining formal work.
+
+**Formal verification**　🟨 Partial · Lean 4. The checked results include the degree support and factorial coefficient bound for the cutoff atoms, and a coefficientwise estimate that marks one regular factor and retains its residual degree. Integration of the full determinant estimate and its numerical ledger in Lean is pending. [Cutoff atoms](AtomDegree.lean) · [Marked residual degree](DegreeSensitiveMark.lean)
+
+For a finite set of signed odd poles with distinguished pole $a$, assign an occupied degree $s\ge k$ the integer $b=\lceil4s/k\rceil$. On products of total degree $t$ and total bin $b$, we have $4t\le kb\le5t$. The coefficient mass of a single bin at pole $p$ is bounded using the original cutoff probability differences. The four bins covering $k<s\le2k$ telescope. The bin ending at $2k$ also contains the isolated jump there. Subsequent bins have the factorial bound of the original probability recurrence. [Existing Lean bin masses](../lean/sine-comparison/PrimitiveCheckerMass.lean)
+
+Write $L\le n/k\le X$, $K\le k$, $U\le nS^2$ and $A\le kS$. Let $e=\min(16,\lfloor(K-1)/2\rfloor)$ and
+
+$$
+W(p,g)=\bigl(1+(p^2-1)Ug/(2eX)\bigr)^{-e}.
+$$
+
+For $m\ge 2e$ and $m\ge gk$, Bernoulli's inequality gives $|\cos\theta+ipS|^{-m}\le W(p,g)$. For $m=n$ take $g=X$ by the load bound directly. At retained poles $|a|<33$, the sum of $W(p,g)/|p-a|$ over all other poles uses the retained head and one half of the omitted tail. The tail, even when weighted by $|p|$, is at most $T=2\cdot33^3W(33,1-1/K)$, by the telescoping comparison in the [whole-bin proof](README.md). This includes windows omitting some retained poles.
+
+Let $l_b/G$ majorize the total primitive mass in bin $b$ and put $c_0=G=10^{10}$. Nonnegative bin coefficients imply that the product of distinct pole factors is bounded coefficientwise by the exponential of their linear sum. Its coefficients are bounded by the integer recurrence
+
+$$
+c_b=\left\lceil\frac{\sum_{j=4}^b j l_j c_{b-j}}{bG}\right\rceil.
+$$
+
+The old value and the regular successor jump use $g=\max(1,L-b/4)$. The old probability is bounded by the larger of $1/g$ and the existing probability constant for $r\ge2k$. The regular jump is bounded by $1/g$ when $g<2$ and by $1/(2\lfloor g\rfloor!)$ otherwise, after scaling by $k^2$. The row $n=3k-1$ uses $2kd_n>1$. All other listed rows use $2kd_n>547/500$.
+
+At the isolated successor jump the product degree is $n+1-k$. If a regular occupied factor is selected, fix all other degrees. Their total bin $b$ gives the forced degree $s>gk$ with $g=\max(1,L-1-b/4)$ and leaves the marked coefficient a single possible degree. Its probability bound is the regular-jump bound above. Sum the possible marks and use $c_b/G$ for the other factors. The all-cutoff choices require $n+1-k=hk$. They have distinct labels and cost at most $(J_a/A)^h/h!$ before multiplication by the outer factor $1/S$, where $J_a$ is the gap sum at $g=1-1/K$. In particular $h=2$ occurs at $n=3k-1$. For omitted distinguished poles, the total primitive mass is at most $(11/4)J_*/A$, with $J_*$ the full uniform radial sum divided by two. The exponential cap and $T$ bound the full omitted contribution. [Independent derivation](occupation-review.md)
+
+Run the following commands in this folder with ordinary Python 3.
+
+~~~sh
+python3 -B occupancy_certificate.py
+python3 -B review_occupancy.py
+~~~

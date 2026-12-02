@@ -4,6 +4,8 @@ For $n\ge600$ and $4k\le n\le6k$, consider the strict-excedance polynomials $E_{
 
 **Formal verification**　⬜ None for the determinant on this range. The two rational calculations have run. An independent agent checked the marked-factor argument, both pole tails and the two original row sizes. Its separate fixed-point calculation reproduced both bounds. The original-row Lean integration remains pending. [Independent review](https://github.com/ProgramComputer/open-math-research/pull/413#pullrequestreview-6159623895) · [Separate calculation](review.py)
 
+The [degree-dependent exponential bound](occupation.md) extends the determinant comparison to the first four-cycle boundary, all aspects from four through eighteen at minimum cutoff 250, and the archived high-angle regimes. A separate implementation reconstructs the coefficient majorant by powering the positive series.
+
 ## Statement and existing identity
 
 Put $S=\sin\theta$, $C=\cos\theta$, $R=\pi/S$, $t=-\exp(-RC)$, and $F_m=R^m E_{m,k}(t)/(m!(1-t)^m)$. Suppose $S>0$, $C\ge0$ and $nS^2\ge6/5$. The proposed bound is
