@@ -25,7 +25,7 @@ def degree_mass(b, cutoff):
     return (Q(1, 4) + Q(1, cutoff)) / (2 * factorial((b - 1) // 4))
 
 
-def reify(row):
+def reify(row, cached=False):
     lower, upper = Q(row["lower_aspect"]), Q(row["upper_aspect"])
     cutoff, cap = row["min_cutoff"], row["max_cutoff"] or 0
     min_angle = row["min_k_sin"]
@@ -56,7 +56,17 @@ def reify(row):
             product.append((numerator + denominator - 1) // denominator)
         linear_rows.append(linear)
         exponential_rows.append(product)
-    return (lower, upper, cutoff, cap, min_angle, angle), linear_rows, exponential_rows
+    cache_rows = []
+    if cached:
+        first = 1 - Q(1, cutoff)
+        lengths = [first, Q(1), upper]
+        for b in range(last + 1):
+            lengths.extend((max(Q(1), Q(max(0, b - 1), 4)) - Q(1, cutoff),
+                            max(Q(1), lower - Q(b, 4)),
+                            max(Q(1), lower - 1 - Q(b, 4)) - Q(1, cutoff)))
+        cache_rows = [[int(SCALE * radial(p, length)) for p in range(1, FIRST_OMITTED+1, 2)]
+                      for length in lengths]
+    return (lower, upper, cutoff, cap, min_angle, angle), linear_rows, exponential_rows, cache_rows
 
 
 def array(rows):
@@ -68,14 +78,26 @@ def array(rows):
     ) + "\n]"
 
 
-def emit(index, row, output):
-    parameters, linear, exponent = reify(row)
+def emit(index, row, output, cached=False):
+    parameters, linear, exponent, kernel = reify(row, cached)
     costs = [row["costs_in_scale_units"][key] for key in COSTS]
     margin = row["margin_floor_millionths"]
     assert margin > 0
     namespace = f"OpenMathResearch.LongCycleExcedances.OccupationCertificate.Row{index:03d}"
     path = output / f"OccupationSlab{index:03d}.lean"
-    path.write_text(f"""import OccupationCertificate
+    if cached:
+        source = "OccupationFastArithmetic"
+        kernel_source = f"\ndef kernel : Array (Array ℕ) := {array(kernel)}\n"
+        builder = f"""  certificateOfCachedChecks slab kernel linear q caps {margin}
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)"""
+    else:
+        source = "OccupationCertificate"
+        kernel_source = ""
+        builder = f"""  certificateOfChecks slab linear q caps {margin}
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)"""
+    path.write_text(f"""import {source}
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 60000
@@ -87,15 +109,91 @@ def slab : Slab := ⟨{", ".join(map(str, parameters))}⟩
 def linear : Array (Array ℕ) := {array(linear)}
 
 def q : Array (Array ℕ) := {array(exponent)}
-
+{kernel_source}
 def caps : Costs ℕ := ⟨{", ".join(map(str, costs))}⟩
 
 def certificate : SlabCertificate slab :=
-  certificateOfChecks slab linear q caps {margin}
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)
-    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+{builder}
 
 #print axioms certificate
+end {namespace}
+""")
+
+
+def packed_entry(index):
+    return f"⟨Row{index:03d}.slab, Row{index:03d}.certificate⟩"
+
+
+def emit_dispatcher(rows, output, group):
+    namespace = "OpenMathResearch.LongCycleExcedances.OccupationCertificate"
+    if group == "high":
+        module, indices = "OccupationHighAngleSlabs", range(19, 146)
+    elif group == "cutoff200":
+        module, indices = "OccupationCutoff200Slabs", range(146, 155)
+    else:
+        module, indices = "OccupationWholeBandSlabs", range(19)
+    imports = "\n".join(f"import OccupationSlab{i:03d}" for i in indices)
+    if group == "high":
+        cases = []
+        for lo in range(4, 20):
+            entries = [packed_entry(i) for i in indices if Q(rows[i]["lower_aspect"]) == lo]
+            assert entries
+            cases.append(f"  | {lo} => [\n      " + ",\n      ".join(entries) + "]")
+        lookup = "private def selection : ℕ → List PackedSlab\n" + "\n".join(cases) + "\n  | _ => []"
+        proofs = """private theorem checked : highCheck (fun j => metadata (selection j)) = true := by decide +kernel
+
+theorem high_angle_certificate {n k a : ℕ} (hn : 251 ≤ n) (hN : n ≤ 999) (hk : 0 < k)
+    (hl : 4 ≤ aspect n k) (hu : aspect n k ≤ 20)
+    (ha : (if aspect n k < 7 then 7 else 5) ≤ a) : HasCertificate (aspect n k) k a :=
+  high_angle_of_check checked hn hN hk hl hu ha
+
+#print axioms high_angle_certificate"""
+    elif group == "cutoff200":
+        entries = ",\n  ".join(map(packed_entry, indices))
+        lookup = f"private def selection : List PackedSlab := [\n  {entries}\n]"
+        proofs = """private theorem checked : bandCheck 6 15 200 (metadata selection) = true := by decide +kernel
+
+theorem cutoff_200_certificate {n k a : ℕ} (hk : 200 ≤ k)
+    (hl : 6 ≤ aspect n k) (hu : aspect n k ≤ 15) : HasCertificate (aspect n k) k a :=
+  band_of_check checked (by decide) hk hl hu
+
+#print axioms cutoff_200_certificate"""
+    else:
+        entries = ",\n  ".join(map(packed_entry, indices))
+        lookup = f"private def selection : List PackedSlab := [\n  {entries}\n]"
+        proofs = """private theorem boundaryChecked : boundaryCheck (metadata selection) = true := by decide +kernel
+
+private theorem smallChecked : smallCheck (metadata selection) = true := by decide +kernel
+
+private theorem largeChecked : bandCheck 4 18 250 (metadata selection) = true := by decide +kernel
+
+theorem boundary_certificate {n k a : ℕ} (hn : 251 ≤ n) (he : n+1=3*k) :
+    HasCertificate (aspect n k) k a :=
+  boundary_of_check boundaryChecked hn he
+
+theorem three_four_certificate {n k a : ℕ} (hn : 251 ≤ n) (hk : 0 < k)
+    (hl : 3 ≤ aspect n k) (hu : aspect n k ≤ 4) : HasCertificate (aspect n k) k a :=
+  three_four_of_check smallChecked hn hk hl hu
+
+theorem large_cutoff_certificate {n k a : ℕ} (hk : 250 ≤ k)
+    (hl : 4 ≤ aspect n k) (hu : aspect n k ≤ 18) : HasCertificate (aspect n k) k a :=
+  band_of_check largeChecked (by decide) hk hl hu
+
+#print axioms boundary_certificate
+#print axioms three_four_certificate
+#print axioms large_cutoff_certificate"""
+    (output / f"{module}.lean").write_text(f"""import OccupationDispatch
+{imports}
+
+set_option autoImplicit false
+set_option maxHeartbeats 0
+set_option maxRecDepth 60000
+
+namespace {namespace}
+
+{lookup}
+
+{proofs}
 end {namespace}
 """)
 
@@ -106,14 +204,33 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--start", type=int, default=0, help="first emitted row, zero-based")
     parser.add_argument("--stop", type=int, default=146, help="one past the last emitted row")
+    parser.add_argument("--supplemental", type=Path, help="separately pinned cutoff-200 fixture")
+    parser.add_argument("--cached", action="store_true",
+                        help="emit the kernel-verified shared radial lookups")
+    parser.add_argument("--dispatch", choices=("whole", "high", "both", "cutoff200"),
+                        help="also emit the indexed slab dispatch modules")
     args = parser.parse_args()
     data = json.loads(args.fixture.read_text())
     rows = data["slabs"]
     assert data["scale"] == SCALE and Counter(row["region"] for row in rows) == REGIONS
+    if args.supplemental:
+        extra = json.loads(args.supplemental.read_text())
+        assert extra["scale"] == SCALE and len(extra["slabs"]) == 9
+        for lower, row in enumerate(extra["slabs"], start=6):
+            assert row["region"] == "supplemental_cutoff_200"
+            assert Q(row["lower_aspect"]) == lower and Q(row["upper_aspect"]) == lower + 1
+            assert row["min_cutoff"] == 200
+        rows += extra["slabs"]
     assert 0 <= args.start < args.stop <= len(rows)
     args.output.mkdir(parents=True, exist_ok=True)
     for i in range(args.start, args.stop):
-        emit(i, rows[i], args.output)
+        emit(i, rows[i], args.output, args.cached)
+    selectors = ("whole", "high") if args.dispatch == "both" else (args.dispatch,)
+    if args.dispatch == "cutoff200" and not args.supplemental:
+        parser.error("the cutoff-200 selector requires its supplementary fixture")
+    for group in selectors:
+        if group:
+            emit_dispatcher(rows, args.output, group)
 
 
 if __name__ == "__main__":

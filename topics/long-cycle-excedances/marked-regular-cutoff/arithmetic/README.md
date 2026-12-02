@@ -17,11 +17,31 @@ odd center. The Lean proof checks their inequalities on the integer
 grid of scale $10^{10}$ and computes the cost inequalities over rational
 numbers. Each proof uses kernel reduction. The five cost ceilings and
 the positive final margin are checked independently of the generator's
-output claims.
+output claims. For the high-angle and supplemental batches Lean first
+checks the rounded radial values once per length and pole modulus,
+then reuses the checked table at different distinguished poles.
+[Shared radial lookup proof](OccupationFastArithmetic.lean)
 
 The original-row coefficient comparison and the interlacing conclusion
 are separate from this arithmetic. The hosted check first covers fixture
 rows 0 through 18, followed by the high-angle rows.
+
+## Exact slab selection
+
+The generated selectors find a certified slab using the exact ratio
+$`n/k`$ and the cutoff. The boundary, aspect-three-to-four and
+large-cutoff selectors use the first nineteen rows. For old sizes
+251 through 999 and aspect four through twenty, the selector also
+takes an integer lower bound for $`k\sin\theta`$ of seven below
+aspect seven and five from aspect seven onward. Its finite check
+covers the cutoff intervals of all sixteen integer aspect slabs.
+[Generic dispatch and geometry](OccupationDispatch.lean)
+
+A [separate cutoff-200 fixture](https://github.com/ProgramComputer/open-math-research/blob/a4f16eef6759df4fecfc59434b1efc759f59f5d9/topics/long-cycle-excedances/marked-regular-cutoff/occupancy-200-results.json)
+adds nine consecutive aspect intervals from six to fifteen. Only the
+additional rows use IDs 146 through 154. The fixture SHA-256 is
+`f4e2b69a188cd0b86c5f5aa8f356db4b6d4d06151647eb5cac8e8b94e9744d6d`.
+Their generated selector is `cutoff_200_certificate`.
 
 ## Reproduction
 
@@ -34,6 +54,8 @@ replay exit status.
 ~~~sh
 git fetch --no-tags origin b78513fc3ea36310093c02ada56cc88964b15303
 driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
-python3 -Bu "$driver" /tmp/occupation-boundary --start 0 --stop 19
-python3 -Bu "$driver" /tmp/occupation-high-angle --start 19 --stop 146
+python3 -Bu "$driver" /tmp/occupation-boundary --start 0 --stop 19 --dispatch whole
+python3 -Bu "$driver" /tmp/occupation-high-angle --start 19 --stop 146 --cached --dispatch high
+git fetch --no-tags origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
+python3 -Bu "$driver" /tmp/occupation-200 --start 146 --stop 155 --cached --dispatch cutoff200
 ~~~

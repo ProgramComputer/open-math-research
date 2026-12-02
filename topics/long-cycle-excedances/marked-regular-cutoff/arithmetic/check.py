@@ -15,6 +15,9 @@ TOPIC = HERE.parent.parent
 FIXTURE_COMMIT = "b78513fc3ea36310093c02ada56cc88964b15303"
 FIXTURE_PATH = "topics/long-cycle-excedances/marked-regular-cutoff/occupancy-results.json"
 FIXTURE_SHA = "00befd96e78f74f1abbafcb8d3001faca30919b19fd869654fd92ebd4fff3e3d"
+SUPPLEMENT_COMMIT = "a4f16eef6759df4fecfc59434b1efc759f59f5d9"
+SUPPLEMENT_PATH = "topics/long-cycle-excedances/marked-regular-cutoff/occupancy-200-results.json"
+SUPPLEMENT_SHA = "f4e2b69a188cd0b86c5f5aa8f356db4b6d4d06151647eb5cac8e8b94e9744d6d"
 PREFIX = "OpenMathResearch.LongCycleExcedances.OccupationCertificate"
 AXIOMS = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
 
@@ -38,13 +41,32 @@ def checked_compile(project, module, declarations, common, objects):
     print(f"kernel_replay_exit=0 {module}", flush=True)
 
 
+def read_fixture(project, commit, path, expected_sha):
+    fixture = subprocess.check_output(["git", "show", f"{commit}:{path}"], cwd=HERE)
+    if sha256(fixture).hexdigest() != expected_sha:
+        raise ValueError(f"Unexpected fixture hash at {commit}:{path}")
+    local = project / Path(path).name
+    local.write_bytes(fixture)
+    print(f"Fixture {commit} sha256={expected_sha}", flush=True)
+    return local
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--stop", type=int, default=19)
+    parser.add_argument("--cached", action="store_true", help="use checked shared radial lookups")
+    parser.add_argument("--dispatch", choices=("whole", "high", "both", "cutoff200"),
+                        help="also check the indicated exact slab selector")
     args = parser.parse_args()
-    assert 0 <= args.start < args.stop <= 146
+    assert 0 <= args.start < args.stop <= 155
+    if args.dispatch in ("whole", "both") and (args.start != 0 or args.stop < 19):
+        parser.error("the whole-band selector requires rows 0 through 18")
+    if args.dispatch in ("high", "both") and (args.start > 19 or args.stop < 146):
+        parser.error("the high-angle selector requires rows 19 through 145")
+    if args.dispatch == "cutoff200" and (args.start > 146 or args.stop != 155):
+        parser.error("the cutoff-200 selector requires rows 146 through 154")
     os.environ.setdefault("LEAN_NUM_THREADS", "1")
     common = runpy.run_path(str(TOPIC / "lean/common-pin/check.py"))
     project = args.project.resolve()
@@ -61,14 +83,17 @@ def main():
         raise ValueError(f"Unexpected mathlib {mathlib}")
     print(f"mathlib {mathlib}", flush=True)
 
-    fixture = subprocess.check_output(["git", "show", f"{FIXTURE_COMMIT}:{FIXTURE_PATH}"], cwd=HERE)
-    if sha256(fixture).hexdigest() != FIXTURE_SHA:
-        raise ValueError("Unexpected occupation result fixture hash")
-    fixture_path = project / "occupancy-results.json"
-    fixture_path.write_bytes(fixture)
-    print(f"Fixture {FIXTURE_COMMIT} sha256={FIXTURE_SHA}", flush=True)
+    fixture_path = read_fixture(project, FIXTURE_COMMIT, FIXTURE_PATH, FIXTURE_SHA)
+    generator_args = ["--start", str(args.start), "--stop", str(args.stop)]
+    if 146 < args.stop:
+        supplement = read_fixture(project, SUPPLEMENT_COMMIT, SUPPLEMENT_PATH, SUPPLEMENT_SHA)
+        generator_args.extend(["--supplemental", str(supplement)])
+    if args.cached:
+        generator_args.append("--cached")
+    if args.dispatch:
+        generator_args.extend(["--dispatch", args.dispatch])
     run(project, sys.executable, "-B", str(HERE / "generate.py"), str(fixture_path), str(project),
-        "--start", str(args.start), "--stop", str(args.stop))
+        *generator_args)
     objects = project / ".lake/build/lib/lean"
     objects.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / "OccupationCertificate.lean", project / "OccupationCertificate.lean")
@@ -76,11 +101,28 @@ def main():
                     [f"{PREFIX}.{name}" for name in ("radial_le_kernel", "recurrence_le_units",
                                                        "SlabCertificate.numeric_positive")],
                     common, objects)
+    if args.cached:
+        shutil.copyfile(HERE / "OccupationFastArithmetic.lean", project / "OccupationFastArithmetic.lean")
+        checked_compile(project, "OccupationFastArithmetic", [f"{PREFIX}.{lemma}" for lemma in
+                        ("cachedCosts_eq", "certificateOfCachedChecks")], common, objects)
     for index in range(args.start, args.stop):
         checked_compile(project, f"OccupationSlab{index:03d}", [f"{PREFIX}.Row{index:03d}.certificate"],
                         common, objects)
+    if args.dispatch:
+        shutil.copyfile(HERE / "OccupationDispatch.lean", project / "OccupationDispatch.lean")
+        checked_compile(project, "OccupationDispatch", [f"{PREFIX}.{lemma}_of_check" for lemma in
+                        ("boundary", "three_four", "band", "high_angle")], common, objects)
+    if args.dispatch in ("whole", "both"):
+        checked_compile(project, "OccupationWholeBandSlabs", [f"{PREFIX}.{lemma}_certificate" for lemma in
+                        ("boundary", "three_four", "large_cutoff")], common, objects)
+    if args.dispatch in ("high", "both"):
+        checked_compile(project, "OccupationHighAngleSlabs", [f"{PREFIX}.high_angle_certificate"],
+                        common, objects)
+    if args.dispatch == "cutoff200":
+        checked_compile(project, "OccupationCutoff200Slabs", [f"{PREFIX}.cutoff_200_certificate"],
+                        common, objects)
     print(f"PASS: exact slab rows {args.start} through {args.stop - 1}, "
-          f"{args.stop - args.start + 1} Lean kernel replays", flush=True)
+          f"{args.stop - args.start + 1 + args.cached} arithmetic replays", flush=True)
 
 
 if __name__ == "__main__":

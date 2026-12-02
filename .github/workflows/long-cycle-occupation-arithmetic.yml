@@ -7,7 +7,10 @@ on:
         type: boolean
         default: false
   push:
-    branches: [review/long-cycle-occupancy-arithmetic-full]
+    branches:
+      - review/long-cycle-occupancy-arithmetic-priority
+      - review/long-cycle-occupancy-arithmetic-full
+      - review/long-cycle-occupancy-arithmetic-200
   pull_request:
     branches: [research]
     paths:
@@ -24,13 +27,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        span: ${{ fromJSON((inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full') && '["19:35", "35:51", "51:67", "67:83", "83:99", "99:115", "115:131", "131:146"]' || '["0:5", "5:12", "12:19"]') }}
+        span: ${{ fromJSON(github.ref_name == 'review/long-cycle-occupancy-arithmetic-200' && '["146:155"]' || github.ref_name == 'review/long-cycle-occupancy-arithmetic-priority' && '["13:16", "16:19"]' || (inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full') && '["19:29", "29:39", "39:49", "49:59", "59:69", "69:79", "79:89", "89:99", "99:109", "109:119", "119:128", "128:137", "137:146"]' || '["0:5", "5:12", "12:19"]') }}
     env:
       LEAN_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - name: Fetch the reviewed occupancy rows
-        run: git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
+          if [[ "${{ matrix.span }}" == 146:155 ]]; then
+            git fetch --no-tags --depth=1 origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
+          fi
       - name: Install pinned Lean 4.33.1
         run: |
           set -euo pipefail
@@ -50,7 +58,14 @@ jobs:
           set -euo pipefail
           ulimit -Sn 65536
           driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
-          python3 -Bu "$driver" "$RUNNER_TEMP/occupation-proof" --start "${SPAN%:*}" --stop "${SPAN#*:}" 2>&1 | tee "$RUNNER_TEMP/occupation-check.log"
+          extra=()
+          if (( ${SPAN%:*} >= 13 )); then
+            extra+=(--cached)
+          fi
+          if [[ "$SPAN" == 146:155 ]]; then
+            extra+=(--dispatch cutoff200)
+          fi
+          python3 -Bu "$driver" "$RUNNER_TEMP/occupation-proof" --start "${SPAN%:*}" --stop "${SPAN#*:}" "${extra[@]}" 2>&1 | tee "$RUNNER_TEMP/occupation-check.log"
       - name: Preserve axiom and replay report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
