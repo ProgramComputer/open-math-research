@@ -63,7 +63,7 @@ theorem original_small_window_before_four_fifths {n k : ℕ} (hn : 251 ≤ n)
     field_simp
   have hseam : smallWideJoinLog n < (n:ℝ)/(h+4/5) :=
     (small_wide_join_geometry hn).2.2.2.1
-  apply (log_lt_iff_lt_exp (by positivity)).mpr
+  apply (log_lt_iff_lt_exp (by positivity)).mp
   rw [log_mul (by norm_num) (by positivity),log_pow,hlogdiv]
   linarith only [hlog7,hseam,hmid,hPay]
 
