@@ -72,6 +72,15 @@ Its local compiler and kernel replay completed with the same three
 axioms. The hosted batch runs all fourteen adaptive rows.
 [Hosted adaptive replay](https://github.com/ProgramComputer/open-math-research/actions/runs/46998311358)
 
+An independent agent-assisted review at
+`e09a96f04f6d1130171ab2c372572cb9d3d21579` compared the sixteen
+distinguished centers, five coordinates, unchanged tail vector and
+fold order with the shared-cost checker. It also checked the cache
+columns and separately reconstructed all five ceilings and the exact
+millionth margin for original rows 0, 2, 5, 18, 19, 71 and 145, all
+nine cutoff-200 rows and all fourteen adaptive rows.
+[Independent replay script](review_split.py)
+
 ## Reproduction
 
 Use Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib
@@ -89,4 +98,5 @@ git fetch --no-tags origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
 python3 -Bu "$driver" /tmp/occupation-200 --start 146 --stop 155 --cached --dispatch cutoff200
 git fetch --no-tags origin 589dd310dce74697d7c21e52963a53de6cbd9d9f
 python3 -Bu "$driver" /tmp/occupation-adaptive --start 155 --stop 169 --split --retain /tmp/occupation-adaptive-objects
+python3 -B topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/review_split.py
 ~~~
