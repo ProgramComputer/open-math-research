@@ -7,9 +7,9 @@ import runpy
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent / "lean"
 BASE = runpy.run_path(str(LEAN / "angular-interlacing/check.py"))
-ROOT = "IntermediateWindowRatios"
-CHECKED = {ROOT, "IntermediateRatioConstant"}
-FINAL = "RepositoryQuotientAudit.original_intermediate_window_ratio"
+ROOT = "IntermediateRankSuppression"
+CHECKED = {ROOT, "IntermediateWindowRatios", "IntermediateRatioConstant", "IntermediateRankDecay"}
+FINAL = "RepositoryQuotientAudit.original_intermediate_rank_suppression"
 
 
 def main():
