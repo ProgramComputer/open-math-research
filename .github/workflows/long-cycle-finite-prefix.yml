@@ -1,0 +1,84 @@
+name: Long-cycle original cutoff-eight finite prefix
+on:
+  pull_request:
+    branches: [research]
+    paths:
+      - '.github/workflows/long-cycle-finite-prefix.yml'
+      - 'topics/long-cycle-excedances/lean/finite-halfaxis-block/check_prefix.py'
+      - 'topics/long-cycle-excedances/lean/finite-halfaxis-block/prefix_job.sh'
+      - 'topics/long-cycle-excedances/lean/finite-halfaxis-block/generate.py'
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  common:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/long-cycle-excedances/lean/finite-halfaxis-block/prefix_job.sh common
+      - if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: common
+          path: ${{ runner.temp }}/cutoff-eight-evidence/common/*
+          compression-level: 0
+          retention-days: 30
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: failed-common-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cutoff-eight-evidence/common/check.log
+          retention-days: 30
+
+  lane:
+    needs: common
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/long-cycle-excedances/lean/finite-halfaxis-block/prefix_job.sh lane ${{ matrix.lane }}
+      - if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lane-${{ matrix.lane }}
+          path: ${{ runner.temp }}/cutoff-eight-evidence/lane-${{ matrix.lane }}/*
+          compression-level: 0
+          retention-days: 30
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: failed-lane-${{ matrix.lane }}-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cutoff-eight-evidence/lane-${{ matrix.lane }}/check.log
+          retention-days: 30
+
+  original:
+    needs: lane
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/long-cycle-excedances/lean/finite-halfaxis-block/prefix_job.sh join
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: final-attempt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cutoff-eight-evidence/final/*
+          compression-level: 0
+          retention-days: 30

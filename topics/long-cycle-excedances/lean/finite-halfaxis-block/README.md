@@ -36,3 +36,36 @@ The second argument is optional. The generator also emits the sources for the
 full quantified certificate when invoked without `--pilot`. Its full output
 is about 13 MiB before compilation. Production benchmarking precedes any
 all-size replay.
+
+## Full prefix verification
+
+The full-prefix workflow builds the common imports and generated coefficient
+table once. Sixteen lanes compile and replay the exact insertion, window and
+joining lemmas, with at most four lanes running concurrently. The pilot
+measured at most 20.55 seconds for a compile and 17.80 seconds for a replay.
+Its timings give a conservative 29–30 minutes of Lean work per lane,
+plus setup. Each lane uses a single compiler process at a time. Every job
+records GNU `time` output and live cgroup memory counters under a 10 GiB
+memory limit with swap disabled.
+
+The common and lane checkpoints use immutable per-run artifacts. The final
+job checks each lane's object digests, loads all 243 insertion joins and
+219 window joins, and compiles and replays
+`RepositoryQuotientAudit.CutoffEightBlock.original_strict_and_weak_cutoff8_sizes32_250`.
+This theorem connects every literal row to the original permutation
+enumerator. Its checked status depends on the result of the full run.
+
+On Linux with the pinned Lean 4.33.1 toolchain, run the driver in three
+phases, supplying the same evidence directory to each. Each phase needs a
+fresh project directory. The first phase accepts the optional
+`--retained /path/to/quotient-import-objects.tar.zst` argument.
+
+```sh
+driver=topics/long-cycle-excedances/lean/finite-halfaxis-block/check_prefix.py
+evidence=/tmp/cutoff-eight-evidence
+python3 -Bu "$driver" common /tmp/cutoff-eight-common "$evidence"
+for lane in $(seq 0 15); do
+  python3 -Bu "$driver" lane "/tmp/cutoff-eight-lane-$lane" "$evidence" --lane "$lane"
+done
+python3 -Bu "$driver" join /tmp/cutoff-eight-join "$evidence"
+```
