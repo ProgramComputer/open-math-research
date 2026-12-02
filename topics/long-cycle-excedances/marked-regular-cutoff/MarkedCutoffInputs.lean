@@ -1,4 +1,6 @@
 import MarkedRegular
+import OccupationDeterminant
+import OccupationOmittedRow
 import OccupationUniformMark
 import OccupationPrincipal
 import OccupationHead
