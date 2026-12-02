@@ -44,7 +44,7 @@ theorem cutoffGroupsCover_of_check {groups : List CertifiedCutoffGroup}
 
 /-- The uniform conclusion on a single height interval. -/
 def HeightBudget (first last : ℕ) : Prop :=
-  ∀ {n k : ℕ} {s : ℝ}, 8 ≤ k → k ≤ 499 → 1000 ≤ n → 20*k ≤ n →
+  ∀ {n k : ℕ} {s : ℝ}, 8 ≤ k → k ≤ 499 → 251 ≤ n → 20*k ≤ n →
     0 ≤ s → (first:ℝ)/2 ≤ s → s ≤ (last:ℝ)/2 →
     1 ≤ (n:ℝ)*(π/numeratorRadius s)^2 →
     TwoCircleBudget n k s (numeratorRadius s)
@@ -125,7 +125,7 @@ theorem selectedHeightBudget {first last c₁ : ℕ} {costs tracedCosts : List �
       decide (box.radius = inputs.radius ∧ box.firstHeight = first ∧ box.lastHeight = last)) = true)
     (haccept : boxes.all (fun (box, factors) => box.accepts costs factors) = true) :
     HeightBudget first last := by
-  have ha : boxes.all (fun (box, factors) => box.acceptsAt 1000 20 1 5 costs factors) = true := by
+  have ha : boxes.all (fun (box, factors) => box.acceptsAt 251 20 1 5 costs factors) = true := by
     apply List.all_eq_true.mpr
     rintro ⟨box,factors⟩ hmem
     exact ScalarBox.acceptsAt_of_legacy (List.all_eq_true.mp haccept _ hmem)
@@ -173,7 +173,7 @@ theorem intermediate_height_le {n : ℕ} {s : ℝ} (hnhi : n < 10000) (hs : 0 �
 /-- These are the exact size and height constraints supplying the checked
 domain. The bound on n is on the old row. -/
 theorem HeightBudget.actual {n k : ℕ} {s : ℝ} (budget : HeightBudget 0 630)
-    (hk : 8 ≤ k) (hnlo : 1000 ≤ n) (hnhi : n < 10000) (haspect : 20*k ≤ n)
+    (hk : 8 ≤ k) (hnlo : 251 ≤ n) (hnhi : n < 10000) (haspect : 20*k ≤ n)
     (hs : 0 ≤ s) (hphase : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2) :
     TwoCircleBudget n k s (numeratorRadius s)
       (radialAmplitudeCost k (fun j => ‖numeratorLogSeries s j‖)) := by

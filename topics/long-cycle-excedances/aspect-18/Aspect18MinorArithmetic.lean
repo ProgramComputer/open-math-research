@@ -17,7 +17,7 @@ private def certificate : BoxTree :=
                   (.splitS 33
                     (.splitK 62
                       (.splitS 28 .leaf .leaf)
-                      (.splitS 28 .leaf .leaf))
+                      .leaf)
                     .leaf)
                   (.splitS 33
                     (.splitK 88 .leaf .leaf)
@@ -32,9 +32,7 @@ private def certificate : BoxTree :=
                 (.splitK 75
                   (.splitS 52
                     (.splitK 62
-                      (.splitS 47
-                        (.splitK 56 .leaf .leaf)
-                        .leaf)
+                      (.splitS 47 .leaf .leaf)
                       .leaf)
                     (.splitK 62
                       (.splitS 57
@@ -61,14 +59,10 @@ private def certificate : BoxTree :=
                             .leaf
                             (.splitK 53 .leaf .leaf))
                           .leaf))
-                      (.splitS 77
-                        (.splitK 69 .leaf .leaf)
-                        .leaf)))
+                      (.splitS 77 .leaf .leaf)))
                   (.splitS 72
                     .leaf
-                    (.splitK 88
-                      (.splitS 77 .leaf .leaf)
-                      .leaf))))
+                    (.splitK 88 .leaf .leaf))))
               (.splitS 62
                 .leaf
                 (.splitK 126
@@ -90,10 +84,8 @@ private def certificate : BoxTree :=
                     (.splitK 62
                       (.splitS 86
                         (.splitK 56
-                          (.splitS 84 .leaf .leaf)
-                          (.splitS 84
-                            .leaf
-                            (.splitK 59 .leaf .leaf)))
+                          .leaf
+                          (.splitS 84 .leaf .leaf))
                         (.splitK 56
                           .leaf
                           (.splitS 88
@@ -101,18 +93,12 @@ private def certificate : BoxTree :=
                             .leaf)))
                       (.splitS 86
                         .leaf
-                        (.splitK 69
-                          (.splitS 88
-                            .leaf
-                            (.splitK 66 .leaf .leaf))
-                          .leaf)))
+                        (.splitK 69 .leaf .leaf)))
                     (.splitK 62
                       (.splitS 96 .leaf .leaf)
                       (.splitS 96
                         (.splitK 69
-                          (.splitS 93
-                            (.splitK 66 .leaf .leaf)
-                            .leaf)
+                          (.splitS 93 .leaf .leaf)
                           .leaf)
                         (.splitK 69 .leaf .leaf))))
                   (.splitS 91
@@ -139,9 +125,7 @@ private def certificate : BoxTree :=
                     (.splitK 88 .leaf .leaf))))
               (.splitS 101
                 (.splitK 126
-                  (.splitS 91
-                    (.splitK 113 .leaf .leaf)
-                    (.splitK 113 .leaf .leaf))
+                  (.splitS 91 .leaf .leaf)
                   .leaf)
                 (.splitK 126
                   (.splitS 111
@@ -176,9 +160,7 @@ private def certificate : BoxTree :=
                   (.splitS 130 .leaf .leaf))
                 (.splitK 126
                   (.splitS 150
-                    (.splitK 113
-                      (.splitS 145 .leaf .leaf)
-                      .leaf)
+                    (.splitK 113 .leaf .leaf)
                     .leaf)
                   (.splitS 150
                     .leaf
@@ -192,9 +174,7 @@ private def certificate : BoxTree :=
             (.splitK 202
               (.splitS 140
                 .leaf
-                (.splitK 177
-                  (.splitS 150 .leaf .leaf)
-                  .leaf))
+                (.splitK 177 .leaf .leaf))
               (.splitS 140 .leaf .leaf)))))
       (.splitS 82
         (.splitK 353
@@ -274,12 +254,12 @@ private def certificate : BoxTree :=
 set_option maxRecDepth 60000 in
 set_option maxHeartbeats 0 in
 private theorem certificate_checked :
-    BoxTree.checkWith (fun b => b.checkAt 18 2) certificate ⟨50,454,5,315⟩ = true := by
+    BoxTree.checkWith (fun b => b.checkAt 1000 18 2) certificate ⟨50,454,5,315⟩ = true := by
   decide +kernel
 
 theorem aspect18_checked_box {k : ℕ} (hk : 50 ≤ k) (hK : k ≤ 454) {s : ℝ}
     (hlo : 5 ≤ s) (hhi : s ≤ 315) :
-    ∃ b : Box, b.Admissible ∧ b.Contains k s ∧ b.checkAt 18 2 = true :=
+    ∃ b : Box, b.Admissible ∧ b.Contains k s ∧ b.checkAt 1000 18 2 = true :=
   BoxTree.coverWith (by unfold Box.Admissible; decide) certificate_checked ⟨hk,hK,hlo,hhi⟩
 
 #print axioms aspect18_checked_box

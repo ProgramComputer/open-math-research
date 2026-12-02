@@ -159,7 +159,7 @@ def prefactor_tick(radius, last_cutoff, isolated, divisor=1):
     return tick
 
 
-def test(a, b, group_list, size_floor=1000, aspect=20, prefactor_divisor=1):
+def test(a, b, group_list, size_floor=251, aspect=20, prefactor_divisor=1):
     r, c=heights(a, b)
     low=max(Fraction(size_floor), 1+Fraction(a*a, 4)/PI_HI**2)
     outcomes=[]

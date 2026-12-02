@@ -160,7 +160,7 @@ def penaltyAt (sizeFloor aspect a : Nat) (group : CutoffGroup) (g : Rat) : Rat :
   max (nMin*g/(group.last+g/2)) ((aspect:Rat)*group.first*g/(group.first+g/2))
 
 def penalty (a : Nat) (group : CutoffGroup) (g : Rat) : Rat :=
-  penaltyAt 1000 20 a group g
+  penaltyAt 251 20 a group g
 
 def amplitude (envelope : HeightEnvelope) (group : CutoffGroup) : Rat :=
   let terms := group.factors.zipIdx

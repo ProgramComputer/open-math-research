@@ -52,7 +52,7 @@ def ScalarBox.acceptsAt (box : ScalarBox) (sizeFloor aspect prefactorDivisor : N
     box.penaltyLowerAt sizeFloor aspect < -margin)
 
 theorem ScalarBox.penaltyLowerAt_legacy (box : ScalarBox) :
-    box.penaltyLowerAt 1000 20 =
+    box.penaltyLowerAt 251 20 =
       penalty box.firstHeight ⟨box.firstCutoff,box.lastCutoff,#[]⟩ (gain box.isolated) := rfl
 
 def ScalarBox.penaltyLower (box : ScalarBox) : Rat :=

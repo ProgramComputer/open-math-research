@@ -11,10 +11,10 @@ open OpenMathResearch.LongCycleExcedances OpenMathResearch.IntermediateMinorPole
 open private odd_pole_norm_square from RepositoryWideResidues
 
 /-- Pointwise normalized original residue on the wider intermediate circle. -/
-theorem original_intermediate_minor_ratio_from_boxes {n k i aspect decay : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : aspect*k ≤ n)
+theorem original_intermediate_minor_ratio_from_boxes {n k i sizeFloor aspect decay : ℕ}
+    (hn : sizeFloor ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : aspect*k ≤ n)
     (choose : ∀ {s : ℝ}, 5 ≤ s → s ≤ 315 →
-      ∃ b : Box, b.Admissible ∧ b.Contains k s ∧ b.checkAt aspect decay = true)
+      ∃ b : Box, b.Admissible ∧ b.Contains k s ∧ b.checkAt sizeFloor aspect decay = true)
     {s : ℝ} (hs : 0 ≤ s)
     (hcap : ‖coherentPole s ((i+1:ℕ):ℤ)‖ ≤ (1+3/(k:ℝ))*‖coherentPole s 0‖)
     (hsine : 1 ≤ (n:ℝ)*(π/‖coherentPole s 0‖)^2) :
@@ -47,12 +47,12 @@ theorem original_intermediate_minor_ratio_from_boxes {n k i aspect decay : ℕ}
     apply (Rat.cast_le (K:=ℝ)).mp
     simpa only [Rat.cast_sub,Rat.cast_pow,Rat.cast_natCast,Rat.cast_one] using hsupport
   have budget := (Box.budgetAt_of_check hcert hi) hsQ
-  have budgetR : (b.chord p:ℝ)-(b.geometricAt p aspect:ℝ) < -(decay:ℝ)*((i+1:ℕ):ℝ) := by
+  have budgetR : (b.chord p:ℝ)-(b.geometricAt p sizeFloor aspect:ℝ) < -(decay:ℝ)*((i+1:ℕ):ℝ) := by
     have h := (Rat.cast_lt (K:=ℝ)).mpr budget
     push_cast at h ⊢
     exact h
   have hp : 1 ≤ p := by dsimp [p]; omega
-  have radial := box_radial_at (aspect := aspect) hp hs hr hW hrR hWR bs.2.2.2 hsize
+  have radial := box_radial_at (sizeFloor := sizeFloor) (aspect := aspect) hp hs hr hW hrR hWR bs.2.2.2 hsize
   let C := (1+(b.verticalSq p:ℝ))^(b.kHi/2)
   have hC := box_vertical bd bs hW hrR hWR hcap
   have hC₀ : 0 ≤ C := (pow_nonneg (div_nonneg hW.le hs₀.le) _).trans hC
@@ -87,7 +87,7 @@ theorem original_intermediate_minor_ratio_from_boxes {n k i aspect decay : ℕ}
 
 /-- Pointwise normalized original residue on the wider intermediate circle. -/
 theorem original_intermediate_wide_minor_ratio {n k i : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
     {s : ℝ} (hs : 0 ≤ s)
     (hcap : ‖coherentPole s ((i+1:ℕ):ℤ)‖ ≤ (1+3/(k:ℝ))*‖coherentPole s 0‖)
     (hsine : 1 ≤ (n:ℝ)*(π/‖coherentPole s 0‖)^2) :
@@ -101,7 +101,7 @@ theorem original_intermediate_wide_minor_ratio {n k i : ℕ}
 /-- Original old-row and signed successor residue sums on the widened circle
 throughout the intermediate size band. -/
 theorem original_intermediate_wide_minor_sums {n k : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
     {s R : ℝ} (hs : 0 ≤ s) (I : Finset ℕ) :
     let p := coherentPole s 0
     let r := ‖p‖

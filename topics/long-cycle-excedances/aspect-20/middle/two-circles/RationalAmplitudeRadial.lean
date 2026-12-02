@@ -295,7 +295,7 @@ theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
     (hweights : factorsValid box.firstCutoff factors = true)
     {n k : ℕ} {s r : ℝ} (c : ℕ → ℝ)
     (hk : 8 ≤ k) (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
-    (hn : 1000 ≤ n) (haspect : 20*k ≤ n)
+    (hn : 251 ≤ n) (haspect : 20*k ≤ n)
     (hs : 0 ≤ s) (hs₁ : (box.firstHeight:ℝ)/2 ≤ s) (hs₂ : s ≤ (box.lastHeight:ℝ)/2)
     (hr : 0 < r) (hrsq : r^2 = s^2+π^2) (hphase : 1 ≤ (n:ℝ)*(π/r)^2)
     (hrU : r ≤ fixedValue box.radius)

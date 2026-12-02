@@ -115,7 +115,7 @@ theorem scalarBounds {box : ScalarBox} {costs factors : List ℕ}
 
 theorem ScalarBox.acceptsAt_of_legacy {box : ScalarBox} {costs factors : List ℕ}
     (h : box.accepts costs factors = true) :
-    box.acceptsAt 1000 20 1 5 costs factors = true := by
+    box.acceptsAt 251 20 1 5 costs factors = true := by
   simp only [ScalarBox.acceptsAt,ScalarBox.accepts,ScalarBox.penaltyLowerAt,ScalarBox.penaltyLower,
     ScalarBox.logUpper,penalty,Nat.cast_one,div_one,Bool.and_eq_true,decide_eq_true_eq] at h ⊢
   exact h

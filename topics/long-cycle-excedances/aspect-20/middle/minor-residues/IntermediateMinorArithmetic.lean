@@ -34,43 +34,43 @@ def taylor (z : ℚ) : ℚ :=
 def density (b : Box) : ℚ :=
   if 0 < b.decay then min b.mesh (1/taylor b.decay) else b.mesh
 
-def sizeLowerAt (b : Box) (aspect : ℕ) : ℚ :=
-  max 1000 (max ((aspect:ℚ)*(b.kLo:ℚ)) (1+((b.lo:ℚ)/upperPi)^2))
+def sizeLowerAt (b : Box) (sizeFloor aspect : ℕ) : ℚ :=
+  max (sizeFloor:ℚ) (max ((aspect:ℚ)*(b.kLo:ℚ)) (1+((b.lo:ℚ)/upperPi)^2))
 
-def sizeLower (b : Box) : ℚ := b.sizeLowerAt 20
+def sizeLower (b : Box) : ℚ := b.sizeLowerAt 251 20
 def sigma (b : Box) : ℚ := lowerPi^2/(lowerPi^2+(b.hi:ℚ)^2)
 def verticalSq (b : Box) (p : ℕ) : ℚ :=
   min (((p:ℚ)*upperPi/(b.lo:ℚ))^2) ((1+b.shift)*(1+(upperPi/(b.lo:ℚ))^2)-1)
 
-def geometricAt (b : Box) (p aspect : ℕ) : ℚ :=
+def geometricAt (b : Box) (p sizeFloor aspect : ℕ) : ℚ :=
   let u := ((p:ℚ)^2-1)*b.sigma
-  b.sizeLowerAt aspect*u/(2*(1+u))
+  b.sizeLowerAt sizeFloor aspect*u/(2+u)
 
-def geometric (b : Box) (p : ℕ) : ℚ := b.geometricAt p 20
+def geometric (b : Box) (p : ℕ) : ℚ := b.geometricAt p 251 20
 
 def chord (b : Box) (p : ℕ) : ℚ :=
   upperPi*((p:ℚ)-1)*b.density*(1+b.verticalSq p)^(b.kHi/2)
 
-def BudgetAt (b : Box) (i aspect decay : ℕ) : Prop :=
+def BudgetAt (b : Box) (i sizeFloor aspect decay : ℕ) : Prop :=
   let p := 3+2*i
-  ((p:ℚ)^2-1 ≤ b.support) → b.chord p - b.geometricAt p aspect < -(decay:ℚ)*((i:ℚ)+1)
+  ((p:ℚ)^2-1 ≤ b.support) → b.chord p - b.geometricAt p sizeFloor aspect < -(decay:ℚ)*((i:ℚ)+1)
 
-instance (b : Box) (i aspect decay : ℕ) : Decidable (b.BudgetAt i aspect decay) := by
+instance (b : Box) (i sizeFloor aspect decay : ℕ) : Decidable (b.BudgetAt i sizeFloor aspect decay) := by
   unfold BudgetAt
   infer_instance
 
-def Budget (b : Box) (i : ℕ) : Prop := b.BudgetAt i 20 3
+def Budget (b : Box) (i : ℕ) : Prop := b.BudgetAt i 251 20 3
 
 instance (b : Box) (i : ℕ) : Decidable (b.Budget i) :=
-  inferInstanceAs (Decidable (b.BudgetAt i 20 3))
+  inferInstanceAs (Decidable (b.BudgetAt i 251 20 3))
 
-def checkAt (b : Box) (aspect decay : ℕ) : Bool :=
-  (List.range 46).all fun i => decide (b.BudgetAt i aspect decay)
+def checkAt (b : Box) (sizeFloor aspect decay : ℕ) : Bool :=
+  (List.range 46).all fun i => decide (b.BudgetAt i sizeFloor aspect decay)
 
-def check (b : Box) : Bool := b.checkAt 20 3
+def check (b : Box) : Bool := b.checkAt 251 20 3
 
-theorem budgetAt_of_check {b : Box} {aspect decay : ℕ}
-    (hb : b.checkAt aspect decay = true) {i : ℕ} (hi : i < 46) : b.BudgetAt i aspect decay :=
+theorem budgetAt_of_check {b : Box} {sizeFloor aspect decay : ℕ}
+    (hb : b.checkAt sizeFloor aspect decay = true) {i : ℕ} (hi : i < 46) : b.BudgetAt i sizeFloor aspect decay :=
   of_decide_eq_true (List.all_eq_true.mp hb i (List.mem_range.mpr hi))
 
 theorem budget_of_check {b : Box} (hb : b.check = true) {i : ℕ} (hi : i < 46) :
@@ -138,31 +138,85 @@ private def certificate : BoxTree :=
                         (.splitK 15
                           (.splitS 7
                             .leaf
-                            (.splitK 11 .leaf .leaf))
+                            (.splitK 11
+                              (.splitS 8
+                                .leaf
+                                (.splitK 9 .leaf .leaf))
+                              .leaf))
                           .leaf)
                         (.splitK 15
                           (.splitS 11
-                            (.splitK 11 .leaf .leaf)
-                            .leaf)
+                            (.splitK 11
+                              (.splitS 10
+                                (.splitK 9 .leaf .leaf)
+                                .leaf)
+                              .leaf)
+                            (.splitK 11
+                              .leaf
+                              (.splitS 12
+                                (.splitK 13 .leaf .leaf)
+                                (.splitS 13 .leaf .leaf))))
                           (.splitS 11
                             .leaf
-                            (.splitK 19 .leaf .leaf))))
+                            (.splitK 19
+                              (.splitS 12
+                                .leaf
+                                (.splitS 13
+                                  .leaf
+                                  (.splitK 17 .leaf .leaf)))
+                              .leaf))))
                       .leaf)
                     (.splitK 23
                       (.splitS 19
                         (.splitK 15
                           (.splitS 16
-                            (.splitK 11 .leaf .leaf)
-                            (.splitK 11 .leaf .leaf))
-                          .leaf)
+                            (.splitK 11
+                              (.splitS 15
+                                .leaf
+                                (.splitK 9 .leaf .leaf))
+                              .leaf)
+                            (.splitK 11
+                              (.splitS 17
+                                (.splitK 9 .leaf .leaf)
+                                (.splitS 18
+                                  (.splitK 9 .leaf .leaf)
+                                  .leaf))
+                              .leaf))
+                          (.splitS 16
+                            (.splitK 19 .leaf .leaf)
+                            (.splitK 19 .leaf .leaf)))
                         (.splitK 15
                           (.splitS 21
+                            (.splitK 11
+                              .leaf
+                              (.splitS 20
+                                .leaf
+                                (.splitK 13 .leaf .leaf)))
+                            (.splitK 11
+                              .leaf
+                              (.splitS 22
+                                (.splitK 13 .leaf .leaf)
+                                (.splitS 23
+                                  (.splitK 13 .leaf .leaf)
+                                  .leaf))))
+                          (.splitS 21
                             .leaf
-                            (.splitK 11 .leaf .leaf))
-                          (.splitS 21 .leaf .leaf)))
+                            (.splitK 19
+                              (.splitS 22
+                                .leaf
+                                (.splitS 23
+                                  .leaf
+                                  (.splitK 17 .leaf .leaf)))
+                              .leaf))))
                       (.splitS 19
-                        (.splitK 31 .leaf .leaf)
-                        (.splitK 31 .leaf .leaf))))
+                        (.splitK 31
+                          (.splitS 16
+                            .leaf
+                            (.splitK 27 .leaf .leaf))
+                          .leaf)
+                        (.splitK 31
+                          .leaf
+                          (.splitS 21 .leaf .leaf)))))
                   (.splitS 14
                     .leaf
                     (.splitK 54
@@ -175,23 +229,53 @@ private def certificate : BoxTree :=
                     (.splitK 23
                       (.splitS 28
                         (.splitK 15
+                          (.splitS 26
+                            (.splitK 11 .leaf .leaf)
+                            .leaf)
+                          (.splitS 26
+                            (.splitK 19
+                              (.splitS 25
+                                (.splitK 17 .leaf .leaf)
+                                (.splitK 17 .leaf .leaf))
+                              .leaf)
+                            (.splitK 19
+                              (.splitS 27 .leaf .leaf)
+                              .leaf)))
+                        (.splitK 15
                           .leaf
-                          (.splitS 26 .leaf .leaf))
-                        (.splitK 15 .leaf .leaf))
+                          (.splitS 30
+                            (.splitK 19 .leaf .leaf)
+                            (.splitK 19 .leaf .leaf))))
                       (.splitS 28
                         .leaf
-                        (.splitK 31 .leaf .leaf)))
+                        (.splitK 31
+                          (.splitS 30
+                            (.splitK 27 .leaf .leaf)
+                            (.splitK 27 .leaf .leaf))
+                          .leaf)))
                     (.splitK 23
                       (.splitS 38
                         (.splitK 15
                           .leaf
                           (.splitS 35
                             (.splitK 19 .leaf .leaf)
-                            .leaf))
+                            (.splitK 19 .leaf .leaf)))
                         (.splitK 15 .leaf .leaf))
                       (.splitS 38
-                        (.splitK 31 .leaf .leaf)
-                        (.splitK 31 .leaf .leaf))))
+                        (.splitK 31
+                          (.splitS 35 .leaf .leaf)
+                          (.splitS 35
+                            .leaf
+                            (.splitK 35 .leaf .leaf)))
+                        (.splitK 31
+                          (.splitS 40
+                            .leaf
+                            (.splitK 27
+                              (.splitS 41
+                                .leaf
+                                (.splitS 42 .leaf .leaf))
+                              .leaf))
+                          .leaf))))
                   (.splitS 33
                     (.splitK 54
                       (.splitS 28 .leaf .leaf)
@@ -199,50 +283,76 @@ private def certificate : BoxTree :=
                     (.splitK 54
                       (.splitS 38
                         .leaf
-                        (.splitK 46 .leaf .leaf))
+                        (.splitK 46
+                          (.splitS 40 .leaf .leaf)
+                          .leaf))
                       .leaf))))
               (.splitS 24
                 .leaf
                 (.splitK 100
                   (.splitS 33
                     (.splitK 85 .leaf .leaf)
-                    (.splitK 85 .leaf .leaf))
+                    .leaf)
                   (.splitS 33 .leaf .leaf))))
             (.splitK 69
               (.splitS 62
                 (.splitK 38
                   (.splitS 52
                     (.splitK 23
-                      .leaf
                       (.splitS 47
-                        (.splitK 31 .leaf .leaf)
-                        (.splitK 31 .leaf .leaf)))
+                        (.splitK 15 .leaf .leaf)
+                        .leaf)
+                      (.splitS 47
+                        (.splitK 31
+                          (.splitS 45
+                            (.splitK 27 .leaf .leaf)
+                            (.splitK 27 .leaf .leaf))
+                          .leaf)
+                        (.splitK 31
+                          (.splitS 49 .leaf .leaf)
+                          (.splitS 49
+                            .leaf
+                            (.splitK 35
+                              (.splitS 50 .leaf .leaf)
+                              .leaf)))))
                     (.splitK 23
-                      .leaf
+                      (.splitS 57 .leaf .leaf)
                       (.splitS 57
-                        (.splitK 31 .leaf .leaf)
+                        (.splitK 31
+                          .leaf
+                          (.splitS 54
+                            (.splitK 35 .leaf .leaf)
+                            (.splitK 35 .leaf .leaf)))
                         (.splitK 31 .leaf .leaf))))
                   (.splitS 52
                     (.splitK 54
-                      .leaf
+                      (.splitS 47 .leaf .leaf)
                       (.splitS 47 .leaf .leaf))
                     (.splitK 54
                       (.splitS 57
-                        (.splitK 46 .leaf .leaf)
                         (.splitK 46
-                          .leaf
+                          (.splitS 54
+                            .leaf
+                            (.splitK 42 .leaf .leaf))
+                          .leaf)
+                        (.splitK 46
+                          (.splitS 59 .leaf .leaf)
                           (.splitS 59
                             .leaf
                             (.splitK 50 .leaf .leaf))))
                       .leaf)))
                 (.splitK 38
                   (.splitS 72
-                    (.splitK 23 .leaf .leaf)
+                    (.splitK 23
+                      (.splitS 67 .leaf .leaf)
+                      .leaf)
                     (.splitK 23 .leaf .leaf))
                   (.splitS 72
                     (.splitK 54
                       (.splitS 67
-                        .leaf
+                        (.splitK 46
+                          .leaf
+                          (.splitS 64 .leaf .leaf))
                         (.splitK 46
                           (.splitS 69 .leaf .leaf)
                           .leaf))
@@ -257,7 +367,7 @@ private def certificate : BoxTree :=
                           (.splitS 79
                             (.splitK 50 .leaf .leaf)
                             (.splitK 50 .leaf .leaf))))
-                      (.splitS 77 .leaf .leaf)))))
+                      .leaf))))
               (.splitS 62
                 (.splitK 100
                   (.splitS 52
@@ -268,9 +378,7 @@ private def certificate : BoxTree :=
                   (.splitS 72
                     .leaf
                     (.splitK 85
-                      (.splitS 77
-                        (.splitK 77 .leaf .leaf)
-                        .leaf)
+                      (.splitS 77 .leaf .leaf)
                       .leaf))
                   (.splitS 72 .leaf .leaf)))))
           (.splitS 43
@@ -291,10 +399,10 @@ private def certificate : BoxTree :=
             (.splitK 69
               (.splitS 101
                 (.splitK 38
-                  .leaf
+                  (.splitS 91 .leaf .leaf)
                   (.splitS 91
                     (.splitK 54
-                      .leaf
+                      (.splitS 86 .leaf .leaf)
                       (.splitS 86
                         (.splitK 62
                           (.splitS 84
@@ -304,15 +412,13 @@ private def certificate : BoxTree :=
                         (.splitK 62
                           (.splitS 88
                             (.splitK 58 .leaf .leaf)
-                            (.splitK 58 .leaf .leaf))
-                          (.splitS 88 .leaf .leaf))))
+                            .leaf)
+                          .leaf)))
                     (.splitK 54
                       .leaf
                       (.splitS 96
-                        (.splitK 62
-                          .leaf
-                          (.splitS 93 .leaf .leaf))
-                        (.splitK 62 .leaf .leaf)))))
+                        (.splitK 62 .leaf .leaf)
+                        .leaf))))
                 (.splitK 38
                   (.splitS 111 .leaf .leaf)
                   (.splitS 111
@@ -374,12 +480,8 @@ private def certificate : BoxTree :=
                     (.splitK 85
                       .leaf
                       (.splitS 135
-                        (.splitK 93
-                          (.splitS 132 .leaf .leaf)
-                          .leaf)
-                        (.splitK 93
-                          .leaf
-                          (.splitS 137 .leaf .leaf)))))
+                        (.splitK 93 .leaf .leaf)
+                        .leaf)))
                   (.splitS 130
                     (.splitK 115 .leaf .leaf)
                     .leaf))
@@ -461,13 +563,9 @@ private def certificate : BoxTree :=
               (.splitS 179
                 (.splitK 161
                   (.splitS 169
-                    (.splitK 146
-                      (.splitS 164 .leaf .leaf)
-                      .leaf)
+                    (.splitK 146 .leaf .leaf)
                     .leaf)
-                  (.splitS 169
-                    .leaf
-                    (.splitK 177 .leaf .leaf)))
+                  (.splitS 169 .leaf .leaf))
                 (.splitK 161
                   (.splitS 188
                     .leaf
@@ -480,9 +578,7 @@ private def certificate : BoxTree :=
                 (.splitK 223 .leaf .leaf)))
             (.splitK 192
               (.splitS 217
-                (.splitK 161
-                  .leaf
-                  (.splitS 207 .leaf .leaf))
+                (.splitK 161 .leaf .leaf)
                 (.splitK 161 .leaf .leaf))
               (.splitS 217
                 (.splitK 223 .leaf .leaf)
@@ -499,7 +595,7 @@ private def certificate : BoxTree :=
                 (.splitK 161 .leaf .leaf)
                 (.splitK 161 .leaf .leaf))
               (.splitS 256
-                (.splitK 223 .leaf .leaf)
+                .leaf
                 (.splitK 223 .leaf .leaf)))
             (.splitK 192
               (.splitS 295 .leaf .leaf)
@@ -523,7 +619,7 @@ private def certificate : BoxTree :=
               (.splitS 295 .leaf .leaf)
               (.splitS 295 .leaf .leaf)))
           (.splitS 276
-            (.splitK 438 .leaf .leaf)
+            .leaf
             (.splitK 438
               (.splitS 295 .leaf .leaf)
               .leaf))))))

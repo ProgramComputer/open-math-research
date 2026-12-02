@@ -17,7 +17,7 @@ def expm1_lower(z: Q) -> Q:
 
 
 @cache
-def envelope(k_lo: int, k_hi: int, lo: int, hi: int, aspect: int = 20) -> tuple[Q | None, int]:
+def envelope(k_lo: int, k_hi: int, lo: int, hi: int, aspect: int = 20, size_floor: int = 251) -> tuple[Q | None, int]:
     shift = Q(6, k_lo) + Q(9, k_lo**2)
     support = shift * (1 + (hi / P)**2)
     if support < 8:
@@ -26,7 +26,7 @@ def envelope(k_lo: int, k_hi: int, lo: int, hi: int, aspect: int = 20) -> tuple[
     tail_exponent = Q(lo, 2) - Q(7, 10) * (k_hi - 1)
     if tail_exponent > 0:
         density = min(density, 1 / expm1_lower(tail_exponent))
-    n_lower = max(1000, aspect * k_lo, 1 + (lo / U)**2)
+    n_lower = max(size_floor, aspect * k_lo, 1 + (lo / U)**2)
     sigma = P**2 / (P**2 + hi**2)
     best = None
     count = 0
@@ -36,23 +36,23 @@ def envelope(k_lo: int, k_hi: int, lo: int, hi: int, aspect: int = 20) -> tuple[
         count += 1
         u = (p * p - 1) * sigma
         b = min((p * U / lo)**2, (1 + shift) * (1 + (U / lo)**2) - 1)
-        radial = -n_lower * u / (2 * (1 + u))
+        radial = -n_lower * u / (2 + u)
         tilt = U * (p - 1) * density * (1 + b)**(k_hi // 2)
         value = (radial + tilt) * Q(2, p - 1)
         best = value if best is None else max(best, value)
     return best, count
 
 
-def tree(k_lo: int, k_hi: int, lo: int, hi: int, aspect: int = 20, decay: int = 3):
-    value, _ = envelope(k_lo, k_hi, lo, hi, aspect)
+def tree(k_lo: int, k_hi: int, lo: int, hi: int, aspect: int = 20, decay: int = 3, size_floor: int = 251):
+    value, _ = envelope(k_lo, k_hi, lo, hi, aspect, size_floor)
     if value is None or value < -decay:
         return None
     if k_lo < k_hi and (k_hi - k_lo >= 2 * (hi - lo) or hi - lo == 1):
         cut = (k_lo + k_hi) // 2
-        return ('k', cut, tree(k_lo, cut, lo, hi, aspect, decay), tree(cut + 1, k_hi, lo, hi, aspect, decay))
+        return ('k', cut, tree(k_lo, cut, lo, hi, aspect, decay, size_floor), tree(cut + 1, k_hi, lo, hi, aspect, decay, size_floor))
     assert lo + 1 < hi, (k_lo, k_hi, lo, hi)
     cut = (lo + hi) // 2
-    return ('s', cut, tree(k_lo, k_hi, lo, cut, aspect, decay), tree(k_lo, k_hi, cut, hi, aspect, decay))
+    return ('s', cut, tree(k_lo, k_hi, lo, cut, aspect, decay, size_floor), tree(k_lo, k_hi, cut, hi, aspect, decay, size_floor))
 
 
 def leaves(t, k_lo, k_hi, lo, hi):
@@ -90,13 +90,14 @@ if __name__ == '__main__':
     assert 1 + Q(57, 64) * (1 + (315 / P)**2) < 95**2
     root = (50, 454, 5, 315) if options.aspect18 else (8, 499, 5, 315)
     aspect, decay = (18, 2) if options.aspect18 else (20, 3)
-    answer = tree(*root, aspect, decay)
+    size_floor = 1000 if options.aspect18 else 251
+    answer = tree(*root, aspect, decay, size_floor)
     exhausted = 0
     boxes = 0
     terms = 0
     top = None
     for box in leaves(answer, *root):
-        value, count = envelope(*box, aspect)
+        value, count = envelope(*box, aspect, size_floor)
         if value is None:
             exhausted += 1
         else:

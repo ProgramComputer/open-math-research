@@ -22,4 +22,4 @@ python3 -B topics/long-cycle-excedances/aspect-20/middle/minor-residues/check_bo
 python3 -Bu topics/long-cycle-excedances/aspect-18/check.py /tmp/omr-aspect18-proof
 ```
 
-The rational checks cover 60 cutoff groups and 104 continuous height intervals, for 6,240 amplitude boxes. The minor ledger has 193 nonempty boxes, nine empty boxes and 762 inequalities. The reported ceilings for the worst log ratios are $-2.241734$ and $-2.003826$ per minor pole index, respectively.
+The rational checks cover 60 cutoff groups and 104 continuous height intervals, for 6,240 amplitude boxes. The minor ledger has 181 nonempty boxes, eight empty boxes and 723 inequalities. The reported ceilings for the worst log ratios are $-2.241734$ and $-2.067583$ per minor pole index, respectively.

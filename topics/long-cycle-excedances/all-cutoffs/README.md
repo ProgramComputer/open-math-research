@@ -4,6 +4,8 @@ For $k\ge3$ and $n\ge k$, define $E_{n,k}(t)$ by summing $t^{\mathrm{exc}(\pi)}$
 
 **Formal verification**　🟨 Partial · Lean 4. Independent rebuilds cover every original adjacent pair at cutoffs four through seven. For cutoffs $k\ge8$, Lean checks every admissible pair with lower size $n\ge10000$. For cutoffs $k\ge1000$, it checks every admissible lower size. The smaller-cutoff, smaller-size range still has gaps in end-to-end formal coverage. [External Lean rebuilds](../external-verification/README.md) · [Large-size verification](../lean/all-large-sizes/README.md) · [All sizes from cutoff 1000](../lean/all-sizes-high-cutoff/README.md) · [General Lean implications](../lean/common-pin/README.md)
 
+Lean also checks both original root lists when $251\le n<10000$, $8\le k$, and $2k\le n\le3k-2$. This removes 493,334 pairs from the sufficient finite verification criterion. [Two-cycle proof and research verification](../lean/two-cycle-determinant/README.md)
+
 ## Proof by cutoff
 
 Every admissible cycle has at least one excedance. A permutation with exactly one excedance therefore consists of a single cycle. Writing that cycle starting at its largest element forces all entries to occur in descending order before the unique ascent from the least label back to the greatest. Consequently the coefficient of $t$ is one. Inversion preserves cycle lengths and interchanges excedances and deficiencies, giving one permutation with $n-1$ excedances. Thus $E_{n,k}=tP_{n,k}$ with $P_{n,k}$ monic of degree $n-2$ and constant term one.
