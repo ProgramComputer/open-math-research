@@ -76,7 +76,8 @@ theorem intermediate_scale_gap {n k h : ℕ} (hn : 1000 ≤ n) (hN : n < 10000)
     congr 1
     have h1 : (h:ℝ)+1 ≠ 0 := by positivity
     have h2 : (h:ℝ)+2 ≠ 0 := by positivity
-    field_simp [h1,h2] <;> ring
+    field_simp [h1,h2]
+    ring
   have bound : 20*(ρ*q) < σ := by linarith only [hproduct,hlo]
   change 20*(ρ*((h:ℝ)/((h:ℝ)+1))^n) < σ*((((h+1:ℕ):ℝ))/(((h+1:ℕ):ℝ)+1))^n
   push_cast
