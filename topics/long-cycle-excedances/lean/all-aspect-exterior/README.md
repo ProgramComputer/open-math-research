@@ -48,3 +48,5 @@ python3 -I topics/long-cycle-excedances/lean/front-envelope-sums/check.py /tmp/a
 ~~~
 
 The change between the actual intermediate rows is bounded relative to each positive central coefficient. [Statement and verification](intermediate-insertion.md)
+
+For $1000\le n<10000$ and $4k\le n\le20k$, Lean checks an old root and the strict original successor sign in each intermediate exterior window. [Statement and verification](intermediate-signed-windows.md)
