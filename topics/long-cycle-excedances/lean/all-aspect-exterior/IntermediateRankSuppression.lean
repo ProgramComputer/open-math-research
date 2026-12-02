@@ -19,14 +19,14 @@ theorem original_intermediate_rank_suppression {n k h : ℕ} (hn : 1000 ≤ n) (
     have hnr : (1000:ℝ) ≤ n := by exact_mod_cast hn
     nlinarith only [hv2,hnr]) (sqrt_nonneg _)
   have hr : (h:ℝ) ≤ (7/20:ℝ)*v :=
-    (Nat.cast_le.mpr hH).trans (Nat.floor_le (by dsimp [v]; positivity))
+    (Nat.cast_le.mpr hH).trans (Nat.floor_le (by positivity))
   have cap : (h:ℝ)+1 ≤ (153/400:ℝ)*v := by linarith only [hr,hv]
   have mesh : 4*(h+1)^2 ≤ n := by
     have sq := pow_le_pow_left₀ (by positivity : (0:ℝ) ≤ (h:ℝ)+1) cap 2
     rw [mul_pow,hv2] at sq
     have nn : (0:ℝ) ≤ n := Nat.cast_nonneg _
     exact_mod_cast (show (4:ℝ)*((h:ℝ)+1)^2 ≤ n by nlinarith only [sq,nn])
-  have mesh' : 4*h^2 ≤ n := by nlinarith only [mesh]
+  have mesh' : 4*h^2 ≤ n := (Nat.mul_le_mul_left 4 (Nat.pow_le_pow_left (Nat.le_succ h) 2)).trans mesh
   have hpR : (0:ℝ) < h := Nat.cast_pos.mpr hh
   have hpN : (0:ℝ) < (h:ℝ)+1 := by positivity
   have forward := original_intermediate_window_ratio hn hN hc hK hh (Nat.succ_pos h) mesh' (by omega)
