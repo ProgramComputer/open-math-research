@@ -1,0 +1,16 @@
+# Independent audit of Bowen Zuo’s minimum-cycle-three theorem
+
+Bowen Zuo’s tagged theorem covers every consecutive pair of unweighted strict-excedance polynomials for permutations with all cycles of length at least three. ProgramComputer’s separate argument for this same cutoff appears in the repository. This audit reuses Zuo’s supplied proof to check a constituent of the all-cutoff theorem. [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) · [Zuo’s supplying theorem at v1.0.0](https://github.com/AlexZander-666/long-cycle-excedance-interlacing/blob/f8fef864286a1bbc59f96484074f28d77b1a027f/LongCycleBounds/FixedThreeAllSizes.lean) · [ProgramComputer’s proof](../../fixed-threshold.md)
+
+**Scope review.** An independent agent compared the cycle restriction, the statistic and the root predicates with the original question. The statistic counts labels $i$ with $i<\sigma(i)$. Testing for a positive return in fewer than three iterations excludes cycles of lengths one and two. The supplying theorem uses the upper row size $n$. Its finite proof covers $4\le n\le511$ and its analytic proof begins at $n=512$, so their adjacent pairs meet at $(510,511)$ and $(511,512)$. The first pair is $(3,4)$.
+
+The audit statement uses the lower size $m\ge3$ and applies polynomial division by $X$ directly to both enumerators. The supplying factorization identifies these quotients with the two polynomials in its strict root predicate. The factorizations account for all roots with multiplicity. The quotient roots are simple, negative and strictly alternating, so the zero removed from each original polynomial has multiplicity one. The supplied weak interlacing statement is also retained. [Lower-size comparison](OriginalClaim.lean) · [Original permutation definitions](https://github.com/AlexZander-666/long-cycle-excedance-interlacing/tree/f8fef864286a1bbc59f96484074f28d77b1a027f)
+
+**Rebuild pending.** The source inventory matched 282 supplying modules against tagged commit `f8fef864286a1bbc59f96484074f28d77b1a027f`. The two additional inputs are the comparison and the audit entry point. The earlier cutoff-four audit shares dependencies but has a different terminal theorem. The cutoff-three run uses Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and Lake manifest SHA-256 `03480b668de5d019c151160440390c5fc4ca380bb5d815eba8791def0a8f206d`. The driver rebuilds and replays the modules on the pinned compiler, prints the relevant definitions and requests the 27 supplying axiom reports plus the report for the comparison. [Hosted rebuild](https://github.com/ProgramComputer/open-math-research/actions/runs/46892930805)
+
+From the repository root, provide a fresh output directory for each command. The source check requires Git and Python 3. The full check also requires elan, the pinned Lean toolchain and access to mathlib’s matching cache.
+
+```sh
+python3 -Bu topics/long-cycle-excedances/external-verification/cutoff-three/check.py /tmp/cutoff-three-sources --source-only
+python3 -Bu topics/long-cycle-excedances/external-verification/cutoff-three/check.py /tmp/cutoff-three-rebuild
+```
