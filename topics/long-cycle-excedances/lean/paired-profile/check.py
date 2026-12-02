@@ -237,6 +237,7 @@ EXPECTED = {
     "OpenMathResearch.LongCycleExcedances.atom_multiple_one_pole",
     "OpenMathResearch.LongCycleExcedances.multiple_atom_slab_head",
     "OpenMathResearch.LongCycleExcedances.cutoff_single_weight",
+    "OpenMathResearch.LongCycleExcedances.single_cutoff_primitive_lattice_from_two",
     "OpenMathResearch.LongCycleExcedances.single_cutoff_primitive_lattice",
     "OpenMathResearch.LongCycleExcedances.single_cutoff_slab_of_spec",
     "OpenMathResearch.LongCycleExcedances.cutoff_jump_split",
