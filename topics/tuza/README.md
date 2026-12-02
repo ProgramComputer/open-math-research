@@ -1,24 +1,19 @@
 # Tuza triangle packing–covering conjecture
 
-**Status:** original conjecture open in the searched sources; one reviewed local reduction lemma and a proposed partial theorem. No full resolution claimed.
+**Status.** The general triangle packing–covering conjecture remains open in the sources searched. Two local reductions have passed independent agent-assisted review. **Formal verification is ⬜ None** for all results here.
 
-**Formal verification:** ⬜ None. No Lean or Rocq theorem is claimed.
+For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)
 
-For every finite simple graph $G$, is the minimum triangle edge transversal $\tau(G)$ at most twice its maximum edge-disjoint triangle packing $\nu(G)$?
+## Reviewed reductions
 
-[Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Primary statement](https://doi.org/10.1007/BF01787705) · [Eligibility and source checks](eligibility.md)
+- If an edge has four common neighbors inducing a diamond, and each endpoint's link component containing the opposite endpoint has at most six private vertices, the two sets of spokes into those components reduce. Every edge of the ambient graph must be in at most four triangles. The endpoint condition holds for maximum degree eleven. Two explicit core packings handle all 3,620 admissible side patterns. [Proof and reproduction](diamond-neighborhood.md) · [Independent review](review/diamond-independent-review.md)
+- Under the same triangle bound, if $x$ has octahedral link and its degree-eleven neighbor $u$ has connected link, then $\{u\}$ or $\{x,u\}$ reduces. The independent audit covers all 111,448 admissible contact patterns, including 716 patterns represented by 56 residual orbits. [Proof and reproduction](octahedral-neighbor.md) · [Independent review](review/octahedral-independent-review.md)
 
-This topic is separate from the repository’s earlier polynomial and matroid investigations. Reported external proofs through maximum degree ten are credited in the eligibility record; this project does not claim or formalize those results.
+The [current investigation](next-step.md) concerns four-edge common-neighbor graphs. A [failed arbitrary-pair approach](codegree-four-obstruction.md) illustrates the role of the structural hypotheses. [Verification record](verification.json)
 
-The first investigation concerns the subcubic eleven-vertex links named as an obstruction in Kandasamy’s 2026 degree-ten paper, §6. Its purpose is to test whether local matching reductions can extend uniformly. A finite census by itself is not a partial proof of the full conjecture.
+## Subcubic replication
 
-## Current proof attempt
-
-[Proposed partial theorem](subcubic-links.md): if the maximum degree is at most eleven and each edge is in at most three triangles, then $\tau(G)\leq2\nu(G)$. It combines a finite eleven-vertex link classification with the attributed Puleo–Kandasamy reduction mechanism. [Verification record](verification.json). Independent review is in progress.
-
-[Codegree-four obstruction](codegree-four-obstruction.md): an exact local optimization explains why an arbitrary endpoint pair need not reduce. Known minimal-counterexample conditions already exclude this example.
-
-[Next unresolved mathematical step](next-step.md): handle an octahedral degree-six link next to a degree-eleven vertex. The direct matching cases and all 56 residual orbits now have certificates, yielding a [local reduction lemma](octahedral-neighbor.md). Its [independent audit passed](review/octahedral-independent-review.md), with all 111,448 admissible patterns replayed. It is separate from the subcubic-link theorem.
+The [8,095-graph census](subcubic-links.md) replicated both the three non-WKE graphs and a degree-eleven consequence already in Kandasamy’s supplementary text. Tsujimura subsequently reported a stronger density bound. We stopped work on the subcubic case when the source comparison established this overlap. [Kandasamy’s pinned verification archive](https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip) · [Tsujimura, arXiv:2611.11128v2, Theorem 1.1 and §1.1](https://arxiv.org/html/2611.11128v2#S1)
 
 ## Reproduce the core computation
 

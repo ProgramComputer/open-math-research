@@ -1,6 +1,6 @@
 # Subcubic links at maximum degree eleven
 
-**Proposed partial theorem; independent review pending.** This does not settle general Tuza, nor its entire maximum-degree-eleven case. The finite classification below is a computation using nauty and Python, not a Lean or Rocq proof.
+**Replication of a previously reported case.** The finite computation and argument below are preserved as research history. Work on this case has stopped. The supplementary text `outputs/tuza_mad45_4_book3_proof.txt` explicitly states the bound $\mathrm{mad}(G)\le45/4$ at book number at most three and gives the same complete order-eleven census, including the subdivided bridge exception. The later density theorem gives $\mathrm{mad}(G)\le25/2$ in this case. Maximum degree eleven implies both density conditions, and with no four-triangle edges the additional overlap condition holds. We compared the statements and finite tables with the originals; independent checking of the broader external proofs is pending. [Kandasamy’s pinned verification archive](https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip) · [Tsujimura, arXiv:2611.11128v2, Theorem 1.1 and §1.1](https://arxiv.org/html/2611.11128v2#S1)
 
 ## Statement and attribution
 
@@ -116,8 +116,6 @@ Arbitrary edges between the private sets create no triangle at $u$ or $v$, so th
 
 This is a reducible pair, contradicting minimality and proving the stated partial theorem subject to the finite classification.
 
-## Scope and next obstacle
+## Scope
 
-The original conjecture remains open. For maximum degree eleven, the proof removes the entire branch with maximum edge-codegree at most three, one of the obstacles identified in Kandasamy §6. The cases with an edge in four through ten triangles remain uncovered. Existing degree-ten results are not reasserted as independently verified here.
-
-Further effort should address the packing/cover cost for a selected edge of codegree four, especially degree-eleven endpoints. Another enumeration of larger link orders is not justified by this result alone.
+The graph consequence and the eleven-vertex classification both appear in the earlier supplementary text. Current work concerns the [codegree-four neighborhoods](next-step.md).

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "independent review pending",
+  "status": "subcubic replication of a previously reported case; external broader proofs not independently audited",
   "claim": "Tuza inequality for maximum degree at most 11 and edge triangle-codegree at most 3",
   "full_original_conjecture": false,
   "formal_verification": {
@@ -34,7 +34,14 @@
     "review/octahedral-independent-check.py": "9975a9fb7a99df523f66eba0fc5af26bf45d3ad6cc813a3f6d94f09a495328f2",
     "review/octahedral-independent-results.json": "78f4adb2978bbe4279c7df67abe149051e3322b6e10b2a667e173be2ad3f524a",
     "review/octahedral-independent-review.md": "f82c3ae4e6f9aaa6074c0c5908bd5bea5f232ce6dcdbb047cd4ce5703331f203",
-    "review/octahedral-independent-run.log": "6c8db9da6e9ae6bca48a9294ff5d6ef16a4540d430657da672c0c467cb067b65"
+    "review/octahedral-independent-run.log": "6c8db9da6e9ae6bca48a9294ff5d6ef16a4540d430657da672c0c467cb067b65",
+    "code/diamond_boundary.py": "7b8b2beb3959eb652f6f1e28c8a789290aac35552ee3643e730a4f0a77887ff4",
+    "diamond-neighborhood.md": "b767240c19b5f03374d319e7e2d516151f2345a9039b1e6cb9ced06618e7ae52",
+    "results/diamond-boundary.json": "7bfa6764c5710e680e10b7234ffd97c616265f188844864354bb926cce3e35e8",
+    "review/diamond-independent-check.py": "c2930256997ebfed159d8e53feb266c98654e0ea21a80e162055eb5e4d283517",
+    "review/diamond-independent-results.json": "6e76c0644d1da51c4bba9e6935149a948c929551d17ac6ef2792459628efd7e1",
+    "review/diamond-independent-review.md": "56d76cfbe323e653088f6188288dbb7a6acdd2dfd7b7cee1dddadae5f04fee2f",
+    "review/diamond-independent-run.log": "05a78cee4c3c33b12c7cb221531463cefc7892f1e318090cb57ee5d1d67b94a3"
   },
   "next_approach_test": {
     "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
@@ -61,5 +68,19 @@
       "residual_orbits": 56
     },
     "generator_coverage": "Independently verified at order six against all 32768 labelled simple graphs."
+  },
+  "subcubic_prior_work": {
+    "archive": "https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip",
+    "member": "outputs/tuza_mad45_4_book3_proof.txt",
+    "later_density_bound": "https://arxiv.org/html/2611.11128v2#S1"
+  },
+  "diamond": {
+    "status": "independent agent-assisted review passed",
+    "proof": "diamond-neighborhood.md",
+    "review": "review/diamond-independent-review.md",
+    "claim": "Puleo edge reduction for a diamond common neighborhood at codegree four with at most six private vertices in each core-containing link component",
+    "formal_verification": "none",
+    "side_patterns": 3620,
+    "core_templates": 2
   }
 }
