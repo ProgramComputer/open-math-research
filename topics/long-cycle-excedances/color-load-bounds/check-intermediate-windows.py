@@ -26,8 +26,9 @@ def main():
     root = "IntermediateOrderedExterior" if args.ordered else ROOT
     checked = CHECKED | {"IntermediateScaleOrder", root, "LowAspectOriginalBudget",
                          "LowAspectIncrementBudget", "LowAspectRowBudget", "LowAspectRelativeStep",
-                         "IntermediateFarColor"} if args.ordered else CHECKED
-    final = "RepositoryQuotientAudit.original_exterior_roots_on_extended_ranges" if args.ordered else FINAL
+                         "IntermediateFarColor", "IntermediateBinomialPeak", "OriginalIntermediateGridPeak",
+                         "OriginalIntermediateStep"} if args.ordered else CHECKED
+    final = "RepositoryQuotientAudit.original_intermediate_exterior_roots_from_two" if args.ordered else FINAL
     ordered, frozen = BASE["plan"](root, checked)
     if args.plan:
         for module, (source, data) in ordered.items():

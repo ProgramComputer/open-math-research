@@ -8,11 +8,11 @@ open Polynomial
 
 /-- Lower-side monomial weights relative to a positive old central
 coefficient. The shifted expression has coefficient (j−h)α+δ. -/
-theorem intermediate_left_weights_wider (P Q : ℝ[X]) (n : ℕ) {h j : ℕ} (hh : 0<h)
+theorem intermediate_left_weights_from_1000 (P Q : ℝ[X]) (n : ℕ) {h j : ℕ} (hh : 0<h)
     (hj : 0<j) (hjh : j<h) {u : ℝ} (hb : 0<windowAlpha P n h)
     (hx : 0 ≤ windowAlpha P n j/windowAlpha P n h)
     (hX : windowAlpha P n j/windowAlpha P n h ≤ (128/25)*(((h-j:ℕ):ℝ)+1))
-    (hD : |windowDelta P Q n j/windowAlpha P n h| ≤ 67/100)
+    (hD : |windowDelta P Q n j/windowAlpha P n h| ≤ 72/100)
     (bare : (j:ℝ)^n/((17/20)*u)^(h-j) ≤ (h:ℝ)^n*(1/125)^(h-j)) :
     let W := frontCoefficientWeight h (17/20*u) (23/20*u) j
     |P.coeff j| * W ≤ P.coeff h*windowTail 11 6 1 (h-j) ∧
@@ -37,13 +37,24 @@ theorem intermediate_left_weights_wider (P Q : ℝ[X]) (n : ℕ) {h j : ℕ} (hh
       _ = ((j:ℝ)^n/((17/20)*u)^l)*b := by dsimp only [l]; ring
       _ ≤ ((h:ℝ)^n*(1/125)^l)*b := mul_le_mul_of_nonneg_right bare hb.le
       _ = _ := by ring
-  have charges := intermediate_left_charges_wider hx hX hD
+  have charges := intermediate_left_charges_from_1000 hx hX hD
   change (x*(1/125)^l ≤ _) ∧ (|-(l:ℝ)*x+D| * (1/125)^l ≤ _) at charges
   change 0 ≤ x at hx
   exact ⟨window_transport_bound p (by positivity) hb.le a0 scaled
       (by simpa only [one_mul,abs_of_nonneg hx] using charges.1) rfl,
     window_transport_bound s (by positivity) hb.le a0 scaled
       (by simpa only [one_mul] using charges.2) rfl⟩
+
+theorem intermediate_left_weights_wider (P Q : ℝ[X]) (n : ℕ) {h j : ℕ} (hh : 0<h)
+    (hj : 0<j) (hjh : j<h) {u : ℝ} (hb : 0<windowAlpha P n h)
+    (hx : 0 ≤ windowAlpha P n j/windowAlpha P n h)
+    (hX : windowAlpha P n j/windowAlpha P n h ≤ (128/25)*(((h-j:ℕ):ℝ)+1))
+    (hD : |windowDelta P Q n j/windowAlpha P n h| ≤ 67/100)
+    (bare : (j:ℝ)^n/((17/20)*u)^(h-j) ≤ (h:ℝ)^n*(1/125)^(h-j)) :
+    let W := frontCoefficientWeight h (17/20*u) (23/20*u) j
+    |P.coeff j| * W ≤ P.coeff h*windowTail 11 6 1 (h-j) ∧
+      |(Q-C (h:ℝ)*P).coeff j| * W ≤ P.coeff h*windowTail 13 24 2 (h-j) :=
+  intermediate_left_weights_from_1000 P Q n hh hj hjh hb hx hX (hD.trans (by norm_num)) bare
 
 theorem intermediate_left_weights (P Q : ℝ[X]) (n : ℕ) {h j : ℕ} (hh : 0<h)
     (hj : 0<j) (hjh : j<h) {u : ℝ} (hb : 0<windowAlpha P n h)
@@ -58,14 +69,14 @@ theorem intermediate_left_weights (P Q : ℝ[X]) (n : ℕ) {h j : ℕ} (hh : 0<h
 
 /-- Beyond the upper center there is one extra power of the upper window
 endpoint; its coefficient factor is exactly 23/20. -/
-theorem intermediate_right_weights_wider (P Q : ℝ[X]) (n : ℕ) {h j : ℕ}
+theorem intermediate_right_weights_from_1000 (P Q : ℝ[X]) (n : ℕ) {h j : ℕ}
     (hj : h+1<j) {u : ℝ} (hu : 0<u) (hb : 0<windowAlpha P n (h+1))
     (balance : u*P.coeff (h+1)=P.coeff h)
     (hx : 0 ≤ windowAlpha P n j/windowAlpha P n (h+1))
     (hX : windowAlpha P n j/windowAlpha P n (h+1) ≤ (128/25)*(((j-(h+1):ℕ):ℝ)+1))
     (hD : |windowDelta P Q n j/windowAlpha P n (h+1)| ≤ 15*((j-(h+1):ℕ):ℝ)*(((j-(h+1):ℕ):ℝ)+1))
     (first : j-(h+1)=1 → windowAlpha P n j/windowAlpha P n (h+1) ≤ 128/25 ∧
-      |windowDelta P Q n j/windowAlpha P n (h+1)| ≤ 67/100)
+      |windowDelta P Q n j/windowAlpha P n (h+1)| ≤ 72/100)
     (bare : (j:ℝ)^n*((23/20)*u)^(j-(h+1)) ≤ ((h:ℝ)+1)^n*(1/125)^(j-(h+1))) :
     let W := frontCoefficientWeight h (17/20*u) (23/20*u) j
     |P.coeff j| * W ≤ P.coeff h*windowTail 6 6 1 (j-(h+1)) ∧
@@ -92,12 +103,27 @@ theorem intermediate_right_weights_wider (P Q : ℝ[X]) (n : ℕ) {h j : ℕ}
     have coeff := mul_le_mul_of_nonneg_right bare (show 0 ≤ b*((23/20)*u) by positivity)
     rw [←balance,←hraw]
     linarith only [coeff]
-  have charges := intermediate_right_charges_wider hx hX hD first
+  have charges := intermediate_right_charges_from_1000 hx hX hD first
   change (((23/20)*x)*(1/125)^l ≤ _) ∧ (((23/20)*|((l:ℝ)+1)*x+D|)*(1/125)^l ≤ _) at charges
   change 0 ≤ x at hx
   exact ⟨window_transport_bound p (by positivity) hb.le a0 scaled
       (by simpa only [abs_of_nonneg hx] using charges.1) rfl,
     window_transport_bound s (by positivity) hb.le a0 scaled charges.2 rfl⟩
+
+theorem intermediate_right_weights_wider (P Q : ℝ[X]) (n : ℕ) {h j : ℕ}
+    (hj : h+1<j) {u : ℝ} (hu : 0<u) (hb : 0<windowAlpha P n (h+1))
+    (balance : u*P.coeff (h+1)=P.coeff h)
+    (hx : 0 ≤ windowAlpha P n j/windowAlpha P n (h+1))
+    (hX : windowAlpha P n j/windowAlpha P n (h+1) ≤ (128/25)*(((j-(h+1):ℕ):ℝ)+1))
+    (hD : |windowDelta P Q n j/windowAlpha P n (h+1)| ≤ 15*((j-(h+1):ℕ):ℝ)*(((j-(h+1):ℕ):ℝ)+1))
+    (first : j-(h+1)=1 → windowAlpha P n j/windowAlpha P n (h+1) ≤ 128/25 ∧
+      |windowDelta P Q n j/windowAlpha P n (h+1)| ≤ 67/100)
+    (bare : (j:ℝ)^n*((23/20)*u)^(j-(h+1)) ≤ ((h:ℝ)+1)^n*(1/125)^(j-(h+1))) :
+    let W := frontCoefficientWeight h (17/20*u) (23/20*u) j
+    |P.coeff j| * W ≤ P.coeff h*windowTail 6 6 1 (j-(h+1)) ∧
+      |(Q-C (h:ℝ)*P).coeff j| * W ≤ P.coeff h*windowTail 13 24 2 (j-(h+1)) :=
+  intermediate_right_weights_from_1000 P Q n hj hu hb balance hx hX hD
+    (fun e => ⟨(first e).1,(first e).2.trans (by norm_num)⟩) bare
 
 theorem intermediate_right_weights (P Q : ℝ[X]) (n : ℕ) {h j : ℕ}
     (hj : h+1<j) {u : ℝ} (hu : 0<u) (hb : 0<windowAlpha P n (h+1))
