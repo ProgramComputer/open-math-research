@@ -9,6 +9,8 @@ $$
 
 With the checked near-lag bound, the companion window theorem supplies a root in each prescribed open interval about an actual coefficient ratio. The witness theorem applies to every admissible cutoff. The root-list assembly also needs $\lfloor n/2\rfloor-H-1$ ordered middle witnesses with the correct successor signs and the applicable center-sign argument. For $k\ge3$ the repository’s earlier written proof includes exterior signs at all these sizes. This argument gives a shorter bound for the lag and a formal verification of the exterior witnesses. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) · [Prior exterior proof](../../effective-front.md) · [Literal theorem](AllAspectExterior.lean)
 
+For $n\ge144$, the first integer angular sample clears the middle sine threshold and lies beyond the exterior modulus bound. Applying these inequalities to smaller permutation rows also requires exterior root witnesses and signs in the successor. [Intermediate-size geometry and Lean verification](intermediate-seam.md)
+
 ## Two binomial grids
 
 Let $V$ be the full insertion lag, $a=kp/n$, $d=k-1$, $m=n-d$, $L=[t^p]V/p^n$ and $\alpha=[t^p]E_{n,k}/p^n$. Consider $1\le p\le\lfloor\sqrt n/2\rfloor$. Write $b_{N,d}(y)=\binom Nd y^d(1-y)^{N-d}$ and $B_{N,d}=\sum_{j=0}^p b_{N,d}(j/p)$. For $2k\le n+1$ we have $m\ge k$. The marked-orbit identity bounds $L$ by a grid whose summands contain the residual acceptance probability on $p-j$ colors. The elementary upper bound one gives $L\le B_{n,d}$.
