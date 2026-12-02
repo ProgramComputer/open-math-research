@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-02",
+  "status": "Independent complete raw-profile and certificate check passed",
+  "method": "Fresh matching-first C++ raw enumeration, fresh Python frontier witnesses and direct pair replay; no producer imports",
+  "labelled_graph_coverage": [
+    {
+      "private_order": 0,
+      "classes": 1,
+      "labelled_graphs": 1,
+      "admissible_patterns": 1,
+      "contact_patterns": 0
+    },
+    {
+      "private_order": 1,
+      "classes": 1,
+      "labelled_graphs": 1,
+      "admissible_patterns": 7,
+      "contact_patterns": 2
+    },
+    {
+      "private_order": 2,
+      "classes": 2,
+      "labelled_graphs": 2,
+      "admissible_patterns": 56,
+      "contact_patterns": 12
+    },
+    {
+      "private_order": 3,
+      "classes": 4,
+      "labelled_graphs": 8,
+      "admissible_patterns": 306,
+      "contact_patterns": 44
+    },
+    {
+      "private_order": 4,
+      "classes": 11,
+      "labelled_graphs": 64,
+      "admissible_patterns": 1864,
+      "contact_patterns": 208
+    },
+    {
+      "private_order": 5,
+      "classes": 34,
+      "labelled_graphs": 1024,
+      "admissible_patterns": 9075,
+      "contact_patterns": 876
+    },
+    {
+      "private_order": 6,
+      "classes": 122,
+      "labelled_graphs": 27449,
+      "admissible_patterns": 52564,
+      "contact_patterns": 4279
+    }
+  ],
+  "raw_patterns": 63873,
+  "independently_recomputed_joint_profiles": 8207,
+  "all_raw_profiles_dominated": true,
+  "frontier_profiles_recomputed_in_python": 54,
+  "pair_certificates_checked": 1470,
+  "contact_triangle_rules": 7,
+  "packing_cover_sizes": {
+    "(7, 12)": 2,
+    "(7, 13)": 6,
+    "(7, 14)": 2,
+    "(8, 12)": 1,
+    "(8, 13)": 2,
+    "(8, 14)": 11,
+    "(8, 15)": 89,
+    "(8, 16)": 30,
+    "(9, 15)": 11,
+    "(9, 16)": 52,
+    "(9, 17)": 352,
+    "(9, 18)": 177,
+    "(10, 17)": 1,
+    "(10, 18)": 75,
+    "(10, 19)": 358,
+    "(10, 20)": 301
+  },
+  "raw_profile_histogram_sha256": "bb1463d793364f87f854f7426e0f4e3deb8c1c0c4b207e0f9eaaa03697242792",
+  "source_sha256": {
+    "paw-independent-check.py": "dfe8fd9064a5197bf6c636bb914b3823aac3bd93372a99c745691d8a024d88b0",
+    "paw-matching-enumerator.cpp": "8e45076d842c60de6c5db47fddf038d15b5416e152ff934058cb5c7cfe5786eb",
+    "certificates.json": "98826f7357c561e6a93361fec7474bd556153cacf3559adaed51abd03ed2c74c"
+  },
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "scope": "Finite side profiles and positive certificates checked exactly. Ambient extension and profile-domination implication reviewed on paper.",
+  "elapsed_seconds": 2.162
+}

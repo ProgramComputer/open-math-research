@@ -1,6 +1,6 @@
 # Two-vertex reductions fail in complete graphs from order twelve
 
-**Proposed method-obstruction lemma; independent review pending.** This is not a counterexample to Tuza's conjecture. It explains why a strategy using only endpoint-pair vertex reductions cannot settle the next maximum-degree case uniformly.
+**Method obstruction.** The [independent agent-assisted review](review/complete-pair-review.md) passed. This is not a counterexample to Tuza's conjecture. It explains why a strategy using only endpoint-pair vertex reductions cannot settle the next maximum-degree case uniformly.
 
 ## Statement
 
@@ -70,7 +70,7 @@ For even $n\geq12$, packing accounting gives $x+3y\leq4n-8<6n-30$. For odd $n\ge
 
 ## Consequence and search limits
 
-This obstruction occurs precisely at the first complete-graph order beyond the degree-ten paper's range. It supplies a reason to search for edge reductions or larger marked sets before attempting a universal two-endpoint extension.
+The obstruction applies to the first complete-graph order beyond the degree-ten paper's range. It supplies a reason to search for edge reductions or larger marked sets before attempting a universal two-endpoint extension.
 
 On 2026-12-02, bounded searches for `"Tuza" "K12" "reducible"`, `"Tuza" "complete graphs" "reducible pair"` and `"Puleo" "reducible" "complete graph"` did not locate this exact statement. Gupta's paper discusses the failure of singleton reductions in $K_8$; that is an antecedent method obstruction, not the pair statement above. Priority is not asserted.
 
