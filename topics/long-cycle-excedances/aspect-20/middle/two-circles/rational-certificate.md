@@ -67,9 +67,27 @@ The lower logarithmic estimate is $\log(1+g/k)\ge g/(k+g/2)$. The first branch o
 
 ## Reproduction
 
+Run from the repository root with Lean v4.33.1 (compiler revision
+`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and the compiled mathlib
+dependencies of revision `0df444a360eaa60ab8c11dca51a86af692955474` on
+`LEAN_PATH`.
+
 ```sh
-python3 -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check_rational.py
-lean topics/long-cycle-excedances/aspect-20/middle/two-circles/RationalAmplitudeArithmetic.lean
+topic=topics/long-cycle-excedances/aspect-20/middle/two-circles
+build=$(mktemp -d)
+python3 -B "$topic/check_rational.py"
+lean --root="$topic" -o "$build/RationalAmplitudeArithmetic.olean" "$topic/RationalAmplitudeArithmetic.lean"
+LEAN_PATH="$build:$LEAN_PATH" lean -DwarningAsError=true --root="$topic" "$topic/RationalAmplitudeReaders.lean"
 ```
 
-The Python decisions use exact integers and rational numbers. The approximate largest log bound is diagnostic. The Lean reader computes the same bounds, with conservative fixed-point rounding of the prefactor thresholds. Connecting the numerical reader to the analytic two-circle and original-row statements uses separate real inequalities.
+Both arithmetic implementations accept all 5,928 boxes. The Python decisions
+use exact integers and rational numbers. The approximate largest log bound is
+diagnostic. The Lean implementation uses conservative fixed-point rounding of
+the prefactor thresholds and reports the ledger outcome with `#eval`.
+
+The reader proves the primitive outward rounding steps and real Taylor
+enclosures for the prefactor tick and the half- and quarter-step exponentials.
+It also extracts the scalar inequalities for a selected accepting box.
+The full ledger has been executed. A kernel-only proof of `allBoxes = true`,
+the loop invariant relating all coefficient arrays to the real majorants, and
+the original-numerator connection remain separate proof steps.
