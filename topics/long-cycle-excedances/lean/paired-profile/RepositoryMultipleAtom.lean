@@ -26,8 +26,8 @@ def atomMultipleHeadEstimateOnRange (slab : Fin 9) (lower upper : ℕ) (q : ℕ�
     A₀*upper/(6/5)*(((q b:ℝ)-(linearSlabTable slab b:ℝ))/linearScale)*
       zerothMomentBound (valueShape lower (linearSlabX slab) b) 31 else 0
 
-theorem multiple_atom_slab_head_on_range (slab : Fin 9) {k n lower upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+theorem multiple_atom_slab_head_on_range_of_virtual_size (slab : Fin 9) {k n lower upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX slab*k) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
     {uCap : ℝ} (huCap : (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ) ≤ uCap)
     (A : Finset ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
@@ -40,7 +40,7 @@ theorem multiple_atom_slab_head_on_range (slab : Fin 9) {k n lower upper t : ℕ
   have hA : 0 < (linearSlabLower slab:ℝ) := by fin_cases slab <;> norm_num [linearSlabLower,linearSlabQuarter]
   have hcap : 0 ≤ uCap :=
     (div_nonneg hA.le (mul_nonneg (Nat.cast_nonneg k) hS.le)).trans huCap
-  apply (sum_le_sum (s:=A) (fun a _ => atom_multiple_one_pole_on_range slab hd hn hupper hnX hl hlo he hS hU huCap A a q hq hrec)).trans
+  apply (sum_le_sum (s:=A) (fun a _ => atom_multiple_one_pole_on_range_of_virtual_size slab hd hNv hupper hnX hl hlo he hS hU huCap A a q hq hrec)).trans
   rw [←mul_sum,sum_comm]
   apply mul_le_mul_of_nonneg_left _ hcap
   unfold atomMultipleHeadEstimateOnRange
@@ -63,9 +63,18 @@ theorem multiple_atom_slab_head_on_range (slab : Fin 9) {k n lower upper t : ℕ
       (mul_nonneg (by positivity) (div_nonneg hgap (by positivity)))
   · simp [atomMultiplePoleBudgetOnRange,h]
 
+theorem multiple_atom_slab_head_on_range (slab : Fin 9) {k n lower upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hupper : upper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+    (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
+    {uCap : ℝ} (huCap : (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ) ≤ uCap)
+    (A : Finset ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
+    (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    finiteMultipleAtom k t θ A ≤ uCap * atomMultipleHeadEstimateOnRange slab lower upper q :=
+  multiple_atom_slab_head_on_range_of_virtual_size slab hd (hn.trans (hnX.trans (Nat.mul_le_mul_right k hupper))) hupper hnX hl hlo he hS hU huCap A q hq hrec
 
-theorem multiple_atom_slab_head (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+theorem multiple_atom_slab_head_of_virtual_size (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX slab*k) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
     (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
     (A : Finset ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
     (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
@@ -74,12 +83,21 @@ theorem multiple_atom_slab_head (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→�
   have hKS : 0 < (k:ℝ)*sin θ := by
     have hk : 0 < k := by
       by_contra! hk
-      simp [show k = 0 by omega] at hnX
+      simp [show k = 0 by omega] at hNv
       omega
     positivity
-  have hu := (div_le_one hKS).mpr (linearSlabInputs slab hn hnX hS hU).2
+  have hu := (div_le_one hKS).mpr (linearSlabInputs slab hNv le_rfl hS (cutoff_virtual_angle slab hnX hU)).2
   simpa only [atomMultipleHeadEstimateOnRange, atomMultipleHeadEstimate, one_mul] using
-    multiple_atom_slab_head_on_range slab hd hn le_rfl hnX hl hlo he hS hU hu A q hq hrec
+    multiple_atom_slab_head_on_range_of_virtual_size slab hd hNv le_rfl hnX hl hlo he hS hU hu A q hq hrec
+
+theorem multiple_atom_slab_head (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
+    (he : t+k=n+1) {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
+    (A : Finset ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
+    (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    finiteMultipleAtom k t θ A ≤ atomMultipleHeadEstimate slab lower q :=
+  multiple_atom_slab_head_of_virtual_size slab hd (hn.trans hnX) hnX hl hlo he hS hU A q hq hrec
 
 private theorem angle_lower_of_true_upper {n k upper : ℕ} (hupper : 0 < upper)
     (hn : 10000 ≤ n) (hnX : n ≤ upper*k) {θ A : ℝ} (hS : 0 < sin θ)
@@ -120,6 +138,8 @@ theorem slab_zero_atom_scale {n k upper : ℕ} (hu : upper = 3 ∨ upper = 4)
     norm_num [linearSlabLower,linearSlabQuarter]
     linarith only [hA]
 
+#print axioms multiple_atom_slab_head_on_range_of_virtual_size
+#print axioms multiple_atom_slab_head_of_virtual_size
 #print axioms slab_zero_atom_scale
 #print axioms multiple_atom_slab_head_on_range
 #print axioms multiple_atom_slab_head
