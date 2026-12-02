@@ -26,7 +26,7 @@ theorem occupation_kernel_decreasing {e : ℕ} {u x g₀ g : ℝ} (hu : 0 ≤ u)
     (by positivity : (0:ℝ) ≤ 2*(e:ℝ)*x)
   dsimp only [occupationKernel]
   apply inv_anti₀ (pow_pos (by positivity) _)
-  exact pow_le_pow_left₀ (by positivity) (add_le_add_left hbase 1) _
+  exact pow_le_pow_left₀ (by positivity) (by linarith only [hbase]) _
 
 /-- Keep the actual distances throughout the finite head; every omitted
 factor is at least distance two from its distinguished pole. -/
@@ -74,7 +74,7 @@ theorem occupation_physical_tail {e : ℕ} (he : 3 ≤ e) {u x g : ℝ} (hu : 0 
     congr 3
     ring
   simp_rw [heq]
-  apply occupation_signed_tail he (by dsimp only [c]; positivity) guard B
+  apply occupation_signed_tail (c:=c) he (by dsimp only [c]; positivity) guard B
   intro q hq
   have hh := hout q hq
   simp only [signedHead,mem_Icc] at hh

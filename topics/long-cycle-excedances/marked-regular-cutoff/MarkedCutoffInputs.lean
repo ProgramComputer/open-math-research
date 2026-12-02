@@ -1,4 +1,7 @@
 import MarkedRegular
+import OccupationUniform
+import OccupationAtomCost
+import OccupationMarkedStar
 import OccupationGeometry
 import OccupationCosts
 import OccupationAtom
