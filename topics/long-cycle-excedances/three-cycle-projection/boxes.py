@@ -9,7 +9,7 @@ def box(N, lower, upper_ratio, grid=240):
     eps=Q(1,N)
     reciprocal=Q(isqrt((5*SCALE**2)//(6*N))+1,SCALE)
     def kernel(y, weighted=False):
-        return budget(floor(120*y), weighted)
+        return budget(floor(96*y), weighted)
     def loss(a,b,v):
         e=Q(1,2)+a+b+a*b
         return min((2*e+v)**2/8,Q(1,8)+(1+a)*(1+b)*(1+v)-1)
@@ -29,7 +29,7 @@ def box(N, lower, upper_ratio, grid=240):
             b=max(lower,Q(h,grid)-eps); t2=kernel(b)
             v2=kernel(max(lower,1-end-Q(h+1,grid)),True)
             tr+=upper(2*loss(t,t2,v2)/(grid**2*a*b))
-    boundary+=2*(1+kernel(lower))*(1+kernel(1-upper_ratio))/(1-upper_ratio)
+    boundary+=2*((1+kernel(lower))*(1+kernel(1-upper_ratio))-Q(1,4))/(1-upper_ratio)
     boundary+=4*(1+kernel(lower))**4/(3*lower**3*N**2)
     return 1-kernel(Q(1),True)+stored-err-tr-reciprocal*boundary
 
