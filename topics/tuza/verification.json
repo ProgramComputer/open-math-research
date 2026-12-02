@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-02",
+  "status": "subcubic replication of a previously reported case; external broader proofs not independently audited",
+  "claim": "Tuza inequality for maximum degree at most 11 and edge triangle-codegree at most 3",
+  "full_original_conjecture": false,
+  "formal_verification": {
+    "Lean": "none",
+    "Rocq": "none"
+  },
+  "finite_classification": {
+    "generator": "nauty geng 2.6 source mirror (NAUTYVERSIONID 26040 + TLS)",
+    "source": "https://github.com/lonnen/nauty",
+    "revision": "30199e042566a365834ae8979cd71ea1d74f0e2d",
+    "configure": "./configure --enable-tls",
+    "build": "make -j2 geng",
+    "enumeration": "geng -cq -D3 n, n=1..11",
+    "graph_count": 8095,
+    "non_wke": 3
+  },
+  "sha256": {
+    "code/link_census.py": "f7a0801e08a6a3544dbc059447904e73404b4d3285608a58a99a984448976b02",
+    "code/petersen_pair.py": "aada6049c6ff48acb57372d24b23de71d94039d004295a73396d1c169ad0b73d",
+    "results/link-census.json": "3cf233cc549504f22af45d9bcad80b034fca5ec48a3d839bdbcb6909b1ec726d",
+    "results/link-witnesses.jsonl": "8d0f3903fae5edac5b16eb66e3868707596d436fa21ca028e7be88ea57ccf490",
+    "results/petersen-pair.json": "7b22dcd08f21f1e973fe06ee0c7221bd16278797ae9e3666ad02ce359f614479",
+    "code/reduction_search.py": "7faee689a055184c80c597089e078b77e2189395c7f451ea628a03c120aeff0a",
+    "results/codegree-four-blocks.json": "3776de86b3b1b502d6a3f8aad8230636ed6d925af3151dc103ffc0504fc53b94",
+    "code/octahedral_private.py": "ede9ed596f6fd9de72cccc5cd009f32719b9907b44b4a008ad3ce4117a326f25",
+    "code/octahedral_orbits.py": "fb5aeea409ba4e397baf0c61cc432caf47000fe53c7e338f3a630ff40e58eae0",
+    "code/octahedral_certificates.py": "7ac84797c69135e9fc43674d612f126dad8f7b2c8e3e5bd94272397349c76d87",
+    "results/octahedral-private-screen.json": "41fa0b07b4fcdd15509548ac89127417a37349c5a0f0ab7982fd9d1f3f7d860e",
+    "results/octahedral-private-orbits.json": "30ec33ca492b20b6b5e8cb1b7f4052d42d360d07e88e2a8754ce660091bcba49",
+    "results/octahedral-pair-search.json": "aa3881366091b4fc474268b11b1453b3029eaaf1f1d4d7f51edda8a5abafed07",
+    "review/octahedral-independent-check.py": "9975a9fb7a99df523f66eba0fc5af26bf45d3ad6cc813a3f6d94f09a495328f2",
+    "review/octahedral-independent-results.json": "78f4adb2978bbe4279c7df67abe149051e3322b6e10b2a667e173be2ad3f524a",
+    "review/octahedral-independent-review.md": "f82c3ae4e6f9aaa6074c0c5908bd5bea5f232ce6dcdbb047cd4ce5703331f203",
+    "review/octahedral-independent-run.log": "6c8db9da6e9ae6bca48a9294ff5d6ef16a4540d430657da672c0c467cb067b65",
+    "code/diamond_boundary.py": "7b8b2beb3959eb652f6f1e28c8a789290aac35552ee3643e730a4f0a77887ff4",
+    "diamond-neighborhood.md": "b767240c19b5f03374d319e7e2d516151f2345a9039b1e6cb9ced06618e7ae52",
+    "results/diamond-boundary.json": "7bfa6764c5710e680e10b7234ffd97c616265f188844864354bb926cce3e35e8",
+    "review/diamond-independent-check.py": "c2930256997ebfed159d8e53feb266c98654e0ea21a80e162055eb5e4d283517",
+    "review/diamond-independent-results.json": "6e76c0644d1da51c4bba9e6935149a948c929551d17ac6ef2792459628efd7e1",
+    "review/diamond-independent-review.md": "56d76cfbe323e653088f6188288dbb7a6acdd2dfd7b7cee1dddadae5f04fee2f",
+    "review/diamond-independent-run.log": "05a78cee4c3c33b12c7cb221531463cefc7892f1e318090cb57ee5d1d67b94a3",
+    "four-cycle/README.md": "1baefa22e6a6b5eb97c817602dc272a79b2fa1e5be2aaba9151d2655fbec2f60",
+    "four-cycle/core-packings.json": "327ea63d6ec383c065dcb02bb578c48176f79d884ff347d6179656a4369e60d8",
+    "four-cycle/results.json": "58237568b17fb2ebf03303a766656f17d9d1d61cdc6212383b691979cb47f300",
+    "four-cycle/review/README.md": "f3a6c8547abba1b42cdd00f4d753a1b81b69f98800bb77e528f15b04e9540941",
+    "four-cycle/review/canonical.py": "25093850896126903d0c26a11ba2709c2ff21325e03cfee2c8b05b9e68508ee6",
+    "four-cycle/review/results.json": "529b5a7980532c862710955837561d154281d4cc45c267d902838966dbfb2121",
+    "four-cycle/review/side-enumerator.cpp": "cfe52b94bf22a3a4cf91d00b6db8b07ea7d8a63d27272074bea24b130971f9ed",
+    "four-cycle/review/verify-independent.py": "b54ecf1f6fdb6754d2ec8f2648585e2df5f173174426d5985f517ccf46f357cc",
+    "four-cycle/side-profiles.cpp": "3d6c1a9094bc695bced6f93c088a193ec072137b1845d1bf23d449568620eb30",
+    "four-cycle/verify.py": "82d5ce3a9f2af1609675420a797b481db750119becb292827b6a97e3b9dd88c9",
+    "paw/README.md": "dad1cf39448c2b5424b0e9ebf96842dead9105bc63c86b65ddb0e784c5462a33",
+    "paw/certificates.json": "98826f7357c561e6a93361fec7474bd556153cacf3559adaed51abd03ed2c74c",
+    "paw/core_transfers.py": "d7ec7a804c6433738b83c8f6a5a7d65982232253ddbbd03d4c3b75e5087ab77b",
+    "paw/enumerate_side_profiles.cpp": "d470093de3a95e90c0b11844ddacb17522b58cbeaa8e0be58ee5bafc32258d6f",
+    "paw/exact_graph_checks.py": "811b281ebcd813e97a2c10ac251cf2c3176e6d754c665b3770a081e96eabd89c",
+    "paw/matching_profile_check.py": "9c03ee02074707919ad5193c7533461e63f1e8a458b66e1136be233ae0542102",
+    "paw/proof.md": "f5a1f60f90f0b1bdb23c4e330cb0331107ad81bb4d30fc7504d7c1880130ffd5",
+    "paw/verification.json": "c419edf2df2bb9a01c918798a60b3f23d5db96a6eaa43dc415b516297ed958ba",
+    "paw/verify_paw_reduction.py": "10b472cf533ccb527c75ec69fe9a663bd1e235776dd2e3a2bb4634c95f672766",
+    "review/complete-pair-review.md": "a278d064db80b6c578df52ca9cf346fea6c0801ce4c2f7f65b3c15760ba8b62f",
+    "review/paw-independent-check.py": "dfe8fd9064a5197bf6c636bb914b3823aac3bd93372a99c745691d8a024d88b0",
+    "review/paw-independent-results.json": "6091b34ac018bb9f2e458d2de1646c95ae06057293030f41b3dc44d0770f1118",
+    "review/paw-matching-enumerator.cpp": "8e45076d842c60de6c5db47fddf038d15b5416e152ff934058cb5c7cfe5786eb",
+    "review/paw-peer-review.md": "e8cb3c18eaca4e1a1e11a98098b3ce24bdbf487bf2f34d3cb97f8a72cca6933c"
+  },
+  "next_approach_test": {
+    "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
+    "block_minima": [
+      -1,
+      1,
+      1
+    ],
+    "scope": "obstruction to arbitrary pair extension, not a Tuza counterexample or an obstruction to all selected-edge reductions"
+  },
+  "octahedral_neighbor": {
+    "status": "independent agent-assisted review passed",
+    "claim": "Maximum triangle-codegree four, x has octahedral link, u is a degree-eleven neighbor with connected link: a singleton or pair reduces",
+    "full_original_conjecture": false,
+    "formal_verification": "None",
+    "review": "review/octahedral-independent-review.md",
+    "checker": "review/octahedral-independent-check.py",
+    "counts": {
+      "all_admissible_patterns": 111448,
+      "perfect_matching": 71896,
+      "unmatched_noncontacts": 14636,
+      "wke": 24200,
+      "residual": 716,
+      "residual_orbits": 56
+    },
+    "generator_coverage": "Independently verified at order six against all 32768 labelled simple graphs."
+  },
+  "subcubic_prior_work": {
+    "archive": "https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip",
+    "member": "outputs/tuza_mad45_4_book3_proof.txt",
+    "later_density_bound": "https://arxiv.org/html/2611.11128v2#S1"
+  },
+  "diamond": {
+    "status": "independent agent-assisted review passed",
+    "proof": "diamond-neighborhood.md",
+    "review": "review/diamond-independent-review.md",
+    "claim": "Puleo edge reduction for a diamond common neighborhood at codegree four with at most six private vertices in each core-containing link component",
+    "formal_verification": "none",
+    "side_patterns": 3620,
+    "core_templates": 2
+  },
+  "four_edge_neighborhoods": {
+    "claim": "For maximum degree at most 11 and maximum edge triangle-codegree at most 4, a graph admitting no edge reduction has at most three edges among the common neighbors of each edge of codegree four.",
+    "formal_verification": "None",
+    "four_cycle": {
+      "review": "four-cycle/review/README.md",
+      "producer_results": "four-cycle/results.json",
+      "independent_results": "four-cycle/review/results.json",
+      "status": "independent agent-assisted review passed"
+    },
+    "paw": {
+      "review": "review/paw-peer-review.md",
+      "producer_results": "paw/verification.json",
+      "independent_results": "review/paw-independent-results.json",
+      "status": "independent agent-assisted review passed"
+    }
+  },
+  "complete_pair": {
+    "review": "review/complete-pair-review.md",
+    "status": "independent agent-assisted review passed",
+    "claim": "No two vertices of a complete graph of order at least twelve form a reducible vertex set in the sense of Puleo."
+  }
+}

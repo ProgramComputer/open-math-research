@@ -1,0 +1,176 @@
+{"n": 0, "classes": 1, "labelled_degree_le4": 1, "admissible_patterns": 1, "non_wke_patterns": 1}
+{"n": 1, "classes": 1, "labelled_degree_le4": 1, "admissible_patterns": 3, "non_wke_patterns": 0}
+{"n": 2, "classes": 2, "labelled_degree_le4": 2, "admissible_patterns": 10, "non_wke_patterns": 0}
+{"n": 3, "classes": 4, "labelled_degree_le4": 8, "admissible_patterns": 34, "non_wke_patterns": 3}
+{"n": 4, "classes": 11, "labelled_degree_le4": 64, "admissible_patterns": 156, "non_wke_patterns": 68}
+{"n": 5, "classes": 34, "labelled_degree_le4": 1024, "admissible_patterns": 598, "non_wke_patterns": 68}
+{"n": 6, "classes": 122, "labelled_degree_le4": 27449, "admissible_patterns": 2818, "non_wke_patterns": 633}
+{
+  "date": "2026-12-02",
+  "review": "independent agent-assisted exact check",
+  "scope": "diamond common-neighbor core local spoke reduction; no full Tuza result",
+  "by_order": [
+    {
+      "n": 0,
+      "classes": 1,
+      "labelled_degree_le4": 1,
+      "admissible_patterns": 1,
+      "non_wke_patterns": 1
+    },
+    {
+      "n": 1,
+      "classes": 1,
+      "labelled_degree_le4": 1,
+      "admissible_patterns": 3,
+      "non_wke_patterns": 0
+    },
+    {
+      "n": 2,
+      "classes": 2,
+      "labelled_degree_le4": 2,
+      "admissible_patterns": 10,
+      "non_wke_patterns": 0
+    },
+    {
+      "n": 3,
+      "classes": 4,
+      "labelled_degree_le4": 8,
+      "admissible_patterns": 34,
+      "non_wke_patterns": 3
+    },
+    {
+      "n": 4,
+      "classes": 11,
+      "labelled_degree_le4": 64,
+      "admissible_patterns": 156,
+      "non_wke_patterns": 68
+    },
+    {
+      "n": 5,
+      "classes": 34,
+      "labelled_degree_le4": 1024,
+      "admissible_patterns": 598,
+      "non_wke_patterns": 68
+    },
+    {
+      "n": 6,
+      "classes": 122,
+      "labelled_degree_le4": 27449,
+      "admissible_patterns": 2818,
+      "non_wke_patterns": 633
+    }
+  ],
+  "all_admissible_patterns": 3620,
+  "non_wke_patterns": 773,
+  "legacy_n2_to_n6_patterns": 772,
+  "distinct_profiles": 162,
+  "legacy_distinct_profiles": 25,
+  "wke_positive_patterns": 2847,
+  "maximal_profiles": [
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      2,
+      2,
+      1,
+      1
+    ],
+    [
+      -1,
+      -1,
+      -1,
+      -1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0
+    ]
+  ],
+  "core_packing_states": 128,
+  "fixed_marked_pair": [
+    0,
+    1
+  ],
+  "maximal_ordered_profile_pairs": 25,
+  "worst_best_deficit": 0,
+  "formal_verification": "None: no Lean or Rocq proof checked",
+  "enumeration_coverage": "all labelled graphs at each n=0..6 independently checked against permutation orbits",
+  "elapsed_seconds": 7.366,
+  "checker_sha256": "c2930256997ebfed159d8e53feb266c98654e0ea21a80e162055eb5e4d283517",
+  "optional_submitted_comparison_sha256": {
+    "diamond-profiles.json": "668ba1f6919d5a2726f54f5b9d2d3df7890da88319f8a0320222922fac9ab947",
+    "diamond-all-profiles.json": "f86969b1a16d18d5807578cde1f0116a16ad520623ff44311ebaf8771f51a886"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "review": "agent-assisted independent exact reconstruction and certificate replay",
+  "date": "2026-12-02",
+  "claim": "Under maximum edge triangle-codegree <=4, an octahedral degree-six vertex adjacent to a degree-eleven vertex with connected link gives a reducible singleton or pair.",
+  "scope": "local lemma only; neither all maximum-degree-eleven graphs nor full Tuza conjecture",
+  "python": "3.13.5",
+  "generator": "/Users/home/Documents/Codex/2026-12-02/open-math-new-conjectures/work/nauty/geng",
+  "generator_options": "-q -D4 6",
+  "generator_completeness": "independently checked against all 2^15 labelled graphs; no unverified isomorphism-enumeration completeness assumption remains at order six",
+  "labelled_graph_universe": 32768,
+  "labelled_max_degree_four": 27449,
+  "six_vertex_classes": 122,
+  "class_private_matching_histogram": {
+    "0": 1,
+    "1": 5,
+    "2": 43,
+    "3": 73
+  },
+  "counts": {
+    "all_connected_link_patterns": 111448,
+    "connected_link_patterns": 39552,
+    "wke_neighbor_link": 24200,
+    "residual": 716,
+    "two_unmatched_noncontacts": 14636,
+    "perfect_matching": 71896
+  },
+  "wke_orbits_independently_decided": 1530,
+  "wke_positive_orbits": 1474,
+  "wke_singleton_certificates_transported_and_checked": 24200,
+  "residual_private_graph_types": 16,
+  "residual_orbits": 56,
+  "pair_certificates_checked": 56,
+  "transported_certificates_checked": 716,
+  "total_admissible_patterns_with_explicit_reduction_replayed": 111448,
+  "pair_packing_cover_sizes": {
+    "7,14": 4,
+    "8,15": 2,
+    "8,16": 18,
+    "9,17": 3,
+    "9,18": 26,
+    "10,19": 1,
+    "10,20": 2
+  },
+  "formal_verification": "None: no Lean or Rocq proof is claimed or checked",
+  "elapsed_seconds": 10.62,
+  "input_sha256": {
+    "code/octahedral_private.py": "ede9ed596f6fd9de72cccc5cd009f32719b9907b44b4a008ad3ce4117a326f25",
+    "code/octahedral_orbits.py": "fb5aeea409ba4e397baf0c61cc432caf47000fe53c7e338f3a630ff40e58eae0",
+    "code/octahedral_certificates.py": "7ac84797c69135e9fc43674d612f126dad8f7b2c8e3e5bd94272397349c76d87",
+    "results/octahedral-private-screen.json": "41fa0b07b4fcdd15509548ac89127417a37349c5a0f0ab7982fd9d1f3f7d860e",
+    "results/octahedral-private-orbits.json": "30ec33ca492b20b6b5e8cb1b7f4052d42d360d07e88e2a8754ce660091bcba49",
+    "results/octahedral-pair-search.json": "aa3881366091b4fc474268b11b1453b3029eaaf1f1d4d7f51edda8a5abafed07"
+  },
+  "checker_sha256": "9975a9fb7a99df523f66eba0fc5af26bf45d3ad6cc813a3f6d94f09a495328f2",
+  "geng_binary_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642"
+}

@@ -1,0 +1,54 @@
+{
+  "private_classes": 175,
+  "side_patterns": 62246,
+  "singleton": 50692,
+  "remaining": 11554,
+  "full_coordinate_frontier": 157,
+  "core_templates": 6,
+  "ordered_pairs": 24649,
+  "worst_deficit": 0,
+  "uncovered_ordered_pairs": 0,
+  "private_classes_by_order": [
+    1,
+    1,
+    2,
+    4,
+    11,
+    34,
+    122
+  ],
+  "singleton_core_states": 114,
+  "concrete_core_states": [
+    [
+      212,
+      116,
+      -1
+    ],
+    [
+      240,
+      240,
+      -3
+    ],
+    [
+      74,
+      69,
+      2
+    ],
+    [
+      187,
+      140,
+      2
+    ],
+    [
+      70,
+      221,
+      2
+    ],
+    [
+      119,
+      220,
+      1
+    ]
+  ],
+  "boundary_coordinates": 11
+}
