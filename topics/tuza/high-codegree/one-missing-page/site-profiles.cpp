@@ -6,6 +6,7 @@
 #include <bit>
 #include <iostream>
 #include <set>
+#include <string>
 #include <utility>
 #include <vector>
 
@@ -31,21 +32,26 @@ struct Geometry {
   }
 };
 
-int singleton(const Geometry &geometry, Mask site) {
+int singleton(const Geometry &geometry, Mask site, const std::vector<int> &core_contacts) {
   incidence::Graph link{};
-  // If the optional private position is isolated we treat it as absent.
-  link.order = (site & geometry.incident[32]) ? 11 : 10;
+  std::array<int, 6> exterior{};
+  link.order = 5;
+  const int shared = core_contacts.size();
+  for (int a=0; a<6; ++a)
+    if (a < shared || (site & geometry.incident[1U << a])) exterior[a] = link.order++;
   auto join = [&](int a, int b) {
     link.neighbors[a] |= 1U << b;
     link.neighbors[b] |= 1U << a;
   };
-  for (int a=0; a<5; ++a) {
-    join(a,5+a);
+  for (int a=0; a<5; ++a)
     for (int b=a+1; b<5; ++b) join(a,b);
-  }
+  // Distinct shared exterior vertices see disjoint sets of the other centers.
+  int next_center = 0;
+  for (int a=0; a<shared; ++a)
+    for (int j=0; j<core_contacts[a]; ++j) join(next_center++,exterior[a]);
   for (int e=0; e<15; ++e) if (site >> e & 1U) {
     auto [a,b] = geometry.pairs[e];
-    join(5+a,5+b);
+    join(exterior[a],exterior[b]);
   }
   if (link.edges().size() >= 32)
     throw std::runtime_error("link exceeds the singleton checker's edge mask");
@@ -96,13 +102,24 @@ std::vector<int> prices(const Geometry &geometry, Mask graph, int k) {
   return table;
 }
 
-int main() {
+int main(int argc, char **argv) {
+  const bool general = argc == 2 && std::string(argv[1]) == "--clique-sites";
+  if (argc != 1 && !general) return 1;
   Geometry geometry;
   unsigned site;
   int k;
   while (std::cin >> site >> k) {
-    if (site >= (1U << 15) || (k!=4 && k!=5)) return 1;
-    int removal = k==5 ? singleton(geometry,site) : 0;
+    if (site >= (1U << 15) || k<0 || k>5 || (!general && k!=4 && k!=5)) return 1;
+    std::vector<int> contacts(k,1);
+    if (general) {
+      int count = 0;
+      for (int &v : contacts) {
+        if (!(std::cin >> v) || v<1 || v>5) return 1;
+        count += v;
+      }
+      if (count > 5) return 1;
+    }
+    int removal = (general || k==5) ? singleton(geometry,site,contacts) : 0;
     std::cout << site << ' ' << k << ' ' << removal;
     if (removal==0) for (int cost : prices(geometry,site,k)) std::cout << ' ' << cost;
     std::cout << '\n';

@@ -1,0 +1,141 @@
+{
+  "verdict": "pass",
+  "signatures": 13,
+  "site_types": 9057,
+  "domain_histogram": [
+    {
+      "weights": [],
+      "types": 78,
+      "labelled": 13757
+    },
+    {
+      "weights": [
+        1
+      ],
+      "types": 237,
+      "labelled": 14490
+    },
+    {
+      "weights": [
+        1,
+        1
+      ],
+      "types": 544,
+      "labelled": 15455
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "types": 698,
+      "labelled": 16654
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "types": 608,
+      "labelled": 18135
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "types": 305,
+      "labelled": 19941
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        2
+      ],
+      "types": 1612,
+      "labelled": 15288
+    },
+    {
+      "weights": [
+        1,
+        1,
+        2
+      ],
+      "types": 1488,
+      "labelled": 13834
+    },
+    {
+      "weights": [
+        1,
+        1,
+        3
+      ],
+      "types": 890,
+      "labelled": 8026
+    },
+    {
+      "weights": [
+        1,
+        2
+      ],
+      "types": 750,
+      "labelled": 12638
+    },
+    {
+      "weights": [
+        1,
+        2,
+        2
+      ],
+      "types": 1266,
+      "labelled": 11742
+    },
+    {
+      "weights": [
+        2
+      ],
+      "types": 197,
+      "labelled": 11659
+    },
+    {
+      "weights": [
+        2,
+        2
+      ],
+      "types": 384,
+      "labelled": 10578
+    }
+  ],
+  "singleton_certificates": 5582,
+  "singleton_modes": {
+    "1": 4405,
+    "2": 1177
+  },
+  "retained_sites": 3475,
+  "directly_checked_profile_coordinates": 464083,
+  "selected_profile_modes": {
+    "0": 463711,
+    "1": 372
+  },
+  "all_labelled_upper_envelopes_match": true,
+  "read_only_default": true,
+  "independence_scope": "conservative retained set; every exclusion and every local price has a positive witness",
+  "formal_verification": "none; no Lean/Rocq proof",
+  "fresh_singleton_reconstructions": 5582,
+  "file_sha256": {
+    "check.py": "f53a34ed6f77fa06fbddd1d753faea5786480577700ed035616d2850817390f6",
+    "reconstruct.cpp": "b5b58b73bffed97599eb513dbc27c8758810fd48f26d74fab9868375708012b0",
+    "residual-families.json": "933c95c8266a648fa4660c4954892a7e147804100fddb851434c5a38940084f6",
+    "singleton-certificates.json": "3ac4f03ba3d4b78c1a584e5f01d913054ccec262864213d788e29d12a69907a5",
+    "upper-envelopes.json": "901279b678d2a21ed154325ea608cdb2ac454b5dea15471df2450a14bd61c10d"
+  },
+  "elapsed_seconds": 26.625
+}

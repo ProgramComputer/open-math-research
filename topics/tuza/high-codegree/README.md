@@ -4,6 +4,7 @@ A reduction consists of marked edges, a packing and selected edges that cover ev
 
 | Configuration | Reviewed conclusion |
 |---|---|
+| [Arbitrary six-clique at book number five](six-clique-incidence/README.md) | Every six-clique forces a reduction at maximum degree eleven. The five common neighbors of an edge in five triangles must therefore be four-clique-free in an edge-minimal counterexample under these bounds. |
 | [Six-clique with distinct exterior pages](six-clique-pages/README.md) | If all fifteen pages are present and the six center degrees are at most eleven, all six stars reduce by a direct construction. A missing-page inequality extends the result to partly filled cliques. |
 | [Six-clique with exactly one missing exterior page](one-missing-page/README.md) | One missing page is allowed even when all six center degrees are eleven. Six explicit packing and cover templates suffice after single-center reductions. |
 | [Adjacent true twins with ten subquartic common neighbors](subquartic-twins/README.md) | Both stars reduce whenever the common graph has maximum degree at most four. A second implementation reconstructed certificates for all 108,376 isomorphism classes. |

@@ -15,6 +15,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Strict ordered-partition interlacing through the first quintic row](topics/ordered-large-blocks/bounded-degree/README.md) | Reviewed partial theorem for every old size below five times the block threshold | ⬜ None |
 | [All-size coefficient inequalities for ordered large-block partitions](topics/ordered-large-blocks/likelihood-ratio/README.md) | Partial theorem on Newton inequalities and likelihood-ratio order for every threshold | ⬜ None |
 | [Sharp likelihood bounds for the size of a marked row](topics/balanced-arrays/marked-row-likelihood/README.md) | Partial theorem for weighted arrays with prescribed column sums, with sharp binomial odds under row exchangeability | 🟨 Partial · Lean 4 (pairings and overlap counts) |
+| [Six-cliques in minimal counterexamples to Tuza’s inequality](topics/tuza/high-codegree/six-clique-incidence/README.md) | Every six-clique forces an edge reduction at maximum degree eleven and book number at most five | ⬜ None |
 | [Explicit dimension bounds for every balanced-array row cap](topics/balanced-arrays/effective-sublinear/README.md) | Simple negative zeros above explicit thresholds for $d\ge n^{99/100}$ or $d\ge100n/\log n$, with respective height cutoffs | ⬜ None |
 | [Effective high-cap sectors for balanced arrays](topics/balanced-arrays/effective-sectors/README.md) | Every height when $4d\ge n$ and $10r\ge9d$, plus near-full caps at explicit square-root dimension $`d^2\ge16384n\log(n+1)`$ | ⬜ None |
 | [Simple negative zeros for four balanced columns with row cap two](topics/balanced-arrays/four-columns/README.md) | Proof for every row count | ⬜ None |
@@ -28,7 +29,6 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Real-rootedness and strict consecutive interlacing at every row count for $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Ordinary descents of permutations with long cycles](topics/long-cycle-descents/README.md) | Repository partial theorem for single cycles and large-cutoff cycle-type mixtures | ⬜ None |
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
-| [One missing exterior page on a six-clique](topics/tuza/high-codegree/one-missing-page/README.md) | Local reduction toward Tuza’s inequality at degree eleven and book number five | ⬜ None |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
 
@@ -37,7 +37,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 ## Partial work
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
-- For Tuza’s conjecture, six-cliques with [all fifteen exterior pages](topics/tuza/high-codegree/six-clique-pages/README.md) or [exactly one missing page](topics/tuza/high-codegree/one-missing-page/README.md), [true twins with a ten-vertex subquartic common graph](topics/tuza/high-codegree/subquartic-twins/README.md), and [a twelve-vertex block missing at most five edges](topics/tuza/high-codegree/dense-block/README.md) have reviewed local reductions.
+- The [six-clique proof](topics/tuza/high-codegree/six-clique-incidence/README.md) includes a degree-free reduction for seven exterior-free clique edges and uses the [fourteen-page theorem](topics/tuza/high-codegree/one-missing-page/README.md). At higher book numbers there are reductions for [subquartic common neighborhoods of true twins](topics/tuza/high-codegree/subquartic-twins/README.md) and [twelve-vertex blocks missing at most five edges](topics/tuza/high-codegree/dense-block/README.md).
 - An [independent-common-neighborhood proof](topics/tuza/independent-codegree-four/README.md) handles the branch where the common neighbors of every edge in four triangles are independent. The [earlier reductions](topics/tuza/README.md#reviewed-reductions) handle the denser local configurations.
 - The [uniform outer-rank theorem for ordered partitions](topics/ordered-large-blocks/outer-ranks/README.md) gives one eventual cutoff across every threshold for any fixed number of outer ranks.
 - The [growing outer-rank theorems for ordered partitions](topics/ordered-large-blocks/growing-outer-ranks/README.md) give strict consecutive order in the theta and moving-pole regimes.
