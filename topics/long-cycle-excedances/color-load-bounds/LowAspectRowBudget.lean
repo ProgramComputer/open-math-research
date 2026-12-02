@@ -7,7 +7,7 @@ open Real
 
 /-- The projected near-mesh increment and its sharper central value, with
 the actual integer sizes, cutoff, mesh radius and join rank. -/
-theorem low_aspect_row_budgets {n k p q : ℕ} (hn : 6000 ≤ n) (hN : n ≤ 10000)
+theorem low_aspect_row_budgets {n k p q : ℕ} (hn : 3300 ≤ n) (hN : n ≤ 10000)
     (hl : 2*k ≤ n) (hu : n ≤ 4*k) (hp : 4*p^2 ≤ n)
     (hq : q ≤ ⌊(7/20:ℝ)*sqrt n⌋₊+1) :
     let B := (p:ℝ)/((n:ℝ)+1)+(57/100)/sqrt (k:ℝ)+1/1000000
@@ -18,8 +18,8 @@ theorem low_aspect_row_budgets {n k p q : ℕ} (hn : 6000 ≤ n) (hN : n ≤ 100
   let v := sqrt (n:ℝ)
   let z := sqrt (k:ℝ)/v
   have hn0 : 0 < (n:ℝ) := Nat.cast_pos.mpr (by omega)
-  have hv : 77 ≤ v := (le_sqrt (by norm_num) hn0.le).mpr (by
-    have hnr : (6000:ℝ) ≤ n := by exact_mod_cast hn
+  have hv : 57 ≤ v := (le_sqrt (by norm_num) hn0.le).mpr (by
+    have hnr : (3300:ℝ) ≤ n := by exact_mod_cast hn
     linarith only [hnr])
   have hV : v ≤ 100 := (sqrt_le_iff).mpr ⟨by norm_num, by exact_mod_cast hN⟩
   have hpos : 0 < v := sqrt_pos.mpr hn0
@@ -39,7 +39,6 @@ theorem low_aspect_row_budgets {n k p q : ℕ} (hn : 6000 ≤ n) (hN : n ≤ 100
     have h : (n:ℝ) ≤ 4*(k:ℝ) := by exact_mod_cast hu
     linarith only [h]
   have hz : 1/2 ≤ z := le_of_sq_le_sq (by linarith only [hs']) hz0
-  have hZ : z ≤ 71/100 := le_of_sq_le_sq (by linarith only [hs]) (by norm_num)
   have pv : (p:ℝ) ≤ v/2 := by
     apply le_of_sq_le_sq _ (by positivity)
     have h : 4*(p:ℝ)^2 ≤ n := by exact_mod_cast hp
@@ -48,7 +47,7 @@ theorem low_aspect_row_budgets {n k p q : ℕ} (hn : 6000 ≤ n) (hN : n ≤ 100
   have qv : (q:ℝ) ≤ 7/20*v+1 := by
     have h : (q:ℝ) ≤ (⌊(7/20:ℝ)*v⌋₊:ℝ)+1 := by exact_mod_cast hq
     linarith only [floorH,h]
-  have he := low_aspect_increment_budgets hv hV hz hZ hs (Nat.cast_nonneg p)
+  have he := low_aspect_increment_budgets hv hV hz hs (Nat.cast_nonneg p)
     (Nat.cast_nonneg q) pv qv
   have hzv : z*v=sqrt (k:ℝ) := div_mul_cancel₀ _ hpos.ne'
   have hd : z^2*(q:ℝ)=(k:ℝ)*q/n := by rw [hz2]; ring

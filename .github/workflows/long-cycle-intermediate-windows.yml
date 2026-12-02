@@ -1,7 +1,7 @@
 name: Long-cycle intermediate root windows
 on:
   push:
-    branches: [review/long-cycle-intermediate-root-windows, review/long-cycle-intermediate-ordered-exterior, review/long-cycle-low-aspect-window-margin]
+    branches: [review/long-cycle-intermediate-root-windows, review/long-cycle-intermediate-ordered-exterior, review/long-cycle-low-aspect-window-margin, review/long-cycle-low-aspect-exterior-3300]
 
 permissions:
   actions: read
