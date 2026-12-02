@@ -1,4 +1,6 @@
 import MarkedRegular
+import OccupationSlabTable
+import OccupationSlabWeights
 import OccupationDeterminant
 import OccupationOmittedRow
 import OccupationUniformMark
