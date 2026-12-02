@@ -6,6 +6,10 @@ on:
         description: Check the original-row archive criterion and the cutoff-thirteen rank interval
         type: boolean
         default: false
+      original_determinant:
+        description: Replay the unpointed intermediate determinant adapter
+        type: boolean
+        default: false
   push:
     branches: [review/long-cycle-angular-interlacing]
   pull_request:
@@ -51,6 +55,14 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -Sn 65536
+          if [[ "${{ inputs.original_determinant || github.head_ref == 'review/long-cycle-intermediate-unpointed' }}" == true ]]; then
+            args=("$RUNNER_TEMP/intermediate-determinant")
+            if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+              args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+            fi
+            python3 -Bu topics/long-cycle-excedances/lean/angular-interlacing/check-intermediate-determinant.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/angular-interlacing.log"
+            exit 0
+          fi
           if [[ "${{ inputs.archived_criterion }}" == true ]]; then
             project="$RUNNER_TEMP/archived-criterion"
             args=("$project")
