@@ -6,6 +6,8 @@ noncomputable section
 namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances Real
 
+open private pi_le_row_pole_norm from RepositoryContourCoefficient
+
 /-- A pointwise estimate for the scaled original trace yields both adjacent
 Fourier boundary terms on the same selected circle. -/
 theorem original_fourier_boundary_pair_of_scaled_trace {n k : ℕ} (hk : 2 ≤ k) {s R : ℝ}
