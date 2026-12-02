@@ -4,6 +4,8 @@ The [weighted-cycle proof and original coefficient bounds](weighted-cycle-bound/
 
 The case assembly gives real-rootedness and consecutive interlacing for every fixed minimum cycle length $k\ge3$ and every old size $n\ge k$. It combines ProgramComputer’s proofs for cutoff three and cutoffs at least seven with Bowen Zuo’s independently rebuilt all-size theorems for cutoffs four, five and six. Zuo also gives an independent cutoff-three proof. Joint formal verification is 🟨 Partial · Lean 4. [All-cutoff proof, attribution and verification](all-cutoffs/README.md) · [Large-cutoff manuscript and certificates](all-large-cutoffs/README.md) · [Finite endpoint kernel benchmarks](lean/fast-packed-checks/README.md)
 
+Lean proves original consecutive interlacing for all old sizes $n\ge k$ at every cutoff $k\ge3334$. It also reduces the uniform cutoff-eight-and-higher statements to $8\le k<3334$ and $2k\le n<10000$. [All-size theorem and finite criteria](lean/all-sizes-high-cutoff/README.md)
+
 Bowen Zuo’s independent cutoff-seven theorem also covers every original unweighted adjacent pair starting with sizes 7 and 8. The supplying release was independently rebuilt and replayed in Lean 4.33.1. [Cutoff-seven verification](external-verification/cutoff-seven/README.md)
 
 In the large-size exterior range $n\ge10000$, $k\ge8$, $n>4000k$, Lean bounds the insertion lag by one eighth of the old coefficient for $0<p\le\sqrt n/2$. The proof uses the original permutation enumerator and a finite grid of binomial masses. [Coefficient and lag verification](color-load-bounds/README.md)
