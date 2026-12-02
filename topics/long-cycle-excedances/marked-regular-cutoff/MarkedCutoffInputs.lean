@@ -1,4 +1,6 @@
 import MarkedRegular
+import WeightedOccupation
+import DegreeSensitiveMark
 import AtomDegree
 import OccupationBin
 import FirstRegularBin

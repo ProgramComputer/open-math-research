@@ -28,7 +28,7 @@ theorem occupation_kernel_of_load {e m : ℕ} (he : 0 < e) (hm : 2*e ≤ m)
     calc
       v*u*g = v*(u*g) := by ring
       _ ≤ v*((m:ℝ)*sin θ^2*x) := mul_le_mul_of_nonneg_left hload hv
-      _ = _ := by field_simp; ring
+      _ = _ := by field_simp <;> ring
   obtain ⟨hp,hs⟩ := primitive_pole_radius q hS
   have h := primitive_pow_bernoulli hp (mul_nonneg hv (sq_nonneg _)) hs he hm' hc hcv
   rwa [Real.rpow_natCast] at h
