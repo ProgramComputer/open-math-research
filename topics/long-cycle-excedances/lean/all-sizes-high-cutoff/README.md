@@ -1,4 +1,31 @@
-# Original consecutive interlacing at cutoffs at least 3334
+# Consecutive interlacing at every cutoff of at least 1667
+
+For each $k\ge1667$ and every $n\ge k$, take the excedance enumerators of permutations of sizes $n$ and $n+1$ whose cycles all have length at least $k$. After dividing each row by $x$, the two rows have simple negative roots in strict interlacing order. The smaller reduced row has degree $n-2$. The original rows weakly interlace and share their simple zero. [Lean theorem](SharpAllSizes.lean)
+
+The proof separates $n\ge10000$ and $n<2k$ using the large-size and first-split theorems. In the remaining region, $2k\le n<10000$, the exterior root list and a positive determinant give the original interlacing up to $n=4k$. Above that point $n<6k$, so the checked intermediate-range theorem applies. [Assembly](SharpAllSizes.lean) · [Determinant bound](../small-aspect-interlacing/SharpSmallAspectDeterminant.lean)
+
+For the original cycle-length statement at all cutoffs $k\ge8$, Lean proves an equivalence with the remaining pairs $8\le k<1667$, $2k\le n<10000$, outside the following four bands. Both ends of each size interval are included.
+
+| Minimum cutoff | Old sizes |
+| --- | --- |
+| $1667$ | $4k\le n\le6k$ |
+| $1000$ | $6k\le n\le10k$ |
+| $625$ | $10k\le n\le16k$ |
+| $455$ | $16k\le n\le20k$ |
+
+The criterion contains **11,560,595** pairs. This count measures the outstanding obligation in this particular equivalence. [Literal finite criterion](SharpFiniteCriterion.lean)
+
+### Cutoff-1667 verification
+
+Lean 4.33.1 (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) checked the theorem at source commit `b1dfe1805bfd8e437fe0fdf93f1d1a234207950d` with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` and supplying project `46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554`. Reconstructing the inputs reproduced all 479 source and staged hash pairs and all 48 generated first-split modules. Lean’s bundled checker replayed 57 modules. The 15 endpoint declarations use only `propext`, `Classical.choice`, and `Quot.sound`. The independent agent-assisted source review compared the two original enumerators, the finite criterion, and the range assembly. The reviewer's earlier work on determinant prerequisites is disclosed in the report. [Build](https://github.com/ProgramComputer/open-math-research/actions/runs/46932651206) · [Raw log](https://github.com/ProgramComputer/open-math-research/actions/runs/46932651206/artifacts/15638353193) · [Source review](https://github.com/ProgramComputer/open-math-research/pull/373#pullrequestreview-6156081104)
+
+The log SHA-256 is `082450f64e8bce99a79373088a6d4bd736ab0ca378980c89111023a928384dbb`. From the repository root, use a fresh output directory.
+
+```sh
+python3 -Bu topics/long-cycle-excedances/lean/all-sizes-high-cutoff/check.py /tmp/long-cycle-1667 --sharp
+```
+
+## Earlier cutoff-3334 theorem
 
 For every cutoff $k\ge3334$ and every old size $n\ge k$, the original
 adjacent permutation excedance rows have strictly interlacing negative
@@ -33,7 +60,7 @@ expresses the remaining verification obligation for these two uniform
 statements.
 [Strict reduced and literal criteria](ReducedFiniteCriterion.lean)
 
-## Verification
+### Cutoff-3334 verification
 
 [Lean 4.33.1 run 46921462833](https://github.com/ProgramComputer/open-math-research/actions/runs/46921462833) passed at commit [`09f4c34`](https://github.com/ProgramComputer/open-math-research/commit/09f4c34c46b964d9d33ff2eff71733879851ca66). The Lean commit was `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, the mathlib revision was `0df444a360eaa60ab8c11dca51a86af692955474`, and the supplying project revision was `46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554`. The run regenerated the 47 first-split cases and their join, compiled 473 repository modules, and replayed the 48 generated modules and the three new modules with Lean’s bundled checker. I matched every recorded repository source and staged-input hash against the pinned source and reproduced all 48 first-split inputs. The five new theorem axiom reports list only `propext`, `Classical.choice`, and `Quot.sound`. The generic seam theorem also compiled and replayed on native Lean 4.33.1. [Hosted log](https://github.com/ProgramComputer/open-math-research/actions/runs/46921462833/artifacts/15635905127)
 

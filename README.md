@@ -5,7 +5,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | Result | Outcome | Formal verification |
 |---|---|---|
 | [A prism-slice split can destroy interlacing](topics/prism-splitting/README.md) | Disproof by an infinite family | 🟩 Full · Lean 4<br>🟩 Full · Rocq |
-| [Consecutive interlacing for permutations with every minimum cycle length](topics/long-cycle-excedances/all-cutoffs/README.md) | Proof for every $n\ge k\ge3$ by combining the repository and Bowen Zuo’s cutoff theorems | 🟨 Partial · Lean 4 (fixed cutoffs and general sign-witness theorems) |
+| [Consecutive interlacing for permutations with every minimum cycle length](topics/long-cycle-excedances/all-cutoffs/README.md) | Proof for every $n\ge k\ge3$ by combining the repository and Bowen Zuo’s cutoff theorems | 🟨 Partial · Lean 4 (fixed cutoffs, every $k\ge1667$, and general sign-witness theorems) |
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | 🟨 Partial · Lean 4 (support, degree, one-column identity, sign reduction, phase first-hit radii and quantitative tilt) |
 | [Uniform eventual interlacing for ordered large-block partitions](topics/ordered-large-blocks/uniform-eventual/README.md) | Reviewed partial theorem with one eventual cutoff across every threshold and rank | ⬜ None |
