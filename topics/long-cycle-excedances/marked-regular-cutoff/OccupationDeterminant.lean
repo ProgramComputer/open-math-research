@@ -48,10 +48,7 @@ theorem occupation_window_determinant {n k M : ℕ} (hk : 2 ≤ k) (hn : k ≤ n
   change 2*(k:ℝ)*d n-_ ≤ ((k:ℝ)/sin θ)*(windowDeterminant k n θ P).re
   linarith only [h,h₁,h₂,h₃,hprincipal]
 
-end OpenMathResearch.LongCycleExcedances
-
-namespace RepositoryQuotientAudit
-open Filter Real OpenMathResearch.LongCycleExcedances CycleProbability
+open Filter RepositoryQuotientAudit
 
 theorem occupation_determinant_positive {k n : ℕ} (hk : 2 ≤ k) {θ : ℝ} (hS : 0 < sin θ)
     (hC : 0 ≤ cos θ) {B : ℝ} (hpos : 0 < B)
@@ -59,6 +56,6 @@ theorem occupation_determinant_positive {k n : ℕ} (hk : 2 ≤ k) {θ : ℝ} (h
     0 < scaledOriginalDeterminant k n θ :=
   hpos.trans_le (ge_of_tendsto' (original_angular_window_limit hk hS hC) hbound)
 
-#print axioms OpenMathResearch.LongCycleExcedances.occupation_window_determinant
+#print axioms occupation_window_determinant
 #print axioms occupation_determinant_positive
-end RepositoryQuotientAudit
+end OpenMathResearch.LongCycleExcedances

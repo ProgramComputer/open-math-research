@@ -33,8 +33,9 @@ theorem occupation_regular_weight_cast (g : ℚ) : (regularWeight g:ℝ)=occupat
     rfl
 
 theorem occupation_prob_cast (K : ℕ) : (probability K:ℝ)=occupationProb K := by
-  unfold probability occupationProb
-  split <;> simp_all <;> split <;> norm_num
+  by_cases high : 100 ≤ K
+  · norm_num [probability,occupationProb,high]
+  · by_cases middle : 22 ≤ K <;> norm_num [probability,occupationProb,high,middle]
 
 theorem occupation_rounded_length (s : Slab) (b : ℕ) :
     ((max 1 (s.lower-(b:ℚ)/4):ℚ):ℝ)=occupationLength s.lower b := by

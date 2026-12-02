@@ -53,7 +53,12 @@ def occupation_slab_table {n k : ℕ} (s : Slab) (c : SlabCertificate s)
   let l := c.linear[A/2]!
   let Q := c.q[A/2]!
   let ell (b : ℕ) := if b=0 then 0 else l[b]!
-  obtain ⟨hlo,hhi,hK,_,heK,hav,hu₆,_,_,_⟩ := c.geometry
+  have hlo := c.geometry.1
+  have hhi := c.geometry.2.1
+  have hK := c.geometry.2.2.1
+  have heK := c.geometry.2.2.2.2.1
+  have hav := c.geometry.2.2.2.2.2.1
+  have hu₆ := c.geometry.2.2.2.2.2.2.1
   have he := occupation_slab_exponent s hK
   have hx : (0:ℝ) < s.upper := by exact_mod_cast (show (0:ℚ) < s.upper by linarith)
   have hu : (0:ℝ) ≤ s.load := by exact_mod_cast (show (0:ℚ) ≤ s.load by linarith)

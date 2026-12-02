@@ -42,3 +42,17 @@ python3 -B occupancy_certificate.py
 python3 -B review_occupancy.py
 python3 -B occupancy_certificate.py --cutoff-200
 ~~~
+
+## Matching high-angle slabs to the archived intervals
+
+For $251\le n<1000$ and $4k\le n<20k$, the slab needs $k\sin(\theta)\ge a$, with $a=7$ for $n<7k$ and $a=5$ otherwise. Set $y=3141592j/(1000000n)$ at phase rank $j$. Since $y\le j\pi/n\le\pi/2$, the following rational test suffices at the left endpoint of this cell and every later complete cell.
+
+$$
+a\le k\left(y-\frac{y^3}{6}+\frac{y^5}{120}-\frac{y^7}{5040}\right).
+$$
+
+The seventh-degree polynomial bounds $\sin y$ from below on the positive half-axis. Four integrations starting with $\sin y\ge y-y^3/6$ give the inequality. The sine is increasing from this endpoint to the center. The entrance checker clears the positive denominators and uses integers throughout. [Lean argument](OccupationPhaseEntrance.lean)
+
+Starting at $\lfloor7\sqrt{n}/20\rfloor+1$, the integer scan finds an entrance in **all 93,702 pairs**, at rank at most 33. In 11,556 pairs the first rank already passes. The remaining pairs require 519,439 earlier cells. Every one occurs in the contiguous archived prefix for its original $(n,k)$, which contains 540,468 cells in total. The scan verifies the checksum of the archived stream and checks contiguity in each pair. The pairwise entrance checksum is `f0d003ad6eaeca251cc85a7ac775ce54d6e6cb8fbf48197f54f24d56b9d83be1`. Reproduce it with `python3 -B check_phase_entrances.py` in this folder. [Exact scan](check_phase_entrances.py) · [Archived angular enclosure checks](../lean/angular-interlacing/angular-fences.md)
+
+This computation locates the required lower ranks. The full root proof must also check the original polynomial signs and the placement of each selected bracket, and apply the appropriate slab above the entrance. [Root transfer under these hypotheses](OriginalOccupationPhaseWindow.lean)

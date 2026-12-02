@@ -31,6 +31,7 @@ MODULES = {
     "OccupationMarkedStar",
     "OccupationOmittedRow",
     "OccupationParameters",
+    "OccupationPhaseEntrance",
     "OccupationPrincipal",
     "OccupationResidual",
     "OccupationRow",
@@ -48,6 +49,7 @@ MODULES = {
     "OriginalMarkedMass",
     "OriginalOccupationDeterminant",
     "OriginalOccupationInterlacing",
+    "OriginalOccupationPhaseWindow",
     "WeightedOccupation",
 }
 
