@@ -11,7 +11,7 @@ open OpenMathResearch.LongCycleExcedances.ColorAnchor
 including its sign asymmetry, when the new maximum is inserted. -/
 theorem original_intermediate_normalized_step {n k p : ℕ} (hn : 1000 ≤ n) (hN : n ≤ 10000)
     (hk : 50 ≤ k) (hc : 4*k ≤ n) (hp : 0 < p) (hr : 4*p^2 ≤ n) :
-    let α := fun m : ℕ => (enumerator m k).coeff p/(p:ℝ)^m
+    let α (m : ℕ) := (enumerator m k).coeff p/(p:ℝ)^m;
     -(1/1000000:ℝ) ≤ (p:ℝ)*(α (n+1)-α n) ∧
       (p:ℝ)*(α (n+1)-α n) ≤ (p:ℝ)/((n:ℝ)+1)+(47/100)/√(k:ℝ)+1/1000000 := by
   let F := fun m : ℕ => realCount m p k/(p:ℝ)^m
