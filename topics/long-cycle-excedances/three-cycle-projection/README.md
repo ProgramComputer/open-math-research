@@ -2,7 +2,7 @@
 
 This proposed argument supplies the middle-root signs for consecutive strict-excedance polynomials $E_{n,k}$ when $n\ge251$ and $3k-1\le n<4k$. The successor at $n=4k-1$ contains a permutation type with four cycles. The written [three-cycle interlacing theorem](../three-cycle-complete.md) already treats this range by a derivative and a finite exterior calculation. The purpose of the direct comparison is to supply a shorter route to an end-to-end Lean proof of the all-cutoff theorem. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4) · [Two-cycle projection](https://github.com/ProgramComputer/open-math-research/pull/407)
 
-**Formal verification**　🟨 Partial · Lean 4. The exact rational budgets below have been executed. Lean separately checks the retained-square inequality, the telescoping cosine bound, and exact averaging on a subdivision of two integer grids. Applying those results to the original three-cycle rows and certifying the complete budgets in Lean remain open. [Scalar lemmas](ThreeCycleCosineFloor.lean) · [Subdivision lemma](Subdivision.lean) · [Checks and pins](verification.md)
+**Formal verification**　🟨 Partial · Lean 4. The exact rational budgets below have been executed. Lean checks the projected identity for the two original permutation enumerators, including the first four-cycle successor. It also checks the radial estimates, the retained-square inequality, the weighted cosine sum and exact averaging on a subdivision of two integer grids. The combined sign estimate and its complete arithmetic certificate remain open. [Scalar lemmas](ThreeCycleCosineFloor.lean) · [Subdivision lemma](Subdivision.lean) · [Checks and pins](verification.md)
 
 ## The cycle products
 
