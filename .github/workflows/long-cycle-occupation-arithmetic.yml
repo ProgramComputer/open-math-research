@@ -11,6 +11,8 @@ on:
       - review/long-cycle-occupancy-arithmetic-priority
       - review/long-cycle-occupancy-arithmetic-whole
       - review/long-cycle-occupancy-arithmetic-high-prefix
+      - review/long-cycle-occupancy-arithmetic-high-tail
+      - review/long-cycle-occupancy-arithmetic-split-smoke
       - review/long-cycle-occupancy-arithmetic-full
       - review/long-cycle-occupancy-arithmetic-200
   pull_request:
@@ -30,7 +32,16 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        span: ${{ fromJSON(github.ref_name == 'review/long-cycle-occupancy-arithmetic-200' && '["146:155"]' || github.ref_name == 'review/long-cycle-occupancy-arithmetic-priority' && '["13:16", "16:19"]' || github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' && '["0:5", "5:9", "9:12", "12:15", "15:17", "17:19"]' || github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-prefix' && '["19:24", "24:28", "28:33", "33:37", "37:42", "42:46", "46:50", "50:54", "54:58", "58:62", "62:66", "66:70", "70:74", "74:78"]' || (inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full') && '["19:29", "29:39", "39:49", "49:59", "59:69", "69:79", "79:89", "89:99", "99:109", "109:119", "119:128", "128:137", "137:146"]' || '["0:5", "5:12", "12:19"]') }}
+        span: >-
+          ${{ fromJSON(
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-200' && '["146:155"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-priority' && '["13:16", "16:19"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' && '["0:5", "5:9", "9:12", "12:15", "15:17", "17:19"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-prefix' && '["19:24", "24:28", "28:33", "33:37", "37:42", "42:46", "46:50", "50:54", "54:58", "58:62", "62:66", "66:70", "70:74", "74:78"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-split-smoke' && '["78:79"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-tail' && '["78:82", "82:86", "86:90", "90:94", "94:98", "98:102", "102:106", "106:110", "110:114", "114:118", "118:122", "122:126", "126:130", "130:134", "134:138", "138:142", "142:146"]' ||
+          (inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full') && '["19:24", "24:28", "28:33", "33:37", "37:42", "42:46", "46:50", "50:54", "54:58", "58:62", "62:66", "66:70", "70:74", "74:78", "78:82", "82:86", "86:90", "90:94", "94:98", "98:102", "102:106", "106:110", "110:114", "114:118", "118:122", "122:126", "126:130", "130:134", "134:138", "138:142", "142:146"]' ||
+          '["0:5", "5:12", "12:19"]') }}
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -66,6 +77,9 @@ jobs:
           if [[ "$WHOLE" == true ]] || (( ${SPAN%:*} >= 13 )); then
             extra+=(--cached --retain "$RUNNER_TEMP/occupation-objects")
           fi
+          if (( ${SPAN%:*} >= 78 )); then
+            extra+=(--split-from 78)
+          fi
           if [[ "$SPAN" == 146:155 ]]; then
             extra+=(--dispatch cutoff200)
           fi
@@ -88,7 +102,10 @@ jobs:
           retention-days: 30
 
   selector:
-    if: inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full' || github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole'
+    if: >-
+      inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full' ||
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' ||
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-tail'
     needs: arithmetic
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -102,7 +119,12 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects/current"
+          if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-tail ]]; then
+            verified_prefix=46996260924
+            gh run watch "$verified_prefix" --repo "$GITHUB_REPOSITORY" --exit-status --interval 20
+            gh run download "$verified_prefix" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects/prefix"
+          fi
       - name: Install pinned Lean 4.33.1
         run: |
           set -euo pipefail
@@ -122,7 +144,7 @@ jobs:
           set -euo pipefail
           ulimit -Sn 65536
           driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
-          mode=(--start 19 --stop 146 --dispatch high)
+          mode=(--start 19 --stop 146 --dispatch high --split-from 78)
           if [[ "$WHOLE" == true ]]; then
             mode=(--start 0 --stop 19 --dispatch whole)
           fi
