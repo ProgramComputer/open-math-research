@@ -1,0 +1,67 @@
+{
+  "verdict": "pass",
+  "formal_verification": "none; no Lean or Rocq proof",
+  "review": "agent-assisted non-blind independent numeric/local and global transfer review",
+  "read_only_default": true,
+  "domain_prerequisite": "review-sites: independent42,684-type census and31,599 positive singleton removals",
+  "exact_retained_key_comparison": 11085,
+  "local_recipes": {
+    "sites": 11085,
+    "boundary_states": 256,
+    "direct_recipes": 2837760,
+    "full": 2835387,
+    "partial": 2373,
+    "using_tip_two_parent_triangles": 176049,
+    "multi_parent_obligations_checked": 8101888,
+    "every_recipe_expanded_in_original_site_graph": true
+  },
+  "optional_price_table_comparison": {
+    "exact_equal_sites": 11085,
+    "direct_cost_equalities": 2837760,
+    "external_sha256": "1157254195b45612250579ef29a564d0b1ee044106aaaa7a7d68939937bbdf36"
+  },
+  "domination": {
+    "retained_sites": 11085,
+    "tip_group_order": 8,
+    "maximal_rows": 14643,
+    "oriented_instances": 88680,
+    "distinct_profiles": 70794,
+    "independently_searched_witnesses": 56151,
+    "independent_witness_coordinate_checks": 22702080,
+    "witness_checksum": "14789114135414207737",
+    "frozen_witnesses_directly_verified": 88680,
+    "frozen_witness_coordinate_checks": 22702080
+  },
+  "adaptive_tree": {
+    "verdict": "pass",
+    "retained_sites": 11085,
+    "removed_rows_present_in_price_input": 0,
+    "maximal_oriented_profiles": 14643,
+    "ordered_triples_covered": 3139714705707,
+    "templates": 1181,
+    "groups": 3583,
+    "decisions": 3347,
+    "direct_leaves": 2063,
+    "splits": 1284,
+    "positive_coordinate_cells": 3346,
+    "immediately_covered_coordinate_cells": 4020,
+    "maximum_dependency_depth": 13,
+    "center_factor_sorting_justification": "all six center permutations preserve the block",
+    "no_optimizer_or_failure_estimate_used": true
+  },
+  "file_sha256": {
+    "review-transfer/check.py": "8886357b4e313c622cf349acacd80c4ac991c0aa3b3c279f8f686e6eaf777666",
+    "review-transfer/local.cpp": "3bf66ea7044b8e467ef8497b85cc6cd8976b150c0a5f9fb1392ee19a6fcf7780",
+    "review-transfer/domination.cpp": "0c8fb8b4879a1aac06681a221fddcdc1c6d37fe97b3b6a05c29dd88ba83622bf",
+    "review-transfer/tree.py": "f50df76e1381dd196396bc4186c7042a9c1761f2d4dcf69cf20014cea2aa3f5a",
+    "review-sites/retained-sites.json": "fc847c4df51db58e7451058dda812e2e2ac93df00e55261925e816c1d2057363",
+    "certificates/cores.json": "bd0632ee775f168fc6a9fd02e968e15cff7ee87cdaa28ef8c924aa3f86675e8c",
+    "certificates/decisions.json": "fb586b764a4600b3c323c4431e94a28d6b968eeb178cfae54a9198e27bf0925f",
+    "certificates/dominators.txt": "eef0232e148f0e30b1ec331bcb58de54a7beb1a10446731341032af9d7a4f037",
+    "certificates/groups.json": "c8d9d94eb3323617d4bbdce6256ac26d35b43002714190fd824772804eb07209",
+    "certificates/maximal-sites.txt": "82380290a01ed7c255da9dee64017b74fe46c8145ee07e2895a5ee61712c11cc"
+  },
+  "python": "3.13.5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "elapsed_seconds": 7.693
+}

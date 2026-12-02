@@ -49,11 +49,13 @@ theorem small_logTilt_chord {k : ℕ} {x R D : ℝ}
 
 /-- For each enclosed positive nonprincipal pole, the normalized Fourier
 residue is bounded by the principal-to-pole chord and radial decay. -/
-theorem small_enclosed_ratio
-    {n k : ℕ} (hn : 10000 ≤ n) (hk : 8 ≤ k) (hk' : k ≤ 99)
+theorem small_enclosed_ratio_of_central
+    {n k : ℕ} (hk : 8 ≤ k)
     {x R : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ R)
     (hcap : R^2 ≤ ‖coherentPole x 0‖^2*(1+2/(k:ℝ)))
     (hmid : 1 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
+    (hcentral : (x ≤ 40 ∨ x ≤ 2*((k-1:ℕ):ℝ)) →
+      12/5 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
     {j : ℕ} (hj : 1 ≤ j) (henc : ‖coherentPole x (j:ℤ)‖ ≤ R) :
     let L := wideLogNumerator k x
     (‖coherentPole x 0‖/‖coherentPole x (j:ℤ)‖)^n *
@@ -103,9 +105,10 @@ theorem small_enclosed_ratio
       simpa only [mul_comm] using mul_le_mul_of_nonneg_left he (sq_nonneg r)))
   obtain ⟨t,D,htD,ht,hbnd⟩ : ∃ t D : ℝ, ((t=12/5 ∧ D=9/4) ∨ (t=1 ∧ D=1/10)) ∧
       t ≤ (n:ℝ)*(π/r)^2 ∧ π*(31/10)*(∑' i : ℕ, poissonTerm (k-1) (x*(i+1:ℕ))) < D := by
-    by_cases h200 : x ≤ 200
-    · exact ⟨12/5,9/4,Or.inl ⟨rfl,rfl⟩,small_height_middle hn hx h200 hr hsqR,small_mid_vertical_budget hk hheight⟩
-    · exact ⟨1,1/10,Or.inr ⟨rfl,rfl⟩,hmid,small_far_vertical_budget hk' (le_of_not_ge h200)⟩
+    by_cases hc : x ≤ 40 ∨ x ≤ 2*((k-1:ℕ):ℝ)
+    · exact ⟨12/5,9/4,Or.inl ⟨rfl,rfl⟩,hcentral hc,small_mid_vertical_budget hk hheight⟩
+    · push_neg at hc
+      exact ⟨1,1/10,Or.inr ⟨rfl,rfl⟩,hmid,small_far_vertical_budget_of_height hc.1.le hc.2.le⟩
   have hrad := small_enclosed_radius_decay hr hW (show 1 ≤ p by linarith) hZ hlim ht
   have hj' : (0:ℤ) < (j:ℤ) := by omega
   have hc := small_logTilt_chord (by linarith only [hheight] : 0 < x) hbnd hpower hj' (hrW.trans henc) henc
@@ -125,11 +128,13 @@ theorem small_enclosed_ratio
 
 /-- Weighted and unweighted budgets for the positive half of the enclosed
 nonprincipal residues. Paired conjugate residues have the same ratio. -/
-theorem small_enclosed_budgets
-    {n k : ℕ} (hn : 10000 ≤ n) (hk : 8 ≤ k) (hk' : k ≤ 99)
+theorem small_enclosed_budgets_of_central
+    {n k : ℕ} (hk : 8 ≤ k)
     {x R : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ R)
     (hcap : R^2 ≤ ‖coherentPole x 0‖^2*(1+2/(k:ℝ)))
     (hmid : 1 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
+    (hcentral : (x ≤ 40 ∨ x ≤ 2*((k-1:ℕ):ℝ)) →
+      12/5 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
     (s : Finset ℕ) (henc : ∀ i ∈ s, ‖coherentPole x ((i+1:ℕ):ℤ)‖ ≤ R) :
     let L := wideLogNumerator k x
     let f (i : ℕ) := (‖coherentPole x 0‖/‖coherentPole x ((i+1:ℕ):ℤ)‖)^n *
@@ -140,7 +145,7 @@ theorem small_enclosed_budgets
   have hw : (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ 1/5 := by
     apply small_weighted_residue_sum
     intro i hi
-    exact small_enclosed_ratio hn hk hk' hx hR hcap hmid (Nat.succ_pos i) (henc i hi)
+    exact small_enclosed_ratio_of_central hk hx hR hcap hmid hcentral (Nat.succ_pos i) (henc i hi)
   refine ⟨hw, ?_⟩
   have h : (∑ i ∈ s, 3*f i) ≤ ∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i := by
     apply sum_le_sum
@@ -152,6 +157,65 @@ theorem small_enclosed_budgets
   linarith only [h,hw]
 
 /-- Literal original tilt in the normalized Fourier residues. -/
+theorem original_small_cutoff_enclosed_budgets_of_central
+    {n k : ℕ} (hk : 8 ≤ k)
+    {x R : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ R)
+    (hcap : R^2 ≤ ‖coherentPole x 0‖^2*(1+2/(k:ℝ)))
+    (hmid : 1 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
+    (hcentral : (x ≤ 40 ∨ x ≤ 2*((k-1:ℕ):ℝ)) →
+      12/5 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
+    (s : Finset ℕ) (henc : ∀ i ∈ s, ‖coherentPole x ((i+1:ℕ):ℤ)‖ ≤ R) :
+    let T := coherentTilt k (-exp (-x))
+    let f (i : ℕ) := (‖coherentPole x 0‖/‖coherentPole x ((i+1:ℕ):ℤ)‖)^n *
+      ‖seriesValue T (coherentPole x ((i+1:ℕ):ℤ))/seriesValue T (coherentPole x 0)‖
+    (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ 1/5 ∧ (∑ i ∈ s, f i) ≤ 1/15 := by
+  intro T f
+  have he (w : ℂ) : seriesValue T w = Complex.exp (wideLogNumerator k x w) :=
+    seriesValue_original_coherentTilt (by omega) _ _
+  simp only [f, he]
+  exact small_enclosed_budgets_of_central hk hx hR hcap hmid hcentral s henc
+
+private theorem small_middle_of_legacy_size {n k : ℕ} (hn : 10000 ≤ n) (hk' : k ≤ 99)
+    {x : ℝ} (hx : 0 ≤ x) : (x ≤ 40 ∨ x ≤ 2*((k-1:ℕ):ℝ)) →
+      12/5 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2 := by
+  intro h
+  have hx200 : x ≤ 200 := by
+    rcases h with ht | ht
+    · linarith only [ht]
+    · have hmax : ((k-1:ℕ):ℝ) ≤ 99 := by exact_mod_cast (Nat.sub_le k 1 |>.trans hk')
+      linarith only [ht,hmax]
+  have hr : 0 < ‖coherentPole x 0‖ := by
+    have H := norm_nonneg (coherentPole x 0)
+    have hsq : ‖coherentPole x 0‖^2 = x^2+π^2 := by simp [odd_pole_norm_square]
+    nlinarith [sq_nonneg x,sq_pos_of_pos pi_pos]
+  exact small_height_middle hn hx hx200 hr (by simp [odd_pole_norm_square])
+
+theorem small_enclosed_ratio
+    {n k : ℕ} (hn : 10000 ≤ n) (hk : 8 ≤ k) (hk' : k ≤ 99)
+    {x R : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ R)
+    (hcap : R^2 ≤ ‖coherentPole x 0‖^2*(1+2/(k:ℝ)))
+    (hmid : 1 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
+    {j : ℕ} (hj : 1 ≤ j) (henc : ‖coherentPole x (j:ℤ)‖ ≤ R) :
+    let L := wideLogNumerator k x
+    (‖coherentPole x 0‖/‖coherentPole x (j:ℤ)‖)^n *
+      ‖Complex.exp (L (coherentPole x (j:ℤ))) /
+        Complex.exp (L (coherentPole x 0))‖ ≤
+          exp (-3*(j:ℝ)) := by
+  exact small_enclosed_ratio_of_central hk hx hR hcap hmid (small_middle_of_legacy_size hn hk' hx) hj henc
+
+theorem small_enclosed_budgets
+    {n k : ℕ} (hn : 10000 ≤ n) (hk : 8 ≤ k) (hk' : k ≤ 99)
+    {x R : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ R)
+    (hcap : R^2 ≤ ‖coherentPole x 0‖^2*(1+2/(k:ℝ)))
+    (hmid : 1 ≤ (n:ℝ)*(π/‖coherentPole x 0‖)^2)
+    (s : Finset ℕ) (henc : ∀ i ∈ s, ‖coherentPole x ((i+1:ℕ):ℤ)‖ ≤ R) :
+    let L := wideLogNumerator k x
+    let f (i : ℕ) := (‖coherentPole x 0‖/‖coherentPole x ((i+1:ℕ):ℤ)‖)^n *
+      ‖Complex.exp (L (coherentPole x ((i+1:ℕ):ℤ))) /
+        Complex.exp (L (coherentPole x 0))‖
+    (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ 1/5 ∧ (∑ i ∈ s, f i) ≤ 1/15 := by
+  exact small_enclosed_budgets_of_central hk hx hR hcap hmid (small_middle_of_legacy_size hn hk' hx) s henc
+
 theorem original_small_cutoff_enclosed_budgets
     {n k : ℕ} (hn : 10000 ≤ n) (hk : 8 ≤ k) (hk' : k ≤ 99)
     {x R : ℝ} (hx : 0 ≤ x) (hR : 0 ≤ R)
@@ -162,13 +226,10 @@ theorem original_small_cutoff_enclosed_budgets
     let f (i : ℕ) := (‖coherentPole x 0‖/‖coherentPole x ((i+1:ℕ):ℤ)‖)^n *
       ‖seriesValue T (coherentPole x ((i+1:ℕ):ℤ))/seriesValue T (coherentPole x 0)‖
     (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ 1/5 ∧ (∑ i ∈ s, f i) ≤ 1/15 := by
-  intro T f
-  have he (w : ℂ) : seriesValue T w = Complex.exp (wideLogNumerator k x w) :=
-    seriesValue_original_coherentTilt (by omega) _ _
-  simp only [f, he]
-  exact small_enclosed_budgets hn hk hk' hx hR hcap hmid s henc
+  exact original_small_cutoff_enclosed_budgets_of_central hk hx hR hcap hmid (small_middle_of_legacy_size hn hk' hx) s henc
 
 #print axioms original_small_cutoff_enclosed_budgets
+#print axioms original_small_cutoff_enclosed_budgets_of_central
 #print axioms small_logTilt_chord
 #print axioms small_enclosed_ratio
 #print axioms small_enclosed_budgets

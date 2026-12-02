@@ -5,3 +5,5 @@ Let $E_{n,k}(t)$ count permutations of $n$ with all cycle lengths at least $k$, 
 [Written Fourier-contour proof](../../fourier-circle/README.md) · [Lean theorem](RepositoryWideInterlacing.lean) · [Verification record](verification.md)
 
 The [conditional transfer](RepositoryWideRootTransfer.lean) has passed compilation and kernel replay on the research pin. It takes the centered old-row and successor estimates as an explicit premise. The final theorem instantiates that premise using [the centered-row estimates at every cutoff at least eight](../fourier-all-wide-centered/RepositoryAllWideCenteredRows.lean). The unconditional combination compiled and replayed on Lean 4.33.1 with only the standard axioms.
+
+The [fractional middle join from size 1,000](medium-wide-middle.md) also combines supplied exterior witnesses with an original centered-row estimate.
