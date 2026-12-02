@@ -12,13 +12,23 @@ namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances LongCycles Real Set
 open LongCycleBounds LongCycleFinite
 
-/-- Centered rows and ordered exterior roots join at a sample with the
-specified phase and radius margins. -/
-theorem original_wide_interlacing_of_centered_before_sample
-    {n k : ℕ} {b : ℝ} (hk : 8 ≤ k) (hkn : k ≤ n) (hb : 0 ≤ b)
-    (hm : b^2+π^2 ≤ (n:ℝ)*π^2)
+/-- A sufficient height at the fractional sample bounds the starting
+phase independently of how the contour errors were obtained. -/
+theorem medium_wide_start_phase {n k : ℕ} (hn : 1000 ≤ n) (hk : 7 ≤ k)
+    (hs : 10*sqrt (k:ℝ) ≤ uniformJoinLog n) :
+    principalPhaseX n k (uniformJoinLog n) < ((uniformJoinRank n:ℝ)+1)*π := by
+  have hpole : poleAngle (uniformJoinLog n) = uniformJoinAngle n := by
+    rw [poleAngle,medium_arctan_uniform_join hn]
+    ring
+  rw [principalPhaseX,hpole]
+  exact medium_uniform_join_phase_from_imag hn (principalLogTilt_im_bound hk hs)
+
+/-- Principal phase signs at a specified sample join to the ordered
+original exterior witnesses. -/
+theorem original_wide_interlacing_of_signs_before_sample {n k : ℕ} {b : ℝ}
+    (hk : 8 ≤ k) (hkn : k ≤ n) (hb : 0 ≤ b) (hm : b^2+π^2 ≤ (n:ℝ)*π^2)
+    (hcentered : WideCenteredSigns n k)
     (hjoin : principalPhaseX n k b < ((uniformJoinRank n:ℝ)+1)*π)
-    (hcentered : WideCenteredRows n k)
     (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
       0 < f i ∧ f i < exp (-b) ∧
       (enumerator n k).eval (-f i) = 0 ∧
@@ -45,7 +55,7 @@ theorem original_wide_interlacing_of_centered_before_sample
         0<(-1:ℝ)^(j+1)*(enumerator (n+1) k).eval (-exp (-x)) := by
     have hm' : v^2+π^2≤(n:ℝ)*π^2 := by
       linarith only [pow_le_pow_left₀ (hu.trans huv.le) hv 2,hm]
-    obtain ⟨⟨x,hx,h0⟩,hsign⟩ := original_wide_phase_cell_of_centered hk₇ hkn hcentered hu huv hm' hφu hφv
+    obtain ⟨⟨x,hx,h0⟩,hsign⟩ := original_wide_phase_cell_of_signs hk₇ hkn hcentered hu huv hm' hφu hφv
     exact ⟨x,hx,h0,hsign x hx h0⟩
   obtain ⟨z,hz,hmid⟩ := ordered_middle_level_roots ((enumerator n k).eval) ((enumerator (n+1) k).eval)
     (principalPhaseX n k) hb (H+1) (n/2) hcont (original_middle_phase_strictAnti hk₇ hkn b hm)
@@ -61,6 +71,38 @@ theorem original_wide_interlacing_of_centered_before_sample
         by simpa only [neg_neg] using hs⟩)
   exact original_interlacing_of_literal_half_roots hk₂ hkn u hu hroots
 
+/-- Centered rows and ordered exterior roots join at a sample with the
+specified phase and radius margins. -/
+theorem original_wide_interlacing_of_centered_before_sample
+    {n k : ℕ} {b : ℝ} (hk : 8 ≤ k) (hkn : k ≤ n) (hb : 0 ≤ b)
+    (hm : b^2+π^2 ≤ (n:ℝ)*π^2)
+    (hjoin : principalPhaseX n k b < ((uniformJoinRank n:ℝ)+1)*π)
+    (hcentered : WideCenteredRows n k)
+    (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
+      0 < f i ∧ f i < exp (-b) ∧
+      (enumerator n k).eval (-f i) = 0 ∧
+      0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
+    StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
+    WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) :=
+  original_wide_interlacing_of_signs_before_sample hk hkn hb hm
+    (wideCenteredSigns_of_centered hcentered) hjoin exterior
+
+/-- Principal phase signs above a verified fractional seam join to the
+ordered original exterior witnesses. -/
+theorem original_wide_interlacing_of_signs_and_exterior {n k : ℕ} (hn : 1000 ≤ n)
+    (hk : 8 ≤ k) (hkn : k ≤ n) (hcentered : WideCenteredSigns n k)
+    (hjoin : principalPhaseX n k (uniformJoinLog n) < ((uniformJoinRank n:ℝ)+1)*π)
+    (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
+      0 < f i ∧ f i < exp (-uniformJoinLog n) ∧
+      (enumerator n k).eval (-f i) = 0 ∧
+      0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
+    StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
+    WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
+  have hb : 0 ≤ uniformJoinLog n :=
+    (by positivity : 0 ≤ 2*sqrt (n:ℝ)).trans (medium_uniform_join_geometry hn).2.2.2.1.le
+  exact original_wide_interlacing_of_signs_before_sample hk hkn hb
+    (medium_uniform_join_radius_sq hn).le hcentered hjoin exterior
+
 /-- Centered-row estimates supply the middle list above the fractional seam.
 An ordered exterior list below that seam then yields original interlacing. -/
 theorem original_wide_interlacing_of_centered_and_exterior_of_aspect20 {n k : ℕ} (hn : 1000 ≤ n)
@@ -71,21 +113,11 @@ theorem original_wide_interlacing_of_centered_and_exterior_of_aspect20 {n k : �
       0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
-  let H := uniformJoinRank n
-  let b := uniformJoinLog n
-  have hk₇ : 7 ≤ k := by omega
-  have hb : 0≤b := (by positivity : 0 ≤ 2*sqrt (n:ℝ)).trans (medium_uniform_join_geometry hn).2.2.2.1.le
-  have hm := (medium_uniform_join_radius_sq hn).le
-  have hjoin : principalPhaseX n k b < ((H:ℝ)+1)*π := by
-    have ht := medium_uniform_join_height_of_aspect20 hn hratio
-    have hpole : poleAngle b = uniformJoinAngle n := by
-      rw [poleAngle,show b = uniformJoinLog n from rfl,medium_arctan_uniform_join hn]
-      ring
-    have him := principalLogTilt_im_bound hk₇ ht.le
-    rw [principalPhaseX,hpole]
-    exact medium_uniform_join_phase_from_imag hn him
-  exact original_wide_interlacing_of_centered_before_sample hk (by omega) hb hm hjoin
-    hcentered exterior
+  exact original_wide_interlacing_of_signs_and_exterior hn hk (by omega)
+    (wideCenteredSigns_of_centered hcentered)
+    (medium_wide_start_phase hn (by omega) (medium_uniform_join_height_of_aspect20 hn hratio).le)
+    exterior
+
 
 theorem original_wide_interlacing_of_centered_and_exterior {n k : ℕ} (hn : 1000 ≤ n)
     (hk : 8 ≤ k) (hratio : 25*k ≤ n) (hcentered : WideCenteredRows n k)
@@ -116,6 +148,10 @@ theorem original_medium_wide_interlacing_of_exterior {n k : ℕ} (hk : 100 ≤ k
 #check @original_wide_interlacing_of_centered_and_exterior_of_aspect20
 #check @original_wide_interlacing_of_centered_and_exterior
 #check @original_medium_wide_interlacing_of_exterior
+#print axioms medium_wide_start_phase
+#print axioms original_wide_interlacing_of_signs_before_sample
+#print axioms original_wide_interlacing_of_centered_before_sample
+#print axioms original_wide_interlacing_of_signs_and_exterior
 #print axioms original_wide_interlacing_of_centered_and_exterior_of_aspect20
 #print axioms original_wide_interlacing_of_centered_and_exterior
 #print axioms original_medium_wide_interlacing_of_exterior

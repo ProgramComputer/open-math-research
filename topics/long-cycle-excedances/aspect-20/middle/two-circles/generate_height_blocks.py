@@ -18,7 +18,7 @@ def state_literal(state, keep_poisson):
     return f"⟨{natural_list(lattice)}, {tail_power}, [{poisson}]⟩"
 
 
-def write_height_blocks(output, index, block_size, links):
+def write_height_blocks(output, index, block_size, links, scalar_prefix="RationalAmplitude"):
     first_height, last_height = HEIGHT_ENDPOINTS[index : index + 2]
     trace = {}
     _, costs = heights(first_height, last_height, trace)
@@ -81,17 +81,18 @@ def write_height_blocks(output, index, block_size, links):
     (output / f"{module}.lean").write_text("\n".join(source) + "\n")
 
     if links:
-        write_height_link(output, index, costs[1], block_starts, first_height, last_height)
+        write_height_link(output, index, costs[1], block_starts, first_height, last_height, scalar_prefix)
 
 
-def write_height_link(output, index, coefficient_one, block_starts, first, last):
-    module = f"RationalAmplitudeHeight{index:03}"
-    scalar = f"Height{index:03}"
-    trace = f"{scalar}Trace"
+def write_height_link(output, index, coefficient_one, block_starts, first, last, scalar_prefix):
+    scalar = f"Height{index:03}" if scalar_prefix == "RationalAmplitude" else f"{scalar_prefix}Height{index:03}"
+    module = f"{scalar_prefix}Height{index:03}"
+    trace_module = f"RationalAmplitudeHeight{index:03}Trace"
+    trace = f"Height{index:03}Trace"
     chunks = ", ".join(f"{trace}.costs{j}" for j in block_starts)
     source = [
         f"import {module}",
-        f"import {module}Trace",
+        f"import {trace_module}",
         "set_option maxRecDepth 50000",
         "set_option maxHeartbeats 0",
         f"namespace {NAMESPACE}.{scalar}Link",

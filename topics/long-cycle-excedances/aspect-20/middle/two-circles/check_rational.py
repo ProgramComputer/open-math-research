@@ -124,11 +124,11 @@ def heights(a, b, trace=None):
         trace["states"][DEGREE + 1] = (values, power, poisson)
     return Fraction(r, S), costs
 
-def groups():
+def groups(first=8, last=499, divisor=12):
     result=[]
-    k=8
-    while k<=499:
-        stop=min(499, k+max(0, k//12-1))
+    k=first
+    while k<=last:
+        stop=min(last, k+max(0, k//divisor-1))
         factors=[]
         t=S
         for _ in range(1, stop):
@@ -149,26 +149,26 @@ def isolated_box(last_height, first_cutoff):
     )**2
 
 
-def prefactor_tick(radius, last_cutoff, isolated):
+def prefactor_tick(radius, last_cutoff, isolated, divisor=1):
     linear = 2 if isolated else Fraction(200, 3)
     prefix = max(4 * radius**2 / PI_LO, linear * last_cutoff * radius / PI_LO)
     if not isolated:
         prefix = max(prefix, 2 * radius**3 / PI_LO**3)
-    tick = bisect_left(LOG_PREFIX, prefix)
+    tick = bisect_left(LOG_PREFIX, prefix / divisor)
     assert tick < len(LOG_PREFIX)
     return tick
 
 
-def test(a, b, group_list):
+def test(a, b, group_list, size_floor=251, aspect=20, prefactor_divisor=1):
     r, c=heights(a, b)
-    low=max(Fraction(251), 1+Fraction(a*a, 4)/PI_HI**2)
+    low=max(Fraction(size_floor), 1+Fraction(a*a, 4)/PI_HI**2)
     outcomes=[]
     for k, z, factors in group_list:
         isolated = isolated_box(b, k)
         gain=Fraction(3) if isolated else Fraction(14, 5)
-        tick = prefactor_tick(r, z, isolated)
+        tick = prefactor_tick(r, z, isolated, prefactor_divisor)
         amplitude=Fraction(sum(x*y for x, y in zip(c[1:z], factors)), S*S)
-        penalty=max(low*lower_log(gain, z), 20*k*lower_log(gain, k))
+        penalty=max(low*lower_log(gain, z), aspect*k*lower_log(gain, k))
         logerr=Fraction(tick, 8)+amplitude-penalty
         outcomes.append((logerr, k, z, isolated))
     return outcomes

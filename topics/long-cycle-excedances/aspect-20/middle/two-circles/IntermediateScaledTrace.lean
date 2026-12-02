@@ -7,9 +7,9 @@ open Real
 
 /-- A coefficient bound and a pole-gap budget for a common circle imply a
 pointwise bound with the principal amplitude canceled exactly. -/
-theorem intermediate_scaled_logistic_trace {n : ℕ} {s r R δ M B : ℝ}
+theorem intermediate_scaled_logistic_trace_of_budget {n : ℕ} {s r R δ M B : ℝ}
     (hr : 0 < r) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
-    (hbudget : (2*r/((π/r)*δ))*exp M*(r/R)^n ≤ B)
+    (hbudget : (r/((π/r)*δ))*exp M*(r/R)^n ≤ B)
     (G : ℂ → ℂ) (w p : ℂ) (hG : ‖G w-G p‖ ≤ M)
     (gap : ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) :
     (r/(2*‖Complex.exp (G p)‖)*(r/R)^n) *
@@ -23,12 +23,21 @@ theorem intermediate_scaled_logistic_trace {n : ℕ} {s r R δ M B : ℝ}
       ((2/δ)*exp M*‖Complex.exp (G p)‖) :=
         mul_le_mul_of_nonneg_left h1 (by positivity)
     _ = (r/δ)*exp M*(r/R)^n := by field_simp
-    _ ≤ (2*r/δ)*exp M*(r/R)^n := by
-      have h2 : r/δ ≤ 2*r/δ := div_le_div_of_nonneg_right (by linarith only [hr]) hδ.le
-      exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h2 (exp_pos _).le)
-        (by positivity)
-    _ = (π/r)*((2*r/((π/r)*δ))*exp M*(r/R)^n) := by field_simp
+    _ = (π/r)*((r/((π/r)*δ))*exp M*(r/R)^n) := by field_simp
     _ ≤ (π/r)*B := mul_le_mul_of_nonneg_left hbudget hS.le
+
+theorem intermediate_scaled_logistic_trace {n : ℕ} {s r R δ M B : ℝ}
+    (hr : 0 < r) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hbudget : (2*r/((π/r)*δ))*exp M*(r/R)^n ≤ B)
+    (G : ℂ → ℂ) (w p : ℂ) (hG : ‖G w-G p‖ ≤ M)
+    (gap : ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) :
+    (r/(2*‖Complex.exp (G p)‖)*(r/R)^n) *
+        ‖Complex.exp (G w)/(1+Complex.exp (w-s))‖ ≤ (π/r)*B := by
+  apply intermediate_scaled_logistic_trace_of_budget hr hR hδ hδ1 _ G w p hG gap
+  apply le_trans _ hbudget
+  have hc : r/((π/r)*δ) ≤ 2*r/((π/r)*δ) :=
+    div_le_div_of_nonneg_right (by linarith only [hr]) (by positivity)
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc (exp_pos _).le) (by positivity)
 
 /-- The written rational cutoff for the circle budget is stronger than the
 hundredth required by the adjacent Fourier boundary pair. -/
@@ -40,6 +49,7 @@ theorem intermediate_exp_neg_five_lt : Real.exp (-5) < (1/100:ℝ) := by
   rw [Real.exp_neg, ← one_div]
   exact one_div_lt_one_div_of_lt (by norm_num) h5
 
+#print axioms intermediate_scaled_logistic_trace_of_budget
 #print axioms intermediate_scaled_logistic_trace
 #print axioms intermediate_exp_neg_five_lt
 end OpenMathResearch.LongCycleExcedances
