@@ -330,7 +330,7 @@ theorem HeightInputs.advance_sound (inputs : HeightInputs) (data : HeightRealDat
       (inputs.advance degree state).2.Bounds data (degree+1) := by
   have hj : 2 ≤ degree := h.degree_ge
   let poisson := nextPoisson inputs.radius degree 1 state.poisson
-  have hlen : poisson.length = state.poisson.length := nextPoisson_length .. 
+  have hlen : poisson.length = state.poisson.length := nextPoisson_length ..
   have hP : PoissonUpper data.radius data.exponential degree 1 poisson := by
     have ht := nextPoisson_upper hr₀ hr (show 1 ≤ degree-1 by omega) h.poisson
     rw [show degree-1+1=degree by omega] at ht
@@ -538,6 +538,52 @@ theorem tailFactor_upper {q : ℝ} {y : ℕ} (hy : y < scale) (hq : q ≤ fixedV
       field_simp [hs.ne',ne_of_gt (sub_pos.mpr hy')]
     _ ≤ _ := hc
 
+theorem radiusArgument_upper (last : ℕ) :
+    √(((last:ℝ)/2)^2 + (piUpper:ℝ)^2) ≤ fixedValue (sqrtRoundUp (radiusArgument last)) := by
+  have hc : (radiusArgument last:ℝ) = ((last:ℝ)/2)^2+(piUpper:ℝ)^2 := by
+    unfold radiusArgument
+    push_cast
+    ring
+  rw [←hc]
+  apply sqrtRoundUp_upper
+  unfold radiusArgument
+  positivity
+
+theorem ratioArgument_upper (last j : ℕ) :
+    √((((last:ℝ)/2)^2+(piLower:ℝ)^2)/
+      (((last:ℝ)/2)^2+((2*(j:ℝ)+1)*(piLower:ℝ))^2)) ≤
+      fixedValue (sqrtRoundUp (ratioArgument last j)) := by
+  have hc : (ratioArgument last j:ℝ) =
+      (((last:ℝ)/2)^2+(piLower:ℝ)^2)/
+        (((last:ℝ)/2)^2+((2*(j:ℝ)+1)*(piLower:ℝ))^2) := by
+    unfold ratioArgument
+    push_cast
+    congr 1 <;> ring
+  rw [←hc]
+  apply sqrtRoundUp_upper
+  unfold ratioArgument
+  positivity
+
+theorem tailArgument_upper (last : ℕ) :
+    (1+((last:ℝ)/2)^2/(piLower:ℝ)^2)/62 ≤
+      fixedValue (roundUp ((1+(last:Rat)^2/(4*piLower^2))/62)) := by
+  let c : Rat := (1+(last:Rat)^2/(4*piLower^2))/62
+  have hc : (c:ℝ) = (1+((last:ℝ)/2)^2/(piLower:ℝ)^2)/62 := by
+    unfold c
+    push_cast
+    rw [div_pow]
+    norm_num
+    ring
+  rw [←hc]
+  apply roundUp_upper
+  unfold c
+  positivity
+
+#print axioms radiusArgument_upper
+#print axioms ratioArgument_upper
+#print axioms tailArgument_upper
+#print axioms HeightTrace.coefficients_upper
+#print axioms HeightInputs.initial_rational_facts
 #print axioms halfPower_upper
 #print axioms quarterPower_upper
 #print axioms coefficientOne_upper
