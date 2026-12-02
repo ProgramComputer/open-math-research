@@ -12,8 +12,11 @@ theorem high_angle_ratio_le_one {θ : ℝ} (hS : 0 < sin θ) (q : ℤ) : angular
   rwa [div_eq_mul_inv,norm_mul,principal_angular_unit,one_mul] at h
 
 theorem high_angle_principal_ratio_one (θ : ℝ) (q : ℤ) (hq : q = 0 ∨ q = -1) : angularPoleRatio θ q = 1 := by
-  have h := angular_pole_ratio_squared θ q
-  rcases hq with rfl | rfl <;> norm_num at h <;> nlinarith [show 0 ≤ angularPoleRatio θ _ from norm_nonneg _]
+  have hpos : 0 ≤ angularPoleRatio θ q := norm_nonneg _
+  have hp : (2*(q:ℝ)+1)^2 = 1 := by rcases hq with rfl | rfl <;> norm_num
+  have hs := angular_pole_ratio_squared θ q
+  rw [hp,sub_self,zero_mul,add_zero,inv_one] at hs
+  nlinarith only [hs,hpos]
 
 def highAnglePrincipalPoles : Finset ℤ := {0,-1}
 
@@ -72,6 +75,7 @@ theorem high_angle_power_sum {k : ℕ} (hk : 13 ≤ k) {θ : ℝ} (hS : (5:ℝ)/
 
 private theorem odd_gap_ge_two {q a : ℤ} (hq : q ≠ a) : 2 ≤ |primitiveOddNumber q-primitiveOddNumber a| := by
   have h : (1:ℝ) ≤ |((q-a:ℤ):ℝ)| := by
+    have hp : 0 < |q-a| := abs_pos.mpr (sub_ne_zero.mpr hq)
     have h' : 1 ≤ |q-a| := by omega
     exact_mod_cast h'
   have he : primitiveOddNumber q-primitiveOddNumber a = 2*((q-a:ℤ):ℝ) := by
@@ -116,12 +120,12 @@ theorem high_angle_literal_product_caps {k : ℕ} {d : ℕ → ℝ} (hd : Spec k
       have hcard : ((A.erase a ∩ highAnglePrincipalPoles).card:ℝ) ≤ 1 := by exact_mod_cast principal_card_erase A ha
       linarith only [star_bound hk hS A a,hcard]
     exact (high_angle_marked_product_bound hd hk' hS' A a N (by norm_num) hnear hm).trans
-      (by convert high_angle_near_product_cap using 2 <;> norm_num)
+      (by rw [show (23/225:ℝ)*(11/4)=253/900 by norm_num]; exact high_angle_near_product_cap)
   · exact (high_angle_marked_product_bound hd hk' hS' A a N (by norm_num) hfull hm).trans
-      (by convert high_angle_all_product_cap using 2 <;> norm_num)
+      (by rw [show (91/450:ℝ)*(11/4)=1001/1800 by norm_num]; exact high_angle_all_product_cap)
   · exact (high_angle_marked_product_bound hd hk' hS' A a N (by norm_num) hfull
       (tilted_numerator_mass hd (show 2 ≤ k by omega) N).le).trans
-      (by convert high_angle_tilted_product_cap using 2 <;> norm_num)
+      (by rw [show (91/450:ℝ)*16=728/225 by norm_num]; exact high_angle_tilted_product_cap)
 
 #print axioms high_angle_power_sum
 #print axioms high_angle_literal_product_caps

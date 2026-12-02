@@ -14,7 +14,7 @@ if __name__ == "__main__":
             "HighAnglePrimitiveMass", "HighAnglePoleTwelve", "HighAnglePoleLattice",
             "HighAngleScalarCaps", "HighAngleOccupiedMass", "HighAngleStarMass",
             "HighAngleCoefficientMass", "HighAngleLiteralCosts",
-            "HighAngleOriginalDeterminant", "HighAnglePhaseWindow",
+            "HighAngleOriginalDeterminant", "OriginalDeterminantPhaseWindow", "HighAnglePhaseWindow",
         },
         final="RepositoryQuotientAudit.original_high_angle_window",
         extra_dirs=(HERE.parent / "finite-halfaxis",),
