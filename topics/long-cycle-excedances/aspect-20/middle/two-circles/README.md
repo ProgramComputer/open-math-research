@@ -29,7 +29,7 @@ If $|w-p_l|<d$ and $|w|=R$, then $|R-|p_l||<d$ and $R+|p_l|<2R+d$. Their product
 
 ## Boundary estimate
 
-On an old row $1000\le n<10000$ with $8\le k$ and $20k\le n$, assume $n(\pi/r)^2\ge1$. When the first nonprincipal radius exceeds $(1+4/k)r$, use the outer radius $(1+3/k)r$ with pole distance at least $r/k$. Else use the two-candidate choice above. After capping its pole distance at $1/2$, the prefactor in the existing estimate of the circle error divided by $S=\pi/r$ is at most
+On an old row $1000\le n\lt 10000$ with $8\le k$ and $20k\le n$, assume $n(\pi/r)^2\ge1$. When the first nonprincipal radius exceeds $(1+4/k)r$, use the outer radius $(1+3/k)r$ with pole distance at least $r/k$. Else use the two-candidate choice above. After capping its pole distance at $1/2$, the prefactor in the existing estimate of the circle error divided by $S=\pi/r$ is at most
 
 $$
 \max\{4r^2/\pi,(200/3)kr/\pi,2r^3/\pi^3\}.
@@ -55,3 +55,22 @@ python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-anal
 ```
 
 At `6c8b8dd1263b8b40829e3527c3045256099aac89`, Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and mathlib `0df444a360eaa60ab8c11dca51a86af692955474` compiled 19 repository modules. The bundled kernel checker replayed all nine new modules, and 15 endpoint declarations passed their axiom audit. Reconstructing the build inputs independently reproduced all 19 staged digests. The original positive-frequency theorem is `RepositoryQuotientAudit.original_cutoff_frequency_box`. Its axioms are `propext`, `Classical.choice` and `Quot.sound`. The raw report's SHA-256 is `c867418e111faa58439f3c93a41ee53c36e09f3837a8ee13e1de049510f0783a`. [Pinned build](https://github.com/ProgramComputer/open-math-research/actions/runs/46962950135) · [Verification report](https://github.com/ProgramComputer/open-math-research/actions/runs/46962950135/artifacts/15650845318)
+
+## Original consecutive rows
+
+[`original_intermediate_aspect20_interlacing`](OriginalIntermediateTwoCircleInterlacing.lean)
+proves strict interlacing of the original quotient rows and weak interlacing
+of the original rows in Lean 4.33.1 for $1000\le n\lt 10000$, $8\le k$, and $20k\le n$.
+The two-circle scalar and coefficient bounds give $W|f(x)|\le S/100$ for
+the original trace $f$ on one circle. The normalization cancels the original
+numerator at the principal pole. [Pointwise verification](verification-pointwise.md)
+The [boundary and root transfer](../centered/README.md)
+uses that circle for both adjacent sizes. [Full verification record for this range](verification.md)
+
+Rebuild the original analytic dependencies, regenerate all ledger modules,
+and replay the endpoint on the common research pin.
+
+```sh
+python3 -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check-original.py --plan
+python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-original.py /tmp/lean-original-intermediate
+```
