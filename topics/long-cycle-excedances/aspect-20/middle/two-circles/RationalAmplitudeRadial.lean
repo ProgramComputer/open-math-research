@@ -302,11 +302,8 @@ theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
     (hc : k-1 ≤ costs.length) (hf : k-1 ≤ factors.length)
     (hcoeff : ∀ j < k-1, 0 ≤ c (j+1) ∧ c (j+1) ≤ fixedValue (costs[j]?.getD 0)) :
     TwoCircleBudget n k s r (radialAmplitudeCost k c) := by
-  have hbox' : box.acceptsAt 1000 20 1 5 costs factors = true := by
-    simpa only [ScalarBox.acceptsAt,ScalarBox.accepts,ScalarBox.logUpper,
-      ScalarBox.penaltyLowerAt,ScalarBox.penaltyLower,penalty,Nat.cast_one,div_one] using hbox
   simpa only [TwoCircleBudgetAt,TwoCircleBudget,Rat.cast_ofNat,Nat.cast_one,div_one] using
-    ScalarBox.twoCircleBudgetAt hbox' (by decide) hweights c hk hk₁ hk₂
+    ScalarBox.twoCircleBudgetAt (ScalarBox.acceptsAt_of_legacy hbox) (by decide) hweights c hk hk₁ hk₂
       hn haspect hs hs₁ hs₂ hr hrsq hphase hrU hc hf hcoeff
 
 #print axioms ScalarBox.twoCircleBudgetAt

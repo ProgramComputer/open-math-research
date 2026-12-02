@@ -113,6 +113,13 @@ theorem scalarBounds {box : ScalarBox} {costs factors : List ℕ}
   exact sub_le_sub_right
     (add_le_add_right (div_le_div_of_nonneg_right hr (sq_nonneg (scale:ℚ))) _) _
 
+theorem ScalarBox.acceptsAt_of_legacy {box : ScalarBox} {costs factors : List ℕ}
+    (h : box.accepts costs factors = true) :
+    box.acceptsAt 1000 20 1 5 costs factors = true := by
+  simp only [ScalarBox.acceptsAt,ScalarBox.accepts,ScalarBox.penaltyLowerAt,ScalarBox.penaltyLower,
+    ScalarBox.logUpper,penalty,Nat.cast_one,div_one,Bool.and_eq_true,decide_eq_true_eq] at h ⊢
+  exact h
+
 theorem scalarBoundsAt {box : ScalarBox} {sizeFloor aspect prefactorDivisor : Nat}
     {margin : Rat} {costs factors : List Nat}
     (h : box.acceptsAt sizeFloor aspect prefactorDivisor margin costs factors = true) :

@@ -31,7 +31,6 @@ def WideCenteredSigns (n k : ℕ) : Prop :=
     let p := coherentPole s 0
     let r := ‖p‖
     let S := π/r
-    let C := s/r
     let T := seriesValue (coherentTilt k (-exp (-s)))
     let U := ‖T p‖
     let a := T p/(U:ℂ)*((r:ℂ)/p)^(n+1)
@@ -43,7 +42,9 @@ def WideCenteredSigns (n k : ℕ) : Prop :=
         0<(enumerator (n+1) k).eval (-Real.exp (-s))*a.im)
 
 theorem wideCenteredSigns_of_centered {n k : ℕ} (h : WideCenteredRows n k) : WideCenteredSigns n k := by
-  intro s hs hphase
+  intro s hs
+  dsimp only
+  intro hphase
   obtain ⟨hE,_,hSign⟩ := h s hs hphase
   exact ⟨hE.le.trans (by norm_num),fun root => (hSign root).2⟩
 

@@ -25,6 +25,7 @@ theorem original_intermediate_aspect18_boundary {n k : ℕ}
   have budget := Aspect18AllHeights.budget checkedFrequencies hk hK hn ha hs
     (by simpa using hs) (by norm_num; exact hhi) hsphase
   obtain ⟨R,δ,hlt,hcap,hδ,hδhalf,hgap,hbudget⟩ := budget
+  norm_num only [Nat.cast_ofNat,Rat.cast_div,Rat.cast_ofNat] at hbudget
   have hρ := numeratorRadius_pos s
   have hreg (l : ℤ) : ‖fourierRowPole s l‖ ≠ R := by
     intro h
@@ -36,8 +37,7 @@ theorem original_intermediate_aspect18_boundary {n k : ℕ}
   have hradial : (r/((π/r)*δ))*exp cost*(r/R)^n ≤ exp (-(17/8:ℝ)) := by
     have hscale : (2*r/((π/r)*δ))/2 = r/((π/r)*δ) := by ring
     rw [←hscale]
-    exact (show (2*r/((π/r)*δ))/2*exp cost*(r/R)^n < exp (-(17/8:ℝ)) from
-      by exact_mod_cast hbudget).le
+    exact hbudget.le
   have hlt' : ‖fourierRowPole s 0‖ < R := by rwa [original_principal_radius]
   have hcap' : R ≤ (1+3/(k:ℝ))*‖fourierRowPole s 0‖ := by rwa [original_principal_radius]
   refine ⟨R,hlt',hcap',hreg,?_⟩

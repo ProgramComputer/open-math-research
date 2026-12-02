@@ -13,7 +13,7 @@ private theorem two_exp_le_seventh : exp (-2) ≤ 1/7 := by
     refine le_trans ?_ (sum_le_exp_of_nonneg (show (0:ℝ) ≤ 2 by norm_num) 6)
     norm_num [sum_range_succ, Nat.factorial]
   rw [exp_neg]
-  exact one_div_le_one_div_of_le (by norm_num) h
+  simpa only [one_div] using one_div_le_one_div_of_le (by norm_num) h
 
 private theorem geometric_minor_range (m : ℕ) :
     (∑ i ∈ range m, (1/7:ℝ)^(i+1)) + (1/6)*(1/7:ℝ)^m = 1/6 := by

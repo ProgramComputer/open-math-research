@@ -126,11 +126,14 @@ theorem selectedHeightBudget {first last c₁ : ℕ} {costs tracedCosts : List �
     (haccept : boxes.all (fun (box, factors) => box.accepts costs factors) = true) :
     HeightBudget first last := by
   have ha : boxes.all (fun (box, factors) => box.acceptsAt 1000 20 1 5 costs factors) = true := by
-    simpa only [ScalarBox.acceptsAt,ScalarBox.accepts,ScalarBox.penaltyLowerAt,ScalarBox.penaltyLower,
-      ScalarBox.logUpper,penalty,Nat.cast_one,div_one] using haccept
-  simpa only [HeightBudgetAt,HeightBudget,TwoCircleBudgetAt,TwoCircleBudget,Rat.cast_ofNat,
-    Nat.cast_one,div_one] using selectedHeightBudgetAt hfrequencies hgroups (by decide) (by decide)
-      (by decide) hkeys hcount hvalid htrace hmatch hlayout ha
+    apply List.all_eq_true.mpr
+    rintro ⟨box,factors⟩ hmem
+    exact ScalarBox.acceptsAt_of_legacy (List.all_eq_true.mp haccept _ hmem)
+  intro n k s hk hK hn hnk hs hu hv hphase
+  have budget := selectedHeightBudgetAt hfrequencies hgroups (by decide) (by decide)
+    (by decide) hkeys hcount hvalid htrace hmatch hlayout ha hk hK hn hnk hs hu hv hphase
+  simpa only [TwoCircleBudgetAt,TwoCircleBudget,Rat.cast_ofNat,Nat.cast_one,div_one] using budget
+
 
 theorem HeightBudgetAt.join {first middle last minCutoff maxCutoff sizeFloor aspect prefactorDivisor : ℕ}
     {margin : ℚ}
