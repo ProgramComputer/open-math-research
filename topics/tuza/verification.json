@@ -173,7 +173,7 @@
     "book-four-eleven/review-incidence/supports.cpp": "fa0c5024429afb8a34b188b3aa88b4ce9bd37deac4847212721bf157992609a8",
     "book-four-eleven/review-incidence/wedge_closure.cpp": "20dad408a2faa987c0cf0a94810b5d43ae23c16c4254de2e8978741e571edb31",
     "book-four-eleven/verify.py": "da286bb103ba3c9755297911da83b5677bbe7a633ca62d7f3c43ba4b676a1afa",
-    "high-codegree/README.md": "0d32658c20f1658f2b1544b91c03b1ddfe196f14f336473be5ce1d2391d316c4",
+    "high-codegree/README.md": "44f901ccd4751809d50d4f21e1b75c7f5b97285a0771dededda0a40f7c5f57c1",
     "high-codegree/dense-block/README.md": "3f2ed83ae0336c7ba6639e9079b5876cc7aa5ede17c97c388f3203a84120e9a5",
     "high-codegree/dense-block/certificates.json": "4bc219b0d6d1ed5f409c3ff4086db63bc6bedb53010471aa24113a938658afb8",
     "high-codegree/dense-block/review/README.md": "c1aef52154790bd8e2103c5f9bc6f2598433e2f4fdc7f823d55d48344002e57a",
@@ -195,7 +195,28 @@
     "high-codegree/subquartic-twins/scan.cpp": "3c59023efb580e9521fe9ea5628eff791e38bf9dcba0e92d4d5a8935f2651087",
     "high-codegree/subquartic-twins/sha256.json": "17172d1d4d143dcb17091f92de36636c469f4387cbb0cfd8e293d4d976c210c6",
     "high-codegree/subquartic-twins/verification.json": "26a3e4237ff866b9dc2f2ba11e96df5a7665b4c073c29a553a01952a3ced663d",
-    "high-codegree/subquartic-twins/verify.py": "14683cca3051c4395550dbe4052847347e6f6c1f7c7eda8c5e067ac36ffeb797"
+    "high-codegree/subquartic-twins/verify.py": "14683cca3051c4395550dbe4052847347e6f6c1f7c7eda8c5e067ac36ffeb797",
+    "high-codegree/one-missing-page/results.json": "46ebf86ea4f2e888d61d75c34484e76c384025c4a2898d42febd8b620366f835",
+    "high-codegree/one-missing-page/templates.json": "3fed950cbfdc58b119d472acdcf1073e2801dddbb137ee2c58e9f25ccc4ad443",
+    "high-codegree/one-missing-page/README.md": "bda8ffa633a7d43604149b60c6b9590eab270ec8038555286447c62a1c98c64f",
+    "high-codegree/one-missing-page/site-profiles.cpp": "af5f13eb416119a18bca21e2e359b1f6f32d3511e7779ca522c74faeedacead3",
+    "high-codegree/one-missing-page/verify.py": "3368af3b97eadb9eab99ce0cdb986bcc52a51db91460900ecede6ad6499af64a",
+    "high-codegree/one-missing-page/review-ordinary/positive-witnesses.json": "02aaa00684dd9c0b1870896bbbb36bbd17a60f378ffc6d5a80e08c0619c6a802",
+    "high-codegree/one-missing-page/review-ordinary/check.py": "d2a932cb00abcbb8df0170c77edc45ba417503aebe7d2680fe2aeeacf126693e",
+    "high-codegree/one-missing-page/review-ordinary/reconstruct-singletons.cpp": "2e96bdb881e1cfaa027e7a2ace7418db2ee563af85c855d6d2ae078473e2b4c2",
+    "high-codegree/one-missing-page/review-ordinary/README.md": "f6845f93d6568cc457531654fe92c6a7c1ade5d42da56b491798857318747c17",
+    "high-codegree/one-missing-page/review-ordinary/retained-links.g6": "77070439522c70f83a246cc390f8f32ea3075ba49212f1fde6553010a0738681",
+    "high-codegree/one-missing-page/review-ordinary/recorded-run.json": "1cf25cecf88490e8505813377752b82e2dbe1343d1a26e0b48963f9b1922eb24",
+    "high-codegree/one-missing-page/review-ordinary/retained-types.json": "728cae654d176105aa71423f68e67b53f786882105fbbeb0feeae5ed48dd48c2",
+    "high-codegree/one-missing-page/review-ordinary/type-identifiers.json": "0a2bb1347f9fe5a2e85c0330c0007904b63a44cc9a0071319889aef47aafaf9a",
+    "high-codegree/one-missing-page/review-transfer/profiles.cpp": "910bba11f85f1394e0eb37cec4f131a0e644787c5445aac5ea83af62584d1802",
+    "high-codegree/one-missing-page/review-transfer/results.json": "390467d17742b7cbdb51f186eef18c8e8345c2a6abfdfe59a5b1749df9a38f5e",
+    "high-codegree/one-missing-page/review-transfer/check_pairs.cpp": "bdba019d97da879364d02d100d77156ee942b421bda580ea9048e86abed4b055",
+    "high-codegree/one-missing-page/review-transfer/composed-witnesses.json": "fad12528ea9fb2884a866735480363d6cd0c0e68801c4f6338dc2226f671c7d4",
+    "high-codegree/one-missing-page/review-transfer/templates.json": "3fed950cbfdc58b119d472acdcf1073e2801dddbb137ee2c58e9f25ccc4ad443",
+    "high-codegree/one-missing-page/review-transfer/README.md": "54f273eade915d39515e90166678cb5a92da1d5c59bb5e66d078c37e0fd205dc",
+    "high-codegree/one-missing-page/review-transfer/verify.py": "43f4203ccc7348f74084636cdea54cce2fddc5e4e6e2ea2c74e9df8bf285af24",
+    "high-codegree/one-missing-page/review-transfer/ordinary-sites.json": "2b9d8831018e3334659c143b4be59b972b72ef02b59d1ce27fec60aea6eb48aa"
   },
   "next_approach_test": {
     "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
@@ -344,6 +365,17 @@
     "dense_block_independent_review": "high-codegree/dense-block/review/README.md",
     "full_original_conjecture": false,
     "formal_verification": "None",
-    "review": "Separate non-blind agent-assisted reviews of all three local theorems. The six-clique construction has a direct paper argument."
+    "review": "Separate non-blind agent-assisted reviews of all three local theorems. The six-clique construction has a direct paper argument.",
+    "one_missing_page": {
+      "theorem": "high-codegree/one-missing-page/README.md",
+      "producer": "high-codegree/one-missing-page/results.json",
+      "ordinary_review": "high-codegree/one-missing-page/review-ordinary/README.md",
+      "transfer_review": "high-codegree/one-missing-page/review-transfer/README.md",
+      "review_join": "The 122 triples of exterior mask, rooted graph6 encoding and link order agree exactly between the independent single-center output and transfer input.",
+      "templates": 6,
+      "checked_ordered_identifications": 23808384,
+      "independent_unordered_identifications": 11916144,
+      "formal_verification": "None"
+    }
   }
 }

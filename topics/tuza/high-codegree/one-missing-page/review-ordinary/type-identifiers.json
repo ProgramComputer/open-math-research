@@ -1,0 +1,1832 @@
+[
+  {
+    "type": 15,
+    "graph6": "I~}AHGSB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 44,
+    "graph6": "I~}A@CSB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 45,
+    "graph6": "I~}AHCSB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 47,
+    "graph6": "I~}AHKSB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 106,
+    "graph6": "I~}A@KQB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 107,
+    "graph6": "I~}AHKQB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 110,
+    "graph6": "I~}A@KUB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 111,
+    "graph6": "I~}AHKUB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 238,
+    "graph6": "I~}A@KUB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 239,
+    "graph6": "I~}AHKUB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 286,
+    "graph6": "J~}A@GSB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 316,
+    "graph6": "J~}A@CSB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 317,
+    "graph6": "J~}AHCSB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 318,
+    "graph6": "J~}A@KSB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 378,
+    "graph6": "J~}A@KQB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 379,
+    "graph6": "J~}AHKQB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 382,
+    "graph6": "J~}A@KUB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 510,
+    "graph6": "J~}A@KUB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 616,
+    "graph6": "I~}A@CRB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 617,
+    "graph6": "I~}AHCRB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 619,
+    "graph6": "I~}AHKRB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 623,
+    "graph6": "I~}AHKVB?",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 655,
+    "graph6": "I~}AHGTB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 684,
+    "graph6": "I~}A@CTB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 685,
+    "graph6": "I~}AHCTB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 687,
+    "graph6": "I~}AHKTB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 750,
+    "graph6": "I~}A@KVB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 751,
+    "graph6": "I~}AHKVB_",
+    "order": 10,
+    "outcome": "removed"
+  },
+  {
+    "type": 792,
+    "graph6": "J~}A@?PB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 793,
+    "graph6": "J~}AH?PB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 794,
+    "graph6": "J~}A@GPB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 795,
+    "graph6": "J~}AHGPB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 798,
+    "graph6": "J~}A@GTB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 824,
+    "graph6": "J~}A@CPB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 825,
+    "graph6": "J~}AHCPB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 826,
+    "graph6": "J~}A@KPB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 827,
+    "graph6": "J~}AHKPB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 828,
+    "graph6": "J~}A@CTB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 829,
+    "graph6": "J~}AHCTB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 830,
+    "graph6": "J~}A@KTB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 888,
+    "graph6": "J~}A@CRB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 889,
+    "graph6": "J~}AHCRB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 890,
+    "graph6": "J~}A@KRB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 891,
+    "graph6": "J~}AHKRB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 894,
+    "graph6": "J~}A@KVB?K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 920,
+    "graph6": "J~}A@?PB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 921,
+    "graph6": "J~}AH?PB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 922,
+    "graph6": "J~}A@GPB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 923,
+    "graph6": "J~}AHGPB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 926,
+    "graph6": "J~}A@GTB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 954,
+    "graph6": "J~}A@KPB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 955,
+    "graph6": "J~}AHKPB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 956,
+    "graph6": "J~}A@CTB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 957,
+    "graph6": "J~}AHCTB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 958,
+    "graph6": "J~}A@KTB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1022,
+    "graph6": "J~}A@KVB_K?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1743,
+    "graph6": "I~}AHGVBo",
+    "order": 10,
+    "outcome": "retained"
+  },
+  {
+    "type": 1775,
+    "graph6": "I~}AHKVBo",
+    "order": 10,
+    "outcome": "retained"
+  },
+  {
+    "type": 1808,
+    "graph6": "J~}A@?PAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1809,
+    "graph6": "J~}AH?PAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1810,
+    "graph6": "J~}A@GPAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1811,
+    "graph6": "J~}AHGPAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1812,
+    "graph6": "J~}A@?TAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1813,
+    "graph6": "J~}AH?TAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1814,
+    "graph6": "J~}A@GTAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1815,
+    "graph6": "J~}AHGTAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1820,
+    "graph6": "J~}A@?TBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1821,
+    "graph6": "J~}AH?TBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1822,
+    "graph6": "J~}A@GTBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1842,
+    "graph6": "J~}A@KPAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1843,
+    "graph6": "J~}AHKPAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1844,
+    "graph6": "J~}A@CTAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1845,
+    "graph6": "J~}AHCTAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1846,
+    "graph6": "J~}A@KTAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1847,
+    "graph6": "J~}AHKTAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1852,
+    "graph6": "J~}A@CTBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1853,
+    "graph6": "J~}AHCTBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1854,
+    "graph6": "J~}A@KTBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1876,
+    "graph6": "J~}A@?VAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1877,
+    "graph6": "J~}AH?VAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1878,
+    "graph6": "J~}A@GVAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1879,
+    "graph6": "J~}AHGVAOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1880,
+    "graph6": "J~}A@?RBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1881,
+    "graph6": "J~}AH?RBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1882,
+    "graph6": "J~}A@GRBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1883,
+    "graph6": "J~}AHGRBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1884,
+    "graph6": "J~}A@?VBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1885,
+    "graph6": "J~}AH?VBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1886,
+    "graph6": "J~}A@GVBOK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 1910,
+    "graph6": "J~}A@KVAOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1911,
+    "graph6": "J~}AHKVAOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1914,
+    "graph6": "J~}A@KRBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1915,
+    "graph6": "J~}AHKRBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1916,
+    "graph6": "J~}A@CVBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1917,
+    "graph6": "J~}AHCVBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 1918,
+    "graph6": "J~}A@KVBOK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2012,
+    "graph6": "J~}A@?VBoK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2013,
+    "graph6": "J~}AH?VBoK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2014,
+    "graph6": "J~}A@GVBoK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2046,
+    "graph6": "J~}A@KVBoK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2332,
+    "graph6": "J~}A@?SB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2333,
+    "graph6": "J~}AH?SB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2364,
+    "graph6": "J~}A@CSB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2365,
+    "graph6": "J~}AHCSB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2392,
+    "graph6": "J~}A@?QB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2393,
+    "graph6": "J~}AH?QB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2394,
+    "graph6": "J~}A@GQB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2395,
+    "graph6": "J~}AHGQB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2396,
+    "graph6": "J~}A@?UB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2397,
+    "graph6": "J~}AH?UB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2398,
+    "graph6": "J~}A@GUB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2426,
+    "graph6": "J~}A@KQB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2427,
+    "graph6": "J~}AHKQB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2428,
+    "graph6": "J~}A@CUB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2429,
+    "graph6": "J~}AHCUB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2430,
+    "graph6": "J~}A@KUB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2524,
+    "graph6": "J~}A@?UB_M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2525,
+    "graph6": "J~}AH?UB_M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2526,
+    "graph6": "J~}A@GUB_M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2558,
+    "graph6": "J~}A@KUB_M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2904,
+    "graph6": "J~}A@?RB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2905,
+    "graph6": "J~}AH?RB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2907,
+    "graph6": "J~}AHGRB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2908,
+    "graph6": "J~}A@?VB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2909,
+    "graph6": "J~}AH?VB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2936,
+    "graph6": "J~}A@CRB?M?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 2937,
+    "graph6": "J~}AHCRB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2939,
+    "graph6": "J~}AHKRB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2940,
+    "graph6": "J~}A@CVB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2941,
+    "graph6": "J~}AHCVB?M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2972,
+    "graph6": "J~}A@?TB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 2973,
+    "graph6": "J~}AH?TB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 3004,
+    "graph6": "J~}A@CTB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 3005,
+    "graph6": "J~}AHCTB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 3036,
+    "graph6": "J~}A@?VB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 3037,
+    "graph6": "J~}AH?VB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 3038,
+    "graph6": "J~}A@GVB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 3070,
+    "graph6": "J~}A@KVB_M?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 4060,
+    "graph6": "J~}A@?VBoM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 4061,
+    "graph6": "J~}AH?VBoM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 5871,
+    "graph6": "I~}AHKVBw",
+    "order": 10,
+    "outcome": "retained"
+  },
+  {
+    "type": 5904,
+    "graph6": "J~}A@?PAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5905,
+    "graph6": "J~}AH?PAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5906,
+    "graph6": "J~}A@GPAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5907,
+    "graph6": "J~}AHGPAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5910,
+    "graph6": "J~}A@GTAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5911,
+    "graph6": "J~}AHGTAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5918,
+    "graph6": "J~}A@GTBWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5938,
+    "graph6": "J~}A@KPAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5939,
+    "graph6": "J~}AHKPAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5940,
+    "graph6": "J~}A@CTAWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 5941,
+    "graph6": "J~}AHCTAWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 5942,
+    "graph6": "J~}A@KTAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5943,
+    "graph6": "J~}AHKTAWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 5948,
+    "graph6": "J~}A@CTBWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 5949,
+    "graph6": "J~}AHCTBWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 5950,
+    "graph6": "J~}A@KTBWK?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6006,
+    "graph6": "J~}A@KVAWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6007,
+    "graph6": "J~}AHKVAWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6010,
+    "graph6": "J~}A@KRBWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6011,
+    "graph6": "J~}AHKRBWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6014,
+    "graph6": "J~}A@KVBWK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6142,
+    "graph6": "J~}A@KVBwK?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6416,
+    "graph6": "J~}A@?OAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6417,
+    "graph6": "J~}AH?OAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6419,
+    "graph6": "J~}AHGOAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6420,
+    "graph6": "J~}A@?SAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6421,
+    "graph6": "J~}AH?SAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6423,
+    "graph6": "J~}AHGSAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6428,
+    "graph6": "J~}A@?SBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6429,
+    "graph6": "J~}AH?SBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6451,
+    "graph6": "J~}AHKOAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6452,
+    "graph6": "J~}A@CSAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6453,
+    "graph6": "J~}AHCSAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6455,
+    "graph6": "J~}AHKSAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6460,
+    "graph6": "J~}A@CSBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6461,
+    "graph6": "J~}AHCSBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6484,
+    "graph6": "J~}A@?UAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6485,
+    "graph6": "J~}AH?UAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6486,
+    "graph6": "J~}A@GUAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6487,
+    "graph6": "J~}AHGUAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6488,
+    "graph6": "J~}A@?QBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6489,
+    "graph6": "J~}AH?QBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6490,
+    "graph6": "J~}A@GQBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6491,
+    "graph6": "J~}AHGQBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6492,
+    "graph6": "J~}A@?UBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6493,
+    "graph6": "J~}AH?UBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6494,
+    "graph6": "J~}A@GUBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6518,
+    "graph6": "J~}A@KUAGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6519,
+    "graph6": "J~}AHKUAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6522,
+    "graph6": "J~}A@KQBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6523,
+    "graph6": "J~}AHKQBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6524,
+    "graph6": "J~}A@CUBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6525,
+    "graph6": "J~}AHCUBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6526,
+    "graph6": "J~}A@KUBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6620,
+    "graph6": "J~}A@?UBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6621,
+    "graph6": "J~}AH?UBgM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6622,
+    "graph6": "J~}A@GUBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6654,
+    "graph6": "J~}A@KUBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 6996,
+    "graph6": "J~}A@?VAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6997,
+    "graph6": "J~}AH?VAGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 6999,
+    "graph6": "J~}AHGVAGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7000,
+    "graph6": "J~}A@?RBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 7001,
+    "graph6": "J~}AH?RBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7003,
+    "graph6": "J~}AHGRBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7004,
+    "graph6": "J~}A@?VBGM?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 7005,
+    "graph6": "J~}AH?VBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7031,
+    "graph6": "J~}AHKVAGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7032,
+    "graph6": "J~}A@CRBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7033,
+    "graph6": "J~}AHCRBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7035,
+    "graph6": "J~}AHKRBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7036,
+    "graph6": "J~}A@CVBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7037,
+    "graph6": "J~}AHCVBGM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7068,
+    "graph6": "J~}A@?TBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7069,
+    "graph6": "J~}AH?TBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7100,
+    "graph6": "J~}A@CTBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7101,
+    "graph6": "J~}AHCTBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7132,
+    "graph6": "J~}A@?VBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7133,
+    "graph6": "J~}AH?VBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7134,
+    "graph6": "J~}A@GVBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 7166,
+    "graph6": "J~}A@KVBgM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 8156,
+    "graph6": "J~}A@?VBwM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 8157,
+    "graph6": "J~}AH?VBwM?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10520,
+    "graph6": "J~}A@?OB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10521,
+    "graph6": "J~}AH?OB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10523,
+    "graph6": "J~}AHGOB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10552,
+    "graph6": "J~}A@COB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10553,
+    "graph6": "J~}AHCOB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10555,
+    "graph6": "J~}AHKOB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10556,
+    "graph6": "J~}A@CSB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10557,
+    "graph6": "J~}AHCSB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10616,
+    "graph6": "J~}A@CQB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10617,
+    "graph6": "J~}AHCQB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10618,
+    "graph6": "J~}A@KQB?N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10619,
+    "graph6": "J~}AHKQB?N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10622,
+    "graph6": "J~}A@KUB?N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10648,
+    "graph6": "J~}A@?OB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10649,
+    "graph6": "J~}AH?OB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10650,
+    "graph6": "J~}A@GOB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10651,
+    "graph6": "J~}AHGOB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10654,
+    "graph6": "J~}A@GSB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 10682,
+    "graph6": "J~}A@KOB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10683,
+    "graph6": "J~}AHKOB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10684,
+    "graph6": "J~}A@CSB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10685,
+    "graph6": "J~}AHCSB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10686,
+    "graph6": "J~}A@KSB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 10750,
+    "graph6": "J~}A@KUB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11128,
+    "graph6": "J~}A@CRB?N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 11129,
+    "graph6": "J~}AHCRB?N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11131,
+    "graph6": "J~}AHKRB?N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11160,
+    "graph6": "J~}A@?PB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 11161,
+    "graph6": "J~}AH?PB_N?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 11162,
+    "graph6": "J~}A@GPB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11163,
+    "graph6": "J~}AHGPB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11166,
+    "graph6": "J~}A@GTB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11194,
+    "graph6": "J~}A@KPB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11195,
+    "graph6": "J~}AHKPB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11196,
+    "graph6": "J~}A@CTB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11197,
+    "graph6": "J~}AHCTB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11198,
+    "graph6": "J~}A@KTB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11262,
+    "graph6": "J~}A@KVB_N?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11672,
+    "graph6": "J~}A@?OBoN?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 11673,
+    "graph6": "J~}AH?OBoN?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 11675,
+    "graph6": "J~}AHGOBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11676,
+    "graph6": "J~}A@?SBoN?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 11677,
+    "graph6": "J~}AH?SBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11707,
+    "graph6": "J~}AHKOBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11708,
+    "graph6": "J~}A@CSBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11709,
+    "graph6": "J~}AHCSBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11740,
+    "graph6": "J~}A@?UBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11741,
+    "graph6": "J~}AH?UBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11742,
+    "graph6": "J~}A@GUBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 11774,
+    "graph6": "J~}A@KUBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 12252,
+    "graph6": "J~}A@?VBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 12253,
+    "graph6": "J~}AH?VBoN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 15768,
+    "graph6": "J~}A@?OBwN?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 15769,
+    "graph6": "J~}AH?OBwN?",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 15771,
+    "graph6": "J~}AHGOBwN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 15803,
+    "graph6": "J~}AHKOBwN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 15804,
+    "graph6": "J~}A@CSBwN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 15805,
+    "graph6": "J~}AHCSBwN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 15870,
+    "graph6": "J~}A@KUBwN?",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 26896,
+    "graph6": "J~}A@?OA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26897,
+    "graph6": "J~}AH?OA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26899,
+    "graph6": "J~}AHGOA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26903,
+    "graph6": "J~}AHGSA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26931,
+    "graph6": "J~}AHKOA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26932,
+    "graph6": "J~}A@CSA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26933,
+    "graph6": "J~}AHCSA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26935,
+    "graph6": "J~}AHKSA?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26940,
+    "graph6": "J~}A@CSB?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26941,
+    "graph6": "J~}AHCSB?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 26998,
+    "graph6": "J~}A@KUA?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 26999,
+    "graph6": "J~}AHKUA?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27002,
+    "graph6": "J~}A@KQB?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27003,
+    "graph6": "J~}AHKQB?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27006,
+    "graph6": "J~}A@KUB?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27134,
+    "graph6": "J~}A@KUB_N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27511,
+    "graph6": "J~}AHKVA?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27512,
+    "graph6": "J~}A@CRB?N_",
+    "order": 11,
+    "outcome": "removed"
+  },
+  {
+    "type": 27513,
+    "graph6": "J~}AHCRB?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27515,
+    "graph6": "J~}AHKRB?N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27580,
+    "graph6": "J~}A@CTB_N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27581,
+    "graph6": "J~}AHCTB_N_",
+    "order": 11,
+    "outcome": "retained"
+  },
+  {
+    "type": 27646,
+    "graph6": "J~}A@KVB_N_",
+    "order": 11,
+    "outcome": "retained"
+  }
+]

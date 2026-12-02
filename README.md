@@ -28,6 +28,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Real-rootedness and strict consecutive interlacing at every row count for $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Ordinary descents of permutations with long cycles](topics/long-cycle-descents/README.md) | Repository partial theorem for single cycles and large-cutoff cycle-type mixtures | ⬜ None |
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
+| [One missing exterior page on a six-clique](topics/tuza/high-codegree/one-missing-page/README.md) | Local reduction toward Tuza’s inequality at degree eleven and book number five | ⬜ None |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
 
@@ -36,7 +37,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 ## Partial work
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
-- For Tuza’s conjecture, a [six-clique with distinct exterior pages](topics/tuza/high-codegree/six-clique-pages/README.md), [true twins with a ten-vertex subquartic common graph](topics/tuza/high-codegree/subquartic-twins/README.md), and [a twelve-vertex block missing at most five edges](topics/tuza/high-codegree/dense-block/README.md) have reviewed local reductions.
+- For Tuza’s conjecture, six-cliques with [all fifteen exterior pages](topics/tuza/high-codegree/six-clique-pages/README.md) or [exactly one missing page](topics/tuza/high-codegree/one-missing-page/README.md), [true twins with a ten-vertex subquartic common graph](topics/tuza/high-codegree/subquartic-twins/README.md), and [a twelve-vertex block missing at most five edges](topics/tuza/high-codegree/dense-block/README.md) have reviewed local reductions.
 - An [independent-common-neighborhood proof](topics/tuza/independent-codegree-four/README.md) handles the branch where the common neighbors of every edge in four triangles are independent. The [earlier reductions](topics/tuza/README.md#reviewed-reductions) handle the denser local configurations.
 - The [uniform outer-rank theorem for ordered partitions](topics/ordered-large-blocks/outer-ranks/README.md) gives one eventual cutoff across every threshold for any fixed number of outer ranks.
 - The [growing outer-rank theorems for ordered partitions](topics/ordered-large-blocks/growing-outer-ranks/README.md) give strict consecutive order in the theta and moving-pole regimes.

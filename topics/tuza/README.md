@@ -10,7 +10,7 @@ Every finite simple graph of maximum degree at most eleven in which each edge be
 
 ## Edges in five or more triangles
 
-At book number five, splitting a six-clique into two triples gives a direct six-center reduction when every edge has its own exterior page. At book number ten, endpoints must be true twins under the maximum degree bound. A two-center reduction covers every subquartic common graph, and a whole-block reduction covers the opposite extreme of at most five edges missing from a twelve-clique. [Three local theorems, proofs and independent reviews](high-codegree/README.md)
+At book number five, splitting a six-clique into two triples gives a direct six-center reduction when every edge has its own exterior page. At book number ten, endpoints must be true twins under the maximum degree bound. A two-center reduction covers every subquartic common graph, and a whole-block reduction covers the opposite extreme of at most five edges missing from a twelve-clique. The case with exactly one of the fifteen pages missing is now also excluded, even if all six centers have degree eleven. [One-missing-page proof and reviews](high-codegree/one-missing-page/README.md) · [Other local theorems and reviews](high-codegree/README.md)
 
 ## The independent-common-neighbor branch
 

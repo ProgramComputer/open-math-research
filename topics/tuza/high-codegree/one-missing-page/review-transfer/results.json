@@ -1,0 +1,33 @@
+{
+  "status": "Independent six-center transfer accepted, conditional on the separate ordinary-site classification",
+  "raw_affected_masks": 32768,
+  "page_bounded_labelled_masks": 29026,
+  "canonical_affected_classes": 996,
+  "ordinary_types_supplied": 122,
+  "checked_side_profile_coordinates": 379904,
+  "ordinary_state_symmetry_classes": 56,
+  "base_templates": 6,
+  "transported_templates": 288,
+  "boundary_state_pairs": 71,
+  "canonical_pair_scan": {
+    "status": "Independent canonical-pair scan completed",
+    "canonical_affected_classes": 996,
+    "second_endpoint_permutations": 24,
+    "rooted_cases_tested": 11916144,
+    "failures": 0,
+    "highest_accepted_defect": 0,
+    "selected_boundary_plans": 14
+  },
+  "complete_graph_certificates_reconstructed": 14,
+  "all_center_invisible_completions_checked": true,
+  "ordinary_classification_scope": "The separate singleton review must establish that every ordinary center has one of these 122 complete link types, or already reduces.",
+  "formal_verification": "None: exact finite check and paper composition, no Lean or Rocq theorem",
+  "source_sha256": {
+    "verify.py": "43f4203ccc7348f74084636cdea54cce2fddc5e4e6e2ea2c74e9df8bf285af24",
+    "profiles.cpp": "910bba11f85f1394e0eb37cec4f131a0e644787c5445aac5ea83af62584d1802",
+    "check_pairs.cpp": "bdba019d97da879364d02d100d77156ee942b421bda580ea9048e86abed4b055",
+    "ordinary-sites.json": "2b9d8831018e3334659c143b4be59b972b72ef02b59d1ce27fec60aea6eb48aa",
+    "templates.json": "3fed950cbfdc58b119d472acdcf1073e2801dddbb137ee2c58e9f25ccc4ad443"
+  },
+  "elapsed_seconds": 5.057
+}
