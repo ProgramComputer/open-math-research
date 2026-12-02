@@ -1,19 +1,22 @@
 # Tuza triangle packing–covering conjecture
 
-**Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the four-cycle, paw, diamond and octahedral neighborhoods below. **Formal verification is ⬜ None** for all results here.
+**Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. **Formal verification is ⬜ None** for all results here.
 
 For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)
 
 ## Reviewed reductions
 
-In a minimal counterexample with maximum degree eleven or less and at most four triangles on each edge, **the four common neighbors of every edge of codegree four span at most three edges**. Indeed, a four-vertex graph with at least four edges is a four-cycle, a paw (triangle with a pendant edge), a diamond, or $K_4$. Each gives a reduction, so the smaller graph's packing and cover extend.
+In an edge-minimal counterexample with maximum degree at most eleven and at most four triangles per edge, **the four common neighbors of any edge in four triangles span at most two edges**. The graph is also **$K_5$-free**. A four-vertex graph with three edges is a path, a three-leaf star, or a triangle and an isolated vertex. The last shape gives a five-clique with the two endpoints. The earlier reductions cover all denser four-vertex graphs.
 
+- A five-clique forces an edge reduction. Two incident clique edges without exterior common neighbors give an immediate packing and cover. Otherwise any clique edge with an exterior common neighbor has a single two-triangle core certificate that works on each side where the singleton test fails. The independent check verified all 200,088 endpoint patterns. [Proof and replay](five-clique/README.md) · [Independent review](five-clique/review/README.md)
+- For a four-vertex path, fourteen core certificates suffice. The independent check reconstructed 2,395 maximal profiles on all 256 coordinates and tested 5,736,025 ordered pairs. [Proof and replay](path-four/README.md) · [Independent review](path-four/review/README.md)
+- For a three-leaf star, a reduction may mark all three central vertices. The final core certificate handles all 36 triples left by the two-center families. [Proof and replay](star/README.md) · [Independent review](review/star-peer-review.md)
 - For a four-cycle, six explicit core certificates handle the admissible private neighborhoods. A separate computation reconstructed all 157 maximal profiles on the full set of 256 boundary values and verified all 24,649 ordered pairs against those six certificates. [Proof and replay](four-cycle/README.md) · [Independent review](four-cycle/review/README.md)
 - For a paw, the reduction uses the endpoint link components containing the opposite endpoint. Each can have up to six private vertices, and other components may remain. Some cases use a private vertex and a common edge to form an extra packed triangle. [Proof and replay](paw/README.md) · [Independent review](review/paw-peer-review.md)
 - If an edge has four common neighbors inducing a diamond, and each endpoint's link component containing the opposite endpoint has at most six private vertices, the two sets of spokes into those components reduce. Every edge of the ambient graph must be in at most four triangles. The endpoint condition holds for maximum degree eleven. Two explicit core packings handle all 3,620 admissible side patterns. [Proof and reproduction](diamond-neighborhood.md) · [Independent review](review/diamond-independent-review.md)
 - Under the same triangle bound, if $x$ has octahedral link and its degree-eleven neighbor $u$ has connected link, then $\{u\}$ or $\{x,u\}$ reduces. The independent audit covers all 111,448 admissible contact patterns, including 716 patterns represented by 56 residual orbits. [Proof and reproduction](octahedral-neighbor.md) · [Independent review](review/octahedral-independent-review.md)
 
-The [current investigation](next-step.md) concerns common-neighbor graphs with at most three edges. A [failed arbitrary-pair approach](codegree-four-obstruction.md) illustrates the role of the structural hypotheses. [Verification record](verification.json)
+The [current investigation](next-step.md) concerns the four remaining isomorphism types with zero, one or two edges. An induced double-star in a link gives a one-center reduction, which forces an additional edge in certain sparse neighborhoods. [Double-star proof and computation](double-star-link/README.md) · [Independent check](double-star-link/review/README.md) A [failed arbitrary-pair approach](codegree-four-obstruction.md) illustrates the role of the structural hypotheses. [Verification record](verification.json)
 
 ## Subcubic replication
 

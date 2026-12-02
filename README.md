@@ -27,7 +27,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Real-rootedness and strict consecutive interlacing at every row count for $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Ordinary descents of permutations with long cycles](topics/long-cycle-descents/README.md) | Repository partial theorem for single cycles and large-cutoff cycle-type mixtures | ⬜ None |
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
-| [Structure of codegree-four edges in Tuza’s conjecture](topics/tuza/README.md) | At maximum degree eleven and triangle codegree four, the four common neighbors of an edge in four triangles span at most three edges in a minimal counterexample | ⬜ None |
+| [Structure of codegree-four edges in Tuza’s conjecture](topics/tuza/README.md) | At maximum degree eleven and triangle codegree four, a minimal counterexample is five-clique-free and the four common neighbors of any edge in four triangles span at most two edges | ⬜ None |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
 
