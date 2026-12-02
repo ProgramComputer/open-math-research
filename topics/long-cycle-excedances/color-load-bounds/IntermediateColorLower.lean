@@ -197,5 +197,22 @@ theorem original_intermediate_front_alpha_lower {n p k : ℕ}
     have h := hα.trans (mul_le_mul_of_nonneg_right hden ha0)
     nlinarith only [h]
 
+/-- The same bound in the floor-rank form used at the exterior join. -/
+theorem original_intermediate_front_alpha_lower_at_rank {n p k : ℕ}
+    (hn : 1000 ≤ n) (hN : n ≤ 10000) (hp : 0 < p)
+    (hlo : 4*k ≤ n) (hhi : n ≤ 21*k)
+    (hrank : p ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊+1) :
+    let a : ℝ := (k:ℝ)*p/n
+    99/(100*(1+(8/3:ℝ)*a)) ≤ (enumerator n k).coeff p/(p:ℝ)^n := by
+  apply original_intermediate_front_alpha_lower hn hN hp hlo hhi
+  have hc : ((p-1:ℕ):ℝ) ≤ (⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊:ℕ) := by
+    exact_mod_cast (show p-1 ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊ by omega)
+  have hf : ((⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊:ℕ):ℝ) ≤ (7/20:ℝ)*sqrt (n:ℝ) :=
+    Nat.floor_le (by positivity)
+  have hs := pow_le_pow_left₀ (show (0:ℝ) ≤ ((p-1:ℕ):ℝ) by positivity) (hc.trans hf) 2
+  have hz := sq_sqrt (show (0:ℝ) ≤ n by positivity)
+  exact_mod_cast (show (400:ℝ)*((p-1:ℕ):ℝ)^2 ≤ 49*(n:ℝ) by nlinarith only [hs,hz])
+
 #print axioms original_intermediate_front_alpha_lower
+#print axioms original_intermediate_front_alpha_lower_at_rank
 end RepositoryQuotientAudit
