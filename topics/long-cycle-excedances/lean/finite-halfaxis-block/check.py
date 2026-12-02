@@ -25,19 +25,19 @@ SUPPORT = {
 }
 
 
-def guarded(project, module, phase, *command):
+def guarded(project, module, phase, *command, timeout=TIMEOUT):
     proc = subprocess.Popen(
         ["/usr/bin/time", "-v", *command], cwd=project, text=True,
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
         start_new_session=True,
     )
     try:
-        log, _ = proc.communicate(timeout=TIMEOUT)
+        log, _ = proc.communicate(timeout=timeout)
     except subprocess.TimeoutExpired:
         os.killpg(proc.pid, signal.SIGKILL)
         log, _ = proc.communicate()
         print(log, end="", flush=True)
-        raise TimeoutError(f"{module} {phase} exceeded {TIMEOUT} seconds") from None
+        raise TimeoutError(f"{module} {phase} exceeded {timeout} seconds") from None
     print(log, end="", flush=True)
     if proc.returncode:
         raise RuntimeError(f"{module} {phase} exited {proc.returncode}")
@@ -45,14 +45,14 @@ def guarded(project, module, phase, *command):
     return log
 
 
-def build(project, name, source, audit, replay):
+def build(project, name, source, audit, replay, *, timeout=TIMEOUT):
     target = project / (name + ".lean")
     shutil.copyfile(source, target)
     digest = sha256(target.read_bytes()).hexdigest()
-    print(f"Compile {name} sha256={digest} timeout={TIMEOUT}", flush=True)
+    print(f"Compile {name} sha256={digest} timeout={timeout}", flush=True)
     out = project / ".lake/build/lib/lean" / (name + ".olean")
     log = guarded(project, name, "compile", "lake", "env", "lean", "--threads=1",
-                  "-DwarningAsError=true", "-o", str(out), str(target))
+                  "-DwarningAsError=true", "-o", str(out), str(target), timeout=timeout)
     observed = {}
     for full_name, values in re.findall(
         r"^'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
@@ -64,7 +64,8 @@ def build(project, name, source, audit, replay):
     if any(values - FIRST["COMMON"]["ALLOWED"] for values in observed.values()):
         raise ValueError(f"{name} used an unexpected axiom")
     if replay:
-        guarded(project, name, "kernel", "lake", "env", "leanchecker", "--verbose", name)
+        guarded(project, name, "kernel", "lake", "env", "leanchecker", "--verbose", name,
+                timeout=timeout)
 
 
 def check(project, retained):

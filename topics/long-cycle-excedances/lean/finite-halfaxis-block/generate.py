@@ -214,6 +214,7 @@ def write_joins(directory, first, stop, *, signs):
 
 def write_final(directory, step_joins, point_joins):
     lines = [
+        "set_option maxHeartbeats 0",
         f"private theorem seed : ∀ i < {WIDTH}, exactListRead (row 8) i = compactCycleWeight 8 i := by",
         "  intro i hi",
         "  rw [← weight_eq]",

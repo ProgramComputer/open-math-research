@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-02",
+  "status": "Producer replay passed. Independent agent-assisted review recorded in review/README.md",
+  "claim": "P4 common-neighbor edge in a finite simple graph with Delta<=11 and maximum edge triangle-codegree<=4 forces an edge reduction",
+  "summary": {
+    "core_templates": 14,
+    "coordinates": 13,
+    "raw_choices": 3243412,
+    "accepted": 460610,
+    "singletons": 421144,
+    "additional_singletons": 9793,
+    "remaining": 29673,
+    "frontier": 43,
+    "worst_deficit": 0,
+    "failed_ordered_pairs": 0,
+    "worst_pair": [
+      0,
+      0,
+      0,
+      74,
+      69
+    ]
+  },
+  "private_graph_coverage": [
+    {
+      "private_order": 0,
+      "labelled_degree_at_most_four": 1,
+      "isomorphism_classes": 1
+    },
+    {
+      "private_order": 1,
+      "labelled_degree_at_most_four": 1,
+      "isomorphism_classes": 1
+    },
+    {
+      "private_order": 2,
+      "labelled_degree_at_most_four": 2,
+      "isomorphism_classes": 2
+    },
+    {
+      "private_order": 3,
+      "labelled_degree_at_most_four": 8,
+      "isomorphism_classes": 4
+    },
+    {
+      "private_order": 4,
+      "labelled_degree_at_most_four": 64,
+      "isomorphism_classes": 11
+    },
+    {
+      "private_order": 5,
+      "labelled_degree_at_most_four": 1024,
+      "isomorphism_classes": 34
+    },
+    {
+      "private_order": 6,
+      "labelled_degree_at_most_four": 27449,
+      "isomorphism_classes": 122
+    }
+  ],
+  "checks": "All14 core certificates checked directly; full labelled private graph universe enumerated; full raw side screen replayed; all1849 ordered maximal pairs checked",
+  "python": "3.13.5",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "source_sha256": {
+    "verify.py": "eec8ba8338933169f4d65fd87f9d7672630a2918492e3df9061f89cf206b956d",
+    "side-screen.cpp": "9c894ae671acf785a637ab576daf989ffb194d0c804d84a6e00010bcc1264f5a",
+    "core-templates.json": "333ac62c5b97e7af151331bea1edd7d757ff93cadff972b2ddb8182365cbda9f",
+    "results.json": "d6b852e524346f1b879ccd11704b17607ef5224776d176a18d117d554c949931"
+  },
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "elapsed_seconds": 4.809
+}

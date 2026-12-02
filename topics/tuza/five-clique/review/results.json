@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-02",
+  "verdict": "independent cover-first enumeration and positive certificate checks passed",
+  "counts": {
+    "private_classes": 175,
+    "singleton_interfaces": 114,
+    "admissible": 200088,
+    "singleton_certificates": 194148,
+    "residual_transfer_certificates": 5940,
+    "worst_transfer_cost": 0,
+    "failed": 0,
+    "by_private_order": [
+      0,
+      0,
+      24,
+      354,
+      3258,
+      22404,
+      174048
+    ]
+  },
+  "labelled_private_graph_coverage": [
+    {
+      "private_order": 0,
+      "labelled_max_degree_four": 1,
+      "classes": 1
+    },
+    {
+      "private_order": 1,
+      "labelled_max_degree_four": 1,
+      "classes": 1
+    },
+    {
+      "private_order": 2,
+      "labelled_max_degree_four": 2,
+      "classes": 2
+    },
+    {
+      "private_order": 3,
+      "labelled_max_degree_four": 8,
+      "classes": 4
+    },
+    {
+      "private_order": 4,
+      "labelled_max_degree_four": 64,
+      "classes": 11
+    },
+    {
+      "private_order": 5,
+      "labelled_max_degree_four": 1024,
+      "classes": 34
+    },
+    {
+      "private_order": 6,
+      "labelled_max_degree_four": 27449,
+      "classes": 122
+    }
+  ],
+  "python": "3.13.5",
+  "elapsed_seconds": 3.138,
+  "independence": "Generates isomorphism classes directly from all labelled graphs; imports no producer, catalogue, or producer core data; checks a positive singleton or withheld-spoke transfer witness on every admissible side.",
+  "formal_verification": "None: no Lean or Rocq proof checked",
+  "sha256": {
+    "cover_first.cpp": "47c258749a080333a1e501e4e906875ca08726ed9caff8722106db9aa4cac8e8",
+    "replay.py": "a991ad99ac978c0a218073596f1eedee04caa408e4138683c8c16ab631942ea7"
+  }
+}

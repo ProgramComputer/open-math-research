@@ -1,0 +1,237 @@
+{
+  "triangle_count": 36,
+  "nonempty_packings_checked": 245064,
+  "hitting_set_cache_states": 3646805,
+  "cases": [
+    {
+      "core_packed": false,
+      "uv_selected": false,
+      "minimum_deficit": 1,
+      "packing": [
+        [
+          0,
+          2,
+          8
+        ]
+      ],
+      "cover": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          2,
+          8
+        ]
+      ]
+    },
+    {
+      "core_packed": false,
+      "uv_selected": true,
+      "minimum_deficit": 1,
+      "packing": [
+        [
+          0,
+          2,
+          8
+        ],
+        [
+          0,
+          3,
+          9
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          0,
+          5,
+          10
+        ],
+        [
+          0,
+          7,
+          11
+        ]
+      ],
+      "cover": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          7,
+          11
+        ]
+      ]
+    },
+    {
+      "core_packed": true,
+      "uv_selected": false,
+      "minimum_deficit": 1,
+      "packing": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          3,
+          8
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          0,
+          5,
+          9
+        ],
+        [
+          0,
+          7,
+          10
+        ]
+      ],
+      "cover": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          7,
+          10
+        ]
+      ]
+    },
+    {
+      "core_packed": true,
+      "uv_selected": true,
+      "minimum_deficit": 1,
+      "packing": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "cover": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "date": "2026-12-02",
+  "status": "Independent generic optimization and reconstruction passed",
+  "side_matching_count": 364,
+  "side_matching_counts_avoiding_common_vertex": [
+    204,
+    158,
+    145,
+    158
+  ],
+  "side_zero_states_match": true,
+  "graph6_and_endpoint_links_reconstructed": true,
+  "method": "Enumerate every nonempty local triangle packing; force packed nonspokes selected; exact edge hitting set for all triangles incident to a packed endpoint spoke. No producer imports or side-state optimizer.",
+  "scope": "Arbitrary nonempty partial marked-spoke sets and arbitrary local packings checked by the generic optimization bridge. Induced-completion reduction reviewed on paper.",
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "source_sha256": {
+    "direct-review.py": "7f0dc01a5b64ba060c66ed8653f04f49abd67e0b2be2064cc332027bd56886d5",
+    "direct-review.cpp": "e9db4b69ed2a71cdaba571846d79c277f7c4d8f514836b69995d8bd7ece59723",
+    "check.py": "bc2367b58d3d41a6978fd8483ad81ac8a48c4f98220d4cb2a16926138111e711",
+    "obstruction.json": "aeb1d3f8dc42a4b79d447e984496b0bbbbf6c27f9b1b2f53a0a1784387ad9470",
+    "README.md": "a0c7ba01cf6f8f52164b8f20ea1c3368d70abbcf49e93dc879d8ba7b59e454ca"
+  },
+  "elapsed_seconds": 3.742
+}

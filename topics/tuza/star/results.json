@@ -1,0 +1,12 @@
+{
+  "side_patterns": 183641,
+  "ordinary_singletons": 169410,
+  "additional_singletons": 6315,
+  "remaining_sides": 7916,
+  "maximal_profiles": 189,
+  "pair_states": 30,
+  "triple_states": 9,
+  "residual_pairs": 36,
+  "pairwise_uncovered_triples": 36,
+  "uncovered_triples": 0
+}

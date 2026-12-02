@@ -1,0 +1,27 @@
+{
+  "rows": [
+    {
+      "extra_vertices": 1,
+      "attachment_representatives": 1,
+      "admissible_representatives": 0,
+      "labelled_completions": 0
+    },
+    {
+      "extra_vertices": 2,
+      "attachment_representatives": 200,
+      "admissible_representatives": 33,
+      "labelled_completions": 280
+    },
+    {
+      "extra_vertices": 3,
+      "attachment_representatives": 56448,
+      "admissible_representatives": 5938,
+      "labelled_completions": 115575
+    }
+  ],
+  "wke_certificates": 5971,
+  "labelled_completions": 115855,
+  "invalid_certificates": 0,
+  "fallback_matching_candidates": 0,
+  "certificate_sha256": "4a096842b84b1998270f473613857b6fe0b08a2846157d9232fefd923bc9852b"
+}

@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-02",
+  "status": "Independent full matching-first star check passed",
+  "method": "Independent labelled private-graph coverage; matching-first raw profiles with exact private covers and every private triangle packing; fresh Python positive witness reconstruction",
+  "summary": {
+    "side_patterns": 183641,
+    "ordinary_singletons": 169410,
+    "additional_singletons": 6315,
+    "remaining_sides": 7916,
+    "maximal_profiles": 189,
+    "pair_states": 30,
+    "triple_states": 9,
+    "residual_pairs": 36,
+    "pairwise_uncovered_triples": 36,
+    "uncovered_triples": 0
+  },
+  "private_graph_coverage": [
+    {
+      "order": 0,
+      "labelled_graphs": 1,
+      "classes": 1
+    },
+    {
+      "order": 1,
+      "labelled_graphs": 1,
+      "classes": 1
+    },
+    {
+      "order": 2,
+      "labelled_graphs": 2,
+      "classes": 2
+    },
+    {
+      "order": 3,
+      "labelled_graphs": 8,
+      "classes": 4
+    },
+    {
+      "order": 4,
+      "labelled_graphs": 64,
+      "classes": 11
+    },
+    {
+      "order": 5,
+      "labelled_graphs": 1024,
+      "classes": 34
+    },
+    {
+      "order": 6,
+      "labelled_graphs": 27449,
+      "classes": 122
+    }
+  ],
+  "zero_contact_certificate": {
+    "deleted_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "packing": [
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        3
+      ],
+      [
+        1,
+        2,
+        4
+      ]
+    ],
+    "cover": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "positive_pair_certificates_replayed": 17919,
+  "positive_triple_certificates_replayed": 36,
+  "side_coordinate_witnesses_reconstructed": 1289,
+  "packing_cover_size_histogram": {
+    "(8, 16)": 405,
+    "(9, 18)": 4124,
+    "(10, 20)": 10563,
+    "(11, 22)": 2650,
+    "(12, 24)": 180,
+    "(13, 26)": 25,
+    "(14, 28)": 8
+  },
+  "source_sha256": {
+    "star-independent-check.py": "09529e0ba727db90da6ab2f02628f23a2ed93e51a45b96e60862c5cd5efbd593",
+    "star-matching-enumerator.cpp": "68892aef12334d5780d2f6a4c993b9c9144910c8d310126ed97569fd83898063",
+    "core-families.json": "9306387239989111e98390b235cc39eacfdd149c11acfa807d8a2b2668a20bcc"
+  },
+  "formal_verification": "None: no Lean or Rocq theorem checked",
+  "scope": "Finite calculations and all needed positive pair/triple certificates checked; ambient saturation/component arguments reviewed on paper.",
+  "elapsed_seconds": 7.649
+}

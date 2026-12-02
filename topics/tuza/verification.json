@@ -65,7 +65,48 @@
     "review/paw-independent-check.py": "dfe8fd9064a5197bf6c636bb914b3823aac3bd93372a99c745691d8a024d88b0",
     "review/paw-independent-results.json": "6091b34ac018bb9f2e458d2de1646c95ae06057293030f41b3dc44d0770f1118",
     "review/paw-matching-enumerator.cpp": "8e45076d842c60de6c5db47fddf038d15b5416e152ff934058cb5c7cfe5786eb",
-    "review/paw-peer-review.md": "e8cb3c18eaca4e1a1e11a98098b3ce24bdbf487bf2f34d3cb97f8a72cca6933c"
+    "review/paw-peer-review.md": "e8cb3c18eaca4e1a1e11a98098b3ce24bdbf487bf2f34d3cb97f8a72cca6933c",
+    "code/private-matching-cost.hpp": "285510fd33935e8dbf2725d18ea2a7bcc7898a9d96aaa5c728dfcaa98889d4cf",
+    "double-star-link/README.md": "8b8182b6621dffd1bc584e321a1b81b2e0a50b2e48d418db100ac8c06f494fdf",
+    "double-star-link/results.json": "124491de70d10a70ffad78f5a3d1e77450ee27f985fa22eba2e93daa970c9da2",
+    "double-star-link/review/README.md": "45bbc2200994452e8294cac23a09ddce67cf4871e65d036769fd114b9d349e0b",
+    "double-star-link/review/labelled.cpp": "04c3222c4688332f00b1a0795e7dbfb4afd9d5d04eb58d873c085428b3292590",
+    "double-star-link/verify.py": "0a91c539c68a3d8dfbf67c1a8a6ee49566189580e1d49612c11d53bbe663c0d7",
+    "five-clique/README.md": "6425c8277b10f1d2b8083297fec55b829a987af8a37a887eafac4f2a7afb7fa6",
+    "five-clique/results.json": "dbfc09bc76b4fbcfe967b453b92580dd0ea57d82213f87050b424f0c6619d487",
+    "five-clique/review/README.md": "2336f9944808c121846a287d17bf51fa8404a4503021887ee1e1958a03dadf36",
+    "five-clique/review/cover_first.cpp": "47c258749a080333a1e501e4e906875ca08726ed9caff8722106db9aa4cac8e8",
+    "five-clique/review/replay.py": "a991ad99ac978c0a218073596f1eedee04caa408e4138683c8c16ab631942ea7",
+    "five-clique/review/results.json": "c719fe38b6b715407180451d627ed389f26f778489ce44520dc3ceb526ca889f",
+    "five-clique/spiked-edge.cpp": "2bad97d63fdf38350992f48a69346e3b0443a4f2dda91884cd4a53d8af86ec42",
+    "five-clique/verify.py": "7c1b94f2f3ca1dab7a90701da70116d89a605d8717e529e1362ace61b3bfb81c",
+    "independent-common/README.md": "a0c7ba01cf6f8f52164b8f20ea1c3368d70abbcf49e93dc879d8ba7b59e454ca",
+    "independent-common/check.py": "bc2367b58d3d41a6978fd8483ad81ac8a48c4f98220d4cb2a16926138111e711",
+    "independent-common/direct-review-results.json": "1555222e409695bbe47ee78300073b6dac41e041db84fc9553d6f3e083dfb625",
+    "independent-common/direct-review.cpp": "e9db4b69ed2a71cdaba571846d79c277f7c4d8f514836b69995d8bd7ece59723",
+    "independent-common/direct-review.py": "7f0dc01a5b64ba060c66ed8653f04f49abd67e0b2be2064cc332027bd56886d5",
+    "independent-common/obstruction.json": "aeb1d3f8dc42a4b79d447e984496b0bbbbf6c27f9b1b2f53a0a1784387ad9470",
+    "independent-common/peer-review.md": "cd3c057eb7cf35dea6547b3349b77e1b9b95629c844bc3a0faced5141c9fb824",
+    "path-four/README.md": "7c716a3a133c0614571ebe3be2e1558155785e325df7673b14bb93f8ec7faa46",
+    "path-four/core-templates.json": "333ac62c5b97e7af151331bea1edd7d757ff93cadff972b2ddb8182365cbda9f",
+    "path-four/proof.md": "fc2fc866193f6801106eabb25e160bc17f33c498cf2de8cb16b335ae5b95c67c",
+    "path-four/results.json": "d6b852e524346f1b879ccd11704b17607ef5224776d176a18d117d554c949931",
+    "path-four/review/README.md": "c21c5da87736af25024b8039322f45f7e318d03c99405bf0e895cc2727edbf41",
+    "path-four/review/check.cpp": "1e6ce2ed977a4b333aeb219ff2241e2af62d3d56be287060fa971d51c9a9bda8",
+    "path-four/review/check.py": "978e7bf606a4b3e07575de26c993357a4a7f87e70ad83de4fc5774c34f95d203",
+    "path-four/review/results.json": "3f67bdafd4efeca4389d2cb6861d7d6f2475718e7e45f750c9c711cfb0ba7908",
+    "path-four/side-screen.cpp": "9c894ae671acf785a637ab576daf989ffb194d0c804d84a6e00010bcc1264f5a",
+    "path-four/verification.json": "e3fd620ec93f85b81467d273a217ac8d4aeced6cdc97b6bd511c548aa2627d4f",
+    "path-four/verify.py": "eec8ba8338933169f4d65fd87f9d7672630a2918492e3df9061f89cf206b956d",
+    "review/star-independent-check.py": "09529e0ba727db90da6ab2f02628f23a2ed93e51a45b96e60862c5cd5efbd593",
+    "review/star-independent-results.json": "3a5dd76d9560d7d504db0068afd5bbc434064c927bea80ac82fb061497c41b70",
+    "review/star-matching-enumerator.cpp": "68892aef12334d5780d2f6a4c993b9c9144910c8d310126ed97569fd83898063",
+    "review/star-peer-review.md": "4c92e8b16cbc6560748ad7c1ea8eb41ce96049d2127ad6f30d3a93283ef31644",
+    "star/README.md": "41cd5fb21153c4b599714e1bf46050858c4083a7c27ab1a17242ac532043761d",
+    "star/core-families.json": "9306387239989111e98390b235cc39eacfdd149c11acfa807d8a2b2668a20bcc",
+    "star/results.json": "01c995aeffe25207bac2cf4c5e02dacca282a01dd08c7a2e269c65de9b1bf44e",
+    "star/side-profiles.cpp": "c64a0c4b45b9cc61396eaf784714cac7bb7864aafc8fa1aa1f8048f3f4d69748",
+    "star/verify.py": "7c932f131594a54ee030dafc3070a81d1aa32301e6092aad16a97e352096fddd"
   },
   "next_approach_test": {
     "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
@@ -127,5 +168,40 @@
     "review": "review/complete-pair-review.md",
     "status": "independent agent-assisted review passed",
     "claim": "No two vertices of a complete graph of order at least twelve form a reducible vertex set in the sense of Puleo."
+  },
+  "current_structural_bound": {
+    "date": "2026-12-02",
+    "status": "Independent agent-assisted review passed",
+    "full_original_conjecture": false,
+    "formal_verification": "None",
+    "claim": "In an edge-minimal Tuza counterexample within maximum degree at most 11 and at most four triangles per edge, all common neighborhoods of four vertices at an edge span at most two edges, and the graph contains no K5.",
+    "three_edge_cases": {
+      "path": {
+        "proof": "path-four/proof.md",
+        "review": "path-four/review/README.md",
+        "counts": "path-four/review/results.json"
+      },
+      "star": {
+        "proof": "star/README.md",
+        "review": "review/star-peer-review.md",
+        "counts": "review/star-independent-results.json"
+      },
+      "triangle_plus_isolate": {
+        "proof": "five-clique/README.md",
+        "review": "five-clique/review/README.md",
+        "counts": "five-clique/review/results.json"
+      }
+    },
+    "double_star": {
+      "proof": "double-star-link/README.md",
+      "review": "double-star-link/review/README.md",
+      "labelled_completions": 115855
+    },
+    "independent_common": {
+      "proof": "independent-common/README.md",
+      "review": "independent-common/peer-review.md",
+      "packings_checked": 245064,
+      "minimum_deficit": 1
+    }
   }
 }

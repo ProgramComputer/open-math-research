@@ -16,7 +16,7 @@ uv run --no-project --with python-flint==0.9.0 python -I generate.py rebuilt.jso
 uv run --no-project --with python-flint==0.9.0 python -I verify.py rebuilt.jsonl.gz 8 32 250
 ~~~
 
-Both scripts report the SHA-256 of the uncompressed JSON lines, `95f445fa4e7864984c33ca44eb2f83a8295a628721e0b65bf523fb55265490e8`. The largest endpoint numerator uses 25 bits and the largest denominator is $2^{250}$. Lean 4.33.1 checked the complete pair with old size 32 against the original permutation rows using these records. For this certificate route, Lean verification of the pairs with old sizes 33 through 250 is pending. [First-pair verification](../../lean/finite-halfaxis/verification.md)
+Both scripts report the SHA-256 of the uncompressed JSON lines, `95f445fa4e7864984c33ca44eb2f83a8295a628721e0b65bf523fb55265490e8`. The largest endpoint numerator uses 25 bits and the largest denominator is $2^{250}$. Lean 4.33.1 checked strict negative interlacing of the original reduced rows and weak real interlacing of the original rows for every old size 32 through 250. [Full prefix verification](../../lean/finite-halfaxis-block/prefix-verification.md)
 
 ## Independent review
 
