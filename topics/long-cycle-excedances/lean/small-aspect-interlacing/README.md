@@ -4,6 +4,8 @@ Let $E_{n,k}$ be the strict-excedance enumerator of permutations whose cycles ha
 
 The determinant comparison uses the upper-six pole envelope in both slabs. The cutoff residual keeps both angular factors from its multiple-primitive part. The rational budgets prove positivity in the shared middle-angle region. [Cutoff inequalities](SmallAspectCutoffCosts.lean) · [Determinant proof](SmallAspectDeterminant.lean) · [Rational-margin audit](../paired-profile/small-aspect-margin-verification.md)
 
+The determinant also has a strict margin of $33671/10^6$ for $k\ge1667$ and $2k\le n\le4k$ in the same angular band. [Sharper determinant](SharpSmallAspectDeterminant.lean) · [Verification record](sharp-small-aspect-verification.md)
+
 From the repository root, use pinned Lean 4.33.1 and a fresh destination.
 
 ```sh
