@@ -1,5 +1,7 @@
 # Excedance zeros for permutations with long cycles
 
+The [weighted-cycle proof and original coefficient bounds](weighted-cycle-bound/README.md) give a factor-five comparison from size $64$, with every numerator rank allowed. Lean checks the original permutation coefficients.
+
 The case assembly gives real-rootedness and consecutive interlacing for every fixed minimum cycle length $k\ge3$ and every old size $n\ge k$. It combines ProgramComputer’s proofs for cutoff three and cutoffs at least seven with Bowen Zuo’s independently rebuilt all-size theorems for cutoffs four, five and six. Zuo also gives an independent cutoff-three proof. Joint formal verification is 🟨 Partial · Lean 4. [All-cutoff proof, attribution and verification](all-cutoffs/README.md) · [Large-cutoff manuscript and certificates](all-large-cutoffs/README.md) · [Finite endpoint kernel benchmarks](lean/fast-packed-checks/README.md)
 
 Bowen Zuo’s independent cutoff-seven theorem also covers every original unweighted adjacent pair starting with sizes 7 and 8. The supplying release was independently rebuilt and replayed in Lean 4.33.1. [Cutoff-seven verification](external-verification/cutoff-seven/README.md)
