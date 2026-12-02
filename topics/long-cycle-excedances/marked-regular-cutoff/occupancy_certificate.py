@@ -151,15 +151,21 @@ def regions():
             start = end + 1
 
 
-def records():
-    return [{"region": name, **certify(slab)} for name, slab in regions()]
+def cutoff_200_regions():
+    for lower in range(6, 15):
+        yield "cutoff_200", Slab(Q(lower), Q(lower + 1), 200)
+
+
+def records(selected_regions=regions):
+    return [{"region": name, **certify(slab)} for name, slab in selected_regions()]
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--cutoff-200", action="store_true", help="check the nine supplemental slabs")
     args = parser.parse_args()
-    rows = records()
+    rows = records(cutoff_200_regions if args.cutoff_200 else regions)
     if args.json:
         print(json.dumps({"scale": SCALE, "slabs": rows}, indent=2))
     else:

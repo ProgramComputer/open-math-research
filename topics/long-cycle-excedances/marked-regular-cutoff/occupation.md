@@ -11,6 +11,8 @@ The original strict-excedance rows are $E_{n,k}$ and $E_{n+1,k}$, with the same 
 
 Both ranges stated at aspect $7$ include equality. The latter bound applies there as well. The first three groups give the required middle determinant at every admissible angle. The fourth group supplies the high-angle part of each indicated case. The [transfer to original interlacing](https://github.com/ProgramComputer/open-math-research/pull/415) and the [tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4) describe the remaining formal work.
 
+Nine supplemental all-angle slabs cover $k\ge200$ and $6k\le n\le15k$ with the same determinant estimate. The smallest lower margin is $125189/10^6$ in the last slab. There are 100,975 pairs with $200\le k\le249$ and $6k<n<15k$, since each cutoff contributes $9k-1$ lower sizes. The original 146 arithmetic records retain their indices. The supplemental kernel replay and transfer to full root lists are pending. [Supplemental exact records](occupancy-200-results.json)
+
 **Formal verification**　🟨 Partial · Lean 4. The checked results include the degree support and factorial coefficient bound for the cutoff atoms, and a coefficientwise estimate that marks one regular factor and retains its residual degree. Integration of the full determinant estimate and its numerical ledger in Lean is pending. [Cutoff atoms](AtomDegree.lean) · [Marked residual degree](DegreeSensitiveMark.lean)
 
 For a finite set of signed odd poles with distinguished pole $a$, assign an occupied degree $s\ge k$ the integer $b=\lceil4s/k\rceil$. On products of total degree $t$ and total bin $b$, we have $4t\le kb\le5t$. The coefficient mass of a single bin at pole $p$ is bounded using the original cutoff probability differences. The four bins covering $k<s\le2k$ telescope. The bin ending at $2k$ also contains the isolated jump there. Subsequent bins have the factorial bound of the original probability recurrence. [Existing Lean bin masses](../lean/sine-comparison/PrimitiveCheckerMass.lean)
@@ -38,4 +40,5 @@ Run the following commands in this folder with ordinary Python 3.
 ~~~sh
 python3 -B occupancy_certificate.py
 python3 -B review_occupancy.py
+python3 -B occupancy_certificate.py --cutoff-200
 ~~~
