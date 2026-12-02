@@ -54,10 +54,11 @@ theorem original_fourier_boundary_pair_of_scaled_trace {n k : ℕ} (hk : 2 ≤ k
     simpa only [mul_comm] using h
   have hadj : ‖((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(C:ℂ)*F n‖ ≤ ‖F ((n:ℤ)+1)‖+‖F n‖ := by
     apply (norm_sub_le _ _).trans
-    rw [norm_mul,norm_mul,Complex.norm_real,Real.norm_eq_abs]
-    exact add_le_add (by simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right hratio (norm_nonneg (F ((n:ℤ)+1)))) (by simpa only [one_mul] using
-      mul_le_mul_of_nonneg_right hc (norm_nonneg (F n)))
+    simp only [norm_mul,Complex.norm_real,Real.norm_eq_abs]
+    have hnext := mul_le_mul_of_nonneg_right hratio (norm_nonneg (F ((n:ℤ)+1)))
+    have hold := mul_le_mul_of_nonneg_right hc (norm_nonneg (F n))
+    simp only [one_mul] at hnext hold
+    exact add_le_add hnext hold
   change W*‖F n‖ < 1/25 ∧
     W*‖((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(C:ℂ)*F n‖ < S/25
   constructor
