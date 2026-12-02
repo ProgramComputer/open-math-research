@@ -144,7 +144,8 @@ theorem upper_four_scaled_linear_of_spec {n k N i : ℕ} {d : ℕ → ℝ}
   let c := fun v => linearShape 1000 v 4
   let V := fun v => (linearHead (c v):ℝ)/linearScale
   let T := fun v => 2*(linearHalfTail (c v):ℝ)/linearScale
-  have shape (v : ℕ) := cast_linearShape 1000 v 4
+  have shape (v : ℕ) : (linearShape 1000 v 4:ℝ) = checkerShape 1000 v (6/5) 4 := by
+    simpa only [Nat.cast_ofNat] using cast_linearShape 1000 v 4
   refine literal_checker_scaled_linear_envelope (J:=31) (cap:=i) (G:=linearScale)
     (X:=(4:ℝ)) (by decide : 193 ≤ 1000) hk hn (by norm_num) (by exact_mod_cast hnX)
     hS (by norm_num) hU (by norm_num [upperFourRadius]) _
