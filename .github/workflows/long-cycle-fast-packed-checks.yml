@@ -14,6 +14,10 @@ on:
         description: Row transitions per compiled module for the adaptive replay
         type: number
         default: 12
+      packed_recurrence:
+        description: Check the original sign ledger with radix-packed row convolutions
+        type: boolean
+        default: false
       signed_windows:
         description: Check all cutoff-thirteen intervals inside their actual phase cells
         type: boolean
@@ -59,7 +63,7 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
           gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
       - name: Compile and replay the high-size endpoint and row storage checks
-        if: inputs.ledger_signs != true && inputs.signed_windows != true && inputs.adaptive_prefix != true
+        if: inputs.ledger_signs != true && inputs.signed_windows != true && inputs.adaptive_prefix != true && inputs.packed_recurrence != true
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -70,7 +74,7 @@ jobs:
           lean -DwarningAsError=true topics/long-cycle-excedances/lean/fast-packed-checks/RowWordStorage.lean 2>&1 | tee "$RUNNER_TEMP/fast-packed-checks.log"
           python3 -Bu topics/long-cycle-excedances/lean/fast-packed-checks/check.py "${args[@]}" 2>&1 | tee -a "$RUNNER_TEMP/fast-packed-checks.log"
       - name: Compile and replay the complete cutoff-thirteen original signs
-        if: inputs.ledger_signs == true || inputs.signed_windows == true || inputs.adaptive_prefix == true
+        if: inputs.ledger_signs == true || inputs.signed_windows == true || inputs.adaptive_prefix == true || inputs.packed_recurrence == true
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -82,13 +86,18 @@ jobs:
           if [[ "${{ inputs.signed_windows }}" == true ]]; then
             git fetch --no-tags --depth=1 origin 97b252e4e9a8c53cda29bff6c95fb0bcbd8d8c37
             driver="topics/long-cycle-excedances/lean/angular-interlacing/check-cutoff13-windows.py"
-          elif [[ "${{ inputs.adaptive_prefix }}" == true ]]; then
-            args+=(--adaptive-prefix --gap-block "${{ inputs.adaptive_gap_block }}")
-            args+=(--block "${{ inputs.adaptive_row_block }}")
+          else
+            if [[ "${{ inputs.adaptive_prefix }}" == true ]]; then
+              args+=(--adaptive-prefix --gap-block "${{ inputs.adaptive_gap_block }}")
+              args+=(--block "${{ inputs.adaptive_row_block }}")
+            fi
+            if [[ "${{ inputs.packed_recurrence }}" == true ]]; then
+              args+=(--packed-recurrence)
+            fi
           fi
           python3 -Bu "$driver" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/ledger-signs.log"
       - name: Preserve ledger source pins and verification report
-        if: always() && (inputs.ledger_signs == true || inputs.signed_windows == true || inputs.adaptive_prefix == true)
+        if: always() && (inputs.ledger_signs == true || inputs.signed_windows == true || inputs.adaptive_prefix == true || inputs.packed_recurrence == true)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: ledger-signs-report
@@ -98,7 +107,7 @@ jobs:
             ${{ runner.temp }}/ledger-signs/generated-ledger-13/plan.json
           retention-days: 30
       - name: Preserve verification report
-        if: always() && inputs.ledger_signs != true && inputs.signed_windows != true && inputs.adaptive_prefix != true
+        if: always() && inputs.ledger_signs != true && inputs.signed_windows != true && inputs.adaptive_prefix != true && inputs.packed_recurrence != true
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fast-packed-checks-report

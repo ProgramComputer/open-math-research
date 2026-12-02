@@ -29,14 +29,17 @@ def proof_plan(new):
     return ordered, frozen
 
 
-def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0):
+def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
+          packed_recurrence=False):
     new = NEW | {"AdaptiveLedgerPrefix"} if adaptive else NEW
+    if packed_recurrence:
+        new = new | {"PackedConvolutionSound", "PackedRecurrenceCheck"}
     final = "RepositoryQuotientAudit.original_ledger_gap_of_prefix_check" if adaptive else FINAL
     ordered, frozen = proof_plan(new)
     CLOSURE["start"](project, imports, COMPACT["COMMON"])
     CLOSURE["compile_closure"](project, ordered, frozen, new=new, final=final, strict=True)
     generated = project / f"generated-ledger-{cutoff}"
-    GENERATE["write"](generated, cutoff, width, block, adaptive, gap_block)
+    GENERATE["write"](generated, cutoff, width, block, adaptive, gap_block, packed_recurrence)
     for name, axioms in json.loads((generated / "plan.json").read_text()):
         start = perf_counter()
         AUDIT(project, name, set(axioms), generated / (name + ".lean"))
@@ -55,10 +58,12 @@ if __name__ == "__main__":
     parser.add_argument("--adaptive-prefix", action="store_true")
     parser.add_argument("--gap-block", type=int, default=0,
                         help="target gaps per module, keeping each lower size intact")
+    parser.add_argument("--packed-recurrence", action="store_true")
     args = parser.parse_args()
     if args.width < 1 or args.block < 1:
         parser.error("width and block must be positive")
     if args.gap_block < 0 or (args.gap_block and not args.adaptive_prefix):
         parser.error("a positive gap block is available only for adaptive prefixes")
     check(args.project.resolve(), args.imports.resolve() if args.imports else None,
-          args.cutoff, args.width, args.block, args.adaptive_prefix, args.gap_block)
+          args.cutoff, args.width, args.block, args.adaptive_prefix, args.gap_block,
+          args.packed_recurrence)
