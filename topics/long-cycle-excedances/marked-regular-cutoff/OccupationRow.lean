@@ -91,7 +91,8 @@ theorem occupation_row_caps {k K n b t e : ℕ} (hK : 13 ≤ K) (hKk : K ≤ k)
     by_cases hbM : b ≤ M
     · rw [if_pos hbM,if_pos hbM]
       exact ⟨mul_nonneg (mul_nonneg hp (abs_nonneg _)) hW,div_nonneg (mul_nonneg hv hW) hA.le⟩
-    · simp only [if_neg hbM,le_refl,and_self]
+    · rw [if_neg hbM,if_neg hbM]
+      exact ⟨le_rfl,le_rfl⟩
 
 #print axioms occupation_row_caps
 end OpenMathResearch.LongCycleExcedances
