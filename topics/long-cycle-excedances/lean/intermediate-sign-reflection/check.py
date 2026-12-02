@@ -19,22 +19,24 @@ SOURCE_DIRS = (*CLOSURE["SOURCE_DIRS"], HERE, TOPIC / "compact-rows",
                TOPIC.parent / "intermediate/witness-ledger")
 
 
-def proof_plan():
+def proof_plan(new):
     ordered = {}
     frozen = set()
-    for root in sorted(NEW):
+    for root in sorted(new):
         modules, upstream = CLOSURE["plan"](root, {root}, SOURCE_DIRS)
         ordered.update(modules)
         frozen.update(upstream)
     return ordered, frozen
 
 
-def check(project, imports, cutoff, width, block):
-    ordered, frozen = proof_plan()
+def check(project, imports, cutoff, width, block, adaptive=False):
+    new = NEW | {"AdaptiveLedgerPrefix"} if adaptive else NEW
+    final = "RepositoryQuotientAudit.original_ledger_gap_of_prefix_check" if adaptive else FINAL
+    ordered, frozen = proof_plan(new)
     CLOSURE["start"](project, imports, COMPACT["COMMON"])
-    CLOSURE["compile_closure"](project, ordered, frozen, new=NEW, final=FINAL, strict=True)
+    CLOSURE["compile_closure"](project, ordered, frozen, new=new, final=final, strict=True)
     generated = project / f"generated-ledger-{cutoff}"
-    GENERATE["write"](generated, cutoff, width, block)
+    GENERATE["write"](generated, cutoff, width, block, adaptive)
     for name, axioms in json.loads((generated / "plan.json").read_text()):
         start = perf_counter()
         AUDIT(project, name, set(axioms), generated / (name + ".lean"))
@@ -50,6 +52,7 @@ if __name__ == "__main__":
     parser.add_argument("--cutoff", type=int, default=13)
     parser.add_argument("--width", type=int, default=60)
     parser.add_argument("--block", type=int, default=12)
+    parser.add_argument("--adaptive-prefix", action="store_true")
     args = parser.parse_args()
     check(args.project.resolve(), args.imports.resolve() if args.imports else None,
-          args.cutoff, args.width, args.block)
+          args.cutoff, args.width, args.block, args.adaptive_prefix)

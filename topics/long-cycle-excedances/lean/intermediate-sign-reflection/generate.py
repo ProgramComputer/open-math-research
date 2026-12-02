@@ -71,10 +71,64 @@ def lookup(lo, hi):
     return f"if n < {mid} then ({lookup(lo, mid)}) else ({lookup(mid, hi)})"
 
 
-def write(output, k, width, block):
+def endpoint_passes(row, n, width, p, bits, sign, bounds):
+    denominator = 1 << bits
+    if 2 * p > denominator:
+        return False
+    value = absolute_sum = 0
+    for coefficient in reversed(row[:width]):
+        value = coefficient - ((p * value) >> bits)
+        absolute_sum = coefficient - ((-p * absolute_sum) >> bits)
+    margin = sign * value - 2 + ((-absolute_sum) >> 36)
+    if margin <= 0:
+        return False
+    key = n, width
+    if key not in bounds:
+        bounds[key] = (width + 1)**n, (width + 2)**n
+    u, v = bounds[key]
+    level = max(bits - max(1, p.bit_length()), 0)
+    if 2 * v <= u << level and (2 * u) >> (level * width) < margin:
+        return True
+    difference = denominator * u - p * v
+    return (difference > 0 and denominator * u * u * p**width
+            < (margin * difference) << (width * bits))
+
+
+def prefix_schedule(archive, rows, width):
+    """Suggest certificate widths. Lean repeats all selected sign checks."""
+    choices = [w for w in (16, 24, 32, 40, 50) if w < width] + [width]
+    bounds = {}
+    schedule = {}
+    decode = SOURCE["decode"]
+    for n, gaps in sorted(archive.items()):
+        old = list(map(decode, rows[n]))
+        successor = list(map(decode, rows[n+1]))
+        for j, a, ae, b, be in gaps:
+            s = 1 if j % 2 else -1
+            points = ((old, n, a, ae, s), (old, n, b, be, -s),
+                      (successor, n+1, a, ae, -s), (successor, n+1, b, be, -s))
+            for w in choices:
+                if all(endpoint_passes(row, size, w, p, bits, sign, bounds)
+                       for row, size, p, bits, sign in points):
+                    schedule[n, j] = w
+                    break
+            else:
+                raise ValueError(f"No checked prefix up to {width} at lower size {n}, rank {j}")
+    return schedule
+
+
+def write(output, k, width, block, adaptive=False):
     archive = read_cutoff(k)
     last = max(archive) + 1
     weights, rows = rounded_rows(k, width, last)
+    widths = None
+    if adaptive:
+        widths = prefix_schedule(archive, rows, width)
+        width = max(widths.values())
+        mean_width = sum(widths.values()) / len(widths)
+        print(f"Using at most {width} coefficients, mean gap width {mean_width:.2f}", flush=True)
+        weights = weights[:width]
+        rows = [row[:width] for row in rows]
     output.mkdir(parents=True)
     namespace = f"RepositoryQuotientAudit.LedgerCutoff{k}"
     hashes = []
@@ -133,18 +187,32 @@ theorem {theorem} (n : ℕ) (lo : {lo} ≤ n) (hi : n < {hi}) : ledgerStep n = t
 
     endpoint_checks = []
     for n, gaps in sorted(archive.items()):
-        gap_defs = ",\n".join(f"  ⟨{n}, {k}, {rank}, ⟨{a}, {ab}⟩, ⟨{b}, {bb}⟩⟩"
-                              for rank, a, ab, b, bb in gaps)
+        gap_defs = [f"⟨{n}, {k}, {rank}, ⟨{a}, {ab}⟩, ⟨{b}, {bb}⟩⟩"
+                    for rank, a, ab, b, bb in gaps]
         name = prefix + f"Gaps{n}"
         endpoint_checks.append((name, n))
-        module(name, [data, "RepositoryLedgerGapSigns"], f"""
+        if widths is None:
+            entries = ",\n".join("  " + gap for gap in gap_defs)
+            module(name, [data, "RepositoryLedgerGapSigns"], f"""
 open WitnessLedger
 
 def ledgerGaps{n} : List Gap := [
-{gap_defs}]
+{entries}]
 theorem ledgerChecks{n} :
     (ledgerGaps{n}).all (fun g =>
       decide (g.k = {k} ∧ g.n + 1 ≤ {last}) && packedLedgerGap ledgerRow g) = true := by decide
+""", f"ledgerChecks{n}")
+        else:
+            entries = ",\n".join(f"  ({gap}, {widths[n, row[0]]})" for gap, row in zip(gap_defs, gaps))
+            module(name, [data, "AdaptiveLedgerPrefix"], f"""
+open WitnessLedger
+
+def ledgerTasks{n} : List (Gap × ℕ) := [
+{entries}]
+theorem ledgerChecks{n} :
+    (ledgerTasks{n}).all (fun p =>
+      decide (p.1.k = {k} ∧ p.1.n + 1 ≤ {last}) &&
+        packedLedgerGapPrefix ledgerRow p.2 p.1) = true := by decide
 """, f"ledgerChecks{n}")
 
     proof = "".join(f"  by_cases h{hi} : n < {hi}\n  · exact {theorem} n (by omega) h{hi}\n"
@@ -152,13 +220,30 @@ theorem ledgerChecks{n} :
     proof += f"  exact {steps[-1][1]} n (by omega) hi"
     joined = " ++ ".join(f"ledgerGaps{n}" for _, n in endpoint_checks)
     checks = ", ".join(f"ledgerChecks{n}" for _, n in endpoint_checks)
+    gap_list = f"def ledgerGaps : List Gap := {joined}"
+    checked_list = "ledgerGaps"
+    checker = f"fun g =>\n      decide (g.k = {k} ∧ g.n + 1 ≤ {last}) && packedLedgerGap ledgerRow g"
+    checked_entry, membership = "g", "hg"
+    readout = "original_ledger_gap_of_check (by decide) ledgerRow g"
+    projection_match = ""
+    if widths is not None:
+        joined = " ++ ".join(f"ledgerTasks{n}" for _, n in endpoint_checks)
+        gap_list = (f"def ledgerTasks : List (Gap × ℕ) := {joined}\n\n"
+                    "def ledgerGaps : List Gap := ledgerTasks.map Prod.fst")
+        checked_list = "ledgerTasks"
+        checker = (f"fun p =>\n      decide (p.1.k = {k} ∧ p.1.n + 1 ≤ {last}) &&\n"
+                   "        packedLedgerGapPrefix ledgerRow p.2 p.1")
+        projection_match = ("  obtain ⟨⟨g', width⟩, hm, he⟩ := List.mem_map.mp hg\n"
+                            "  change g' = g at he\n  subst g'\n")
+        checked_entry, membership = "(g, width)", "hm"
+        readout = "original_ledger_gap_of_prefix_check (by decide) ledgerRow width g"
     module(prefix + "Original", [name for name, *_ in steps + endpoint_checks], f"""
 open WitnessLedger
 
 private theorem allSteps (n : ℕ) (lo : {k} ≤ n) (hi : n < {last}) : ledgerStep n = true := by
 {proof}
 
-def ledgerGaps : List Gap := {joined}
+{gap_list}
 
 theorem ledgerOriginalSigns (g : Gap) (hg : g ∈ ledgerGaps) :
     g.k = {k} ∧
@@ -166,14 +251,13 @@ theorem ledgerOriginalSigns (g : Gap) (hg : g ∈ ledgerGaps) :
     originalLedgerSign g.k g.n g.b (-(ledgerOldSign g.rank)) ∧
     originalLedgerSign g.k (g.n+1) g.a (-(ledgerOldSign g.rank)) ∧
     originalLedgerSign g.k (g.n+1) g.b (-(ledgerOldSign g.rank)) := by
-  have hall : ledgerGaps.all (fun g =>
-      decide (g.k = {k} ∧ g.n + 1 ≤ {last}) && packedLedgerGap ledgerRow g) = true := by
-    simp only [ledgerGaps, List.all_append, {checks}, Bool.and_self]
-  have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hall g hg)
+{projection_match}  have hall : {checked_list}.all ({checker}) = true := by
+    simp only [{checked_list}, List.all_append, {checks}, Bool.and_self]
+  have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hall {checked_entry} {membership})
   obtain ⟨hcutoff, hn⟩ := of_decide_eq_true h.1
   refine ⟨hcutoff, ?_⟩
   rw [hcutoff]
-  apply original_ledger_gap_of_check (by decide) ledgerRow g (by omega) _ h.2
+  apply {readout} (by omega) _ h.2
   intro m hm i hi
   exact packedRows_sound {k} ledgerWidth {last} (by decide) ledgerRow ledgerWeights
     (compactCycleWeight {k}) ledgerWeightAgrees ledgerRow_short ledgerSeed allSteps m (by omega)
@@ -189,7 +273,8 @@ if __name__ == "__main__":
     parser.add_argument("--cutoff", type=int, default=13)
     parser.add_argument("--width", type=int, default=60)
     parser.add_argument("--block", type=int, default=12)
+    parser.add_argument("--adaptive-prefix", action="store_true")
     args = parser.parse_args()
     if args.width < 1 or args.block < 1:
         parser.error("width and block must be positive")
-    write(args.output, args.cutoff, args.width, args.block)
+    write(args.output, args.cutoff, args.width, args.block, args.adaptive_prefix)
