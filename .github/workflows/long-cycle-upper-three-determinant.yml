@@ -36,7 +36,7 @@ jobs:
           ulimit -Sn 65536
           args=("$RUNNER_TEMP/upper-three-determinant")
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
-            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+            args+=(--import-archive "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
           python3 -Bu topics/long-cycle-excedances/lean/small-aspect-interlacing/check-upper-three.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/upper-three-determinant.log"
       - name: Preserve verification report
