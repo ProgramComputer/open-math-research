@@ -34,7 +34,6 @@ private theorem intermediate_scaled_acceptance {n p k : ℕ} (hp : 0 < p)
   have hscale : (n:ℝ)*((2/3:ℝ)*a) = 2*(k:ℝ)*p/3 := by
     dsimp only [a]
     field_simp
-    <;> ring
   have mean (j : ℕ) (_ : 0 < j) (hj : j < b) (_ : j ≤ p) :
       (n:ℝ)*((j:ℝ)/p) ≤ 2*(k:ℝ)/3 := by
     rw [←mul_div_assoc]
