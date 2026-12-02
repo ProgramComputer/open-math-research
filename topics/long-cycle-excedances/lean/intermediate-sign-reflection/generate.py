@@ -240,6 +240,7 @@ theorem ledgerChecks{n} :
     checked_entry, membership = "g", "hg"
     readout = "original_ledger_gap_of_check (by decide) ledgerRow g"
     projection_match = ""
+    projection_facts = ""
     if widths is not None:
         joined = " ++ ".join(f"ledgerTasks{n}" for _, n in endpoint_checks)
         gap_list = (f"def ledgerTasks : List (Gap × ℕ) := {joined}\n\n"
@@ -249,6 +250,7 @@ theorem ledgerChecks{n} :
                    "        packedLedgerGapPrefix ledgerRow p.2 p.1")
         projection_match = ("  obtain ⟨⟨g', width⟩, hm, he⟩ := List.mem_map.mp hg\n"
                             "  change g' = g at he\n  subst g'\n")
+        projection_facts = f"  change g.k = {k} at hcutoff\n  change g.n + 1 ≤ {last} at hn\n"
         checked_entry, membership = "(g, width)", "hm"
         readout = "original_ledger_gap_of_prefix_check (by decide) ledgerRow width g"
     module(prefix + "Original", [name for name, *_ in steps + endpoint_checks], f"""
@@ -269,7 +271,7 @@ theorem ledgerOriginalSigns (g : Gap) (hg : g ∈ ledgerGaps) :
     simp only [{checked_list}, List.all_append, {checks}, Bool.and_self]
   have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hall {checked_entry} {membership})
   obtain ⟨hcutoff, hn⟩ := of_decide_eq_true h.1
-  refine ⟨hcutoff, ?_⟩
+{projection_facts}  refine ⟨hcutoff, ?_⟩
   rw [hcutoff]
   apply {readout} (by omega) _ h.2
   intro m hm i hi
