@@ -5,6 +5,7 @@ set_option autoImplicit false
 noncomputable section
 namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances LongCycles Real
+open LongCycleBounds LongCycleFinite
 
 /-- The literal consecutive permutation rows interlace at every cutoff at
 least eight when the lower size is at least 10000 and at least 48 times the cutoff.
