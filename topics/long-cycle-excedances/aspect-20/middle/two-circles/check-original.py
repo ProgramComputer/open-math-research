@@ -34,19 +34,20 @@ def plan():
     return ordered, frozen
 
 
-def compile_generated(project, common, jobs):
+def compile_generated(project, common, jobs, *, generated_root=GENERATED_ROOT, generators=None):
+    if generators is None:
+        generators = (
+            (HERE / "generate_reified_amplitude.py", ()),
+            (HERE / "generate_height_blocks.py", ("--links",)),
+            (HERE / "generate_amplitude_selection.py", ()),
+        )
     generated = project / "generated-amplitude"
     generated.mkdir()
-    for script, extra in (
-        ("generate_reified_amplitude.py", ()),
-        ("generate_height_blocks.py", ("--links",)),
-        ("generate_amplitude_selection.py", ()),
-    ):
-        subprocess.run([sys.executable, "-B", str(HERE / script), str(generated), *extra],
-                       check=True)
+    for script, extra in generators:
+        subprocess.run([sys.executable, "-B", str(script), str(generated), *extra], check=True)
     sources = {p.stem: p for p in sorted(generated.glob("*.lean"))}
-    if GENERATED_ROOT not in sources:
-        raise ValueError(f"Generator did not produce {GENERATED_ROOT}")
+    if generated_root not in sources:
+        raise ValueError(f"Generator did not produce {generated_root}")
     imports = {
         name: set(BASE["imports"](path.read_bytes())) & sources.keys()
         for name, path in sources.items()
@@ -76,8 +77,8 @@ def compile_generated(project, common, jobs):
                 del imports[name]
             for deps in imports.values():
                 deps.difference_update(ready)
-    common["run"](project, "lake", "env", "leanchecker", "--verbose", GENERATED_ROOT)
-    print(f"kernel_replay_exit=0 {GENERATED_ROOT} ({len(sources)} generated modules)", flush=True)
+    common["run"](project, "lake", "env", "leanchecker", "--verbose", generated_root)
+    print(f"kernel_replay_exit=0 {generated_root} ({len(sources)} generated modules)", flush=True)
 
 
 def main():

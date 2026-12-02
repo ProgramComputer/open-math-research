@@ -1,4 +1,4 @@
-name: Intermediate aspect-eighteen contour transfer
+name: Intermediate aspect-eighteen original interlacing
 on:
   workflow_dispatch:
   push:
@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 105
+    timeout-minutes: 125
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -31,7 +31,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
-      - name: Compile and replay the relaxed original contour transfer
+      - name: Compile and replay the original aspect-eighteen interlacing
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -39,7 +39,7 @@ jobs:
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
-          python3 -Bu topics/long-cycle-excedances/aspect-18/check-contour.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/aspect18-contour.log"
+          python3 -Bu topics/long-cycle-excedances/aspect-18/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/aspect18-contour.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

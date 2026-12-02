@@ -37,6 +37,24 @@ def ScalarBox.isolated (box : ScalarBox) : Bool :=
 def ScalarBox.prefactorUpper (box : ScalarBox) : Rat :=
   prefactor ((box.radius:Rat)/scale) box.lastCutoff box.isolated
 
+/-- Lower bound on the logarithmic loss from taking the larger circle. -/
+def ScalarBox.penaltyLowerAt (box : ScalarBox) (sizeFloor aspect : Nat) : Rat :=
+  penaltyAt sizeFloor aspect box.firstHeight ⟨box.firstCutoff,box.lastCutoff,#[]⟩
+    (gain box.isolated)
+
+/-- The actual Fourier normalization uses a divisor of two for the legacy
+prefactor. A positive divisor is checked by the analytic reader. -/
+def ScalarBox.acceptsAt (box : ScalarBox) (sizeFloor aspect prefactorDivisor : Nat)
+    (margin : Rat) (costs factors : List Nat) : Bool :=
+  decide (weightedSum costs factors ≤ box.amplitudeCap) &&
+  decide (box.prefactorUpper / prefactorDivisor ≤ expTaylorLower (1/8)^box.tick) &&
+  decide ((box.tick:Rat)/8+(box.amplitudeCap:Rat)/(scale^2)-
+    box.penaltyLowerAt sizeFloor aspect < -margin)
+
+theorem ScalarBox.penaltyLowerAt_legacy (box : ScalarBox) :
+    box.penaltyLowerAt 1000 20 =
+      penalty box.firstHeight ⟨box.firstCutoff,box.lastCutoff,#[]⟩ (gain box.isolated) := rfl
+
 def ScalarBox.penaltyLower (box : ScalarBox) : Rat :=
   penalty box.firstHeight ⟨box.firstCutoff,box.lastCutoff,#[]⟩ (gain box.isolated)
 

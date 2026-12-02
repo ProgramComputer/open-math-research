@@ -155,9 +155,12 @@ def prefactorTick (upper : Nat) : Nat :=
 
 def gain (isolated : Bool) : Rat := if isolated then 3 else 14/5
 
+def penaltyAt (sizeFloor aspect a : Nat) (group : CutoffGroup) (g : Rat) : Rat :=
+  let nMin := max (sizeFloor:Rat) (1+(a:Rat)^2/(4*piUpper^2))
+  max (nMin*g/(group.last+g/2)) ((aspect:Rat)*group.first*g/(group.first+g/2))
+
 def penalty (a : Nat) (group : CutoffGroup) (g : Rat) : Rat :=
-  let nMin := max 1000 (1+(a:Rat)^2/(4*piUpper^2))
-  max (nMin*g/(group.last+g/2)) (20*group.first*g/(group.first+g/2))
+  penaltyAt 1000 20 a group g
 
 def amplitude (envelope : HeightEnvelope) (group : CutoffGroup) : Rat :=
   let terms := group.factors.zipIdx
