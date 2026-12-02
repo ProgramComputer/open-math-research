@@ -21,7 +21,7 @@ private theorem boundary_cost {n k : ℕ} (hn : 192 ≤ n) (hk : 2*k ≤ n)
   have hlk := mul_le_mul hl hc (abs_nonneg K) (by norm_num : (0:ℝ) ≤ 5/4)
   have hsin : |sin ((n:ℝ)*θ)| ≤ 1 := abs_le.mpr ⟨Real.neg_one_le_sin _,Real.sin_le_one _⟩
   apply (le_abs_self _).trans
-  simp only [abs_mul,abs_div,abs_of_pos hS,abs_of_nonneg (Nat.cast_nonneg (n+1-k)),abs_of_pos (by norm_num : (0:ℝ)<2)]
+  simp only [abs_mul,abs_div,abs_of_pos hS,abs_of_nonneg (Nat.cast_nonneg (α:=ℝ) (n+1-k)),abs_of_pos (by norm_num : (0:ℝ)<2)]
   change |sin ((n:ℝ)*θ)| / sin θ*(2/(b:ℝ) * |L| * |K|) ≤ _
   calc
     _ = (|sin ((n:ℝ)*θ)| * (|L| * |K|))*2/((b:ℝ)*sin θ) := by

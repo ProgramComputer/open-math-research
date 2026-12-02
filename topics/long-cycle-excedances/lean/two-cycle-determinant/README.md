@@ -58,4 +58,4 @@ At the integer angular samples and at each intervening old zero this is the sign
 
 ## Lean status
 
-The normalized original row identity, signed pole projection, and square estimate have compiled on the research pin. The complete proof from actual moments to the full root lists is in progress.
+The normalized original row identity, signed pole projection, and square estimate have compiled on the research pin. Lean also checks the strict determinant margin $1/12$ for the normalized original permutation rows at every $n\ge192$ in the stated two-cycle range. The complete transfer to the original root lists is in progress. [Original determinant](TwoCycleOriginalDeterminant.lean) · [Independent mathematical review](https://github.com/ProgramComputer/open-math-research/pull/407#pullrequestreview-6159023744)

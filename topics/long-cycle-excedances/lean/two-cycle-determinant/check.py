@@ -28,7 +28,7 @@ def main():
     if args.original:
         endpoint = "TwoCycleOriginalInterlacing"
         final = "RepositoryQuotientAudit.original_intermediate_two_cycle_interlacing"
-        checked.add(endpoint)
+        checked.update({endpoint, "PointedMiddleInterlacing"})
     topic = LEAN.parent
     directories = (HERE, LEAN / "finite-halfaxis", topic / "small-row-windows",
                    topic / "finite-increment-grid", topic / "finite-suppression",
