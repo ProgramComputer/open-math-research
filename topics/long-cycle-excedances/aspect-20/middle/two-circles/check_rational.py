@@ -161,7 +161,7 @@ def prefactor_tick(radius, last_cutoff, isolated):
 
 def test(a, b, group_list):
     r, c=heights(a, b)
-    low=max(Fraction(1000), 1+Fraction(a*a, 4)/PI_HI**2)
+    low=max(Fraction(251), 1+Fraction(a*a, 4)/PI_HI**2)
     outcomes=[]
     for k, z, factors in group_list:
         isolated = isolated_box(b, k)
