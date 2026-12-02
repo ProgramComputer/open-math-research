@@ -1,8 +1,8 @@
 # Consecutive interlacing at aspect at least 20
 
-For integers $7\le k\le n$ with $n/k\ge20$, let $E_{n,k}(t)$ count permutations by excedances when every cycle has length at least $k$. The two consecutive reduced rows $E_{n,k}(t)/t$ and $E_{n+1,k}(t)/t$, with the same cutoff $k$, have simple negative roots and strictly interlace. This proves the aspect-at-least-20 part of [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) at these thresholds. Formal verification is ⬜ None.
+For integers $7\le k\le n$ with $n/k\ge20$, let $E_{n,k}(t)$ count permutations by excedances when every cycle has length at least $k$. The two consecutive reduced rows $E_{n,k}(t)/t$ and $E_{n+1,k}(t)/t$, with the same cutoff $k$, have simple negative roots and strictly interlace. This proves the aspect-at-least-20 part of [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) at these thresholds. Formal verification is 🟨 Partial · Lean 4. Lean 4.33.1 checks the original interlacing for $1000\le n\lt 10000$, $k\ge8$ and $20k\le n$. [Intermediate theorem and verification](middle/two-circles/verification.md)
 
-Bowen Zuo reports all-size proofs at $k=4,5,6$ in release v1.2.0. Repository verification of those claims is pending. [Zuo’s release](https://github.com/AlexZander-666/long-cycle-excedance-interlacing/releases/tag/v1.2.0)
+Bowen Zuo’s independently rebuilt theorem handles cutoff seven at every old size. [Supplying release and verification](../external-verification/cutoff-seven/README.md)
 
 ## Proof and independent checks
 
