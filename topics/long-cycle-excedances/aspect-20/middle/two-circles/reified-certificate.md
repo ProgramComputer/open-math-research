@@ -108,3 +108,13 @@ the thirteen `RationalAmplitudeHeightBatch*.lean` files, and
 `RationalAmplitudeAllHeights`. Then compile
 `RationalAmplitudeActual.lean` and inspect the axiom report on
 `actualIntermediateTwoCircleBudget`.
+
+### Scope review
+
+An independent agent checked the size, height and cutoff limits, including the
+adjacent height endpoints and all degrees from $1$ through $k-1$. The reviewer
+multiplied out the three terms for the prefactor $2r^2/(\pi\delta)$ and compared
+the radius penalty with the actual lower radius bound in both branches.
+The lower logarithmic estimate gives the charge for the old exponent $n$.
+The reviewer also checked the identity with the original cutoff-logarithm
+coefficient. This was a source and mathematical scope review.

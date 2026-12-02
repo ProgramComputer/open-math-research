@@ -120,7 +120,7 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
           poissonCoefficient data.radius data.exponential (1+data.frequency) j*data.tailFactor := by
     by_cases hk' : j < k
     · have he₁ : -u = -(first:ℝ)/2 := by dsimp only [u]; ring
-      have he₂ : -u/2 = -(first:ℝ)/4 := by dsimp only [u]; ring
+      have he₂ : (-(first:ℝ)/2)/2 = -(first:ℝ)/4 := by ring
       simpa only [bound,if_pos hk',data,r,he₁,he₂] using hfrequency j hj hk' ha.2
     · rewrite [show bound j = 0 by simp [bound,hk']]
       apply add_nonneg (sum_nonneg (fun _ _ => ?_)) (mul_nonneg ?_ (hfactor₀ ha))
