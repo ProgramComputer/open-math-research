@@ -14,7 +14,7 @@ for rank, blocks in groupby(rows, key=lambda r: r["p"]):
         if not final:
             print(f"  by_cases until{row['last']} : n ≤ {row['last']}")
         bullet = "  " if final else "  · "
-        print(f"{bullet}exact covered_interval {name} {name}_checked (by decide +kernel) rfl")
+        print(f"{bullet}exact covered_interval {name} {name}_checked (by decide +kernel) (by decide +kernel) rfl")
         print(f"      (by change {row['first']} ≤ n; omega) (by change n ≤ {row['last']}; omega)")
 print("theorem checked_block_exists {n p : Nat} (lo : 251 ≤ n) (hi : n ≤ 999)")
 print("    (positive : 0 < p) (mesh : 4*p^2 ≤ n) : Covers n p := by")

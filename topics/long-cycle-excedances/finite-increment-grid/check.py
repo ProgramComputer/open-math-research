@@ -44,9 +44,9 @@ def main():
                 row['center'] = verify(n,p,h,peak,57)
             results.append(row)
             covered['size_rank_pairs'] += len(ns)
-            covered['size_rank_cutoff_triples'] += sum(m//2-7 for m in ns)
+            covered['size_rank_cutoff_triples'] += sum(m-1 for m in ns)
     assert len(results)==84 and sum('center' in row for row in results)==56
-    assert covered==dict(size_rank_pairs=8843,size_rank_cutoff_triples=2878880)
+    assert covered==dict(size_rank_pairs=8843,size_rank_cutoff_triples=5877144)
     print(dict(covered),len(results),'blocks')
     for label in ('near','center'):
         maximum=max(row[label]['upper_billionths'] for row in results if label in row)

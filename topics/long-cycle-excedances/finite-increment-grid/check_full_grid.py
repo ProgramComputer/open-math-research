@@ -1,4 +1,4 @@
-"""Exact binomial-grid increment budgets. Usage: python check.py [record.jsonl]."""
+"""Exact binomial-grid increment budgets. Usage: python check_full_grid.py record.jsonl."""
 from math import isqrt
 from pathlib import Path
 import json
@@ -18,9 +18,9 @@ def run(out):
         for n in range(first, 1000):
             h = isqrt(49*n)//20
             grid = sum(powers, fmpz_poly())
-            values = [int(grid[a]) for a in range(7, n//2)]
+            values = [int(grid[a]) for a in range(1, n)]
             peak = max(values)
-            k = 8+values.index(peak)
+            k = 2+values.index(peak)
             pairs += len(values)
             pm = p**n
             numerator = peak + 2*n*p*(p-1)**n

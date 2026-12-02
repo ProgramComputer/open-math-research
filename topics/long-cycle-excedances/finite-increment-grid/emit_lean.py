@@ -12,7 +12,10 @@ def emit(records):
     for row in records:
         name = f"block_{row['first']}_{row['p']}"
         names.append(name)
-        values = (row[k] for k in ('first','last','p','h','peak'))
+        n, last, p, h = (row[k] for k in ('first', 'last', 'p', 'h'))
+        denominator = p**n
+        billionths = (10**9 * int(row['peak']) + denominator - 1) // denominator
+        values = (n, last, p, h, f"{billionths} * {p}^{n} / 1000000000")
         print(f"def {name} : Block := ⟨{', '.join(map(str, values))}⟩")
         print(f"theorem {name}_checked : checksBlock {name} = true := by decide +kernel")
     print("def checkedEndpoints : List {b : Block // checksBlock b = true} := [")
