@@ -49,3 +49,24 @@ The generators accept `--start` and `--stop` for a half-open interval of
 zero-based height indices. Each height uses blocks of at most eight degree
 updates. Scalar, trace and linkage modules within the same stage can be
 checked independently.
+
+## Native verification
+
+The source commit `2c38cccb335af22c5e986a8359e38e2cfab5fc4c` passed a
+warning-as-error native build with the pins above. The build checked the
+cutoff-weight module and 104 scalar, 104 coefficient-trace, and 104 linkage
+modules. The scalar declarations cover all $104\cdot57=5928$ boxes. The
+coefficient declarations check each height's seed and consecutive degree
+blocks through 498. The linkage declarations verify that the scalar
+modules use those same coefficients, radii, and height endpoints.
+
+The SHA-256 of the 313-source `shasum -a 256 ./*.lean` manifest, run inside
+the generated directory before writing any additional Lean sources, is
+`1ccc1d30416615b99ab18ca9e4836b8763f7b722b144b19e395413546eb34a20`.
+
+The compiled scalar and coefficient readers report only `propext`,
+`Classical.choice`, and `Quot.sound`. The first, tightest, and last height
+modules were separately queried. Their scalar and seed theorems report
+the same three axioms. Their `certifiedTrace`, `costs_match`, and
+`box_layout` declarations are axiom-free. This receipt is for Lean's
+native kernel.
