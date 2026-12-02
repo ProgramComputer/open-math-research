@@ -1,4 +1,6 @@
 import MarkedRegular
+import OccupationResidual
+import OriginalMarkedMass
 import WeightedOccupation
 import DegreeSensitiveMark
 import AtomDegree
@@ -12,10 +14,6 @@ noncomputable section
 namespace OpenMathResearch.LongCycleExcedances
 open Finset CycleProbability
 open scoped PowerSeries
-
-/-- Keep the constant choice and only the primitive's first admissible degree. -/
-def cutoffAtomFactor (k : ℕ) (F : ℂ⟦X⟧) : ℂ⟦X⟧ :=
-  1 + PowerSeries.monomial k (PowerSeries.coeff k F)
 
 theorem regular_cutoff_probability_cap {k s : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
     (hk : 2 ≤ k) (hs : k < s) :

@@ -12,8 +12,7 @@ The cost is needed only at jointly supported total degrees and bin indices.
 Beyond the cutoff the actual weight can vanish even when the product does not. -/
 theorem weighted_occupation_bins {ι : Type*} (S : Finset ι) {k N G M : ℕ}
     (hk : 0 < k) (hG : 0 < G) (F : ι → PowerSeries ℂ)
-    (hF : ∀ j ∈ S, ∀ d < k, PowerSeries.coeff d (F j)=0)
-    (w B : ℕ → ℝ) (hw : ∀ t, 0 ≤ w t) (hb : ∀ b, 0 ≤ B b)
+    (w B : ℕ → ℝ) (hb : ∀ b, 0 ≤ B b)
     (hgeom : ∀ b t, t ≤ N → 4*t ≤ k*b → k*b ≤ 5*t →
       w t ≤ if b ≤ M then B b else 0)
     (l c : ℕ → ℕ) (hl : l 0=0) (hc : c 0=G)
@@ -23,7 +22,7 @@ theorem weighted_occupation_bins {ι : Type*} (S : Finset ι) {k N G M : ℕ}
         (l b:ℝ)/G)
     (hrec : ∀ m < M, ∑ ij ∈ antidiagonal m, (ij.1+1)*l (ij.1+1)*c ij.2 ≤
         (m+1)*c (m+1)*G) :
-    (∑ t ∈ range (N+1), w t*‖PowerSeries.coeff t (∏ j ∈ S, (1+F j))‖) ≤
+    (∑ t ∈ range (N+1), w t*((markedAbsoluteProduct S k N F).eval 1).coeff t) ≤
       ∑ b ∈ range (M+1), B b*((c b:ℝ)/G) := by
   classical
   let P := markedAbsoluteProduct S k N F
@@ -32,7 +31,6 @@ theorem weighted_occupation_bins {ι : Type*} (S : Finset ι) {k N G M : ℕ}
   have hp := marked_product_geometry S hk N
     (fun j d => ‖PowerSeries.coeff d (F j)‖) (fun _ _ _ => norm_nonneg _)
   have hv (b : ℕ) : 0 ≤ v b := by dsimp only [v]; split <;> simp [hb]
-  have hdom (t : ℕ) (ht : t ≤ N) := marked_product_dominates S k N F hF ht
   have hcost := weighted_marked_cost P N w v hp.1 hv (fun b t ht hbt =>
     hgeom b t ht (hp.2 b t hbt).1 (hp.2 b t hbt).2)
   have hpnn (j : ι) (_ : j ∈ S) (b : ℕ) : 0 ≤ (p j).coeff b := by
@@ -56,10 +54,7 @@ theorem weighted_occupation_bins {ι : Type*} (S : Finset ι) {k N G M : ℕ}
       exact hz'.le
     · exact (bin_integer_multiple_bound S p hpnn hz hG l c hl hc hL hrec (by omega) hbm).1
   calc
-    _ ≤ ∑ t ∈ range (N+1), w t*(P.eval 1).coeff t :=
-      sum_le_sum (fun t ht => mul_le_mul_of_nonneg_left
-        (hdom t (by have := mem_range.mp ht; omega)) (hw t))
-    _ ≤ _ := hcost
+    _ ≤ ∑ b ∈ range (P.natDegree+1), v b*(forgetDegree P).coeff b := hcost
     _ ≤ ∑ b ∈ range (P.natDegree+1), if b ≤ M then B b*((c b:ℝ)/G) else 0 := by
       apply sum_le_sum
       intro b _

@@ -6,6 +6,10 @@ namespace OpenMathResearch.LongCycleExcedances
 open Finset PowerSeries
 open scoped PowerSeries
 
+/-- Keep the constant choice and only the primitive's first admissible degree. -/
+def cutoffAtomFactor (k : ℕ) (F : ℂ⟦X⟧) : ℂ⟦X⟧ :=
+  1 + PowerSeries.monomial k (PowerSeries.coeff k F)
+
 private theorem atom_step (F : ℂ⟦X⟧) (k n : ℕ) (c : ℂ) :
     coeff n ((1+monomial k c)*F) =
       coeff n F + (if k ≤ n then c*coeff (n-k) F else 0) := by
