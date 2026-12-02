@@ -41,7 +41,7 @@ A [separate cutoff-200 fixture](https://github.com/ProgramComputer/open-math-res
 adds nine consecutive aspect intervals from six to fifteen. Only the
 additional rows use IDs 146 through 154. The fixture SHA-256 is
 `f4e2b69a188cd0b86c5f5aa8f356db4b6d4d06151647eb5cac8e8b94e9744d6d`.
-Their generated selector is `cutoff_200_certificate`.
+Their generated selector is `cutoff_200_certificate`. [Independent scalar review](supplemental-review.md)
 
 ## Reproduction
 
