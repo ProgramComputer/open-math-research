@@ -38,3 +38,20 @@ the rational bounds to the normalized original coefficient.
 python3 -B topics/long-cycle-excedances/finite-suppression/check.py --plan
 python3 -Bu topics/long-cycle-excedances/finite-suppression/check.py /tmp/lean-finite-suppression
 ```
+
+The hosted run checked source commit
+`7fc3367c1a1b2134bbd99d238200d58d629c1553` with Lean 4.33.1
+(`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`.
+It compiled 44 repository modules, replayed seven modules with the bundled
+`leanchecker`, and audited 13 declarations. The terminal theorem uses
+`propext`, `Classical.choice`, and `Quot.sound`.
+[Hosted run](https://github.com/ProgramComputer/open-math-research/actions/runs/46935150967) ·
+[Independent source and scope review](https://github.com/ProgramComputer/open-math-research/pull/383#pullrequestreview-6156149118)
+
+The verification report is artifact `15635078435`. Its log SHA-256 is
+`1775a190b708b39987b1530e3b7dbc80ca3105e038559bc291e47e359ad70585`.
+The common-pin import archive SHA-256 is
+`000f5b74d9fe3aa351b19b0db90b4ab23b1e6329cbe6f6129b355f68b285cc05`.
+Source and compiler-input hashes match for the closure with the existing
+`LongCycleRunColors` identifier compatibility port.
