@@ -1,6 +1,6 @@
-# Cutoff-eight finite certificate scaling pilot
+# Cutoff-eight finite certificate verification
 
-This package exercises the two largest old sizes in the [compact window
+The scaling pilot exercises the two largest old sizes in the [compact window
 archive](../../finite-prefix/dyadic-windows/README.md) from #331. It reuses the
 [exact first-pair proof and quantified block
 consumer](../finite-halfaxis/README.md) from #332.
@@ -10,8 +10,8 @@ It checks the windows and adjacent ordering at both sizes and the odd
 center at old size 249. These are numerical leaves and their transfer to the block
 consumer's hypotheses. Applying the block consumer to the original rows
 throughout the prefix requires all intervening insertion transitions and all
-219 window families. The hosted Lean 4.33.1 pilot passed. The full run and final quantified
-theorem remain pending. [Verification record](verification.md)
+219 window families. The hosted Lean 4.33.1 pilot passed, followed by the full quantified
+theorem. [Pilot receipt](verification.md) · [Full prefix receipt](prefix-verification.md)
 
 On local Lean 4.19, the directed Horner arithmetic for all 496 signs at old
 size 250 passed in four processes, each with 31 windows. Each used about
@@ -53,7 +53,8 @@ job checks each lane's object digests, loads all 243 insertion joins and
 219 window joins, and compiles and replays
 `RepositoryQuotientAudit.CutoffEightBlock.original_strict_and_weak_cutoff8_sizes32_250`.
 This theorem connects every literal row to the original permutation
-enumerator. Its checked status depends on the result of the full run.
+enumerator. The pinned compile and bundled replay passed.
+[Full prefix receipt](prefix-verification.md)
 
 On Linux with the pinned Lean 4.33.1 toolchain, run the driver in three
 phases, supplying the same evidence directory to each. Each phase needs a

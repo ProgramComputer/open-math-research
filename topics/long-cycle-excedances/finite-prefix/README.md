@@ -68,4 +68,4 @@ The rolling engine takes the rows at threshold $k+1$ and adds $h$ cycles all of 
 
 In the rolling run the sum of reported generation times is a small fraction of total time. The outstanding cost is repeated signed evaluation, and the measurement at 250 does not establish feasibility through the published analytic cutoff.
 
-The cutoff-eight pairs with $32\le n\le250$ also have a [dyadic certificate in the original polynomial variable](dyadic-windows/README.md), with a separate exact verifier.
+The cutoff-eight pairs with $32\le n\le250$ also have a [dyadic certificate in the original polynomial variable](dyadic-windows/README.md), with a separate exact verifier and a [Lean 4.33.1 proof from the original enumerators](../lean/finite-halfaxis-block/prefix-verification.md).
