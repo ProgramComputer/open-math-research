@@ -118,7 +118,7 @@ theorem HeightBudget.actual {n k : ℕ} {s : ℝ} (budget : HeightBudget 0 630)
     norm_num [piUpper] at h₂
     linarith only [h₀,h₁,h₂]
   have hhi : s ≤ 315 := (sq_le_sq₀ hs (by norm_num)).mp hSq
-  exact budget hk (by omega) hnlo haspect hs (by simpa using hs) (by simpa using hhi) hphase
+  exact budget hk (by omega) hnlo haspect hs (by simpa using hs) (by norm_num; exact hhi) hphase
 
 #print axioms selectedHeightBudget
 #print axioms HeightBudget.actual
