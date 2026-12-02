@@ -6,11 +6,12 @@ archive](../../finite-prefix/dyadic-windows/README.md) from #331. It reuses the
 consumer](../finite-halfaxis/README.md) from #332.
 
 The pilot checks the stored insertion transitions 249 to 250 and 250 to 251.
-It checks all compiled windows, adjacent ordering and the odd center at old
-size 249. These are numerical leaves and their transfer to the block
+It checks the windows and adjacent ordering at both sizes and the odd
+center at old size 249. These are numerical leaves and their transfer to the block
 consumer's hypotheses. Applying the block consumer to the original rows
 throughout the prefix requires all intervening insertion transitions and all
-219 windows families. That full run and final quantified theorem are pending.
+219 window families. The hosted Lean 4.33.1 pilot passed. The full run and final quantified
+theorem remain pending. [Verification record](verification.md)
 
 On local Lean 4.19, the directed Horner arithmetic for all 496 signs at old
 size 250 passed in four processes, each with 31 windows. Each used about
