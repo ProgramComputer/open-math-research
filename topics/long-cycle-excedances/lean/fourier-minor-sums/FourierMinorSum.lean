@@ -26,14 +26,14 @@ theorem empty_minor_window {r R : ℝ} (hr : 0 < r)
 /-- An extra radial factor is present in the normalized coefficient residue.
 The contrast multiplies that same residue by the pole ratio minus the
 cosine. These bounds control both actual complex sums before pairing. -/
-theorem normalized_minor_residue_sums {n : ℕ} {r S : ℝ} (hr : 0 ≤ r)
+theorem normalized_minor_residue_sums_at {n : ℕ} {r S M₀ M₁ : ℝ} (hr : 0 ≤ r)
     (hS : 0 ≤ S) (C : ℂ) (w N : ℕ → ℂ) (principal : ℂ) (s : Finset ℕ)
     (hnear : ∀ i ∈ s, r ≤ ‖w i‖) (hpos : ∀ i ∈ s, 0 < ‖w i‖)
     (hcontrast : ∀ i ∈ s, ‖(r:ℂ)/w i-C‖ ≤ (2*(i+1:ℕ)+1:ℝ)*S) :
     let f (i : ℕ) := (r/‖w i‖)^n*‖N i/principal‖
     let u (i : ℕ) := (N i/(‖principal‖:ℂ))*((r:ℂ)/w i)^(n+1)
-    (∑ i ∈ s, f i) ≤ 1/12 → (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ 1/4 →
-    ‖∑ i ∈ s, u i‖ ≤ 1/12 ∧ ‖∑ i ∈ s, ((r:ℂ)/w i-C)*u i‖ ≤ S/4 := by
+    (∑ i ∈ s, f i) ≤ M₀ → (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ M₁ →
+    ‖∑ i ∈ s, u i‖ ≤ M₀ ∧ ‖∑ i ∈ s, ((r:ℂ)/w i-C)*u i‖ ≤ M₁*S := by
   intro f u ho ha
   have hterm (i : ℕ) (hi : i ∈ s) : ‖u i‖ ≤ f i := by
     have hz : 0 ≤ r/‖w i‖ := div_nonneg hr (norm_nonneg _)
@@ -57,7 +57,20 @@ theorem normalized_minor_residue_sums {n : ℕ} {r S : ℝ} (hr : 0 ≤ r)
           _ ≤ ((2*(i+1:ℕ)+1:ℝ)*S)*f i := mul_le_mul (hcontrast i hi) (hterm i hi) (norm_nonneg _) (by positivity)
           _ = _ := by ring
       _ = S*(∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) := (mul_sum ..).symm
-      _ ≤ S/4 := by linarith only [mul_le_mul_of_nonneg_left ha hS]
+      _ ≤ M₁*S := (mul_le_mul_of_nonneg_left ha hS).trans_eq (mul_comm _ _)
+
+theorem normalized_minor_residue_sums {n : ℕ} {r S : ℝ} (hr : 0 ≤ r)
+    (hS : 0 ≤ S) (C : ℂ) (w N : ℕ → ℂ) (principal : ℂ) (s : Finset ℕ)
+    (hnear : ∀ i ∈ s, r ≤ ‖w i‖) (hpos : ∀ i ∈ s, 0 < ‖w i‖)
+    (hcontrast : ∀ i ∈ s, ‖(r:ℂ)/w i-C‖ ≤ (2*(i+1:ℕ)+1:ℝ)*S) :
+    let f (i : ℕ) := (r/‖w i‖)^n*‖N i/principal‖
+    let u (i : ℕ) := (N i/(‖principal‖:ℂ))*((r:ℂ)/w i)^(n+1)
+    (∑ i ∈ s, f i) ≤ 1/12 → (∑ i ∈ s, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ 1/4 →
+    ‖∑ i ∈ s, u i‖ ≤ 1/12 ∧ ‖∑ i ∈ s, ((r:ℂ)/w i-C)*u i‖ ≤ S/4 := by
+  intro f u hplain hweighted
+  have h := normalized_minor_residue_sums_at (n := n) hr hS C w N principal s
+    hnear hpos hcontrast hplain hweighted
+  exact ⟨h.1,h.2.trans_eq (by ring)⟩
 
 /-- Add the boundary error to the real part of the paired residues. The two
 errors use the same principal phase and the same normalization. -/
@@ -106,5 +119,6 @@ theorem paired_fourier_sign_at_zero {S next : ℝ} {u : ℂ} (hS : 0 < S)
 #print axioms paired_fourier_error_margin
 #print axioms paired_fourier_sign_at_zero
 #print axioms empty_minor_window
+#print axioms normalized_minor_residue_sums_at
 #print axioms normalized_minor_residue_sums
 end OpenMathResearch.LongCycleExcedances

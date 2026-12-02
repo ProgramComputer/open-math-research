@@ -17,13 +17,20 @@ def TwoCircleBudget (n k : ℕ) (s r cost : ℝ) : Prop :=
     (∀ w : ℂ, ‖w‖ = R → ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) ∧
     (2*r/((π/r)*δ))*exp cost*(r/R)^n < exp (-5)
 
-private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
+/-- A strict radial estimate for a circle with uniform separation from
+all signed poles. The divisor adjusts the normalized prefactor. -/
+def TwoCircleBudgetAt (n k prefactorDivisor : ℕ) (s r cost margin : ℝ) : Prop :=
+  ∃ R δ : ℝ, r < R ∧ R ≤ (1+3/(k:ℝ))*r ∧ 0 < δ ∧ δ ≤ 1/2 ∧
+    (∀ w : ℂ, ‖w‖ = R → ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) ∧
+    (2*r/((π/r)*δ))/(prefactorDivisor:ℝ)*exp cost*(r/R)^n < exp (-margin)
+
+private theorem radius_penalty {box : ScalarBox} {n k sizeFloor aspect : ℕ} {s r R : ℝ}
     (hk₀ : 8 ≤ k) (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
-    (hn : 251 ≤ n) (haspect : 20*k ≤ n)
+    (hn : sizeFloor ≤ n) (haspect : aspect*k ≤ n)
     (hs : 0 ≤ s) (hs₁ : (box.firstHeight:ℝ)/2 ≤ s)
     (hr : 0 < r) (hrsq : r^2 = s^2+π^2) (hphase : 1 ≤ (n:ℝ)*(π/r)^2)
     (hR : (1+(gain box.isolated:ℝ)/(k:ℝ))*r ≤ R) :
-    (box.penaltyLower:ℝ) ≤ (n:ℝ)*log (R/r) := by
+    (box.penaltyLowerAt sizeFloor aspect:ℝ) ≤ (n:ℝ)*log (R/r) := by
   let g : ℝ := (gain box.isolated:ℝ)
   let a : ℝ := (box.firstHeight:ℝ)/2
   let c : ℝ := (piUpper:ℝ)
@@ -34,8 +41,8 @@ private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
   have k₁ : (box.firstCutoff:ℝ) ≤ k := by exact_mod_cast hk₁
   have k₂ : (k:ℝ) ≤ box.lastCutoff := by exact_mod_cast hk₂
   have fpos : 0 ≤ (box.firstCutoff:ℝ) := by positivity
-  have hn' : (251:ℝ) ≤ n := by exact_mod_cast hn
-  have asp' : (20:ℝ)*k ≤ n := by exact_mod_cast haspect
+  have hn' : (sizeFloor:ℝ) ≤ n := by exact_mod_cast hn
+  have asp' : (aspect:ℝ)*k ≤ n := by exact_mod_cast haspect
   have hR' : 1+g/(k:ℝ) ≤ R/r := (le_div_iff₀ hr).2 hR
   have hlog : g/(k+g/2) ≤ log (R/r) := by
     have h₀ := le_log_one_add_of_nonneg (div_nonneg gpos.le kpos.le)
@@ -54,13 +61,13 @@ private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
     div_le_div₀ hs hs₁ pi_pos pi_enclosure.2
   have haπ_sq := pow_le_pow_left₀ (show 0 ≤ a/c from div_nonneg (by positivity) (by norm_num [c,piUpper])) haπ 2
   simp only [div_pow] at haπ_sq
-  have hnmin : max 251 (1+a^2/c^2) ≤ (n:ℝ) :=
+  have hnmin : max (sizeFloor:ℝ) (1+a^2/c^2) ≤ (n:ℝ) :=
     max_le hn' ((add_le_add_right haπ_sq 1).trans hphase')
   have bridge :
-      max (max 251 (1+a^2/c^2)*g/((box.lastCutoff:ℝ)+g/2))
-        (20*(box.firstCutoff:ℝ)*g/((box.firstCutoff:ℝ)+g/2))
-        = (box.penaltyLower:ℝ) := by
-    unfold ScalarBox.penaltyLower penalty
+      max (max (sizeFloor:ℝ) (1+a^2/c^2)*g/((box.lastCutoff:ℝ)+g/2))
+        ((aspect:ℝ)*(box.firstCutoff:ℝ)*g/((box.firstCutoff:ℝ)+g/2))
+        = (box.penaltyLowerAt sizeFloor aspect:ℝ) := by
+    unfold ScalarBox.penaltyLowerAt penaltyAt
     push_cast
     dsimp only [a,c,g]
     simp only [div_pow,div_div]
@@ -78,9 +85,9 @@ private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
         apply (div_le_div_iff₀ (by positivity) (by positivity)).2
         nlinarith only [mul_nonneg (sq_nonneg g) (sub_nonneg.mpr k₁)]
     calc
-      _ = 20*(((box.firstCutoff:ℝ)*g)/((box.firstCutoff:ℝ)+g/2)) := by ring
-      _ ≤ 20*((k:ℝ)*g/((k:ℝ)+g/2)) := mul_le_mul_of_nonneg_left mono (by norm_num)
-      _ = (20*(k:ℝ))*(g/((k:ℝ)+g/2)) := by ring
+      _ = (aspect:ℝ)*(((box.firstCutoff:ℝ)*g)/((box.firstCutoff:ℝ)+g/2)) := by ring
+      _ ≤ (aspect:ℝ)*((k:ℝ)*g/((k:ℝ)+g/2)) := mul_le_mul_of_nonneg_left mono (Nat.cast_nonneg _)
+      _ = ((aspect:ℝ)*(k:ℝ))*(g/((k:ℝ)+g/2)) := by ring
       _ ≤ (n:ℝ)*(g/((k:ℝ)+g/2)) := mul_le_mul_of_nonneg_right asp' (by positivity)
       _ ≤ _ := mul_le_mul_of_nonneg_left hlog (by positivity)
 
@@ -205,18 +212,20 @@ private theorem prefactor_comparison {box : ScalarBox} {k : ℕ} {r δ : ℝ}
 
 /-- Interpret one accepted coefficient and scalar budget on its continuous
 height interval and over its full cutoff group. -/
-theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
-    (hbox : box.accepts costs factors = true)
+theorem ScalarBox.twoCircleBudgetAt {box : ScalarBox} {costs factors : List ℕ}
+    {sizeFloor aspect prefactorDivisor : ℕ} {margin : ℚ}
+    (hbox : box.acceptsAt sizeFloor aspect prefactorDivisor margin costs factors = true)
+    (hdivisor : 0 < prefactorDivisor)
     (hweights : factorsValid box.firstCutoff factors = true)
     {n k : ℕ} {s r : ℝ} (c : ℕ → ℝ)
     (hk : 8 ≤ k) (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
-    (hn : 251 ≤ n) (haspect : 20*k ≤ n)
+    (hn : sizeFloor ≤ n) (haspect : aspect*k ≤ n)
     (hs : 0 ≤ s) (hs₁ : (box.firstHeight:ℝ)/2 ≤ s) (hs₂ : s ≤ (box.lastHeight:ℝ)/2)
     (hr : 0 < r) (hrsq : r^2 = s^2+π^2) (hphase : 1 ≤ (n:ℝ)*(π/r)^2)
     (hrU : r ≤ fixedValue box.radius)
     (hc : k-1 ≤ costs.length) (hf : k-1 ≤ factors.length)
     (hcoeff : ∀ j < k-1, 0 ≤ c (j+1) ∧ c (j+1) ≤ fixedValue (costs[j]?.getD 0)) :
-    TwoCircleBudget n k s r (radialAmplitudeCost k c) := by
+    TwoCircleBudgetAt n k prefactorDivisor s r (radialAmplitudeCost k c) margin := by
   have kpos : (0:ℝ) < k := by exact_mod_cast (show 0 < k by omega)
   have hfirst : 0 < box.firstCutoff := by
     have hw := hweights
@@ -252,20 +261,26 @@ theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
     have := div_pos gpos kpos
     nlinarith only [mul_pos this hr]
   have hR₀ : 0 < R := hr.trans hR
-  have hscl := scalarBounds hbox
+  have hscl := scalarBoundsAt hbox
   have pref := prefactor_comparison hk hk₂ hr hrU hδ (rfl : δ = _)
-  have prefpos : 0 < 2*r/((π/r)*δ) := by positivity
-  have hpQ : 0 < box.prefactorUpper := by exact_mod_cast prefpos.trans_le pref
-  have hpLog := (Real.log_le_log prefpos pref).trans (prefactor_log_upper hpQ hscl.1)
+  have hdR : (0:ℝ) < prefactorDivisor := Nat.cast_pos.mpr hdivisor
+  have prefpos : 0 < (2*r/((π/r)*δ))/(prefactorDivisor:ℝ) := by positivity
+  have hpRef : (2*r/((π/r)*δ))/(prefactorDivisor:ℝ) ≤
+      ((box.prefactorUpper / prefactorDivisor : ℚ):ℝ) := by
+    push_cast
+    exact div_le_div_of_nonneg_right pref hdR.le
+  have hpQ : 0 < box.prefactorUpper / prefactorDivisor := by exact_mod_cast prefpos.trans_le hpRef
+  have hpLog := (Real.log_le_log prefpos hpRef).trans (prefactor_log_upper hpQ hscl.1)
   have hamp : radialAmplitudeCost k c ≤ (weightedSum costs factors:ℝ)/(scale:ℝ)^2 := by
     apply weightedSum_upper hc hf _ _ hcoeff
     intro j hj
     exact ⟨by positivity,factors_upper hweights hk₁ (hj.trans_le hf)⟩
   have hpen := radius_penalty hk hk₁ hk₂ hn haspect hs hs₁ hr hrsq hphase hlo
-  have hcost : (box.tick:ℝ)/8 + (weightedSum costs factors:ℝ)/(scale:ℝ)^2-box.penaltyLower < -5 := by
-    have hh : (box.logUpper (weightedSum costs factors):ℝ) < -5 := by exact_mod_cast hscl.2
-    simpa only [ScalarBox.logUpper,Rat.cast_sub,Rat.cast_add,Rat.cast_div,Rat.cast_pow,
-      Rat.cast_natCast, Rat.cast_ofNat] using hh
+  have hcost : (box.tick:ℝ)/8 + (weightedSum costs factors:ℝ)/(scale:ℝ)^2-
+      box.penaltyLowerAt sizeFloor aspect < -(margin:ℝ) := by
+    have hh := (Rat.cast_lt (K:=ℝ)).mpr hscl.2
+    simpa only [Rat.cast_sub,Rat.cast_add,Rat.cast_div,Rat.cast_pow,
+      Rat.cast_natCast,Rat.cast_ofNat,Rat.cast_neg] using hh
   refine ⟨R,δ,hR,hhi,hδ,hδhalf,hgap,?_⟩
   apply (Real.log_lt_iff_lt_exp (by positivity)).mp
   rw [Real.log_div hR₀.ne' hr.ne'] at hpen
@@ -273,5 +288,24 @@ theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
     Real.log_exp,Real.log_pow,Real.log_div hr.ne' hR₀.ne']
   linarith only [hpLog,hamp,hpen,hcost]
 
+/-- Interpret one accepted coefficient and scalar budget on its continuous
+height interval and over its full cutoff group. -/
+theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
+    (hbox : box.accepts costs factors = true)
+    (hweights : factorsValid box.firstCutoff factors = true)
+    {n k : ℕ} {s r : ℝ} (c : ℕ → ℝ)
+    (hk : 8 ≤ k) (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
+    (hn : 251 ≤ n) (haspect : 20*k ≤ n)
+    (hs : 0 ≤ s) (hs₁ : (box.firstHeight:ℝ)/2 ≤ s) (hs₂ : s ≤ (box.lastHeight:ℝ)/2)
+    (hr : 0 < r) (hrsq : r^2 = s^2+π^2) (hphase : 1 ≤ (n:ℝ)*(π/r)^2)
+    (hrU : r ≤ fixedValue box.radius)
+    (hc : k-1 ≤ costs.length) (hf : k-1 ≤ factors.length)
+    (hcoeff : ∀ j < k-1, 0 ≤ c (j+1) ∧ c (j+1) ≤ fixedValue (costs[j]?.getD 0)) :
+    TwoCircleBudget n k s r (radialAmplitudeCost k c) := by
+  simpa only [TwoCircleBudgetAt,TwoCircleBudget,Rat.cast_ofNat,Nat.cast_one,div_one] using
+    ScalarBox.twoCircleBudgetAt (ScalarBox.acceptsAt_of_legacy hbox) (by decide) hweights c hk hk₁ hk₂
+      hn haspect hs hs₁ hs₂ hr hrsq hphase hrU hc hf hcoeff
+
+#print axioms ScalarBox.twoCircleBudgetAt
 #print axioms ScalarBox.twoCircleBudget
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude

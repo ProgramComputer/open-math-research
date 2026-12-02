@@ -33,17 +33,17 @@ private theorem exp_normalized_taylor_eq_contourNumerator {k : ℕ} (hk : 2 ≤ 
 
 /-- A pointwise bound for the original trace on a circle that meets the
 certified distance, amplitude and decay bounds. -/
-theorem original_scaled_trace_of_circle_budget {n k : ℕ} (hk : 2 ≤ k)
-    {s R δ M : ℝ} (hs : 0 ≤ s) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+theorem original_scaled_trace_of_budget {n k : ℕ} (hk : 2 ≤ k)
+    {s R δ M B : ℝ} (hs : 0 ≤ s) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hcap : R ≤ (1+3/(k:ℝ))*numeratorRadius s)
     (hgap : ∀ w : ℂ, ‖w‖ = R → ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖)
     (hcost : ∑ j ∈ range (k-1), ‖numeratorLogSeries s (j+1)‖*((1+3/(k:ℝ))^(j+1)+1) ≤ M)
     (hbudget : let r := numeratorRadius s
-      (2*r/((π/r)*δ))*exp M*(r/R)^n ≤ exp (-5)) :
+      (r/((π/r)*δ))*exp M*(r/R)^n ≤ B) :
     let p := fourierRowPole s 0
     let r := ‖p‖
     let W := r/(2*‖contourNumerator k s p‖)*(r/R)^n
-    ∀ y : ℝ, W*‖originalFourierTrace k s R y‖ ≤ (π/r)/100 := by
+    ∀ y : ℝ, W*‖originalFourierTrace k s R y‖ ≤ (π/r)*B := by
   intro p r W y
   let ρ := numeratorRadius s
   let c := numeratorLogSeries s
@@ -68,16 +68,39 @@ theorem original_scaled_trace_of_circle_budget {n k : ℕ} (hk : 2 ≤ k)
   have hdiff : ‖G w-G p‖ ≤ M :=
     (intermediate_normalized_log_difference k c (fun j => ‖c j‖)
       (fun _ _ => le_rfl) hwcap hpcap).trans hcost'
-  have htrace := intermediate_scaled_logistic_trace hρ hR hδ hδ1 hbudget
+  have htrace := intermediate_scaled_logistic_trace_of_budget hρ hR hδ hδ1 hbudget
     G w p hdiff (hgap w hw)
   rw [hnum w,hnum p] at htrace
   change (‖p‖/(2*‖contourNumerator k s p‖)*(‖p‖/R)^n) *
-    ‖originalFourierTrace k s R y‖ ≤ (π/‖p‖)/100
+    ‖originalFourierTrace k s R y‖ ≤ (π/‖p‖)*B
   rw [hp]
-  exact htrace.trans ((mul_le_mul_of_nonneg_left intermediate_exp_neg_five_lt.le
-    (div_nonneg pi_pos.le hρ.le)).trans_eq (by ring))
+  exact htrace
+
+theorem original_scaled_trace_of_circle_budget {n k : ℕ} (hk : 2 ≤ k)
+    {s R δ M : ℝ} (hs : 0 ≤ s) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hcap : R ≤ (1+3/(k:ℝ))*numeratorRadius s)
+    (hgap : ∀ w : ℂ, ‖w‖ = R → ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖)
+    (hcost : ∑ j ∈ range (k-1), ‖numeratorLogSeries s (j+1)‖*((1+3/(k:ℝ))^(j+1)+1) ≤ M)
+    (hbudget : let r := numeratorRadius s
+      (2*r/((π/r)*δ))*exp M*(r/R)^n ≤ exp (-5)) :
+    let p := fourierRowPole s 0
+    let r := ‖p‖
+    let W := r/(2*‖contourNumerator k s p‖)*(r/R)^n
+    ∀ y : ℝ, W*‖originalFourierTrace k s R y‖ ≤ (π/r)/100 := by
+  intro p r W y
+  have hr : 0 < numeratorRadius s := numeratorRadius_pos s
+  have hradial :
+    (numeratorRadius s/((π/numeratorRadius s)*δ))*exp M*(numeratorRadius s/R)^n ≤ exp (-5) := by
+    apply le_trans _ hbudget
+    have hc : numeratorRadius s/((π/numeratorRadius s)*δ) ≤ 2*numeratorRadius s/((π/numeratorRadius s)*δ) :=
+      div_le_div_of_nonneg_right (by linarith only [hr]) (by positivity)
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc (exp_pos _).le) (by positivity)
+  have h := original_scaled_trace_of_budget hk hs hR hδ hδ1 hcap hgap hcost hradial y
+  exact h.trans ((mul_le_mul_of_nonneg_left intermediate_exp_neg_five_lt.le
+    (div_nonneg pi_pos.le (by positivity))).trans_eq (by ring))
 
 #print axioms original_principal_radius
 #print axioms original_row_pole_eq_point
+#print axioms original_scaled_trace_of_budget
 #print axioms original_scaled_trace_of_circle_budget
 end RepositoryQuotientAudit
