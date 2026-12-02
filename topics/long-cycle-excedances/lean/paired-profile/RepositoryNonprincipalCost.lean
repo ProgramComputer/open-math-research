@@ -55,7 +55,7 @@ theorem nonprincipal_slab_head_of_spec_of_slab_size (slab : Fin 9) {k n lower : 
   have h48 : X ≤ 48 := by dsimp [X]; fin_cases slab <;> norm_num [linearSlabX]
   have hpos : 0 < X := by dsimp [X]; fin_cases slab <;> norm_num [linearSlabX]
   have hk : 192 ≤ k := by
-    have hmax := Nat.mul_le_mul_right k h48
+    have hmax : linearSlabX slab*k ≤ 48*k := Nat.mul_le_mul_right k h48
     omega
   let T := (A.erase 0).erase (-1)
   have h0 : 0 ∉ T := by simp [T]
