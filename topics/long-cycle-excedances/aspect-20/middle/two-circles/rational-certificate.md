@@ -1,6 +1,6 @@
 # Rational amplitude certificate for the two circles
 
-The checker covers $251\le n<10000$, $8\le k\le499$, $20k\le n$, and all heights $s\ge0$ with $n(\pi/r)^2\ge1$, where $r^2=s^2+\pi^2$. This last condition gives $s^2\le(n-1)\pi^2<315^2$. The 104 intervals $[u,v]=[a/2,b/2]$ cover $[0,315]$. The 57 cutoff groups $[K,L]$ cover every integer from 8 through 499. The checker accepts all 5,928 boxes. Its largest rational log bound is approximately $-5.014982261$.
+The checker covers $251\le n\lt 10000$, $8\le k\le499$, $20k\le n$, and all heights $s\ge0$ with $n(\pi/r)^2\ge1$, where $r^2=s^2+\pi^2$. This last condition gives $s^2\le(n-1)\pi^2<315^2$. The 104 intervals $[u,v]=[a/2,b/2]$ cover $[0,315]$. The 57 cutoff groups $[K,L]$ cover every integer from 8 through 499. The checker accepts all 5,928 boxes. Its largest rational log bound is approximately $-5.014982261$.
 
 The input is the normalized logarithmic series for the original numerator. A coefficient majorant $c_j$ bounds the absolute coefficient at degree $j$ in the variable scaled by the principal radius. The two-circle argument supplies the analytic relation between the circle error and these coefficient majorants.
 

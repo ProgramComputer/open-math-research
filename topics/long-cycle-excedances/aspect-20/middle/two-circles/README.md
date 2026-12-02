@@ -67,8 +67,8 @@ numerator at the principal pole. [Pointwise verification](verification-pointwise
 The [boundary and root transfer](../centered/README.md)
 uses that circle for both adjacent sizes. [Full verification record for this range](verification.md)
 
-The proposed [lower-size extension](lower-sizes.md) gives the statement,
-four-fifths seam argument and exact arithmetic checks for $251\le n\lt 1000$.
+The [checked lower-size theorem](lower-sizes.md) uses the four-fifths seam
+and covers $251\le n\lt 1000$ under the same cutoff and aspect conditions.
 
 Rebuild the original analytic dependencies, regenerate all ledger modules,
 and replay the endpoint on the common research pin.

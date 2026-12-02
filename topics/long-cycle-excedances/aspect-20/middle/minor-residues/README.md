@@ -1,6 +1,6 @@
 # Intermediate minor residues on the wider circle
 
-Take $251\le n<10000$, $k\ge8$ and $20k\le n$. Let $r^2=s^2+\pi^2$ with $s\ge0$, and suppose $n(\pi/r)^2\ge1$. The circle may have radius up to $(1+3/k)r$. For positive nonprincipal pole index $j\ge1$, use $w_j=s+(2j+1)\pi i$. Define $T$ as the original generating numerator at argument $-\exp(-s)$.
+Take $251\le n\lt 10000$, $k\ge8$ and $20k\le n$. Let $r^2=s^2+\pi^2$ with $s\ge0$, and suppose $n(\pi/r)^2\ge1$. The circle may have radius up to $(1+3/k)r$. For positive nonprincipal pole index $j\ge1$, use $w_j=s+(2j+1)\pi i$. Define $T$ as the original generating numerator at argument $-\exp(-s)$.
 
 An enclosed pole satisfies the pointwise bound
 
