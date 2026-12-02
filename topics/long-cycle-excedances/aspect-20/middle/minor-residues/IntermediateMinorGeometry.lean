@@ -98,7 +98,7 @@ theorem box_support {b : Box} {k p : ℕ} {s r W : ℝ} (hb : b.Admissible) (hbo
   exact hh.trans (mul_le_mul (shift_antitone (by omega) hK) (add_le_add (le_refl (1:ℝ)) hu)
     (by positivity) (by positivity))
 
-theorem box_size {b : Box} {n k : ℕ} {s r : ℝ} (hn : 1000 ≤ n) (ha : 20*k ≤ n)
+theorem box_size {b : Box} {n k : ℕ} {s r : ℝ} (hn : 251 ≤ n) (ha : 20*k ≤ n)
     (hbox : b.Contains k s) (hr : 0 < r) (hrsq : r^2=s^2+π^2)
     (hm : 1 ≤ (n:ℝ)*(π/r)^2) : (b.sizeLower:ℝ) ≤ n := by
   obtain ⟨hkl,_,hsl,_⟩ := hbox
@@ -141,12 +141,7 @@ theorem box_radial {b : Box} {n p : ℕ} {s r W : ℝ} (hp : 1 ≤ p) (hs : 0 �
     rw [he]
     exact add_le_add (le_refl (1:ℝ)) (mul_le_mul_of_nonneg_left hσ hp2)
   have hu1 : 0 < 1+u := by linarith only [hu]
-  have hlog : u/(1+u) ≤ log (1+u) := by
-    have h := log_le_sub_one_of_pos (inv_pos.mpr hu1)
-    rw [log_inv] at h
-    have he : u/(1+u)=1-(1+u)⁻¹ := by field_simp; ring
-    rw [he]
-    linarith only [h]
+  have hlog : 2*u/(u+2) ≤ log (1+u) := le_log_one_add_of_nonneg hu
   have hlogLo := hlog.trans ((log_le_log_iff hu1 (sq_pos_of_pos (div_pos hW hr))).mpr huW)
   have hlogr : log ((W/r)^2) = -(2*log (r/W)) := by
     rw [log_pow,log_div hW.ne' hr.ne',log_div hr.ne' hW.ne']
@@ -154,14 +149,15 @@ theorem box_radial {b : Box} {n p : ℕ} {s r W : ℝ} (hp : 1 ≤ p) (hs : 0 �
     ring
   rw [hlogr] at hlogLo
   have hL := mul_le_mul_of_nonneg_left hlogLo (Nat.cast_nonneg (α:=ℝ) n)
-  have hN := mul_le_mul_of_nonneg_right hn (div_nonneg hu hu1.le)
+  have hN := mul_le_mul_of_nonneg_right hn (show 0 ≤ 2*u/(u+2) by positivity)
   apply (log_le_log_iff (pow_pos (div_pos hr hW) _) (exp_pos _)).mp
   rw [log_pow,log_exp]
   unfold Box.geometric
   push_cast
-  change (n:ℝ)*log (r/W) ≤ -((b.sizeLower:ℝ)*u/(2*(1+u)))
-  have he : (b.sizeLower:ℝ)*u/(2*(1+u)) = (b.sizeLower:ℝ)*(u/(1+u))/2 := by
-    field_simp
+  change (n:ℝ)*log (r/W) ≤ -((b.sizeLower:ℝ)*u/(2+u))
+  have he : (b.sizeLower:ℝ)*u/(2+u) = (b.sizeLower:ℝ)*(2*u/(u+2))/2 := by
+    rw [add_comm 2 u]
+    ring
   rw [he]
   nlinarith only [hL,hN]
 

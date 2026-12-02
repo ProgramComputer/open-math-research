@@ -13,8 +13,8 @@ TOPIC = HERE.parents[2]
 LEAN = TOPIC / "lean"
 WIDE = runpy.run_path(str(LEAN / "fourier-wide-interlacing/check.py"))
 BASE = WIDE["BASE"]
-FINAL = "OriginalIntermediateTwoCircleInterlacing"
-FINAL_THEOREM = "RepositoryQuotientAudit.original_intermediate_aspect20_interlacing"
+FINAL = "OriginalSmallTwoCircleInterlacing"
+FINAL_THEOREM = "RepositoryQuotientAudit.original_small_intermediate_aspect20_interlacing"
 GENERATED_ROOT = "RationalAmplitudeAllHeights"
 
 
@@ -88,7 +88,7 @@ def main():
     parser.add_argument("--plan", action="store_true")
     args = parser.parse_args()
     ordered, frozen = plan()
-    withheld = {"RationalAmplitudeActual", FINAL}
+    withheld = {"RationalAmplitudeActual", "OriginalIntermediateTwoCircleInterlacing", FINAL}
     front = {name: data for name, data in ordered.items() if name not in withheld}
     if args.plan:
         print("Tracked pre-ledger modules:", " ".join(front))
@@ -102,13 +102,22 @@ def main():
     archive = args.retained_imports.resolve(strict=True) if args.retained_imports else None
     common = runpy.run_path(str(LEAN / "common-pin/check.py"))
     BASE["start"](project, archive, common)
-    checked = {"OriginalIntermediateTwoCircleTrace", "IntermediateScaledTrace",
-               "OriginalWideScaledTraceBoundary"}
+    checked = {
+        "OriginalIntermediateTwoCircleTrace", "IntermediateScaledTrace",
+        "OriginalWideScaledTraceBoundary", "RationalAmplitudeRadial", "RationalAmplitudeSelection",
+        "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
+        "RepositoryMediumWideRootTransfer", "SmallWideJoinAngle", "SmallWidePhaseCap",
+    }
     BASE["compile_closure"](
         project, front, frozen, new=checked,
         final="RepositoryQuotientAudit.original_scaled_trace_of_circle_budget",
         strict=True,
     )
+    # The common declaration reporter handles single-namespace sources.
+    # IntermediateMinorArithmetic also has a nested Box namespace.
+    common["run"](project, "lake", "env", "leanchecker", "--verbose", "IntermediateMinorArithmetic")
+    print("kernel_replay_exit=0 IntermediateMinorArithmetic", flush=True)
+    subprocess.run([sys.executable, "-B", str(HERE / "check_small_seam.py")], check=True)
     compile_generated(project, common, args.jobs)
     BASE["compile_closure"](project, ordered, frozen, new=withheld, final=FINAL_THEOREM,
                             reuse=True, strict=True)

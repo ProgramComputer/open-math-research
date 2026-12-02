@@ -12,31 +12,22 @@ namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances LongCycles Real Set
 open LongCycleBounds LongCycleFinite
 
-/-- Centered-row estimates supply the middle list above the fractional seam.
-An ordered exterior list below that seam then yields original interlacing. -/
-theorem original_wide_interlacing_of_centered_and_exterior_of_aspect20 {n k : ℕ} (hn : 1000 ≤ n)
-    (hk : 8 ≤ k) (hratio : 20*k ≤ n) (hcentered : WideCenteredRows n k)
+/-- Centered rows and ordered exterior roots join at a sample with the
+specified phase and radius margins. -/
+theorem original_wide_interlacing_of_centered_before_sample
+    {n k : ℕ} {b : ℝ} (hk : 8 ≤ k) (hkn : k ≤ n) (hb : 0 ≤ b)
+    (hm : b^2+π^2 ≤ (n:ℝ)*π^2)
+    (hjoin : principalPhaseX n k b < ((uniformJoinRank n:ℝ)+1)*π)
+    (hcentered : WideCenteredRows n k)
     (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
-      0 < f i ∧ f i < exp (-uniformJoinLog n) ∧
+      0 < f i ∧ f i < exp (-b) ∧
       (enumerator n k).eval (-f i) = 0 ∧
       0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
   let H := uniformJoinRank n
-  let b := uniformJoinLog n
   have hk₂ : 2 ≤ k := by omega
   have hk₇ : 7 ≤ k := by omega
-  have hkn : k≤n := by omega
-  have hb : 0≤b := (by positivity : 0 ≤ 2*sqrt (n:ℝ)).trans (medium_uniform_join_geometry hn).2.2.2.1.le
-  have hm := (medium_uniform_join_radius_sq hn).le
-  have hjoin : principalPhaseX n k b < ((H:ℝ)+1)*π := by
-    have ht := medium_uniform_join_height_of_aspect20 hn hratio
-    have hpole : poleAngle b = uniformJoinAngle n := by
-      rw [poleAngle,show b = uniformJoinLog n from rfl,medium_arctan_uniform_join hn]
-      ring
-    have him := principalLogTilt_im_bound hk₇ ht.le
-    rw [principalPhaseX,hpole]
-    exact medium_uniform_join_phase_from_imag hn him
   have hcenter : ((n/2:ℕ):ℝ)*π ≤ principalPhaseX n k 0 := by
     rw [original_principal_phase_at_zero hk₂]
     have hz : 2*((n/2:ℕ):ℝ)≤n := by exact_mod_cast (show 2*(n/2)≤n by omega)
@@ -69,6 +60,32 @@ theorem original_wide_interlacing_of_centered_and_exterior_of_aspect20 {n k : �
       exact ⟨by linarith only [hi.2],by linarith only [hi.1],by simpa only [neg_neg] using h0,
         by simpa only [neg_neg] using hs⟩)
   exact original_interlacing_of_literal_half_roots hk₂ hkn u hu hroots
+
+/-- Centered-row estimates supply the middle list above the fractional seam.
+An ordered exterior list below that seam then yields original interlacing. -/
+theorem original_wide_interlacing_of_centered_and_exterior_of_aspect20 {n k : ℕ} (hn : 1000 ≤ n)
+    (hk : 8 ≤ k) (hratio : 20*k ≤ n) (hcentered : WideCenteredRows n k)
+    (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
+      0 < f i ∧ f i < exp (-uniformJoinLog n) ∧
+      (enumerator n k).eval (-f i) = 0 ∧
+      0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
+    StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
+    WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
+  let H := uniformJoinRank n
+  let b := uniformJoinLog n
+  have hk₇ : 7 ≤ k := by omega
+  have hb : 0≤b := (by positivity : 0 ≤ 2*sqrt (n:ℝ)).trans (medium_uniform_join_geometry hn).2.2.2.1.le
+  have hm := (medium_uniform_join_radius_sq hn).le
+  have hjoin : principalPhaseX n k b < ((H:ℝ)+1)*π := by
+    have ht := medium_uniform_join_height_of_aspect20 hn hratio
+    have hpole : poleAngle b = uniformJoinAngle n := by
+      rw [poleAngle,show b = uniformJoinLog n from rfl,medium_arctan_uniform_join hn]
+      ring
+    have him := principalLogTilt_im_bound hk₇ ht.le
+    rw [principalPhaseX,hpole]
+    exact medium_uniform_join_phase_from_imag hn him
+  exact original_wide_interlacing_of_centered_before_sample hk (by omega) hb hm hjoin
+    hcentered exterior
 
 theorem original_wide_interlacing_of_centered_and_exterior {n k : ℕ} (hn : 1000 ≤ n)
     (hk : 8 ≤ k) (hratio : 25*k ≤ n) (hcentered : WideCenteredRows n k)

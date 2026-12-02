@@ -12,7 +12,7 @@ open private odd_pole_norm_square from RepositoryWideResidues
 
 /-- Pointwise normalized original residue on the wider intermediate circle. -/
 theorem original_intermediate_wide_minor_ratio {n k i : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
     {s : ℝ} (hs : 0 ≤ s)
     (hcap : ‖coherentPole s ((i+1:ℕ):ℤ)‖ ≤ (1+3/(k:ℝ))*‖coherentPole s 0‖)
     (hsine : 1 ≤ (n:ℝ)*(π/‖coherentPole s 0‖)^2) :
@@ -86,7 +86,7 @@ theorem original_intermediate_wide_minor_ratio {n k i : ℕ}
 /-- Original old-row and signed successor residue sums on the widened circle
 throughout the intermediate size band. -/
 theorem original_intermediate_wide_minor_sums {n k : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
     {s R : ℝ} (hs : 0 ≤ s) (I : Finset ℕ) :
     let p := coherentPole s 0
     let r := ‖p‖

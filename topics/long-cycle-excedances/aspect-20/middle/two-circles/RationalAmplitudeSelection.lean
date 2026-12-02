@@ -37,7 +37,7 @@ theorem cutoffGroupsCover_of_check {groups : List CertifiedCutoffGroup}
 
 /-- The uniform conclusion on a single height interval. -/
 def HeightBudget (first last : ℕ) : Prop :=
-  ∀ {n k : ℕ} {s : ℝ}, 8 ≤ k → k ≤ 499 → 1000 ≤ n → 20*k ≤ n →
+  ∀ {n k : ℕ} {s : ℝ}, 8 ≤ k → k ≤ 499 → 251 ≤ n → 20*k ≤ n →
     0 ≤ s → (first:ℝ)/2 ≤ s → s ≤ (last:ℝ)/2 →
     1 ≤ (n:ℝ)*(π/numeratorRadius s)^2 →
     TwoCircleBudget n k s (numeratorRadius s)
@@ -100,7 +100,7 @@ theorem HeightBudget.join {first middle last : ℕ} (left : HeightBudget first m
 /-- These are the exact size and height constraints supplying the checked
 domain. The bound on n is on the old row. -/
 theorem HeightBudget.actual {n k : ℕ} {s : ℝ} (budget : HeightBudget 0 630)
-    (hk : 8 ≤ k) (hnlo : 1000 ≤ n) (hnhi : n < 10000) (haspect : 20*k ≤ n)
+    (hk : 8 ≤ k) (hnlo : 251 ≤ n) (hnhi : n < 10000) (haspect : 20*k ≤ n)
     (hs : 0 ≤ s) (hphase : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2) :
     TwoCircleBudget n k s (numeratorRadius s)
       (radialAmplitudeCost k (fun j => ‖numeratorLogSeries s j‖)) := by
