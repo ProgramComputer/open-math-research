@@ -12,23 +12,16 @@ namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances LongCycles Real Set
 open LongCycleBounds LongCycleFinite
 
-/-- Ordered exterior witnesses below the fractional seam suffice for original
-consecutive interlacing at cutoff at least one hundred and aspect at least
-forty-eight. The original centered estimates supply the entire middle list. -/
-theorem original_medium_wide_interlacing_of_exterior {n k : ℕ} (hk : 100 ≤ k)
-    (hratio : 48*k ≤ n)
+/-- Centered-row estimates supply the middle list above the fractional seam.
+An ordered exterior list below that seam then yields original interlacing. -/
+theorem original_wide_interlacing_of_centered_and_exterior {n k : ℕ} (hn : 1000 ≤ n)
+    (hk : 8 ≤ k) (hratio : 25*k ≤ n) (hcentered : WideCenteredRows n k)
     (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
       0 < f i ∧ f i < exp (-uniformJoinLog n) ∧
       (enumerator n k).eval (-f i) = 0 ∧
       0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
-  have hn : 4800 ≤ n := by omega
-  have hcentered : WideCenteredRows n k := by
-    intro s hs
-    have hkpos : (0:ℝ) < k := Nat.cast_pos.mpr (by omega)
-    have hr : (48:ℝ)*(k:ℝ) ≤ n := by exact_mod_cast hratio
-    exact original_wide_centered_rows hk hs ((le_div_iff₀ hkpos).mpr hr)
   let H := uniformJoinRank n
   let b := uniformJoinLog n
   have hk₂ : 2 ≤ k := by omega
@@ -37,7 +30,7 @@ theorem original_medium_wide_interlacing_of_exterior {n k : ℕ} (hk : 100 ≤ k
   have hb : 0≤b := (by positivity : 0 ≤ 2*sqrt (n:ℝ)).trans (medium_uniform_join_geometry hn).2.2.2.1.le
   have hm := (medium_uniform_join_radius_sq hn).le
   have hjoin : principalPhaseX n k b < ((H:ℝ)+1)*π := by
-    have h25 : (25:ℝ)*(k:ℝ) ≤ n := by exact_mod_cast (show 25*k ≤ n by omega)
+    have h25 : (25:ℝ)*(k:ℝ) ≤ n := by exact_mod_cast hratio
     have hs := sqrt_le_sqrt h25
     rw [sqrt_mul (by norm_num : (0:ℝ) ≤ 25), show sqrt (25:ℝ) = 5 by
       rw [show (25:ℝ) = 5^2 by norm_num, Real.sqrt_sq (by norm_num)]] at hs
@@ -83,5 +76,24 @@ theorem original_medium_wide_interlacing_of_exterior {n k : ℕ} (hk : 100 ≤ k
         by simpa only [neg_neg] using hs⟩)
   exact original_interlacing_of_literal_half_roots hk₂ hkn u hu hroots
 
+/-- At cutoff one hundred and aspect forty-eight the established original
+centered bounds supply the middle without a separate hypothesis. -/
+theorem original_medium_wide_interlacing_of_exterior {n k : ℕ} (hk : 100 ≤ k)
+    (hratio : 48*k ≤ n)
+    (exterior : ∃ f : Fin (uniformJoinRank n) → ℝ, StrictMono f ∧ ∀ i,
+      0 < f i ∧ f i < exp (-uniformJoinLog n) ∧
+      (enumerator n k).eval (-f i) = 0 ∧
+      0 < (-1:ℝ)^(i.val+2)*(enumerator (n+1) k).eval (-f i)) :
+    StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
+    WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
+  apply original_wide_interlacing_of_centered_and_exterior (by omega) (by omega) (by omega) _ exterior
+  intro s hs
+  have hkpos : (0:ℝ) < k := Nat.cast_pos.mpr (by omega)
+  have hr : (48:ℝ)*(k:ℝ) ≤ n := by exact_mod_cast hratio
+  exact original_wide_centered_rows hk hs ((le_div_iff₀ hkpos).mpr hr)
+
+#check @original_wide_interlacing_of_centered_and_exterior
+#check @original_medium_wide_interlacing_of_exterior
+#print axioms original_wide_interlacing_of_centered_and_exterior
 #print axioms original_medium_wide_interlacing_of_exterior
 end RepositoryQuotientAudit
