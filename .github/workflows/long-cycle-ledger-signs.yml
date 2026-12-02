@@ -1,5 +1,7 @@
 name: Original long-cycle ledger sign reflection
 on:
+  push:
+    branches: [review/long-cycle-intermediate-sign-reflection]
   pull_request:
     branches: [research]
     paths:
