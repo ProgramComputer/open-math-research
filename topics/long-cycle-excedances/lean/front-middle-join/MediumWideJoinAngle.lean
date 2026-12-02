@@ -7,10 +7,10 @@ open Real
 
 /-- The original fractional seam retains its angular and radius margins
 from size 1000. -/
-theorem medium_uniform_join_geometry {n : ℕ} (hn : 1000 ≤ n) :
+theorem medium_uniform_join_geometry_strong {n : ℕ} (hn : 1000 ≤ n) :
     0 < uniformJoinAngle n ∧ uniformJoinAngle n < 1/25 ∧
       1 < (n:ℝ)*sin (uniformJoinAngle n)^2 ∧
-      2*√(n:ℝ) < uniformJoinLog n ∧
+      (12/5)*√(n:ℝ) < uniformJoinLog n ∧
       uniformJoinLog n < (n:ℝ)/((uniformJoinRank n:ℝ)+5/6) := by
   let z := √(n:ℝ)
   let a := (uniformJoinRank n:ℝ)+5/6
@@ -64,12 +64,12 @@ theorem medium_uniform_join_geometry {n : ℕ} (hn : 1000 ≤ n) :
   have hcos : (99/100:ℝ) < cos θ := by
     have hθsq := pow_le_pow_left₀ hθpos.le hθsmall.le 2
     linarith only [hθsq, one_sub_sq_div_two_le_cos (x := θ)]
-  have hlog : 2*z < uniformJoinLog n := by
+  have hlog : (12/5)*z < uniformJoinLog n := by
     have hsin := mul_le_mul_of_nonneg_right (sin_le hθpos.le) hz₀.le
     have hc := mul_lt_mul_of_pos_left hcos pi_pos
-    have h : 2*z*sin θ < π*cos θ := by
+    have h : (12/5)*z*sin θ < π*cos θ := by
       nlinarith only [hsin,hθz₂,hc,pi_pos]
-    change 2*z < π/tan θ
+    change (12/5)*z < π/tan θ
     rw [tan_eq_sin_div_cos,div_div_eq_mul_div]
     exact (lt_div_iff₀ hs₀).mpr h
   have hxUpper : uniformJoinLog n < (n:ℝ)/a := by
@@ -82,6 +82,15 @@ theorem medium_uniform_join_geometry {n : ℕ} (hn : 1000 ≤ n) :
     rw [← hinv]
     exact htan
   exact ⟨hθpos,hθsmall,hmid,hlog,hxUpper⟩
+
+theorem medium_uniform_join_geometry {n : ℕ} (hn : 1000 ≤ n) :
+    0 < uniformJoinAngle n ∧ uniformJoinAngle n < 1/25 ∧
+      1 < (n:ℝ)*sin (uniformJoinAngle n)^2 ∧
+      2*√(n:ℝ) < uniformJoinLog n ∧
+      uniformJoinLog n < (n:ℝ)/((uniformJoinRank n:ℝ)+5/6) := by
+  obtain ⟨h₀,h₁,h₂,h₃,h₄⟩ := medium_uniform_join_geometry_strong hn
+  have h : 2*√(n:ℝ) ≤ (12/5)*√(n:ℝ) := by linarith only [sqrt_nonneg (n:ℝ)]
+  exact ⟨h₀,h₁,h₂,h.trans_lt h₃,h₄⟩
 
 theorem medium_arctan_uniform_join {n : ℕ} (hn : 1000 ≤ n) :
     arctan (uniformJoinLog n/π) = π/2-uniformJoinAngle n := by
@@ -127,6 +136,7 @@ theorem medium_uniform_join_phase_from_imag {n : ℕ} (hn : 1000 ≤ n) {γ : �
   nlinarith only [he,hθ,(abs_lt.mp hγ).1,pi_gt_d2]
 
 #print axioms medium_uniform_join_geometry
+#print axioms medium_uniform_join_geometry_strong
 #print axioms medium_arctan_uniform_join
 #print axioms medium_uniform_join_radius_sq
 #print axioms medium_uniform_join_phase_from_imag

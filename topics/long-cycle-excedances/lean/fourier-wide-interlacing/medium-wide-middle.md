@@ -18,3 +18,17 @@ python3 -Bu topics/long-cycle-excedances/lean/fourier-wide-interlacing/check-med
 ```
 
 The narrower proof at size 4,800 first compiled and replayed at `c63dbead09f219021656c7afcc1d0bbc894f7931`. The generalized source has an independent agent-assisted review of the seam, phase signs, root-list join, and literal theorem scope. The reviewer disclosed work on existing supplying results. [Earlier run](https://github.com/ProgramComputer/open-math-research/actions/runs/46936907685) · [Independent review](https://github.com/ProgramComputer/open-math-research/pull/387#pullrequestreview-6156548363)
+
+## Fractional seam at aspect twenty
+
+For $n\ge1000$, the same fractional seam satisfies
+$b>(12/5)\sqrt n$. Use $\cos\theta>99/100$ and
+$\theta\sqrt n\le(19/50)\pi$ in
+$b=\pi\cos\theta/\sin\theta$. If $20k\le n$, then
+$(12/5)\sqrt n\ge10\sqrt k$, so the principal phase estimate applies
+at the seam. The existing phase cells supply the signed middle list.
+
+`RepositoryQuotientAudit.original_wide_interlacing_of_centered_and_exterior_of_aspect20`
+gives the original strict quotient and weak literal interlacing conclusions
+for $n\ge1000$, $k\ge8$ and $20k\le n$, with the centered rows and the
+ordered exterior witnesses as hypotheses.
