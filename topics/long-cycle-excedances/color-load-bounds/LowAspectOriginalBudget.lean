@@ -18,9 +18,10 @@ theorem original_low_aspect_increment_budgets_of_size (sharp : Bool) {n k p q : 
   let D := 1+(8/3:ℝ)*((k:ℝ)*q/n)
   let α := (enumerator n k).coeff q/(q:ℝ)^n
   let B := (p:ℝ)/((n:ℝ)+1)+(57/100)/sqrt (k:ℝ)+1/1000000
+  have hmin : 1000 ≤ n := by cases sharp <;> simp at hn <;> omega
   have hD : 0 < D := by dsimp [D]; positivity
   have low := original_intermediate_front_alpha_lower_at_rank_from_two
-    (show 1000 ≤ n by cases sharp <;> simp at hn <;> omega) hN hq hl (show n ≤ 21*k by omega) hc
+    hmin hN hq hl (show n ≤ 21*k by omega) hc
   change 99/(100*D) ≤ α at low
   have hα := (div_pos (by norm_num : (0:ℝ) < 99) (mul_pos (by norm_num) hD)).trans_le low
   have lower : 99/100 ≤ α*D := by

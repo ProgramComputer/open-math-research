@@ -17,10 +17,17 @@ theorem low_aspect_row_budgets_of_size (sharp : Bool) {n k p q : ℕ} (hn : (if 
         B*D < (if sharp then 57/100 else 59/100)*(99/100)) := by
   let v := sqrt (n:ℝ)
   let z := sqrt (k:ℝ)/v
+  have hmin : 1000 ≤ n := by cases sharp <;> simp at hn <;> omega
   have hn0 : 0 < (n:ℝ) := Nat.cast_pos.mpr (by omega)
   have hv : (if sharp then 57 else 31) ≤ v := by
-    cases sharp <;> simp only [Bool.false_eq_true, ↓reduceIte] at hn ⊢ <;>
-      apply (le_sqrt (by norm_num) hn0.le).mpr <;> norm_num <;> exact_mod_cast (show _ ≤ n by omega)
+    cases sharp
+    · exact (le_sqrt (by norm_num : (0:ℝ) ≤ 31) hn0.le).mpr (by
+        norm_num
+        exact_mod_cast (show 961 ≤ n by omega))
+    · have hsharp : 3300 ≤ n := hn
+      exact (le_sqrt (by norm_num : (0:ℝ) ≤ 57) hn0.le).mpr (by
+        norm_num
+        exact_mod_cast (show 3249 ≤ n by omega))
   have hV : v ≤ 100 := (sqrt_le_iff).mpr ⟨by norm_num, by exact_mod_cast hN⟩
   have hpos : 0 < v := sqrt_pos.mpr hn0
   have hv2 : v^2=n := sq_sqrt hn0.le

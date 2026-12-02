@@ -66,14 +66,14 @@ theorem original_signed_window_from_two {n k h : ℕ} (hn : 1000 ≤ n) (hN : n 
     rcases sector with old|low
     · have e := intermediate_relative_step hn hN old.1 old.2 hp hq (window_mesh hm) hcen
       exact ⟨e.1,e.2.trans (by norm_num)⟩
-    · have e := low_aspect_relative_step_of_size false hn hN.le low.1 low.2 hp hq (window_mesh hm) hcen
+    · have e := low_aspect_relative_step_of_size false hn (by omega) hN.le low.1 low.2 hp hq (window_mesh hm) hcen
       exact ⟨e.1,e.2.1⟩
   have atCenter : δ h/α h < 59/100 := by
     rcases sector with old|low
     · have e := intermediate_relative_step (p:=h) (q:=h) hn hN old.1 old.2 hh hh
         (window_mesh (show h ≤ J by omega)) (by omega : h ≤ H+1)
       exact e.2.trans (by norm_num)
-    · have e := low_aspect_relative_step_of_size false (p:=h) (q:=h) hn hN.le low.1 low.2 hh hh
+    · have e := low_aspect_relative_step_of_size false (p:=h) (q:=h) hn (by omega) hN.le low.1 low.2 hh hh
         (window_mesh (show h ≤ J by omega)) (by omega : h ≤ H+1)
       exact e.2.2 hH hH
   have absolute (p q : ℕ) (hp : 0<p) (hq : 0<q) (hm : p ≤ J) (hcen : q ≤ H+1) :

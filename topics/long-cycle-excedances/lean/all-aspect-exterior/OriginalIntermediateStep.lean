@@ -50,20 +50,19 @@ theorem original_intermediate_normalized_step {n k p : ℕ} (hn : 1000 ≤ n) (h
 
 /-- Bound the change of the literal normalized strict-excedance coefficient,
 including its sign asymmetry, when the new maximum is inserted. -/
-theorem original_intermediate_normalized_step_two_cycles_of_cutoff {n k p : ℕ} (hN : n ≤ 10000)
+theorem original_intermediate_normalized_step_two_cycles_of_cutoff {n k p : ℕ} (hn : 1000 ≤ n) (hN : n ≤ 10000)
     (hk : 250 ≤ k) (hc : 2*k ≤ n) (hp : 0 < p) (hr : 4*p^2 ≤ n) :
     let α (m : ℕ) := (enumerator m k).coeff p/(p:ℝ)^m;
     -(1/1000000:ℝ) ≤ (p:ℝ)*(α (n+1)-α n) ∧
       (p:ℝ)*(α (n+1)-α n) ≤ (p:ℝ)/((n:ℝ)+1)+(57/100)/√(k:ℝ)+1/1000000 :=
-  normalized_step_of_acceptance (by omega) hN (by omega) hp hr (intermediate_acceptance_step_two_cycles_of_cutoff hk hc hp)
+  normalized_step_of_acceptance hn hN (by omega) hp hr (intermediate_acceptance_step_two_cycles_of_cutoff hk hc hp)
 
 theorem original_intermediate_normalized_step_two_cycles {n k p : ℕ} (hN : n ≤ 10000)
     (hk : 1500 ≤ k) (hc : 2*k ≤ n) (hp : 0 < p) (hr : 4*p^2 ≤ n) :
     let α (m : ℕ) := (enumerator m k).coeff p/(p:ℝ)^m;
     -(1/1000000:ℝ) ≤ (p:ℝ)*(α (n+1)-α n) ∧
       (p:ℝ)*(α (n+1)-α n) ≤ (p:ℝ)/((n:ℝ)+1)+(57/100)/√(k:ℝ)+1/1000000 :=
-  original_intermediate_normalized_step_two_cycles_of_cutoff hN (by omega) hc hp hr
-
+  original_intermediate_normalized_step_two_cycles_of_cutoff (by omega) hN (by omega) hc hp hr
 
 #print axioms original_intermediate_normalized_step
 #print axioms original_intermediate_normalized_step_two_cycles_of_cutoff
