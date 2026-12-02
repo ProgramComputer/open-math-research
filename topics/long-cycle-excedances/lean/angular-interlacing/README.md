@@ -26,3 +26,5 @@ Use Lean 4.33.1 at the repository research pin. The checker traces the original 
 python3 -I -B topics/long-cycle-excedances/lean/angular-interlacing/check.py --plan
 python3 -I -B topics/long-cycle-excedances/lean/angular-interlacing/check.py /tmp/angular-interlacing-verification
 ~~~
+
+[Four interlacing ranges for the original permutation rows](intermediate-ranges.md)
