@@ -37,7 +37,7 @@ $$
 
 The program reuses the proven numerator majorants and their outward-rounded evaluations. It checks 57 cutoff groups covering $8\le k\le499$ and 630 height intervals covering $0\le s\le315$. All 35,910 bounds on the circle error divided by $S$ are strictly below $1/100$. It used the isolated radius in 3,170 boxes and the two-candidate bound in 32,740. Every pass is decided by an Arb interval comparison. The decimal maxima in the output are diagnostics. [Checker](check.py) · [Recorded run](output.txt) · [Underlying numerator bounds](../amplitude-review/review.md)
 
-Run the checker from the repository root with python-flint installed. Lean 4.33.1 compiled both radius lemmas and audited their axioms. The numerical inequalities have an Arb replay. The normalized coefficient comparison and trace bound also compiled on the research pin. The remaining analytic obligation is to instantiate the coefficient bounds for the original cutoff logarithm on each real-height interval. [Coefficient and trace comparison](IntermediateCircleNumerator.lean)
+Run the checker from the repository root with python-flint installed. Lean 4.33.1 compiled both radius lemmas and audited their axioms. The numerical inequalities have an Arb replay. The normalized coefficient comparison and trace bound also compiled on the research pin. The two estimates below now bound the original cutoff logarithm on real-height intervals. The scalar certificate selects the applicable bound at each degree. [Coefficient and trace comparison](IntermediateCircleNumerator.lean)
 
 ```sh
 python -I -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check.py
@@ -53,6 +53,8 @@ The following driver uses the same pinned toolchain and checks the new modules w
 python3 -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py --plan
 python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py /tmp/long-cycle-two-circles
 ```
+
+At `6c8b8dd1263b8b40829e3527c3045256099aac89`, Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and mathlib `0df444a360eaa60ab8c11dca51a86af692955474` compiled 19 repository modules. The bundled kernel checker replayed all nine new modules, and 15 endpoint declarations passed their axiom audit. Reconstructing the build inputs independently reproduced all 19 staged digests. The original positive-frequency theorem is `RepositoryQuotientAudit.original_cutoff_frequency_box`. Its axioms are `propext`, `Classical.choice` and `Quot.sound`. The raw report's SHA-256 is `c867418e111faa58439f3c93a41ee53c36e09f3837a8ee13e1de049510f0783a`. [Pinned build](https://github.com/ProgramComputer/open-math-research/actions/runs/46962950135) · [Verification report](https://github.com/ProgramComputer/open-math-research/actions/runs/46962950135/artifacts/15650845318)
 
 ## Original consecutive rows
 
