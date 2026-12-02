@@ -63,7 +63,10 @@ theorem occupation_all_atoms {n k N : ℕ} (hk : 0 < k) {x u A θ J B : ℝ}
   by_cases h : k ∣ N
   · obtain ⟨j,hj⟩ := h
     have hNj : N=j*k := by rw [hj,Nat.mul_comm]
-    have hjp : 0 < j := by by_contra! h'; have he : j=0 := by omega; simp [he] at hNj; omega
+    have hjp : 0 < j := Nat.pos_of_ne_zero (by
+      intro he
+      rw [he,Nat.zero_mul] at hNj
+      omega)
     have ham := cutoff_atoms_factorial S hk c j
     rw [←hNj] at ham
     have hupp := div_le_div_of_nonneg_right (pow_le_pow_left₀ (sum_nonneg (fun _ _ => norm_nonneg _)) hcoef j)

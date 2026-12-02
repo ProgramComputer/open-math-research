@@ -118,8 +118,12 @@ def check_endpoint_and_bins():
 
 
 if __name__ == '__main__':
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("ledger", type=Path, nargs="?", default=Path(__file__).with_name("occupancy-results.json"))
+    args = parser.parse_args()
     check_endpoint_and_bins()
-    ledger = json.loads(Path(__file__).with_name("occupancy-results.json").read_text())
+    ledger = json.loads(args.ledger.read_text())
     outcomes = {}
     for row in ledger["slabs"]:
         lo, hi = Q(row["lower_aspect"]), Q(row["upper_aspect"])

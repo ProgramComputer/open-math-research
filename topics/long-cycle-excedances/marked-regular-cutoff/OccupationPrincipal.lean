@@ -28,7 +28,7 @@ theorem occupation_principal_loss {n k : ℕ} (hk : 2 ≤ k) (hn : k ≤ n)
     have hb := (neg_le_abs (f t).re).trans (Complex.abs_re_le_norm _)
     have h := mul_le_mul_of_nonneg_left hb (Nat.cast_nonneg (α:=ℝ) k)
     rw [show ‖f t‖= |cutoffWeight k d (n-t)| * ‖occupiedCoeffAt k t θ S 0‖ by
-      simp [f,norm_mul,norm_pow,show ‖w‖=1 from principal_angular_unit θ]] at h
+      simp [f,norm_pow,show ‖w‖=1 from principal_angular_unit θ]] at h
     linarith only [h]
   have hsum := sum_le_sum (s:=range n) (fun t _ => ht (t+1))
   rw [←mul_sum] at hsum

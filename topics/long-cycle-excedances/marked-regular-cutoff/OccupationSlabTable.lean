@@ -12,7 +12,7 @@ theorem occupation_degree_mass_cast {K b : ℕ} (hb : 4 ≤ b) :
   by_cases h : b=4
   · simp [degreeMass,checkerDegreeMass,h]
   · simp [degreeMass,checkerDegreeMass,checkerDegreeFloor,h,show ¬b<4 by omega]
-    split <;> push_cast <;> rfl
+    by_cases h₈ : b=8 <;> split <;> simp [h₈]
 
 theorem occupation_degree_floor_cast {b : ℕ} (hb : 4 ≤ b) :
     ((max 1 (((b-1:ℕ):ℚ)/4):ℚ):ℝ)=checkerDegreeFloor b := by
@@ -35,7 +35,10 @@ theorem occupation_slab_tail_guard (s : Slab) (hs : s.geometry) :
   have he₀ : (0:ℝ) < s.exponent := by exact_mod_cast he
   have hguard' : 2*(s.exponent:ℝ)*(s.upper:ℝ) ≤
       (33^2+1)*(s.load:ℝ)*(1-1/(s.minCutoff:ℝ)) := by
-    exact_mod_cast (show 2*(s.exponent:ℚ)*s.upper ≤ (33^2+1)*s.load*(1-1/(s.minCutoff:ℚ)) from hguard)
+    have h := (Rat.cast_le (K:=ℝ)).mpr hguard
+    dsimp only [firstOmitted,Slab.firstLength] at h
+    push_cast at h
+    exact h
   rw [div_mul_eq_mul_div,le_div_iff₀ (by positivity)]
   linarith only [hguard']
 
@@ -70,7 +73,8 @@ def occupation_slab_table {n k : ℕ} (s : Slab) (c : SlabCertificate s)
     have hstar := occupation_star_le_gap s a g
     rw [hg] at hstar
     have hnum := linear_le_units (c.linearValid A ha) hj
-    simp only [linearWeight,if_neg (by omega : ¬j<4)] at hnum
+    change (if j<4 then 0 else degreeMass s.minCutoff j*gap s A g/s.angle) ≤ tickValue l[j]! at hnum
+    rw [if_neg (by omega : ¬j<4)] at hnum
     have hreal : (degreeMass s.minCutoff j:ℝ)*(gap s A g:ℝ)/(s.angle:ℝ) ≤ (l[j]!:ℝ)/scale := by
       exact_mod_cast (show degreeMass s.minCutoff j*gap s A g/s.angle ≤ tickValue l[j]! from hnum)
     rw [occupation_degree_mass_cast h₄] at hreal

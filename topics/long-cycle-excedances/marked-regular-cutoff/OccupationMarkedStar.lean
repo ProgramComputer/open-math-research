@@ -39,6 +39,7 @@ theorem occupation_marked_star_cost {n k K e M G : ℕ} (he : 3 ≤ e) (hK : 2 �
   · apply sum_le_sum
     intro b _
     apply mul_le_mul_of_nonneg_right _ (by positivity)
+    change (∑ q ∈ S, B q b) ≤ if b ≤ J then occupationRegWeight (g b)*occupationStar e K u x (g b-1/(K:ℝ)) a/A^2 else 0
     by_cases hb : b ≤ J
     · simp only [B,if_pos hb,←sum_div,←mul_sum]
       apply div_le_div_of_nonneg_right _ (sq_nonneg _)

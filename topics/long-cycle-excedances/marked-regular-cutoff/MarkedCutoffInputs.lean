@@ -1,4 +1,5 @@
 import MarkedRegular
+import OccupationHeadBin
 import OccupationSlabTable
 import OccupationSlabWeights
 import OccupationDeterminant
