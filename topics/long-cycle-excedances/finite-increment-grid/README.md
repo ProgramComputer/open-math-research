@@ -47,4 +47,4 @@ python3 check-lean.py --plan
 python3 -Bu check-lean.py /tmp/finite-increment-lean-project
 ```
 
-The [84 endpoint records](endpoints.json) give 140 integer comparisons across 8,843 size/rank pairs. They cover 5,877,144 triples $(n,p,k)$ before the choice of denominator rank $q$. The bounds obtained from the endpoint maxima round upwards to $0.609802079$ for near ranks and $0.485189020$ for central ranks. The earlier direct full-size comparison covered 2,878,880 triples with $8\le k\le n/2$.
+The [84 endpoint records](endpoints.json) give 140 integer comparisons across 8,843 size/rank pairs. They cover 5,877,144 triples $(n,p,k)$ before the choice of denominator rank $q$. The bounds obtained from the endpoint maxima round upwards to $0.609802079$ for near ranks and $0.485189020$ for central ranks. Independent FLINT multiplication checked all 5,877,144 triples and obtained the same extrema. [Build, axiom audit and replay record](verification.md)
