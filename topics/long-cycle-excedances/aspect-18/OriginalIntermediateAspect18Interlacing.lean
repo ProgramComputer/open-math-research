@@ -1,4 +1,5 @@
 import Aspect18OriginalMinorSums
+import IntermediateAspect18Contour
 import Aspect18AllHeights
 import RationalAmplitudeActualFrequency
 

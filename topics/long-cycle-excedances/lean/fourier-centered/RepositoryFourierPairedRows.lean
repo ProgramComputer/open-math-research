@@ -59,21 +59,25 @@ def OriginalFourierBoundaryCaps (n k : ℕ) (s R B₀ B₁ : ℝ) : Prop :=
   W*‖F n‖ < B₀ ∧
     W*‖((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(s/r:ℝ)*F n‖ < B₁*(π/r)
 
+/-- The minor-pole bounds use the same normalization for both rows. -/
+def OriginalMinorPoleCaps (n k : ℕ) (s R M₀ M₁ : ℝ) : Prop :=
+  ∀ I : Finset ℕ,
+    let p := fourierRowPole s 0
+    let r := ‖p‖
+    let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
+    let T := contourNumerator k s
+    let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
+    (∀ i ∈ I, ‖w i‖ ≤ R) →
+      ‖∑ i ∈ I, u i‖ ≤ M₀ ∧
+      ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ M₁*(π/r)
+
 /-- On one regular circle the original row errors use separate contour and
 minor-residue budgets. -/
 theorem centered_errors_at_original_fourier_contour {n k : ℕ} {B₀ B₁ M₀ M₁ : ℝ} (hk : 2 ≤ k) {s R : ℝ} (hs : 0 ≤ s)
     (hR : 0 < R) (hpr : ‖fourierRowPole s 0‖ < R)
     (hregular : ∀ l : ℤ, ‖fourierRowPole s l‖ ≠ R)
     (hboundary : OriginalFourierBoundaryCaps n k s R B₀ B₁)
-    (hminor : ∀ I : Finset ℕ,
-      let p := fourierRowPole s 0
-      let r := ‖p‖
-      let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
-      let T := contourNumerator k s
-      let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
-      (∀ i ∈ I, ‖w i‖ ≤ R) →
-        ‖∑ i ∈ I, u i‖ ≤ M₀ ∧
-          ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ M₁*(π/r)) :
+    (hminor : OriginalMinorPoleCaps n k s R M₀ M₁) :
     let p := fourierRowPole s 0
     let r := ‖p‖
     let S := π/r

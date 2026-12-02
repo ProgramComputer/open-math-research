@@ -1,4 +1,4 @@
-import IntermediateAspect18Contour
+import RepositoryFourierPairedRows
 import Aspect18MinorArithmetic
 import RepositoryIntermediateWideMinorSums
 

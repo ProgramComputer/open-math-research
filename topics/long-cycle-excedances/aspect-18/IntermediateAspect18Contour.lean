@@ -32,18 +32,6 @@ theorem original_intermediate_exterior_before_fractional_sample {n k : ℕ}
   intro i
   exact original_signed_window_from_two hn hN (Or.inl ⟨hl,hu⟩) (Nat.succ_pos i.val) i.isLt
 
-/-- The minor-pole bounds use the same normalization for both rows. -/
-def OriginalMinorPoleCaps (n k : ℕ) (s R M₀ M₁ : ℝ) : Prop :=
-  ∀ I : Finset ℕ,
-    let p := fourierRowPole s 0
-    let r := ‖p‖
-    let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
-    let T := contourNumerator k s
-    let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
-    (∀ i ∈ I, ‖w i‖ ≤ R) →
-      ‖∑ i ∈ I, u i‖ ≤ M₀ ∧
-      ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ M₁*(π/r)
-
 /-- The literal contour gives the old cosine estimate and strict successor
 sign once the joint error budgets fit the principal unit pair. -/
 theorem original_signs_at_fourier_contour {n k : ℕ} {s R B₀ B₁ M₀ M₁ : ℝ}
@@ -77,8 +65,11 @@ theorem original_signs_at_fourier_contour {n k : ℕ} {s R B₀ B₁ M₀ M₁ :
   change |Y n-a.re| < M₀+B₀ at hE
   rw [hY,zero_sub,abs_neg] at hE
   have hS := div_pos pi_pos hρ
-  have hsign := (fourier_sign_of_error_budgets hS hold hnew hjoint hunit hE.le
-    (by simpa only [hY,mul_zero,sub_zero] using hD.le)).2
+  change |Y (n+1)-(s/r)*Y n-(π/r)*a.im| < (M₁+B₁)*(π/r) at hD
+  have hnext : |Y (n+1)-(π/r)*a.im| ≤ (M₁+B₁)*(π/r) := by
+    simpa only [hY,mul_zero,sub_zero] using hD.le
+  have hsign : 0 < Y (n+1)*a.im :=
+    (fourier_sign_of_error_budgets hS hold hnew hjoint hunit hE.le hnext).2
   let v := (enumerator (n+1) k).eval (-exp (-s))
   let q := r^(n+2)/(2*U)/((1+exp (-s))^(n+2)*(n+1).factorial)
   have hq : 0 < q := by dsimp only [q]; positivity
