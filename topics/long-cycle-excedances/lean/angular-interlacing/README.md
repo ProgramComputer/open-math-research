@@ -34,3 +34,5 @@ python3 -I -B topics/long-cycle-excedances/lean/angular-interlacing/check.py /tm
 [Checked archive rank intervals and the cutoff-thirteen analytic entrance](archived-rank-criterion.md)
 
 [Original intermediate root lists from an unpointed determinant](intermediate-determinant.md)
+
+[Complete original cutoff-thirteen adjacent root lists at sizes 251 through 259](cutoff13-root-lists.md)
