@@ -13,7 +13,7 @@ ARCHIVE = HERE.parents[1] / "intermediate/witness-ledger/shards"
 SOURCE = runpy.run_path(str(HERE.parent / "packed-shard/generate-packed-shard.py"))
 STREAM_SHA = "8f8115d4f203840560dd74f7cf12654d0bca00561c8ff473f27ed6af3f20a73e"
 OPTIONS = """set_option maxRecDepth 20000
-set_option exponentiation.threshold 4096
+set_option exponentiation.threshold 65536
 set_option maxHeartbeats 0
 """
 OPENS = """open OpenMathResearch.LongCycleExcedances OpenMathResearch.LongCycleExcedances.PackedShard
