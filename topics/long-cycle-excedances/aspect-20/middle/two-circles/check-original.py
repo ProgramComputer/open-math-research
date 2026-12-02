@@ -105,7 +105,7 @@ def main():
     checked = {
         "OriginalIntermediateTwoCircleTrace", "IntermediateScaledTrace",
         "OriginalWideScaledTraceBoundary", "RationalAmplitudeRadial", "RationalAmplitudeSelection",
-        "IntermediateMinorArithmetic", "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
+        "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
         "RepositoryMediumWideRootTransfer", "SmallWideJoinAngle", "SmallWidePhaseCap",
     }
     BASE["compile_closure"](
@@ -113,6 +113,10 @@ def main():
         final="RepositoryQuotientAudit.original_scaled_trace_of_circle_budget",
         strict=True,
     )
+    # The common declaration reporter handles single-namespace sources.
+    # IntermediateMinorArithmetic also has a nested Box namespace.
+    common["run"](project, "lake", "env", "leanchecker", "--verbose", "IntermediateMinorArithmetic")
+    print("kernel_replay_exit=0 IntermediateMinorArithmetic", flush=True)
     subprocess.run([sys.executable, "-B", str(HERE / "check_small_seam.py")], check=True)
     compile_generated(project, common, args.jobs)
     BASE["compile_closure"](project, ordered, frozen, new=withheld, final=FINAL_THEOREM,
