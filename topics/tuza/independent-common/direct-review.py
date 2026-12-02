@@ -107,7 +107,7 @@ def check_witness(result,edges,triangles,spokes):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cxx',default='c++')
-    parser.add_argument('--output',type=Path,default=HERE/'direct-review-results.json')
+    parser.add_argument('--output',type=Path)
     args=parser.parse_args();started=time.monotonic()
     reference=json.loads((HERE/'obstruction.json').read_text())
     edges,triangles,spokes,predicted,avoided=reconstruct(reference)
@@ -131,7 +131,8 @@ def main():
                   source_sha256={p.name:sha256(p.read_bytes()).hexdigest() for p in
                                   (Path(__file__),HERE/'direct-review.cpp',HERE/'check.py',HERE/'obstruction.json',HERE/'README.md')},
                   elapsed_seconds=round(time.monotonic()-started,3))
-    args.output.write_text(json.dumps(result,indent=2)+'\n')
+    if args.output:
+        args.output.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k not in ('source_sha256','cases')},indent=2))
 
 if __name__=='__main__':main()
