@@ -2,6 +2,7 @@
 
 import argparse
 from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import re
@@ -51,6 +52,29 @@ def read_fixture(project, commit, path, expected_sha):
     return local
 
 
+def save_object(project, objects, module, output):
+    source = project / f"{module}.lean"
+    target = output / f"{module}.olean"
+    shutil.copyfile(objects / target.name, target)
+    (output / f"{module}.json").write_text(json.dumps({
+        "source": sha256(source.read_bytes()).hexdigest(),
+        "object": sha256(target.read_bytes()).hexdigest(),
+    }))
+
+
+def reuse_object(project, objects, module, archive):
+    source = project / f"{module}.lean"
+    manifest, = archive.rglob(f"{module}.json")
+    target = manifest.with_suffix(".olean")
+    expected = {"source": sha256(source.read_bytes()).hexdigest(),
+                "object": sha256(target.read_bytes()).hexdigest()}
+    if json.loads(manifest.read_text()) != expected:
+        raise ValueError(f"Mismatched source or object for {module}")
+    shutil.copyfile(target, objects / target.name)
+    print(f"Reuse {module} source-sha256={expected['source']} "
+          f"object-sha256={expected['object']}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
@@ -59,7 +83,14 @@ def main():
     parser.add_argument("--cached", action="store_true", help="use checked shared radial lookups")
     parser.add_argument("--dispatch", choices=("whole", "high", "both", "cutoff200"),
                         help="also check the indicated exact slab selector")
+    objects_group = parser.add_mutually_exclusive_group()
+    objects_group.add_argument("--retain", type=Path, help="preserve objects from successful replays")
+    objects_group.add_argument("--objects", type=Path, help="reuse authenticated objects for dispatch")
     args = parser.parse_args()
+    if args.objects and not args.dispatch:
+        parser.error("reuse is for composing a selector from checked slab modules")
+    if args.retain:
+        args.retain.mkdir(parents=True)
     assert 0 <= args.start < args.stop <= 155
     if args.dispatch in ("whole", "both") and (args.start != 0 or args.stop < 19):
         parser.error("the whole-band selector requires rows 0 through 18")
@@ -106,8 +137,13 @@ def main():
         checked_compile(project, "OccupationFastArithmetic", [f"{PREFIX}.{lemma}" for lemma in
                         ("cachedCosts_eq", "certificateOfCachedChecks")], common, objects)
     for index in range(args.start, args.stop):
-        checked_compile(project, f"OccupationSlab{index:03d}", [f"{PREFIX}.Row{index:03d}.certificate"],
-                        common, objects)
+        module = f"OccupationSlab{index:03d}"
+        if args.objects:
+            reuse_object(project, objects, module, args.objects)
+        else:
+            checked_compile(project, module, [f"{PREFIX}.Row{index:03d}.certificate"], common, objects)
+            if args.retain:
+                save_object(project, objects, module, args.retain)
     if args.dispatch:
         shutil.copyfile(HERE / "OccupationDispatch.lean", project / "OccupationDispatch.lean")
         checked_compile(project, "OccupationDispatch", [f"{PREFIX}.{lemma}_of_check" for lemma in
@@ -121,8 +157,11 @@ def main():
     if args.dispatch == "cutoff200":
         checked_compile(project, "OccupationCutoff200Slabs", [f"{PREFIX}.cutoff_200_certificate"],
                         common, objects)
-    print(f"PASS: exact slab rows {args.start} through {args.stop - 1}, "
-          f"{args.stop - args.start + 1 + args.cached} arithmetic replays", flush=True)
+    if args.objects:
+        print(f"PASS: composed selectors using slab rows {args.start} through {args.stop - 1}", flush=True)
+    else:
+        print(f"PASS: exact slab rows {args.start} through {args.stop - 1}, "
+              f"{args.stop - args.start + 1 + args.cached} arithmetic replays", flush=True)
 
 
 if __name__ == "__main__":
