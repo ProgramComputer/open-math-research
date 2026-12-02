@@ -48,7 +48,8 @@ theorem occupation_uniform_le_rounded (s : Slab) :
     unfold tail
     push_cast
     apply mul_le_mul_of_nonneg_left _ (by norm_num)
-    simpa only [occupationPole,primitiveOddNumber,firstOmitted] using ht
+    norm_num [occupationPole,primitiveOddNumber,firstOmitted] at ht ⊢
+    exact ht
   unfold uniformGap
   rw [Rat.cast_div,Rat.cast_add,Rat.cast_ofNat]
   exact div_le_div_of_nonneg_right (add_le_add hh ht') (by norm_num)

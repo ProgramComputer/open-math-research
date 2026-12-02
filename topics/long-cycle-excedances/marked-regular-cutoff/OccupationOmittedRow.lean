@@ -37,9 +37,10 @@ theorem occupation_omitted_row {k n e : ℕ} (hk : 13 ≤ k) (he : 0 < e) (hek :
     · simp only [scaledPoleValueTerm,cutoffWeight,if_neg h,Complex.ofReal_zero,mul_zero,zero_mul,norm_zero]
       exact mul_nonneg (abs_nonneg _) hW
   have hreg (t : ℕ) : scaledRegularTerm k n t d θ a ≤ W/A := by
-    have h := occupation_jump_cap (by omega : 0 < k) d hS a zero_le_one hW hA hAs
-      (fun ht => by simpa only [div_one] using occupation_regular_reciprocal hd (by omega) ht zero_lt_one
-        (by simpa only [one_mul] using (Nat.cast_le.mpr ht.le : (k:ℝ) ≤ ((n+1-t:ℕ):ℝ)))) (hrad t)
+    have hp (ht : k < n+1-t) : (k:ℝ)^2*|numeratorDiff k d (n+1-t)| ≤ 1 := by
+      have hr : (1:ℝ)*(k:ℝ) ≤ ((n+1-t:ℕ):ℝ) := by rw [one_mul]; exact_mod_cast ht.le
+      simpa only [div_one] using occupation_regular_reciprocal hd (by omega) ht zero_lt_one hr
+    have h := occupation_jump_cap (n:=n) (t:=t) (by omega : 0 < k) d hS a zero_le_one hW hA hAs hp (hrad t)
     simpa only [one_mul] using h
   have bound (f : ℕ → ℝ) (B : ℝ) (hB : 0 ≤ B) (hb : ∀ t, f t ≤ B) :
       (∑ t ∈ range (n+2), f t*mass t) ≤ B*E := by
