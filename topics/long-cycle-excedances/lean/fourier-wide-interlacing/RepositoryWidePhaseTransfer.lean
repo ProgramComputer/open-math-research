@@ -42,9 +42,7 @@ def WideCenteredSigns (n k : ℕ) : Prop :=
         0<(enumerator (n+1) k).eval (-Real.exp (-s))*a.im)
 
 theorem wideCenteredSigns_of_centered {n k : ℕ} (h : WideCenteredRows n k) : WideCenteredSigns n k := by
-  intro s hs
-  dsimp only
-  intro hphase
+  intro s hs _p _r _S _T _U _a _Y hphase
   obtain ⟨hE,_,hSign⟩ := h s hs hphase
   exact ⟨hE.le.trans (by norm_num),fun root => (hSign root).2⟩
 

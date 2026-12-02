@@ -85,7 +85,7 @@ theorem original_fourier_boundary_pair_of_scaled_trace {n k : ℕ} (hk : 2 ≤ k
   have hb : OriginalFourierBoundaryCaps n k s R (1/25) (1/25) := by
     apply original_fourier_boundary_caps_of_scaled_trace hk hs hR
       (B:=1/100) (by norm_num) (by norm_num) (by norm_num)
-    intro y
+    intro _p _r _T _W y
     exact (htrace y).trans_eq (by ring)
   exact ⟨hb.1,hb.2.trans_eq (by ring)⟩
 
