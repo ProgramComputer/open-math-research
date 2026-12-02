@@ -38,3 +38,5 @@ Run `python3 -Bu topics/long-cycle-excedances/lean/paired-profile/check.py /path
 The eight coarse shapes bound the two real moment functions at every bin for upper aspect at most 48. [Moment theorem and verification receipt](coarse-moment-verification.md)
 
 Lean also checks both rational margins used between aspects two and four. [Statements, replay and independent arithmetic](small-aspect-margin-verification.md)
+
+The principal convolution also admits an angular estimate made at the upper aspect endpoint while retaining the actual row size. [Intermediate theorem and verification](intermediate-principal.md)
