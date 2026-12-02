@@ -8,6 +8,8 @@ Lean proves original consecutive interlacing for all old sizes $n\ge k$ at every
 
 Bowen Zuo’s independent cutoff-seven theorem also covers every original unweighted adjacent pair starting with sizes 7 and 8. The supplying release was independently rebuilt and replayed in Lean 4.33.1. [Cutoff-seven verification](external-verification/cutoff-seven/README.md)
 
+For $251\le n\le999$ and $2\le k\le n$, Lean checks consecutive-row increment bounds at the near and central coefficient ranks directly for the permutation enumerators. [Finite coefficient theorem and verification](finite-increment-grid/README.md)
+
 In the large-size exterior range $n\ge10000$, $k\ge8$, $n>4000k$, Lean bounds the insertion lag by one eighth of the old coefficient for $0<p\le\sqrt n/2$. The proof uses the original permutation enumerator and a finite grid of binomial masses. [Coefficient and lag verification](color-load-bounds/README.md)
 
 The [adjacent sine comparison](sine-comparison/README.md) gives an independently reviewed value-only estimate for the middle signs at bounded ratios. Its scalar certificate covers both angle ranges, including sizes where an additional cycle becomes admissible.
