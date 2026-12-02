@@ -1,0 +1,195 @@
+"""Emit kernel certificates for one complete, authenticated cutoff ledger."""
+import argparse
+from collections import defaultdict
+import gzip
+from hashlib import sha256
+import json
+from math import comb
+from pathlib import Path
+import runpy
+
+HERE = Path(__file__).resolve().parent
+ARCHIVE = HERE.parents[1] / "intermediate/witness-ledger/shards"
+SOURCE = runpy.run_path(str(HERE.parent / "packed-shard/generate-packed-shard.py"))
+STREAM_SHA = "8f8115d4f203840560dd74f7cf12654d0bca00561c8ff473f27ed6af3f20a73e"
+OPTIONS = """set_option maxRecDepth 20000
+set_option exponentiation.threshold 65536
+set_option maxHeartbeats 0
+"""
+OPENS = """open OpenMathResearch.LongCycleExcedances OpenMathResearch.LongCycleExcedances.PackedShard
+open OpenMathResearch.LongCycleExcedances.TruncatedRows
+"""
+
+
+def read_cutoff(cutoff):
+    manifest = json.loads((ARCHIVE / "manifest.json").read_bytes())
+    expected = next(row for row in manifest["thresholds"] if row["k"] == cutoff)
+    stream = sha256()
+    selected = bytearray()
+    rows = defaultdict(list)
+    for shard in manifest["shards"]:
+        path = ARCHIVE / shard["file"]
+        packed = path.read_bytes()
+        if sha256(packed).hexdigest() != shard["gzip_sha256"]:
+            raise ValueError(f"Unexpected compressed input {path.name}")
+        raw = gzip.decompress(packed)
+        stream.update(raw)
+        for line in raw.splitlines(keepends=True):
+            n, k, *gap = map(int, line.split(b","))
+            if k == cutoff:
+                rows[n].append(gap)
+                selected.extend(line)
+    if stream.hexdigest() != STREAM_SHA or sha256(selected).hexdigest() != expected["sha256"]:
+        raise ValueError("Unexpected archive or cutoff digest")
+    if len(selected) != expected["bytes"] or sum(map(len, rows.values())) != expected["gaps"]:
+        raise ValueError("Unexpected cutoff extent")
+    print(f"Cutoff {cutoff}, {expected['gaps']} archived gaps, "
+          f"{4 * expected['gaps']} signs, sha256={expected['sha256']}", flush=True)
+    return rows
+
+
+def rounded_rows(k, width, last):
+    weights = SOURCE["ordinary_eulerian"](k - 1)[:width]
+    encode, decode = SOURCE["encode"], SOURCE["decode"]
+    rows = [[0] * width] * k + [[encode(w) for w in weights] + [0] * (width - len(weights))]
+    for n in range(k, last):
+        p = list(map(decode, rows[n]))
+        r = list(map(decode, rows[n + 1 - k]))
+        choose = comb(n, k - 1)
+        row = [p[0]]
+        for i in range(1, width):
+            convolution = sum(weights[j] * r[i - 1 - j] for j in range(min(i, len(weights))))
+            row.append((i + 1) * p[i] + max(n - i, 0) * p[i - 1] + choose * convolution)
+        rows.append(list(map(encode, row)))
+    return weights, rows
+
+
+def lookup(lo, hi):
+    if hi == lo + 1:
+        return f"row{lo}"
+    mid = (lo + hi) // 2
+    return f"if n < {mid} then ({lookup(lo, mid)}) else ({lookup(mid, hi)})"
+
+
+def write(output, k, width, block):
+    archive = read_cutoff(k)
+    last = max(archive) + 1
+    weights, rows = rounded_rows(k, width, last)
+    output.mkdir(parents=True)
+    namespace = f"RepositoryQuotientAudit.LedgerCutoff{k}"
+    hashes = []
+    plan = []
+
+    def module(name, imports, body, *axioms):
+        source = "".join(f"import {item}\n" for item in imports)
+        source += f"\n{OPTIONS}\nnamespace {namespace}\n{OPENS}\n{body}\n"
+        source += "".join(f"#print axioms {item}\n" for item in axioms)
+        source += f"end {namespace}\n"
+        path = output / (name + ".lean")
+        raw = source.encode()
+        path.write_bytes(raw)
+        hashes.append(f"{sha256(raw).hexdigest()}  {path.name}\n")
+        plan.append((name, axioms))
+
+    prefix = f"LedgerCutoff{k}"
+    data = prefix + "Data"
+    packed = [sum(word << (64*i) for i, word in enumerate(row)) for row in rows]
+    storage = "\n".join(f"private def row{n} : ℕ := {packed[n]:#x}" for n in range(k, last + 1))
+    module(data, ["RepositoryCompactRows", "PackedRowsParameterized"], f"""
+{storage}
+def ledgerWidth : ℕ := {width}
+def ledgerWeights : List ℕ := {weights}
+private def packedValue (n : ℕ) : ℕ := {lookup(k, last + 1)}
+def ledgerRow (n : ℕ) : List ℕ :=
+  if n < {k} ∨ {last} < n then [] else unpackWordRow ledgerWidth (packedValue n)
+theorem ledgerRow_short (n : ℕ) (h : n < {k}) : ledgerRow n = [] := if_pos (Or.inl h)
+theorem ledgerRow_length (n : ℕ) : (ledgerRow n).length ≤ ledgerWidth := by
+  unfold ledgerRow
+  split
+  · exact Nat.zero_le _
+  · rw [length_unpackWordRow]
+def ledgerStep (n : ℕ) : Bool :=
+  rowCheck ledgerWidth (roundedStepValue {k} n ledgerWeights
+    (ledgerRow n) (ledgerRow (n+1-{k}))) (ledgerRow (n+1))
+theorem ledgerSeed : rowCheck ledgerWidth (readWeight ledgerWeights) (ledgerRow {k}) = true := by decide
+theorem ledgerWeightAgrees (i : ℕ) (hi : i < ledgerWidth) :
+    readWeight ledgerWeights i = compactCycleWeight {k} i := by
+  have h : ∀ i : Fin ledgerWidth, readWeight ledgerWeights i = compactCycleWeight {k} i := by decide
+  exact h ⟨i, hi⟩
+""", "ledgerSeed", "ledgerWeightAgrees")
+    steps = []
+    for lo in range(k, last, block):
+        hi = min(lo + block, last)
+        name = prefix + f"Steps{lo:04}"
+        theorem = f"ledgerSteps{lo}"
+        steps.append((name, theorem, hi))
+        module(name, [data], f"""
+private theorem checks : ((List.range {hi-lo}).map (fun i => {lo}+i)).all ledgerStep = true := by decide
+theorem {theorem} (n : ℕ) (lo : {lo} ≤ n) (hi : n < {hi}) : ledgerStep n = true := by
+  have hmem : n ∈ (List.range {hi-lo}).map (fun i => {lo}+i) :=
+    List.mem_map.mpr ⟨n-{lo}, List.mem_range.mpr (by omega), by omega⟩
+  exact List.all_eq_true.mp checks n hmem
+""", theorem)
+
+    endpoint_checks = []
+    for n, gaps in sorted(archive.items()):
+        gap_defs = ",\n".join(f"  ⟨{n}, {k}, {rank}, ⟨{a}, {ab}⟩, ⟨{b}, {bb}⟩⟩"
+                              for rank, a, ab, b, bb in gaps)
+        name = prefix + f"Gaps{n}"
+        endpoint_checks.append((name, n))
+        module(name, [data, "RepositoryLedgerGapSigns"], f"""
+open WitnessLedger
+
+def ledgerGaps{n} : List Gap := [
+{gap_defs}]
+theorem ledgerChecks{n} :
+    (ledgerGaps{n}).all (fun g =>
+      decide (g.k = {k} ∧ g.n + 1 ≤ {last}) && packedLedgerGap ledgerRow g) = true := by decide
+""", f"ledgerChecks{n}")
+
+    proof = "".join(f"  by_cases h{hi} : n < {hi}\n  · exact {theorem} n (by omega) h{hi}\n"
+                    for _, theorem, hi in steps[:-1])
+    proof += f"  exact {steps[-1][1]} n (by omega) hi"
+    joined = " ++ ".join(f"ledgerGaps{n}" for _, n in endpoint_checks)
+    checks = ", ".join(f"ledgerChecks{n}" for _, n in endpoint_checks)
+    module(prefix + "Original", [name for name, *_ in steps + endpoint_checks], f"""
+open WitnessLedger
+
+private theorem allSteps (n : ℕ) (lo : {k} ≤ n) (hi : n < {last}) : ledgerStep n = true := by
+{proof}
+
+def ledgerGaps : List Gap := {joined}
+
+theorem ledgerOriginalSigns (g : Gap) (hg : g ∈ ledgerGaps) :
+    g.k = {k} ∧
+    originalLedgerSign g.k g.n g.a (ledgerOldSign g.rank) ∧
+    originalLedgerSign g.k g.n g.b (-(ledgerOldSign g.rank)) ∧
+    originalLedgerSign g.k (g.n+1) g.a (-(ledgerOldSign g.rank)) ∧
+    originalLedgerSign g.k (g.n+1) g.b (-(ledgerOldSign g.rank)) := by
+  have hall : ledgerGaps.all (fun g =>
+      decide (g.k = {k} ∧ g.n + 1 ≤ {last}) && packedLedgerGap ledgerRow g) = true := by
+    simp only [ledgerGaps, List.all_append, {checks}, Bool.and_self]
+  have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hall g hg)
+  obtain ⟨hcutoff, hn⟩ := of_decide_eq_true h.1
+  refine ⟨hcutoff, ?_⟩
+  rw [hcutoff]
+  apply original_ledger_gap_of_check (by decide) ledgerRow g (by omega) _ h.2
+  intro m hm i hi
+  exact packedRows_sound {k} ledgerWidth {last} (by decide) ledgerRow ledgerWeights
+    (compactCycleWeight {k}) ledgerWeightAgrees ledgerRow_short ledgerSeed allSteps m (by omega)
+    i (hi.trans_le (ledgerRow_length m))
+""", "ledgerOriginalSigns")
+    (output / "SHA256SUMS").write_text("".join(hashes))
+    (output / "plan.json").write_text(json.dumps(plan) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--cutoff", type=int, default=13)
+    parser.add_argument("--width", type=int, default=60)
+    parser.add_argument("--block", type=int, default=12)
+    args = parser.parse_args()
+    if args.width < 1 or args.block < 1:
+        parser.error("width and block must be positive")
+    write(args.output, args.cutoff, args.width, args.block)
