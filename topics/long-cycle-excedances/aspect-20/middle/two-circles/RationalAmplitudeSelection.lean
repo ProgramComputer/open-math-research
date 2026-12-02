@@ -181,6 +181,7 @@ theorem HeightBudget.actual {n k : ℕ} {s : ℝ} (budget : HeightBudget 0 630)
   have hhi := intermediate_height_le hnhi hs hphase
   exact budget hk (by omega) hnlo haspect hs (by simpa using hs) (by norm_num; exact hhi) hphase
 
+#print axioms selectedHeightBudgetAt
 #print axioms selectedHeightBudget
 #print axioms HeightBudget.actual
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude

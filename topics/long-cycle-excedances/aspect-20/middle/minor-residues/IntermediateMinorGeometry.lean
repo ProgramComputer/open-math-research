@@ -224,7 +224,9 @@ theorem box_vertical {b : Box} {k p : ℕ} {s r W : ℝ} (hb : b.Admissible) (hb
 
 #print axioms minor_box_domain
 #print axioms box_support
+#print axioms box_size_at
 #print axioms box_size
+#print axioms box_radial_at
 #print axioms box_radial
 #print axioms box_vertical
 end OpenMathResearch.IntermediateMinorPoles

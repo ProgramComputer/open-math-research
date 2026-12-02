@@ -15,7 +15,7 @@ FINAL_THEOREM = "RepositoryQuotientAudit.original_intermediate_aspect18_interlac
 LEDGER = "Aspect18AllHeights"
 UPDATED = {
     "IntermediateAspect18Contour", "Aspect18MinorArithmetic", "Aspect18OriginalMinorSums",
-    "IntermediateMinorArithmetic", "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
+    "IntermediateMinorGeometry", "RepositoryIntermediateWideMinorSums",
     "FourierParametricMargin", "FourierContourReadout", "FourierPairedRows",
     "RepositoryFourierPairedRows", "RepositoryWidePhaseTransfer", "RepositoryMediumWideRootTransfer",
     "OriginalWideScaledTraceBoundary", "IntermediateScaledTrace", "OriginalIntermediateTwoCircleTrace",

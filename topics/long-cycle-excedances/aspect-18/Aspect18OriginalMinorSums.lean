@@ -92,6 +92,5 @@ theorem original_intermediate_aspect18_minor_caps {n k : ℕ}
     (fun i => T (w i)) (T p) I (fun i _ => principal_radius_le_minor s i)
     (fun i _ => hr.trans_le (principal_radius_le_minor s i)) hc hplain hweighted
 
-#print axioms wide_geometric_minor_sums
 #print axioms original_intermediate_aspect18_minor_caps
 end RepositoryQuotientAudit

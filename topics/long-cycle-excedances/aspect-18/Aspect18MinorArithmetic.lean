@@ -283,4 +283,5 @@ theorem aspect18_checked_box {k : ℕ} (hk : 50 ≤ k) (hK : k ≤ 454) {s : ℝ
   BoxTree.coverWith (by unfold Box.Admissible; decide) certificate_checked ⟨hk,hK,hlo,hhi⟩
 
 #print axioms aspect18_checked_box
+#print axioms Box.budgetAt_of_check
 end OpenMathResearch.IntermediateMinorPoles

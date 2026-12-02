@@ -136,5 +136,6 @@ theorem scalarBoundsAt {box : ScalarBox} {sizeFloor aspect prefactorDivisor : Na
 
 #print axioms factors_upper
 #print axioms weightedSum_upper
+#print axioms scalarBoundsAt
 #print axioms scalarBounds
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude

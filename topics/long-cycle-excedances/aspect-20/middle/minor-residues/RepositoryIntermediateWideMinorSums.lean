@@ -145,6 +145,7 @@ theorem original_intermediate_wide_minor_sums {n k : ℕ}
   · exact hplain.trans (by norm_num)
   · exact hweighted.trans (by norm_num)
 
+#print axioms original_intermediate_minor_ratio_from_boxes
 #print axioms original_intermediate_wide_minor_ratio
 #print axioms original_intermediate_wide_minor_sums
 end RepositoryQuotientAudit
