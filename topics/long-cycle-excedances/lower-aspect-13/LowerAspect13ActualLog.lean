@@ -1,0 +1,142 @@
+import LowerAspect13PoleDecomposition
+import NumeratorTaylorContraction
+
+set_option autoImplicit false
+noncomputable section
+namespace OpenMathResearch.LongCycleExcedances
+open Finset Real
+
+open private pole_norm_on_half pole_norm_zero from NumeratorOddPoleMoment
+
+def lowerHarmonicPrefix (k : ℕ) : ℝ :=
+  ∑ j ∈ range (k-2), 1/((j+2:ℕ):ℝ)
+
+def lowerHarmonicLogCost (k : ℕ) (s : ℝ) : ℝ :=
+  (107/5)+2*lowerHarmonicPrefix k+(1+3/(k:ℝ))*‖numeratorLogSeries s 1‖+
+    ∑ j ∈ range (k-2), ‖nonprincipalLogSeries s (j+2)‖*((1+3/(k:ℝ))^(j+2)+1)
+
+private def remainingNumeratorTaylor (k : ℕ) (s : ℝ) (z : ℂ) : ℂ :=
+  ∑ j ∈ range (k-2), nonprincipalLogSeries s (j+2)*z^(j+2)
+
+private def principalRatio (s : ℝ) (i : ℤ) : ℂ := (numeratorRadius s:ℂ)/numeratorPole s i
+
+private theorem numerator_taylor_split_principal {k : ℕ} (hk : 2 ≤ k) (s : ℝ) (z : ℂ) :
+    numeratorTaylor k (numeratorLogSeries s) z =
+      numeratorLogSeries s 1*z + remainingNumeratorTaylor k s z -
+        principalHarmonic k (principalRatio s 0*z) -
+        principalHarmonic k (principalRatio s (-1)*z) := by
+  have hk' : 2+(k-2) = k := by omega
+  have hsplit (j : ℕ) : numeratorLogSeries s (2+j)*z^(2+j) =
+      nonprincipalLogSeries s (2+j)*z^(2+j) -
+        (principalRatio s 0*z)^(2+j)/((2+j:ℕ):ℂ) -
+        (principalRatio s (-1)*z)^(2+j)/((2+j:ℕ):ℂ) := by
+    rw [numerator_log_split_principal s (by omega : 2 ≤ 2+j)]
+    simp only [principalRatio,mul_pow]
+    ring
+  conv_lhs => rw [numeratorTaylor,←hk',sum_range_add]
+  simp_rw [hsplit,sum_sub_distrib]
+  simp only [show (2:ℕ)=1+1 by decide,sum_range_succ,range_one,sum_singleton,
+    numeratorLogSeries,if_true,pow_zero,zero_mul,zero_add,pow_one]
+  simp only [remainingNumeratorTaylor,principalHarmonic,Nat.add_comm 2]
+
+private theorem principalRatio_norm (s : ℝ) {i : ℤ} (hi : i=0 ∨ i= -1) :
+    ‖principalRatio s i‖ = 1 := by
+  have he : ‖numeratorPole s i‖ = numeratorRadius s := by
+    rcases hi with h | h
+    · rw [h,pole_norm_zero]
+    · rw [h,show (-1:ℤ) = -(0:ℤ)-1 by norm_num,pole_norm_on_half,pole_norm_zero]
+  rw [principalRatio,norm_div,he,Complex.norm_of_nonneg (numeratorRadius_pos s).le,
+    div_self (numeratorRadius_pos s).ne']
+
+private theorem principal_harmonic_abs {k : ℕ} {z : ℂ} (hz : ‖z‖ = 1) :
+    (principalHarmonic k z).re ≤ lowerHarmonicPrefix k := by
+  apply (Complex.re_le_norm _).trans
+  unfold principalHarmonic lowerHarmonicPrefix
+  apply (norm_sum_le _ _).trans
+  apply sum_le_sum
+  intro j _
+  simp [norm_div,norm_pow,hz]
+
+private theorem principal_harmonic_circle_point {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+    {z : ℂ} (hz : 1 ≤ ‖z‖) (hA : ‖z‖ ≤ 1+3/(k:ℝ)) :
+    -(principalHarmonic k z).re ≤ 107/10 := by
+  let u := z/(‖z‖:ℂ)
+  have hs : 0 < ‖z‖ := lt_of_lt_of_le zero_lt_one hz
+  have hu : ‖u‖ = 1 := by
+    rw [show ‖u‖=‖z/(‖z‖:ℂ)‖ from rfl,norm_div,Complex.norm_of_nonneg hs.le,div_self hs.ne']
+  have hu' : (‖z‖:ℂ)*u = z := by
+    dsimp only [u]
+    field_simp [Complex.ofReal_ne_zero.mpr hs.ne']
+  rw [←hu']
+  exact lower_aspect13_harmonic_circle hk hK hz hA hu
+
+private theorem remaining_real_difference {k : ℕ} {s A : ℝ} {z p : ℂ}
+    (hz : ‖z‖ ≤ A) (hp : ‖p‖ = 1) :
+    (remainingNumeratorTaylor k s z-remainingNumeratorTaylor k s p).re ≤
+      ∑ j ∈ range (k-2), ‖nonprincipalLogSeries s (j+2)‖*(A^(j+2)+1) := by
+  apply (Complex.re_le_norm _).trans
+  unfold remainingNumeratorTaylor
+  rw [←sum_sub_distrib]
+  apply (norm_sum_le _ _).trans
+  apply sum_le_sum
+  intro j _
+  rw [←mul_sub,norm_mul]
+  apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
+  apply (norm_sub_le _ _).trans
+  rw [norm_pow,norm_pow,hp,one_pow]
+  exact add_le_add_right (pow_le_pow_left₀ (norm_nonneg _) hz _) _
+
+/-- Actual numerator growth on any admissible circle, using only the real
+logarithm difference that enters its modulus. -/
+theorem lower_aspect13_actual_log_bound {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+    {s : ℝ} (hs : 0 ≤ s) {w : ℂ}
+    (hlo : numeratorRadius s ≤ ‖w‖)
+    (hhi : ‖w‖ ≤ (1+3/(k:ℝ))*numeratorRadius s) :
+    let r := numeratorRadius s
+    let G := fun v : ℂ => numeratorTaylor k (numeratorLogSeries s) (v/(r:ℂ))
+    (G w-G (numeratorPole s 0)).re ≤ lowerHarmonicLogCost k s := by
+  intro r G
+  let z := w/(r:ℂ)
+  let p := numeratorPole s 0/(r:ℂ)
+  let A := 1+3/(k:ℝ)
+  have hr : 0 < r := numeratorRadius_pos s
+  have hzlo : 1 ≤ ‖z‖ := by
+    rw [show ‖z‖=‖w/(r:ℂ)‖ from rfl,norm_div,Complex.norm_of_nonneg hr.le]
+    exact (one_le_div hr).mpr hlo
+  have hzhi : ‖z‖ ≤ A := by
+    rw [show ‖z‖=‖w/(r:ℂ)‖ from rfl,norm_div,Complex.norm_of_nonneg hr.le]
+    exact (div_le_iff₀ hr).mpr hhi
+  have hp : ‖p‖ = 1 := by
+    rw [show ‖p‖=‖numeratorPole s 0/(r:ℂ)‖ from rfl,norm_div,Complex.norm_of_nonneg hr.le]
+    change ‖numeratorPole s 0‖/numeratorRadius s = 1
+    rw [pole_norm_zero,div_self hr.ne']
+  have hpos (i : ℤ) (hi : i=0 ∨ i= -1) :
+      (principalHarmonic k (principalRatio s i*p)).re ≤ lowerHarmonicPrefix k := by
+    apply principal_harmonic_abs
+    rw [norm_mul,principalRatio_norm s hi,hp,mul_one]
+  have hneg (i : ℤ) (hi : i=0 ∨ i= -1) :
+      -(principalHarmonic k (principalRatio s i*z)).re ≤ 107/10 := by
+    apply principal_harmonic_circle_point hk hK
+    · rwa [norm_mul,principalRatio_norm s hi,one_mul]
+    · rwa [norm_mul,principalRatio_norm s hi,one_mul]
+  have hlin₀ : 0 ≤ (numeratorLogSeries s 1*p).re := by
+    unfold numeratorLogSeries
+    simp only [one_ne_zero,if_false,if_true,Complex.mul_re,Complex.ofReal_im,Complex.div_ofReal_re,
+      p,numeratorPole,Complex.add_re,Complex.mul_I_re,Complex.ofReal_re]
+    norm_num
+    positivity
+  have hlin : (numeratorLogSeries s 1*z).re ≤ A*‖numeratorLogSeries s 1‖ := by
+    apply (Complex.re_le_norm _).trans
+    rw [norm_mul,mul_comm A]
+    exact mul_le_mul_of_nonneg_left hzhi (norm_nonneg _)
+  have hrest := remaining_real_difference (k:=k) (s:=s) hzhi hp
+  change (numeratorTaylor k (numeratorLogSeries s) z-
+    numeratorTaylor k (numeratorLogSeries s) p).re ≤ _
+  rw [numerator_taylor_split_principal (by omega) s z,numerator_taylor_split_principal (by omega) s p]
+  simp only [lowerHarmonicLogCost,Complex.sub_re,Complex.add_re] at hrest ⊢
+  change _ ≤ 107/5+2*lowerHarmonicPrefix k+A*‖numeratorLogSeries s 1‖+_
+  linarith only [hrest,hlin,hlin₀,hpos 0 (Or.inl rfl),hpos (-1) (Or.inr rfl),
+    hneg 0 (Or.inl rfl),hneg (-1) (Or.inr rfl)]
+
+#print axioms lower_aspect13_actual_log_bound
+end OpenMathResearch.LongCycleExcedances
