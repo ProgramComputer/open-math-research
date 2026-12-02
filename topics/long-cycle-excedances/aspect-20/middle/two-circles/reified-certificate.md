@@ -70,3 +70,41 @@ modules were separately queried. Their scalar and seed theorems report
 the same three axioms. Their `certifiedTrace`, `costs_match`, and
 `box_layout` declarations are axiom-free. This receipt is for Lean's
 native kernel.
+
+## Continuous interpretation
+
+The [height reader](RationalAmplitudeActualHeight.lean) uses the absolute
+coefficient of the actual normalized log numerator at degree $j<k$.
+For larger degrees the reader uses zero, so the optional Poisson check
+only uses frequencies within its proved factorial and tail bounds.
+The [scalar comparison](RationalAmplitudeRadial.lean) interprets the
+accepted log budget using the selected physical radius and a positive
+pole gap $\delta\le1/2$. With $S=\pi/r$ and actual coefficient cost $U$,
+its conclusion is
+
+$$
+\frac{2r}{S\delta}e^U(r/R)^n<e^{-5}.
+$$
+
+The [cutoff and height selection](RationalAmplitudeSelection.lean) uses
+all 492 cutoffs, with contiguous real intervals from zero through 315.
+It obtains these domain bounds directly from $20k\le n<10000$ and
+$1\le n(\pi/r)^2$. The [actual endpoint](RationalAmplitudeActual.lean)
+uses the original cutoff-log coefficient identity and the checked
+lattice and Poisson bounds. The exponent $n$ is the old size.
+
+To generate the interval selection files after the arithmetic layers:
+
+```sh
+python3 -B "$topic/generate_amplitude_selection.py" "$build"
+```
+
+With `IntermediateTwoCircles`, `IntermediateLatticeBound`,
+`IntermediateFrequencyBound`, and `NumeratorCutoffAdapter` supplied on
+the same `LEAN_PATH`, compile `RationalAmplitudeRadial`,
+`RationalAmplitudeActualHeight`, and `RationalAmplitudeSelection`.
+In the generated directory compile `RationalAmplitudeCheckedCutoffs`,
+the thirteen `RationalAmplitudeHeightBatch*.lean` files, and
+`RationalAmplitudeAllHeights`. Then compile
+`RationalAmplitudeActual.lean` and inspect the axiom report on
+`actualIntermediateTwoCircleBudget`.
