@@ -6,9 +6,9 @@ import runpy
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent
 wide = runpy.run_path(str(LEAN / "fourier-wide-interlacing/check.py"))
-root = "OriginalAllLargeSizes"
-checks = {root, "OriginalSmallAspectInterlacing", "RepositoryBoundedInterlacing",
+root = "AllLargeOriginalComparison"
+checks = {root, "OriginalAllLargeSizes", "LiteralCycleLengthStatement", "OriginalSmallAspectInterlacing", "RepositoryBoundedInterlacing",
           "RepositoryWideInterlacing", "RepositoryEarlySector"}
 if __name__ == "__main__":
-    wide["main"](root, checks, "RepositoryQuotientAudit.original_all_large_sizes",
+    wide["main"](root, checks, "LargeSizeStatementComparison.from_large_lower_size",
                  (HERE, LEAN / "small-aspect-interlacing", LEAN / "early-sector"))
