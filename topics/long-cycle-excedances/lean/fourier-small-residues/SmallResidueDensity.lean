@@ -32,7 +32,7 @@ theorem small_mid_vertical_budget {k : ℕ} (hk : 8 ≤ k)
     ((mul_le_mul_of_nonneg_right hPi (by norm_num : (0:ℝ) ≤ 1/(17)+4/25)).trans_lt (by norm_num))
 
 
-private theorem far_poisson_term_frequency {m a : ℕ} (ha : 1 ≤ a) {x : ℝ} (hx : 200 ≤ x)
+private theorem far_poisson_term_frequency {m a : ℕ} (ha : 1 ≤ a) {x : ℝ} (hx : 40 ≤ x)
     (hm : 2*(m:ℝ) ≤ x) : poissonTerm m ((a:ℝ)*x) ≤ (1/101:ℝ)^a := by
   let u : ℝ := (a:ℝ)*x
   have hx' : 0 ≤ x := by linarith
@@ -56,8 +56,8 @@ private theorem far_poisson_term_frequency {m a : ℕ} (ha : 1 ≤ a) {x : ℝ} 
   have H := mul_le_mul_of_nonneg_left he (exp_pos (-u)).le
   rw [←exp_add] at H
   have harg : -u+((m:ℝ)*(7/10)+u/2) ≤ (a:ℝ)*(-6) := by
-    have hx200 : 200*(a:ℝ) ≤ u := by simpa only [u,mul_comm (a:ℝ)] using mul_le_mul_of_nonneg_left hx (Nat.cast_nonneg a)
-    linarith only [hmu,hx200]
+    have hx40 : 40*(a:ℝ) ≤ u := by simpa only [u,mul_comm (a:ℝ)] using mul_le_mul_of_nonneg_left hx (Nat.cast_nonneg a)
+    linarith only [hmu,hx40]
   have h3 : (101:ℝ) ≤ exp 6 := by
     refine le_trans ?_ (Real.sum_le_exp_of_nonneg (show (0:ℝ)≤6 by norm_num) 6)
     norm_num [sum_range_succ,Nat.factorial]
@@ -68,10 +68,9 @@ private theorem far_poisson_term_frequency {m a : ℕ} (ha : 1 ≤ a) {x : ℝ} 
   rw [mul_div_assoc]
   exact h.trans (pow_le_pow_left₀ (exp_pos _).le h3' a)
 
-theorem small_far_vertical_budget {k : ℕ} (hk : k ≤ 99) {x : ℝ} (hx : 200 ≤ x) :
+theorem small_far_vertical_budget_of_height {k : ℕ} {x : ℝ}
+    (hx : 40 ≤ x) (hm : 2*((k-1:ℕ):ℝ) ≤ x) :
     π*(31/10)*(∑' i : ℕ, poissonTerm (k-1) (x*(i+1:ℕ))) < 1/10 := by
-  have hk200 : 2*(k-1:ℕ) ≤ (200:ℕ) := by omega
-  have hm : 2*((k-1:ℕ):ℝ) ≤ x := (show 2*((k-1:ℕ):ℝ) ≤ 200 by exact_mod_cast hk200).trans hx
   let f (i : ℕ) := poissonTerm (k-1) (x*(i+1:ℕ))
   have hf (i : ℕ) : f i ≤ (1/101:ℝ)^(i+1) := by
     simpa only [f,mul_comm x] using far_poisson_term_frequency (Nat.succ_pos i) hx hm
@@ -87,6 +86,13 @@ theorem small_far_vertical_budget {k : ℕ} (hk : k ≤ 99) {x : ℝ} (hx : 200 
   exact (mul_le_mul_of_nonneg_left hsum (by positivity : 0 ≤ π*(31/10))).trans_lt
     ((mul_le_mul_of_nonneg_right hPi (by norm_num : (0:ℝ) ≤ 1/100)).trans_lt (by norm_num))
 
+theorem small_far_vertical_budget {k : ℕ} (hk : k ≤ 99) {x : ℝ} (hx : 200 ≤ x) :
+    π*(31/10)*(∑' i : ℕ, poissonTerm (k-1) (x*(i+1:ℕ))) < 1/10 := by
+  have hk200 : 2*(k-1:ℕ) ≤ (200:ℕ) := by omega
+  exact small_far_vertical_budget_of_height (by linarith)
+    ((show 2*((k-1:ℕ):ℝ) ≤ 200 by exact_mod_cast hk200).trans hx)
+
+#print axioms small_far_vertical_budget_of_height
 #print axioms small_mid_vertical_budget
 #print axioms small_far_vertical_budget
 end OpenMathResearch.LongCycleExcedances
