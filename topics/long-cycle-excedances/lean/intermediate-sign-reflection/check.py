@@ -6,34 +6,38 @@ import runpy
 from time import perf_counter
 
 HERE = Path(__file__).resolve().parent
-ENDPOINT = runpy.run_path(str(HERE.parent / "packed-endpoints/check.py"))
-AUDIT = ENDPOINT["COMPACT"]["audit_module"]
+TOPIC = HERE.parent
+COMPACT = runpy.run_path(str(TOPIC / "compact-rows/check.py"))
+CLOSURE = runpy.run_path(str(TOPIC / "angular-interlacing/check.py"))
+AUDIT = COMPACT["audit_module"]
 GENERATE = runpy.run_path(str(HERE / "generate.py"))
-FAST = HERE.parent / "fast-packed-checks"
-LEDGER = HERE.parents[1] / "intermediate/witness-ledger"
+NEW = {"PackedRowsParameterized", "RepositoryLedgerGapSigns"}
+FINAL = "RepositoryQuotientAudit.original_ledger_gap_of_check"
+SOURCE_DIRS = (*CLOSURE["SOURCE_DIRS"], HERE, TOPIC / "compact-rows",
+               TOPIC / "packed-shard", TOPIC / "fast-insertion",
+               TOPIC / "packed-endpoints", TOPIC / "fast-packed-checks",
+               TOPIC.parent / "intermediate/witness-ledger")
+
+
+def proof_plan():
+    ordered = {}
+    frozen = set()
+    for root in sorted(NEW):
+        modules, upstream = CLOSURE["plan"](root, {root}, SOURCE_DIRS)
+        ordered.update(modules)
+        frozen.update(upstream)
+    return ordered, frozen
 
 
 def check(project, imports, cutoff, width, block):
-    ENDPOINT["check"](project, imports)
-    plan = (
-        (FAST, "CoarseTail", ["coarse_geometric_tail"]),
-        (FAST, "CoarseCheck", ["packed_check_of_coarse"]),
-        (FAST, "FastPackedPoint", ["fastCoarseCheck_eq"]),
-        (FAST, "RepositoryFastPackedPoint", ["original_signed_of_fast_packed_words"]),
-        (FAST, "RowWordStorage", ["unpackWordRow_packWordRow"]),
-        (HERE.parent / "packed-shard", "PackedRowCore", ["wordOK_sound"]),
-        (LEDGER, "WitnessLedger", ["check_sound"]),
-        (HERE, "PackedRowsParameterized", ["packedRows_sound", "length_unpackWordRow"]),
-        (HERE, "RepositoryLedgerGapSigns", ["original_ledger_gap_of_check"]),
-    )
+    ordered, frozen = proof_plan()
+    CLOSURE["start"](project, imports, COMPACT["COMMON"])
+    CLOSURE["compile_closure"](project, ordered, frozen, new=NEW, final=FINAL, strict=True)
     generated = project / f"generated-ledger-{cutoff}"
     GENERATE["write"](generated, cutoff, width, block)
-    for folder, name, axioms in (*plan, *(
-        (generated, name, axioms)
-        for name, axioms in json.loads((generated / "plan.json").read_text())
-    )):
+    for name, axioms in json.loads((generated / "plan.json").read_text()):
         start = perf_counter()
-        AUDIT(project, name, set(axioms), folder / (name + ".lean"))
+        AUDIT(project, name, set(axioms), generated / (name + ".lean"))
         obj = project / ".lake/build/lib/lean" / (name + ".olean")
         print(f"LedgerCheck {name} seconds={perf_counter()-start:.3f} "
               f"olean_bytes={obj.stat().st_size}", flush=True)
