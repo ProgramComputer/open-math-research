@@ -82,8 +82,16 @@ theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s
   let G := ((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(C:ℂ)*F n
   have ho := original_contour_coefficient (by omega : 2≤k) hs hR P hregular hP n
   have ha := original_contour_adjacent (by omega : 2≤k) hs hR P hregular hP n (r:ℂ) (C:ℂ)
+  change (r:ℂ)*contourCoeff (n+1) k s-(C:ℂ)*contourCoeff n k s =
+    (((r:ℂ)/(R:ℂ))*F ((n+1:ℕ):ℤ)-(C:ℂ)*F n)/(R:ℂ)^n +
+      ∑ w ∈ P, ((r:ℂ)/w-(C:ℂ))*(T w/w^(n+1)) at ha
+  rw [Nat.cast_succ] at ha
+  have hadj : ((r*next-C*old:ℝ):ℂ) = G/(R:ℂ)^n +
+      ∑ w ∈ P, ((r:ℂ)/w-(C:ℂ))*(T w/w^(n+1)) := by
+    simp only [Complex.ofReal_sub, Complex.ofReal_mul]
+    exact ha
   have h := paired_rows_from_contour n s R P T hN old next (F n) G hpr hP hU ho
-    (by simpa only [Complex.ofReal_sub,Complex.ofReal_mul,Nat.cast_succ] using ha) hF hG hv hv'
+    hadj hF hG hv hv'
   obtain ⟨h₀,h₁,hzero⟩ := h
   refine ⟨h₀,h₁,?_⟩
   intro he
