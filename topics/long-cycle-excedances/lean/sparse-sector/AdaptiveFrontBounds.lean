@@ -46,7 +46,8 @@ theorem front_inverse_growth_pos (n : ℕ) {h : ℕ} (hh : 0 < h) :
   unfold frontInverseGrowth
   exact pow_pos (sub_pos.mpr ((div_lt_one (by positivity)).mpr hs)) _
 
-private theorem front_growth_exponential (n : ℕ) {h : ℕ} (hh : 0 < h) :
+/-- The common inverse adjacent growth is below its exponential bound. -/
+theorem front_growth_exponential (n : ℕ) {h : ℕ} (hh : 0 < h) :
     frontInverseGrowth n h ≤ exp (-((n:ℝ)/((h:ℝ)+1)^2)) := by
   let v : ℝ := 1/((h:ℝ)+1)^2
   have hh' : (1:ℝ) ≤ h := by exact_mod_cast hh
@@ -163,6 +164,7 @@ theorem front_right_bare_ratio {h j : ℕ} (hj : h+1 ≤ j) :
 #print axioms exterior_alpha_ratio
 #print axioms front_inverse_growth_bound
 #print axioms front_inverse_growth_small_rank
+#print axioms front_growth_exponential
 #print axioms front_left_bare_ratio
 #print axioms front_right_bare_ratio
 end OpenMathResearch.LongCycleExcedances
