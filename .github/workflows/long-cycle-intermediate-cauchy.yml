@@ -1,5 +1,6 @@
 name: Intermediate Cauchy bounds for consecutive permutation rows
 on:
+  workflow_dispatch:
   push:
     branches: [review/long-cycle-intermediate-cauchy]
 
