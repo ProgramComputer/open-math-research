@@ -9,7 +9,7 @@ open OpenMathResearch.LongCycleExcedances LongCycles LongCycleFinite Real
 open OpenMathResearch.LongCycleExcedances.RationalAmplitude
 
 theorem original_intermediate_aspect20_boundary {n k : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
     (s : ℝ) (hs : 0 ≤ s) : IntermediateWideBoundaryBounds n k s := by
   intro hphase
   have hphase' : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2 := by
@@ -36,7 +36,7 @@ theorem original_intermediate_aspect20_interlacing {n k : ℕ}
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) :=
   original_intermediate_aspect20_interlacing_of_boundary hn hN hk ha
-    (original_intermediate_aspect20_boundary hn hN hk ha)
+    (original_intermediate_aspect20_boundary (by omega) hN hk ha)
 
 #print axioms original_intermediate_aspect20_boundary
 #print axioms original_intermediate_aspect20_interlacing

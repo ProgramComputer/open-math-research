@@ -52,7 +52,7 @@ private theorem checkedFrequencies : AllFrequencies := by
 wide-aspect old row and every admissible height. The certificate uses the
 actual cutoff-logarithm coefficients and the old exponent n. -/
 theorem actualIntermediateTwoCircleBudget {n k : ℕ} {s : ℝ}
-    (hk : 8 ≤ k) (hnlo : 1000 ≤ n) (hnhi : n < 10000) (haspect : 20*k ≤ n)
+    (hk : 8 ≤ k) (hnlo : 251 ≤ n) (hnhi : n < 10000) (haspect : 20*k ≤ n)
     (hs : 0 ≤ s) (hphase : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2) :
     TwoCircleBudget n k s (numeratorRadius s)
       (radialAmplitudeCost k (fun j => ‖numeratorLogSeries s j‖)) :=

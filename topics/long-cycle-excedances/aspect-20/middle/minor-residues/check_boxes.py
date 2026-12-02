@@ -26,7 +26,7 @@ def envelope(k_lo: int, k_hi: int, lo: int, hi: int) -> tuple[Q | None, int]:
     tail_exponent = Q(lo, 2) - Q(7, 10) * (k_hi - 1)
     if tail_exponent > 0:
         density = min(density, 1 / expm1_lower(tail_exponent))
-    n_lower = max(1000, 20 * k_lo, 1 + (lo / U)**2)
+    n_lower = max(251, 20 * k_lo, 1 + (lo / U)**2)
     sigma = P**2 / (P**2 + hi**2)
     best = None
     count = 0
@@ -36,7 +36,7 @@ def envelope(k_lo: int, k_hi: int, lo: int, hi: int) -> tuple[Q | None, int]:
         count += 1
         u = (p * p - 1) * sigma
         b = min((p * U / lo)**2, (1 + shift) * (1 + (U / lo)**2) - 1)
-        radial = -n_lower * u / (2 * (1 + u))
+        radial = -n_lower * u / (2 + u)
         tilt = U * (p - 1) * density * (1 + b)**(k_hi // 2)
         value = (radial + tilt) * Q(2, p - 1)
         best = value if best is None else max(best, value)

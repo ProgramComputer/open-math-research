@@ -14,6 +14,11 @@ In the gap from $`j\pi/n`$ to $`(j+1)\pi/n`$ the old root has rank $`j`$ in incr
 
 The separate [high-angle result](high-251.md) proves the middle signs from $`n=251`$ when $`4\le n/k\le20`$, $`n\sin^2\theta\ge6/5`$ and $`k\sin\theta\ge7`$. Its table gives lower entrances on several subranges. This estimate supplies signs on the stated part of the angular interval.
 
+A separate [exact marked-factor calculation](marked-occupation-scout/README.md)
+checks determinant margins on ten aspect intervals between six and sixteen
+for cutoffs at least 250. The corresponding original-row Lean verification
+is in progress.
+
 ## Reproduction
 
 ~~~sh

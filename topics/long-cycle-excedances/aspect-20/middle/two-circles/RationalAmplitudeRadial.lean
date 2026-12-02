@@ -19,7 +19,7 @@ def TwoCircleBudget (n k : ℕ) (s r cost : ℝ) : Prop :=
 
 private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
     (hk₀ : 8 ≤ k) (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
-    (hn : 1000 ≤ n) (haspect : 20*k ≤ n)
+    (hn : 251 ≤ n) (haspect : 20*k ≤ n)
     (hs : 0 ≤ s) (hs₁ : (box.firstHeight:ℝ)/2 ≤ s)
     (hr : 0 < r) (hrsq : r^2 = s^2+π^2) (hphase : 1 ≤ (n:ℝ)*(π/r)^2)
     (hR : (1+(gain box.isolated:ℝ)/(k:ℝ))*r ≤ R) :
@@ -34,7 +34,7 @@ private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
   have k₁ : (box.firstCutoff:ℝ) ≤ k := by exact_mod_cast hk₁
   have k₂ : (k:ℝ) ≤ box.lastCutoff := by exact_mod_cast hk₂
   have fpos : 0 ≤ (box.firstCutoff:ℝ) := by positivity
-  have hn' : (1000:ℝ) ≤ n := by exact_mod_cast hn
+  have hn' : (251:ℝ) ≤ n := by exact_mod_cast hn
   have asp' : (20:ℝ)*k ≤ n := by exact_mod_cast haspect
   have hR' : 1+g/(k:ℝ) ≤ R/r := (le_div_iff₀ hr).2 hR
   have hlog : g/(k+g/2) ≤ log (R/r) := by
@@ -54,10 +54,10 @@ private theorem radius_penalty {box : ScalarBox} {n k : ℕ} {s r R : ℝ}
     div_le_div₀ hs hs₁ pi_pos pi_enclosure.2
   have haπ_sq := pow_le_pow_left₀ (show 0 ≤ a/c from div_nonneg (by positivity) (by norm_num [c,piUpper])) haπ 2
   simp only [div_pow] at haπ_sq
-  have hnmin : max 1000 (1+a^2/c^2) ≤ (n:ℝ) :=
+  have hnmin : max 251 (1+a^2/c^2) ≤ (n:ℝ) :=
     max_le hn' ((add_le_add_right haπ_sq 1).trans hphase')
   have bridge :
-      max (max 1000 (1+a^2/c^2)*g/((box.lastCutoff:ℝ)+g/2))
+      max (max 251 (1+a^2/c^2)*g/((box.lastCutoff:ℝ)+g/2))
         (20*(box.firstCutoff:ℝ)*g/((box.firstCutoff:ℝ)+g/2))
         = (box.penaltyLower:ℝ) := by
     unfold ScalarBox.penaltyLower penalty
@@ -210,7 +210,7 @@ theorem ScalarBox.twoCircleBudget {box : ScalarBox} {costs factors : List ℕ}
     (hweights : factorsValid box.firstCutoff factors = true)
     {n k : ℕ} {s r : ℝ} (c : ℕ → ℝ)
     (hk : 8 ≤ k) (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
-    (hn : 1000 ≤ n) (haspect : 20*k ≤ n)
+    (hn : 251 ≤ n) (haspect : 20*k ≤ n)
     (hs : 0 ≤ s) (hs₁ : (box.firstHeight:ℝ)/2 ≤ s) (hs₂ : s ≤ (box.lastHeight:ℝ)/2)
     (hr : 0 < r) (hrsq : r^2 = s^2+π^2) (hphase : 1 ≤ (n:ℝ)*(π/r)^2)
     (hrU : r ≤ fixedValue box.radius)

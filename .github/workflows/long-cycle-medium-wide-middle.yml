@@ -6,6 +6,7 @@ on:
       - review/long-cycle-intermediate-aspect20-phase
       - review/long-cycle-intermediate-original-centered
       - review/long-cycle-intermediate-two-circle-interlacing
+      - review/long-cycle-small-wide-two-circle
   workflow_dispatch:
     inputs:
       intermediate_centered:
@@ -28,7 +29,7 @@ jobs:
     env:
       LEAN_NUM_THREADS: '1'
       CHECK_INTERMEDIATE_CENTERED: ${{ inputs.intermediate_centered || github.ref_name == 'review/long-cycle-intermediate-original-centered' }}
-      CHECK_TWO_CIRCLE_INTERLACING: ${{ inputs.two_circle_interlacing || github.ref_name == 'review/long-cycle-intermediate-two-circle-interlacing' }}
+      CHECK_TWO_CIRCLE_INTERLACING: ${{ inputs.two_circle_interlacing || github.ref_name == 'review/long-cycle-intermediate-two-circle-interlacing' || github.ref_name == 'review/long-cycle-small-wide-two-circle' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
