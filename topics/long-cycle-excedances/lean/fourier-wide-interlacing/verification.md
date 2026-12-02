@@ -30,4 +30,10 @@ The combined auditor uses the same pins and compiles the centered estimates and 
 python3 -Bu topics/long-cycle-excedances/lean/fourier-wide-interlacing/check.py /path/to/full-sector-build
 ```
 
-The target declaration is `RepositoryQuotientAudit.original_wide_aspect_interlacing` in [RepositoryWideInterlacing.lean](RepositoryWideInterlacing.lean). Its theorem hypotheses are $n\ge10000$, $k\ge8$ and $48k\le n$. The connected source is awaiting the combined successful build.
+The target declaration is `RepositoryQuotientAudit.original_wide_aspect_interlacing` in [RepositoryWideInterlacing.lean](RepositoryWideInterlacing.lean). Its theorem hypotheses are $n\ge10000$, $k\ge8$ and $48k\le n$. The conclusion gives a complete list of $n-2$ simple negative roots for the old quotient and $n-1$ for the successor quotient, with the successor supplying both outer roots. The factorization for each original row restores its simple common zero and gives weak interlacing.
+
+[Checked source commit](https://github.com/ProgramComputer/open-math-research/commit/4c6452cdd01babedb69f4ed2f392670f87cdfcac) · [Successful hosted audit](https://github.com/ProgramComputer/open-math-research/actions/runs/46886803738)
+
+The downloaded audit matched all 291 planned repository source paths and hashes, five named axiom reports and five replay exits. It reused the previously checked amplitude and numerator source ports by exact patch, and kept the centered contour and the root transfer in the same Lean environment. The final declaration and each of the four companion declarations depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
+The bundled checker replayed `FourierPhaseEntrance`, `RepositoryWidePhaseTransfer`, `RepositoryWideRootTransfer`, `RepositoryAllWideCenteredRows` and `RepositoryWideInterlacing`. The report file is `fourier-wide-interlacing.log` with SHA-256 `641485ad81e138a0f54490e95f437e72056ebc4ef210aa9211e63dacd39745b4`. The existing bounded-angular and centered Fourier regression checks also passed at the checked source commit. [Bounded-angular check](https://github.com/ProgramComputer/open-math-research/actions/runs/46886896466) · [Centered Fourier check](https://github.com/ProgramComputer/open-math-research/actions/runs/46886896260)
