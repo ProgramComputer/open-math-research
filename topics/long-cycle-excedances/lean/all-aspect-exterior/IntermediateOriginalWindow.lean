@@ -79,7 +79,7 @@ theorem original_intermediate_signed_window {n k h : ℕ} (hn : 1000 ≤ n) (hN 
       |P.coeff j| * W j ≤ P.coeff h*windowTail 11 6 1 (h-j) ∧
       |S.coeff j| * W j ≤ P.coeff h*windowTail 13 24 2 (h-j) := by
     rcases Nat.eq_zero_or_pos j with rfl|hj0
-    · have rowzero (m : ℕ) (hm : 0<m) : (enumerator m k).coeff 0=0 := by
+    · have rowzero (m : ℕ) (hm : 0 < m) : (enumerator m k).coeff 0=0 := by
         obtain ⟨lo,hi⟩ := RunColors.original_coeff_envelope m k 0 hk
         simp only [Nat.cast_zero,zero_pow hm.ne'] at hi
         exact le_antisymm hi lo
