@@ -140,14 +140,14 @@ theorem upper_four_scaled_linear_of_spec {n k N i : ℕ} {d : ℕ → ℝ}
     (binLinear (A.erase a) (fun q => forgetDegree
       (literalMarkedPrimitive k N (cos θ) (sin θ) a q))).coeff i ≤
       ((upperFourRadius:ℝ)/((k:ℝ)*sin θ))*((upperFourLinear i:ℝ)/linearScale) := by
-  obtain ⟨b,hb,ha,hfirst,hjump,hblock⟩ := primitive_checker_numerator_inputs hd (by omega)
+  obtain ⟨hb,ha,hfirst,hjump,hblock⟩ := primitive_checker_numerator_inputs hd (by omega)
   let c := fun v => linearShape 1000 v 4
   let V := fun v => (linearHead (c v):ℝ)/linearScale
   let T := fun v => 2*(linearHalfTail (c v):ℝ)/linearScale
   have shape (v : ℕ) := cast_linearShape 1000 v 4
   refine literal_checker_scaled_linear_envelope (J:=31) (cap:=i) (G:=linearScale)
     (X:=(4:ℝ)) (by decide : 193 ≤ 1000) hk hn (by norm_num) (by exact_mod_cast hnX)
-    hS (by norm_num) hU (by norm_num [upperFourRadius]) b
+    hS (by norm_num) hU (by norm_num [upperFourRadius]) _
     hb ha hfirst hjump hblock upperFourLinear V T ?_ ?_ ?_ ?_ ?_ A a i le_rfl
   · intro v hv _
     exact checker_shape_tail_guard (by decide : 208 ≤ 1000) hv (by decide)
