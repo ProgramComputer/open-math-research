@@ -2,7 +2,7 @@
 
 For $n\ge600$ and $4k\le n\le6k$, consider the strict-excedance polynomials $E_{n,k}$ and $E_{n+1,k}$ on permutations whose cycles all have length at least $k$. The proposed estimate below supplies a positive determinant for their middle roots. With the existing exterior theorem, this would cover 984,900 pairs of the remaining Lean criterion. That count restricts to $8\le k<1000$ and $n<10000$. The complete mathematical interlacing argument already appears in the [all-cutoff package](../all-cutoffs/README.md). This shorter estimate addresses its formal verification. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
 
-**Formal verification**　⬜ None for the determinant on this range. The two rational calculations have run. Independent review of the new estimate and its Lean integration are pending.
+**Formal verification**　⬜ None for the determinant on this range. The two rational calculations have run. An independent agent checked the marked-factor argument, both pole tails and the two original row sizes. Its separate fixed-point calculation reproduced both bounds. The original-row Lean integration remains pending. [Independent review](https://github.com/ProgramComputer/open-math-research/pull/413#pullrequestreview-6159623895) · [Separate calculation](review.py)
 
 ## Statement and existing identity
 
@@ -55,7 +55,7 @@ Subtracting the five costs from $1.094$ gives the following floors and ceilings,
 | $[4,5]$ | 382294 | 343780 | 53984 | 110171 | 40907 | 162865 |
 | $[5,6]$ | 470691 | 303024 | 35954 | 194185 | 4561 | 85587 |
 
-The lower bounds are uniform in the finite pole window. The original-row limit preserves the rational bound prior to its final downward rounding, which proves the stated strict inequality if the preceding estimates pass review. Run the following in this folder with standard Python 3. [Exact checker](check.py)
+The lower bounds are uniform in the finite pole window. The original-row limit preserves the rational bound prior to its final downward rounding, which proves the stated strict inequality by the original-row limit theorem. Run the following in this folder with standard Python 3. [Exact checker](check.py)
 
 ~~~sh
 python3 -B check.py
