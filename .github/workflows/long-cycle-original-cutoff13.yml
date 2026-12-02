@@ -46,6 +46,7 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -Sn 65536
+          git fetch --no-tags --depth=1 origin 97b252e4e9a8c53cda29bff6c95fb0bcbd8d8c37
           args=("$RUNNER_TEMP/original-cutoff13")
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")

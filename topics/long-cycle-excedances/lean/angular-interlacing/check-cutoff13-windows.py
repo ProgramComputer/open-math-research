@@ -14,7 +14,7 @@ DIGEST = "4b5a5b13a2d81f6c9f17f6f5e9b9f0a5792cc047e894167e414049f5f60f11f4"
 
 def check(project, imports, adaptive=False):
     if adaptive:
-        SIGNS["check"](project, imports, 13, 60, 12, adaptive=True, gap_block=64,
+        SIGNS["check"](project, imports, 13, 60, 24, adaptive=True, gap_block=64,
                        packed_recurrence=True)
     else:
         SIGNS["check"](project, imports, 13, 60, 12)
