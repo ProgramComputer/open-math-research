@@ -43,7 +43,7 @@ theorem original_occupation_bin {n k K N b e : ℕ} (he : 0 < e) (hK : 2 ≤ K)
   have hmass := primitive_all_checker_bin_mass (N:=N) (i:=b) hK hKk
     (numeratorDiff k d) hatom hfirst hjump hblock
   have hpoint (s : ℕ) (hs : s ∈ T) :
-      ‖PowerSeries.coeff s (occupiedPrimitive k (cos θ) (sin θ) a q)‖ ≤ |numeratorDiff k d s|*W/sin θ := by
+      ‖PowerSeries.coeff s (occupiedPrimitive k (cos θ) (sin θ) a q)‖ ≤ |numeratorDiff k d s| * W/sin θ := by
     have hks := (mem_Icc.mp (mem_filter.mp hs).1).1
     have hdeg := (le_div_iff₀ hkR).mp (checker_degree_floor_le (by omega) hb hs)
     have hKK : 1 ≤ (1/(K:ℝ))*(k:ℝ) := by
@@ -56,7 +56,7 @@ theorem original_occupation_bin {n k K N b e : ℕ} (he : 0 < e) (hK : 2 ≤ K)
     have hr := occupation_kernel_of_ratio he (by omega : 2*e ≤ s-1) hx hu hg hS hload hsize hgm q
     rw [literalPrimitive_norm_formula (by omega : 0 < k) hks _ hS.ne',hnum,norm_mul,norm_div,norm_pow,
       Complex.norm_real,Real.norm_eq_abs,odd_gap_denom_norm _ hS.le]
-    change ‖primitiveAngularPole q θ‖^(s-1)/(|primitiveOddNumber q-primitiveOddNumber a|*sin θ)*
+    change ‖primitiveAngularPole q θ‖^(s-1)/(|primitiveOddNumber q-primitiveOddNumber a| * sin θ)*
       |numeratorDiff k d s| ≤ _
     apply (mul_le_mul_of_nonneg_right
       (div_le_div_of_nonneg_right hr (mul_nonneg (abs_nonneg _) hS.le)) (abs_nonneg _)).trans_eq
@@ -67,7 +67,7 @@ theorem original_occupation_bin {n k K N b e : ℕ} (he : 0 < e) (hK : 2 ≤ K)
   calc
     _ = ∑ s ∈ T, ‖PowerSeries.coeff s (occupiedPrimitive k (cos θ) (sin θ) a q)‖ := by
       simp only [literalMarkedPrimitive,coeff_forgetDegree_markDegreeBin,T,primitiveDegrees,sum_filter]
-    _ ≤ ∑ s ∈ T, |numeratorDiff k d s|*W/sin θ := sum_le_sum hpoint
+    _ ≤ ∑ s ∈ T, |numeratorDiff k d s| * W/sin θ := sum_le_sum hpoint
     _ = ((k:ℝ)*(∑ s ∈ T, |numeratorDiff k d s|))*W/((k:ℝ)*sin θ) := by
       rw [←sum_div,←sum_mul]
       field_simp

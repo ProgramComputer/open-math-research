@@ -39,7 +39,8 @@ theorem weighted_occupation_bins {ι : Type*} (S : Finset ι) {k N G M : ℕ}
     exact sum_nonneg (fun d _ => by split <;> positivity)
   have hid : forgetDegree P = binFull S p := by
     dsimp only [P,markedAbsoluteProduct,p]
-    simp [binFull,forgetDegree,Polynomial.map_prod]
+    change (mapRingHom (evalRingHom 1)) (∏ q ∈ S, (1+markDegreeBin k N (fun d => ‖PowerSeries.coeff d (F q)‖))) = _
+    simp [binFull,forgetDegree]
   have hcoef (b : ℕ) (hbm : b ≤ M) : (forgetDegree P).coeff b ≤ (c b:ℝ)/G := by
     rw [hid]
     by_cases he : b=0

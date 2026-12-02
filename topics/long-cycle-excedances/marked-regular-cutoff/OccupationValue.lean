@@ -12,7 +12,7 @@ for the entire old-value term, at every signed odd pole. -/
 theorem occupation_value_cap {n k t : ℕ} (d : ℕ → ℝ) {θ : ℝ} (hS : 0 < sin θ) (a : ℤ)
     {prob rad : ℝ} (hp : (k:ℝ)*|cutoffWeight k d (n-t)| ≤ prob)
     (hr : ‖primitiveAngularPole a θ‖^(n+1-t) ≤ rad) :
-    scaledPoleValueTerm k n t d θ a ≤ prob*|primitiveOddNumber a|*rad := by
+    scaledPoleValueTerm k n t d θ a ≤ prob*|primitiveOddNumber a| * rad := by
   let w := pairedPoleDenom (cos θ) (sin θ) a
   have hm := angular_pole_sine_norm ((n:ℝ)*θ) θ hS a
   let D := |cutoffWeight k d (n-t)|

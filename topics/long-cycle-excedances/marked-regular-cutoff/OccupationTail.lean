@@ -65,10 +65,10 @@ tail; holes in a finite pole window require no limiting argument. -/
 theorem occupation_signed_tail {e : ℕ} (he : 3 ≤ e) {c : ℝ} (hc : 0 ≤ c)
     (guard : 1 ≤ c*(33^2+1)) (A : Finset ℤ)
     (hA : ∀ q ∈ A, q < -16 ∨ 16 ≤ q) :
-    (∑ q ∈ A, |primitiveOddNumber q|*occupationTailWeight e c (primitiveOddNumber q)) ≤
+    (∑ q ∈ A, |primitiveOddNumber q| * occupationTailWeight e c (primitiveOddNumber q)) ≤
       2*33^3*occupationTailWeight e c 33 := by
   classical
-  let f (q : ℤ) := |primitiveOddNumber q|*occupationTailWeight e c (primitiveOddNumber q)
+  let f (q : ℤ) := |primitiveOddNumber q| * occupationTailWeight e c (primitiveOddNumber q)
   let g (i : ℕ) := (33+2*(i:ℝ))*occupationTailWeight e c (33+2*(i:ℝ))
   let U := 33^3*occupationTailWeight e c 33
   have hU : 0 ≤ U := by dsimp [U,occupationTailWeight]; positivity
