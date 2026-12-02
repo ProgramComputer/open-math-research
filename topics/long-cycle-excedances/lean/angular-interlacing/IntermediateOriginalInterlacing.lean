@@ -41,14 +41,14 @@ theorem original_interlacing_four_intermediate_ranges {n k : ℕ}
   by_cases big : 10000 ≤ n
   · apply original_bounded_aspect_interlacing big <;> omega
   rcases h with h|h|h|h
-  · apply original_intermediate_interlacing (0 : Fin 9) <;>
-      norm_num [cutoffSlabLower,linearSlabX] <;> omega
-  · apply original_intermediate_interlacing (1 : Fin 9) <;>
-      norm_num [cutoffSlabLower,linearSlabX] <;> omega
-  · apply original_intermediate_interlacing (2 : Fin 9) <;>
-      norm_num [cutoffSlabLower,linearSlabX] <;> omega
-  · apply original_intermediate_interlacing (3 : Fin 9) <;>
-      norm_num [cutoffSlabLower,linearSlabX] <;> omega
+  · exact original_intermediate_interlacing (0 : Fin 9) (by omega) (by omega) (by omega) (by omega)
+      (show 10000 ≤ 6*k by omega) (show 4*k ≤ n by omega) (show n ≤ 6*k by omega)
+  · exact original_intermediate_interlacing (1 : Fin 9) (by omega) (by omega) (by omega) (by omega)
+      (show 10000 ≤ 10*k by omega) (show 6*k ≤ n by omega) (show n ≤ 10*k by omega)
+  · exact original_intermediate_interlacing (2 : Fin 9) (by omega) (by omega) (by omega) (by omega)
+      (show 10000 ≤ 16*k by omega) (show 10*k ≤ n by omega) (show n ≤ 16*k by omega)
+  · exact original_intermediate_interlacing (3 : Fin 9) (by omega) (by omega) (by omega) (by omega)
+      (show 10000 ≤ 22*k by omega) (show 16*k ≤ n by omega) (show n ≤ 22*k by omega)
 
 #check original_interlacing_four_intermediate_ranges
 #print axioms original_intermediate_interlacing
