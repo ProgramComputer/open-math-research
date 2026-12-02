@@ -8,6 +8,7 @@ on:
       - '.github/workflows/long-cycle-original-high-angle.yml'
       - 'topics/long-cycle-excedances/lean/paired-profile/HighAngle*.lean'
       - 'topics/long-cycle-excedances/lean/angular-interlacing/HighAnglePhaseWindow.lean'
+      - 'topics/long-cycle-excedances/lean/angular-interlacing/OriginalDeterminantPhaseWindow.lean'
       - 'topics/long-cycle-excedances/lean/angular-interlacing/check-high-angle.py'
 
 concurrency:
