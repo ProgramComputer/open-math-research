@@ -8,9 +8,10 @@ import sys
 HERE = Path(__file__).resolve().parent
 MODULES = (
     ("FourierContourNormalization", ("normalize_contour_split", "normalize_adjacent_real")),
-    ("FourierContourReadout", ("signed_contour_readout",)),
+    ("FourierParametricMargin", ("fourier_two_error_margin", "fourier_sign_of_error_budgets")),
+    ("FourierContourReadout", ("signed_contour_errors", "signed_contour_readout")),
     ("FourierPrincipalAlgebra", ("actual_principal_displacement", "normalized_residue_conjugation")),
-    ("FourierPairedRows", ("paired_rows_from_contour",)),
+    ("FourierPairedRows", ("paired_row_errors_from_contour", "paired_rows_from_contour")),
     ("FourierSelectedRadius", ("selected_radius_geometry",)),
 )
 
