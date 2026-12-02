@@ -1,5 +1,5 @@
 import RepositoryLogTiltDiscrete
-import IntermediatePoissonTail
+import IntermediateMomentBound
 
 set_option autoImplicit false
 noncomputable section
@@ -14,44 +14,8 @@ theorem original_cutoff_frequency_box {s u r R : ℝ} (hu : 0 < u) (hs : u ≤ s
     ‖(r:ℂ)^j*(cutoffLogCoefficient k (-exp (-s)) j : ℂ)‖ ≤
       (∑ i ∈ range F, poissonCoefficientTerm u R j (i+1)) +
         poissonCoefficientTerm u R j (F+1)/(1-exp (-u/2)) := by
-  let t (i : ℕ) := poissonCoefficientTerm u R j (i+1)
-  have ht := poissonCoefficientTerm_tail hu (hr.trans hR) (Nat.succ_pos F) hcut
-  have eqtail : (fun i : ℕ => t (i+F)) = (fun i => poissonCoefficientTerm u R j ((F+1)+i)) := by
-    funext i; dsimp only [t]; rw [show i+F+1=F+1+i by omega]
-  have htS : Summable t := (summable_nat_add_iff F).mp (eqtail ▸ ht.1)
-  have total : (∑' i, t i) ≤ (∑ i ∈ range F, t i) +
-      poissonCoefficientTerm u R j (F+1)/(1-exp (-u/2)) := by
-    rw [←htS.sum_add_tsum_nat_add F]
-    apply add_le_add_right
-    simpa only [eqtail] using ht.2
-  let f (i : ℕ) := ((-exp (-s):ℝ):ℂ)^(i+1) * ((i+1:ℕ):ℂ)^(j-1)
-  let v := -((r:ℂ)^j)/(j.factorial:ℂ)
-  have h := (cutoffLogCoefficient_hasSum hj hk (hu.trans_le hs)).mul_right v
-  have hn (i : ℕ) : ‖f i * v‖ ≤ t i := by
-    let a : ℕ := i+1
-    have he : (exp (-s))^a ≤ exp (-(a:ℝ)*u) := by
-      rw [←Real.exp_nat_mul]
-      apply exp_le_exp.mpr
-      linarith only [mul_le_mul_of_nonneg_left hs (Nat.cast_nonneg a)]
-    have hp := pow_le_pow_left₀ hr hR j
-    have hA : 0 ≤ (a:ℝ)^(j-1) := by positivity
-    have hh := mul_le_mul (mul_le_mul_of_nonneg_right he hA) hp (pow_nonneg hr j)
-      (mul_nonneg (exp_pos _).le hA)
-    have hfac : 0 ≤ (j.factorial:ℝ) := by positivity
-    apply le_trans _ (div_le_div_of_nonneg_right hh hfac)
-    dsimp only [f,v]
-    simp only [norm_mul,norm_pow,norm_div,norm_neg,Complex.norm_real,Real.norm_eq_abs,
-      abs_neg,abs_of_pos (exp_pos _),abs_of_nonneg hr,Complex.norm_natCast]
-    dsimp only [a]
-    apply le_of_eq
-    ring
-  have normS := Summable.of_nonneg_of_le (fun i => norm_nonneg (f i*v)) hn htS
-  have named : HasSum (fun i => f i*v) ((r:ℂ)^j*(cutoffLogCoefficient k (-exp (-s)) j:ℂ)) := by
-    convert h using 1
-    dsimp [v]
-    field_simp
-  rw [←named.tsum_eq]
-  exact (norm_tsum_le_tsum_norm normS).trans ((normS.tsum_le_tsum hn htS).trans total)
+  exact normalized_moment_frequency_box hu hs hr hR
+    (cutoffLogCoefficient_hasSum hj hk (hu.trans_le hs)) hcut
 
 #print axioms original_cutoff_frequency_box
 end RepositoryQuotientAudit

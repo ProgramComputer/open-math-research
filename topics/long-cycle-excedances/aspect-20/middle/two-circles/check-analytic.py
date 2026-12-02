@@ -10,7 +10,7 @@ BASE = WIDE["BASE"]
 ROOTS = {
     "IntermediateLatticeBound": {"IntermediatePolePrefix", "IntermediatePoleRectangle",
                                  "IntermediatePoleHeights", "IntermediateLatticeBound"},
-    "IntermediateFrequencyBound": {"IntermediatePoissonTail", "IntermediateFrequencyBound"},
+    "IntermediateFrequencyBound": {"IntermediatePoissonTail", "IntermediateMomentBound", "IntermediateFrequencyBound"},
     "IntermediateCircleNumerator": {"IntermediateTwoCircles", "IntermediateCircleNumerator"},
 }
 FINAL = "OpenMathResearch.LongCycleExcedances.intermediate_numerator_lattice_box"
