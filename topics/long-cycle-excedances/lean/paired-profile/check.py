@@ -163,6 +163,7 @@ MODULES = (
     "CoarseCutoffSingle",
     "CoarseFourCost",
     "CoarseNineMargins",
+    "SmallAspectMargins",
     "CoarseCertifiedBudget",
     "RepositoryCoarseDeterminant",
 )
@@ -177,6 +178,8 @@ EXPECTED = {
     "OpenMathResearch.LongCycleExcedances.coarse_principal_cost_cast",
     "OpenMathResearch.LongCycleExcedances.four_cost_le_coarse",
     "OpenMathResearch.LongCycleExcedances.coarse_nine_margins",
+    "OpenMathResearch.LongCycleExcedances.small_aspect_lattice_single_le",
+    "OpenMathResearch.LongCycleExcedances.small_aspect_cost_margins",
     "OpenMathResearch.LongCycleExcedances.coarse_four_budget",
     "RepositoryQuotientAudit.original_bounded_aspect_determinant",
     "OpenMathResearch.LongCycleExcedances.coarseStar_bound",
