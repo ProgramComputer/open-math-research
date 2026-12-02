@@ -1,11 +1,19 @@
 name: Long-cycle medium wide middle join
 on:
   push:
-    branches: [review/long-cycle-medium-wide-middle, review/long-cycle-intermediate-aspect20-phase, review/long-cycle-intermediate-original-centered]
+    branches:
+      - review/long-cycle-medium-wide-middle
+      - review/long-cycle-intermediate-aspect20-phase
+      - review/long-cycle-intermediate-original-centered
+      - review/long-cycle-intermediate-two-circle-interlacing
   workflow_dispatch:
     inputs:
       intermediate_centered:
         description: Verify the original intermediate centered-row adapter
+        type: boolean
+        default: false
+      two_circle_interlacing:
+        description: Verify original aspect-twenty interlacing and its two-circle ledger
         type: boolean
         default: false
 
@@ -20,6 +28,7 @@ jobs:
     env:
       LEAN_NUM_THREADS: '1'
       CHECK_INTERMEDIATE_CENTERED: ${{ inputs.intermediate_centered || github.ref_name == 'review/long-cycle-intermediate-original-centered' }}
+      CHECK_TWO_CIRCLE_INTERLACING: ${{ inputs.two_circle_interlacing || github.ref_name == 'review/long-cycle-intermediate-two-circle-interlacing' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -38,7 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
       - name: Compile and replay the conditional original interlacing theorem
-        if: env.CHECK_INTERMEDIATE_CENTERED != 'true'
+        if: env.CHECK_INTERMEDIATE_CENTERED != 'true' && env.CHECK_TWO_CIRCLE_INTERLACING != 'true'
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -48,7 +57,7 @@ jobs:
           fi
           python3 -Bu topics/long-cycle-excedances/lean/fourier-wide-interlacing/check-medium-wide-join.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/medium-wide-middle.log"
       - name: Compile and replay the intermediate centered-row and interlacing adapter
-        if: env.CHECK_INTERMEDIATE_CENTERED == 'true'
+        if: env.CHECK_INTERMEDIATE_CENTERED == 'true' && env.CHECK_TWO_CIRCLE_INTERLACING != 'true'
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -58,16 +67,34 @@ jobs:
           fi
           python3 -Bu topics/long-cycle-excedances/aspect-20/middle/centered/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/intermediate-original-centered.log"
       - name: Preserve verification report
-        if: always() && env.CHECK_INTERMEDIATE_CENTERED != 'true'
+        if: always() && env.CHECK_INTERMEDIATE_CENTERED != 'true' && env.CHECK_TWO_CIRCLE_INTERLACING != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: medium-wide-middle-report
           path: ${{ runner.temp }}/medium-wide-middle.log
           retention-days: 30
       - name: Preserve intermediate centered-row verification report
-        if: always() && env.CHECK_INTERMEDIATE_CENTERED == 'true'
+        if: always() && env.CHECK_INTERMEDIATE_CENTERED == 'true' && env.CHECK_TWO_CIRCLE_INTERLACING != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: intermediate-original-centered-report
           path: ${{ runner.temp }}/intermediate-original-centered.log
+          retention-days: 30
+      - name: Compile and replay original two-circle interlacing
+        if: env.CHECK_TWO_CIRCLE_INTERLACING == 'true'
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          df -h "$RUNNER_TEMP"
+          args=("$RUNNER_TEMP/intermediate-two-circle-original")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-original.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/intermediate-two-circle-original.log"
+      - name: Preserve original two-circle verification report
+        if: always() && env.CHECK_TWO_CIRCLE_INTERLACING == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: intermediate-two-circle-original-report
+          path: ${{ runner.temp }}/intermediate-two-circle-original.log
           retention-days: 30

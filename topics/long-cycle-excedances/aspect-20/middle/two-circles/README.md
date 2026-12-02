@@ -53,3 +53,21 @@ The following driver uses the same pinned toolchain and checks the new modules w
 python3 -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py --plan
 python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py /tmp/long-cycle-two-circles
 ```
+
+## Original consecutive rows
+
+[`original_intermediate_aspect20_interlacing`](OriginalIntermediateTwoCircleInterlacing.lean)
+states strict interlacing of the original quotient rows and weak interlacing
+of the original rows for $1000\le n<10000$, $8\le k$, and $20k\le n$.
+The two-circle scalar and coefficient bounds give $W|f(x)|\le S/100$ for
+the original trace $f$ on one circle. The normalization cancels the original
+numerator at the principal pole. The [boundary and root transfer](../centered/README.md)
+uses that circle for both adjacent sizes.
+
+Rebuild the original analytic dependencies, regenerate all ledger modules,
+and replay the endpoint on the common research pin.
+
+```sh
+python3 -B topics/long-cycle-excedances/aspect-20/middle/two-circles/check-original.py --plan
+python3 -Bu topics/long-cycle-excedances/aspect-20/middle/two-circles/check-original.py /tmp/lean-original-intermediate
+```
