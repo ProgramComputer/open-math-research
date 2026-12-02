@@ -7,6 +7,8 @@ on:
       - 'topics/long-cycle-excedances/**/*.lean'
       - 'topics/long-cycle-excedances/**/check*.py'
       - 'topics/long-cycle-excedances/**/*.patch'
+      - 'topics/long-cycle-excedances/lean/early-first-split/emit.py'
+      - 'topics/long-cycle-excedances/lean/early-first-split/first-split.jsonl'
       - 'shared/lean/**'
 
 concurrency:

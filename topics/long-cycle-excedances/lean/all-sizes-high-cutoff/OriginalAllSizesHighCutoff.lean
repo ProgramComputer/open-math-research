@@ -35,6 +35,8 @@ theorem original_all_sizes_cutoff_3334 {n k : ℕ} (hk : 3334 ≤ k) (hkn : k �
   · exact original_through_first_split (by omega) hkn first
   exact original_intermediate_upper_three_interlacing (by omega) (by omega) (by omega) (by omega)
 
+#check @original_intermediate_upper_three_interlacing
+#check @original_all_sizes_cutoff_3334
 #print axioms original_intermediate_upper_three_interlacing
 #print axioms original_all_sizes_cutoff_3334
 end RepositoryQuotientAudit

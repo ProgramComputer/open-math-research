@@ -45,6 +45,8 @@ theorem literal_all_cutoffs_iff_finite_3334 :
         (original_through_first_split hk hkn first).1
     exact finite k n hk (by omega) (by omega) (by omega)
 
+#check @reduced_all_cutoffs_iff_finite_3334
+#check @literal_all_cutoffs_iff_finite_3334
 #print axioms reduced_all_cutoffs_iff_finite_3334
 #print axioms literal_all_cutoffs_iff_finite_3334
 end LargeSizeStatementComparison
