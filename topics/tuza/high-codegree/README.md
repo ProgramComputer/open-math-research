@@ -4,6 +4,7 @@ A reduction consists of marked edges, a packing and selected edges that cover ev
 
 | Configuration | Reviewed conclusion |
 |---|---|
+| [Five common neighbors span at most six edges](three-missing/README.md) | Weighted packings exclude all three seven-edge common graphs left by the earlier clique and seven-vertex reductions. |
 | [Arbitrary six-clique at book number five](six-clique-incidence/README.md) | Every six-clique forces a reduction at maximum degree eleven. The five common neighbors of an edge in five triangles must therefore be four-clique-free in an edge-minimal counterexample under these bounds. |
 | [Seven-clique missing two independent edges](seven-minus-matching/README.md) | Cycling three centers in one five-triangle packing excludes the unique eight-edge graph on the five common neighbors of an edge in a minimal counterexample under these bounds. |
 | [Six-clique with distinct exterior pages](six-clique-pages/README.md) | If all fifteen pages are present and the six center degrees are at most eleven, all six stars reduce by a direct construction. A missing-page inequality extends the result to partly filled cliques. |

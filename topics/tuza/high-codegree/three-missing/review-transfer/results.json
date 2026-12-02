@@ -1,0 +1,109 @@
+{
+  "verdict": "pass",
+  "families": [
+    {
+      "shape": "triangle",
+      "site_types": 4353,
+      "tip_automorphisms": 6,
+      "centers": 4,
+      "templates": 5,
+      "denominator": 138,
+      "core_numerator": -204,
+      "boundary_terms": 23,
+      "maximum_retained_numerator": 136,
+      "exceptional_singletons": 19,
+      "direct_local_recipes": 100119,
+      "full_recipes": 99923,
+      "partial_recipes": 196,
+      "multi_parent_obligations_checked": 184483,
+      "domain": {
+        "contact_multisets": 99,
+        "contact_orbits": 32,
+        "site_types": 4353,
+        "labelled_admissible_sites": 2107229,
+        "tip_automorphisms": 6
+      },
+      "ambient_probes": {
+        "scenarios": 14,
+        "expanded_template_instances": 1680,
+        "largest_best_deficit": -2,
+        "all_invisible_cross_site_edges_added": true
+      }
+    },
+    {
+      "shape": "path4",
+      "site_types": 22472,
+      "tip_automorphisms": 2,
+      "centers": 3,
+      "templates": 6,
+      "denominator": 24,
+      "core_numerator": -20,
+      "boundary_terms": 26,
+      "maximum_retained_numerator": 23,
+      "exceptional_singletons": 11,
+      "direct_local_recipes": 584272,
+      "full_recipes": 583638,
+      "partial_recipes": 634,
+      "multi_parent_obligations_checked": 724724,
+      "domain": {
+        "contact_multisets": 199,
+        "contact_orbits": 113,
+        "site_types": 22472,
+        "labelled_admissible_sites": 4609019,
+        "tip_automorphisms": 2
+      },
+      "ambient_probes": {
+        "scenarios": 14,
+        "expanded_template_instances": 504,
+        "largest_best_deficit": 0,
+        "all_invisible_cross_site_edges_added": true
+      }
+    },
+    {
+      "shape": "path3edge",
+      "site_types": 32175,
+      "tip_automorphisms": 4,
+      "centers": 2,
+      "templates": 5,
+      "denominator": 32,
+      "core_numerator": -12,
+      "boundary_terms": 15,
+      "maximum_retained_numerator": 30,
+      "exceptional_singletons": 24,
+      "direct_local_recipes": 482625,
+      "full_recipes": 482433,
+      "partial_recipes": 192,
+      "multi_parent_obligations_checked": 296685,
+      "domain": {
+        "contact_multisets": 414,
+        "contact_orbits": 182,
+        "site_types": 32175,
+        "labelled_admissible_sites": 10083309,
+        "tip_automorphisms": 4
+      },
+      "ambient_probes": {
+        "scenarios": 12,
+        "expanded_template_instances": 480,
+        "largest_best_deficit": 0,
+        "all_invisible_cross_site_edges_added": true
+      }
+    }
+  ],
+  "direct_singleton_certificates": 54,
+  "formal_verification": "none; no Lean or Rocq proof",
+  "independent_scope": "Q-first local positive recipes; weighted arithmetic and ambient joins",
+  "domain_prerequisite": "separate review-sites contact-first census, regenerated here",
+  "read_only_default": true,
+  "total_site_types": 59000,
+  "retained_site_types": 58946,
+  "direct_local_recipes": 1167016,
+  "input_sha256": {
+    "review-transfer/check.py": "9a290bc9109760b5a11178095d1c951467f9df3489bcdcef3790b3b3e253a65e",
+    "review-transfer/pricing.cpp": "16abf5d09f22525d4a3fdc6d64541bed3b83ce9bf52df75b6c83f809877cd847",
+    "mixtures.json": "c02736076dfd5d37819e78119378598863b8ad2bdc798f25bb14ad40b58980d8",
+    "review-sites/check.py": "b9a6c5b7f32595365ea6b4f461981dce7c5c391d21d60787571a44daea4958a2",
+    "review-sites/required-singletons.json": "2842d03ad791da12bace2ab17e30ee286b8ee20c291ad24af944f17754ded59d",
+    "review-sites/singleton-certificates.json": "674c844c9d9c47f7fc89fd4cb5921aa3ae12b3bc620118ef5fcbdb47cf880c43"
+  },
+  "elapsed_seconds": 16.908
+}

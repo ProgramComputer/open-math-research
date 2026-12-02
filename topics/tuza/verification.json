@@ -173,7 +173,7 @@
     "book-four-eleven/review-incidence/supports.cpp": "fa0c5024429afb8a34b188b3aa88b4ce9bd37deac4847212721bf157992609a8",
     "book-four-eleven/review-incidence/wedge_closure.cpp": "20dad408a2faa987c0cf0a94810b5d43ae23c16c4254de2e8978741e571edb31",
     "book-four-eleven/verify.py": "da286bb103ba3c9755297911da83b5677bbe7a633ca62d7f3c43ba4b676a1afa",
-    "high-codegree/README.md": "858d90c6fc119051f7d3f5ea56e1c69b39b9f515c2d4c71bdde47b6d47b0c5c2",
+    "high-codegree/README.md": "054754182086ade4af5716be1852456837be720e475ef31f1538bb728fa9fd43",
     "high-codegree/dense-block/README.md": "3f2ed83ae0336c7ba6639e9079b5876cc7aa5ede17c97c388f3203a84120e9a5",
     "high-codegree/dense-block/certificates.json": "4bc219b0d6d1ed5f409c3ff4086db63bc6bedb53010471aa24113a938658afb8",
     "high-codegree/dense-block/review/README.md": "c1aef52154790bd8e2103c5f9bc6f2598433e2f4fdc7f823d55d48344002e57a",
@@ -262,7 +262,24 @@
     "high-codegree/seven-minus-matching/review-sites/check.py": "c75bcb0744d0335d87f1d9ace4b0b27360a09d6b549a3cd536ab2e82186f1c71",
     "high-codegree/seven-minus-matching/review-sites/README.md": "17cdf2d2826378c6eb6816e1ba3c10d5b018e4b10f55860eea8f3b6fd5c4153c",
     "high-codegree/seven-minus-matching/review-sites/exception-certificates.json": "b5ec8b57110e02ce5a9ed18a10367fc0c1abed4e63fc0c2181a288bbfc483d74",
-    "high-codegree/seven-minus-matching/review-sites/recorded-run.json": "0426b24204b4bb4cb5bf676e2483e5c229626f232f8c3124be3d4bc891e5fe80"
+    "high-codegree/seven-minus-matching/review-sites/recorded-run.json": "0426b24204b4bb4cb5bf676e2483e5c229626f232f8c3124be3d4bc891e5fe80",
+    "high-codegree/three-missing/mixtures.json": "c02736076dfd5d37819e78119378598863b8ad2bdc798f25bb14ad40b58980d8",
+    "high-codegree/three-missing/results.json": "e9430e8e5bc58bde77bc9b8db8755fa9b2a3752c99ebc136db5dcad601b7cbc2",
+    "high-codegree/three-missing/README.md": "90774bb91a7816a6d0b9dabd69c241c1fdea2257467b93ddbd89271a01512823",
+    "high-codegree/three-missing/verify.py": "d23ff7e9669e323b7bc4de777670b04eb67d95ce5df5d9f6b290f4af221309a5",
+    "high-codegree/three-missing/site-cost.cpp": "fa19ff2bf156cd81ddcc0098b43db131bf64c4bfab7f850232801ef496a357b5",
+    "high-codegree/three-missing/review-transfer/check.py": "9a290bc9109760b5a11178095d1c951467f9df3489bcdcef3790b3b3e253a65e",
+    "high-codegree/three-missing/review-transfer/sha256.json": "058c07d4782ff817c67d09b254589d4d148016d9c6c2553fa03f16c64c8c5088",
+    "high-codegree/three-missing/review-transfer/readonly-check.json": "35f207aa6c9303467a4f8e289210be0a17e837795e323009f468a059dfb5ad2c",
+    "high-codegree/three-missing/review-transfer/results.json": "6eb0ba5c3af7b859fe3f23e477115f84877576ade187856180a0cae692ce5d90",
+    "high-codegree/three-missing/review-transfer/README.md": "47194d6aae0f1a02672e220157efdfc4e0c2046be173acab4adbb99f2b566e5c",
+    "high-codegree/three-missing/review-transfer/pricing.cpp": "865fe7b22d9022ec898d54862d70903f4409939bf1511dc0c6cda1f9bac57310",
+    "high-codegree/three-missing/review-sites/check.py": "b9a6c5b7f32595365ea6b4f461981dce7c5c391d21d60787571a44daea4958a2",
+    "high-codegree/three-missing/review-sites/required-singletons.json": "2842d03ad791da12bace2ab17e30ee286b8ee20c291ad24af944f17754ded59d",
+    "high-codegree/three-missing/review-sites/singletons.cpp": "2e96bdb881e1cfaa027e7a2ace7418db2ee563af85c855d6d2ae078473e2b4c2",
+    "high-codegree/three-missing/review-sites/README.md": "a3416f30fab54c29d58a1f38d54774425576220d9f1f24407da48f67ffc94c80",
+    "high-codegree/three-missing/review-sites/singleton-certificates.json": "674c844c9d9c47f7fc89fd4cb5921aa3ae12b3bc620118ef5fcbdb47cf880c43",
+    "high-codegree/three-missing/review-sites/recorded-run.json": "f1787e235b32893e3b4a4296377503a47c09e169473b9e2cf03367759fee9ba4"
   },
   "next_approach_test": {
     "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
@@ -452,6 +469,31 @@
       "local_theorem_site_types": 1503,
       "bounded_subdomain_site_types": 1295,
       "exceptional_types": 4,
+      "formal_verification": "None",
+      "full_original_conjecture": false
+    },
+    "five_common_neighbors_at_most_six_edges": {
+      "theorem": "high-codegree/three-missing/README.md",
+      "certificate": "high-codegree/three-missing/mixtures.json",
+      "producer": "high-codegree/three-missing/results.json",
+      "site_review": "high-codegree/three-missing/review-sites/README.md",
+      "weighted_transfer_review": "high-codegree/three-missing/review-transfer/README.md",
+      "five_common_neighbor_bound": 6,
+      "sites": 59000,
+      "positive_singletons": 54,
+      "retained": 58946,
+      "weighted_numerators": [
+        136,
+        23,
+        30
+      ],
+      "weighted_denominators": [
+        138,
+        24,
+        32
+      ],
+      "independently_checked_local_recipes": 1167016,
+      "agent_assisted_review": "Separate non-blind reviews of site completeness and singleton certificates, and of cost evaluation, strict averaging, and ambient reduction.",
       "formal_verification": "None",
       "full_original_conjecture": false
     }
