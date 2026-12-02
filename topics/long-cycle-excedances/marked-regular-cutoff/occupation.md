@@ -56,3 +56,22 @@ The seventh-degree polynomial bounds $\sin y$ from below on the positive half-ax
 Starting at $\lfloor7\sqrt{n}/20\rfloor+1$, the integer scan finds an entrance in **all 93,702 pairs**, at rank at most 33. In 11,556 pairs the first rank already passes. The remaining pairs require 519,439 earlier cells. Every one occurs in the contiguous archived prefix for its original $(n,k)$, which contains 540,468 cells in total. The scan verifies the checksum of the archived stream and checks contiguity in each pair. The pairwise entrance checksum is `f0d003ad6eaeca251cc85a7ac775ce54d6e6cb8fbf48197f54f24d56b9d83be1`. Reproduce it with `python3 -B check_phase_entrances.py` in this folder. [Exact scan](check_phase_entrances.py) · [Archived angular enclosure checks](../lean/angular-interlacing/angular-fences.md)
 
 This computation locates the required lower ranks. The full root proof must also check the original polynomial signs and the placement of each selected bracket, and apply the appropriate slab above the entrance. [Root transfer under these hypotheses](OriginalOccupationPhaseWindow.lean)
+
+## All-angle bounds with smaller cutoffs
+
+The same rational determinant estimate stays positive on each interval $[j,j+1]$ for $4\le j\le17$ under the following sufficient cutoffs.
+
+| Lower aspect $j$ | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Minimum $k$ used | 72 | 72 | 74 | 79 | 87 | 98 | 105 | 119 | 134 | 149 | 166 | 184 | 203 | 223 |
+
+For example, when $1000\le n$ and $4k\le n\le10k$, one has $100\le k$. The first six rows of the table therefore cover this entire region. The smallest certified margin across all fourteen slabs occurs on $[13,14]$ at cutoff 149. The primary calculation gives $52/10^6$. The independent calculation with binary outward rounding gives at least $83/10^6$. Both include the contribution from every omitted pole. [Machine-readable bounds](occupancy-adaptive-results.json) · [Independent calculation](review_occupancy.py)
+
+Reproduce the two calculations in this directory.
+
+```sh
+python3 -B occupancy_certificate.py --adaptive-cutoff --json | cmp - occupancy-adaptive-results.json
+python3 -B review_occupancy.py occupancy-adaptive-results.json
+```
+
+The original-root Lean theorem for these rows is pending. The same general transfer applies at all fourteen cutoffs.

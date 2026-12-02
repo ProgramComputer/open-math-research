@@ -75,9 +75,10 @@ theorem OccupationInstance.uniform_product (h : OccupationInstance s k n θ) (P 
       (le_refl 1) (s:=k) (by simp) q
   have hmax := h.geometry.2.2.2.2.2.2.2.2.2
   have hh : (11/4:ℝ)*(uniformGap s:ℝ)/(s.angle:ℝ) < 16 := by
-    exact_mod_cast (show (11/4:ℚ)*uniformGap s/s.angle < 16 from hmax)
+    have hq : (11/4:ℚ)*uniformGap s/s.angle < 16 := hmax
+    simpa only [Rat.cast_div,Rat.cast_mul,Rat.cast_ofNat] using (Rat.cast_lt (K:=ℝ)).mpr hq
   have hh' := occupation_uniform_product (by omega : 2 ≤ k) h.sine hA h.angle hJ hh P a N _ hr
-    (h.uniform_star a (P.erase a) (notMem_erase ..))
+    (h.uniform_star a (P.erase a) (notMem_erase a P))
   simpa only [uniformProduct,totalMass,Rat.cast_inv,Rat.cast_pow,Rat.cast_sub,Rat.cast_div,
     Rat.cast_mul,Rat.cast_ofNat,Rat.cast_one] using hh'
 

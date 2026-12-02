@@ -52,7 +52,7 @@ theorem occupation_center_insertion {s : Slab} {k n : ℕ} {θ : ℝ} (h : Occup
   let W := (radialKernel s (p:ℤ) 1:ℝ)
   let J := gap s p s.firstLength
   let T := occupation_slab_table s c h.cutoff h.sine h.load h.upper h.angle a (physical_centers a ha)
-    (P.erase a) (notMem_erase ..) (n+1-k)
+    (P.erase a) (notMem_erase a P) (n+1-k)
   let C (b : ℕ) := if b ≤ s.lastMarked then
     occupationRegWeight (occupationLength ((s.lower:ℝ)-1) b)*occupationStar s.exponent s.minCutoff
       s.load s.upper (occupationLength ((s.lower:ℝ)-1) b-1/(s.minCutoff:ℝ)) a/(s.angle:ℝ)^2 else 0
@@ -61,7 +61,7 @@ theorem occupation_center_insertion {s : Slab} {k n : ℕ} {θ : ℝ} (h : Occup
   obtain ⟨hK,he,heK,hx,hu,hA,hn⟩ := h.constants
   have hk := h.cutoff
   have hJ := occupation_star_bound he (by omega : 1 ≤ s.minCutoff) hu.le hx (g:=1-1/(s.minCutoff:ℝ))
-    le_rfl (occupation_slab_tail_guard s h.geometry) a (P.erase a) (notMem_erase ..)
+    le_rfl (occupation_slab_tail_guard s h.geometry) a (P.erase a) (notMem_erase a P)
   have hround := occupation_star_le_gap s a s.firstLength
   have hfirst : (s.firstLength:ℝ)=1-1/(s.minCutoff:ℝ) := by simp [Slab.firstLength]
   rw [hfirst] at hround
@@ -72,7 +72,7 @@ theorem occupation_center_insertion {s : Slab} {k n : ℕ} {θ : ℝ} (h : Occup
     linarith
   have hmark := occupation_marked_star_cost he (by omega : 2 ≤ s.minCutoff) heK hk (by omega : k ≤ n+1)
     hx hu.le h.sine h.load h.lower h.upper hA h.angle (occupation_slab_tail_guard s h.geometry) hlast
-    a (P.erase a) (notMem_erase ..) T
+    a (P.erase a) (notMem_erase a P) T
   rw [←occupation_last_marked_cast s] at hmark
   simp_rw [hq] at hmark
   have hout := occupation_insertion_cap (by omega : 2 ≤ k) h.sine a (P.erase a)

@@ -156,6 +156,12 @@ def cutoff_200_regions():
         yield "supplemental_cutoff_200", Slab(Q(lower), Q(lower + 1), 200)
 
 
+def adaptive_cutoff_regions():
+    cutoffs = (72, 72, 74, 79, 87, 98, 105, 119, 134, 149, 166, 184, 203, 223)
+    for lower, cutoff in enumerate(cutoffs, start=4):
+        yield "adaptive_cutoff", Slab(Q(lower), Q(lower + 1), cutoff)
+
+
 def records(selected_regions=regions):
     return [{"region": name, **certify(slab)} for name, slab in selected_regions()]
 
@@ -163,9 +169,12 @@ def records(selected_regions=regions):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true")
-    parser.add_argument("--cutoff-200", action="store_true", help="check the nine supplemental slabs")
+    choices = parser.add_mutually_exclusive_group()
+    choices.add_argument("--cutoff-200", action="store_true", help="check the nine supplemental slabs")
+    choices.add_argument("--adaptive-cutoff", action="store_true", help="check the aspect-dependent lower cutoffs")
     args = parser.parse_args()
-    rows = records(cutoff_200_regions if args.cutoff_200 else regions)
+    selected = adaptive_cutoff_regions if args.adaptive_cutoff else cutoff_200_regions if args.cutoff_200 else regions
+    rows = records(selected)
     if args.json:
         print(json.dumps({"scale": SCALE, "slabs": rows}, indent=2))
     else:

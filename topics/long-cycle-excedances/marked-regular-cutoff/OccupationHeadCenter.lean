@@ -26,7 +26,7 @@ theorem occupation_center_rows {s : Slab} {k n : ℕ} {θ : ℝ}
   let q := c.q[p/2]!
   let d := originalProbability k
   have hp : p ∈ centers := physical_centers a ha
-  let T := occupation_slab_table s c h.cutoff h.sine h.load h.upper h.angle a hp (P.erase a) (notMem_erase ..) (n+1)
+  let T := occupation_slab_table s c h.cutoff h.sine h.load h.upper h.angle a hp (P.erase a) (notMem_erase a P) (n+1)
   have hq (b : ℕ) : T.coeff b=q[b]! := rfl
   obtain ⟨hK,he,heK,hx,hu,hA,_⟩ := h.constants
   have hk := h.cutoff
@@ -55,7 +55,7 @@ theorem occupation_center_principal {s : Slab} {k n : ℕ} {θ : ℝ}
     2*((k:ℝ)*originalProbability k n-(k:ℝ)*(principalCenteredRow k n (originalProbability k) θ P).re) ≤
       ((headCosts s 1 c.q[0]!).principal:ℝ) := by
   have hp : (occupationPole 0).natAbs ∈ centers := by decide
-  let T := occupation_slab_table s c h.cutoff h.sine h.load h.upper h.angle 0 hp (P.erase 0) (notMem_erase ..) n
+  let T := occupation_slab_table s c h.cutoff h.sine h.load h.upper h.angle 0 hp (P.erase 0) (notMem_erase 0 P) n
   have hq (b : ℕ) : T.coeff b=c.q[0]![b]! := rfl
   obtain ⟨hK,_,_,_,_,_,hn⟩ := h.constants
   have hpr := occupation_principal_budget hK h.cutoff (by omega : k ≤ n) h.lower h.upper

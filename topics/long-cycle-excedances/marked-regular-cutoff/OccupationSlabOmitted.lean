@@ -60,7 +60,7 @@ theorem OccupationInstance.omitted_costs {s : Slab} {k n : ℕ} {θ : ℝ}
     exact_mod_cast (show 0 ≤ uniformProduct s from inv_nonneg.mpr (Even.pow_nonneg (by decide) _))
   have hR := occupation_omitted_row (by omega : 13 ≤ k) (by omega : 0 < s.exponent) (by omega)
     hu.le hx h.sine h.load h.upper hA h.angle P a (h.uniform_product P a (n+1))
-  have hU := h.uniform_star a (P.erase a) (notMem_erase ..)
+  have hU := h.uniform_star a (P.erase a) (notMem_erase a P)
   have hm := occupation_uniform_mark (N:=n+1-k) he (by omega : 2 ≤ s.minCutoff) heK hk hx hu.le h.sine
     h.load h.upper hA h.angle hE (P.erase a) a (fun q _ => by
       simpa only [erase_comm] using h.uniform_product (P.erase q) a (n+1-k)) hU

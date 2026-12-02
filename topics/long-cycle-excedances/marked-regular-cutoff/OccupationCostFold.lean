@@ -21,7 +21,6 @@ theorem occupation_head_component (s : Slab) (a : ℕ) (q : Array ℕ) (pick : C
   unfold headCosts
   rw [occupation_fold_component _ _ pick ha]
   congr 1
-  rw [←List.sum_toFinset _ (List.nodup_range ..),List.toFinset_range]
 
 theorem occupation_total_component (s : Slab) (q : Array (Array ℕ)) (pick : Costs ℚ → ℝ)
     (ha : ∀ A B, pick (A.add B)=pick A+pick B) :
