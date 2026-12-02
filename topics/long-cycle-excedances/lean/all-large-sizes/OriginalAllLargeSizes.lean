@@ -33,9 +33,8 @@ theorem original_all_large_sizes {n k : ℕ} (hn : 10000 ≤ n) (hk : 8 ≤ k) (
   · exact original_bounded_aspect_interlacing hn (by omega) (by omega) h''
   exact original_wide_aspect_interlacing hn hk (by omega)
 
-/-- At every cutoff at least 5000, the all-large-sizes and one-cycle
-regimes overlap, yielding strict reduced and weak original interlacing at
-every admissible lower size. This includes the pair at lower size 9999
+/-- At every cutoff at least 5000, the all-large-sizes and first-split
+regimes together cover every admissible lower size. This includes the pair at lower size 9999
 and cutoff 5000 whose successor first admits two cycles. -/
 theorem original_all_sizes_large_cutoff {n k : ℕ} (hk : 5000 ≤ k) (hkn : k ≤ n) :
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
