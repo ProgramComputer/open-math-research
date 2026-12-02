@@ -134,7 +134,7 @@ theorem upper_six_1000_multiple_head {k n lower upper t : ℕ} {d : ℕ→ℝ}
     {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2) {uCap : ℝ}
     (huCap : (upperSix1000Radius:ℝ)/((k:ℝ)*sin θ) ≤ uCap) (A : Finset ℤ) :
     finiteMultipleAtom k t θ A ≤ uCap * upperSix1000MultipleHead lower upper := by
-  have hx : upper ≤ 68 := by omega
+  have hx : upper ≤ 48 := by omega
   have hu : 0 < upper := by
     by_contra! h
     have hnz : n ≤ 0 := by simpa only [show upper=0 by omega,zero_mul] using hnX
@@ -171,7 +171,7 @@ theorem upper_six_1000_nonprincipal_head {k n lower upper : ℕ} {d : ℕ→ℝ}
     (hl : 0 < lower) (hlo : lower*k ≤ n) {θ : ℝ} (hS : 0 < sin θ)
     (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) :
     finiteNonprincipalValueCost k n d θ A ≤ nonprincipalHeadEstimate lower upper (upperSix1000Ledger) := by
-  have h48 : upper ≤ 68 := by omega
+  have h48 : upper ≤ 48 := by omega
   have hn : 0 < n := (Nat.mul_pos hl (by omega : 0 < k)).trans_le hlo
   have hn6 := hnX.trans (Nat.mul_le_mul_right k hupper)
   have hpos : 0 < upper := by
@@ -229,7 +229,7 @@ theorem upper_six_1000_regular_head {k n lower upper : ℕ} {d : ℕ→ℝ}
     (hl : 0 < lower) (hlo : lower*k ≤ n) {θ : ℝ} (hS : 0 < sin θ)
     (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) :
     finiteRegularCost k n d θ A ≤ (upperSix1000RegularCost lower upper:ℝ) := by
-  have hx : upper ≤ 68 := by omega
+  have hx : upper ≤ 48 := by omega
   have hu : 0 < upper := by
     by_contra! h
     have hnz : n ≤ 0 := by simpa only [show upper=0 by omega,zero_mul] using hnX

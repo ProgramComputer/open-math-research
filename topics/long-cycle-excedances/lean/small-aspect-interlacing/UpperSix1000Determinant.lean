@@ -83,7 +83,7 @@ private theorem upper_six_1000_single_head {n k lower : ℕ} {d : ℕ → ℝ}
   rw [cast_regularBinWeightRat]
   exact h
 
-private theorem upper_six_1000_multiple_head_cost (lower upper : ℕ) (hu : 0 < upper) (hx : upper ≤ 68) :
+private theorem upper_six_1000_multiple_head_cost (lower upper : ℕ) (hu : 0 < upper) (hx : upper ≤ 48) :
     upperSix1000MultipleHead lower upper ≤ (upperSix1000MultipleCost lower upper upperSix1000Subtract : ℝ) := by
   unfold upperSix1000MultipleHead upperSix1000MultipleCost
   dsimp only
@@ -163,7 +163,7 @@ private theorem upper_six_1000_slab_bound {lower upper j n : ℕ}
       (fun N i _ => upper_six_1000_linear_of_spec (N:=N) hd hk hn hn6 hS hU A 0) upper_six_1000_recurrence
     change doubledPrincipalError j n (originalProbability (j+2)) A θ < principalHeadEstimate lower q at h₁
     have h₂ := (upper_six_1000_nonprincipal_head hd hk hx hhi hl' hlo hS hU A).trans
-      (nonprincipal_head_le_coarse lower (by omega : 0 < upper) (by omega : upper ≤ 68) q)
+      (nonprincipal_head_le_coarse lower (by omega : 0 < upper) (by omega : upper ≤ 48) q)
     have h₃ := upper_six_1000_regular_head hd hk hx hhi hl' hlo hS hU A
     have hm := (upper_six_1000_multiple_head hd hk hx hhi hl' hlo (t:=n+1-(j+2)) (by omega) hS hU hcap A).trans
       (mul_le_mul_of_nonneg_left (upper_six_1000_multiple_head_cost lower upper (by omega) (by omega)) hr0)
