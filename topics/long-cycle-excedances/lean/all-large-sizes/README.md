@@ -10,7 +10,7 @@ The middle ranges meet at $n=4k$ and $n=48k$. An old size at a boundary always c
 
 A second specification filters the permutation sum by the least positive period of each label. It expresses both original polynomials as $t$ times nonzero scalar multiples of products of linear factors. The factor lists are strictly increasing, strictly negative and alternate, with the successor supplying both outer roots. These products account for every root with its multiplicity. [Specification in terms of cycle lengths](LiteralCycleLengthStatement.lean) · [Comparison declarations](AllLargeOriginalComparison.lean)
 
-The added finite-criterion source states that the strict original comparison for all $k\ge8$ is equivalent to its restriction to $8\le k<5000$ and $k\le n<10000$. Its composed audit is pending. The finite criterion is a reduction for the original claim in this cutoff range. [Criterion source](AllLargeOriginalComparison.lean) · [Composed audit](https://github.com/ProgramComputer/open-math-research/actions/runs/46905439332)
+The checked finite criterion proves that the strict original comparison for all $k\ge8$ is equivalent to its restriction to $8\le k<5000$ and $k\le n<10000$. Proving the comparisons in that finite region would complete the formal verification for these cutoffs. [Criterion source](AllLargeOriginalComparison.lean) · [Composed audit](https://github.com/ProgramComputer/open-math-research/actions/runs/46905439332)
 
 ## Reproduction
 
