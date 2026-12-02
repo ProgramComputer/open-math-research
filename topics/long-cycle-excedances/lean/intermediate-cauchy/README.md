@@ -1,6 +1,6 @@
 # Adjacent Fourier boundary terms at intermediate sizes
 
-For $1000\le n<10000$, $8\le k\le99$ and $100k\le n$, the proposed theorem bounds both boundary terms for the original strict-excedance enumerators on a single circle. It applies to 427,500 size–cutoff pairs. Let $s\ge0$, $r=|s+i\pi|$, $S=\pi/r$, $C=s/r$ and assume $nS^2\ge1$. Write $F_j$ for the normalized Fourier coefficients of the original trace on the selected radius $R$ and $W=r(r/R)^n/(2|T(s+i\pi)|)$, where $T$ is the original numerator. Then
+For $1000\le n<10000$, $8\le k\le99$ and $100k\le n$, the theorem bounds both boundary terms for the original strict-excedance enumerators on a single circle. It applies to 427,500 size–cutoff pairs. Let $s\ge0$, $r=|s+i\pi|$, $S=\pi/r$, $C=s/r$ and assume $nS^2\ge1$. Write $F_j$ for the normalized Fourier coefficients of the original trace on the selected radius $R$ and $W=r(r/R)^n/(2|T(s+i\pi)|)$, where $T$ is the original numerator. Then
 
 $$
 W|F_n|<1/25,\qquad W\left|(r/R)F_{n+1}-CF_n\right|<S/25.
@@ -18,7 +18,7 @@ The supplied numerator logarithm has upper bound $M=32,60,65$ on the respective 
 
 ## Reproduction
 
-The research pin is Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The combined verification is pending.
+The research pin is Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. The [pinned build](https://github.com/ProgramComputer/open-math-research/actions/runs/46953848591) at `e1c8e6d6a139538abeee28d070a8b02b411a6c83` passed. Its report contains 90 repository module builds, four bundled kernel replays and six endpoint axiom reports. A separate reconstruction reproduced all 90 compiler input hashes. The original-row theorem uses `propext`, `Classical.choice` and `Quot.sound`. The uncompressed report in artifact `15644608989` has SHA-256 `acca34d4ecc636dd4e80fc199e017572edc95bf83b3cabd174a83b8e9b5a8a4f`.
 
 ```sh
 python3 -B topics/long-cycle-excedances/lean/intermediate-cauchy/check.py --plan
