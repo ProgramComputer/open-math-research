@@ -11,8 +11,8 @@ open Finset Polynomial Real CycleProbability
 def literalMultipleAt (k n b t : ℕ) (θ : ℝ) (A : Finset ℤ) (a : ℤ) :=
   ((markedMultiple (A.erase a) (literalMarkedPrimitive k (n+1) (cos θ) (sin θ) a)).coeff b).coeff t
 
-theorem literal_multiple_scaled_square_bound (slab : Fin 9) {k n b : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) {θ : ℝ} (hS : 0 < sin θ)
+theorem literal_multiple_scaled_square_bound_of_virtual_size (slab : Fin 9) {k n b : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX slab*k) (hnX : n ≤ linearSlabX slab*k) {θ : ℝ} (hS : 0 < sin θ)
     (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (a : ℤ) (t : ℕ) (q : ℕ→ℕ)
     (hq : q 0=linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
       (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale)
@@ -22,10 +22,11 @@ theorem literal_multiple_scaled_square_bound (slab : Fin 9) {k n b : ℕ} {d : �
   let T := A.erase a
   let p := fun v => forgetDegree (literalMarkedPrimitive k (n+1) (cos θ) (sin θ) a v)
   have hx : linearSlabX slab ≤ 48 := by fin_cases slab <;> norm_num [linearSlabX]
-  have hk : 0 < k := by have := hnX.trans (Nat.mul_le_mul_right k hx); omega
+  have hk : 0 < k := by have := hNv.trans (Nat.mul_le_mul_right k hx); omega
   have hA : 0 < (linearSlabLower slab:ℝ) := by fin_cases slab <;> norm_num [linearSlabLower,linearSlabQuarter]
   have hKS : 0 < (k:ℝ)*sin θ := by positivity
-  have hu := (div_le_one hKS).mpr (linearSlabInputs slab hn hnX hS hU).2
+  have hUV := cutoff_virtual_angle slab hnX hU
+  have hu := (div_le_one hKS).mpr (linearSlabInputs slab hNv le_rfl hS hUV).2
   have hmarked := (marked_bin_bounds T k (n+1)
     (fun v s => ‖PowerSeries.coeff (R := ℂ) s (occupiedPrimitive k (cos θ) (sin θ) a v)‖)
     (fun _ _ _ => norm_nonneg _) b t).2
@@ -47,7 +48,17 @@ theorem literal_multiple_scaled_square_bound (slab : Fin 9) {k n b : ℕ} {d : �
     rw [he,Nat.mul_zero] at hh
     have := (mem_Icc.mp hs).1
     omega
-  · exact fun i _ => literal_slab_scaled_linear_envelope_of_spec slab hn hnX hS hU hd A a i
+  · exact fun i _ => literal_slab_scaled_linear_envelope_of_spec slab (N:=n+1) hNv le_rfl hS hUV hd A a i
+
+theorem literal_multiple_scaled_square_bound (slab : Fin 9) {k n b : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) {θ : ℝ} (hS : 0 < sin θ)
+    (hU : 6/5 ≤ (n:ℝ)*sin θ^2) (A : Finset ℤ) (a : ℤ) (t : ℕ) (q : ℕ→ℕ)
+    (hq : q 0=linearScale) (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale)
+    (hb : 0 < b) (h240 : b ≤ 240) :
+    literalMultipleAt k n b t θ A a ≤ ((linearSlabLower slab:ℝ)/((k:ℝ)*sin θ))^2*
+      (((q b:ℝ)-(linearSlabTable slab b:ℝ))/linearScale) :=
+  literal_multiple_scaled_square_bound_of_virtual_size slab hd (hn.trans hnX) hnX hS hU A a t q hq hrec hb h240
 
 theorem literal_multiple_scaled_bound (slab : Fin 9) {k n b : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
     (hn : 10000 ≤ n) (hnX : n ≤ linearSlabX slab*k) {θ : ℝ} (hS : 0 < sin θ)
@@ -77,6 +88,7 @@ theorem literal_multiple_scaled_bound (slab : Fin 9) {k n b : ℕ} {d : ℕ→�
     simpa only [one_mul] using mul_le_mul_of_nonneg_right hu1 hu.le
   exact h.trans (mul_le_mul_of_nonneg_right hu2 hgap)
 
+#print axioms literal_multiple_scaled_square_bound_of_virtual_size
 #print axioms literal_multiple_scaled_square_bound
 #print axioms literal_multiple_scaled_bound
 end OpenMathResearch.LongCycleExcedances

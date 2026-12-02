@@ -58,8 +58,8 @@ theorem cutoff_jump_split {k n : ℕ} {d : ℕ→ℝ} (hd : Spec k d) (hk : 2 �
     change ρ/sin θ*‖M‖=‖M‖*ρ/sin θ
     ring)
 
-theorem cutoff_jump_head_of_spec (slab : Fin 9) {k n : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
-    (hn : 10000 ≤ n) (hlo : cutoffSlabLower slab*k ≤ n) (hnX : n ≤ linearSlabX slab*k)
+theorem cutoff_jump_head_of_spec_of_virtual_size (slab : Fin 9) {k n : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hNv : 10000 ≤ linearSlabX slab*k) (hlo : cutoffSlabLower slab*k ≤ n) (hnX : n ≤ linearSlabX slab*k)
     {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
     (A : Finset ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
     (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
@@ -68,11 +68,21 @@ theorem cutoff_jump_head_of_spec (slab : Fin 9) {k n : ℕ} {d : ℕ→ℝ} (hd 
       (cutoffSingleSlabCap slab:ℝ)+atomMultipleHeadEstimate slab (cutoffSlabLower slab) q := by
   have hx : linearSlabX slab ≤ 48 := by fin_cases slab <;> norm_num [linearSlabX]
   have hl : 0 < cutoffSlabLower slab := by fin_cases slab <;> norm_num [cutoffSlabLower]
-  have hk : 2 ≤ k := by have := hnX.trans (Nat.mul_le_mul_right k hx); omega
+  have hk : 2 ≤ k := by have := hNv.trans (Nat.mul_le_mul_right k hx); omega
   have hkn : k ≤ n := (show k ≤ cutoffSlabLower slab*k by simpa using Nat.mul_le_mul_right k hl).trans hlo
   apply (cutoff_jump_split hd hk hkn hS A).trans
-  exact add_le_add (single_cutoff_slab_of_spec slab hd hn hlo hnX hS hU A)
-    (multiple_atom_slab_head slab hd hn hnX hl hlo (by omega) hS hU A q hq hrec)
+  exact add_le_add (single_cutoff_slab_of_spec_of_virtual_size slab hd hNv hlo hnX hS hU A)
+    (multiple_atom_slab_head_of_virtual_size slab hd hNv hnX hl hlo (by omega) hS hU A q hq hrec)
+
+theorem cutoff_jump_head_of_spec (slab : Fin 9) {k n : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
+    (hn : 10000 ≤ n) (hlo : cutoffSlabLower slab*k ≤ n) (hnX : n ≤ linearSlabX slab*k)
+    {θ : ℝ} (hS : 0 < sin θ) (hU : 6/5 ≤ (n:ℝ)*sin θ^2)
+    (A : Finset ℤ) (q : ℕ→ℕ) (hq : q 0=linearScale)
+    (hrec : ∀ m < 240, ∑ ij ∈ antidiagonal m,
+      (ij.1+1)*linearSlabTable slab (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*linearScale) :
+    finiteCutoffJump k n d θ A ≤
+      (cutoffSingleSlabCap slab:ℝ)+atomMultipleHeadEstimate slab (cutoffSlabLower slab) q :=
+  cutoff_jump_head_of_spec_of_virtual_size slab hd (hn.trans hnX) hlo hnX hS hU A q hq hrec
 
 theorem original_cutoff_jump_head (slab : Fin 9) {k n : ℕ}
     (hn : 10000 ≤ n) (hlo : cutoffSlabLower slab*k ≤ n) (hnX : n ≤ linearSlabX slab*k)
@@ -86,6 +96,7 @@ theorem original_cutoff_jump_head (slab : Fin 9) {k n : ℕ}
   have hk : 2 ≤ k := by have := hnX.trans (Nat.mul_le_mul_right k hx); omega
   exact cutoff_jump_head_of_spec slab (originalProbability_spec hk) hn hlo hnX hS hU A q hq hrec
 
+#print axioms cutoff_jump_head_of_spec_of_virtual_size
 #print axioms cutoff_jump_head_of_spec
 #print axioms cutoff_jump_split
 #print axioms original_cutoff_jump_head
