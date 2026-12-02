@@ -12,14 +12,12 @@ GEOMETRY = {"AngularLedgerPlacement", "AngularPlacementGeometry", "AngularPlacem
 DIGEST = "4b5a5b13a2d81f6c9f17f6f5e9b9f0a5792cc047e894167e414049f5f60f11f4"
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("project", type=Path)
-    parser.add_argument("imports", type=Path, nargs="?")
-    args = parser.parse_args()
-    project = args.project.resolve()
-    imports = args.imports.resolve(strict=True) if args.imports else None
-    SIGNS["check"](project, imports, 13, 60, 12)
+def check(project, imports, adaptive=False):
+    if adaptive:
+        SIGNS["check"](project, imports, 13, 60, 24, adaptive=True, gap_block=64,
+                       packed_recurrence=True)
+    else:
+        SIGNS["check"](project, imports, 13, 60, 12)
     closure = SIGNS["CLOSURE"]
     ordered, frozen = closure["plan"]("AngularLedgerPlacement", GEOMETRY, SIGNS["SOURCE_DIRS"])
     closure["compile_closure"](project, ordered, frozen, new=GEOMETRY,
@@ -33,6 +31,15 @@ def main():
     SIGNS["AUDIT"](project, "OriginalCutoff13Windows", {"ledger_placement_identity", "original_signed_windows"},
                    HERE / "OriginalCutoff13Windows.lean")
     print("PASS: all 239 archived cutoff-thirteen windows on the original adjacent rows")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path)
+    parser.add_argument("imports", type=Path, nargs="?")
+    args = parser.parse_args()
+    imports = args.imports.resolve(strict=True) if args.imports else None
+    check(args.project.resolve(), imports)
 
 
 if __name__ == "__main__":
