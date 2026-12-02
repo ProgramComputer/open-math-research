@@ -25,7 +25,7 @@ private theorem low_aspect_slab_bound {lower upper j n : ℕ}
   have hcap : (linearSlabLower 0:ℝ)/((j+2:ℕ)*sin θ) ≤ (ratio:ℝ) := by
     have h := slab_zero_atom_scale hu hn hhi hS hU
     rw [hr]
-    split_ifs at h ⊢ <;> push_cast <;> exact h
+    split_ifs at h ⊢ <;> push_cast at h ⊢ <;> exact h
   have hr0 : (0:ℝ) ≤ (ratio:ℝ) := by rw [hr]; split_ifs <;> norm_num
   have lim : originalScaledPrincipal j θ - (smallAspectCost lower upper ratio:ℝ) ≤
       scaledOriginalDeterminant (j+2) n θ := by
@@ -51,6 +51,7 @@ private theorem low_aspect_slab_bound {lower upper j n : ℕ}
     push_cast
     rw [coarse_principal_cost_cast]
     dsimp only [q] at h₁ h₂ h₃ h₄
+    simp only [Nat.cast_add, Nat.cast_ofNat] at he hp
     linarith only [he,hp,h₁,h₂,h₃,h₄]
   have base := original_scaled_principal_low hn (hhi.trans (Nat.mul_le_mul_right (j+2)
     (show upper ≤ 10 by omega))) hS hU
@@ -66,7 +67,7 @@ theorem original_small_aspect_determinant {n k : ℕ} (hn : 10000 ≤ n) (hk : 2
   by_cases h : n ≤ 3*(j+2)
   · have bound := low_aspect_slab_bound (Or.inl rfl) (Or.inl rfl) hn hlo h hS hC hU
         rfl small_aspect_cost_margins.1
-    exact_mod_cast bound
+    norm_num at bound ⊢ <;> exact bound
   · have bound := low_aspect_slab_bound (Or.inr rfl) (Or.inr rfl) hn
       (show 3*(j+2) ≤ n by omega) hhi hS hC hU rfl small_aspect_cost_margins.2
     norm_num at bound ⊢
