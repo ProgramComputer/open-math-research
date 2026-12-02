@@ -1,4 +1,5 @@
 import MarkedRegular
+import OccupationTail
 import OccupationResidual
 import OriginalMarkedMass
 import WeightedOccupation
