@@ -45,7 +45,7 @@ theorem row_eq_enumerator (n k : ℕ) : row n k = LongCycles.enumerator n k := b
   apply sum_congr rfl
   intro σ _
   by_cases h : LongCycles.Allowed k σ
-  · simp only [if_pos ((periods_iff σ).2 h), if_pos h, LongCycles.excedances, Fin.lt_iff_val_lt_val]
+  · simp only [if_pos ((periods_iff σ).2 h), if_pos h, LongCycles.excedances, Fin.lt_def]
   · simp only [if_neg (mt (periods_iff σ).1 h), if_neg h]
 
 private theorem original_is_X_times_quotient {m k : ℕ} (hk : 2 ≤ k) (hm : 0 < m) :
