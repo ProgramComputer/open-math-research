@@ -153,7 +153,7 @@ def regions():
 
 def cutoff_200_regions():
     for lower in range(6, 15):
-        yield "cutoff_200", Slab(Q(lower), Q(lower + 1), 200)
+        yield "supplemental_cutoff_200", Slab(Q(lower), Q(lower + 1), 200)
 
 
 def records(selected_regions=regions):
