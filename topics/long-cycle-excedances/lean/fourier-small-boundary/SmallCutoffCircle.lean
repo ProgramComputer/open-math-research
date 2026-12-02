@@ -25,7 +25,8 @@ theorem small_cutoff_circle_decay {k r R a : ℝ} (hk : 8 ≤ k) (hr : 0 < r) (h
     have hp : 0 < t*(1+t) := by positivity
     have he : 1-1/t=(a/k)/(t*(1+t)) := by
       rw [show a/k=t^2-1 by linarith only [hsq]]
-      field_simp <;> ring
+      field_simp
+      ring
     rw [he,le_div_iff₀ hp,div_mul_eq_mul_div,div_le_div_iff_of_pos_right hk0]
     nlinarith only [hden,ha]
   apply (log_le_log_iff (pow_pos (div_pos hr hR) _) (exp_pos _)).mp
