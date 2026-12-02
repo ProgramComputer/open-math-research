@@ -4,7 +4,17 @@ At proof commit `0c2b339`, Lean 4.33.1 checked both inequalities in `OpenMathRes
 
 The native compiler used release commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Its pinned Lake manifest has SHA-256 `baa9bca94f285968d119941f92d946a2b4be4a212e342e8d599f401f42f90ac6`. Each new module compiled with `-DwarningAsError=true`. The terminal axiom report lists `propext`, `Classical.choice` and `Quot.sound`. At the same inputs the bundled `leanchecker WeightedCycleBounds` exited successfully. An independent-kernel replay of an export is pending.
 
-To rebuild on a prepared checkout of the pinned mathlib project, with its full Lake dependencies and compiled mathlib cache, run the following from the repository root. The output path must be fresh. The runner verifies the compiler, manifest SHA-256 and package revisions, then discovers the proof's dependencies from source imports.
+A clean rebuild from an empty output directory checked all eight repository sources, five bundled kernel replays and four declarations. The log SHA-256 was `8049312fbad6798fd9a651d0229ae44618f88603fec773da0c394d3e439709da`.
+
+At `ce14d56b4e40a22b21bf18e42a824676f180c126`, the native compiler also checked the separate terminal theorem `RepositoryQuotientAudit.original_weighted_coefficient_ratio` against the original permutation enumerators. It passed the standard-three-axiom audit, and `leanchecker --verbose WeightedOriginalRatios` exited successfully. The two word-averaging modules were separately rebuilt and replayed. This establishes the factor-five ratio for every numerator rank and each denominator rank in the stated range. The clean hosted run includes the combinatorial representation and all 25 repository modules in its source closure. [Hosted verification](https://github.com/ProgramComputer/open-math-research/actions/runs/46929866949)
+
+To reproduce the original coefficient proof from a full repository checkout with the pinned toolchain and Lake installed, run
+
+```sh
+python3 -Bu topics/long-cycle-excedances/weighted-cycle-bound/check-original.py "$(mktemp -d)/audit"
+```
+
+To rebuild the deterministic count proof on a prepared checkout of the pinned mathlib project, with its full Lake dependencies and compiled mathlib cache, run the following from the repository root. The output path must be fresh. The runner verifies the compiler, manifest SHA-256 and package revisions, then discovers the proof's dependencies from source imports.
 
 ```sh
 python3 -Bu topics/long-cycle-excedances/weighted-cycle-bound/check-count.py \
