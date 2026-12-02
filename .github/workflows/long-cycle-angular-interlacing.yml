@@ -1,5 +1,11 @@
 name: Long-cycle bounded angular interlacing
 on:
+  workflow_dispatch:
+    inputs:
+      archived_criterion:
+        description: Check the original-row archive criterion and the cutoff-thirteen rank interval
+        type: boolean
+        default: false
   push:
     branches: [review/long-cycle-angular-interlacing]
   pull_request:
@@ -45,6 +51,22 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -Sn 65536
+          if [[ "${{ inputs.archived_criterion }}" == true ]]; then
+            project="$RUNNER_TEMP/archived-criterion"
+            args=("$project")
+            if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+              args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+            fi
+            folder="topics/long-cycle-excedances/lean/angular-interlacing"
+            {
+              python3 -Bu "$folder/check-archived-criterion.py" "${args[@]}"
+              python3 -Bu "$folder/generate-cutoff13-ranks.py" "$project/Cutoff13ArchiveRanks.lean"
+              cd "$project"
+              lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Cutoff13ArchiveRanks.olean Cutoff13ArchiveRanks.lean
+              lake env leanchecker --verbose Cutoff13ArchiveRanks
+            } 2>&1 | tee "$RUNNER_TEMP/angular-interlacing.log"
+            exit 0
+          fi
           args=("$RUNNER_TEMP/common-pin")
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--import-archive "$RUNNER_TEMP/quotient-import-objects.tar.zst")
