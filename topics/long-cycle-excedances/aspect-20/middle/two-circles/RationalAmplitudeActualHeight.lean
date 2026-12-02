@@ -129,7 +129,7 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
         dsimp only [data]
         have hrpos := numeratorRadius_pos s
         positivity
-  exact ⟨hr,?_⟩
+  refine ⟨hr,?_⟩
   intro j hj hjk
   suffices hupper : bound (j+1) ≤ fixedValue ((c₁::costs)[j]?.getD 0) by
     simpa only [bound,if_pos hjk] using hupper
