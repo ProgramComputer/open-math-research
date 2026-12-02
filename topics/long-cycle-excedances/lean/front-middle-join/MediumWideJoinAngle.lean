@@ -21,7 +21,7 @@ theorem medium_uniform_join_geometry {n : ℕ} (hn : 4800 ≤ n) :
   have hzₘ : (69:ℝ) ≤ z := by
     apply (Real.le_sqrt (by norm_num) hn₀.le).mpr
     norm_num
-    linarith only [hn']
+    exact_mod_cast (show 4761 ≤ n by omega)
   have hz₀ : 0 < z := by linarith
   have ha₀ : 0 < a := by dsimp only [a]; positivity
   have hfloorUpper : (uniformJoinRank n:ℝ) ≤ (7/20:ℝ)*z :=

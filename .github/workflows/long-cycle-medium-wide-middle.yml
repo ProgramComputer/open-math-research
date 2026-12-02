@@ -2,12 +2,6 @@ name: Long-cycle medium wide middle join
 on:
   push:
     branches: [review/long-cycle-medium-wide-middle]
-    paths:
-      - '.github/workflows/long-cycle-medium-wide-middle.yml'
-      - 'topics/long-cycle-excedances/**/*.lean'
-      - 'topics/long-cycle-excedances/**/check*.py'
-      - 'topics/long-cycle-excedances/**/*.patch'
-      - 'shared/lean/**'
 
 permissions:
   actions: read
