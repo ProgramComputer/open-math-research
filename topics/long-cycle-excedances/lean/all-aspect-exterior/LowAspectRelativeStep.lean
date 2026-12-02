@@ -10,7 +10,7 @@ theorem low_aspect_relative_step {n k p q : ℕ}
     (hn : 6000 ≤ n) (hN : n ≤ 10000) (hl : 2*k ≤ n) (hu : n ≤ 4*k)
     (hp : 0 < p) (hq : 0 < q) (hm : 4*p^2 ≤ n) (hcen : q ≤ ⌊(7/20:ℝ)*sqrt n⌋₊+1) :
     let α (m r : ℕ) := (enumerator m k).coeff r/(r:ℝ)^m
-    let δ := (p:ℝ)*(α (n+1) p-α n p)
+    let δ := (p:ℝ)*(α (n+1) p-α n p);
     -(1/1000:ℝ) < δ/α n q ∧ δ/α n q < 67/100 ∧
       (p ≤ ⌊(7/20:ℝ)*sqrt n⌋₊ → q ≤ ⌊(7/20:ℝ)*sqrt n⌋₊ → δ/α n q < 57/100) := by
   obtain ⟨ha,tiny,near,center⟩ := original_low_aspect_increment_budgets hn hN hl hu hm hq hcen
