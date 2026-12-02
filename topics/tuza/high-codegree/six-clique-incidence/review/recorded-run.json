@@ -1,0 +1,49 @@
+{
+  "verdict": "pass",
+  "labelled_families": 185521,
+  "orbits": 592,
+  "positive_orbits": 550,
+  "positive_labelled_families": 180644,
+  "residual_orbits": 42,
+  "residual_labelled_families": 4877,
+  "positive_literal_certificates_checked": 550,
+  "credit_slack_histogram": {
+    "0": 535,
+    "1": 15
+  },
+  "orbit_histogram_by_unpaged_pairs": {
+    "0": 10,
+    "1": 14,
+    "2": 31,
+    "3": 57,
+    "4": 80,
+    "5": 94,
+    "6": 93,
+    "7": 76,
+    "8": 56,
+    "9": 39,
+    "10": 21,
+    "11": 11,
+    "12": 6,
+    "13": 2,
+    "14": 1,
+    "15": 1
+  },
+  "singleton_and_invisible_edges_saturated": true,
+  "independent_orbit_method": "first undecided pair, adjacent transposition closure",
+  "read_only_default": true,
+  "residual_scope": "only this construction; no general irreducibility assertion",
+  "formal_verification": "none; no Lean/Rocq proof",
+  "independent_search": {
+    "metadata": "packings 256 trials 12825",
+    "positive": 550,
+    "residual": 42,
+    "extra_cases": 0
+  },
+  "file_sha256": {
+    "check.py": "9a7a335ab83c2ecf8d980b951d62a56302b9d8c18cad1bcee845ada1e94f316d",
+    "search.cpp": "3e3f00456ff3a769d49571fff80fe9cc4558cc101868cf4ebcedd5ba2ce17c49",
+    "profiles.json": "a3dbe1304477a8f1028c6a8c4c5dc81b9f1a11e6eb0b86af7c691139b479c48b"
+  },
+  "elapsed_seconds": 8.139
+}

@@ -1,0 +1,16 @@
+{
+  "verdict": "pass",
+  "elementary_graphs": 1100,
+  "counts": {
+    "graphs_order_0": 1,
+    "graphs_order_1": 1,
+    "graphs_order_2": 2,
+    "graphs_order_3": 8,
+    "graphs_order_4": 64,
+    "graphs_order_5": 1024
+  },
+  "q_bounds": "q<=mu through order4; q<=mu+1 through order5",
+  "WKE_graphs_through_order4": 76,
+  "labelled_exception_component_checks": 6,
+  "repository_read_only_default_checked": true
+}

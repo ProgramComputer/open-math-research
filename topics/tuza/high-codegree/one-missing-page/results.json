@@ -1,0 +1,14 @@
+{
+  "labelled_sites": {
+    "4": 29026,
+    "5": 19941
+  },
+  "affected_types": 996,
+  "ordinary_types": 305,
+  "ordinary_matching_removals": 135,
+  "ordinary_augmented_removals": 48,
+  "ordinary_remaining": 122,
+  "core_templates": 6,
+  "endpoint_state_pairs": 71,
+  "checked_ordered_endpoint_identifications": 23808384
+}

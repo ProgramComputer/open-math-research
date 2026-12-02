@@ -1,0 +1,260 @@
+{
+  "status": "Independent forest certificates, threshold and clique-only scope check passed",
+  "shape_certificates": [
+    {
+      "shape": "P5 + isolated vertex",
+      "marked": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "packing": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "selected": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "shape": "P4 + P2",
+      "marked": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "packing": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "selected": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    },
+    {
+      "shape": "P3 + P3",
+      "marked": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "packing": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ]
+      ],
+      "selected": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ]
+    }
+  ],
+  "transported_four_edge_forests": 630,
+  "all_free_edge_graphs": 32768,
+  "graphs_with_clique_only_certificate": 30986,
+  "graphs_without_clique_only_certificate": 1782,
+  "negative_isomorphism_classes": 21,
+  "negative_graphs_by_edge_count": {
+    "0": 1,
+    "1": 15,
+    "2": 105,
+    "3": 455,
+    "4": 735,
+    "5": 396,
+    "6": 75
+  },
+  "selected_sets_checked_per_negative_class": 16930,
+  "sharp_guaranteed_linear_forest_threshold": 7,
+  "six_edge_sharpness": "K4 plus two isolated vertices",
+  "ambient_scope": "All finite simple graphs; marked clique edges have no exterior common neighbor. No degree or book bound.",
+  "negative_scope": "Only reductions with packing and selected edges inside K6 and nonempty marked set contained in the declared free edges.",
+  "formal_verification": "None: paper proof and exact finite check; no Lean or Rocq theorem",
+  "source_sha256": {
+    "check.py": "0c48930cae894659491ebb70d48f207280f8e5cb007eb91982c173682fec80be"
+  },
+  "elapsed_seconds": 0.179
+}

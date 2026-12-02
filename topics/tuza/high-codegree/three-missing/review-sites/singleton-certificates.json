@@ -1,0 +1,2294 @@
+[
+  {
+    "shape": "triangle",
+    "site": 0,
+    "parents": [
+      0,
+      3,
+      3
+    ],
+    "graph6": "G~z_WW",
+    "order": 8,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      4,
+      5
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 0,
+    "parents": [
+      3,
+      5,
+      6
+    ],
+    "graph6": "H~z_ogK",
+    "order": 9,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 3,
+    "parents": [
+      6,
+      24,
+      24
+    ],
+    "graph6": "J~z_?cQB?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 3,
+    "parents": [
+      10,
+      20,
+      24
+    ],
+    "graph6": "J~z_?cID?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 7,
+    "parents": [
+      6,
+      16,
+      24
+    ],
+    "graph6": "J~z_?cQ@_W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 7,
+    "parents": [
+      6,
+      17,
+      24
+    ],
+    "graph6": "J~z_OcQ@_W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        10
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 7,
+    "parents": [
+      6,
+      18,
+      24
+    ],
+    "graph6": "J~z_?sQ@_W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 7,
+    "parents": [
+      6,
+      24,
+      24
+    ],
+    "graph6": "J~z_?cQB_W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 7,
+    "parents": [
+      18,
+      20,
+      24
+    ],
+    "graph6": "J~z_?cI@_w?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      0,
+      6,
+      24
+    ],
+    "graph6": "J~z_?SI@_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      1,
+      6,
+      24
+    ],
+    "graph6": "J~z__SI@_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      2,
+      6,
+      24
+    ],
+    "graph6": "J~z_?sI@_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      3,
+      6,
+      24
+    ],
+    "graph6": "J~z__sI@_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      6,
+      6,
+      24
+    ],
+    "graph6": "J~z_?sY@_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      6,
+      10,
+      18
+    ],
+    "graph6": "J~z_?{QA_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 15,
+    "parents": [
+      6,
+      10,
+      20
+    ],
+    "graph6": "J~z_?sUA_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 19,
+    "parents": [
+      0,
+      24,
+      24
+    ],
+    "graph6": "J~z_?CBB?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      4,
+      5,
+      8
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 19,
+    "parents": [
+      3,
+      24,
+      24
+    ],
+    "graph6": "J~z__cBB?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "triangle",
+    "site": 19,
+    "parents": [
+      9,
+      18,
+      24
+    ],
+    "graph6": "J~z__SBD?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 0,
+    "parents": [
+      1,
+      6,
+      3,
+      4
+    ],
+    "graph6": "H}zpOoS",
+    "order": 9,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 0,
+    "parents": [
+      1,
+      6,
+      6,
+      1
+    ],
+    "graph6": "H}zpGoW",
+    "order": 9,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 3,
+    "parents": [
+      8,
+      6,
+      24,
+      16
+    ],
+    "graph6": "J}zo?cQI?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 7,
+    "parents": [
+      2,
+      12,
+      18,
+      16
+    ],
+    "graph6": "J}zo@SQC_W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 7,
+    "parents": [
+      2,
+      18,
+      12,
+      16
+    ],
+    "graph6": "J}zo@cIA_g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 15,
+    "parents": [
+      0,
+      6,
+      24,
+      0
+    ],
+    "graph6": "J}zo?cQA_S?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      3,
+      4,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 15,
+    "parents": [
+      0,
+      6,
+      24,
+      1
+    ],
+    "graph6": "J}zoGcQA_S?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      3,
+      4,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 15,
+    "parents": [
+      2,
+      1,
+      12,
+      16
+    ],
+    "graph6": "J}zo`CIA_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        8
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 15,
+    "parents": [
+      2,
+      5,
+      24,
+      4
+    ],
+    "graph6": "J}zo`CUA_S?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 15,
+    "parents": [
+      2,
+      6,
+      24,
+      4
+    ],
+    "graph6": "J}zo@cUA_S?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path4",
+    "site": 19,
+    "parents": [
+      8,
+      3,
+      24,
+      16
+    ],
+    "graph6": "J}zo_cBI?W?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 0,
+    "parents": [
+      1,
+      3,
+      2,
+      1,
+      2
+    ],
+    "graph6": "Gu~rPg",
+    "order": 8,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        7
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 0,
+    "parents": [
+      1,
+      3,
+      2,
+      4,
+      4
+    ],
+    "graph6": "Hu~r@_K",
+    "order": 9,
+    "triangles": [
+      [
+        0,
+        1,
+        3
+      ]
+    ],
+    "matching": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        4,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      4,
+      5
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 0,
+    "parents": [
+      1,
+      3,
+      4,
+      2,
+      4
+    ],
+    "graph6": "Hu~r@OS",
+    "order": 9,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 0,
+    "parents": [
+      1,
+      6,
+      1,
+      2,
+      4
+    ],
+    "graph6": "Hu~q`Oc",
+    "order": 9,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 3,
+    "parents": [
+      1,
+      9,
+      8,
+      2,
+      4
+    ],
+    "graph6": "Iu~r?SEK?",
+    "order": 10,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 3,
+    "parents": [
+      8,
+      6,
+      8,
+      1,
+      2
+    ],
+    "graph6": "Iu~oPKaS?",
+    "order": 10,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 3,
+    "parents": [
+      8,
+      6,
+      16,
+      8,
+      16
+    ],
+    "graph6": "Ju~o@CaQ?g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      0,
+      6,
+      16,
+      8,
+      16
+    ],
+    "graph6": "Ju~o@CaA_g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      1,
+      3,
+      2,
+      4,
+      8
+    ],
+    "graph6": "Iu~r@cI@_",
+    "order": 10,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      1,
+      6,
+      16,
+      8,
+      16
+    ],
+    "graph6": "Ju~q@CaA_g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      1,
+      18,
+      16,
+      4,
+      8
+    ],
+    "graph6": "Ju~q@CI@`_?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      2,
+      12,
+      16,
+      1,
+      16
+    ],
+    "graph6": "Ju~oQCaG_g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      2,
+      12,
+      16,
+      2,
+      16
+    ],
+    "graph6": "Ju~oASaG_g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 7,
+    "parents": [
+      16,
+      6,
+      16,
+      1,
+      8
+    ],
+    "graph6": "Ju~oPCa@a_?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      0,
+      6,
+      1,
+      8,
+      16
+    ],
+    "graph6": "Ju~o`CaA_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        7
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      0,
+      6,
+      8,
+      8,
+      16
+    ],
+    "graph6": "Ju~o@CaE_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      1,
+      6,
+      2,
+      8,
+      16
+    ],
+    "graph6": "Ju~q@caA_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      1,
+      6,
+      8,
+      8,
+      16
+    ],
+    "graph6": "Ju~q@CaE_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      2,
+      12,
+      2,
+      1,
+      16
+    ],
+    "graph6": "Ju~oQcaG_K?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      2,
+      12,
+      16,
+      1,
+      2
+    ],
+    "graph6": "Ju~oQKaG_c?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        7
+      ],
+      [
+        6,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 15,
+    "parents": [
+      2,
+      12,
+      16,
+      2,
+      16
+    ],
+    "graph6": "Ju~oASaG_k?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        9
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 19,
+    "parents": [
+      8,
+      3,
+      8,
+      1,
+      4
+    ],
+    "graph6": "Iu~pPCFS?",
+    "order": 10,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "cover": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 19,
+    "parents": [
+      8,
+      3,
+      16,
+      8,
+      16
+    ],
+    "graph6": "Ju~p@CBQ?g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        7,
+        8
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      6
+    ],
+    "credit_slack": 0
+  },
+  {
+    "shape": "path3edge",
+    "site": 19,
+    "parents": [
+      8,
+      24,
+      16,
+      8,
+      16
+    ],
+    "graph6": "Ju~o?CBY@g?",
+    "order": 11,
+    "triangles": [],
+    "matching": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        4,
+        9
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        6,
+        7
+      ]
+    ],
+    "cover": [
+      0,
+      1,
+      2,
+      3,
+      8
+    ],
+    "credit_slack": 0
+  }
+]

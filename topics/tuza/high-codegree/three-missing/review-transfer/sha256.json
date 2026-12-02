@@ -1,0 +1,11 @@
+{
+  "README.md": "c01079590671cef91b486fe27511b69df20a60e34ae4952c9298aa760049c6a3",
+  "check.py": "9a290bc9109760b5a11178095d1c951467f9df3489bcdcef3790b3b3e253a65e",
+  "pricing.cpp": "865fe7b22d9022ec898d54862d70903f4409939bf1511dc0c6cda1f9bac57310",
+  "results.json": "c296c1650b333bdcbe4f0a3d0d982ae5b7a934498a51a252da508eca8c95170b",
+  "readonly-check.json": "d7b8eac2dace4c7e9f4cb891b679bbca860b2366d55197307c91b39833c6f6b6",
+  "../mixtures.json": "c02736076dfd5d37819e78119378598863b8ad2bdc798f25bb14ad40b58980d8",
+  "../review-sites/check.py": "b9a6c5b7f32595365ea6b4f461981dce7c5c391d21d60787571a44daea4958a2",
+  "../review-sites/required-singletons.json": "2842d03ad791da12bace2ab17e30ee286b8ee20c291ad24af944f17754ded59d",
+  "../review-sites/singleton-certificates.json": "674c844c9d9c47f7fc89fd4cb5921aa3ae12b3bc620118ef5fcbdb47cf880c43"
+}
