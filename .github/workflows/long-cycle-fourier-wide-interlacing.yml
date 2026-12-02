@@ -6,6 +6,7 @@ on:
       - '.github/workflows/long-cycle-fourier-wide-interlacing.yml'
       - 'topics/long-cycle-excedances/**/*.lean'
       - 'topics/long-cycle-excedances/**/check*.py'
+      - 'topics/long-cycle-excedances/**/*.patch'
       - 'shared/lean/**'
 
 permissions:

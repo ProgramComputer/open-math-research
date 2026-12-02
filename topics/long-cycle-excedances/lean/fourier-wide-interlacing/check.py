@@ -21,7 +21,6 @@ def apply_fourier_ports(ordered):
         for folder in ("fourier-amplitude", "fourier-numerator")
         for patch in sorted((LEAN / folder / "ports").glob("*.patch"))
     }
-    ports["FourierCircleShift"] = LEAN / "fourier-contour-coefficient/FourierCircleShift.common-pin.patch"
     imports = BASE["imports"]
     with TemporaryDirectory() as directory:
         for module, (source, data) in ordered.items():
@@ -30,7 +29,7 @@ def apply_fourier_ports(ordered):
             patch = ports[module].read_bytes()
             target = Path(directory) / source.name
             target.write_bytes(data)
-            subprocess.run(["patch", "--batch", "--silent", "--fuzz=0", str(target)],
+            subprocess.run(["patch", "--batch", "--forward", "--silent", "--fuzz=0", str(target)],
                            input=patch, check=True)
             compiled = target.read_bytes()
             old_local = [name for name in imports(data) if name.split(".")[0] not in BASE["EXTERNAL"]]
