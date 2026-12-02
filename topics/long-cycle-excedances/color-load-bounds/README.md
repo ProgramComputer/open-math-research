@@ -1,5 +1,7 @@
 # Comparing the minimum orbit length and the minimum load
 
+The [intermediate-size coefficient lower bound](intermediate-lower.md) verifies the original exterior central coefficients from size 1,000 for aspect ratios from 4 through 21.
+
 Let $f$ be the probability that every orbit of a uniform permutation of $p$ colors receives at least $k$ of the $n$ independently assigned labels. Let $d(p,b)$ be the probability that all orbits of the color permutation have at least $b$ colors. The first event is Bowen Zuo’s unweighted slot probability. The estimates below compare the two events at the cutoffs used in the [exterior-root argument](../effective-front.md). [Zuo’s occupancy results](https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/blob/e632c19bc246b819cd6b882cbf22c2fa9bc453de/formal/LongCycleBounds/OccupancyPositiveFloor.lean)
 
 For positive $p,b$ with $n\ge200p$ and $4kp\le3nb$, one has
