@@ -34,8 +34,9 @@ private theorem known_row {n : ℕ} (h₀ : 9≤n) (h₁ : n≤38) (hl : (row n)
   · intro m hm hM i hi
     have hc := insertion_checks ⟨m-9,by omega⟩ ⟨i,hi⟩
     have he : 9+(m-9)=m := by omega
-    simpa only [he,shortExactStep_eq 9 _ (exactListRead weight)
-      (fun j hj => by rw [weight_eq]; exact compactCycleWeight_support 9 j (by decide) hj),weight_eq] using hc
+    rw [← shortExactStep_eq 9 m (compactCycleWeight 9)
+      (fun j => compactCycleWeight_support 9 j (by decide))]
+    simpa only [he,weight_eq] using hc
   · exact h₁
 
 theorem original_cutoff_nine_36 :
