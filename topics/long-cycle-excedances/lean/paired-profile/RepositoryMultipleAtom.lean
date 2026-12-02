@@ -37,9 +37,9 @@ theorem multiple_atom_slab_head_on_range (slab : Fin 9) {k n lower upper t : ℕ
   let kernelUpper := linearSlabX slab
   have hx : kernelUpper ≤ 48 := by dsimp [kernelUpper]; fin_cases slab <;> norm_num [linearSlabX]
   have hu : 0 < kernelUpper := by dsimp [kernelUpper]; fin_cases slab <;> norm_num [linearSlabX]
-  have hcap : 0 ≤ uCap := (by positivity :
-    (0:ℝ) ≤ (linearSlabLower slab:ℝ)/((k:ℝ)*sin θ)).trans huCap
   have hA : 0 < (linearSlabLower slab:ℝ) := by fin_cases slab <;> norm_num [linearSlabLower,linearSlabQuarter]
+  have hcap : 0 ≤ uCap :=
+    (div_nonneg hA.le (mul_nonneg (Nat.cast_nonneg k) hS.le)).trans huCap
   apply (sum_le_sum (s:=A) (fun a _ => atom_multiple_one_pole_on_range slab hd hn hupper hnX hl hlo he hS hU huCap A a q hq hrec)).trans
   rw [←mul_sum,sum_comm]
   apply mul_le_mul_of_nonneg_left _ hcap
