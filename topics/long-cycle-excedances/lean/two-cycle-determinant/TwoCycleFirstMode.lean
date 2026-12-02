@@ -30,7 +30,7 @@ theorem two_cycle_principal_power (θ : ℝ) (m : ℕ) :
   rw [unit,←Complex.exp_neg,←Complex.exp_nat_mul]
   have h : (m:ℂ)* -((θ:ℂ)*Complex.I) = ((-((m:ℝ)*θ):ℝ):ℂ)*Complex.I := by push_cast; ring
   rw [h,Complex.exp_mul_I,←Complex.ofReal_sin,←Complex.ofReal_cos]
-  simp [Real.cos_neg]
+  simp only [Complex.add_re,Complex.mul_I_re,Complex.ofReal_re,Complex.ofReal_im,neg_zero,add_zero,Real.cos_neg]
 
 #print axioms two_cycle_first_mode
 #print axioms two_cycle_principal_power

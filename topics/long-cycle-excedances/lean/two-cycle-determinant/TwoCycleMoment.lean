@@ -34,7 +34,7 @@ theorem two_cycle_moment_eq {θ : ℝ} (hS : 0 < sin θ) (hC : 0 ≤ cos θ)
       dsimp only [x]
       push_cast
       field_simp [hc]
-      rw [hπ]
+      rw [hπ,Complex.ofReal_sin]
       ring
     unfold f twoCyclePole
     rw [←hden,inv_div]
@@ -58,7 +58,7 @@ theorem two_cycle_moment_eq {θ : ℝ} (hS : 0 < sin θ) (hC : 0 ≤ cos θ)
     ring
   have hreal := congrArg Complex.re (hscale.trans paired)
   simp only [Complex.mul_re,←Complex.ofReal_pow,Complex.ofReal_re,Complex.ofReal_im,
-    Complex.ofReal_ofNat,Complex.re_ofNat,Complex.im_ofNat,zero_mul,sub_zero] at hreal
+    Complex.re_ofNat,Complex.im_ofNat,zero_mul,sub_zero] at hreal
   change scaledMoment r (-exp (-x)) m = _
   rw [scaledMoment_poles m hm x r hx]
   linarith only [hreal]
