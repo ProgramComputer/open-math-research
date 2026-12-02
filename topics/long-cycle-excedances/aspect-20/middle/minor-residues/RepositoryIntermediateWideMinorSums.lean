@@ -40,10 +40,10 @@ theorem original_intermediate_wide_minor_ratio {n k i : ℕ}
   obtain ⟨b,bd,bs,hcert⟩ := checked_box hk (show k≤499 by omega) hlo hhi
   have hs₀ : 0 < s := by linarith only [hlo]
   have hsize := box_size hn ha bs hr hrR hsine
-  have hservice := box_support bd bs hW hrR hWR hcap
+  have hsupport := box_support bd bs hW hrR hWR hcap
   have hsQ : (p:ℚ)^2-1 ≤ b.support := by
     apply (Rat.cast_le (K:=ℝ)).mp
-    simpa only [Rat.cast_sub,Rat.cast_pow,Rat.cast_natCast,Rat.cast_one] using hservice
+    simpa only [Rat.cast_sub,Rat.cast_pow,Rat.cast_natCast,Rat.cast_one] using hsupport
   have budget := (Box.budget_of_check hcert hi) hsQ
   have budgetR : (b.chord p:ℝ)-(b.geometric p:ℝ) < -3*((i+1:ℕ):ℝ) := by
     have h := (Rat.cast_lt (K:=ℝ)).mpr budget
@@ -68,8 +68,11 @@ theorem original_intermediate_wide_minor_ratio {n k i : ℕ}
     apply hch.trans
     have H := mul_le_mul_of_nonneg_right
       (mul_le_mul (mul_le_mul_of_nonneg_right hπ hp₁) hD hD₀ (by positivity)) hC₀
-    unfold Box.chord Box.upperPi
-    push_cast
+    have hcast : (b.chord p:ℝ) = (22/7:ℝ)*((p:ℝ)-1)*(b.density:ℝ)*C := by
+      unfold Box.chord Box.upperPi C
+      push_cast
+      rfl
+    rw [hcast]
     exact H
   have hl (w : ℂ) : T w = Complex.exp (wideLogNumerator k s w) :=
     seriesValue_original_coherentTilt (by omega) _ _
