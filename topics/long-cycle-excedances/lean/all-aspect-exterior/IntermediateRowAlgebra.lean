@@ -49,11 +49,11 @@ theorem window_balance (P : ℝ[X]) (n : ℕ) {h : ℕ} (hh : 0 < h)
 /-- The right-hand central coefficient is tested from below and the
 left-hand one from above. These are the two directions used by the sign test. -/
 theorem intermediate_shift_at_centers (P Q : ℝ[X]) (n : ℕ) {h : ℕ} (hh : 0 < h)
-    {u : ℝ} (balance : u*P.coeff (h+1) = P.coeff h)
+    {u budget : ℝ} (balance : u*P.coeff (h+1) = P.coeff h)
     (hc : 0 < windowAlpha P n h) (hb : 0 < windowAlpha P n (h+1))
-    (old : windowDelta P Q n h/windowAlpha P n h < 46/100)
+    (old : windowDelta P Q n h/windowAlpha P n h < budget)
     (next : -(1/1000:ℝ) < windowDelta P Q n (h+1)/windowAlpha P n (h+1)) :
-    (Q-C (h:ℝ)*P).coeff h ≤ (46/100)*P.coeff h ∧
+    (Q-C (h:ℝ)*P).coeff h ≤ budget*P.coeff h ∧
     (999/1000)*P.coeff h ≤ u*(Q-C (h:ℝ)*P).coeff (h+1) := by
   have ⟨_,a⟩ := window_coefficients_at_rank P Q n h hh hc
   have ⟨_,b⟩ := window_coefficients_at_rank P Q n h (Nat.succ_pos h) hb
