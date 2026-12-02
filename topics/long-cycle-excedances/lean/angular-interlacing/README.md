@@ -30,3 +30,5 @@ python3 -I -B topics/long-cycle-excedances/lean/angular-interlacing/check.py /tm
 [Four interlacing ranges for the original permutation rows](intermediate-ranges.md)
 
 [Verified original signed angular windows at cutoff thirteen](cutoff13-windows-verification.md)
+
+[Checked archive rank intervals and the cutoff-thirteen analytic entrance](archived-rank-criterion.md)
