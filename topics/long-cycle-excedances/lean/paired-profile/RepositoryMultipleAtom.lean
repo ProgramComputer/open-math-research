@@ -25,8 +25,13 @@ def atomMultipleHeadEstimateWithKernel (slab : Fin 9) (lower kernelUpper upper :
     A₀*upper/(6/5)*(((q b:ℝ)-(linearSlabTable slab b:ℝ))/linearScale)*
       zerothMomentBound (valueShape lower kernelUpper b) 31 else 0
 
-abbrev atomMultipleHeadEstimateOnRange (slab : Fin 9) (lower upper : ℕ) (q : ℕ→ℕ) : ℝ :=
-  atomMultipleHeadEstimateWithKernel slab lower (linearSlabX slab) upper q
+/-- The cutoff head uses the true upper aspect for support and its prefactor
+and the supplied envelope slab for the old angular moment table. -/
+def atomMultipleHeadEstimateOnRange (slab : Fin 9) (lower upper : ℕ) (q : ℕ→ℕ) : ℝ :=
+  let A₀ : ℝ := linearSlabLower slab
+  ∑ b ∈ range 241, if 4*(lower-1) < b ∧ b+5 ≤ 5*upper then
+    A₀*upper/(6/5)*(((q b:ℝ)-(linearSlabTable slab b:ℝ))/linearScale)*
+      zerothMomentBound (valueShape lower (linearSlabX slab) b) 31 else 0
 
 theorem multiple_atom_slab_head_on_range_of_virtual_size_with_kernel (slab : Fin 9) {k n lower kernelUpper upper t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
     (hNv : 10000 ≤ linearSlabX slab*k) (hbelow : upper ≤ kernelUpper) (habove : kernelUpper ≤ linearSlabX slab) (hnX : n ≤ upper*k) (hl : 0 < lower) (hlo : lower*k ≤ n)
@@ -104,7 +109,7 @@ theorem multiple_atom_slab_head_of_virtual_size (slab : Fin 9) {k n lower t : �
       simp [show k = 0 by omega] at hNv
     positivity
   have hu := (div_le_one hKS).mpr (linearSlabInputs slab hNv le_rfl hS (cutoff_virtual_angle slab hnX hU)).2
-  simpa only [atomMultipleHeadEstimateOnRange, atomMultipleHeadEstimateWithKernel, atomMultipleHeadEstimate, one_mul] using
+  simpa only [atomMultipleHeadEstimateOnRange, atomMultipleHeadEstimate, one_mul] using
     multiple_atom_slab_head_on_range_of_virtual_size slab hd hNv le_rfl hnX hl hlo he hS hU hu A q hq hrec
 
 theorem multiple_atom_slab_head (slab : Fin 9) {k n lower t : ℕ} {d : ℕ→ℝ} (hd : Spec k d)
