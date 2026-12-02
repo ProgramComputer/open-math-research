@@ -61,7 +61,8 @@ states strict interlacing of the original quotient rows and weak interlacing
 of the original rows for $1000\le n<10000$, $8\le k$, and $20k\le n$.
 The two-circle scalar and coefficient bounds give $W|f(x)|\le S/100$ for
 the original trace $f$ on one circle. The normalization cancels the original
-numerator at the principal pole. The [boundary and root transfer](../centered/README.md)
+numerator at the principal pole. [Pointwise verification](verification-pointwise.md)
+The [boundary and root transfer](../centered/README.md)
 uses that circle for both adjacent sizes.
 
 Rebuild the original analytic dependencies, regenerate all ledger modules,
