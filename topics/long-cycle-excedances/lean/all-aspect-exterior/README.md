@@ -1,5 +1,7 @@
 # Exterior signs for all cycle cutoffs at large sizes
 
+The small-aspect theorem constructs the same ordered exterior witnesses for $3300\le n<10000$, $k\ge1500$, and $2k\le n\le4k$. [Theorem and verification](low-aspect-signed-roots.md)
+
 Let $E_{n,k}(t)$ count strict excedances of permutations all of whose cycles have length at least $k$. For $n\ge10000$ and $2\le k\le n$, put $H=\lfloor7\sqrt n/20\rfloor$. The Lean theorem `RepositoryQuotientAudit.original_all_aspect_exterior` constructs $H$ strictly increasing positive moduli $f_0,\ldots,f_{H-1}$ with
 
 $$
