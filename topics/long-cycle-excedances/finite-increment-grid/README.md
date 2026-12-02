@@ -36,4 +36,17 @@ Pascal's identity gives $G_{n+1}(d)=(1-r_d)G_n(d)+r_{d-1}G_n(d-1)$ at interior d
 
 ## Verification
 
-Run `python3 check.py` from this folder. It independently reconstructs and compares all [84 endpoint records](endpoints.json) with integer arithmetic. There are 140 threshold comparisons, covering 8,843 size/rank pairs and 2,878,880 size/rank/cutoff triples before the denominator rank is varied. The upper bounds round upwards to $0.609802079$ and $0.485189020$ over the near and central ranges, respectively. A second computation expanded the grid at every individual size with FLINT and obtained the same extremal bounds. Lean verification of the grid contraction and restricted-size certificate is in progress.
+Run `python3 check.py` from this folder. It independently reconstructs and compares all [84 endpoint records](endpoints.json) with integer arithmetic. There are 140 threshold comparisons, covering 8,843 size/rank pairs and 2,878,880 size/rank/cutoff triples before the denominator rank is varied. The upper bounds round upwards to $0.609802079$ and $0.485189020$ over the near and central ranges, respectively. A second computation expanded the grid at every individual size with FLINT and obtained the same extremal bounds. Lean now checks the [binomial mixture contraction](../color-load-bounds/BinomialMixtureContraction.lean). Its kernel also checked all 84 integer grids and both budgets wherever applicable. The generated definition `checkedEndpoints` depends on no axioms. The proof connecting these finite checks to all the stated original polynomial increments is under formal verification. [Arithmetic definitions](EndpointArithmetic.lean) · [Lean certificate generator](emit_lean.py)
+
+To rebuild the integer certificate, use Lean 4.33.1 with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` on the Lean search path, and run the following from this folder in a shell with `lean` and `leanchecker` on the executable path.
+
+```sh
+scratch=$(mktemp -d)
+cp EndpointArithmetic.lean "$scratch/"
+python3 emit_lean.py > "$scratch/CheckedEndpoints.lean"
+cd "$scratch"
+export LEAN_PATH="$scratch:$LEAN_PATH"
+lean -DwarningAsError=true -o EndpointArithmetic.olean EndpointArithmetic.lean
+lean -DwarningAsError=true -o CheckedEndpoints.olean CheckedEndpoints.lean
+leanchecker --verbose CheckedEndpoints
+```
