@@ -2,6 +2,11 @@ name: Long-cycle wide original interlacing
 on:
   push:
     branches: [review/long-cycle-wide-original-closure]
+    paths:
+      - '.github/workflows/long-cycle-fourier-wide-interlacing.yml'
+      - 'topics/long-cycle-excedances/**/*.lean'
+      - 'topics/long-cycle-excedances/**/check*.py'
+      - 'shared/lean/**'
 
 permissions:
   actions: read
