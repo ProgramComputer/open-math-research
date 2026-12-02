@@ -15,7 +15,7 @@ def smallAspectSingle (lower : ℕ) : ℚ :=
     ((coarseStarNumerator 0 : ℚ) / 256) / linearSlabLower 0 ^ 2
 
 /-- The lattice cap supplied by the single-primitive comparison at lower aspect two or three. -/
-def smallAspectLatticeSingle (lower : ℕ) : ℚ :=
+noncomputable def smallAspectLatticeSingle (lower : ℕ) : ℚ :=
   let outer := cutoffOuterShape 0
   let inner := (((lower - 1 : ℕ) : ℚ) - 1 / (linearSlabK 0 : ℚ)) * outer
   regularBinWeightRat lower 4 * ((cutoffMassNat outer : ℚ) / linearScale) *
