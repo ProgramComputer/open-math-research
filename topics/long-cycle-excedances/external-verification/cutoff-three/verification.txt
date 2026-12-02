@@ -1,0 +1,55 @@
+Bowen Zuo, long-cycle-excedance-interlacing v1.0.0
+Supplying commit: f8fef864286a1bbc59f96484074f28d77b1a027f
+Repository audit commit: 93d4050552df60487f1f4da868f428fc88b6b8e2
+Hosted run: https://github.com/ProgramComputer/open-math-research/actions/runs/46892930805
+Lean 4.33.1: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+Lake: 5.0.0-src+819816b
+mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Lake manifest SHA-256: 03480b668de5d019c151160440390c5fc4ca380bb5d815eba8791def0a8f206d
+
+Command at the repository root:
+python3 -Bu topics/long-cycle-excedances/external-verification/cutoff-three/check.py /tmp/cutoff-three-rebuild
+
+The source digest list has 282 supplying modules and two audit files. All 282 tagged Git blobs, the independently stated comparison and the generated audit entry point matched the hosted inventory. The bundled checker replayed the 282 supplying modules and the comparison module. The entry point printed the definitions, theorem types and 28 transitive axiom reports. All 28 declarations passed the three-standard-axiom allowlist.
+
+Source inventory SHA-256: fb8266a389115a05ab51df0a92885764fd12bbbdd88556a2d9face720351229f
+Full uncompressed hosted log SHA-256: bafaf01324ab92939950797597b5a69a2385893edae4e4ca4174fe44b34aba37
+
+IndependentCutoffThree.from_lower_size : ∀ (m : ℕ),
+  3 ≤ m →
+    LongCycleFinite.StrictNegativeInterlacing (LongCycles.enumerator m 3).divX (LongCycles.enumerator (m + 1) 3).divX
+        (m - 2) ∧
+      LongCycles.WeakRealInterlacing (LongCycles.enumerator m 3) (LongCycles.enumerator (m + 1) 3)
+'IndependentCutoffThree.from_lower_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Axiom reports from the terminal audit:
+LongCycleBounds.fixed_three_all_sizes: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.original_interlacing: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.marked_interlacing: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.marked_compact_sign: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.marked_middle_sign: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.marked_outer_sign: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.outer_radius: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.compact_scaled_row: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.Half.compact_scaled_row_gap: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.marked_original_of_normalized_sign: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.marked_quotient_root_sign: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.normalizedRow_hasDerivAt: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.row_zero: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.markedQuotient_endpoints: propext, Classical.choice, Quot.sound
+LongCycleBounds.MarkedTwo.derangement_strict: propext, Classical.choice, Quot.sound
+LongCycleBounds.RootHomotopy.interlacing_of_connected_sign: propext, Classical.choice, Quot.sound
+LongCycleBounds.RootHomotopy.isOpen_splitting: propext, Classical.choice, Quot.sound
+LongCycleBounds.Insertion.enumerator_succ: propext, Classical.choice, Quot.sound
+LongCycleBounds.Band.actual_general_cycle_row: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.finite_original_4_511: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.gammaRow_original: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.original_of_certificates: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.checked_even: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.checked_odd: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.naturalSign_sound: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.rowAtOK_of_natural: propext, Classical.choice, Quot.sound
+LongCycleFinite.K3.orderAtOK_of_linear: propext, Classical.choice, Quot.sound
+IndependentCutoffThree.from_lower_size: propext, Classical.choice, Quot.sound
+
+PASS: 283 project modules replayed; 28 declarations audited.
