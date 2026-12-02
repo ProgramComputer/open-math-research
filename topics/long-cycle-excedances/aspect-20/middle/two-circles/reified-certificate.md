@@ -109,6 +109,16 @@ the thirteen `RationalAmplitudeHeightBatch*.lean` files, and
 `RationalAmplitudeActual.lean` and inspect the axiom report on
 `actualIntermediateTwoCircleBudget`.
 
+### Native component replay
+
+At source commit `ba9e752`, `actualHeightCoefficients` and
+`ScalarBox.twoCircleBudget` compiled with warnings treated as errors
+on the Lean 4.33.1 and mathlib pins above. Each axiom report lists
+`propext`, `Classical.choice`, and `Quot.sound`. These checks cover
+the interpretation of individual height traces and accepted scalar
+boxes. The uniform endpoint combines both with the checked selectors
+and a frequency bound for the literal coefficients.
+
 ### Scope review
 
 An independent agent checked the size, height and cutoff limits, including the
