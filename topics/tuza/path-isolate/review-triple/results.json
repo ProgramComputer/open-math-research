@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-02",
+  "scope": "three-center composition conditional on the four surviving link types; pruning is a separate review",
+  "geometry": [
+    {
+      "graph6": "J?`adgymC[?",
+      "roots": [
+        0,
+        4
+      ],
+      "flag": 0
+    },
+    {
+      "graph6": "J?b@bTYlDg?",
+      "roots": [
+        0,
+        5
+      ],
+      "flag": 0
+    },
+    {
+      "graph6": "JCOf?zofBW?",
+      "roots": [
+        0,
+        3
+      ],
+      "flag": 0
+    },
+    {
+      "graph6": "JCOfBfKNCw?",
+      "roots": [
+        6,
+        7
+      ],
+      "flag": 1
+    }
+  ],
+  "labelled_side_options": 16,
+  "distinct_labelled_side_graphs": 13,
+  "distinct_side_profiles_by_flag": {
+    "0": 5,
+    "1": 2
+  },
+  "labelled_triples_tested": 4096,
+  "successful_triples": 1792,
+  "claimed_flag_triples_tested": 1792,
+  "claimed_flag_failures": [],
+  "exploratory_mixed_template_failures": 2304,
+  "exploratory_mixed_failures_by_flags": {
+    "001": 576,
+    "010": 576,
+    "011": 192,
+    "100": 576,
+    "101": 192,
+    "110": 192
+  },
+  "exploratory_mixed_failure_examples": [
+    {
+      "options": [
+        0,
+        0,
+        12
+      ],
+      "flags": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "options": [
+        0,
+        0,
+        13
+      ],
+      "flags": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "options": [
+        0,
+        0,
+        14
+      ],
+      "flags": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "options": [
+        0,
+        0,
+        15
+      ],
+      "flags": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "success_by_flags": {
+    "000": 1728,
+    "111": 64
+  },
+  "deficit_histogram": {
+    "0": 1792
+  },
+  "all_invisible_extra_edges_checked": true,
+  "extra_edge_count_histogram": {
+    "90": 1792
+  },
+  "side_packing_counts": [
+    4
+  ],
+  "queried_boundary_states": 3328,
+  "formal_verification": "None: no Lean or Rocq proof checked",
+  "elapsed_seconds": 0.831,
+  "sha256": {
+    "check_triple.py": "a4ca838e0cca602af32929788c242455750d8e77dd91f6ae7cf50021f7592f55",
+    "core-templates.json": "2bbc09683a9a312f2fbaa4dd2713adfcd7c8ab74cfc88fb44c08b3892dbb19a7"
+  }
+}
