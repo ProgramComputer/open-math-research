@@ -53,8 +53,9 @@ def main():
     args = parser.parse_args()
     root, checked, final = ROOT, CHECKED, FINAL
     if args.sharp:
-        root = "SharpAllSizes"
-        checked = {root, "IntermediateLiteralInterlacing", "IntermediateOriginalInterlacing",
+        root = "SharpFiniteCriterion"
+        checked = {root, "SharpAllSizes", "OriginalAllSizesHighCutoff", "ReducedFiniteCriterion",
+                   "IntermediateLiteralInterlacing", "IntermediateOriginalInterlacing",
                    "SharpSmallAspectDeterminant", "IntermediateOrderedExterior", "LiteralCycleLengthStatement"}
         final = "LargeSizeStatementComparison.literal_all_cutoffs_iff_remaining_pairs"
     dirs = (HERE, FIRST_DIR, LEAN / "all-large-sizes", LEAN / "small-aspect-interlacing",
