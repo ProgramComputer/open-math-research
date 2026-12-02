@@ -9,7 +9,7 @@ LEAN = HERE.parent / "lean"
 BASE = runpy.run_path(str(LEAN / "angular-interlacing/check.py"))
 ROOT = "WeightedOriginalRatios"
 CHECKED = {ROOT, "WeightedCycleCount", "BooleanLatticeFlux", "WeightedCycleInduction",
-           "WeightedCycleLower", "WeightedCycleBounds", "WeightedColorAcceptanceTransfer",
+           "WeightedCycleLower", "WeightedCycleBounds", "WeightedColorWordFibers", "WeightedColorAcceptanceTransfer",
            "WeightedColorLowerTransfer", "WeightedRatioEstimates"}
 FINAL = "RepositoryQuotientAudit.original_weighted_coefficient_ratio"
 
