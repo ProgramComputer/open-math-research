@@ -1,5 +1,6 @@
 name: Intermediate wide-aspect interlacing of the original rows
 on:
+  workflow_dispatch:
   push:
     branches: [review/long-cycle-intermediate-wide-interlacing]
 
