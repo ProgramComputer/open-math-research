@@ -41,3 +41,4 @@ jobs:
           python3 -I -B obstruction.py
           python3 -I -B check-coarse-cost.py > "$RUNNER_TEMP/coarse-cost.txt"
           diff -u coarse-cost-output.txt "$RUNNER_TEMP/coarse-cost.txt"
+          python3 -I -B check-small-aspect-cost.py

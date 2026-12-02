@@ -7,7 +7,7 @@ a=\frac{T(p)}U\left(\frac rp\right)^{n+1},\qquad
 Y_j=\frac{r^{j+1}E_{j,k}(t)}{2U(1-t)^{j+1}j!}.
 $$
 
-The proposed original-row theorem gives
+The original-row theorem gives
 
 $$
 |Y_n-\Re a|<\frac{37}{300},\qquad
@@ -18,4 +18,4 @@ At a zero of $E_{n,k}(t)$ this yields $|\Im a|>99/100$ and $E_{n+1,k}(t)\Im a>0$
 
 ## Verification
 
-The algebraic composition passed a local Lean 4.19 compatibility check with the four supplying estimates and identities as explicit hypotheses. Compilation against the original permutation objects on the research pin is pending. Run `python3 -Bu check.py /path/to/fresh/project` in this folder with Lean 4.33.1 on Linux. [Independent sign and scope review](review.md)
+Lean 4.33.1 compiled the theorem from the original permutation definitions and the bundled checker replayed the proof. The two estimates and the sign of the successor at an old zero passed the transitive axiom audit. [Pinned verification and reproduction](verification.md) · [Independent sign and scope review](review.md)
