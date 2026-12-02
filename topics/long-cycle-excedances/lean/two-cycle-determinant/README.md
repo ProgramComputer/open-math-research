@@ -1,6 +1,6 @@
 # A direct determinant for the two-cycle range
 
-For permutations with minimum cycle length $k$, let $E_{m,k}(t)$ be the strict-excedance enumerator. The current formalization targets the adjacent rows with $251\le n$, $2k\le n\le3k-2$. Among the pairs in the cutoff-1000 finite criterion, this range contains 493,334 pairs. The repository's [written two-cycle theorem](../../two-cycle-band.md) proves interlacing using a derivative estimate. The argument here uses the original successor directly. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
+For permutations with minimum cycle length $k$, let $E_{m,k}(t)$ be the strict-excedance enumerator. Lean checks strict interlacing of the complete reduced root lists and weak interlacing after restoring zero for the adjacent rows with $251\le n$, $2k\le n\le3k-2$. Among the pairs in the cutoff-1000 finite criterion, this range contains 493,334 pairs. The repository's [written two-cycle theorem](../../two-cycle-band.md) proves interlacing using a derivative estimate. The argument here uses the original successor directly. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
 
 Fix $0<\theta\le\pi/2$ with $n\sin^2\theta\ge6/5$. Put $S=\sin\theta$, $r=\pi/S$, $t=-\exp(-r\cos\theta)$, and
 
@@ -54,8 +54,8 @@ L(G_n,G_{n+1})\ge\frac{24}{25}-\tfrac12(19/20)^2-\frac5{12}
 =\frac{221}{2400}>\frac1{12}.
 $$
 
-At the integer angular samples and at each intervening old zero this is the sign comparison required by the repository's middle-root argument. The positive normalizations $G_n,G_{n+1}$ can differ. The established exterior theorem and the parity-dependent midpoint still have to be joined in Lean. [Square comparison](TwoCycleSquare.lean) · [Original pair projection](TwoCycleRowProjection.lean) · [Angular cell comparison](../angular-interlacing/DeterminantCellSigns.lean)
+At the integer angular samples and at each intervening old zero this is the sign comparison required by the repository's middle-root argument. The positive normalizations $G_n,G_{n+1}$ can differ. The checked transfer now joins the exterior roots, the interior sign witnesses and the parity-dependent midpoint. [Square comparison](TwoCycleSquare.lean) · [Original pair projection](TwoCycleRowProjection.lean) · [Angular cell comparison](../angular-interlacing/DeterminantCellSigns.lean)
 
 ## Lean status
 
-The normalized original row identity, signed pole projection, and square estimate have compiled on the research pin. Lean also checks the strict determinant margin $1/12$ for the normalized original permutation rows at every $n\ge192$ in the stated two-cycle range. The complete transfer to the original root lists is in progress. [Original determinant](TwoCycleOriginalDeterminant.lean) · [Independent mathematical review](https://github.com/ProgramComputer/open-math-research/pull/407#pullrequestreview-6159023744)
+The normalized original row identity, signed pole projection, and square estimate have compiled on the research pin. Lean also checks the strict determinant margin $1/12$ for the normalized original permutation rows at every $n\ge192$ in the stated two-cycle range. The positive middle determinant and the actual exterior roots now give the complete root lists for the stated intermediate two-cycle range. [Original root-list theorem](TwoCycleOriginalInterlacing.lean) · [Pins, replays, and axiom audit](verification.md) [Original determinant](TwoCycleOriginalDeterminant.lean) · [Independent mathematical review](https://github.com/ProgramComputer/open-math-research/pull/407#pullrequestreview-6159023744)
