@@ -8,6 +8,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | ⬜ None |
 | [Uniform eventual interlacing for ordered large-block partitions](topics/ordered-large-blocks/uniform-eventual/README.md) | Partial theorem with one eventual old-size cutoff across all thresholds and ranks | ⬜ None |
+| [Tuza’s inequality at maximum degree eleven and book number four](topics/tuza/book-four-eleven/README.md) | Partial theorem for all finite simple graphs under these two bounds | ⬜ None |
 | [Sharp coefficient thresholds for counting polynomial zeros in disks](topics/balanced-arrays/root-distributions/single-sign/README.md) | Sharp angular thresholds and disk-count bounds independent of degree, with optimal order at weak curvature | ⬜ None |
 | [Binomial normalization for weighted binary matrices](topics/balanced-arrays/weighted-normalization/README.md) | Partial theorem for arbitrary cell weights and row intervals, giving an explicit real-rootedness range | ⬜ None |
 | [Strict ordered-partition interlacing through the first quintic row](topics/ordered-large-blocks/bounded-degree/README.md) | Reviewed partial theorem for every old size below five times the block threshold | ⬜ None |
@@ -33,6 +34,8 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 [Stable Lean audit and verification records](shared/lean/publication/README.md)
 
 ## Partial work
+
+- [Tuza’s inequality](topics/tuza/book-four-eleven/README.md) holds for maximum degree at most eleven when every edge lies in at most four triangles; the general conjecture remains outside this partial theorem.
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
 - The [linear-row theorem for ordered partitions](topics/ordered-large-blocks/first-degree-increase/README.md) gives strict interlacing through the first quadratic row and all-size growth of marked-block factorial moments.

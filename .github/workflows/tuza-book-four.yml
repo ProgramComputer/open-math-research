@@ -1,0 +1,34 @@
+name: Check Tuza book-four degree-eleven theorem
+on:
+  pull_request:
+    paths: ['topics/tuza/**', '.github/workflows/tuza-book-four.yml']
+  push:
+    branches: [main]
+    paths: ['topics/tuza/**', '.github/workflows/tuza-book-four.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build the pinned graph generator
+        run: |
+          git clone https://github.com/lonnen/nauty "$RUNNER_TEMP/nauty"
+          git -C "$RUNNER_TEMP/nauty" checkout --detach 30199e042566a365834ae8979cd71ea1d74f0e2d
+          cd "$RUNNER_TEMP/nauty"
+          ./configure --enable-tls
+          make -j2 geng
+      - name: Check package dependencies and exact producer replay
+        run: |
+          python3 topics/tuza/book-four-eleven/check-package.py
+          python3 topics/tuza/book-four-eleven/verify.py --geng "$RUNNER_TEMP/nauty/geng"
+      - name: Replay independent implementations
+        run: |
+          python3 topics/tuza/independent-codegree-four/review/verify.py --geng "$RUNNER_TEMP/nauty/geng"
+          python3 topics/tuza/book-four-eleven/review-incidence/check.py --geng "$RUNNER_TEMP/nauty/geng"
+          python3 topics/tuza/book-four-eleven/review-four-centers/verify.py --output "$RUNNER_TEMP/four-center-review.json"

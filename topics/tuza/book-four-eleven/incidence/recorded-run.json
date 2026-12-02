@@ -1,0 +1,92 @@
+{
+  "generation": {
+    "mode": "fresh",
+    "command": "geng -q -c -d2 -D4 n, n=3..11",
+    "generator_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642",
+    "input_sha256": "505abae670ed5271fd368a81dc6b79683ccff0c07ed5ac7a434eda66011974f1",
+    "input_graphs": 404515,
+    "retained_graphs": 1113,
+    "catalogue_sha256": "07bed24783f6f40e64d6f40f0bb3711d856cc6d41f2cd6ac9af62a9c93384a54"
+  },
+  "stages": {
+    "2": {
+      "rounds": [
+        {
+          "number": 1,
+          "removed": 362,
+          "remaining": 751
+        }
+      ],
+      "types_initial": 1113,
+      "rooted_types_initial": 367,
+      "roots": 613,
+      "core_templates": 5376,
+      "bijections": 1505528,
+      "uncovered_bijections": 28,
+      "supported_root_pairs": 7,
+      "template_comparisons": 11688730,
+      "types_final": 751,
+      "rooted_types_final": 5,
+      "retained_rooted_types": [
+        "H?zVf_{",
+        "J?Bcv@WNED?",
+        "J?BeeOwM@k?",
+        "J?`eeg{MfO?",
+        "J?`fBpwfCk?"
+      ],
+      "root_input_sha256": "cddac17c2126876deb9d4bdc732ae7aa5e6578d38c1c54473af87e093e8a234f",
+      "profiles_sha256": "6d54b3467f736d2eec0aa4fe4a6e2d2c11780c243e5bce087f674d2e9da1fb29",
+      "core_sha256": "ddaa3a0892022877c03e5d966d3e4e86e42d3229f7a0ff2cd47b16a60c2d2a05",
+      "maps_sha256": "efeeeaa6a22b7c969e5f05b3204b5e3fce50edf767a77926bed99a293491ef39",
+      "removed_types_sha256": "e8f0bf97ded44f8efa11fd119b98e0030fca22ae2efd8f91c7821e5592fad11e"
+    },
+    "1": {
+      "rounds": [
+        {
+          "number": 1,
+          "removed": 658,
+          "remaining": 93
+        }
+      ],
+      "types_initial": 751,
+      "rooted_types_initial": 663,
+      "roots": 3259,
+      "core_templates": 2816,
+      "bijections": 21248680,
+      "uncovered_bijections": 7177,
+      "supported_root_pairs": 2416,
+      "template_comparisons": 238846721,
+      "types_final": 93,
+      "rooted_types_final": 5,
+      "retained_rooted_types": [
+        "HCrfbo{",
+        "J?B@eJGK`p?",
+        "J?B@vC{uEo?",
+        "J?BF@w{u@s?",
+        "J?Bcv@[MVC?"
+      ],
+      "root_input_sha256": "890e5789406bf37cd071043555b6505c529548165814faad744f3cc340d533aa",
+      "profiles_sha256": "fef54b20d03b184213ab640b02b558e803633cb44b490db2f6d4ecd2a5751f1c",
+      "core_sha256": "0fa75b9f042eefdf74fe9c32ebf9d7a93fddf3b847832b28df2ca4af67417148",
+      "maps_sha256": "edd851223e052aa3b1728a78e45cffb4a554376fd9842d609a00cc3d111a3e0b",
+      "removed_types_sha256": "b0ba93d655164b97767d1210b23da866797f4687b5b2ec429a4aa1fb8d578aba"
+    }
+  },
+  "sources_sha256": {
+    "link.hpp": "f1847e14c0599f664f4840bfc8cf767cdda24dfcb1c9e376c5f0446a63597b21",
+    "component-catalogue.cpp": "382cf33217523595b7cd4f9f057e7d1834393adb11eaacb4cf7bae7822a3309f",
+    "full-side-profiles.cpp": "fc83b5cff4c781c16144791ccea3d5c7cbed6996b587f7de80492cfbc18f62b6",
+    "pair-supports.cpp": "0457faa196e577fb58d867cc3b44b7f8e1900bf01bb0a17978945d70e9c96aac",
+    "verify.py": "9a68c486153c84a879d19ee8134eb5f2a0eb89293b4e4121dc853f1ba06ee6b0",
+    "expected.json": "8590cbe3967157590be43d768d24afd5c96ce59255421d80facf159a1fb37069"
+  },
+  "final_types": 93,
+  "labelled_one_edge_maps": 636,
+  "final_type_orders": {
+    "9": 6,
+    "10": 3,
+    "11": 84
+  },
+  "final_types_sha256": "82c079c98f78c3b9a79483c1c88da612f5e737198dc6b1a7a53fe42309cc7b82",
+  "labelled_maps_sha256": "17432681953fc0adfe8ad90ce9d8aee3965296825028cbde63ae4240e8dd2439"
+}
