@@ -13,8 +13,10 @@ theorem cycle_conv_twice_atom (a b : ℕ → ℝ) {j n : ℕ} (hj : j ≤ n) (x 
       have sub : range (n-j+1) ⊆ range (n+1) := range_mono (by omega)
       let f (i : ℕ) := a i * cycleConv b (cycleAtom j x) (n-i)
       change (∑ i ∈ range (n+1), f i) = _
-      rw [←sum_subset sub (fun i _ hi => by
-        have h : ¬j≤n-i := by have := not_lt.mp (fun h => hi (mem_range.mpr h)); omega
+      rw [←sum_subset sub (fun i hir hi => by
+        have hin := mem_range.mp hir
+        have hout : n-j+1 ≤ i := by simpa only [mem_range,not_lt] using hi
+        have h : ¬j≤n-i := by omega
         simp only [f,cycle_conv_atom,if_neg h,mul_zero])]
       apply sum_congr rfl
       intro i hi
@@ -49,9 +51,11 @@ theorem projected_pointed_cycle_row {n k : ℕ} (hk : 0<k) (hkn : k ≤ n) (h4 :
   have idn : n-(k-1)=n+1-k := by omega
   have hbn : b n=0 := by simp [b,cycleAtom,show n ≠ k-1 by omega]
   have h₁ : cycleConv B b n=B (n+1-k)*(v*M k) := by
-    rw [b,cycle_conv_atom,if_pos (by omega),idn]
+    change cycleConv B (cycleAtom (k-1) (v*M k)) n = _
+    rw [cycle_conv_atom,if_pos (by omega),idn]
   have h₂ : cycleConv B (cycleConv B b) n=cycleConv B B (n+1-k)*(v*M k) := by
-    rw [b,cycle_conv_twice_atom B B (by omega),idn]
+    change cycleConv B (cycleConv B (cycleAtom (k-1) (v*M k))) n = _
+    rw [cycle_conv_twice_atom B B (by omega),idn]
   have h₀ := congrFun split n
   have h₃ := one n
   rw [hbn,sub_zero] at h₀
