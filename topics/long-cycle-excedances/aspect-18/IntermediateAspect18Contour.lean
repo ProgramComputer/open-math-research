@@ -106,9 +106,7 @@ theorem original_intermediate_aspect18_of_contour {n k : ℕ}
   apply original_wide_interlacing_of_signs_and_exterior hn hk (by omega)
     _ (medium_wide_start_phase hn (by omega) (medium_uniform_join_height_of_aspect18 hn hl).le)
     (original_intermediate_exterior_before_fractional_sample hn hN (by omega) (by omega) hu)
-  intro s hs
-  dsimp only
-  intro hphase
+  intro s hs _p _r _S _T _U _a _Y hphase
   obtain ⟨R,hlt,hcap,hreg,hB⟩ := boundary s hs hphase
   have hρ : 0 < ‖fourierRowPole s 0‖ := by rw [original_principal_radius]; exact numeratorRadius_pos s
   exact original_signs_at_fourier_contour (by omega) hs (hρ.trans hlt) hlt hreg hB

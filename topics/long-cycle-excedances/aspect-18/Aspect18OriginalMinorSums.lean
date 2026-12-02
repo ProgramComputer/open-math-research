@@ -21,7 +21,7 @@ private theorem geometric_minor_range (m : ℕ) :
   | zero => norm_num
   | succ m ih =>
     rw [sum_range_succ]
-    rw [pow_succ (1/7:ℝ) (m+1), pow_succ (1/7:ℝ) m]
+    rw [pow_succ (1/7:ℝ) m]
     linear_combination ih
 
 private theorem weighted_minor_range (m : ℕ) :
@@ -31,8 +31,8 @@ private theorem weighted_minor_range (m : ℕ) :
   | zero => norm_num
   | succ m ih =>
     rw [sum_range_succ]
-    rw [pow_succ (1/7:ℝ) (m+1), pow_succ (1/7:ℝ) m]
-    push_cast
+    rw [pow_succ (1/7:ℝ) m]
+    push_cast at ih ⊢
     linear_combination ih
 
 private theorem wide_geometric_minor_sums (I : Finset ℕ) (f : ℕ → ℝ)
