@@ -31,13 +31,14 @@ private theorem signed_window_error (P : ℝ[X]) {h : ℕ} {L U w : ℝ}
 /-- A directional comparison at the two central coefficients gives the sign
 of the successor at an actual old root. The subtracted scalar multiple hP
 vanishes at the same root. -/
-theorem signed_root_in_intermediate_window (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
+theorem signed_root_in_window_of_margin (P Q : ℝ[X]) {h : ℕ} {a u nearBudget tailBudget : ℝ}
     (ha : 0 < a) (hu : 0 < u) (hc : P.coeff h=a) (hb : u*P.coeff (h+1)=a)
     (ho : frontCoefficientNorm (withoutWindowPair P h) h (17/20*u) (23/20*u) < 3/20*a)
-    (hs₀ : (Q-C (h:ℝ)*P).coeff h ≤ (46/100)*a)
+    (hs₀ : (Q-C (h:ℝ)*P).coeff h ≤ nearBudget*a)
     (hs₁ : (999/1000)*a ≤ u*(Q-C (h:ℝ)*P).coeff (h+1))
     (hs : frontCoefficientNorm (withoutWindowPair (Q-C (h:ℝ)*P) h) h
-      (17/20*u) (23/20*u) < 19/50*a) :
+      (17/20*u) (23/20*u) < tailBudget*a)
+    (hbudget : nearBudget + tailBudget < (17/20)*(999/1000)) :
     ∃ w ∈ Ioo (17/20*u) (23/20*u), P.eval (-w) = 0 ∧
       0 < (-1:ℝ)^(h+1)*Q.eval (-w) := by
   let S := Q-C (h:ℝ)*P
@@ -69,14 +70,14 @@ theorem signed_root_in_intermediate_window (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
   have interior : w ∈ Ioo L U := ⟨lt_of_le_of_ne hw.1 (fun e => by subst w; linarith),
     lt_of_le_of_ne hw.2 (fun e => by subst w; linarith)⟩
   have wp : 0 < w^h := pow_pos (hL.trans_le hw.1) _
-  change S.coeff h ≤ (46/100)*a at hs₀
+  change S.coeff h ≤ nearBudget*a at hs₀
   change (999/1000)*a ≤ u*S.coeff (h+1) at hs₁
   have sb : 0 ≤ S.coeff (h+1) :=
     nonneg_of_mul_nonneg_right ((by positivity : (0:ℝ) ≤ 999/1000*a).trans hs₁) hu
   have cp := mul_le_mul_of_nonneg_right hw.1 sb
   change (17/20*u)*S.coeff (h+1) ≤ _ at cp
-  have margin : S.coeff h-w*S.coeff (h+1)+19/50*a < 0 := by
-    linarith only [hs₀,hs₁,cp,ha]
+  have margin : S.coeff h-w*S.coeff (h+1)+tailBudget*a < 0 := by
+    linarith only [hs₀,hs₁,cp,mul_lt_mul_of_pos_right hbudget ha]
   have err := (signed_window_error S hL hw).trans_lt (mul_lt_mul_of_pos_right hs wp)
   have upper := (abs_lt.mp err).2
   have neg : (-1:ℝ)^h*S.eval (-w)<0 := by
@@ -89,5 +90,17 @@ theorem signed_root_in_intermediate_window (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
   linarith only [neg]
 
 #print axioms withoutWindowPair_coeff
+theorem signed_root_in_intermediate_window (P Q : ℝ[X]) {h : ℕ} {a u : ℝ}
+    (ha : 0 < a) (hu : 0 < u) (hc : P.coeff h=a) (hb : u*P.coeff (h+1)=a)
+    (ho : frontCoefficientNorm (withoutWindowPair P h) h (17/20*u) (23/20*u) < 3/20*a)
+    (hs₀ : (Q-C (h:ℝ)*P).coeff h ≤ (46/100)*a)
+    (hs₁ : (999/1000)*a ≤ u*(Q-C (h:ℝ)*P).coeff (h+1))
+    (hs : frontCoefficientNorm (withoutWindowPair (Q-C (h:ℝ)*P) h) h
+      (17/20*u) (23/20*u) < 19/50*a) :
+    ∃ w ∈ Ioo (17/20*u) (23/20*u), P.eval (-w) = 0 ∧
+      0 < (-1:ℝ)^(h+1)*Q.eval (-w) :=
+  signed_root_in_window_of_margin P Q ha hu hc hb ho hs₀ hs₁ hs (by norm_num)
+
+#print axioms signed_root_in_window_of_margin
 #print axioms signed_root_in_intermediate_window
 end OpenMathResearch.LongCycleExcedances
