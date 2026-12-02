@@ -8,6 +8,8 @@ noncomputable section
 namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances LongCycles LongCycleFinite Real
 
+open private pi_le_row_pole_norm from RepositoryContourCoefficient
+
 /-- Quantitative boundary data for a common circle in the wider intermediate
 region. The two bounds concern the literal original Fourier trace. -/
 def IntermediateWideBoundaryBounds (n k : ℕ) (s : ℝ) : Prop :=
