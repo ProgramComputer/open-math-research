@@ -68,8 +68,11 @@ private theorem scaled_regular_bound {k n t : ℕ} {d : ℕ → ℝ} (hd : Spec 
     have hpow : ρ^(n+1-t) ≤ ρ^k :=
       pow_le_pow_of_le_one (norm_nonneg _) (high_angle_ratio_le_one hS' a) (by omega)
     change (k:ℝ)/sin θ*|numeratorDiff k d (n+1-t)| * ρ^(n+1-t)*|sin ((n:ℝ)*θ)| ≤ _
-    exact (mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)).trans
-      (mul_le_mul hc hpow (pow_nonneg (norm_nonneg _) _) (by positivity))
+    have hρ₀ : 0 ≤ ρ := norm_nonneg _
+    have hscale : 0 ≤ (k:ℝ)/sin θ * |numeratorDiff k d (n+1-t)| :=
+      mul_nonneg (div_nonneg (Nat.cast_nonneg k) hS'.le) (abs_nonneg _)
+    exact (mul_le_of_le_one_right (mul_nonneg hscale (pow_nonneg hρ₀ _)) (abs_sin_le_one _)).trans
+      (mul_le_mul hc hpow (pow_nonneg hρ₀ _) (by positivity))
   · rw [scaledRegularTerm,if_neg h]
     unfold angularPoleRatio
     positivity

@@ -40,7 +40,8 @@ theorem original_high_angle_window {n k j : ℕ} (hk : 13 ≤ k) (hn : 19*k ≤ 
   have hcont : ContinuousOn (fun θ => P.eval (-μ θ)) (Icc a b) := by
     apply P.continuous.comp_continuousOn
     intro θ hθ
-    have h := continuousAt_const.mul (continuous_cos.continuousAt.div continuous_sin.continuousAt (hsin' hθ).ne')
+    have h : ContinuousAt angleCoordinate θ :=
+      continuousAt_const.mul (continuous_cos.continuousAt.div continuous_sin.continuousAt (hsin' hθ).ne')
     exact (continuous_exp.continuousAt.comp h.neg).neg.continuousWithinAt
   have hnorm (m : ℕ) (θ : ℝ) : angularOriginalRow k m θ = angularRowScale m θ * (enumerator m k).eval (-μ θ) :=
     angular_row_normalization m (enumerator m k) θ
@@ -69,9 +70,11 @@ theorem original_high_angle_window {n k j : ℕ} (hk : 13 ≤ k) (hn : 19*k ≤ 
   dsimp only [Q] at hQ
   rw [heval n hn'] at hz
   rw [heval (n+1) (by omega),pow_succ] at hQ
-  have hQ' : 0 < (-1:ℝ)^j*(enumerator (n+1) k).divX.eval (-μ θ) := by
-    apply pos_of_mul_pos_right _ hm.le
-    convert hQ using 1 <;> ring
+  let v := (enumerator (n+1) k).divX.eval (-μ θ)
+  have hprod : 0 < ((-1:ℝ)^j * v)*μ θ := by
+    rw [show ((-1:ℝ)^j * v)*μ θ = (-1:ℝ)^j*(-1)*((-μ θ)*v) by ring]
+    exact hQ
+  have hQ' : 0 < (-1:ℝ)^j*v := pos_of_mul_pos_right hprod hm.le
   exact ⟨μ θ,μ θ,hleft,hright,Or.inl ⟨rfl,(mul_eq_zero.mp hz).resolve_left (neg_ne_zero.mpr hm.ne')⟩,hQ',hQ'⟩
 
 #print axioms original_high_angle_window
