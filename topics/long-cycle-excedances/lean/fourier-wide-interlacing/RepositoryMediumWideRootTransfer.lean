@@ -30,14 +30,7 @@ theorem original_wide_interlacing_of_centered_and_exterior_of_aspect20 {n k : �
   have hb : 0≤b := (by positivity : 0 ≤ 2*sqrt (n:ℝ)).trans (medium_uniform_join_geometry hn).2.2.2.1.le
   have hm := (medium_uniform_join_radius_sq hn).le
   have hjoin : principalPhaseX n k b < ((H:ℝ)+1)*π := by
-    have h20 : (20:ℝ)*(k:ℝ) ≤ n := by exact_mod_cast hratio
-    have hs := sqrt_le_sqrt h20
-    rw [sqrt_mul (by norm_num : (0:ℝ) ≤ 20)] at hs
-    have h20' : (25/6:ℝ) ≤ sqrt 20 := (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
-    have hproduct := mul_le_mul_of_nonneg_right h20' (sqrt_nonneg (k:ℝ))
-    have ht : (10:ℝ)*sqrt (k:ℝ) < b :=
-      (by linarith only [hs,hproduct] : (10:ℝ)*sqrt (k:ℝ) ≤ (12/5)*sqrt (n:ℝ)).trans_lt
-        (medium_uniform_join_geometry_strong hn).2.2.2.1
+    have ht := medium_uniform_join_height_of_aspect20 hn hratio
     have hpole : poleAngle b = uniformJoinAngle n := by
       rw [poleAngle,show b = uniformJoinLog n from rfl,medium_arctan_uniform_join hn]
       ring

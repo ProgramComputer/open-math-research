@@ -92,6 +92,16 @@ theorem medium_uniform_join_geometry {n : ℕ} (hn : 1000 ≤ n) :
   have h : 2*√(n:ℝ) ≤ (12/5)*√(n:ℝ) := by linarith only [sqrt_nonneg (n:ℝ)]
   exact ⟨h₀,h₁,h₂,h.trans_lt h₃,h₄⟩
 
+theorem medium_uniform_join_height_of_aspect20 {n k : ℕ} (hn : 1000 ≤ n)
+    (hratio : 20*k ≤ n) : 10*sqrt (k:ℝ) < uniformJoinLog n := by
+  have h20 : (20:ℝ)*(k:ℝ) ≤ n := by exact_mod_cast hratio
+  have hs := sqrt_le_sqrt h20
+  rw [sqrt_mul (by norm_num : (0:ℝ) ≤ 20)] at hs
+  have h20' : (25/6:ℝ) ≤ sqrt 20 := (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
+  have hproduct := mul_le_mul_of_nonneg_right h20' (sqrt_nonneg (k:ℝ))
+  exact (show (10:ℝ)*sqrt (k:ℝ) ≤ (12/5)*sqrt (n:ℝ) by linarith only [hs,hproduct]).trans_lt
+    (medium_uniform_join_geometry_strong hn).2.2.2.1
+
 theorem medium_arctan_uniform_join {n : ℕ} (hn : 1000 ≤ n) :
     arctan (uniformJoinLog n/π) = π/2-uniformJoinAngle n := by
   obtain ⟨hpos,hsmall,_,_,_⟩ := medium_uniform_join_geometry hn
@@ -137,6 +147,7 @@ theorem medium_uniform_join_phase_from_imag {n : ℕ} (hn : 1000 ≤ n) {γ : �
 
 #print axioms medium_uniform_join_geometry
 #print axioms medium_uniform_join_geometry_strong
+#print axioms medium_uniform_join_height_of_aspect20
 #print axioms medium_arctan_uniform_join
 #print axioms medium_uniform_join_radius_sq
 #print axioms medium_uniform_join_phase_from_imag
