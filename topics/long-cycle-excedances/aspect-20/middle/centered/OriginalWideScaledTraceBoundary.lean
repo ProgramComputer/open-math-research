@@ -49,8 +49,11 @@ theorem original_fourier_boundary_pair_of_scaled_trace {n k : ℕ} (hk : 2 ≤ k
     rw [norm_div,Complex.norm_real,Complex.norm_real,Real.norm_eq_abs,Real.norm_eq_abs,
       abs_of_pos hr,abs_of_pos hR₀]
     exact (div_le_one hR₀).mpr hR
-  have hsup (y : ℝ) : ‖f y‖ ≤ (S/100)/W :=
-    (le_div_iff₀ hW).mpr (by simpa only [mul_comm] using htrace y)
+  have hsup (y : ℝ) : ‖f y‖ ≤ (S/100)/W := by
+    apply (le_div_iff₀ hW).mpr
+    calc
+      ‖f y‖ * W = W * ‖f y‖ := mul_comm _ _
+      _ ≤ S/100 := htrace y
   have hF (j : ℤ) : W*‖F j‖ ≤ S/100 := by
     have h := (le_div_iff₀ hW).mp (normalized_coefficient_le_sup hsup j)
     simpa only [mul_comm] using h
