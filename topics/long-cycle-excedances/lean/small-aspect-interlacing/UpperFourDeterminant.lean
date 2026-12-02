@@ -68,11 +68,13 @@ private theorem upper_four_single_head {n k lower : ℕ} {d : ℕ → ℝ}
     (linear_half_tail_antitone hp hc)).trans upper_four_star_bound
   have hStarReal : (cutoffStarNat (singleInnerShape lower):ℝ)/linearScale ≤ (210/256:ℝ) := by
     apply (div_le_iff₀ (by norm_num [linearScale])).mpr
-    have hcast : (cutoffStarNat (singleInnerShape lower):ℝ) ≤
-        (((210*(linearScale/256)):ℕ):ℝ) := by exact_mod_cast hstar
-    convert hcast using 1 <;> norm_num [linearScale]
-  have hm := (all_pole_zeroth_moment ho 31 hog A).trans (by
-    convert cutoff_mass_rounding (1/640) using 1 <;> norm_num)
+    calc
+      _ ≤ (((210*(linearScale/256)):ℕ):ℝ) := by exact_mod_cast hstar
+      _ = (210/256:ℝ)*(linearScale:ℝ) := by norm_num [linearScale]
+  have hq : ((1/640:ℚ):ℝ) = (1/640:ℝ) := by norm_num
+  have hm : (∑ a ∈ A, oddBinKernel (1/640) a) ≤ (cutoffMassNat (1/640):ℝ)/linearScale := by
+    apply (all_pole_zeroth_moment ho 31 hog A).trans
+    simpa only [hq] using cutoff_mass_rounding (1/640)
   have hv (a : ℤ) := (cutoff_star_rounding A a hi.1 hi.2).trans hStarReal
   have hO : (1/640:ℝ) = (6/5)/(192*(4:ℝ)) := by norm_num
   rw [hO] at hm
@@ -204,6 +206,7 @@ theorem original_small_aspect_determinant_at_1000 {n k : ℕ} (hk : 1000 ≤ k)
     exact bound
 
 #check @original_small_aspect_determinant_at_1000
+#check @upper_four_old_subtraction_insufficient
 #print axioms original_small_aspect_determinant_at_1000
 #print axioms upper_four_old_subtraction_insufficient
 end RepositoryQuotientAudit

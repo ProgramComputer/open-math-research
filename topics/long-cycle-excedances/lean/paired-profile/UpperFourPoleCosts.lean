@@ -5,6 +5,8 @@ import CoarseBinHeads
 import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
+set_option maxRecDepth 30000
+set_option maxHeartbeats 8000000
 noncomputable section
 namespace OpenMathResearch.LongCycleExcedances
 open Finset Real Polynomial CycleProbability
@@ -21,13 +23,14 @@ private theorem upper_four_multiple_scaled {k n b : ℕ} {d : ℕ→ℝ} (hd : S
   let p := fun v => forgetDegree (literalMarkedPrimitive k (n+1) (cos θ) (sin θ) a v)
   have hK : 0 < k := by omega
   have hKS : 0 < (k:ℝ)*sin θ := by positivity
+  have hA : (0:ℝ) ≤ upperFourRadius := by norm_num [upperFourRadius]
   have hu := (div_le_one hKS).mpr (upper_four_radius_le hk hnX hS hU)
   have hmarked := (marked_bin_bounds T k (n+1)
     (fun v s => ‖PowerSeries.coeff (R := ℂ) s (occupiedPrimitive k (cos θ) (sin θ) a v)‖)
     (fun _ _ _ => norm_nonneg _) b t).2
   apply hmarked.trans
   apply scaled_multiple_budget_square T p _ _ (by decide : 0 < linearScale) upperFourLinear (coarseOriginalLedger 0)
-    upper_four_linear_zero (coarseOriginalLedger_zero 0) (by positivity) hu _ upper_four_recurrence hb h240
+    upper_four_linear_zero (coarseOriginalLedger_zero 0) (div_nonneg hA hKS.le) hu _ upper_four_recurrence hb h240
   · intro v _ i
     dsimp [p,literalMarkedPrimitive]
     rw [coeff_forgetDegree_markDegreeBin]
@@ -159,7 +162,8 @@ theorem upper_four_multiple_head {k n lower upper t : ℕ} {d : ℕ→ℝ}
       (show 0 < b by omega) (show b ≤ 240 by have := mem_range.mp hb; omega)
     have hgap : 0 ≤ (coarseOriginalLedger 0 b:ℝ)-(upperFourLinear b:ℝ) := sub_nonneg.mpr (by exact_mod_cast hg₀)
     exact mul_le_mul_of_nonneg_left (all_pole_zeroth_moment (by linarith : 0 < c) 31 hg A)
-      (mul_nonneg (by positivity) (div_nonneg hgap (by positivity)))
+      (mul_nonneg (div_nonneg (mul_nonneg hA.le (Nat.cast_nonneg upper)) (by norm_num))
+        (div_nonneg hgap (Nat.cast_nonneg linearScale)))
   · simp [atomMultiplePoleBudgetOnRange,h]
 
 theorem upper_four_nonprincipal_head {k n lower upper : ℕ} {d : ℕ→ℝ}
@@ -186,7 +190,8 @@ theorem upper_four_nonprincipal_head {k n lower upper : ℕ} {d : ℕ→ℝ}
   apply sum_le_sum
   intro b _
   rw [←sum_mul]
-  exact mul_le_mul_of_nonneg_right (nonprincipal_bin_lattice lower b hpos h48 T h0 hm) (by positivity)
+  exact mul_le_mul_of_nonneg_right (nonprincipal_bin_lattice lower b hpos h48 T h0 hm)
+    (div_nonneg (Nat.cast_nonneg (coarseOriginalLedger 0 b)) (Nat.cast_nonneg linearScale))
 
 private theorem upper_four_regular_one_pole {k n lower upper : ℕ} {d : ℕ→ℝ}
     (hd : Spec k d) (hk : 1000 ≤ k) (hupper : upper ≤ 4) (hnX : n ≤ upper*k)
@@ -241,7 +246,8 @@ theorem upper_four_regular_head {k n lower upper : ℕ} {d : ℕ→ℝ}
   push_cast
   exact mul_le_mul_of_nonneg_right
     ((regular_bin_lattice lower b hu hx hA A).trans
-      (regular_bin_cost_le_coarse lower b hu hx hR)) (by positivity)
+      (regular_bin_cost_le_coarse lower b hu hx hR))
+    (div_nonneg (Nat.cast_nonneg (coarseOriginalLedger 0 b)) (Nat.cast_nonneg linearScale))
 
 #print axioms upper_four_multiple_head
 #print axioms upper_four_nonprincipal_head
