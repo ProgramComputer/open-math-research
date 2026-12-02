@@ -9,6 +9,8 @@ noncomputable section
 namespace RepositoryQuotientAudit
 open OpenMathResearch.LongCycleExcedances Finset Real LongCycles
 
+open private pi_le_row_pole_norm from RepositoryContourCoefficient
+
 /-- The separated circle and both normalized errors for one original row pair. -/
 def WideBoundaryBounds (n k : ℕ) (s : ℝ) : Prop :=
     let x := (n:ℝ)/k
