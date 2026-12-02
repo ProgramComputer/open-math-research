@@ -13,6 +13,11 @@ on:
       - 'topics/long-cycle-excedances/lean/fourier-circle/FourierLogarithmicGap.lean'
       - 'topics/long-cycle-excedances/lean/fourier-circle/FourierOriginalDenominators.lean'
   workflow_dispatch:
+    inputs:
+      intermediate_two_circles:
+        type: boolean
+        description: Check the intermediate two-circle estimates
+        default: false
 
 permissions:
   actions: read
@@ -21,7 +26,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 75
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -49,7 +54,11 @@ jobs:
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
-          python3 -Bu topics/long-cycle-excedances/lean/fourier-amplitude/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/fourier-amplitude.log"
+          driver=topics/long-cycle-excedances/lean/fourier-amplitude/check.py
+          if [[ "${{ inputs.intermediate_two_circles }}" == "true" ]]; then
+            driver=topics/long-cycle-excedances/aspect-20/middle/two-circles/check-analytic.py
+          fi
+          python3 -Bu "$driver" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/fourier-amplitude.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

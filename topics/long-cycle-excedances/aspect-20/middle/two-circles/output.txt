@@ -1,0 +1,4 @@
+All upper bounds on circle error divided by S are strictly below 1/100.
+Cutoff groups: 57 height intervals: 630
+Certified boxes: {'isolated': 3170, 'two candidates': 32740}
+Largest diagnostic log bounds and (height index, first cutoff, last cutoff): {'isolated': (-6.600427377752528, (0, 443, 478)), 'two candidates': (-13.687902287323572, (131, 443, 478))}
