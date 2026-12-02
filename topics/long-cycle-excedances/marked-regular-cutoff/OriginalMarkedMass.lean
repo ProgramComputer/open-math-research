@@ -52,7 +52,9 @@ theorem original_marked_residual_mass {k N n : ℕ} (hk : 2 ≤ k) (hn : n ≤ N
       by_cases he : t=k
       · subst t
         simp [show k ≠ 0 by omega]
-      · by_cases ht₀ : t=0 <;> simp [he,ht₀])
+      · by_cases ht₀ : t=0
+        · subst t; simp [Nat.zero_ne_of_pos (by omega : 0 < k)]
+        · simp [he,ht₀])
     (by
       intro q _ t ht
       rw [hreg q ht,cutoffAtomFactor,add_sub_add_left_eq_sub,map_sub,PowerSeries.coeff_monomial]
