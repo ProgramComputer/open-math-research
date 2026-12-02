@@ -1,5 +1,7 @@
 name: Long-cycle small-cutoff residues
 on:
+  push:
+    branches: [review/long-cycle-intermediate-wide-minors]
   pull_request:
     branches: [research]
     paths:
@@ -8,12 +10,18 @@ on:
       - 'topics/long-cycle-excedances/lean/fourier-minor-sums/**'
       - 'topics/long-cycle-excedances/lean/fourier-small-residues/*.lean'
       - 'topics/long-cycle-excedances/lean/fourier-small-residues/check.py'
+      - 'topics/long-cycle-excedances/aspect-20/middle/minor-residues/**'
       - 'topics/long-cycle-excedances/lean/fourier-high-height/check.py'
       - 'topics/long-cycle-excedances/lean/fourier-stable/check-real-axis.py'
       - 'topics/long-cycle-excedances/lean/common-pin/**'
       - 'topics/long-cycle-excedances/lean/vertical-tilt/**'
       - 'topics/long-cycle-excedances/lean/uniform-log-tilt/UniformDiscreteTilt.lean'
   workflow_dispatch:
+    inputs:
+      intermediate_wide:
+        description: Verify the widened intermediate residue sums
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -25,6 +33,7 @@ jobs:
     timeout-minutes: 50
     env:
       LEAN_NUM_THREADS: '1'
+      CHECK_WIDE_MINORS: ${{ inputs.intermediate_wide || github.ref_name == 'review/long-cycle-intermediate-wide-minors' || github.head_ref == 'review/long-cycle-intermediate-wide-minors' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -43,6 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
       - name: Compile and replay the enclosed residues
+        if: env.CHECK_WIDE_MINORS != 'true'
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -51,10 +61,28 @@ jobs:
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
           python3 -Bu topics/long-cycle-excedances/lean/fourier-small-residues/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/fourier-small-residues.log"
+      - name: Compile and replay the intermediate wide residues
+        if: env.CHECK_WIDE_MINORS == 'true'
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          args=("$RUNNER_TEMP/intermediate-wide-minors")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          python3 -B topics/long-cycle-excedances/aspect-20/middle/minor-residues/check_boxes.py
+          python3 -Bu topics/long-cycle-excedances/aspect-20/middle/minor-residues/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/intermediate-wide-minors.log"
       - name: Preserve verification report
-        if: always()
+        if: always() && env.CHECK_WIDE_MINORS != 'true'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: fourier-small-residues-report
           path: ${{ runner.temp }}/fourier-small-residues.log
+          retention-days: 30
+      - name: Preserve intermediate wide verification report
+        if: always() && env.CHECK_WIDE_MINORS == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: intermediate-wide-minors-report
+          path: ${{ runner.temp }}/intermediate-wide-minors.log
           retention-days: 30
