@@ -56,6 +56,7 @@ def save_object(project, objects, module, output):
     source = project / f"{module}.lean"
     target = output / f"{module}.olean"
     shutil.copyfile(objects / target.name, target)
+    shutil.copyfile(source, output / source.name)
     (output / f"{module}.json").write_text(json.dumps({
         "source": sha256(source.read_bytes()).hexdigest(),
         "object": sha256(target.read_bytes()).hexdigest(),
@@ -83,9 +84,8 @@ def main():
     parser.add_argument("--cached", action="store_true", help="use checked shared radial lookups")
     parser.add_argument("--dispatch", choices=("whole", "high", "both", "cutoff200"),
                         help="also check the indicated exact slab selector")
-    objects_group = parser.add_mutually_exclusive_group()
-    objects_group.add_argument("--retain", type=Path, help="preserve objects from successful replays")
-    objects_group.add_argument("--objects", type=Path, help="reuse authenticated objects for dispatch")
+    parser.add_argument("--retain", type=Path, help="preserve sources and objects from successful replays")
+    parser.add_argument("--objects", type=Path, help="reuse authenticated objects for dispatch")
     args = parser.parse_args()
     if args.objects and not args.dispatch:
         parser.error("reuse is for composing a selector from checked slab modules")
@@ -142,21 +142,31 @@ def main():
             reuse_object(project, objects, module, args.objects)
         else:
             checked_compile(project, module, [f"{PREFIX}.Row{index:03d}.certificate"], common, objects)
-            if args.retain:
-                save_object(project, objects, module, args.retain)
+        if args.retain:
+            save_object(project, objects, module, args.retain)
+    bundle = ["OccupationCertificate"]
+    if args.cached:
+        bundle.append("OccupationFastArithmetic")
     if args.dispatch:
         shutil.copyfile(HERE / "OccupationDispatch.lean", project / "OccupationDispatch.lean")
         checked_compile(project, "OccupationDispatch", [f"{PREFIX}.{lemma}_of_check" for lemma in
                         ("boundary", "three_four", "band", "high_angle")], common, objects)
+        bundle.append("OccupationDispatch")
     if args.dispatch in ("whole", "both"):
         checked_compile(project, "OccupationWholeBandSlabs", [f"{PREFIX}.{lemma}_certificate" for lemma in
                         ("boundary", "three_four", "large_cutoff")], common, objects)
+        bundle.append("OccupationWholeBandSlabs")
     if args.dispatch in ("high", "both"):
         checked_compile(project, "OccupationHighAngleSlabs", [f"{PREFIX}.high_angle_certificate"],
                         common, objects)
+        bundle.append("OccupationHighAngleSlabs")
     if args.dispatch == "cutoff200":
         checked_compile(project, "OccupationCutoff200Slabs", [f"{PREFIX}.cutoff_200_certificate"],
                         common, objects)
+        bundle.append("OccupationCutoff200Slabs")
+    if args.retain and args.dispatch:
+        for module in bundle:
+            save_object(project, objects, module, args.retain)
     if args.objects:
         print(f"PASS: composed selectors using slab rows {args.start} through {args.stop - 1}", flush=True)
     else:
