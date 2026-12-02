@@ -73,16 +73,6 @@ theorem alternatingSum_bounds (xs : List ℝ) (hpos : ∀ t ∈ xs, 0 ≤ t)
       change 0 ≤ x-alternatingSum (y::ys) ∧ x-alternatingSum (y::ys) ≤ x
       exact ⟨by linarith only [h.2,hxy],by linarith only [h.1]⟩
 
-/-- A remainder of the same parity helps the required sign. An opposite
-remainder can cost at most its first term. -/
-theorem alternatingSum_parity_loss (xs : List ℝ) (hpos : ∀ t ∈ xs, 0 ≤ t)
-    (hdec : xs.IsChain (fun x y => y ≤ x)) (negative : Bool) :
-    -(if negative then xs.headD 0 else 0) ≤ sign negative*alternatingSum xs := by
-  obtain ⟨hl,hu⟩ := alternatingSum_bounds xs hpos hdec
-  cases negative
-  · simpa [sign] using hl
-  · simpa [sign] using neg_le_neg hu
-
 /-- A checked local descent of a positive log-concave sequence continues
 through all subsequent adjacent indices. -/
 theorem falling_after {f : ℕ → ℝ} {length first : ℕ}
@@ -132,7 +122,6 @@ theorem rising_before {f : ℕ → ℝ} {length last : ℕ} (hlast : last+1 < le
   rwa [show last-(last-i)=i by omega] at h
 
 #print axioms alternatingSum_reverse
-#print axioms alternatingSum_parity_loss
 #print axioms falling_after
 #print axioms rising_before
 end OpenMathResearch.LongCycleExcedances.FiniteSigns
