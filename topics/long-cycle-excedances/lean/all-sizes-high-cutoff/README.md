@@ -1,4 +1,22 @@
-# Consecutive interlacing at every cutoff of at least 1667
+# Consecutive interlacing at every cutoff of at least 1000
+
+For every $k\ge1000$ and every $n\ge k$, the strict-excedance polynomials of permutations with minimum cycle length $k$, at sizes $n$ and $n+1$, strictly interlace after division by their common simple zero. Their remaining zeros are simple and negative. The original pair weakly interlaces. [Lean theorem for the original enumerators](ThousandAllSizes.lean)
+
+The cases $n\ge10000$ and $n<2k$ use the large-size and first-split theorems. For $2k\le n<10000$ the cutoff bound gives $n<10k$. The two positive determinant bounds join the signed exterior roots for $2k\le n\le4k$ and $4k<n<6k$. The checked intermediate-band theorem includes the boundary $n=6k$ and supplies the rest. [Assembly](ThousandAllSizes.lean) · [Lower determinant](../small-aspect-interlacing/UpperFourDeterminant.lean) · [Middle determinant](../small-aspect-interlacing/UpperSix1000Determinant.lean)
+
+For the literal cycle-length claim at all $k\ge8$, the finite criterion retains $8\le k<1000$ and $2k\le n<10000$, outside the four intermediate bands listed below. The box contains 8,921,056 pairs. The bands remove 916,905 of them. The resulting equivalence has **8,004,151 pairs**. [Literal finite criterion](ThousandFiniteCriterion.lean) · [Independent enumeration and source review](https://github.com/ProgramComputer/open-math-research/pull/384#pullrequestreview-6157265806)
+
+### Cutoff-1000 verification
+
+At commit `a8fc611958c673e06e671400288999e7c196603e` the focused Linux build used Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`), mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, and supplying development `46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554`. Independent reconstruction matched 488 source and staged input hash pairs and all 48 generated first-split inputs. The bundled Lean checker replayed 61 modules. The 21 audited endpoint declarations used only standard Lean axioms. The raw log in artifact `15643609936` has SHA-256 `d997c853fa280c71aea231b335a65976b317e03e80b4fd54716809258bc6fdcf`. The independent source review checked the old and new sizes, rank and signs, cutoff boundaries, and finite equivalence. [Build and axiom audit](https://github.com/ProgramComputer/open-math-research/actions/runs/46940348160) · [Archived report](https://github.com/ProgramComputer/open-math-research/actions/runs/46940348160/artifacts/15643609936)
+
+From the repository root, run the following with a fresh output directory.
+
+```sh
+python3 -Bu topics/long-cycle-excedances/lean/all-sizes-high-cutoff/check.py /tmp/long-cycle-1000 --thousand
+```
+
+## Earlier cutoff-1667 theorem
 
 For each $k\ge1667$ and every $n\ge k$, take the excedance enumerators of permutations of sizes $n$ and $n+1$ whose cycles all have length at least $k$. After dividing each row by $x$, the two rows have simple negative roots in strict interlacing order. The smaller reduced row has degree $n-2$. The original rows weakly interlace and share their simple zero. [Lean theorem](SharpAllSizes.lean)
 
