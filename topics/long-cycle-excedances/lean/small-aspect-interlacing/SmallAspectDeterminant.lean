@@ -67,7 +67,8 @@ theorem original_small_aspect_determinant {n k : ℕ} (hn : 10000 ≤ n) (hk : 2
   by_cases h : n ≤ 3*(j+2)
   · have bound := low_aspect_slab_bound (Or.inl rfl) (Or.inl rfl) hn hlo h hS hC hU
         rfl small_aspect_cost_margins.1
-    norm_num at bound ⊢ <;> exact bound
+    norm_num at bound ⊢
+    exact bound
   · have bound := low_aspect_slab_bound (Or.inr rfl) (Or.inr rfl) hn
       (show 3*(j+2) ≤ n by omega) hhi hS hC hU rfl small_aspect_cost_margins.2
     norm_num at bound ⊢

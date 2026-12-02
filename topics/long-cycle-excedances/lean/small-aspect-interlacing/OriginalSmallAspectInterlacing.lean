@@ -15,6 +15,7 @@ theorem original_small_aspect_interlacing {n k : ℕ} (hn : 10000 ≤ n) (hk : 2
   have hkn : k ≤ n := by omega
   obtain ⟨f,hf,hfront⟩ := original_all_aspect_exterior hn hk hkn
   obtain ⟨m,hm,hmiddle⟩ := bounded_determinant_middle_witnesses (k:=k) hn
+    (enumerator n k) (enumerator (n+1) k)
     (fun θ hS hC hmid => by
       have h := (by norm_num : (0:ℝ) < 19697/10^6).trans
         (original_small_aspect_determinant hn hk hl hu hS hC hmid)
