@@ -1,6 +1,7 @@
 import PrimitiveNumeratorInputs
 import SignedStarEnvelope
 import RepositoryRegularCost
+import RegularNumeratorBin
 
 set_option autoImplicit false
 noncomputable section
@@ -58,8 +59,8 @@ def singleCutoffPrimitiveCost (k n : ℕ) (d : ℕ → ℝ) (θ : ℝ) (A : Fins
 
 /-- Split the two poles at their own degree fractions. The outer pole sees
 the cutoff degree k, and the inner pole sees the fixed remaining degree. -/
-theorem single_cutoff_primitive_lattice {n k K lower : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
-    (hK : 193 ≤ K) (hKk : K ≤ k) (hl : 4 ≤ lower) (hnl : lower*k ≤ n)
+theorem single_cutoff_primitive_lattice_from_two {n k K lower : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
+    (hK : 193 ≤ K) (hKk : K ≤ k) (hl : 2 ≤ lower) (hnl : lower*k ≤ n)
     {X U θ A₀ M V : ℝ} (hX : 0 < X) (hnX : (n:ℝ) ≤ X*k) (hU : 0 ≤ U)
     (hS : 0 < sin θ) (hUs : U ≤ (n:ℝ)*sin θ^2)
     (hA₀ : 0 < A₀) (hA : A₀ ≤ (k:ℝ)*sin θ) (hM : 0 ≤ M) (hV : 0 ≤ V)
@@ -67,7 +68,7 @@ theorem single_cutoff_primitive_lattice {n k K lower : ℕ} {d : ℕ → ℝ} (h
     (hmass : (∑ a ∈ A, oddBinKernel (U/(192*X)) a) ≤ M)
     (hstar : ∀ a,
       (∑ q ∈ A.erase a, oddStarTerm ((((lower-1:ℕ):ℝ)-1/K)*U/(192*X)) a q) ≤ V) :
-    singleCutoffPrimitiveCost k n d θ A ≤ M*V / (2*((lower-1).factorial:ℝ)*A₀^2) := by
+    singleCutoffPrimitiveCost k n d θ A ≤ regularBinWeight lower 4 * M * V / A₀^2 := by
   let T := n+1-k
   let g : ℝ := ((lower-1:ℕ):ℝ)
   let c := (g-1/K)*U/(192*X)
@@ -78,10 +79,8 @@ theorem single_cutoff_primitive_lattice {n k K lower : ℕ} {d : ℕ → ℝ} (h
     have hkl : k ≤ lower*k := by
       simpa using Nat.mul_le_mul_right k (by omega : 1 ≤ lower)
     omega
-  have hs : k ≤ T := by
-    have := Nat.mul_le_mul_right k (show 2 ≤ lower by omega)
-    dsimp only [T]
-    omega
+  have h2k : 2*k ≤ n := (Nat.mul_le_mul_right k hl).trans hnl
+  have hs : k ≤ T := by dsimp only [T]; omega
   have hg : 1/(K:ℝ) ≤ g := by
     have hk' : (1:ℝ) ≤ K := by exact_mod_cast (show 1 ≤ K by omega)
     have ht : (1:ℝ) ≤ g := by
@@ -132,15 +131,18 @@ theorem single_cutoff_primitive_lattice {n k K lower : ℕ} {d : ℕ → ℝ} (h
     rw [hbn,he]
     apply (mul_le_of_le_one_right (by positivity) (abs_le.mpr ⟨neg_one_le_sin _,sin_le_one _⟩)).trans
     exact mul_le_mul_of_nonneg_left hker (by positivity)
-  let B := 1/(2*((lower-1).factorial:ℝ))
+  let B := regularBinWeight lower 4
+  have hweight : (k:ℝ)^2 * |numeratorDiff k d T| ≤ B := by
+    exact regular_numerator_strict_bin (t := k) (b := 4) hd (by omega) hnl
+      (by rw [Nat.mul_comm]) (by omega)
+  have hB : 0 ≤ B := (mul_nonneg (sq_nonneg _) (abs_nonneg _)).trans hweight
   have hs₂ : 0 < sin θ^2 := sq_pos_of_pos hS
   have hcoeff : |numeratorDiff k d T|/sin θ^2 ≤ B/A₀^2 := by
-    have h := cutoff_single_weight hd (by omega : 2 ≤ k) hl hnl
     have he : |numeratorDiff k d T|/sin θ^2 =
         ((k:ℝ)^2*|numeratorDiff k d T|)/(((k:ℝ)*sin θ)^2) := by
       field_simp [hkr.ne',hS.ne'] <;> ring
     rw [he]
-    exact div_le_div₀ (by positivity) h (by positivity)
+    exact div_le_div₀ (by positivity) hweight (by positivity)
       (pow_le_pow_left₀ hA₀.le hA 2)
   calc
     _ ≤ ∑ a ∈ A, ((sin θ)⁻¹*oddBinKernel c₀ a)*
@@ -157,9 +159,30 @@ theorem single_cutoff_primitive_lattice {n k K lower : ℕ} {d : ℕ → ℝ} (h
       ring
     _ ≤ (B/A₀^2*V)*M := by
       exact mul_le_mul (mul_le_mul_of_nonneg_right hcoeff hV) hmass
-        (sum_nonneg (fun _ _ => inv_nonneg.mpr (Even.pow_nonneg (by decide : Even 96) _))) (by positivity)
+        (sum_nonneg (fun _ _ => inv_nonneg.mpr (Even.pow_nonneg (by decide : Even 96) _))) (mul_nonneg (div_nonneg hB (sq_nonneg _)) hV)
     _ = _ := by dsimp only [B]; ring
 
+/-- The factorial form used by the existing bounded-aspect slabs. -/
+theorem single_cutoff_primitive_lattice {n k K lower : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
+    (hK : 193 ≤ K) (hKk : K ≤ k) (hl : 4 ≤ lower) (hnl : lower*k ≤ n)
+    {X U θ A₀ M V : ℝ} (hX : 0 < X) (hnX : (n:ℝ) ≤ X*k) (hU : 0 ≤ U)
+    (hS : 0 < sin θ) (hUs : U ≤ (n:ℝ)*sin θ^2)
+    (hA₀ : 0 < A₀) (hA : A₀ ≤ (k:ℝ)*sin θ) (hM : 0 ≤ M) (hV : 0 ≤ V)
+    (A : Finset ℤ)
+    (hmass : (∑ a ∈ A, oddBinKernel (U/(192*X)) a) ≤ M)
+    (hstar : ∀ a,
+      (∑ q ∈ A.erase a, oddStarTerm ((((lower-1:ℕ):ℝ)-1/K)*U/(192*X)) a q) ≤ V) :
+    singleCutoffPrimitiveCost k n d θ A ≤ M*V / (2*((lower-1).factorial:ℝ)*A₀^2) := by
+  have h := single_cutoff_primitive_lattice_from_two hd hK hKk (by omega) hnl
+    hX hnX hU hS hUs hA₀ hA hM hV A hmass hstar
+  have hw : regularBinWeight lower 4 = 1/(2*((lower-1).factorial:ℝ)) := by
+    have hj : 2 ≤ lower-1 := by omega
+    simp [regularBinWeight, regularBlockIndex, hj]
+  apply h.trans_eq
+  rw [hw]
+  ring
+
 #print axioms cutoff_single_weight
+#print axioms single_cutoff_primitive_lattice_from_two
 #print axioms single_cutoff_primitive_lattice
 end OpenMathResearch.LongCycleExcedances

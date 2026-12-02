@@ -1,0 +1,322 @@
+{
+  "predicate": "exists matching M and Q: len(Q)<=len(M), E(H-Q) subset M",
+  "generator": "/Users/home/Documents/Codex/2026-12-02/open-math-new-conjectures/work/nauty/geng",
+  "geng_options": "-cq -D3 n",
+  "counts": [
+    {
+      "order": 1,
+      "connected_subcubic": 1,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 2,
+      "connected_subcubic": 1,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 3,
+      "connected_subcubic": 2,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 4,
+      "connected_subcubic": 6,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 5,
+      "connected_subcubic": 10,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 6,
+      "connected_subcubic": 29,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 7,
+      "connected_subcubic": 64,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 8,
+      "connected_subcubic": 194,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 9,
+      "connected_subcubic": 531,
+      "non_wke": 0,
+      "non_wke_min_degree": {}
+    },
+    {
+      "order": 10,
+      "connected_subcubic": 1733,
+      "non_wke": 2,
+      "non_wke_min_degree": {
+        "3": 2
+      }
+    },
+    {
+      "order": 11,
+      "connected_subcubic": 5524,
+      "non_wke": 1,
+      "non_wke_min_degree": {
+        "2": 1
+      }
+    }
+  ],
+  "non_wke": [
+    {
+      "graph6": "I?`cspoX?",
+      "order": 10,
+      "wke": null,
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "graph6": "ICOf@pSb?",
+      "order": 10,
+      "wke": null,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "degrees": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "graph6": "J?`@`eoRAW?",
+      "order": 11,
+      "wke": null,
+      "edges": [
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ]
+      ],
+      "degrees": [
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    }
+  ],
+  "positive_rows_sha256": "6125b24a4fc46e049ceddeb455dd6c6565e8f0d4f97e68c6d695bc1080c589f9"
+}

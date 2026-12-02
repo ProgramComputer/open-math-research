@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-02",
+  "status": "subcubic replication of a previously reported case; external broader proofs not independently audited",
+  "claim": "Tuza inequality for maximum degree at most 11 and edge triangle-codegree at most 3",
+  "full_original_conjecture": false,
+  "formal_verification": {
+    "Lean": "none",
+    "Rocq": "none"
+  },
+  "finite_classification": {
+    "generator": "nauty geng 2.6 source mirror (NAUTYVERSIONID 26040 + TLS)",
+    "source": "https://github.com/lonnen/nauty",
+    "revision": "30199e042566a365834ae8979cd71ea1d74f0e2d",
+    "configure": "./configure --enable-tls",
+    "build": "make -j2 geng",
+    "enumeration": "geng -cq -D3 n, n=1..11",
+    "graph_count": 8095,
+    "non_wke": 3
+  },
+  "sha256": {
+    "code/link_census.py": "f7a0801e08a6a3544dbc059447904e73404b4d3285608a58a99a984448976b02",
+    "code/petersen_pair.py": "aada6049c6ff48acb57372d24b23de71d94039d004295a73396d1c169ad0b73d",
+    "results/link-census.json": "3cf233cc549504f22af45d9bcad80b034fca5ec48a3d839bdbcb6909b1ec726d",
+    "results/link-witnesses.jsonl": "8d0f3903fae5edac5b16eb66e3868707596d436fa21ca028e7be88ea57ccf490",
+    "results/petersen-pair.json": "7b22dcd08f21f1e973fe06ee0c7221bd16278797ae9e3666ad02ce359f614479",
+    "code/reduction_search.py": "7faee689a055184c80c597089e078b77e2189395c7f451ea628a03c120aeff0a",
+    "results/codegree-four-blocks.json": "3776de86b3b1b502d6a3f8aad8230636ed6d925af3151dc103ffc0504fc53b94",
+    "code/octahedral_private.py": "ede9ed596f6fd9de72cccc5cd009f32719b9907b44b4a008ad3ce4117a326f25",
+    "code/octahedral_orbits.py": "fb5aeea409ba4e397baf0c61cc432caf47000fe53c7e338f3a630ff40e58eae0",
+    "code/octahedral_certificates.py": "7ac84797c69135e9fc43674d612f126dad8f7b2c8e3e5bd94272397349c76d87",
+    "results/octahedral-private-screen.json": "41fa0b07b4fcdd15509548ac89127417a37349c5a0f0ab7982fd9d1f3f7d860e",
+    "results/octahedral-private-orbits.json": "30ec33ca492b20b6b5e8cb1b7f4052d42d360d07e88e2a8754ce660091bcba49",
+    "results/octahedral-pair-search.json": "aa3881366091b4fc474268b11b1453b3029eaaf1f1d4d7f51edda8a5abafed07",
+    "review/octahedral-independent-check.py": "9975a9fb7a99df523f66eba0fc5af26bf45d3ad6cc813a3f6d94f09a495328f2",
+    "review/octahedral-independent-results.json": "78f4adb2978bbe4279c7df67abe149051e3322b6e10b2a667e173be2ad3f524a",
+    "review/octahedral-independent-review.md": "f82c3ae4e6f9aaa6074c0c5908bd5bea5f232ce6dcdbb047cd4ce5703331f203",
+    "review/octahedral-independent-run.log": "6c8db9da6e9ae6bca48a9294ff5d6ef16a4540d430657da672c0c467cb067b65",
+    "code/diamond_boundary.py": "7b8b2beb3959eb652f6f1e28c8a789290aac35552ee3643e730a4f0a77887ff4",
+    "diamond-neighborhood.md": "b767240c19b5f03374d319e7e2d516151f2345a9039b1e6cb9ced06618e7ae52",
+    "results/diamond-boundary.json": "7bfa6764c5710e680e10b7234ffd97c616265f188844864354bb926cce3e35e8",
+    "review/diamond-independent-check.py": "c2930256997ebfed159d8e53feb266c98654e0ea21a80e162055eb5e4d283517",
+    "review/diamond-independent-results.json": "6e76c0644d1da51c4bba9e6935149a948c929551d17ac6ef2792459628efd7e1",
+    "review/diamond-independent-review.md": "56d76cfbe323e653088f6188288dbb7a6acdd2dfd7b7cee1dddadae5f04fee2f",
+    "review/diamond-independent-run.log": "05a78cee4c3c33b12c7cb221531463cefc7892f1e318090cb57ee5d1d67b94a3"
+  },
+  "next_approach_test": {
+    "claim": "Pair {u,v} in K6 with a cone over K222 attached at each endpoint has minimum reduction deficit 1",
+    "block_minima": [
+      -1,
+      1,
+      1
+    ],
+    "scope": "obstruction to arbitrary pair extension, not a Tuza counterexample or an obstruction to all selected-edge reductions"
+  },
+  "octahedral_neighbor": {
+    "status": "independent agent-assisted review passed",
+    "claim": "Maximum triangle-codegree four, x has octahedral link, u is a degree-eleven neighbor with connected link: a singleton or pair reduces",
+    "full_original_conjecture": false,
+    "formal_verification": "None",
+    "review": "review/octahedral-independent-review.md",
+    "checker": "review/octahedral-independent-check.py",
+    "counts": {
+      "all_admissible_patterns": 111448,
+      "perfect_matching": 71896,
+      "unmatched_noncontacts": 14636,
+      "wke": 24200,
+      "residual": 716,
+      "residual_orbits": 56
+    },
+    "generator_coverage": "Independently verified at order six against all 32768 labelled simple graphs."
+  },
+  "subcubic_prior_work": {
+    "archive": "https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip",
+    "member": "outputs/tuza_mad45_4_book3_proof.txt",
+    "later_density_bound": "https://arxiv.org/html/2611.11128v2#S1"
+  },
+  "diamond": {
+    "status": "independent agent-assisted review passed",
+    "proof": "diamond-neighborhood.md",
+    "review": "review/diamond-independent-review.md",
+    "claim": "Puleo edge reduction for a diamond common neighborhood at codegree four with at most six private vertices in each core-containing link component",
+    "formal_verification": "none",
+    "side_patterns": 3620,
+    "core_templates": 2
+  }
+}

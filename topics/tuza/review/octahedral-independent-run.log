@@ -1,0 +1,179 @@
+{"six_vertex_classes": 122, "labelled_degree_le4": 27449}
+{"graph6": "E???", "nu": 0, "cumulative": {}}
+{"graph6": "E?A?", "nu": 1, "cumulative": {}}
+{"graph6": "E?B?", "nu": 1, "cumulative": {"all_connected_link_patterns": 72, "connected_link_patterns": 72, "wke_neighbor_link": 72}}
+{"graph6": "E?B_", "nu": 1, "cumulative": {"all_connected_link_patterns": 444, "connected_link_patterns": 444, "wke_neighbor_link": 444}}
+{"graph6": "E?Bo", "nu": 1, "cumulative": {"all_connected_link_patterns": 1100, "connected_link_patterns": 1100, "wke_neighbor_link": 1092, "residual": 8}}
+{"graph6": "E?`?", "nu": 2, "cumulative": {"all_connected_link_patterns": 1196, "connected_link_patterns": 1196, "wke_neighbor_link": 1188, "residual": 8}}
+{"graph6": "E?b?", "nu": 2, "cumulative": {"all_connected_link_patterns": 1580, "connected_link_patterns": 1580, "wke_neighbor_link": 1572, "residual": 8}}
+{"graph6": "E?`_", "nu": 2, "cumulative": {"all_connected_link_patterns": 2156, "connected_link_patterns": 2156, "wke_neighbor_link": 2148, "residual": 8}}
+{"graph6": "E?aG", "nu": 1, "cumulative": {"all_connected_link_patterns": 2228, "connected_link_patterns": 2228, "wke_neighbor_link": 2220, "residual": 8}}
+{"graph6": "E?b_", "nu": 2, "cumulative": {"all_connected_link_patterns": 3244, "connected_link_patterns": 3244, "wke_neighbor_link": 3236, "residual": 8}}
+{"graph6": "E?`o", "nu": 2, "cumulative": {"all_connected_link_patterns": 4812, "connected_link_patterns": 4812, "wke_neighbor_link": 3860, "residual": 8, "two_unmatched_noncontacts": 944}}
+{"graph6": "E?bG", "nu": 2, "cumulative": {"all_connected_link_patterns": 5184, "connected_link_patterns": 5184, "wke_neighbor_link": 4232, "residual": 8, "two_unmatched_noncontacts": 944}}
+{"graph6": "E?bo", "nu": 2, "cumulative": {"all_connected_link_patterns": 6454, "connected_link_patterns": 6454, "wke_neighbor_link": 4922, "residual": 8, "two_unmatched_noncontacts": 1524}}
+{"graph6": "E?bg", "nu": 2, "cumulative": {"all_connected_link_patterns": 7102, "connected_link_patterns": 7102, "wke_neighbor_link": 5570, "residual": 8, "two_unmatched_noncontacts": 1524}}
+{"graph6": "E?r?", "nu": 2, "cumulative": {"all_connected_link_patterns": 7486, "connected_link_patterns": 7486, "wke_neighbor_link": 5954, "residual": 8, "two_unmatched_noncontacts": 1524}}
+{"graph6": "E?oo", "nu": 2, "cumulative": {"all_connected_link_patterns": 9352, "connected_link_patterns": 9352, "wke_neighbor_link": 6578, "residual": 8, "two_unmatched_noncontacts": 2766}}
+{"graph6": "E?r_", "nu": 2, "cumulative": {"all_connected_link_patterns": 10360, "connected_link_patterns": 10360, "wke_neighbor_link": 7584, "residual": 10, "two_unmatched_noncontacts": 2766}}
+{"graph6": "E?qo", "nu": 2, "cumulative": {"all_connected_link_patterns": 12466, "connected_link_patterns": 12466, "wke_neighbor_link": 8222, "residual": 10, "two_unmatched_noncontacts": 4234}}
+{"graph6": "E?rG", "nu": 2, "cumulative": {"all_connected_link_patterns": 12826, "connected_link_patterns": 12826, "wke_neighbor_link": 8582, "residual": 10, "two_unmatched_noncontacts": 4234}}
+{"graph6": "E?qg", "nu": 2, "cumulative": {"all_connected_link_patterns": 13772, "connected_link_patterns": 13772, "wke_neighbor_link": 9528, "residual": 10, "two_unmatched_noncontacts": 4234}}
+{"graph6": "E?ow", "nu": 2, "cumulative": {"all_connected_link_patterns": 15692, "connected_link_patterns": 15692, "wke_neighbor_link": 10324, "residual": 10, "two_unmatched_noncontacts": 5358}}
+{"graph6": "E?ro", "nu": 2, "cumulative": {"all_connected_link_patterns": 16922, "connected_link_patterns": 16922, "wke_neighbor_link": 10792, "residual": 12, "two_unmatched_noncontacts": 6118}}
+{"graph6": "E?rg", "nu": 2, "cumulative": {"all_connected_link_patterns": 17512, "connected_link_patterns": 17512, "wke_neighbor_link": 11380, "residual": 14, "two_unmatched_noncontacts": 6118}}
+{"graph6": "E?qw", "nu": 2, "cumulative": {"all_connected_link_patterns": 18612, "connected_link_patterns": 18612, "wke_neighbor_link": 11836, "residual": 16, "two_unmatched_noncontacts": 6760}}
+{"graph6": "E?z_", "nu": 2, "cumulative": {"all_connected_link_patterns": 19550, "connected_link_patterns": 19550, "wke_neighbor_link": 12768, "residual": 22, "two_unmatched_noncontacts": 6760}}
+{"graph6": "E?zO", "nu": 2, "cumulative": {"all_connected_link_patterns": 21422, "connected_link_patterns": 21422, "wke_neighbor_link": 13224, "residual": 22, "two_unmatched_noncontacts": 8176}}
+{"graph6": "E?zo", "nu": 2, "cumulative": {"all_connected_link_patterns": 22482, "connected_link_patterns": 22482, "wke_neighbor_link": 13584, "residual": 22, "two_unmatched_noncontacts": 8876}}
+{"graph6": "E?zg", "nu": 2, "cumulative": {"all_connected_link_patterns": 22824, "connected_link_patterns": 22824, "wke_neighbor_link": 13920, "residual": 28, "two_unmatched_noncontacts": 8876}}
+{"graph6": "E?zW", "nu": 2, "cumulative": {"all_connected_link_patterns": 23412, "connected_link_patterns": 23412, "wke_neighbor_link": 14184, "residual": 28, "two_unmatched_noncontacts": 9200}}
+{"graph6": "E?~o", "nu": 2, "cumulative": {"all_connected_link_patterns": 23968, "connected_link_patterns": 23968, "wke_neighbor_link": 14448, "residual": 28, "two_unmatched_noncontacts": 9492}}
+{"graph6": "ECO_", "nu": 3, "cumulative": {"all_connected_link_patterns": 24736, "connected_link_patterns": 23968, "wke_neighbor_link": 14448, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 768}}
+{"graph6": "ECR?", "nu": 2, "cumulative": {"all_connected_link_patterns": 25814, "connected_link_patterns": 25046, "wke_neighbor_link": 15526, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 768}}
+{"graph6": "ECQ_", "nu": 3, "cumulative": {"all_connected_link_patterns": 27494, "connected_link_patterns": 25046, "wke_neighbor_link": 15526, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 2448}}
+{"graph6": "ECQO", "nu": 2, "cumulative": {"all_connected_link_patterns": 28070, "connected_link_patterns": 25622, "wke_neighbor_link": 16102, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 2448}}
+{"graph6": "ECR_", "nu": 3, "cumulative": {"all_connected_link_patterns": 30176, "connected_link_patterns": 25622, "wke_neighbor_link": 16102, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 4554}}
+{"graph6": "ECRO", "nu": 2, "cumulative": {"all_connected_link_patterns": 31184, "connected_link_patterns": 26630, "wke_neighbor_link": 17110, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 4554}}
+{"graph6": "ECQo", "nu": 3, "cumulative": {"all_connected_link_patterns": 32736, "connected_link_patterns": 26630, "wke_neighbor_link": 17110, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 6106}}
+{"graph6": "ECRo", "nu": 3, "cumulative": {"all_connected_link_patterns": 33966, "connected_link_patterns": 26630, "wke_neighbor_link": 17110, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 7336}}
+{"graph6": "ECRW", "nu": 2, "cumulative": {"all_connected_link_patterns": 34606, "connected_link_patterns": 27270, "wke_neighbor_link": 17750, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 7336}}
+{"graph6": "ECpO", "nu": 2, "cumulative": {"all_connected_link_patterns": 35676, "connected_link_patterns": 28340, "wke_neighbor_link": 18820, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 7336}}
+{"graph6": "ECr_", "nu": 3, "cumulative": {"all_connected_link_patterns": 37548, "connected_link_patterns": 28340, "wke_neighbor_link": 18820, "residual": 28, "two_unmatched_noncontacts": 9492, "perfect_matching": 9208}}
+{"graph6": "ECrO", "nu": 2, "cumulative": {"all_connected_link_patterns": 38486, "connected_link_patterns": 29278, "wke_neighbor_link": 19756, "residual": 30, "two_unmatched_noncontacts": 9492, "perfect_matching": 9208}}
+{"graph6": "ECpo", "nu": 3, "cumulative": {"all_connected_link_patterns": 40544, "connected_link_patterns": 29278, "wke_neighbor_link": 19756, "residual": 30, "two_unmatched_noncontacts": 9492, "perfect_matching": 11266}}
+{"graph6": "ECrG", "nu": 2, "cumulative": {"all_connected_link_patterns": 41420, "connected_link_patterns": 30154, "wke_neighbor_link": 20630, "residual": 32, "two_unmatched_noncontacts": 9492, "perfect_matching": 11266}}
+{"graph6": "ECqg", "nu": 3, "cumulative": {"all_connected_link_patterns": 43112, "connected_link_patterns": 30154, "wke_neighbor_link": 20630, "residual": 32, "two_unmatched_noncontacts": 9492, "perfect_matching": 12958}}
+{"graph6": "ECro", "nu": 3, "cumulative": {"all_connected_link_patterns": 44172, "connected_link_patterns": 30154, "wke_neighbor_link": 20630, "residual": 32, "two_unmatched_noncontacts": 9492, "perfect_matching": 14018}}
+{"graph6": "ECrg", "nu": 3, "cumulative": {"all_connected_link_patterns": 45108, "connected_link_patterns": 30154, "wke_neighbor_link": 20630, "residual": 32, "two_unmatched_noncontacts": 9492, "perfect_matching": 14954}}
+{"graph6": "ECrW", "nu": 2, "cumulative": {"all_connected_link_patterns": 45640, "connected_link_patterns": 30686, "wke_neighbor_link": 21154, "residual": 40, "two_unmatched_noncontacts": 9492, "perfect_matching": 14954}}
+{"graph6": "ECZ?", "nu": 3, "cumulative": {"all_connected_link_patterns": 47938, "connected_link_patterns": 30686, "wke_neighbor_link": 21154, "residual": 40, "two_unmatched_noncontacts": 9492, "perfect_matching": 17252}}
+{"graph6": "ECX_", "nu": 3, "cumulative": {"all_connected_link_patterns": 49602, "connected_link_patterns": 30686, "wke_neighbor_link": 21154, "residual": 40, "two_unmatched_noncontacts": 9492, "perfect_matching": 18916}}
+{"graph6": "ECYO", "nu": 2, "cumulative": {"all_connected_link_patterns": 51444, "connected_link_patterns": 32528, "wke_neighbor_link": 21550, "residual": 40, "two_unmatched_noncontacts": 10938, "perfect_matching": 18916}}
+{"graph6": "ECZ_", "nu": 3, "cumulative": {"all_connected_link_patterns": 53502, "connected_link_patterns": 32528, "wke_neighbor_link": 21550, "residual": 40, "two_unmatched_noncontacts": 10938, "perfect_matching": 20974}}
+{"graph6": "ECZO", "nu": 3, "cumulative": {"all_connected_link_patterns": 55560, "connected_link_patterns": 32528, "wke_neighbor_link": 21550, "residual": 40, "two_unmatched_noncontacts": 10938, "perfect_matching": 23032}}
+{"graph6": "ECZG", "nu": 3, "cumulative": {"all_connected_link_patterns": 57432, "connected_link_patterns": 32528, "wke_neighbor_link": 21550, "residual": 40, "two_unmatched_noncontacts": 10938, "perfect_matching": 24904}}
+{"graph6": "ECXg", "nu": 3, "cumulative": {"all_connected_link_patterns": 58856, "connected_link_patterns": 32528, "wke_neighbor_link": 21550, "residual": 40, "two_unmatched_noncontacts": 10938, "perfect_matching": 26328}}
+{"graph6": "ECYW", "nu": 2, "cumulative": {"all_connected_link_patterns": 60728, "connected_link_patterns": 34400, "wke_neighbor_link": 22008, "residual": 40, "two_unmatched_noncontacts": 12352, "perfect_matching": 26328}}
+{"graph6": "ECZo", "nu": 3, "cumulative": {"all_connected_link_patterns": 61918, "connected_link_patterns": 34400, "wke_neighbor_link": 22008, "residual": 40, "two_unmatched_noncontacts": 12352, "perfect_matching": 27518}}
+{"graph6": "ECZg", "nu": 3, "cumulative": {"all_connected_link_patterns": 62978, "connected_link_patterns": 34400, "wke_neighbor_link": 22008, "residual": 40, "two_unmatched_noncontacts": 12352, "perfect_matching": 28578}}
+{"graph6": "ECZW", "nu": 3, "cumulative": {"all_connected_link_patterns": 64038, "connected_link_patterns": 34400, "wke_neighbor_link": 22008, "residual": 40, "two_unmatched_noncontacts": 12352, "perfect_matching": 29638}}
+{"graph6": "ECeW", "nu": 2, "cumulative": {"all_connected_link_patterns": 64374, "connected_link_patterns": 34736, "wke_neighbor_link": 22344, "residual": 40, "two_unmatched_noncontacts": 12352, "perfect_matching": 29638}}
+{"graph6": "ECfo", "nu": 2, "cumulative": {"all_connected_link_patterns": 65310, "connected_link_patterns": 35672, "wke_neighbor_link": 22668, "residual": 42, "two_unmatched_noncontacts": 12962, "perfect_matching": 29638}}
+{"graph6": "ECfW", "nu": 2, "cumulative": {"all_connected_link_patterns": 65792, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 29638}}
+{"graph6": "ECxo", "nu": 3, "cumulative": {"all_connected_link_patterns": 67616, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 31462}}
+{"graph6": "ECzo", "nu": 3, "cumulative": {"all_connected_link_patterns": 68512, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 32358}}
+{"graph6": "ECzg", "nu": 3, "cumulative": {"all_connected_link_patterns": 68988, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 32834}}
+{"graph6": "ECzW", "nu": 3, "cumulative": {"all_connected_link_patterns": 69464, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 33310}}
+{"graph6": "ECxw", "nu": 3, "cumulative": {"all_connected_link_patterns": 70020, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 33866}}
+{"graph6": "ECvo", "nu": 3, "cumulative": {"all_connected_link_patterns": 70798, "connected_link_patterns": 36154, "wke_neighbor_link": 23148, "residual": 44, "two_unmatched_noncontacts": 12962, "perfect_matching": 34644}}
+{"graph6": "ECvW", "nu": 2, "cumulative": {"all_connected_link_patterns": 71056, "connected_link_patterns": 36412, "wke_neighbor_link": 23352, "residual": 98, "two_unmatched_noncontacts": 12962, "perfect_matching": 34644}}
+{"graph6": "ECuw", "nu": 3, "cumulative": {"all_connected_link_patterns": 71458, "connected_link_patterns": 36412, "wke_neighbor_link": 23352, "residual": 98, "two_unmatched_noncontacts": 12962, "perfect_matching": 35046}}
+{"graph6": "EC~o", "nu": 3, "cumulative": {"all_connected_link_patterns": 71828, "connected_link_patterns": 36412, "wke_neighbor_link": 23352, "residual": 98, "two_unmatched_noncontacts": 12962, "perfect_matching": 35416}}
+{"graph6": "EEr_", "nu": 3, "cumulative": {"all_connected_link_patterns": 73472, "connected_link_patterns": 36412, "wke_neighbor_link": 23352, "residual": 98, "two_unmatched_noncontacts": 12962, "perfect_matching": 37060}}
+{"graph6": "EErO", "nu": 2, "cumulative": {"all_connected_link_patterns": 74278, "connected_link_patterns": 37218, "wke_neighbor_link": 24056, "residual": 200, "two_unmatched_noncontacts": 12962, "perfect_matching": 37060}}
+{"graph6": "EEro", "nu": 3, "cumulative": {"all_connected_link_patterns": 75056, "connected_link_patterns": 37218, "wke_neighbor_link": 24056, "residual": 200, "two_unmatched_noncontacts": 12962, "perfect_matching": 37838}}
+{"graph6": "EErW", "nu": 2, "cumulative": {"all_connected_link_patterns": 75480, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 37838}}
+{"graph6": "EEh_", "nu": 3, "cumulative": {"all_connected_link_patterns": 77730, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 40088}}
+{"graph6": "EEj_", "nu": 3, "cumulative": {"all_connected_link_patterns": 79554, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 41912}}
+{"graph6": "EEio", "nu": 3, "cumulative": {"all_connected_link_patterns": 81198, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 43556}}
+{"graph6": "EEho", "nu": 3, "cumulative": {"all_connected_link_patterns": 83022, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 45380}}
+{"graph6": "EEiW", "nu": 3, "cumulative": {"all_connected_link_patterns": 84492, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 46850}}
+{"graph6": "EEhW", "nu": 3, "cumulative": {"all_connected_link_patterns": 86136, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 48494}}
+{"graph6": "EEjo", "nu": 3, "cumulative": {"all_connected_link_patterns": 87032, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 49390}}
+{"graph6": "EEjW", "nu": 3, "cumulative": {"all_connected_link_patterns": 87810, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 50168}}
+{"graph6": "EEhw", "nu": 3, "cumulative": {"all_connected_link_patterns": 88706, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 51064}}
+{"graph6": "EEz_", "nu": 3, "cumulative": {"all_connected_link_patterns": 90128, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 52486}}
+{"graph6": "EEzO", "nu": 3, "cumulative": {"all_connected_link_patterns": 91382, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 53740}}
+{"graph6": "EEzo", "nu": 3, "cumulative": {"all_connected_link_patterns": 92008, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 54366}}
+{"graph6": "EEzg", "nu": 3, "cumulative": {"all_connected_link_patterns": 92378, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 54736}}
+{"graph6": "EEvo", "nu": 3, "cumulative": {"all_connected_link_patterns": 92680, "connected_link_patterns": 37642, "wke_neighbor_link": 24056, "residual": 624, "two_unmatched_noncontacts": 12962, "perfect_matching": 55038}}
+{"graph6": "EEvW", "nu": 2, "cumulative": {"all_connected_link_patterns": 92772, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 55038}}
+{"graph6": "EEuw", "nu": 3, "cumulative": {"all_connected_link_patterns": 92946, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 55212}}
+{"graph6": "EEno", "nu": 3, "cumulative": {"all_connected_link_patterns": 93316, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 55582}}
+{"graph6": "EElw", "nu": 3, "cumulative": {"all_connected_link_patterns": 93532, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 55798}}
+{"graph6": "EFz_", "nu": 3, "cumulative": {"all_connected_link_patterns": 94576, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 56842}}
+{"graph6": "EFzo", "nu": 3, "cumulative": {"all_connected_link_patterns": 94784, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 57050}}
+{"graph6": "EFzW", "nu": 3, "cumulative": {"all_connected_link_patterns": 94898, "connected_link_patterns": 37734, "wke_neighbor_link": 24056, "residual": 716, "two_unmatched_noncontacts": 12962, "perfect_matching": 57164}}
+{"graph6": "EQhO", "nu": 2, "cumulative": {"all_connected_link_patterns": 96716, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 57164}}
+{"graph6": "EQj_", "nu": 3, "cumulative": {"all_connected_link_patterns": 98360, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 58808}}
+{"graph6": "EQjO", "nu": 3, "cumulative": {"all_connected_link_patterns": 100184, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 60632}}
+{"graph6": "EQig", "nu": 3, "cumulative": {"all_connected_link_patterns": 101368, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 61816}}
+{"graph6": "EQjo", "nu": 3, "cumulative": {"all_connected_link_patterns": 102264, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 62712}}
+{"graph6": "EQjg", "nu": 3, "cumulative": {"all_connected_link_patterns": 103042, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 63490}}
+{"graph6": "EQzO", "nu": 3, "cumulative": {"all_connected_link_patterns": 104464, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 64912}}
+{"graph6": "EQzo", "nu": 3, "cumulative": {"all_connected_link_patterns": 105090, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 65538}}
+{"graph6": "EQzg", "nu": 3, "cumulative": {"all_connected_link_patterns": 105392, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 65840}}
+{"graph6": "EQzW", "nu": 3, "cumulative": {"all_connected_link_patterns": 105762, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 66210}}
+{"graph6": "EQyw", "nu": 3, "cumulative": {"all_connected_link_patterns": 106132, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 66580}}
+{"graph6": "EQ~o", "nu": 3, "cumulative": {"all_connected_link_patterns": 106340, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 66788}}
+{"graph6": "EUZ_", "nu": 3, "cumulative": {"all_connected_link_patterns": 107762, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 68210}}
+{"graph6": "EUZO", "nu": 3, "cumulative": {"all_connected_link_patterns": 109184, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 69632}}
+{"graph6": "EUZo", "nu": 3, "cumulative": {"all_connected_link_patterns": 109810, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 70258}}
+{"graph6": "EUxo", "nu": 3, "cumulative": {"all_connected_link_patterns": 110854, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71302}}
+{"graph6": "EUzo", "nu": 3, "cumulative": {"all_connected_link_patterns": 111062, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71510}}
+{"graph6": "EUzW", "nu": 3, "cumulative": {"all_connected_link_patterns": 111176, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71624}}
+{"graph6": "ETzo", "nu": 3, "cumulative": {"all_connected_link_patterns": 111290, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71738}}
+{"graph6": "ETzg", "nu": 3, "cumulative": {"all_connected_link_patterns": 111352, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71800}}
+{"graph6": "ETno", "nu": 3, "cumulative": {"all_connected_link_patterns": 111398, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71846}}
+{"graph6": "ETmw", "nu": 2, "cumulative": {"all_connected_link_patterns": 111398, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71846}}
+{"graph6": "E]zo", "nu": 3, "cumulative": {"all_connected_link_patterns": 111418, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71866}}
+{"graph6": "E]zg", "nu": 3, "cumulative": {"all_connected_link_patterns": 111428, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71876}}
+{"graph6": "E]yw", "nu": 3, "cumulative": {"all_connected_link_patterns": 111448, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71896}}
+{"graph6": "E]~o", "nu": 3, "cumulative": {"all_connected_link_patterns": 111448, "connected_link_patterns": 39552, "wke_neighbor_link": 24200, "residual": 716, "two_unmatched_noncontacts": 14636, "perfect_matching": 71896}}
+{
+  "review": "agent-assisted independent exact reconstruction and certificate replay",
+  "date": "2026-12-02",
+  "claim": "Under maximum edge triangle-codegree <=4, an octahedral degree-six vertex adjacent to a degree-eleven vertex with connected link gives a reducible singleton or pair.",
+  "scope": "local lemma only; neither all maximum-degree-eleven graphs nor full Tuza conjecture",
+  "python": "3.13.5",
+  "generator": "/Users/home/Documents/Codex/2026-12-02/open-math-new-conjectures/work/nauty/geng",
+  "generator_options": "-q -D4 6",
+  "generator_completeness": "independently checked against all 2^15 labelled graphs; no unverified isomorphism-enumeration completeness assumption remains at order six",
+  "labelled_graph_universe": 32768,
+  "labelled_max_degree_four": 27449,
+  "six_vertex_classes": 122,
+  "class_private_matching_histogram": {
+    "0": 1,
+    "1": 5,
+    "2": 43,
+    "3": 73
+  },
+  "counts": {
+    "all_connected_link_patterns": 111448,
+    "connected_link_patterns": 39552,
+    "wke_neighbor_link": 24200,
+    "residual": 716,
+    "two_unmatched_noncontacts": 14636,
+    "perfect_matching": 71896
+  },
+  "wke_orbits_independently_decided": 1530,
+  "wke_positive_orbits": 1474,
+  "wke_singleton_certificates_transported_and_checked": 24200,
+  "residual_private_graph_types": 16,
+  "residual_orbits": 56,
+  "pair_certificates_checked": 56,
+  "transported_certificates_checked": 716,
+  "total_admissible_patterns_with_explicit_reduction_replayed": 111448,
+  "pair_packing_cover_sizes": {
+    "7,14": 4,
+    "8,15": 2,
+    "8,16": 18,
+    "9,17": 3,
+    "9,18": 26,
+    "10,19": 1,
+    "10,20": 2
+  },
+  "formal_verification": "None: no Lean or Rocq proof is claimed or checked",
+  "elapsed_seconds": 7.984,
+  "input_sha256": {
+    "code/octahedral_private.py": "ede9ed596f6fd9de72cccc5cd009f32719b9907b44b4a008ad3ce4117a326f25",
+    "code/octahedral_orbits.py": "fb5aeea409ba4e397baf0c61cc432caf47000fe53c7e338f3a630ff40e58eae0",
+    "code/octahedral_certificates.py": "7ac84797c69135e9fc43674d612f126dad8f7b2c8e3e5bd94272397349c76d87",
+    "results/octahedral-private-screen.json": "41fa0b07b4fcdd15509548ac89127417a37349c5a0f0ab7982fd9d1f3f7d860e",
+    "results/octahedral-private-orbits.json": "30ec33ca492b20b6b5e8cb1b7f4052d42d360d07e88e2a8754ce660091bcba49",
+    "results/octahedral-pair-search.json": "aa3881366091b4fc474268b11b1453b3029eaaf1f1d4d7f51edda8a5abafed07"
+  },
+  "checker_sha256": "9975a9fb7a99df523f66eba0fc5af26bf45d3ad6cc813a3f6d94f09a495328f2",
+  "geng_binary_sha256": "e7e456bdc721d54f68d1e47a920fe3c791481e6d3d7be7fd7590cb10a331c642"
+}
