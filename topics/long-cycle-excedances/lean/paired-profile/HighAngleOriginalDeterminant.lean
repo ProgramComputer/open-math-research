@@ -26,7 +26,7 @@ theorem original_high_angle_determinant {k n : ℕ} (hk : 13 ≤ k) (hn : 19*k �
     dsimp only [B]
     linarith only [herr,hP,hV,hR,hJ]
   have hlim := ge_of_tendsto' (original_angular_window_limit (n:=n) hk' hS' hC) hv
-  exact (by dsimp only [B]; linarith only [high_angle_scalar_reserve] : (1/20:ℝ) < B).trans hlim
+  exact (by dsimp only [B]; linarith only [high_angle_scalar_reserve] : (1/20:ℝ) < B).trans_le hlim
 
 #print axioms original_high_angle_determinant
 end RepositoryQuotientAudit
