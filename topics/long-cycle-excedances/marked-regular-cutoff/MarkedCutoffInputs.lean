@@ -1,24 +1,51 @@
 import MarkedRegular
 import FirstRegularBin
+import LiteralPrincipalTilt
+import RegularNumeratorBin
 
 set_option autoImplicit false
 noncomputable section
 namespace OpenMathResearch.LongCycleExcedances
-open Finset PowerSeries CycleProbability
+open Finset CycleProbability
 open scoped PowerSeries
 
-/-- The marked regular factors and their first-bin probability bound apply
-on the same row. Both hypotheses on the product masses remain explicit. -/
-theorem marked_cutoff_inputs {k : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (hk : 2 ≤ k)
-    {ι : Type*} (S : Finset ι) (N : ℕ) (F G : ι → ℂ⟦X⟧) (m δ : ι → ℝ)
-    (hm : ∀ i ∈ S, 1≤m i) (hδ : ∀ i ∈ S, 0≤δ i)
-    (reg : ∀ i ∈ S, ∀ j≤N, ‖coeff j (F i-G i)‖ ≤ δ i)
-    (old : ∀ T ⊆ S, finiteCoeffMass N (∏ i ∈ T, F i) ≤ ∏ i ∈ T, m i)
-    (atom : ∀ i ∈ S, finiteCoeffMass N (G i) ≤ m i) :
-    (k:ℝ)*(∑ s ∈ Ico (k+1) (2*k+1), |numeratorDiff k d s|) ≤ 1/2+1/(k:ℝ) ∧
-      ∀ j ≤ N, ‖coeff j ((∏ i ∈ S, F i)-(∏ i ∈ S, G i))‖ ≤
-        (∑ i ∈ S, δ i)*(∏ i ∈ S, m i) :=
-  ⟨first_regular_bin_mass hd hk,marked_regular_product S N F G m δ hm hδ reg old atom⟩
+/-- Keep the constant choice and only the primitive's first admissible degree. -/
+def cutoffAtomFactor (k : ℕ) (F : ℂ⟦X⟧) : ℂ⟦X⟧ :=
+  1 + PowerSeries.monomial k (PowerSeries.coeff k F)
 
+theorem regular_cutoff_probability_cap {k s : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
+    (hk : 2 ≤ k) (hs : k < s) :
+    (k:ℝ)^2 * |numeratorDiff k d s| ≤ 1 := by
+  have he : s-1+1-0=s := by omega
+  have h := regular_numerator_strict_bin (n:=s-1) (t:=0) (lower:=0) (b:=0) hd hk
+    (by simp) (by simp) (by omega)
+  simpa only [he,regularBinWeight,regularBlockIndex] using h
+
+/-- The original occupied product differs from its all-cutoff part by terms
+with a regular marked factor. The mass and pointwise pole envelopes are explicit. -/
+theorem marked_cutoff_inputs {k : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (hk : 2 ≤ k)
+    (S : Finset ℤ) (a : ℤ) (C sθ : ℝ) (N : ℕ) (m δ : ℤ → ℝ)
+    (hm : ∀ q ∈ S, 1 ≤ m q) (hδ : ∀ q ∈ S, 0 ≤ δ q)
+    (reg : ∀ q ∈ S, ∀ j ≤ N, k < j →
+      ‖PowerSeries.coeff j (occupiedPrimitive k C sθ a q)‖ ≤ δ q)
+    (old : ∀ T ⊆ S, finiteCoeffMass N (∏ q ∈ T, (1+occupiedPrimitive k C sθ a q)) ≤ ∏ q ∈ T, m q)
+    (atom : ∀ q ∈ S, finiteCoeffMass N (cutoffAtomFactor k (occupiedPrimitive k C sθ a q)) ≤ m q) :
+    ∀ j ≤ N, ‖PowerSeries.coeff j ((∏ q ∈ S, (1+occupiedPrimitive k C sθ a q))-
+      ∏ q ∈ S, cutoffAtomFactor k (occupiedPrimitive k C sθ a q))‖ ≤
+      (∑ q ∈ S, δ q)*(∏ q ∈ S, m q) := by
+  apply marked_regular_product S N _ _ m δ hm hδ _ old atom
+  intro q hq j hj
+  simp only [cutoffAtomFactor,add_sub_add_left_eq_sub,map_sub,PowerSeries.coeff_monomial]
+  by_cases he : j=k
+  · subst j
+    simp only [if_pos rfl,sub_self,norm_zero]
+    exact hδ q hq
+  · rw [if_neg he,sub_zero]
+    by_cases h : k<j
+    · exact reg q hq j hj h
+    · rw [occupied_primitive_below hd (by omega) (by omega : j<k) C sθ a q,norm_zero]
+      exact hδ q hq
+
+#print axioms regular_cutoff_probability_cap
 #print axioms marked_cutoff_inputs
 end OpenMathResearch.LongCycleExcedances
