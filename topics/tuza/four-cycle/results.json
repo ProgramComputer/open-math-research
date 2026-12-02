@@ -1,0 +1,12 @@
+{
+  "side_patterns": 62246,
+  "ordinary_singleton": 46098,
+  "additional_singleton": 4594,
+  "remaining": 11554,
+  "core_templates": 6,
+  "coordinates": 11,
+  "frontier": 11,
+  "ordered_pairs": 121,
+  "worst_deficit": 0,
+  "uncovered_ordered_pairs": 0
+}
