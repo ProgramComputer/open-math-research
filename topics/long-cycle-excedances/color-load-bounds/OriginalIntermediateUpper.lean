@@ -43,7 +43,6 @@ private theorem intermediate_scaled_acceptance {n p k : ℕ} (hp : 0 < p)
     have hjn := mul_le_mul_of_nonneg_left bound hn.le
     linarith only [hjn,hscale]
   have counted := (actual_color_probability_comparison n p k b hp).2
-  dsimp only at counted
   rw [accepted_probability_eq_realCount] at counted
   have base := (baselinePairs_probability_bounds (n:=n) hb hb_le).2
   have marks := color_short_load_budget n p k b hp mean
@@ -76,16 +75,16 @@ theorem intermediate_acceptance_upper {n p k : ℕ} (hp : 0 < p) (hk : 0 < k) (h
     have loss := intermediate_short_orbit_two_budgets (μ:=μ) lower
     have eq : a*μ=(k:ℝ) := by dsimp only [a,μ]; field_simp
     rw [eq] at loss
+    change a*f ≤ 3/2+(2/3)*a^2*exp (-(k:ℝ)/15) at raw
+    rw [neg_div] at raw
     constructor
     · intro h
       have hm : 52 ≤ μ := (le_div_iff₀ hp').mpr (by exact_mod_cast h)
       apply (le_div_iff₀ ha).mpr
-      change a*f ≤ _ at raw
       linarith only [raw,loss.1 hm]
     · intro h
       have hm : 45 ≤ μ := (le_div_iff₀ hp').mpr (by exact_mod_cast h)
       apply (le_div_iff₀ ha).mpr
-      change a*f ≤ _ at raw
       linarith only [raw,loss.2 hm]
   · have bound := mul_le_mul_of_nonneg_right f1 ha.le
     constructor <;> intro _ <;> apply (le_div_iff₀ ha).mpr <;> linarith only [bound,lower]

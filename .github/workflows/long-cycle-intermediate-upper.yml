@@ -30,7 +30,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
-      - name: Compile and replay the original coefficient lower bound
+      - name: Compile and replay the upper bounds for the original coefficients and insertion grid
         run: |
           set -euo pipefail
           ulimit -Sn 65536
