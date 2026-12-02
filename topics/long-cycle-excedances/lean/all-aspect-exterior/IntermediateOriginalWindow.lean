@@ -29,7 +29,7 @@ private theorem window_one_extra {n h : ℕ} (hn : 1000 ≤ n) (hH : h ≤ ⌊(7
 /-- Each intermediate exterior balance contains an actual old negative root.
 The sign of the literal successor there is strict in the required direction. -/
 theorem original_signed_window_on_both_ranges {n k h : ℕ} (hn : 1000 ≤ n) (hN : n < 10000)
-    (sector : (4*k ≤ n ∧ n ≤ 20*k) ∨ (6000 ≤ n ∧ 2*k ≤ n ∧ n ≤ 4*k))
+    (sector : (4*k ≤ n ∧ n ≤ 20*k) ∨ ((3300 ≤ n ∧ 1500 ≤ k) ∧ 2*k ≤ n ∧ n ≤ 4*k))
     (hh : 0 < h) (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) :
     let P := enumerator n k
     let Q := enumerator (n+1) k
@@ -66,14 +66,14 @@ theorem original_signed_window_on_both_ranges {n k h : ℕ} (hn : 1000 ≤ n) (h
     rcases sector with old|low
     · have e := intermediate_relative_step hn hN old.1 old.2 hp hq (window_mesh hm) hcen
       exact ⟨e.1,e.2.trans (by norm_num)⟩
-    · have e := low_aspect_relative_step low.1 hN.le low.2.1 low.2.2 hp hq (window_mesh hm) hcen
+    · have e := low_aspect_relative_step low.1.1 low.1.2 hN.le low.2.1 low.2.2 hp hq (window_mesh hm) hcen
       exact ⟨e.1,e.2.1⟩
   have atCenter : δ h/α h < 57/100 := by
     rcases sector with old|low
     · have e := intermediate_relative_step (p:=h) (q:=h) hn hN old.1 old.2 hh hh
         (window_mesh (show h ≤ J by omega)) (by omega : h ≤ H+1)
       exact e.2.trans (by norm_num)
-    · have e := low_aspect_relative_step (p:=h) (q:=h) low.1 hN.le low.2.1 low.2.2 hh hh
+    · have e := low_aspect_relative_step (p:=h) (q:=h) low.1.1 low.1.2 hN.le low.2.1 low.2.2 hh hh
         (window_mesh (show h ≤ J by omega)) (by omega : h ≤ H+1)
       exact e.2.2 hH hH
   have absolute (p q : ℕ) (hp : 0<p) (hq : 0<q) (hm : p ≤ J) (hcen : q ≤ H+1) :
@@ -137,7 +137,7 @@ theorem original_signed_window_on_both_ranges {n k h : ℕ} (hn : 1000 ≤ n) (h
           change α j/α (h+1) ≤ 3*((l:ℝ)+1) at f
           change α j/α (h+1) ≤ (128/25)*((l:ℝ)+1)
           linarith only [f,hlR]
-        · exact (original_low_aspect_intermediate_far_ratios low.1 hN.le low.2.1 low.2.2 hH
+        · exact (original_low_aspect_intermediate_far_ratios low.1.1 hN.le low.2.1 low.2.2 hH
             (by omega : J<j)).2.2.2.2.1
     · change |δ j/α (h+1)| ≤ 15*(l:ℝ)*((l:ℝ)+1)
       by_cases near : j ≤ J
@@ -146,7 +146,7 @@ theorem original_signed_window_on_both_ranges {n k h : ℕ} (hn : 1000 ≤ n) (h
       · rw [abs_div,abs_of_pos hβ]
         rcases sector with old|low
         · exact (original_intermediate_far_color_ratios hn hN.le old.1 h21 hH (by omega : J<j)).2.2.2.2.2
-        · exact (original_low_aspect_intermediate_far_ratios low.1 hN.le low.2.1 low.2.2 hH
+        · exact (original_low_aspect_intermediate_far_ratios low.1.1 hN.le low.2.1 low.2.2 hH
             (by omega : J<j)).2.2.2.2.2
     · intro one
       have near : j ≤ J := by omega

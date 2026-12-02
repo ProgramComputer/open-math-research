@@ -9,7 +9,7 @@ open Real LongCycles OpenMathResearch.LongCycleExcedances
 /-- The literal old coefficient absorbs the mesh error with room for the
 shifted-successor estimate. Central tests have the sharper 57/100 allowance. -/
 theorem original_low_aspect_increment_budgets {n k p q : ℕ}
-    (hn : 6000 ≤ n) (hN : n ≤ 10000) (hl : 2*k ≤ n) (hu : n ≤ 4*k)
+    (hn : 3300 ≤ n) (hN : n ≤ 10000) (hl : 2*k ≤ n) (hu : n ≤ 4*k)
     (hp : 4*p^2 ≤ n) (hq : 0 < q) (hc : q ≤ ⌊(7/20:ℝ)*sqrt n⌋₊+1) :
     let α := (enumerator n k).coeff q/(q:ℝ)^n
     let B := (p:ℝ)/((n:ℝ)+1)+(57/100)/sqrt (k:ℝ)+1/1000000
