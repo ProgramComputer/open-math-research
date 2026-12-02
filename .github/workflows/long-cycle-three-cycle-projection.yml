@@ -37,7 +37,7 @@ jobs:
           ulimit -Sn 65536
           args=("$RUNNER_TEMP/three-cycle-projection")
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
-            args+=(--import-archive "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi
           python3 -Bu topics/long-cycle-excedances/three-cycle-projection/verify_lean.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/three-cycle-projection.log"
       - name: Preserve verification report

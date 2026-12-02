@@ -59,7 +59,7 @@ theorem cycle_shift_restrict {k : ℕ} (hk : 0<k) (a : ℕ → ℝ) (u v : ℝ) 
   by_cases hi : k ≤ n
   · simp [cycleShift,cycleRestrict,cycleAtom,hi,show k≤n+1 by omega,show n ≠ k-1 by omega]
   · by_cases he : n+1=k
-    · simp only [cycleShift,cycleRestrict,cycleAtom,if_neg hi,if_pos (show k ≤ n+1 by omega),
+    · simp only [cycleShift,cycleRestrict,cycleAtom,if_neg hi,if_pos (le_refl k),
         if_pos (show n=k-1 by omega),he,mul_zero]
     · simp [cycleShift,cycleRestrict,cycleAtom,hi,show ¬k≤n+1 by omega,show n ≠ k-1 by omega]
 
