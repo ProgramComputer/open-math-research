@@ -14,6 +14,12 @@ The audited theorems include `single_cutoff_primitive_lattice`, `single_cutoff_s
 
 The combined cutoff and principal-cost driver passed from PR head `721de6ef75f86eee3bbaf2438924a497d94d1c02`. GitHub checked out the identical tree at merge commit `d72fb25b2924ab1d8269623e888a3f0188b7d7be`. All 103 source hashes, all 103 kernel replay markers and all 172 named axiom reports matched. The combined report ZIP, artifact `15197586973`, matched SHA-256 `8d535ac6fce02b929b4c97d67247f0138a26e4f2ee7afc5677565b5826958d04`. The primitive-envelope and exact arithmetic jobs also passed on this head. [Combined paired-profile job](https://github.com/ProgramComputer/open-math-research/actions/runs/45997691035) · [Primitive-envelope job](https://github.com/ProgramComputer/open-math-research/actions/runs/45997690957) · [Exact arithmetic job](https://github.com/ProgramComputer/open-math-research/actions/runs/45997690969)
 
+## Aspect-two single-primitive extension
+
+The pinned paired-profile job checked `OpenMathResearch.LongCycleExcedances.single_cutoff_primitive_lattice_from_two`. The theorem allows an integral lower aspect of at least two. At residual degree $n+1-k$ it uses the existing strict-bin numerator bound at bin four, and its angular terms retain separate pole powers for the cutoff degree and the residual degree. The transitive axioms are `propext`, `Classical.choice` and `Quot.sound`. The job also rechecked the original factorial-form theorem. [Research PR #338](https://github.com/ProgramComputer/open-math-research/pull/338) · [Pinned paired-profile job](https://github.com/ProgramComputer/open-math-research/actions/runs/46879084866/job/143453013695)
+
+GitHub checked code head `9fed6f44abe2de61edda0df8021bfcb8ceeaa5ad` at merge commit `2f4f50d1ed9d3b43a0458f43af676da46ee3d563`. All 150 compiler and kernel replay inputs, four Lean executables and two exact arithmetic checkers matched both Git trees. The audit passed for 237 named declarations. The input `CutoffSinglePrimitive.lean` matched SHA-256 `c43bc95f9dd47e6499a269d2169484a9b278718ab38a597bb602179b66302c78`. The report ZIP, artifact `15604367224`, matched SHA-256 `21df2488c2c6e53a19bfe8ba240e3124e25c3586462531299dac34dec5677d27`. The compiler, imported object archive and mathlib pins are the same as above.
+
 With the pinned Linux toolchain on PATH, run from the repository root using fresh output directories.
 
 ```sh
