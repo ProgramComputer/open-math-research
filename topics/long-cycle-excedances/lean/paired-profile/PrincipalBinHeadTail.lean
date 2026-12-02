@@ -50,10 +50,11 @@ theorem forget_marked_absolute_product (T : Finset ℤ) (k N : ℕ) (C S : ℝ) 
   rfl
 
 /-- The complete scaled principal convolution is controlled by the first
-241 finite bin budgets and a fixed analytic tail, uniformly in the finite pole set. -/
-theorem principal_bin_head_tail {j n lower G : ℕ} {d : ℕ→ℝ} (hd : Spec (j+2) d)
-    (hn : 10000 ≤ n) (hkn : n ≤ 48*(j+2)) (hlo : lower*(j+2) ≤ n)
-    {θ : ℝ} (hS : 0 < sin θ) (hangle : 6/5 ≤ (n:ℝ)*sin θ^2)
+241 finite bin budgets and a fixed analytic tail, uniformly in the finite pole set.
+The angular estimate may use a separate size; the convolution always uses the actual row. -/
+theorem principal_bin_head_tail {j n angleSize lower G : ℕ} {d : ℕ→ℝ} (hd : Spec (j+2) d)
+    (hn : 10000 ≤ angleSize) (hkn : angleSize ≤ 48*(j+2)) (hlo : lower*(j+2) ≤ n)
+    {θ : ℝ} (hS : 0 < sin θ) (hangle : 6/5 ≤ (angleSize:ℝ)*sin θ^2)
     (A : Finset ℤ) (hG : 0 < G) (l q : ℕ→ℕ) (hl : l 0=0) (hq : q 0=G)
     (hL : ∀ N i, i ≤ 240 →
       (binLinear (A.erase 0) (fun v => forgetDegree (literalMarkedPrimitive (j+2) N (cos θ) (sin θ) 0 v))).coeff i
