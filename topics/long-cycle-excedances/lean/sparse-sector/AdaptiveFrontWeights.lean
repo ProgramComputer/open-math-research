@@ -72,26 +72,26 @@ theorem front_far_reciprocal {d b ℓ : ℝ} (hb : 0 ≤ b) (hl : 0 ≤ ℓ)
   nlinarith only [h,hc]
 
 /-- The bare right weight after factoring out the exact upper central term. -/
-theorem front_bare_right_weight {n h j : ℕ} (hh : 0 < h) (hj : h+1 ≤ j)
-    {ρ : ℝ} (hρ : 0 < ρ)
-    (hU : (9/8:ℝ)*ρ*frontInverseGrowth n h ≤ 1/300) :
+theorem front_bare_right_weight_of_budget {n h j : ℕ} (hh : 0 < h) (hj : h+1 ≤ j)
+    {ρ a s : ℝ} (hρ : 0 < ρ) (ha : 0 < a)
+    (hU : a*ρ*frontInverseGrowth n h ≤ s) :
     let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
-    (j:ℝ)^n*((9/8:ℝ)*u)^(j-(h+1)) ≤ (((h:ℝ)+1)^n)*(1/300)^(j-(h+1)) := by
+    (j:ℝ)^n*(a*u)^(j-(h+1)) ≤ (((h:ℝ)+1)^n)*s^(j-(h+1)) := by
   let H : ℝ := (h:ℝ)+1
   let l := j-(h+1)
   let r : ℝ := (h:ℝ)/H
-  let B : ℝ := (9/8)*ρ
+  let B : ℝ := a*ρ
   have hH : 0 < H := by dsimp [H]; positivity
   have hr : 0 < r := by dsimp [r]; positivity
   have hB : 0 < B := by dsimp [B]; positivity
   have hb := pow_le_pow_left₀ (show 0 ≤ ((j:ℝ)/H)*r^l by positivity)
     (front_right_bare_ratio hj) n
-  change (j:ℝ)^n*((9/8:ℝ)*(ρ*r^n))^l ≤ H^n*(1/300)^l
+  change (j:ℝ)^n*(a*(ρ*r^n))^l ≤ H^n*s^l
   rw [←mul_assoc]
-  change (j:ℝ)^n*(B*(r^n))^l ≤ H^n*(1/300)^l
+  change (j:ℝ)^n*(B*(r^n))^l ≤ H^n*s^l
   have he : (j:ℝ)^n = H^n*((j:ℝ)/H)^n := by
     rw [←mul_pow, mul_comm H, div_mul_cancel₀ _ hH.ne']
-  have hbare : (((j:ℝ)/H)*r^l)^n * B^l ≤ (1/300:ℝ)^l := by
+  have hbare : (((j:ℝ)/H)*r^l)^n * B^l ≤ s^l := by
     calc
       _ ≤ (((1-1/H^2)^l)^n) * B^l := mul_le_mul_of_nonneg_right hb (by positivity)
       _ = (B*frontInverseGrowth n h)^l := by
@@ -104,28 +104,28 @@ theorem front_bare_right_weight {n h j : ℕ} (hh : 0 < h) (hj : h+1 ≤ j)
   exact mul_le_mul_of_nonneg_left hbare (by positivity)
 
 /-- The bare left weight after removing the exact lower central term. -/
-theorem front_bare_left_weight {n h j : ℕ} (hh : 0 < h) (hj : j ≤ h)
-    {ρ : ℝ} (hρ : 0 < ρ)
-    (hL : (8/7:ℝ)*(1/ρ)*frontInverseGrowth n h ≤ 1/300) :
+theorem front_bare_left_weight_of_budget {n h j : ℕ} (hh : 0 < h) (hj : j ≤ h)
+    {ρ a s : ℝ} (hρ : 0 < ρ) (ha : 0 < a)
+    (hL : (1/a)*(1/ρ)*frontInverseGrowth n h ≤ s) :
     let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
-    (j:ℝ)^n/((7/8:ℝ)*u)^(h-j) ≤ (h:ℝ)^n*(1/300)^(h-j) := by
+    (j:ℝ)^n/(a*u)^(h-j) ≤ (h:ℝ)^n*s^(h-j) := by
   let H : ℝ := h
   let l := h-j
   let r : ℝ := (H+1)/H
-  let B : ℝ := (8/7)*(1/ρ)
+  let B : ℝ := (1/a)*(1/ρ)
   have hH : 0 < H := by dsimp [H]; positivity
   have hr : 0 < r := by dsimp [r]; positivity
   have hB : 0 < B := by dsimp [B]; positivity
   have hb := pow_le_pow_left₀ (show 0 ≤ ((j:ℝ)/H)*r^l by positivity)
     (front_left_bare_ratio hh hj) n
   let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
-  have hInv : 1/((7/8:ℝ)*u) = B*r^n := by
+  have hInv : 1/(a*u) = B*r^n := by
     dsimp only [u,B,r,H]
     rw [div_pow,div_pow]
-    field_simp [hρ.ne',hH.ne',show (h:ℝ)+1 ≠ 0 by positivity] <;> ring
+    field_simp [ha.ne',hρ.ne',hH.ne',show (h:ℝ)+1 ≠ 0 by positivity] <;> ring
   have he : (j:ℝ)^n = H^n*((j:ℝ)/H)^n := by
     rw [←mul_pow, mul_comm H, div_mul_cancel₀ _ hH.ne']
-  have hbare : (((j:ℝ)/H)*r^l)^n * B^l ≤ (1/300:ℝ)^l := by
+  have hbare : (((j:ℝ)/H)*r^l)^n * B^l ≤ s^l := by
     calc
       _ ≤ (((1-1/((h:ℝ)+1)^2)^l)^n) * B^l := mul_le_mul_of_nonneg_right hb (by positivity)
       _ = (B*frontInverseGrowth n h)^l := by
@@ -133,12 +133,68 @@ theorem front_bare_left_weight {n h j : ℕ} (hh : 0 < h) (hj : j ≤ h)
         rw [hq, mul_pow B (frontInverseGrowth n h) l]
         exact mul_comm ((frontInverseGrowth n h)^l) (B^l)
       _ ≤ _ := pow_le_pow_left₀ (mul_nonneg hB.le (front_inverse_growth_pos n hh).le) hL l
-  change (j:ℝ)^n/((7/8:ℝ)*u)^l ≤ H^n*(1/300)^l
+  change (j:ℝ)^n/(a*u)^l ≤ H^n*s^l
   rw [one_div] at hInv
   rw [div_eq_mul_inv,←inv_pow,hInv,he,mul_pow B (r^n) l,pow_right_comm r n l]
   rw [show H^n*((j:ℝ)/H)^n*(B^l*(r^l)^n) = H^n*((((j:ℝ)/H)*r^l)^n*B^l) by rw [mul_pow ((j:ℝ)/H) (r^l) n]; ring]
   exact mul_le_mul_of_nonneg_left hbare (by positivity)
 
+/-- Bare right weight at the upper endpoint of the adaptive window. -/
+theorem front_bare_right_weight {n h j : ℕ} (hh : 0 < h) (hj : h+1 ≤ j)
+    {ρ : ℝ} (hρ : 0 < ρ)
+    (hU : (9/8:ℝ)*ρ*frontInverseGrowth n h ≤ 1/300) :
+    let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
+    (j:ℝ)^n*((9/8:ℝ)*u)^(j-(h+1)) ≤ (((h:ℝ)+1)^n)*(1/300)^(j-(h+1)) :=
+  front_bare_right_weight_of_budget hh hj hρ (by norm_num) hU
+
+/-- Bare left weight at the lower endpoint of the adaptive window. -/
+theorem front_bare_left_weight {n h j : ℕ} (hh : 0 < h) (hj : j ≤ h)
+    {ρ : ℝ} (hρ : 0 < ρ)
+    (hL : (8/7:ℝ)*(1/ρ)*frontInverseGrowth n h ≤ 1/300) :
+    let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
+    (j:ℝ)^n/((7/8:ℝ)*u)^(h-j) ≤ (h:ℝ)^n*(1/300)^(h-j) :=
+  front_bare_left_weight_of_budget hh hj hρ (by norm_num)
+    (by simpa only [show (1:ℝ)/(7/8)=8/7 by norm_num] using hL)
+
+/-- The intermediate window absorbs both endpoint multipliers into 1/125. -/
+theorem front_intermediate_multipliers {n h : ℕ} (hh : 0 < h) {ρ : ℝ} (hρ : 0 < ρ)
+    (hbudget : max ρ (1/ρ)*exp (-((n:ℝ)/((h:ℝ)+1)^2)) < 1/150) :
+    (20/17:ℝ)*(1/ρ)*frontInverseGrowth n h ≤ 1/125 ∧
+      (23/20:ℝ)*ρ*frontInverseGrowth n h ≤ 1/125 := by
+  have hg := front_growth_exponential n hh
+  have hn := (front_inverse_growth_pos n hh).le
+  have hm : 0 ≤ max ρ (1/ρ) := hρ.le.trans (le_max_left _ _)
+  have hc := mul_le_mul_of_nonneg_left hg hm
+  have hl := (mul_le_mul_of_nonneg_right (le_max_right ρ (1/ρ)) hn).trans hc
+  have hr := (mul_le_mul_of_nonneg_right (le_max_left ρ (1/ρ)) hn).trans hc
+  constructor
+  · nlinarith only [hl.trans_lt hbudget]
+  · nlinarith only [hr.trans_lt hbudget]
+
+/-- Intermediate bare right weight, for every rank at or above the upper center. -/
+theorem front_intermediate_bare_right_weight {n h j : ℕ} (hh : 0 < h) (hj : h+1 ≤ j)
+    {ρ : ℝ} (hρ : 0 < ρ)
+    (hbudget : max ρ (1/ρ)*exp (-((n:ℝ)/((h:ℝ)+1)^2)) < 1/150) :
+    let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
+    (j:ℝ)^n*((23/20:ℝ)*u)^(j-(h+1)) ≤ (((h:ℝ)+1)^n)*(1/125)^(j-(h+1)) :=
+  front_bare_right_weight_of_budget hh hj hρ (by norm_num)
+    (front_intermediate_multipliers hh hρ hbudget).2
+
+/-- Intermediate bare left weight, for every rank at or below the lower center. -/
+theorem front_intermediate_bare_left_weight {n h j : ℕ} (hh : 0 < h) (hj : j ≤ h)
+    {ρ : ℝ} (hρ : 0 < ρ)
+    (hbudget : max ρ (1/ρ)*exp (-((n:ℝ)/((h:ℝ)+1)^2)) < 1/150) :
+    let u := ρ*((h:ℝ)/((h:ℝ)+1))^n
+    (j:ℝ)^n/((17/20:ℝ)*u)^(h-j) ≤ (h:ℝ)^n*(1/125)^(h-j) :=
+  front_bare_left_weight_of_budget hh hj hρ (by norm_num)
+    (by simpa only [show (1:ℝ)/(17/20)=20/17 by norm_num] using
+      (front_intermediate_multipliers hh hρ hbudget).1)
+
+#print axioms front_bare_right_weight_of_budget
+#print axioms front_bare_left_weight_of_budget
+#print axioms front_intermediate_multipliers
+#print axioms front_intermediate_bare_right_weight
+#print axioms front_intermediate_bare_left_weight
 #print axioms front_adaptive_multipliers
 #print axioms front_far_rank_geometry
 #print axioms front_far_reciprocal
