@@ -99,13 +99,14 @@ def write(output, k, width, block):
 {storage}
 def ledgerWidth : ℕ := {width}
 def ledgerWeights : List ℕ := {weights}
+private def packedValue (n : ℕ) : ℕ := {lookup(k, last + 1)}
 def ledgerRow (n : ℕ) : List ℕ :=
-  if n < {k} ∨ {last} < n then [] else unpackWordRow ledgerWidth ({lookup(k, last + 1)})
+  if n < {k} ∨ {last} < n then [] else unpackWordRow ledgerWidth (packedValue n)
 theorem ledgerRow_short (n : ℕ) (h : n < {k}) : ledgerRow n = [] := if_pos (Or.inl h)
 theorem ledgerRow_length (n : ℕ) : (ledgerRow n).length ≤ ledgerWidth := by
   unfold ledgerRow
   split
-  · simp
+  · exact Nat.zero_le _
   · rw [length_unpackWordRow]
 def ledgerStep (n : ℕ) : Bool :=
   rowCheck ledgerWidth (roundedStepValue {k} n ledgerWeights
