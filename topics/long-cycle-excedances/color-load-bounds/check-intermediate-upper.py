@@ -7,9 +7,9 @@ import runpy
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent / "lean"
 BASE = runpy.run_path(str(LEAN / "angular-interlacing/check.py"))
-ROOT = "OriginalIntermediateGridPeak"
-CHECKED = {ROOT, "IntermediateBinomialPeak", "IntermediateResidualGrid", "IntermediateColorBudget", "OriginalIntermediateUpper"}
-FINAL = "RepositoryQuotientAudit.intermediate_original_lag_bounds"
+ROOT = "OriginalIntermediateStep"
+CHECKED = {ROOT, "OriginalIntermediateGridPeak", "IntermediateTransformError", "IntermediateBinomialPeak", "IntermediateResidualGrid", "IntermediateColorBudget", "OriginalIntermediateUpper"}
+FINAL = "RepositoryQuotientAudit.original_intermediate_normalized_step"
 
 
 def main():
