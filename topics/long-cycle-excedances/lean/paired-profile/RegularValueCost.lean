@@ -41,7 +41,7 @@ theorem regular_term_on_bin {k n lower upper b t : ℕ} {d : ℕ→ℝ} (hd : Sp
     have hκ := regular_numerator_strict_bin hd (by omega) hlo ht₁ hr
     have hbase : (k:ℝ)/sin θ*|numeratorDiff k d (n+1-t)| ≤ regularBinWeight lower b/A₀ := by
       calc
-        _ = (k^2*|numeratorDiff k d (n+1-t)|)/((k:ℝ)*sin θ) := by field_simp <;> ring
+        _ = (k^2*|numeratorDiff k d (n+1-t)|)/((k:ℝ)*sin θ) := by field_simp
         _ ≤ regularBinWeight lower b/A₀ :=
           div_le_div₀ (regularBinWeight_nonneg ..) hκ hA hAS
     have hker := value_kernel_on_bin hk hl hX hlo ht₁ hr' hS hU a
