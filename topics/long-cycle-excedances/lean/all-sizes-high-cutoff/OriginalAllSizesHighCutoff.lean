@@ -1,6 +1,6 @@
 import OriginalAllLargeSizes
 import IntermediateOrderedExterior
-import IntermediateAngularMiddle
+import IntermediateLiteralInterlacing
 import RepositoryThroughFirstSplit
 
 set_option autoImplicit false
@@ -17,20 +17,12 @@ theorem original_intermediate_upper_three_interlacing {n k : ℕ}
   have hk : 2 ≤ k := by omega
   have hkn : k ≤ n := by omega
   have hn : 1000 ≤ n := by omega
-  obtain ⟨f,hf,hfront⟩ := original_exterior_roots_on_both_ranges hn hN
-    (Or.inr ⟨by omega,hlo,by omega⟩)
-  obtain ⟨m,hm,hmiddle⟩ := intermediate_determinant_middle_witnesses (k:=k) (by omega)
-    (enumerator n k) (enumerator (n+1) k)
-    (fun θ hS hC hmid => by
-      have h := (by norm_num : (0:ℝ) < 19697/10^6).trans
-        (original_small_aspect_upper_three_determinant hsize hk hlo hhi hS hC hmid)
-      simpa only [scaledOriginalDeterminant,angularOriginalRow_eq_eval] using h)
-  obtain ⟨hstart,hhalf,_,he⟩ := intermediate_integer_middle_first_sample (show 144 ≤ n by omega)
-  have hc : exp (-exteriorIntegerSeamLog n) ≤ 1 :=
-    he.le.trans (angular_modulus_lt_one ⟨hstart,hhalf⟩).le
-  obtain ⟨u,hmono,hw⟩ := join_signed_root_moduli (P:=(enumerator n k).eval)
-    (Q:=(enumerator (n+1) k).eval) (exp_pos _) hc f hf hfront m hm hmiddle
-  exact original_interlacing_of_literal_half_roots hk hkn u hmono hw
+  apply original_intermediate_interlacing_of_seam (by omega) hk hkn
+    (original_exterior_roots_on_both_ranges hn hN (Or.inr ⟨by omega,hlo,by omega⟩))
+  intro θ hS hC hmid
+  have h := (by norm_num : (0:ℝ) < 19697/10^6).trans
+    (original_small_aspect_upper_three_determinant hsize hk hlo hhi hS hC hmid)
+  simpa only [scaledOriginalDeterminant,angularOriginalRow_eq_eval] using h
 
 /-- For every cutoff at least 3334, all admissible original consecutive
 permutation rows have strict reduced and weak original interlacing. -/

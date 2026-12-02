@@ -13,7 +13,7 @@ WIDE = runpy.run_path(str(LEAN / "fourier-wide-interlacing/check.py"))
 BASE = WIDE["BASE"]
 FIRST_DIR = LEAN / "early-first-split"
 ROOT = "ReducedFiniteCriterion"
-CHECKED = {ROOT, "OriginalAllSizesHighCutoff"}
+CHECKED = {ROOT, "OriginalAllSizesHighCutoff", "IntermediateLiteralInterlacing"}
 FINAL = "LargeSizeStatementComparison.literal_all_cutoffs_iff_finite_3334"
 
 
