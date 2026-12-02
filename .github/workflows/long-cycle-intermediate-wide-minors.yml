@@ -2,7 +2,11 @@ name: Long-cycle intermediate wide minor residues
 on:
   push:
     branches: [review/long-cycle-intermediate-wide-minors]
-  workflow_dispatch:
+  pull_request:
+    branches: [research]
+    paths:
+      - '.github/workflows/long-cycle-intermediate-wide-minors.yml'
+      - 'topics/long-cycle-excedances/aspect-20/middle/minor-residues/**'
 
 permissions:
   actions: read
