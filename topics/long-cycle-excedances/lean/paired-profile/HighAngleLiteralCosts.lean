@@ -18,7 +18,7 @@ private theorem prob_unit {k r : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (hk : 13
   by_cases hr' : 2*k ≤ r
   · have hu := upper61 hd hk r hr'
     linarith
-  rw [one_cycle hd (by omega) (by omega),mul_one_div,div_le_one (by positivity)]
+  rw [one_cycle (r:=r) hd (by omega) (by omega),mul_one_div,div_le_one (by positivity)]
   exact_mod_cast (show k ≤ r by omega)
 
 private theorem cutoff_unit {k r : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (hk : 13 ≤ k) :

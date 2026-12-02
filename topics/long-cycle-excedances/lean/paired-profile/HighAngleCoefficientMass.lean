@@ -50,7 +50,8 @@ theorem occupied_coefficient_tilt {k : ℕ} {d : ℕ → ℝ} (hd : Spec k d) (h
   have hbudget := weighted_marked_cost P N (fun t => base^degreeBin k t) (fun b => base^b)
     hn (fun _ => by positivity) (fun b t _ h => pow_le_pow_right₀ hbase (positive_degree_bin_le hk (hs b t h).1))
   refine (sum_le_sum hcomp).trans (hbudget.trans_eq ?_)
-  rw [eval_eq_sum_range' (by exact natDegree_map_le)]
+  have hdeg : (forgetDegree P).natDegree ≤ P.natDegree := natDegree_map_le
+  rw [eval_eq_sum_range' (Nat.lt_succ_of_le hdeg)]
   apply sum_congr rfl
   intro b _
   ring

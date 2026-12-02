@@ -2,12 +2,15 @@ import HighAnglePoleTwelve
 import HighAnglePrimitiveMass
 import LiteralPrincipalTilt
 import PrincipalBinHeadTail
+import PrimitiveLinearEnvelope
+import Batteries.Tactic.OpenPrivate
 
 set_option autoImplicit false
 noncomputable section
 
 namespace OpenMathResearch.LongCycleExcedances
 open CycleProbability Finset Polynomial Real
+open private odd_gap_denom_norm from PrimitiveLinearEnvelope
 
 /-- The norm factor for one primitive, using the actual separation from the
 selected distinguished pole. -/
@@ -28,7 +31,7 @@ theorem high_angle_primitive_norm {k s : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
   unfold cutoffCycleNumerator at hb
   rw [literalPrimitive_norm_formula hk hs _ hS.ne',hb,norm_mul,norm_div,norm_pow,
     Complex.norm_real,Real.norm_eq_abs,odd_gap_denom_norm _ hS.le]
-  change angularPoleRatio θ q ^ (s-1) / (|primitiveOddNumber q-primitiveOddNumber a|*sin θ) *
+  change angularPoleRatio θ q ^ (s-1) / (|primitiveOddNumber q-primitiveOddNumber a| * sin θ) *
     |numeratorDiff k d s| ≤ _
   apply (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hpow (by positivity)) (abs_nonneg _)).trans_eq
   unfold highAngleStarKernel
@@ -37,7 +40,7 @@ theorem high_angle_primitive_norm {k s : ℕ} {d : ℕ → ℝ} (hd : Spec k d)
     have h : (q:ℝ) ≠ (a:ℝ) := by exact_mod_cast hq
     exact fun he => h (by linarith)
   have hk0 : (0:ℝ) < k := by exact_mod_cast hk
-  field_simp [hS.ne',hk0.ne',abs_ne_zero.mpr hgap] <;> ring
+  field_simp [hS.ne',hk0.ne',abs_ne_zero.mpr hgap]
 
 private theorem eval_high_angle_primitive (k N : ℕ) (θ : ℝ) (a q : ℤ) (base : ℝ) :
     (forgetDegree (literalMarkedPrimitive k N (cos θ) (sin θ) a q)).eval base =

@@ -49,8 +49,9 @@ private theorem power_sum (A : Finset ℤ) {θ : ℝ} (hS : (5:ℝ)/13 ≤ sin �
   have hS' : 0 < sin θ := by linarith
   rw [high_angle_split_poles]
   apply add_le_add
-  · rw [←sum_const_one]
-    exact sum_le_sum (fun q _ => pow_le_one₀ (norm_nonneg _) (high_angle_ratio_le_one hS' q))
+  · have h := sum_le_sum (s:=A ∩ highAnglePrincipalPoles) (fun q _ =>
+      pow_le_one₀ (norm_nonneg _) (high_angle_ratio_le_one hS' q) : ∀ q ∈ A ∩ highAnglePrincipalPoles, angularPoleRatio θ q^p ≤ 1)
+    simpa only [sum_const,nsmul_eq_mul,mul_one] using h
   · apply (sum_le_sum (g:=fun q => angularPoleRatio θ q ^ 12) ?_).trans
     · apply high_angle_far_twelfth hS _ <;> simp
     · exact fun q _ => pow_le_pow_of_le_one (norm_nonneg _) (high_angle_ratio_le_one hS' q) hp
@@ -64,8 +65,9 @@ theorem high_angle_power_sum {k : ℕ} (hk : 13 ≤ k) {θ : ℝ} (hS : (5:ℝ)/
   apply add_le_add
   · have hc : ((A ∩ highAnglePrincipalPoles).card:ℝ) ≤ 2 := by exact_mod_cast high_angle_principal_card A
     apply le_trans _ hc
-    rw [←sum_const_one]
-    exact sum_le_sum (fun q _ => pow_le_one₀ (norm_nonneg _) (high_angle_ratio_le_one hS' q))
+    have h := sum_le_sum (s:=A ∩ highAnglePrincipalPoles) (fun q _ =>
+      pow_le_one₀ (norm_nonneg _) (high_angle_ratio_le_one hS' q) : ∀ q ∈ A ∩ highAnglePrincipalPoles, angularPoleRatio θ q^k ≤ 1)
+    simpa only [sum_const,nsmul_eq_mul,mul_one] using h
   · apply high_angle_far_power hk hS _ <;> simp
 
 private theorem odd_gap_ge_two {q a : ℤ} (hq : q ≠ a) : 2 ≤ |primitiveOddNumber q-primitiveOddNumber a| := by
