@@ -23,8 +23,9 @@ then reuses the checked table at different distinguished poles.
 [Shared radial lookup proof](OccupationFastArithmetic.lean)
 
 The original-row coefficient comparison and the interlacing conclusion
-are separate from this arithmetic. The hosted check first covers fixture
-rows 0 through 18, followed by the high-angle rows.
+are separate from this arithmetic. The pull-request check runs the five
+boundary and aspect-three-to-four rows. Hosted batches preserve the
+proof objects for the high-angle and adaptive-cutoff rows.
 
 ## Exact slab selection
 
@@ -49,6 +50,27 @@ Its SHA-256 is `2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27
 The split check verifies the linear coefficients, recurrence and five
 costs separately at each distinguished pole. It then verifies their sum.
 [Split arithmetic proof](OccupationSplitArithmetic.lean)
+
+## Verification receipts
+
+The cached build for rows 0 through 4 completed all seven Lean compiler
+and `leanchecker` replays. The audited declarations use only `propext`,
+`Classical.choice` and `Quot.sound`. The replayed objects and their
+source hashes are retained in archive `15667357121`, SHA-256
+`3889a77c2a5b2bad41563b1786619ea854ddaf8b7ebc7b0afaeeeb1e6d96db88`.
+[Hosted build and axiom report](https://github.com/ProgramComputer/open-math-research/actions/runs/46994540445)
+
+The per-center checker compiled and replayed high-angle row 78 and its
+three supporting arithmetic modules. The row and its source hash are
+retained in archive `15668822017`, SHA-256
+`360f7a184a0d3b7768da09f0bce21d2a3dc795c4477dd2e4704353c9569bb961`.
+[Split checker replay and axiom report](https://github.com/ProgramComputer/open-math-research/actions/runs/46997070543)
+
+The generated source for adaptive row 155 has SHA-256
+`29359ffd4bd738a3ce09c4da447372dd6a307209855192ee70b739d308603b07`.
+Its local compiler and kernel replay completed with the same three
+axioms. The hosted batch runs all fourteen adaptive rows.
+[Hosted adaptive replay](https://github.com/ProgramComputer/open-math-research/actions/runs/46998311358)
 
 ## Reproduction
 
