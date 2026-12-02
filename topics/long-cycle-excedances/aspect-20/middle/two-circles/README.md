@@ -66,6 +66,8 @@ the original trace $f$ on one circle. The normalization cancels the original
 numerator at the principal pole. [Pointwise verification](verification-pointwise.md)
 The [boundary and root transfer](../centered/README.md)
 uses that circle for both adjacent sizes.
+The proposed [lower-size extension](lower-sizes.md) gives the statement,
+four-fifths seam argument and exact arithmetic checks for $251\le n<1000$.
 
 Rebuild the original analytic dependencies, regenerate all ledger modules,
 and replay the endpoint on the common research pin.

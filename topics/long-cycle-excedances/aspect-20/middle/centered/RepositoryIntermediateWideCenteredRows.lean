@@ -21,7 +21,7 @@ def IntermediateWideBoundaryBounds (n k : ℕ) (s : ℝ) : Prop :=
 /-- The exact pointwise centered estimates for the original old and larger
 rows once the two quantitative boundary terms are supplied. -/
 theorem original_intermediate_wide_centered_of_boundary {n k : ℕ}
-    (hn : 1000 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (ha : 20*k ≤ n)
     (boundary : ∀ s : ℝ, 0 ≤ s → IntermediateWideBoundaryBounds n k s) :
     WideCenteredRows n k := by
   intro s hs p r S C T U a Y hm
@@ -38,7 +38,7 @@ theorem original_intermediate_aspect20_interlacing_of_boundary {n k : ℕ}
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) :=
   original_wide_interlacing_of_centered_and_exterior_of_aspect20 hn hk ha
-    (original_intermediate_wide_centered_of_boundary hn hN hk ha boundary)
+    (original_intermediate_wide_centered_of_boundary (by omega) hN hk ha boundary)
     (original_high_aspect_ordered_exterior hn hN (by omega) ha)
 
 #print axioms original_intermediate_wide_centered_of_boundary
