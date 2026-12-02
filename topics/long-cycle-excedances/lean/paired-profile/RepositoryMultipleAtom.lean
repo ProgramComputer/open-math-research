@@ -84,7 +84,6 @@ theorem multiple_atom_slab_head_of_virtual_size (slab : Fin 9) {k n lower t : â„
     have hk : 0 < k := by
       by_contra! hk
       simp [show k = 0 by omega] at hNv
-      omega
     positivity
   have hu := (div_le_one hKS).mpr (linearSlabInputs slab hNv le_rfl hS (cutoff_virtual_angle slab hnX hU)).2
   simpa only [atomMultipleHeadEstimateOnRange, atomMultipleHeadEstimate, one_mul] using
