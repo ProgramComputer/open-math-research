@@ -1,0 +1,83 @@
+# Signed first middle cells below cutoff 200
+
+This exact scalar replay covers 129,234 pairs at $1000\le n\le3000$,
+$k\lt200$ and $6k\le n\le15k$. It uses the integer middle sample from the
+[original exterior theorem](../../lean/all-aspect-exterior/IntermediateOrderedExterior.lean).
+The bounds are arithmetic inputs for a determinant proof. The
+comparison from the original row coefficients and the signed
+singletons to these scalar bounds remains to be formalized in Lean.
+
+## Angle loads
+
+Put $H=\lfloor7\sqrt n/20\rfloor$ and let $j\ge H+1$. Use one slab per
+$H$, aspect intervals of width $1/4$, and cutoff bands
+65–79, 80–99, 100–124, 125–149, 150–174 and 175–199. The aspect intervals
+are half-open except at the last right endpoint. For a slab with smallest
+and largest feasible sizes $N_0,N_1$, minimum feasible cutoff $K$ and
+upper aspect $U$, put
+
+$$
+q=j(333/106)\left(1-\frac{(j(333/106)/N_0)^2}{6}\right).
+$$
+
+For $j\pi/n\le\theta\le\pi/2$ the cubic sine lower bound gives
+$\sin\theta\ge q/n$. The checker uses the three rational loads
+
+$$
+k\sin\theta\ge q\max(K/N_1,1/U),
+\qquad
+k\sin^2\theta\ge\frac{q^2}{N_1}\max(K/N_1,1/U),
+\qquad
+n\sin^2\theta\ge\frac{q^2}{N_1}.
+$$
+
+The unsigned four-bin Euler envelope passes from rank $H+1$ on
+110,848 pairs, from one rank later on 12,917, from two ranks later on
+4,494, and from three ranks later on 975. The smallest rational margin
+is $297660509/40000000000$. All sizes from 2360 in this domain pass
+from rank $H+1$.
+
+## The signed singleton charge
+
+The remaining 24,830 cells use the same bounds on each whole cell
+$[j\pi/n,(j+1)\pi/n]$. At the distinguished pole $a=1$, keep the
+companion factors at $p=-1$ and $p=3$ as two separate factors $1+F_p$.
+Use the Euler envelope only for the other factors. Conjugation gives
+the same bound at the opposite distinguished pole.
+
+Let $w_p=\cos\theta+ip\sin\theta$, $\rho_p=|w_p|^{-1}$ and
+$\phi_p=\arg w_p$. For a singleton of degree $s$ at $p>1$, its real
+centered coefficient is
+$-b_s\rho_p^{s-1}\sin(\pi x)/(|p-1|\sin\theta)$ with
+$x=((s-1)\phi_p-s\theta)/\pi$. For $p\lt0$, the same expression holds
+with $x=((s-1)|\phi_p|+s\theta)/\pi$. In both cases the bounds
+
+$$
+|p|\theta-\frac{|p|^3\theta^3}{3}\le |\phi_p|\le |p|\theta
+$$
+
+give a rational interval for $x$. They follow from the arctangent
+cubic lower bound and $\phi_p'=p/(\cos^2\theta+p^2\sin^2\theta)$.
+The checker uses $333/106\lt\pi\lt355/113$.
+
+For $p=-5,-3,-1,3,5$, the adverse singleton charge uses the positive
+part of $\sin(\pi x)$ at $s=k$ and the positive part of $-\sin(\pi x)$
+at $k\lt s\lt2k$. The jump at $s=2k$ retains its full absolute bound.
+This adjusts only singleton contributions to bins four through eight.
+Two factors can first appear in bin eight. Their unsigned coefficient
+bound is preserved.
+
+The signed singleton comparison and the two separately multiplied
+factors are both used. The exploratory wholly unsigned product still
+had a negative margin in this domain. The verified scalar replay uses
+the ordinary $|a|$ bound on the nonprincipal value projection and
+requires no fractional phase subdivisions.
+
+All 24,830 cells pass in 114 signed boxes. Their smallest margin is
+$9210320959/200000000000$. The [integer-phase transfer](https://github.com/ProgramComputer/open-math-research/pull/415)
+describes how a determinant bound over these cells and the unsigned
+upper interval supplies the full original root lists.
+
+~~~sh
+python3 -Bu topics/long-cycle-excedances/bounded-aspect/marked-occupation-scout/check_wedge.py
+~~~

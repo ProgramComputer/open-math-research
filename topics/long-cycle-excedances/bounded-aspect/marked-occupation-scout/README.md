@@ -87,3 +87,5 @@ Run the [exact checker](check.py) from the repository root with Python
 ~~~sh
 python3 -B topics/long-cycle-excedances/bounded-aspect/marked-occupation-scout/check.py
 ~~~
+
+[Signed first middle cells below cutoff 200](low-angle-wedge.md)
