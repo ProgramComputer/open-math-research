@@ -108,16 +108,16 @@ theorem original_intermediate_far_color_ratios {n k h j : ℕ}
       mul_le_mul hj5' hinv (by positivity) (by positivity)
     _ = _ := by ring
 
-private theorem low_aspect_far_geometry {n h j : ℕ} (hn : 3300 ≤ n)
+private theorem low_aspect_far_geometry {n h j : ℕ} (hn : 1000 ≤ n)
     (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) (hj : ⌊sqrt (n:ℝ)/2⌋₊ < j) :
     let l := j-(h+1)
-    8 ≤ l ∧ j ≤ 4*l ∧ (h:ℝ) ≤ (7/3:ℝ)*((l:ℝ)+1) := by
+    4 ≤ l ∧ 3*h < 7*(l+1) ∧ (3300 ≤ n → 8 ≤ l) := by
   let r := sqrt (n:ℝ)
   let l := j-(h+1)
-  have hr : (57:ℝ) ≤ r := by
+  have hr : (31:ℝ) ≤ r := by
     apply (Real.le_sqrt (by norm_num) (by positivity)).2
     norm_num
-    exact_mod_cast (show 3249 ≤ n by omega)
+    exact_mod_cast (show 961 ≤ n by omega)
   have hhr : (h:ℝ) ≤ (7/20:ℝ)*r :=
     (show (h:ℝ) ≤ ((⌊(7/20:ℝ)*r⌋₊:ℕ):ℝ) by exact_mod_cast hH).trans
       (Nat.floor_le (by positivity))
@@ -127,40 +127,58 @@ private theorem low_aspect_far_geometry {n h j : ℕ} (hn : 3300 ≤ n)
   have hsub : (l:ℝ) = (j:ℝ)-((h:ℝ)+1) := by
     dsimp only [l]
     rw [Nat.cast_sub hle,Nat.cast_add,Nat.cast_one]
-  have hgap : (15/2:ℝ) < (l:ℝ) := by
+  have hgap : (3:ℝ) < (l:ℝ) := by
     rw [hsub]
     linarith only [hr,hhr,hjr]
-  have height : 8 ≤ l := by
+  have height : 4 ≤ l := by
     by_contra! hbad
-    have hbad' : (l:ℝ) ≤ 7 := by exact_mod_cast (show l ≤ 7 by omega)
+    have hbad' : (l:ℝ) ≤ 3 := by exact_mod_cast (show l ≤ 3 by omega)
     linarith only [hgap,hbad']
-  have hrel : (h:ℝ) ≤ (7/3:ℝ)*((l:ℝ)+1) := by
+  have hrel : (3:ℝ)*(h:ℝ) < 7*((l:ℝ)+1) := by
     rw [hsub]
     linarith only [hhr,hjr]
-  refine ⟨height,?_,hrel⟩
-  exact_mod_cast (show (j:ℝ) ≤ 4*(l:ℝ) by linarith only [hsub,hrel,hgap])
+  refine ⟨height,by exact_mod_cast hrel,?_⟩
+  intro hlarge
+  have hr' : (57:ℝ) ≤ r := by
+    apply (Real.le_sqrt (by norm_num) (by positivity)).2
+    norm_num
+    exact_mod_cast (show 3249 ≤ n by omega)
+  by_contra! hbad
+  have hbad' : (l:ℝ) ≤ 7 := by exact_mod_cast (show l ≤ 7 by omega)
+  rw [hsub] at hbad'
+  linarith only [hr',hhr,hjr,hbad']
+
+private theorem low_aspect_far_rank_budget {h l : ℕ} (hl : 4 ≤ l) (hsep : 3*h < 7*(l+1)) :
+    h+1+l ≤ 4*l ∧
+      100*(1+(4/3:ℝ)*((h:ℝ)+1)) ≤ 99*((7/2:ℝ)*((l:ℝ)+1)) := by
+  have hi : 1400+800*h ≤ 2079*(l+1) := by
+    by_cases four : l=4 <;> omega
+  constructor
+  · omega
+  · have realbound : (1400:ℝ)+800*h ≤ 2079*((l:ℝ)+1) := by exact_mod_cast hi
+    linarith only [realbound]
 
 /-- Far-rank ratio bounds for the original rows between aspects two and four. -/
-theorem original_low_aspect_intermediate_far_ratios {n k h j : ℕ}
-    (hn : 3300 ≤ n) (hN : n ≤ 10000) (hlo : 2*k ≤ n) (hhi : n ≤ 4*k)
+theorem original_low_aspect_intermediate_far_ratios_from_1000 {n k h j : ℕ}
+    (hn : 1000 ≤ n) (hN : n ≤ 10000) (hlo : 2*k ≤ n) (hhi : n ≤ 4*k)
     (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) (hj : ⌊sqrt (n:ℝ)/2⌋₊ < j) :
     let l := j-(h+1)
     let α (m p : ℕ) := (enumerator m k).coeff p/(p:ℝ)^m
-    8 ≤ l ∧ j ≤ 4*l ∧ 0 < α n (h+1) ∧
+    4 ≤ l ∧ j ≤ 4*l ∧ 0 < α n (h+1) ∧
       1/α n (h+1) ≤ (7/2)*((l:ℝ)+1) ∧
       α n j/α n (h+1) ≤ (128/25)*((l:ℝ)+1) ∧
       |(j:ℝ)*(α (n+1) j-α n j)|/α n (h+1) ≤ 15*(l:ℝ)*((l:ℝ)+1) := by
   let p := h+1
   let l := j-p
   let α (m q : ℕ) := (enumerator m k).coeff q/(q:ℝ)^m
-  change 8 ≤ l ∧ j ≤ 4*l ∧ 0 < α n p ∧
+  change 4 ≤ l ∧ j ≤ 4*l ∧ 0 < α n p ∧
     1/α n p ≤ (7/2)*((l:ℝ)+1) ∧ α n j/α n p ≤ (128/25)*((l:ℝ)+1) ∧
     |(j:ℝ)*(α (n+1) j-α n j)|/α n p ≤ 15*(l:ℝ)*((l:ℝ)+1)
-  obtain ⟨hl,hj4,hrel⟩ := low_aspect_far_geometry hn hH hj
-  change 8 ≤ l at hl
-  change j ≤ 4*l at hj4
-  change (h:ℝ) ≤ (7/3:ℝ)*((l:ℝ)+1) at hrel
-  have hlR : (8:ℝ) ≤ l := by exact_mod_cast hl
+  obtain ⟨hl,hsep,_⟩ := low_aspect_far_geometry hn hH hj
+  change 4 ≤ l at hl
+  change 3*h < 7*(l+1) at hsep
+  obtain ⟨hj4,hrank⟩ := low_aspect_far_rank_budget hl hsep
+  have hj4 : j ≤ 4*l := by dsimp [l,p] at hj4 ⊢; omega
   have hp : 0 < p := by dsimp [p]; omega
   have hpr : p ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊+1 := Nat.add_le_add_right hH 1
   have hlow := original_intermediate_front_alpha_lower_at_rank_from_two
@@ -182,7 +200,7 @@ theorem original_low_aspect_intermediate_far_ratios {n k h j : ℕ}
       _ = _ := by dsimp only [p]; push_cast; ring
   have hDc : D ≤ 99*((7/2:ℝ)*((l:ℝ)+1)) := by
     dsimp only [D]
-    linarith only [hal,hrel,hlR]
+    linarith only [hal,hrank]
   have hinv : 1/α n p ≤ (7/2)*((l:ℝ)+1) := by
     have hscaled := (div_le_iff₀ hD).mp hlow
     have hprod := mul_le_mul_of_nonneg_left hDc hα.le
@@ -196,7 +214,7 @@ theorem original_low_aspect_intermediate_far_ratios {n k h j : ℕ}
     ⟨by linarith only [ha.2,hb.1],by linarith only [ha.1,hb.2]⟩
   refine ⟨hl,hj4,hα,hinv,?_,?_⟩
   · exact ((div_le_div_of_nonneg_right ha.2 hα.le).trans hinv).trans (by
-      linarith only [hlR])
+      linarith only [Nat.cast_nonneg (α:=ℝ) l])
   · calc
       _ ≤ (j:ℝ)/α n p := by
         rw [abs_mul,abs_of_nonneg (Nat.cast_nonneg j)]
@@ -208,6 +226,19 @@ theorem original_low_aspect_intermediate_far_ratios {n k h j : ℕ}
       _ ≤ _ := by
         nlinarith only [mul_nonneg (Nat.cast_nonneg (α:=ℝ) l) (show (0:ℝ) ≤ (l:ℝ)+1 by positivity)]
 
+theorem original_low_aspect_intermediate_far_ratios {n k h j : ℕ}
+    (hn : 3300 ≤ n) (hN : n ≤ 10000) (hlo : 2*k ≤ n) (hhi : n ≤ 4*k)
+    (hH : h ≤ ⌊(7/20:ℝ)*sqrt (n:ℝ)⌋₊) (hj : ⌊sqrt (n:ℝ)/2⌋₊ < j) :
+    let l := j-(h+1)
+    let α (m p : ℕ) := (enumerator m k).coeff p/(p:ℝ)^m
+    8 ≤ l ∧ j ≤ 4*l ∧ 0 < α n (h+1) ∧
+      1/α n (h+1) ≤ (7/2)*((l:ℝ)+1) ∧
+      α n j/α n (h+1) ≤ (128/25)*((l:ℝ)+1) ∧
+      |(j:ℝ)*(α (n+1) j-α n j)|/α n (h+1) ≤ 15*(l:ℝ)*((l:ℝ)+1) := by
+  have e := original_low_aspect_intermediate_far_ratios_from_1000 (by omega) hN hlo hhi hH hj
+  exact ⟨(low_aspect_far_geometry (by omega) hH hj).2.2 hn,e.2⟩
+
+#print axioms original_low_aspect_intermediate_far_ratios_from_1000
 #print axioms original_low_aspect_intermediate_far_ratios
 #print axioms original_intermediate_far_color_ratios
 end RepositoryQuotientAudit

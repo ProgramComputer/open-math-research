@@ -8,6 +8,8 @@ The determinant also has a strict margin of $33671/10^6$ for $k\ge1667$ and $2k\
 
 The physical upper-four envelope and revised cutoff subtraction extend the determinant bound to $k\ge1000$ with margin $64071/10^6$. [Cutoff-1000 determinant](UpperFourDeterminant.lean) · [Verification record](upper-four-1000-verification.md)
 
+For the neighboring range $4k\le n\le6k$, Lean checks a determinant margin of $197803/10^6$ at $k\ge1000$ in the same angular band. [Aspect-four-to-six determinant](UpperSix1000Determinant.lean) · [Verification record](upper-six-1000-verification.md)
+
 From the repository root, use pinned Lean 4.33.1 and a fresh destination.
 
 ```sh
