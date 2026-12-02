@@ -23,7 +23,9 @@ The [regular-contour transfer](../../../lean/fourier-centered/RepositoryFourierP
 pairs the principal poles and uses the two checked widened minor sums.
 The [conditional interlacing theorem](RepositoryIntermediateWideCenteredRows.lean)
 then joins the centered roots with the original signed exterior witnesses.
-The boundary bounds are its remaining premise.
+The boundary bounds are its remaining premise. A pointwise bound on the
+[scaled original trace](OriginalWideScaledTraceBoundary.lean) gives both
+inequalities on the same circle. [Verification record](verification-trace.md)
 
 ```sh
 python3 -B topics/long-cycle-excedances/aspect-20/middle/centered/check.py --plan
