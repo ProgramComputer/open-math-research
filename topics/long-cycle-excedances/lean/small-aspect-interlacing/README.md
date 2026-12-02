@@ -6,6 +6,8 @@ The determinant comparison uses the upper-six pole envelope in both slabs. The c
 
 The determinant also has a strict margin of $33671/10^6$ for $k\ge1667$ and $2k\le n\le4k$ in the same angular band. [Sharper determinant](SharpSmallAspectDeterminant.lean) · [Verification record](sharp-small-aspect-verification.md)
 
+The physical upper-four envelope and revised cutoff subtraction extend the determinant bound to $k\ge1000$ with margin $64071/10^6$. [Cutoff-1000 determinant](UpperFourDeterminant.lean) · [Verification record](upper-four-1000-verification.md)
+
 From the repository root, use pinned Lean 4.33.1 and a fresh destination.
 
 ```sh
