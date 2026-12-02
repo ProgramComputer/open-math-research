@@ -7,7 +7,7 @@ import Batteries.Tactic.OpenPrivate
 set_option autoImplicit false
 noncomputable section
 namespace OpenMathResearch.LongCycleExcedances
-open Finset Real CycleProbability
+open Finset Real Polynomial CycleProbability
 open scoped PowerSeries
 open private finite_marked_degree from AtomWindowAggregate
 
