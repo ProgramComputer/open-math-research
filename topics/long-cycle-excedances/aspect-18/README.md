@@ -1,8 +1,8 @@
 # Intermediate aspect-eighteen original interlacing
 
-The proposed endpoint covers the original old row of size $1000\le n<10000$ and its successor of size $n+1$ at the same cutoff $50\le k\le454$, with $18k\le n\le20k$. After division by the common zero, the rows have strictly alternating negative roots, with the old quotient of degree $n-2$. The original rows weakly interlace. The half-open slab $18k\le n<20k$ contains 203,790 pairs beyond the existing aspect-twenty theorem.
+The theorem covers the original old row of size $1000\le n<10000$ and its successor of size $n+1$ at the same cutoff $50\le k\le454$, with $18k\le n\le20k$. After division by the common zero, the rows have strictly alternating negative roots, with the old quotient of degree $n-2$. The original rows weakly interlace. The half-open slab $18k\le n<20k$ contains 203,790 pairs beyond the existing aspect-twenty theorem.
 
-**Formal verification status:** Lean sources and exact rational ledgers are available. The full endpoint replay is pending.
+**Formal verification**　🟩 Full · Lean 4 for this stated range. [Verified source, build and axiom report](verification.md)
 
 The proof uses the same wider radius and positive pole-gap construction as the [aspect-twenty contour](../aspect-20/middle/two-circles/README.md). Its radial budget uses $r/(S\delta)$, where $r$ is the principal pole radius, $S=\pi/r$ and $\delta$ is the verified distance floor. The logarithmic cost is strictly less than $-17/8$. The old boundary error is below $1/8$ and the centered successor boundary error is below $S/4$.
 
