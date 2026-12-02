@@ -2,6 +2,8 @@
 
 Let $E_{n,k}(t)$ enumerate permutations by excedances when every cycle length is at least $k$, and put $P_n=E_{n,k}/t$ at fixed $k$. For $1001\le n<10{,}000$, $k\ge3$, and $n/k\ge20$, let $H=\lfloor7\sqrt n/20\rfloor$. The first $H$ old nonzero roots in modulus are simple and negative, and the actual next-row sign at old rank $h$ is $(-1)^h$ for $P_{n+1}$. The new root of rank $h$ lies before the old one in modulus and all higher new ranks lie after it. The entire old front lies strictly before the common-circle sample at angle $(H+5/6)\pi/n$ and the first integer-phase middle sample $(H+1)\pi/n$. Reciprocation gives the other end. This supplies the exterior input to a separately certified middle argument.
 
+The research Lean development covers ordered original-row witnesses from size 1,000, including their strict successor signs before the fractional sample. The combined audit verified 100 source and staged inputs, and Lean’s bundled checker replayed nine modules. [Formal statement and verification](lean-verification.md)
+
 ## Run colors and a uniform coefficient floor
 
 Write $\alpha_{N,p}=[t^p]E_{N,k}/p^N$, the run-color acceptance probability. With $p$ colors, assign the labels independently and uniformly and take an independent uniform permutation of the colors. Each color cycle collects all labels assigned to its colors. The acceptance probability $f(N,p,k)$ tests minimum cycle lengths alone. The further run boundary and nonempty-color conditions give

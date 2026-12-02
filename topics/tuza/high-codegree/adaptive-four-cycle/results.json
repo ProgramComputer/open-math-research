@@ -1,0 +1,14 @@
+{
+  "site_types": 42684,
+  "ordinary_singletons": 25904,
+  "augmented_singletons": 5695,
+  "retained": 11085,
+  "orientations": 8,
+  "bounding_rows": 14643,
+  "ordered_bounding_triples": 3139714705707,
+  "templates": 1181,
+  "boxes": 3347,
+  "direct_leaves": 2063,
+  "groups": 3583,
+  "maximum_depth": 13
+}

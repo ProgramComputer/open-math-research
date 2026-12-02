@@ -1,0 +1,61 @@
+{
+  "domain": {
+    "census": {
+      "contact_multisets": 659,
+      "contact_orbits": 392,
+      "site_types": 99476,
+      "labelled_admissible_sites": 20451889,
+      "tip_automorphisms": 2
+    },
+    "domain_sha256": "382d6a0ba9cb925f698aca1db26f31c631c459178bf8be3b35b4a1854381b058",
+    "positive_singletons": 61722,
+    "singleton_modes": {
+      "augmented": 12997,
+      "ordinary": 48725
+    },
+    "singleton_slacks": {
+      "0": 61570,
+      "1": 152
+    },
+    "retained_sites": 37754,
+    "tip_boundary_permutations": 2
+  },
+  "local_recipes": {
+    "sites": 37754,
+    "discarded": 0,
+    "checked": 9665024,
+    "full_star": 9646813,
+    "partial_star": 18211,
+    "special_triangle_recipes": 690691,
+    "comparisons_changed": 0,
+    "multi_parent_checks": 20611840
+  },
+  "domination": {
+    "sites": 37754,
+    "tip_group_order": 2,
+    "bounding_rows": 5898,
+    "oriented_sites": 75508,
+    "distinct_profiles": 53567,
+    "searched_witnesses": 47669,
+    "coordinate_checks": 19330048,
+    "witness_checksum": 1116262116315218757,
+    "stored_witnesses": 0
+  },
+  "adaptive_boxes": {
+    "verdict": "pass",
+    "retained_sites": 37754,
+    "removed_rows_present_in_price_input": 0,
+    "maximal_oriented_profiles": 5898,
+    "ordered_triples_covered": 205170210792,
+    "templates": 638,
+    "groups": 1460,
+    "decisions": 1421,
+    "direct_leaves": 920,
+    "splits": 501,
+    "positive_coordinate_cells": 1429,
+    "immediately_covered_coordinate_cells": 2015,
+    "maximum_dependency_depth": 10,
+    "center_factor_sorting_justification": "all six center permutations preserve the block",
+    "no_optimizer_or_failure_estimate_used": true
+  }
+}
