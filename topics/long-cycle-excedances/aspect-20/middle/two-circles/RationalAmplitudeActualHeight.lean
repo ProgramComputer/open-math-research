@@ -12,6 +12,11 @@ private theorem sum_range_list (f : ℕ → ℝ) (n : ℕ) :
   | zero => simp
   | succ n ih => rw [List.range_succ,List.map_append,List.sum_append,sum_range_succ,ih]; simp
 
+private theorem ratio_index (f : ℕ → ℕ) :
+    (((List.range 16).map f)[15]?.getD 0) = f 15 := by
+  rw [List.getElem?_map,List.getElem?_range (by decide : 15 < 16)]
+  rfl
+
 private theorem sqrt_round_radius {s : ℝ} {last : ℕ} (hs : 0 ≤ s)
     (hv : s ≤ (last:ℝ)/2) :
     numeratorRadius s ≤ fixedValue (sqrtRoundUp (radiusArgument last)) := by
@@ -50,7 +55,7 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
   let ratio (i : ℕ) := sqrt ((v^2+c^2)/(v^2+((2*(i:ℝ)+1)*c)^2))
   let data : HeightRealData := ⟨(List.range 16).map ratio,
     (1+v^2/c^2)/62, ratio 15, r, exp (-u), 1/(1-exp (-u/2)),
-    nominalFrequency first, 4 ≤ first⟩
+    nominalFrequency first, state.poisson ≠ [] ∧ 4 ≤ first⟩
   let bound (j : ℕ) := if j < k then ‖numeratorLogSeries s j‖ else 0
   have h := inputs.initial_rational_facts hvalid
   have hR : List.Forall₂ (fun x p => 0 ≤ x ∧ x ≤ fixedValue p) data.ratios inputs.ratios := by
@@ -68,11 +73,7 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
   have htail₀ : 0 ≤ data.tailRatio := sqrt_nonneg _
   have htailR : data.tailRatio ≤ fixedValue inputs.tailRatio := by
     rw [h.2.2.2.1,h.2.1]
-    have hl : (((List.range 16).map (fun j => sqrtRoundUp (ratioArgument last j)))[15]?.getD 0) =
-        sqrtRoundUp (ratioArgument last 15) := by
-      rw [List.getElem?_map,List.getElem?_range (by decide : 15 < 16)]
-      rfl
-    rw [hl]
+    rw [ratio_index]
     exact ratioArgument_upper last 15
   have he : data.exponential ≤ q.value := by
     change exp (-u) ≤ q.value
@@ -87,18 +88,18 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
       _ ≤ r*exp (-s)/(1+exp (-s)) :=
         numerator_log_linear_rectangle (le_refl r) (le_refl (exp (-s)))
       _ ≤ _ := coefficientOne_upper hr (exp_pos _).le hq
-  have hstate := inputs.checked_start data hvalid hR hr (exp_pos _).le he rfl (fun _ ha => ha)
+  have hstate := inputs.checked_start data hvalid hR hr (exp_pos _).le he rfl (fun hne ha => ⟨hne,ha⟩)
   have hfacts (ha : data.poissonAllowed) : 0 < u ∧ exp (-u/2) < 1 := by
-    have hf : (4:ℝ) ≤ first := by exact_mod_cast ha
+    have hf : (4:ℝ) ≤ first := by exact_mod_cast ha.2
     refine ⟨by dsimp only [u]; linarith,exp_lt_one_iff.mpr ?_⟩
     dsimp only [u]
     linarith
   have hfactor₀ : data.poissonAllowed → 0 ≤ data.tailFactor := by
     intro ha
     exact div_nonneg (by norm_num) (sub_nonneg.mpr (hfacts ha).2.le)
-  have hfactor (hne : state.poisson ≠ []) :
+  have hfactor (ha : data.poissonAllowed) :
       data.tailFactor ≤ fixedValue inputs.finalFactor := by
-    obtain ⟨_,hqHalf,hsmall,heq⟩ := h.2.2.2.2.2.2 hne
+    obtain ⟨_,hqHalf,hsmall,heq⟩ := h.2.2.2.2.2.2 ha.1
     have hQ : exp (-u/2) ≤ qHalf.value := by
       rw [show -u/2 = (first:ℝ)*(-(1/4)) by dsimp only [u]; ring]
       exact quarterPower_upper first hqHalf
@@ -120,7 +121,7 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
     by_cases hk' : j < k
     · have he₁ : -u = -(first:ℝ)/2 := by dsimp only [u]; ring
       have he₂ : -u/2 = -(first:ℝ)/4 := by dsimp only [u]; ring
-      simpa only [bound,if_pos hk',data,r,he₁,he₂] using hfrequency j hj hk' ha
+      simpa only [bound,if_pos hk',data,r,he₁,he₂] using hfrequency j hj hk' ha.2
     · rw [show bound j = 0 by simp [bound,hk']]
       apply add_nonneg (sum_nonneg (fun _ _ => ?_)) (mul_nonneg ?_ (hfactor₀ ha))
       all_goals
@@ -132,19 +133,10 @@ theorem actualHeightCoefficients {inputs : HeightInputs}
   intro j hj hjk
   suffices hupper : bound (j+1) ≤ fixedValue ((c₁::costs)[j]?.getD 0) by
     simpa only [bound,if_pos hjk] using hupper
-  by_cases hp : state.poisson = []
-  · -- A trace with an empty initial optional vector keeps it empty at every degree.
-    have start : state.Bounds { data with poissonAllowed := False } 2 := by
-      exact ⟨hstate.degree_ge,hstate.lattice,hstate.tail,hstate.poisson,Or.inl hp⟩
-    apply htrace.coefficients_upper (data := {data with poissonAllowed := False}) _ start hfirst j hj
-    intro degree st inv
-    exact inputs.advance_sound {data with poissonAllowed := False} bound hR htailC htail₀ htailR
-      (numeratorRadius_pos s).le hr (fun h' => h'.elim) (fun h' => h'.elim) hlattice
-      (fun _ _ h' => h'.elim) inv
-  · exact htrace.coefficients_upper
-      (fun degree st inv => inputs.advance_sound data bound hR htailC htail₀ htailR
-        (numeratorRadius_pos s).le hr hfactor₀ (fun _ => hfactor hp) hlattice hpoisson inv)
-      hstate hfirst j hj
+  exact htrace.coefficients_upper
+    (fun _ _ inv => inputs.advance_sound data bound hR htailC htail₀ htailR
+      (numeratorRadius_pos s).le hr hfactor₀ hfactor hlattice hpoisson inv)
+    hstate hfirst j hj
 
 #print axioms actualHeightCoefficients
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude
