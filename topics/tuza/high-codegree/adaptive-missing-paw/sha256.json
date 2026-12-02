@@ -1,0 +1,17 @@
+{
+  "README.md": "e847df8994c21b1ad7f8342d40080d69993e1785c69a12af46758a2f98277718",
+  "certificates/cores.json": "8f9b5d1cdbb635f5da65c71dc3758ebb24feb9c82bd34cdce67abef0c9cdbfd8",
+  "certificates/decisions.json": "79f7929cb1fa3f64b2e358c355d6bf8a1cdaa9c636254fe42a8397eb10263ba2",
+  "certificates/groups.json": "a9ed4f6cbb38ce9dd1f6da6d0b6310c9d9788fd8a60cbeb9f1f2c2536a512ac2",
+  "certificates/maximal-sites.txt": "7d48f31342942fbf82ed03efc91ebe7d4ff24abead825352c429a36b9d56403c",
+  "certificates/positive-hints.json": "3563db5446d85ad42e90e3451b0eae8e3b9cd1da12c50cb30e63fd9f888cb40b",
+  "results.json": "5f67d9cf482053679915cc258e20b8e146abb95264500372619bf53acc22ea4f",
+  "review/ambient-review.md": "904cebb3704a6642e7395e64173aa8c51efbfdd8edc1bfd5acc18247cfee6109",
+  "review/domination.cpp": "0bec880764f7b66eed6f88ed981acfc5eb112fe937d4cc86a335dd97bca5c3f2",
+  "review/geometry.py": "5afa0dddd0b11f22ff9f162c822b7cc28a62a31f1f2e205556ad50d33e283c4c",
+  "review/local.cpp": "dd543d9b6175c6ec7add48820a29f362f79189079795c598c0065bd05615ff23",
+  "review/site_domain.py": "94e02ab71baf5e2f1769fb4d14e32cc841dc19b79ce990b8298447b58644976e",
+  "review/tree.py": "0dbb412ac13dbe21f919bacf1cb73d7af6fa3866fa206d12687a96845f8b5f5a",
+  "verification.md": "3916db50514f0eb7406c8fc247ae62b90b035bb6190476ed16e9c8938e688bea",
+  "verify.py": "fa982072660f8aa831648175e1357a84eeeaa68460fb880133ebdb509bacd4be"
+}
