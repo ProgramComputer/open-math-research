@@ -25,7 +25,7 @@ def degree_mass(b, cutoff):
     return (Q(1, 4) + Q(1, cutoff)) / (2 * factorial((b - 1) // 4))
 
 
-def reify(row, cached=False):
+def reify(row, cached=False, split=False):
     lower, upper = Q(row["lower_aspect"]), Q(row["upper_aspect"])
     cutoff, cap = row["min_cutoff"], row["max_cutoff"] or 0
     min_angle = row["min_k_sin"]
@@ -56,8 +56,41 @@ def reify(row, cached=False):
             product.append((numerator + denominator - 1) // denominator)
         linear_rows.append(linear)
         exponential_rows.append(product)
+    head_costs = []
+    if split:
+        first = 1 - Q(1, cutoff)
+        marked = floor(5 * (upper - 2 + Q(1, cutoff)))
+        probability = Q(4, 7) if cutoff >= 100 else Q(59, 100) if cutoff >= 22 else Q(61, 100)
+
+        def regular(x):
+            return Q(1, 2 * factorial(floor(x))) if x >= 2 else 1 / x
+
+        for a, coeffs in zip(range(1, FIRST_OMITTED, 2), exponential_rows, strict=True):
+            @cache
+            def gap(length):
+                return tail / 2 + sum(radial(p, length) / abs(p - a) for p in POLES if p != a)
+
+            first_gap = gap(first)
+            atom = max(upper / load * first_gap * (first_gap / angle)**(h - 1) / factorial(h)
+                       for h in range(floor(lower), floor(upper) + 1))
+            v = [Q(0), Q(0), Q(0), Q(0), 2 * radial(a, Q(1)) * atom]
+            for b, q in enumerate(coeffs):
+                mass = Q(2 * q, SCALE)
+                residual = max(Q(1), lower - Q(b, 4))
+                prob = max(probability, 1 / residual)
+                power = radial(a, residual if b else upper)
+                if a == 1 and b:
+                    v[0] += mass * prob
+                if a > 1:
+                    v[1] += mass * a * power * prob
+                v[2] += mass * regular(residual) * power / angle
+                if b <= marked:
+                    forced = max(Q(1), lower - 1 - Q(b, 4))
+                    v[3] += (mass * radial(a, Q(1)) * regular(forced)
+                             * gap(forced - Q(1, cutoff)) / angle**2)
+            head_costs.append(v)
     cache_rows = []
-    if cached:
+    if cached or split:
         first = 1 - Q(1, cutoff)
         lengths = [first, Q(1), upper]
         for b in range(last + 1):
@@ -66,7 +99,7 @@ def reify(row, cached=False):
                             max(Q(1), lower - 1 - Q(b, 4)) - Q(1, cutoff)))
         cache_rows = [[int(SCALE * radial(p, length)) for p in range(1, FIRST_OMITTED+1, 2)]
                       for length in lengths]
-    return (lower, upper, cutoff, cap, min_angle, angle), linear_rows, exponential_rows, cache_rows
+    return (lower, upper, cutoff, cap, min_angle, angle), linear_rows, exponential_rows, cache_rows, head_costs
 
 
 def array(rows):
@@ -78,14 +111,21 @@ def array(rows):
     ) + "\n]"
 
 
-def emit(index, row, output, cached=False):
-    parameters, linear, exponent, kernel = reify(row, cached)
+def emit(index, row, output, cached=False, split=False):
+    parameters, linear, exponent, kernel, heads = reify(row, cached, split)
     costs = [row["costs_in_scale_units"][key] for key in COSTS]
     margin = row["margin_floor_millionths"]
     assert margin > 0
     namespace = f"OpenMathResearch.LongCycleExcedances.OccupationCertificate.Row{index:03d}"
     path = output / f"OccupationSlab{index:03d}.lean"
-    if cached:
+    if split:
+        source = "OccupationSplitArithmetic"
+        vectors = ",\n  ".join("⟨" + ", ".join(map(str, costs)) + "⟩" for costs in heads)
+        kernel_source = f"\ndef kernel : Array (Array ℕ) := {array(kernel)}\n\ndef heads : Array (Costs ℚ) := #[\n  {vectors}\n]\n"
+        builder = f"""  certificateOfSplitChecks slab kernel linear q heads caps {margin}
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    linear_table recurrence_table head_table (by decide +kernel) (by decide +kernel)"""
+    elif cached:
         source = "OccupationFastArithmetic"
         kernel_source = f"\ndef kernel : Array (Array ℕ) := {array(kernel)}\n"
         builder = f"""  certificateOfCachedChecks slab kernel linear q caps {margin}
@@ -97,10 +137,35 @@ def emit(index, row, output, cached=False):
         builder = f"""  certificateOfChecks slab linear q caps {margin}
     (by decide +kernel) (by decide +kernel) (by decide +kernel)
     (by decide +kernel) (by decide +kernel) (by decide +kernel)"""
+    checks = ""
+    if split:
+        centers = tuple(range(1, FIRST_OMITTED, 2))
+        checks += ("private theorem center_keys : centers = [" +
+                   ", ".join(map(str, centers)) + "] := by decide +kernel\n")
+        for tag, expression, generic in (
+            ("linear", "cachedLinearCheckAt slab kernel {a} linear[{i}]! = true",
+             "cachedLinearCheckAt slab kernel a linear[a/2]! = true"),
+            ("recurrence", "recurrenceCheck slab linear[{i}]! q[{i}]! = true",
+             "recurrenceCheck slab linear[a/2]! q[a/2]! = true"),
+            ("head", "sameCosts (cachedHeadCosts slab kernel {a} q[{i}]!) heads[{i}]!",
+             "sameCosts (cachedHeadCosts slab kernel a q[a/2]!) heads[a/2]!"),
+        ):
+            for i, a in enumerate(centers):
+                expr = expression.format(i=i, a=a)
+                checks += f"private theorem {tag}_{a:02d} : {expr} := by decide +kernel\n"
+            checks += f"""private theorem {tag}_table : ∀ a ∈ centers, {generic} := by
+  intro a ha
+  rw [center_keys] at ha
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at ha
+  rcases ha with {" | ".join("rfl" for _ in centers)}
+  all_goals first {" ".join(f"| exact {tag}_{a:02d}" for a in centers)}
+
+"""
+    operations = "\nset_option Elab.async false" if split else ""
     path.write_text(f"""import {source}
 
 set_option maxHeartbeats 0
-set_option maxRecDepth 60000
+set_option maxRecDepth 60000{operations}
 
 namespace {namespace}
 
@@ -112,7 +177,7 @@ def q : Array (Array ℕ) := {array(exponent)}
 {kernel_source}
 def caps : Costs ℕ := ⟨{", ".join(map(str, costs))}⟩
 
-def certificate : SlabCertificate slab :=
+{checks}def certificate : SlabCertificate slab :=
 {builder}
 
 #print axioms certificate
@@ -207,6 +272,9 @@ def main():
     parser.add_argument("--supplemental", type=Path, help="separately pinned cutoff-200 fixture")
     parser.add_argument("--cached", action="store_true",
                         help="emit the kernel-verified shared radial lookups")
+    parser.add_argument("--split", action="store_true",
+                        help="verify each distinguished pole separately")
+    parser.add_argument("--split-from", type=int, help="use separate heads from this row index")
     parser.add_argument("--dispatch", choices=("whole", "high", "both", "cutoff200"),
                         help="also emit the indexed slab dispatch modules")
     args = parser.parse_args()
@@ -224,7 +292,8 @@ def main():
     assert 0 <= args.start < args.stop <= len(rows)
     args.output.mkdir(parents=True, exist_ok=True)
     for i in range(args.start, args.stop):
-        emit(i, rows[i], args.output, args.cached)
+        split = args.split or (args.split_from is not None and args.split_from <= i)
+        emit(i, rows[i], args.output, args.cached, split)
     selectors = ("whole", "high") if args.dispatch == "both" else (args.dispatch,)
     if args.dispatch == "cutoff200" and not args.supplemental:
         parser.error("the cutoff-200 selector requires its supplementary fixture")

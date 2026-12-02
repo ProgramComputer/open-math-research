@@ -82,11 +82,16 @@ def main():
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--stop", type=int, default=19)
     parser.add_argument("--cached", action="store_true", help="use checked shared radial lookups")
+    parser.add_argument("--split", action="store_true", help="check each distinguished head separately")
+    parser.add_argument("--split-from", type=int, help="use separate heads from this row index")
     parser.add_argument("--dispatch", choices=("whole", "high", "both", "cutoff200"),
                         help="also check the indicated exact slab selector")
     parser.add_argument("--retain", type=Path, help="preserve sources and objects from successful replays")
     parser.add_argument("--objects", type=Path, help="reuse authenticated objects for dispatch")
     args = parser.parse_args()
+    split_mode = args.split or (args.split_from is not None and args.split_from < args.stop)
+    if split_mode:
+        args.cached = True
     if args.objects and not args.dispatch:
         parser.error("reuse is for composing a selector from checked slab modules")
     if args.retain:
@@ -121,6 +126,10 @@ def main():
         generator_args.extend(["--supplemental", str(supplement)])
     if args.cached:
         generator_args.append("--cached")
+    if args.split:
+        generator_args.append("--split")
+    if args.split_from is not None:
+        generator_args.extend(["--split-from", str(args.split_from)])
     if args.dispatch:
         generator_args.extend(["--dispatch", args.dispatch])
     run(project, sys.executable, "-B", str(HERE / "generate.py"), str(fixture_path), str(project),
@@ -136,6 +145,10 @@ def main():
         shutil.copyfile(HERE / "OccupationFastArithmetic.lean", project / "OccupationFastArithmetic.lean")
         checked_compile(project, "OccupationFastArithmetic", [f"{PREFIX}.{lemma}" for lemma in
                         ("cachedCosts_eq", "certificateOfCachedChecks")], common, objects)
+    if split_mode:
+        shutil.copyfile(HERE / "OccupationSplitArithmetic.lean", project / "OccupationSplitArithmetic.lean")
+        checked_compile(project, "OccupationSplitArithmetic", [f"{PREFIX}.certificateOfSplitChecks"],
+                        common, objects)
     for index in range(args.start, args.stop):
         module = f"OccupationSlab{index:03d}"
         if args.objects:
@@ -147,6 +160,8 @@ def main():
     bundle = ["OccupationCertificate"]
     if args.cached:
         bundle.append("OccupationFastArithmetic")
+    if split_mode:
+        bundle.append("OccupationSplitArithmetic")
     if args.dispatch:
         shutil.copyfile(HERE / "OccupationDispatch.lean", project / "OccupationDispatch.lean")
         checked_compile(project, "OccupationDispatch", [f"{PREFIX}.{lemma}_of_check" for lemma in
@@ -171,7 +186,7 @@ def main():
         print(f"PASS: composed selectors using slab rows {args.start} through {args.stop - 1}", flush=True)
     else:
         print(f"PASS: exact slab rows {args.start} through {args.stop - 1}, "
-              f"{args.stop - args.start + 1 + args.cached} arithmetic replays", flush=True)
+              f"{args.stop - args.start + 1 + args.cached + split_mode} arithmetic replays", flush=True)
 
 
 if __name__ == "__main__":
