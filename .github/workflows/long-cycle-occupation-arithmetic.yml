@@ -12,6 +12,8 @@ on:
       - review/long-cycle-occupancy-arithmetic-whole
       - review/long-cycle-occupancy-arithmetic-high-prefix
       - review/long-cycle-occupancy-arithmetic-high-tail
+      - 'review/long-cycle-occupancy-arithmetic-high-repair-*'
+      - review/long-cycle-occupancy-arithmetic-high-compose
       - review/long-cycle-occupancy-arithmetic-split-smoke
       - review/long-cycle-occupancy-arithmetic-full
       - review/long-cycle-occupancy-arithmetic-200
@@ -30,6 +32,7 @@ permissions:
 
 jobs:
   arithmetic:
+    if: github.ref_name != 'review/long-cycle-occupancy-arithmetic-high-compose'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -37,6 +40,7 @@ jobs:
       matrix:
         span: >-
           ${{ fromJSON(
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-repair-1' && '["129:130"]' ||
           github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical-higher' && '["187:188", "188:189", "189:190"]' ||
           github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical' && '["169:170", "170:171", "171:172", "172:173", "173:174", "174:175", "175:176", "176:177", "177:178", "178:179", "179:180", "180:181", "181:182", "182:183", "183:184", "184:185", "185:186", "186:187"]' ||
           github.ref_name == 'review/long-cycle-occupancy-arithmetic-adaptive' && '["155:156", "156:157", "157:158", "158:159", "159:160", "160:161", "161:162", "162:163", "163:164", "164:165", "165:166", "166:167", "167:168", "168:169"]' ||
@@ -119,9 +123,11 @@ jobs:
 
   selector:
     if: >-
-      inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full' ||
+      ${{ !cancelled() && (github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-compose' ||
+      (needs.arithmetic.result == 'success' && (inputs.high_angle ||
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-full' ||
       github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' ||
-      github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-tail'
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-tail'))) }}
     needs: arithmetic
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -135,11 +141,25 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
-          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects/current"
-          if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-tail ]]; then
+          download_objects() {
+            gh run download "$1" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects/$1"
+          }
+          if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-compose ]]; then
+            download_objects 46998598210
+            gh run list --repo "$GITHUB_REPOSITORY" --limit 100 --status success --json headBranch,workflowName,databaseId --jq '
+              .[] | select(.workflowName == "Long-cycle occupation arithmetic" and
+                (.headBranch | startswith("review/long-cycle-occupancy-arithmetic-high-repair-"))) | .databaseId' |
+              while read -r repair; do
+                download_objects "$repair"
+              done
+          else
+            download_objects "$GITHUB_RUN_ID"
+          fi
+          if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-tail ||
+                "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-compose ]]; then
             verified_prefix=46996260924
             gh run watch "$verified_prefix" --repo "$GITHUB_REPOSITORY" --exit-status --interval 20
-            gh run download "$verified_prefix" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects/prefix"
+            download_objects "$verified_prefix"
           fi
       - name: Install pinned Lean 4.33.1
         run: |
