@@ -143,8 +143,10 @@ def main():
     write_json(args.output/"scalar-lanes.json",scalar_lanes(slabs,pairs,args.scalar_lanes))
     (args.output/"FiniteOccupationRange.lean").write_text(aggregate(pairs))
     print(len(pairs),"pairs",len(slabs),"slabs",sum(e-1 for _,_,e,_,_ in pairs),"early windows",flush=True)
-    for entry in sorted(args.output.iterdir()):
-        print(entry.name,sha256(entry.read_bytes()).hexdigest(),flush=True)
+    for name in ("FiniteOccupationRange.lean", "lanes.json", "phase-entrances.json",
+                 "scalar-lanes.json", "slabs.json"):
+        entry = args.output/name
+        print(name,sha256(entry.read_bytes()).hexdigest(),flush=True)
 
 
 if __name__ == "__main__":
