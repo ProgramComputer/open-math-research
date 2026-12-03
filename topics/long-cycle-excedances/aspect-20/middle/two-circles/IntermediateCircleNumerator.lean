@@ -25,10 +25,10 @@ theorem intermediate_normalized_log_difference (k : ℕ) (g : ℕ → ℂ) (c : 
   exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) hz j)
     ((pow_le_pow_left₀ (norm_nonneg _) hp j).trans (by simp))
 
-/-- Transfer a log-numerator box and the physical distance to the signed
-poles to a pointwise bound for the actual logistic trace. -/
-theorem intermediate_logistic_trace_bound {s δ M : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
-    (G : ℂ → ℂ) (w p : ℂ) (hG : ‖G w-G p‖ ≤ M)
+/-- Transfer a bound on the real log-numerator difference and the
+distance to the signed poles to a bound for the actual logistic trace. -/
+theorem intermediate_logistic_trace_bound_of_re {s δ M : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (G : ℂ → ℂ) (w p : ℂ) (hG : (G w-G p).re ≤ M)
     (gap : ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) :
     ‖Complex.exp (G w)/(1+Complex.exp (w-s))‖ ≤
       (2/δ)*exp M*‖Complex.exp (G p)‖ := by
@@ -42,14 +42,24 @@ theorem intermediate_logistic_trace_bound {s δ M : ℝ} (hδ : 0 < δ) (hδ1 : 
   have hnum : ‖Complex.exp (G w)‖ ≤ exp M * ‖Complex.exp (G p)‖ := by
     rw [Complex.norm_exp,Complex.norm_exp,←Real.exp_add]
     apply Real.exp_le_exp.mpr
-    have h := (Complex.re_le_norm (G w-G p)).trans hG
-    rw [Complex.sub_re] at h
-    linarith
+    rw [Complex.sub_re] at hG
+    linarith only [hG]
   rw [norm_div]
   apply (div_le_div_of_nonneg_left (norm_nonneg _) (by positivity : 0<δ/2) den).trans
   apply (div_le_iff₀ (by positivity : 0<δ/2)).mpr
   exact hnum.trans_eq (by field_simp)
 
+/-- A norm bound on the log-numerator difference gives the same
+pointwise logistic trace estimate. -/
+theorem intermediate_logistic_trace_bound {s δ M : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (G : ℂ → ℂ) (w p : ℂ) (hG : ‖G w-G p‖ ≤ M)
+    (gap : ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) :
+    ‖Complex.exp (G w)/(1+Complex.exp (w-s))‖ ≤
+      (2/δ)*exp M*‖Complex.exp (G p)‖ :=
+  intermediate_logistic_trace_bound_of_re hδ hδ1 G w p
+    ((Complex.re_le_norm _).trans hG) gap
+
 #print axioms intermediate_normalized_log_difference
+#print axioms intermediate_logistic_trace_bound_of_re
 #print axioms intermediate_logistic_trace_bound
 end OpenMathResearch.LongCycleExcedances

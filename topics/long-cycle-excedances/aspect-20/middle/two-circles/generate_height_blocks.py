@@ -18,29 +18,31 @@ def state_literal(state, keep_poisson):
     return f"⟨{natural_list(lattice)}, {tail_power}, [{poisson}]⟩"
 
 
-def write_height_blocks(output, index, block_size, links, scalar_prefix="RationalAmplitude"):
-    first_height, last_height = HEIGHT_ENDPOINTS[index : index + 2]
+def write_height_blocks(output, index, block_size, links, scalar_prefix="RationalAmplitude",
+                        *, height=None, max_degree=DEGREE, trace_prefix="RationalAmplitude"):
+    first_height, last_height = height if height is not None else HEIGHT_ENDPOINTS[index : index + 2]
     trace = {}
     _, costs = heights(first_height, last_height, trace)
     radius, ratios, tail, tail_ratio, final_factor = trace["parameters"]
-    last_poisson = trace["last_poisson_degree"]
+    last_poisson = min(trace["last_poisson_degree"], max_degree)
     states = trace["states"]
-    module = f"RationalAmplitudeHeight{index:03}Trace"
+    module = f"{trace_prefix}Height{index:03}Trace"
+    namespace = f"Height{index:03}Trace" if trace_prefix == "RationalAmplitude" else module
     source = [
         "import RationalAmplitudeHeightStep",
         "",
         "set_option maxRecDepth 50000",
         "set_option maxHeartbeats 0",
-        f"namespace {NAMESPACE}.Height{index:03}Trace",
+        f"namespace {NAMESPACE}.{namespace}",
         "",
         f"def inputs : HeightInputs := ⟨{radius}, {natural_list(ratios)}, {tail}, {tail_ratio}, {final_factor}⟩",
     ]
     block_starts = []
     degree = 2
-    while degree <= DEGREE:
+    while degree <= max_degree:
         block_starts.append(degree)
         uses_poisson = degree <= last_poisson
-        end = min(degree + block_size, last_poisson + 1 if uses_poisson else DEGREE + 1)
+        end = min(degree + block_size, last_poisson + 1 if uses_poisson else max_degree + 1)
         source.extend([
             f"def state{degree} : HeightState := {state_literal(states[degree], uses_poisson)}",
             f"def costs{degree} : List Nat := {natural_list(costs[degree:end])}",
@@ -54,7 +56,7 @@ def write_height_blocks(output, index, block_size, links, scalar_prefix="Rationa
             f"state{degree} = (costs{degree}, {end_name}) := by decide +kernel"
         )
         degree = end
-    source.append(f"def state{DEGREE+1} : HeightState := {state_literal(states[DEGREE+1], False)}")
+    source.append(f"def state{max_degree+1} : HeightState := {state_literal(states[max_degree+1], False)}")
     q, q_half = trace["exponentials"]
     source.append(
         f"theorem initial : inputs.initialValid {first_height} {last_height} {costs[1]} "
@@ -77,11 +79,12 @@ def write_height_blocks(output, index, block_size, links, scalar_prefix="Rationa
     # Lean references are lexical. Place definitions before their checked transitions.
     definitions = [line for line in source if not line.startswith(("theorem ", "  exact "))]
     checks = [line for line in source if line.startswith(("theorem ", "  exact "))]
-    source = definitions + checks + [f"end {NAMESPACE}.Height{index:03}Trace"]
+    source = definitions + checks + [f"end {NAMESPACE}.{namespace}"]
     (output / f"{module}.lean").write_text("\n".join(source) + "\n")
 
     if links:
         write_height_link(output, index, costs[1], block_starts, first_height, last_height, scalar_prefix)
+    return costs[1], block_starts
 
 
 def write_height_link(output, index, coefficient_one, block_starts, first, last, scalar_prefix):
