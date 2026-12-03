@@ -23,6 +23,8 @@ python3 -B "$topic/audit.py" --below-three
 
 The [pinned workflow](../../../../.github/workflows/long-cycle-finite-occupation.yml) stages Lean 4.33.1 and the common mathlib revision. It checks the scalar arithmetic from revision `52d854b0d9f964d7cca5c749b9d0cba77366730c` and builds the original cutoff-37 statements. The full 7,668-pair Lean build remains pending.
 
+The [three literal cutoff-37 statements](https://github.com/ProgramComputer/open-math-research/actions/runs/47022229386) compiled and replayed at proof commit `72ede260b68d9f4f726acdaca410b98357938b0e`, on Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Each original pair and their quantified join depend only on `propext`, `Classical.choice`, and `Quot.sound`. The driver matched both previously replayed scalar source and object bytes. The final original theorem source has SHA-256 `5c77fd2e9a8d7df740e76ea4f9aa8d653dfaf6ed3636f9dc78409e564fd8a093`. The raw replay log has SHA-256 `f6483f0a7341be0ca64a71ec8a4b7ae30d7acb4f5bb7a16fb1fa04d1e653d1ec`. [Verification report](https://github.com/ProgramComputer/open-math-research/actions/runs/47022229386/artifacts/15680188622)
+
 ## Bounded production check for cutoffs at least thirteen
 
 The [campaign planner](plan-campaign.py) joins the two disjoint input rosters. It assigns 9,223 pairs and 57,516 early windows to eight cutoff lanes. The 57 scalar certificates are built once across four lanes. A cutoff lane regenerates its actual old and successor rows and consumes the verified scalar objects. The final stage regenerates every source, matches both source and object digests from the same run, and replays the two quantified original theorems.
@@ -33,7 +35,7 @@ python3 -B "$topic/plan-campaign.py" /tmp/finite-occupation-plan
 python3 -B "$topic/check-pilot.py" /tmp/finite-occupation-k37 --arithmetic-tree /tmp/pinned-occupation-arithmetic --fixture /tmp/finite-occupation-plan --whole
 ```
 
-The bounded cutoff-37 measure covers 176 original pairs in the two rosters. The complete candidate build is defined in the [campaign workflow](../../../../.github/workflows/long-cycle-finite-occupation-campaign.yml).
+The bounded cutoff-37 workload contains 176 original pairs and 1,021 early windows in the two rosters. Its 4,084 numerical endpoint signs compiled in 24.41 wall seconds and replayed in 13.96 seconds on the native toolchain. This measures the numerical module. [Hosted group](https://github.com/ProgramComputer/open-math-research/actions/runs/47023306380) The complete candidate build is defined in the [campaign workflow](../../../../.github/workflows/long-cycle-finite-occupation-campaign.yml).
 
 ## Coverage of the complete finite range
 
