@@ -40,7 +40,7 @@ theorem occupation_principal_loss {n k : ℕ} (hk : 2 ≤ k) (hn : k ≤ n)
   simp only [hre,lt_self_iff_false,if_false,zero_mul,add_zero,Nat.zero_lt_succ,if_true]
   linarith only [hsum]
 
-theorem occupation_principal_budget {n k K M G : ℕ} (hK : 13 ≤ K) (hKk : K ≤ k) (hn : k ≤ n)
+theorem occupation_principal_budget {n k K M G : ℕ} (hK : 9 ≤ K) (hKk : K ≤ k) (hn : k ≤ n)
     {x l θ : ℝ} (hl : l*(k:ℝ) ≤ n) (hX : (n:ℝ) ≤ x*k)
     (hM : ⌊5*(x-1+1/(K:ℝ))⌋₊ ≤ M) (S : Finset ℤ)
     (table : OccupationTable k n M G (cos θ) (sin θ) 0 (S.erase 0)) :

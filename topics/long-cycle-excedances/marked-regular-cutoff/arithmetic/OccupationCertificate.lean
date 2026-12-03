@@ -181,7 +181,7 @@ def costs (s : Slab) (q : Array (Array ℕ)) : Costs ℚ :=
   centers.foldl (fun acc a => acc.add (headCosts s a q[a/2]!)) (tailCosts s)
 
 def Slab.geometry (s : Slab) : Prop :=
-  2 < s.lower ∧ s.lower ≤ s.upper ∧ 13 ≤ s.minCutoff ∧
+  2 ≤ s.lower ∧ s.lower ≤ s.upper ∧ 9 ≤ s.minCutoff ∧
   0 < s.exponent ∧ 2*s.exponent+1 ≤ s.minCutoff ∧ s.angleValid ∧
   (6/5 : ℚ) ≤ s.load ∧
   (2*(s.exponent:ℚ)*s.upper ≤ ((firstOmitted:ℚ)^2+1)*s.load*s.firstLength) ∧

@@ -8,7 +8,7 @@ open Real Finset Polynomial CycleProbability
 
 /-- All degrees at an omitted center use the minimum-length radial kernel.
 This bound is multiplied by the exponentially bounded full positive product. -/
-theorem occupation_omitted_row {k n e : ℕ} (hk : 13 ≤ k) (he : 0 < e) (hek : 2*e ≤ k)
+theorem occupation_omitted_row {k n e : ℕ} (hk : 9 ≤ k) (he : 0 < e) (hek : 2*e ≤ k)
     {u x A θ E : ℝ} (hu : 0 ≤ u) (hx : 0 < x) (hS : 0 < sin θ) (hload : u ≤ (n:ℝ)*sin θ^2)
     (hX : (n:ℝ) ≤ x*k) (hA : 0 < A) (hAs : A ≤ (k:ℝ)*sin θ)
     (P : Finset ℤ) (a : ℤ)
@@ -31,7 +31,7 @@ theorem occupation_omitted_row {k n e : ℕ} (hk : 13 ≤ k) (he : 0 < e) (hek :
     by_cases h : k ≤ n-t
     · have hp := occupation_old_probability hd (by omega : 0 < k) h zero_lt_one
         (by simpa only [one_mul] using (Nat.cast_le.mpr h : (k:ℝ) ≤ ((n-t:ℕ):ℝ)))
-        (fun r hr => (original_upper61 hk hr).trans (by norm_num : (61/100:ℝ) ≤ 1))
+        (fun r hr => (occupation_upper61 hk hr).trans (by norm_num : (61/100:ℝ) ≤ 1))
       have hD := occupation_value_cap d hS a hp (hrad t (by omega))
       simpa only [div_one,max_self,one_mul] using hD
     · simp only [scaledPoleValueTerm,cutoffWeight,if_neg h,Complex.ofReal_zero,mul_zero,zero_mul,norm_zero]
