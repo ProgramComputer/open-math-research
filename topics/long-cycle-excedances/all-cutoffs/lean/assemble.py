@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import sys
 
-from pack_modules import pack
+from pack_modules import pack, source_archive
 from restore_modules import fetch, restore_bundle
 from restore_physical import restore
 
@@ -65,7 +65,8 @@ def main():
         if (objects / obj.name).exists():
             raise ValueError(f"Unexpected prior object {obj.name}")
         shutil.copyfile(obj, objects / obj.name)
-    pack(project, {"OriginalLongCycleExcedance"}, [output], project.parent / "original-all-cutoffs.tar.gz")
+    modules = pack(project, {"OriginalLongCycleExcedance"}, [output], project.parent / "original-all-cutoffs.tar.gz")
+    source_archive(project, output, modules, project.parent / "all-cutoff-sources.tar.gz")
 
 
 if __name__ == "__main__":

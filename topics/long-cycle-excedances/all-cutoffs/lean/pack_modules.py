@@ -1,6 +1,7 @@
 """Save the exact reachable Lean source and object pairs for a later import."""
 from hashlib import sha256
 from io import BytesIO
+import gzip
 from pathlib import Path
 import json
 import re
@@ -43,3 +44,22 @@ def pack(project, roots, generated, archive):
         header.size = len(data)
         output.addfile(header, BytesIO(data))
     print(f"Saved {len(modules)} reachable proof modules for {sorted(roots)}", flush=True)
+    return modules
+
+
+def source_archive(project, generated, modules, path):
+    """Write a reproducible source-only copy of the exact reachable proof."""
+    with path.open("wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as stream:
+        with tarfile.open(fileobj=stream, mode="w|") as output:
+            for name, hashes in sorted(modules.items()):
+                rel = Path(name.replace(".", "/") + ".lean")
+                source = project / rel
+                if not source.is_file():
+                    source = generated / rel
+                data = source.read_bytes()
+                if sha256(data).hexdigest() != hashes["source"]:
+                    raise ValueError(f"Source changed while packaging {name}")
+                info = tarfile.TarInfo(rel.as_posix())
+                info.size = len(data)
+                output.addfile(info, BytesIO(data))
+    print(f"Source archive {path.name} modules={len(modules)} sha256={sha256(path.read_bytes()).hexdigest()}", flush=True)

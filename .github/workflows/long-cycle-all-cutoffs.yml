@@ -56,3 +56,10 @@ jobs:
             ${{ runner.temp }}/all-cutoffs.log
             ${{ runner.temp }}/original-all-cutoffs.tar.gz
           retention-days: 30
+      - name: Retain the exact reachable Lean sources for independent rebuilding
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-cutoff-lean-sources
+          path: ${{ runner.temp }}/all-cutoff-sources.tar.gz
+          if-no-files-found: error
+          retention-days: 90
