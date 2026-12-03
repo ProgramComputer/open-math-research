@@ -80,9 +80,21 @@
       ],
       "id": 15672224987,
       "sha256": "56cadff478c3a793bd6d79904075557cb023bc75e84f39beed4e84e81f9d3cc9"
+    },
+    "lane0": {
+      "cutoffs": [
+        30,
+        40,
+        60,
+        70,
+        80,
+        90
+      ],
+      "id": 15676964134,
+      "sha256": "5b3954a76266b9762aebd4c03dc5e507a1b3ff8c539b74871be39265fd4fc95f"
     }
   },
   "active": [
-    "cutoff50"
+    "lane0"
   ]
 }
