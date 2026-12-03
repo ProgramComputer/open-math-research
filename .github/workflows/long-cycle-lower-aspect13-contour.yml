@@ -1,4 +1,4 @@
-name: Long-cycle lower aspect-thirteen contour components
+name: Long-cycle lower aspect-thirteen original interlacing
 on:
   workflow_dispatch:
   push:
@@ -31,11 +31,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
-      - name: Compile and replay the lower-size aspect-thirteen contour components
+      - name: Compile and replay the lower-size aspect-thirteen original interlacing
         run: |
           set -euo pipefail
           ulimit -Sn 65536
-          args=("$RUNNER_TEMP/lower-aspect13-contour")
+          args=("$RUNNER_TEMP/lower-aspect13-contour" --complete)
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
           fi

@@ -37,11 +37,12 @@ theorem numerator_log_split_principal (s : ℝ) {j : ℕ} (hj : 2 ≤ j) :
   have hplus : Summable (fun i : ℕ => f i) := h.comp_injective Int.ofNat_injective
   have hminus : Summable (fun i : ℕ => f (-((i:ℤ)+1))) := h.comp_injective (by
     intro x y hxy
-    exact_mod_cast (show (x:ℤ)=y by omega))
+    change -((x:ℤ)+1) = -((y:ℤ)+1) at hxy
+    omega)
   have hplus' := hplus.tsum_eq_zero_add
   have hminus' := hminus.tsum_eq_zero_add
   simp only [Int.natCast_zero,Nat.cast_add,Nat.cast_one,zero_add] at hplus' hminus'
-  have hm : (fun i : ℕ => f (-((i:ℤ)+1+1))) = fun i => f (-((i:ℤ)+2)) := by
+  have hm : (fun i : ℕ => f (-((i:ℤ)+1+1))) = fun i : ℕ => f (-((i:ℤ)+2)) := by
     funext i
     congr 2
     ring
@@ -84,7 +85,7 @@ theorem nonprincipal_log_series_bound (s : ℝ) {j : ℕ} (hj : 2 ≤ j) :
     have hρ : x ≤ normalizedOddRadius s 1 := normalizedOdd_anti s (by omega)
     have hd : (2*(i:ℝ)+3)*π ≤ ‖numeratorPole s ((i+1:ℕ):ℤ)‖ := by
       have h := normalizedOdd_den_lower s (i+1)
-      push_cast at h
+      push_cast at h ⊢
       convert h using 1
       ring
     have hbase : x ≤ numeratorRadius s/((2*(i:ℝ)+3)*π) :=
@@ -115,7 +116,7 @@ theorem nonprincipal_log_series_bound (s : ℝ) {j : ℕ} (hj : 2 ≤ j) :
     have h := (numerator_actual_pole_moment s hj).1.comp_injective
       (show Function.Injective (fun i : ℕ => ((i+1:ℕ):ℤ)) from by
         intro x y hxy
-        have he : x+1 = y+1 := by exact_mod_cast hxy
+        change ((x+1:ℕ):ℤ) = ((y+1:ℕ):ℤ) at hxy
         omega)
     exact h
   have hps : Summable (fun i : ℕ => ‖f ((i+1:ℕ):ℤ)‖) := by simpa only [hplus] using hvs
