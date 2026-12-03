@@ -1,0 +1,204 @@
+name: Long-cycle occupation arithmetic
+on:
+  workflow_dispatch:
+    inputs:
+      high_angle:
+        description: Check the 127 high-angle slabs
+        type: boolean
+        default: false
+  push:
+    branches:
+      - review/long-cycle-occupancy-arithmetic-priority
+      - review/long-cycle-occupancy-arithmetic-whole
+      - review/long-cycle-occupancy-arithmetic-high-prefix
+      - review/long-cycle-occupancy-arithmetic-high-tail
+      - 'review/long-cycle-occupancy-arithmetic-high-repair-*'
+      - review/long-cycle-occupancy-arithmetic-high-compose
+      - review/long-cycle-occupancy-arithmetic-split-smoke
+      - review/long-cycle-occupancy-arithmetic-full
+      - review/long-cycle-occupancy-arithmetic-200
+      - review/long-cycle-occupancy-arithmetic-adaptive
+      - review/long-cycle-occupancy-arithmetic-physical
+      - review/long-cycle-occupancy-arithmetic-physical-higher
+      - review/long-cycle-occupancy-arithmetic-physical-upper
+  pull_request:
+    branches: [research]
+    paths:
+      - '.github/workflows/long-cycle-occupation-arithmetic.yml'
+      - 'topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/**'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  arithmetic:
+    if: github.ref_name != 'review/long-cycle-occupancy-arithmetic-high-compose'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        span: >-
+          ${{ fromJSON(
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical-upper' && '["190:191", "191:192", "192:193"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-repair-1' && '["129:130"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-repair-2' && '["141:142", "145:146"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-repair-3' && '["137:138"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical-higher' && '["187:188", "188:189", "189:190"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical' && '["169:170", "170:171", "171:172", "172:173", "173:174", "174:175", "175:176", "176:177", "177:178", "178:179", "179:180", "180:181", "181:182", "182:183", "183:184", "184:185", "185:186", "186:187"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-adaptive' && '["155:156", "156:157", "157:158", "158:159", "159:160", "160:161", "161:162", "162:163", "163:164", "164:165", "165:166", "166:167", "167:168", "168:169"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-200' && '["146:155"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-priority' && '["13:16", "16:19"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' && '["0:5", "5:9", "9:12", "12:15", "15:17", "17:19"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-prefix' && '["19:24", "24:28", "28:33", "33:37", "37:42", "42:46", "46:50", "50:54", "54:58", "58:62", "62:66", "66:70", "70:74", "74:78"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-split-smoke' && '["78:79"]' ||
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-tail' && '["78:82", "82:86", "86:90", "90:94", "94:98", "98:102", "102:106", "106:110", "110:114", "114:118", "118:122", "122:126", "126:130", "130:134", "134:138", "138:142", "142:146"]' ||
+          (inputs.high_angle || github.ref_name == 'review/long-cycle-occupancy-arithmetic-full') && '["19:24", "24:28", "28:33", "33:37", "37:42", "42:46", "46:50", "50:54", "54:58", "58:62", "62:66", "66:70", "70:74", "74:78", "78:82", "82:86", "86:90", "90:94", "94:98", "98:102", "102:106", "106:110", "110:114", "114:118", "118:122", "122:126", "126:130", "130:134", "134:138", "138:142", "142:146"]' ||
+          '["0:5"]') }}
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Fetch the reviewed occupancy rows
+        env:
+          SPAN: ${{ matrix.span }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
+          if [[ "$SPAN" == 146:155 ]]; then
+            git fetch --no-tags --depth=1 origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
+          fi
+          if (( ${SPAN%:*} >= 190 )); then
+            git fetch --no-tags --depth=1 origin f872cd05881c2b9219aa872f27a674c74683aa0b
+          elif (( ${SPAN%:*} >= 187 )); then
+            git fetch --no-tags --depth=1 origin 38b84fcf2d5d4e5eab06fe2ceb3ddc98fbbbc9f7
+          elif (( ${SPAN%:*} >= 169 )); then
+            git fetch --no-tags --depth=1 origin 7f6cf17a76bb372823b97217b023896cfed1f12d
+          elif (( ${SPAN%:*} >= 155 )); then
+            git fetch --no-tags --depth=1 origin 589dd310dce74697d7c21e52963a53de6cbd9d9f
+          fi
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if [[ "$RUNNER_ENVIRONMENT" = github-hosted ]] && (( $(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}') < 45*1024*1024 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          fi
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile and replay exact occupation slabs
+        env:
+          SPAN: ${{ matrix.span }}
+          WHOLE: ${{ github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
+          extra=()
+          if [[ "$WHOLE" == true ]] || (( ${SPAN%:*} >= 13 )); then
+            extra+=(--cached --retain "$RUNNER_TEMP/occupation-objects")
+          fi
+          if (( ${SPAN%:*} >= 78 )); then
+            extra+=(--split-from 78)
+          fi
+          if [[ "$SPAN" == 146:155 ]]; then
+            extra+=(--dispatch cutoff200)
+          fi
+          python3 -Bu "$driver" "$RUNNER_TEMP/occupation-proof" --start "${SPAN%:*}" --stop "${SPAN#*:}" "${extra[@]}" 2>&1 | tee "$RUNNER_TEMP/occupation-check.log"
+      - name: Preserve axiom and replay report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: occupation-arithmetic-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/occupation-check.log
+          overwrite: true
+          retention-days: 30
+      - name: Preserve already replayed slab objects
+        if: always() && (github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' || (matrix.span != '0:5' && matrix.span != '5:12' && matrix.span != '12:19'))
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: occupation-objects-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/occupation-objects
+          overwrite: true
+          if-no-files-found: ignore
+          retention-days: 30
+
+  selector:
+    if: >-
+      ${{ !cancelled() && (github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-compose' ||
+      (needs.arithmetic.result == 'success' && (inputs.high_angle ||
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-full' ||
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' ||
+      github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-tail'))) }}
+    needs: arithmetic
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Obtain checked slab objects and input fixture
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin b78513fc3ea36310093c02ada56cc88964b15303
+          download_objects() {
+            gh run download "$1" --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/verified-slab-objects/$1"
+          }
+          if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-compose ]]; then
+            download_objects 46998598210
+            for repair in 47009683195 47010387604 47011218942; do
+              download_objects "$repair"
+            done
+          else
+            download_objects "$GITHUB_RUN_ID"
+          fi
+          if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-tail ||
+                "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-compose ]]; then
+            verified_prefix=46996260924
+            gh run watch "$verified_prefix" --repo "$GITHUB_REPOSITORY" --exit-status --interval 20
+            download_objects "$verified_prefix"
+          fi
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          if [[ "$RUNNER_ENVIRONMENT" = github-hosted ]] && (( $(df -Pk "$RUNNER_TEMP" | awk 'NR==2 {print $4}') < 45*1024*1024 )); then
+            sudo rm -rf -- /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          fi
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compose the closed selector and replay
+        env:
+          WHOLE: ${{ github.ref_name == 'review/long-cycle-occupancy-arithmetic-whole' }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          driver=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/check.py
+          mode=(--start 19 --stop 146 --dispatch high --split-from 78)
+          if [[ "$WHOLE" == true ]]; then
+            mode=(--start 0 --stop 19 --dispatch whole)
+          fi
+          python3 -Bu "$driver" "$RUNNER_TEMP/occupation-selector" --cached "${mode[@]}" --objects "$RUNNER_TEMP/verified-slab-objects" --retain "$RUNNER_TEMP/occupation-bundle" 2>&1 | tee "$RUNNER_TEMP/occupation-selector.log"
+      - name: Preserve selector audit
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: occupation-selector-audit
+          path: ${{ runner.temp }}/occupation-selector.log
+          retention-days: 30
+      - name: Preserve the checked selector and its supplying slab objects
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: occupation-selector-bundle
+          path: ${{ runner.temp }}/occupation-bundle
+          if-no-files-found: error
+          retention-days: 30
