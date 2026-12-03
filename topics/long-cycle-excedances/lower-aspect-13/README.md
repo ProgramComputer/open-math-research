@@ -4,7 +4,9 @@ This development targets the original permutation rows at sizes $n,n+1$
 with the same cutoff $k$, for $251\le n\lt1000$ and $13k\le n\lt20k$.
 The old quotient would have degree $n-2$ and the complete nonzero root
 lists would strictly interlace. There are 12,615 pairs in the slab.
-Nine cutoff-thirteen pairs already have an end-to-end Lean check.
+Nine cutoff-thirteen pairs already have an end-to-end Lean check. An independent agent
+review checked the exact permutation rows, cutoff convention and quotient
+degree. [Scope review](https://github.com/ProgramComputer/open-math-research/pull/421#issuecomment-7364175020)
 
 The candidate original-row endpoint is being checked in Lean. The real
 part of the contour logarithm couples the checked coefficient bounds

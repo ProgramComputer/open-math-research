@@ -25,6 +25,7 @@ class Leaf:
 
 @dataclass(frozen=True)
 class Split:
+    box: tuple[int, int, int, int]
     mode: str
     cut: int
     lower: "Leaf | Split"
@@ -83,11 +84,11 @@ def certify(box, leaves):
     a, b, lo, hi = box
     if a < b and (b-a >= 2*(hi-lo) or hi-lo <= 1):
         m = (a+b)//2
-        return Split("cutoff", m, certify((a, m, lo, hi), leaves),
+        return Split(box, "cutoff", m, certify((a, m, lo, hi), leaves),
                      certify((m+1, b, lo, hi), leaves))
     if hi-lo > 1:
         m = (lo+hi)//2
-        return Split("height", m, certify((a, b, lo, m), leaves),
+        return Split(box, "height", m, certify((a, b, lo, m), leaves),
                      certify((a, b, m, hi), leaves))
     raise ValueError(f"Insufficient amplitude on {box}: {candidate.log_bound}")
 
@@ -141,9 +142,11 @@ def emit_join(output, tree, leaves, modules):
 
     def proof(node, indent=4):
         if isinstance(node, Leaf):
-            return f"(LowerBoxes.budget{indices[node.box]:03} frequency)"
+            return f"(@LowerBoxes.budget{indices[node.box]:03} frequency)"
+        a, b, lo, hi = node.box
+        arguments = f"(a:={a}) (b:={b}) (lo:={lo}) (hi:={hi}) (m:={node.cut})"
         gap = " " * indent
-        return (f"(lower_box_split_{node.mode} (m:={node.cut})\n{gap}{proof(node.lower, indent+2)}"
+        return (f"(@lower_box_split_{node.mode} {arguments}\n{gap}{proof(node.lower, indent+2)}"
                 f"\n{gap}{proof(node.upper, indent+2)})")
 
     source = [*(f"import {module}" for module in modules), "",
