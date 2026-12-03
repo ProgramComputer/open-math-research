@@ -47,7 +47,7 @@ theorem sound_split_cutoff {b : ProjectionBox} {aspect m : ℕ}
   obtain ⟨hfirst,hlast,hkLo,hkHi,hsLo,hsHi⟩ := hb
   by_cases hm : k ≤ m
   · exact left hlo hhi hp hθ hf hload ⟨hfirst,hlast,hkLo,hm,hsLo,hsHi⟩
-  · exact right hlo hhi hp hθ hf hload ⟨hfirst,hlast,by omega,hkHi,hsLo,hsHi⟩
+  · exact right hlo hhi hp hθ hf hload ⟨hfirst,hlast,show m+1 ≤ k by omega,hkHi,hsLo,hsHi⟩
 
 theorem sound_split_height {b : ProjectionBox} {aspect m : ℕ}
     (left : {b with s2Hi := m}.Sound aspect)
@@ -65,7 +65,7 @@ theorem sound_split_size {b : ProjectionBox} {aspect m : ℕ}
   obtain ⟨hfirst,hlast,hkLo,hkHi,hsLo,hsHi⟩ := hb
   by_cases hm : n ≤ m
   · exact left hlo hhi hp hθ hf hload ⟨hfirst,hm,hkLo,hkHi,hsLo,hsHi⟩
-  · exact right hlo hhi hp hθ hf hload ⟨by omega,hlast,hkLo,hkHi,hsLo,hsHi⟩
+  · exact right hlo hhi hp hθ hf hload ⟨show m+1 ≤ n by omega,hlast,hkLo,hkHi,hsLo,hsHi⟩
 
 theorem sound_empty_size {b : ProjectionBox} {aspect : ℕ} (h : b.last < b.first) :
     b.Sound aspect := by
