@@ -108,21 +108,32 @@ The existing rounded recurrence bounds $P$ and $P-1-L$. Coefficientwise
 multiplication then carries both bounds through the two retained factors.
 [Lean product bounds](../../lean/sine-comparison/OccupationSeparatedFactors.lean)
 
+`centered_principal_phase_bounds` proves the cubic phase enclosure for
+both signs of the companion pole. `centered_principal_phase_reflected`
+gives the exact linear phase at the pole of index $-1$.
+`centered_principal_signed_sine_interval_le` converts a bound on each
+intersecting sine period into the signed cap used by the singleton
+coefficient. The normalized sine argument gains one unit of pi at the
+regular degrees.
+[Lean phase and interval bounds](../../lean/paired-profile/OccupationSignedPhase.lean)
+
 Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474` compiled and replayed the
 primitive source at SHA-256
 `8689448f197c5dd8ec9ca18e1276a1ce8b6985fb6e77f698615a0e9c3d7b846d`
 the product source at SHA-256
 `e99836e4b8316c68d776571d5910cbe04b43f43bf7ca1e55129be37b25c94008`,
-and the separated-product source at SHA-256
-`379d045f8830f5672d6bf3f40f4208a867312b2ff3d2abc02fe195bbbafd340d`.
-The five declarations use `propext`, `Classical.choice` and `Quot.sound`.
-After staging the pinned paired-profile imports, copy the three proof
-files to the Lake project directory and run the checks.
+the separated-product source at SHA-256
+`379d045f8830f5672d6bf3f40f4208a867312b2ff3d2abc02fe195bbbafd340d`
+and the phase source at SHA-256
+`8d4780731ecfb9b487e0c0075e4a368f1b0a62c016b4e90f02797929cad161f9`.
+The audited declarations use `propext`, `Classical.choice` and `Quot.sound`.
+After staging the pinned paired-profile imports, copy the four proof
+files to the Lake project directory and run the module checks.
 [Pinned paired-profile build](../../lean/paired-profile/check.py)
 
 ~~~sh
-for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors
+for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors OccupationSignedPhase
 do
   lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean"
   lake env leanchecker --verbose "$module"
