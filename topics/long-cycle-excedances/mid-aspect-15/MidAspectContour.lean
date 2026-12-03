@@ -66,7 +66,7 @@ theorem original_mid_aspect_minor_label {n k i : ℕ} {s r W : ℝ}
 
 /-- A uniform height cut follows from the middle phase and a rational
 upper enclosure for the exact principal radius. -/
-theorem original_contour_height_le {n : ℕ} {s hi N : ℝ} (hs : 0 ≤ s)
+theorem original_contour_height_le {n : ℕ} {s hi N : ℝ}
     (hphase : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2) (hN : (n:ℝ) ≤ N) (hN₁ : 1 ≤ N)
     (hhi : 0 ≤ hi) (hcap : (N-1)*(22/7)^2 ≤ hi^2) : s ≤ hi := by
   have hrsq : (numeratorRadius s)^2 = s^2+π^2 := sq_sqrt (by positivity)

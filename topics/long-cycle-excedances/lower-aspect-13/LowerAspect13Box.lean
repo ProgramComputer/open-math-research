@@ -190,7 +190,7 @@ theorem lower_aspect13_leaf {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
     (htrace : HeightTrace inputs 2 state costs)
     (hweights : factorsValid box.firstCutoff factors = true)
     (hcheck : lowerBoxChecks box c₁ (c₁::costs) factors = true)
-    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k) (hK : k ≤ 76)
+    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k) (_hK : k ≤ 76)
     (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
     (hn : 251 ≤ n) (ha : 13*k ≤ n) (hs : 0 ≤ s)
     (hlo : (box.firstHeight:ℝ)/2 ≤ s) (hhi : s ≤ (box.lastHeight:ℝ)/2)
