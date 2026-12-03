@@ -1,17 +1,6 @@
 {
   "groups": [
-    "physical0",
-    "physical1",
-    "physical2",
-    "physical3",
-    "physical4",
-    "short0",
-    "short1",
-    "short2",
-    "short3",
-    "short4",
-    "outer",
-    "projection"
+    "residual"
   ],
   "previous": [
     {
@@ -105,19 +94,6 @@
       ]
     },
     {
-      "id": 15760533158,
-      "sha256": "530e7a3dcb6ff6064ff116f4fef3742070fbfd0b3fb7916b25660b39c6b56526",
-      "group": "early",
-      "run": 47176249175,
-      "use": [
-        "short0",
-        "short1",
-        "short2",
-        "short3",
-        "short4"
-      ]
-    },
-    {
       "id": 15760214472,
       "sha256": "e863832553d7a34cc5f1dee3e2bbebfff3c53451c8e79a4254c69cb3d3896283",
       "group": "sign0",
@@ -132,7 +108,7 @@
       "group": "sign0",
       "run": 47177303958,
       "use": [
-        "physical0"
+        "*"
       ]
     },
     {
@@ -141,7 +117,7 @@
       "group": "sign1",
       "run": 47177303958,
       "use": [
-        "physical1"
+        "*"
       ]
     },
     {
@@ -150,7 +126,7 @@
       "group": "sign3",
       "run": 47177303958,
       "use": [
-        "physical3"
+        "*"
       ]
     },
     {
@@ -159,7 +135,7 @@
       "group": "sign4",
       "run": 47177303958,
       "use": [
-        "physical4"
+        "*"
       ]
     },
     {
@@ -168,7 +144,7 @@
       "group": "sign2",
       "run": 47177303958,
       "use": [
-        "physical2"
+        "*"
       ]
     },
     {
@@ -226,24 +202,6 @@
       ]
     },
     {
-      "id": 15767315394,
-      "sha256": "a867ef63b807e3da917067ed71c37004dccf5f1ed447b93c70c0ce9c5afe9a4a",
-      "group": "projectionData",
-      "run": 47184220578,
-      "use": [
-        "projection"
-      ]
-    },
-    {
-      "id": 15767070476,
-      "sha256": "55d7a215e91d7c3905b1b62c0faa955a0601408471862eddc68306f433e84861",
-      "group": "outerData",
-      "run": 47184220578,
-      "use": [
-        "outer"
-      ]
-    },
-    {
       "id": 15767020044,
       "sha256": "51765664a4d0dfbe56a346ac417491bb37e5f4cfae39dbdd84aa6733bdadf5f2",
       "group": "analytic",
@@ -280,15 +238,6 @@
       ]
     },
     {
-      "id": 15767910593,
-      "sha256": "f5f13dce554928cb4eeb0065d0e25200f961d9057d38be125cb8677bed2a532c",
-      "group": "outer",
-      "run": 47188403245,
-      "use": [
-        "outer"
-      ]
-    },
-    {
       "id": 15766826566,
       "sha256": "66c3a5bbacd3a0c55eb2258d20f6d90e6933930b34ff86866f016c775064fbbc",
       "group": "analytic",
@@ -298,28 +247,55 @@
       ]
     },
     {
-      "id": 15766157495,
-      "sha256": "8fc9a5af6fd267e1e5fef74eddc3aea2cd62e6ca055644fedd1f7c675de93649",
-      "group": "projection",
-      "run": 47188403245,
-      "use": [
-        "projection"
-      ]
-    },
-    {
-      "id": 15770550662,
-      "sha256": "2d37ac1347a983006162c29c008503a8dca12c6d5cf1427fba2eaf0ec7e16456",
+      "id": 15770976254,
+      "sha256": "a2dd792d2bc2e5a92a8c9fb28a59e14f86ba37b67fc7afc0fa586d777d16d7d9",
       "group": "analytic",
-      "run": 47189306295,
+      "run": 47194449111,
       "use": [
         "*"
       ]
     },
     {
-      "id": 15770976254,
-      "sha256": "a2dd792d2bc2e5a92a8c9fb28a59e14f86ba37b67fc7afc0fa586d777d16d7d9",
-      "group": "analytic",
-      "run": 47194449111,
+      "id": 15771645168,
+      "sha256": "65ddbda81a16397c786bf2e5d2341056fb29c8f947e19cf8c1dca1ffb33248be",
+      "group": "physical4",
+      "run": 47195919822,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15770147822,
+      "sha256": "5fa97a9c5828c3773f75873b6e8b5bbbbf4800809218c39588481e45ff094dbf",
+      "group": "physical2",
+      "run": 47195919822,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15770142866,
+      "sha256": "df2a5e63951448b7b75c141f0a069920b6b6f8193fbc4ab356fda0bb7bde017d",
+      "group": "physical1",
+      "run": 47195919822,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15769673485,
+      "sha256": "8c107540e6e7f6665214ed13c1fe7418a7b6987b0447d39dabbac85b69641972",
+      "group": "physical3",
+      "run": 47195919822,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15769623177,
+      "sha256": "57ce111fe435c7f4ab236c3e2028c4963fea67f29beb19e5d466d07de06fb939",
+      "group": "physical0",
+      "run": 47195919822,
       "use": [
         "*"
       ]

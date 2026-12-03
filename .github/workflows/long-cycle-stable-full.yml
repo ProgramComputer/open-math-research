@@ -57,6 +57,21 @@ jobs:
         run: |
           lake exe cache get
           df -h .
+      - name: Reserve replay space on the ephemeral hosted runner
+        if: matrix.group == 'final' || matrix.group == 'residual'
+        run: |
+          set -euo pipefail
+          free -h
+          df -h .
+          if (( $(df --output=avail -k . | tail -1) > 55000000 )); then
+            swap="$RUNNER_TEMP/lean.swap"
+            if sudo fallocate -l 24G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap"; then
+              free -h
+            else
+              sudo rm -f "$swap"
+              echo "Additional swap unavailable on this worker"
+            fi
+          fi
       - name: Restore compatible stable proofs
         env:
           GH_TOKEN: ${{ github.token }}
@@ -75,6 +90,16 @@ jobs:
             ${{ runner.temp }}/out/*.tar
             ${{ runner.temp }}/build.log
           retention-days: 30
+      - name: Measure the physical residual export before the full replay
+        if: success() && matrix.group == 'residual'
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          cd stable
+          export LEAN_PATH="$PWD/.lake/build/lib/lean"
+          /usr/bin/time -v lake env leanexport OriginalPhysicalResidual -- RepositoryQuotientAudit.original_physical_residual > "$RUNNER_TEMP/residual.ndjson"
+          wc -cl "$RUNNER_TEMP/residual.ndjson"
+          sha256sum "$RUNNER_TEMP/residual.ndjson"
       - name: Check the statement and replay all three roots
         if: success() && matrix.group == 'final'
         run: |

@@ -97,6 +97,7 @@ def selections(d):
             r'(?:MidAspect|CompanionAspect|Projection|LowerAspect)\d+(?:Fourier)?Height\d+Trace|Projection\d+FourierArithmetic\d+|Aspect18Height\d+Link|RationalAmplitudeHeight\d+',n)])
     add('rounding',['LiteralLinearTable'])
     add('locate',['OriginalSmallOccupationPhaseTail','CertifiedPhysicalRows','PhysicalLedgerCutoff20RootLists','FiniteOccupationCutoff9'])
+    add('residual',['OriginalPhysicalResidual'])
     groups['join']=set(d)
     return groups
 
