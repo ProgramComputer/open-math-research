@@ -26,7 +26,7 @@ jobs:
     needs: selection
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 5
       matrix:
         batch: ${{ fromJSON(needs.selection.outputs.batches) }}
     runs-on: ubuntu-24.04
@@ -90,11 +90,7 @@ jobs:
           path: |
             ${{ runner.temp }}/original-root-lists.log
             ${{ runner.temp }}/marked-regular-cutoff.log
-            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*Located*.lean
-            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*RootLists.lean
-            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*Slabs.lean
-            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*Located*.olean
-            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*RootLists.olean
-            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*Slabs.olean
+            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*.lean
+            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*.olean
           include-hidden-files: true
           retention-days: 30
