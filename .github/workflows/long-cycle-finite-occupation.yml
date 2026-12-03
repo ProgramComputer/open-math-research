@@ -2,7 +2,7 @@ name: Original finite long-cycle occupation windows
 on:
   workflow_dispatch:
   push:
-    branches: [review/long-cycle-small-occupation-pilot]
+    branches: [review/long-cycle-small-occupation-pilot, review/long-cycle-finite-occupation-throughput]
     paths:
       - '.github/workflows/long-cycle-finite-occupation.yml'
       - 'topics/long-cycle-excedances/lean/finite-occupation/**'
@@ -45,7 +45,7 @@ jobs:
           src=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic
           git fetch --no-tags --depth=1 origin "$pin"
           git archive "$pin" "$src" | tar -x -C "$RUNNER_TEMP"
-      - name: Rebuild the literal original interlacing at three sizes
+      - name: Rebuild the literal original cutoff-37 interlacing
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -56,6 +56,10 @@ jobs:
           fi
           if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
             args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
+          fi
+          if [[ "$GITHUB_REF_NAME" = review/long-cycle-finite-occupation-throughput ]]; then
+            python3 -Bu "$src/lean/finite-occupation/plan-campaign.py" "$RUNNER_TEMP/finite-plan"
+            args+=(--fixture "$RUNNER_TEMP/finite-plan" --whole)
           fi
           "$RUNNER_TEMP/finite-occupation-python/bin/python" -Bu "$src/lean/finite-occupation/check-pilot.py" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-occupation-pilot.log"
       - name: Package verified scalar sources and objects
@@ -80,7 +84,7 @@ jobs:
           name: finite-occupation-pilot
           path: |
             ${{ runner.temp }}/finite-occupation-pilot.log
-            ${{ runner.temp }}/finite-occupation-proof/pilot-windows.json
+            ${{ runner.temp }}/finite-occupation-proof/windows-k37.json
             ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationDataK37.lean
             ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationCutoff37.lean
             ${{ runner.temp }}/finite-occupation-scalars
