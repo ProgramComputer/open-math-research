@@ -1,7 +1,6 @@
 {
   "groups": [
-    "rounding",
-    "analytic"
+    "rounding"
   ],
   "previous": [
     {
