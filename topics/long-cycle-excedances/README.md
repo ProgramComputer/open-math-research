@@ -24,6 +24,8 @@ For every $`n\ge1{,}000`$ and $`4\le n/k\le20`$, the nonzero roots of the consec
 
 Lean 4.33.1 proves strict interlacing of the reduced original rows and weak interlacing of the unreduced rows for $n\ge10{,}000$, $k\ge2$ and $2k\le n\le4k$. [Theorem and verification](lean/small-aspect-interlacing/README.md)
 
+Lean 4.33.1 also checks the same original conclusions at $1000\le n\le3000$, $15k\le n\lt18k$ and at $3001\le n\le3995$, $16k\le n\lt18k$. The two ranges contain 44,477 and 24,175 pairs, respectively. [Intermediate aspect theorems and verification](mid-aspect-15/README.md)
+
 For every $n\ge10{,}000$ and $3\le k\le n$, the nonzero roots of consecutive fixed-threshold excedance rows are simple, negative and strictly interlace. For $n/k<4$ use the three-cycle theorem. Keeping the principal residues handles $4\le n/k\le48$, and two integrations of the common contour handle $n/k\ge44$. The ranges overlap. Formal verification is 🟨 Partial · Lean 4. [Principal residues and independent replay](paired-residues/README.md) · [Fourier comparison and independent replay](fourier-circle/README.md) · [Lean supporting identities for the paired-residue profile](lean/paired-profile/README.md)
 
 For every $3\le k\le n\le250$, the nonzero roots of consecutive fixed-threshold excedance rows are simple, negative and strictly interlace. An exact certificate covers the remaining 7,021 pairs with $4\le k\le\lfloor n/4\rfloor$. Lean 4.33.1 proves the 219 pairs with $k=8$ and $32\le n\le250$ from the original permutation enumerators. [Finite prefix, replay and independent review](finite-prefix/README.md) · [Cutoff-eight Lean verification](lean/finite-halfaxis-block/README.md)

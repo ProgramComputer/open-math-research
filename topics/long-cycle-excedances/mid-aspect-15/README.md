@@ -9,7 +9,7 @@ Let $E_{n,k}(t)$ be the original excedance enumerator on permutations of size $n
 
 The stated counts include every pair in each range. The first range contains 39,143 pairs of old sizes 1,400 through 3,000. The argument addresses the fixed-cutoff consecutive interlacing conjecture under “Permutations with long cycles” in Per Alexandersson’s SymCat. [Original statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) · [Issue #4](https://github.com/ProgramComputer/open-math-research/issues/4)
 
-**Formal verification status.** The [two original Lean theorems](OriginalMidAspectInterlacing.lean) have been submitted for pinned compilation and replay.
+**Formal verification.** 🟩 Full · Lean 4.33.1. [Original theorems](OriginalMidAspectInterlacing.lean) · [Pinned build and replay](verification.md)
 
 ## Proof
 
@@ -19,7 +19,7 @@ The generated amplitude rectangles cover the continuous heights through 173 and 
 
 ## Reproduction
 
-With the repository's [common-pinned Lean toolchain](../lean/common-pin/README.md) on `PATH`, run:
+Run the following commands with the repository’s pinned Lean toolchain on `PATH`. [Toolchain instructions](../lean/common-pin/README.md)
 
 ```sh
 python3 -B topics/long-cycle-excedances/mid-aspect-15/generate_ledger.py
