@@ -50,8 +50,10 @@ end {stem}DataK{k}
     return '\n'.join(bodies)
 
 
-def group_proof(k, first, last, stem="FiniteTwoCycle"):
-    return f'''import FiniteTwoCycleCertificate
+def group_proof(k, first, last, stem="FiniteTwoCycle",
+                certificate_module="FiniteTwoCycleCertificate",
+                certificate_theorem="original_two_cycle_interlacing_of_checked_windows"):
+    return f'''import {certificate_module}
 import FiniteTwoCyclePrefixRows
 import {stem}DataK{k}
 
@@ -97,7 +99,7 @@ theorem original_pairs {{n : ℕ}} (hn : {first}≤n) (hN : n≤{last}) :
   have test := windows_checked ⟨n-{first},by omega⟩
   have he : {first}+(n-{first})=n := by omega
   simp only [he] at test
-  exact original_two_cycle_interlacing_of_checked_windows (n:=n) (k:={k})
+  exact {certificate_theorem} (n:=n) (k:={k})
     (by omega) (by omega) (by decide) (by omega) (by omega) (row n) (row (n+1))
     (known_original_prefix (n:=n) (by omega) (row_width (n:=n) (by omega) (by omega)))
     (known_original_prefix (n:=n+1) (by omega) (row_width (n:=n+1) (by omega) (by omega)))
