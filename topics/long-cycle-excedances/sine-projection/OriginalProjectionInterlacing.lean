@@ -39,7 +39,8 @@ theorem original_projection_interlacing_of_box {n k aspect : ℕ} {b : Projectio
   have hN₁ : (1:ℝ) ≤ b.last := by exact_mod_cast (show 1 ≤ b.last by omega)
   have hπ : π ≤ (22/7:ℝ) := by linarith only [pi_lt_d6]
   have hπsq := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ pi_pos.le hπ 2) (sub_nonneg.mpr hN₁)
-  have hh : ((b.last:ℝ)-1)*(22/7)^2 ≤ ((b.s2Hi:ℝ)/2)^2 := by exact_mod_cast hheight
+  have hh := (Rat.cast_le (K:=ℝ)).mpr hheight
+  push_cast at hh
   have hlim := mul_le_mul_of_nonneg_right hn' (sq_nonneg π)
   have hhi : s ≤ (b.s2Hi:ℝ)/2 := le_of_sq_le_sq (by linarith only [hsq,hh,hlim,hπsq]) (by positivity)
   exact hsound hl hx hp hq hleft hloadθ

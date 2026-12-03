@@ -69,7 +69,6 @@ theorem sound_empty_phase {b : ProjectionBox} {aspect : ℕ}
     (hc : ((b.last:ℚ)-1)*(22/7)^2 < ((b.s2Lo:ℚ)/2)^2) : b.Sound aspect := by
   intro n k θ _ _ hp hq _ hload hb
   have hS := sin_pos_of_pos_of_lt_pi hp (by linarith only [hq,pi_pos])
-  have hC := cos_nonneg_of_mem_Icc ⟨by linarith only [hp,pi_pos],hq⟩
   let s := (π/sin θ)*cos θ
   have hcap := projection_height_sq_le hS hload
   change s^2+π^2 ≤ (n:ℝ)*π^2 at hcap
@@ -84,7 +83,8 @@ theorem sound_empty_phase {b : ProjectionBox} {aspect : ℕ}
     exact_mod_cast (show 1 ≤ b.last by have := hb.2.1; omega)
   have hπ : π ≤ (22/7:ℝ) := by linarith only [pi_lt_d6]
   have hmax := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ pi_pos.le hπ 2) (sub_nonneg.mpr hLast)
-  have hh : ((b.last:ℝ)-1)*(22/7)^2 < ((b.s2Lo:ℝ)/2)^2 := by exact_mod_cast hc
+  have hh := (Rat.cast_lt (K:=ℝ)).mpr hc
+  push_cast at hh
   have hn' := mul_le_mul_of_nonneg_right hn (sq_nonneg π)
   linarith only [hcap,hlow,hmax,hh,hn']
 
