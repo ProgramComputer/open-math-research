@@ -4,10 +4,10 @@ This exact scalar replay covers 129,234 pairs at $1000\le n\le3000$,
 $k\lt200$ and $6k\le n\le15k$. It uses the integer middle sample from the
 [original exterior theorem](../../lean/all-aspect-exterior/IntermediateOrderedExterior.lean).
 The bounds are arithmetic inputs for a determinant proof. Lean checks
-the signed comparison for the full positive-degree principal coefficient
-below twice the cutoff and the rounded envelope with two factored
-companions. Assigning the signed allowances to every bin and transferring
-the resulting budget to the determinant remain open in Lean.
+the signed comparison for the actual principal row, the two factored
+companions and the combination of the singleton and multiple bin budgets.
+Instantiating the bin bounds from the scalar boxes and transferring the
+resulting budget to the determinant remain open in Lean.
 
 ## Angle loads
 
@@ -123,6 +123,15 @@ and its nonnegativity to sum the signed bounds. At degree $2k$ and later
 it uses the ordinary occupied coefficient norm.
 [Lean principal deficit](../../lean/paired-profile/OccupationSignedPrincipalLoss.lean)
 
+`occupied_principal_signed_marked_comparison` separates the true signed
+singleton terms from the absolute multiple terms at every positive
+degree. `signed_principal_row_marked_deficit` sums the two through their
+joint degree and bin support. With the rounded absolute linear bound
+and the signed singleton bound in each bin, `weighted_signed_bin_budget`
+cancels the same linear allowance once and applies the singleton discount
+to the full coefficient envelope.
+[Lean marked comparison and weighted budget](../../lean/paired-profile/OccupationSignedMarkedComparison.lean)
+
 An independent agent reviewed the signed primitive and phase sources
 at `8de093991454acbf031fa49c3b7c6dd612de76e9`. The comparison matched the
 pole gap, the two argument conventions, the numerator coefficient signs,
@@ -139,15 +148,17 @@ the separated-product source at SHA-256
 `379d045f8830f5672d6bf3f40f4208a867312b2ff3d2abc02fe195bbbafd340d`
 the phase source at SHA-256
 `8d4780731ecfb9b487e0c0075e4a368f1b0a62c016b4e90f02797929cad161f9`
-and the deficit source at SHA-256
-`c8c6941f2e3475f51175a9cb3e2eeaf9ddfb126fd1ffd44a666271fb1a40869b`.
+the deficit source at SHA-256
+`c8c6941f2e3475f51175a9cb3e2eeaf9ddfb126fd1ffd44a666271fb1a40869b`
+and the marked comparison source at SHA-256
+`c99bafa56e4677c9a1012e52464d459bca2c903cbf0ca7090920d8cfe9df123d`.
 The audited declarations use `propext`, `Classical.choice` and `Quot.sound`.
-After staging the pinned paired-profile imports, copy the five proof
+After staging the pinned paired-profile imports, copy the six proof
 files to the Lake project directory and run the module checks.
 [Pinned paired-profile build](../../lean/paired-profile/check.py)
 
 ~~~sh
-for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors OccupationSignedPhase OccupationSignedPrincipalLoss
+for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors OccupationSignedPhase OccupationSignedPrincipalLoss OccupationSignedMarkedComparison
 do
   lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean"
   lake env leanchecker --verbose "$module"
