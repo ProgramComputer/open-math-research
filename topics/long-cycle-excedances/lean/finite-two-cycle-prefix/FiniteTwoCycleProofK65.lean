@@ -30,7 +30,7 @@ private theorem known_prefix {n : ℕ} (hn : n ≤ 194) {i : ℕ} (hi : i < 8) :
   · intro m hm hM j hj
     have h := recurrence_checked ⟨m-65,by omega⟩ ⟨j,hj⟩
     have he : 65+(m-65)=m := by omega
-    simp only [Fin.val_mk,he] at h
+    simp only [he] at h
     rw [h,exactListStep_eq,exactListStep_eq]
     cases j with
     | zero => rfl
@@ -44,9 +44,9 @@ private theorem known_prefix {n : ℕ} (hn : n ≤ 194) {i : ℕ} (hi : i < 8) :
   · exact hi
 
 private theorem known_original_prefix {n : ℕ} (hn : n ≤ 194)
-    (hl : (row n).length ≤ 8) {i : ℕ} (hi : i < (row n).length) :
+    (hl : (row n).length ≤ 8) (i : ℕ) (hi : i < (row n).length) :
     (coefficient (row n) i:ℝ) = (canonicalReducedRow n 65).coeff i := by
-  change (exactListRead (row n) i:ℝ) = ((enumerator n 65).divX).coeff i
+  change (exactListRead (row n) i:ℝ) = (canonicalReducedRow n 65).coeff i
   rw [known_prefix hn (by omega),originalReducedCount_eq]
 
 theorem original_pair_192 :
@@ -60,7 +60,8 @@ theorem original_pair_192 :
   · apply exterior_from_prefix_windows (seamBits:=56) (by decide : 144≤192) (by decide : 2≤65)
       (finite_two_cycle_front_rank (by decide : 192≤192) (by decide) : uniformJoinRank 192 = 4)
       (by decide) (row 192) (row 193)
-      (known_original_prefix (by decide) (by decide)) (known_original_prefix (by decide) (by decide))
+      (known_original_prefix (n:=192) (by decide) (by decide))
+      (known_original_prefix (n:=193) (by decide) (by decide))
       (fun i => (bounds192 i).1) (fun i => (bounds192 i).2.1) (fun i => (bounds192 i).2.2)
     · decide +kernel
     · decide +kernel
@@ -83,7 +84,8 @@ theorem original_pair_193 :
   · apply exterior_from_prefix_windows (seamBits:=56) (by decide : 144≤193) (by decide : 2≤65)
       (finite_two_cycle_front_rank (by decide : 192≤193) (by decide) : uniformJoinRank 193 = 4)
       (by decide) (row 193) (row 194)
-      (known_original_prefix (by decide) (by decide)) (known_original_prefix (by decide) (by decide))
+      (known_original_prefix (n:=193) (by decide) (by decide))
+      (known_original_prefix (n:=194) (by decide) (by decide))
       (fun i => (bounds193 i).1) (fun i => (bounds193 i).2.1) (fun i => (bounds193 i).2.2)
     · decide +kernel
     · decide +kernel

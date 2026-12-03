@@ -148,7 +148,7 @@ private theorem known_prefix {{n : ℕ}} (hn : n ≤ {last+1}) {{i : ℕ}} (hi :
   · intro m hm hM j hj
     have h := recurrence_checked ⟨m-{k},by omega⟩ ⟨j,hj⟩
     have he : {k}+(m-{k})=m := by omega
-    simp only [Fin.val_mk,he] at h
+    simp only [he] at h
     rw [h,exactListStep_eq,exactListStep_eq]
     cases j with
     | zero => rfl
@@ -162,9 +162,9 @@ private theorem known_prefix {{n : ℕ}} (hn : n ≤ {last+1}) {{i : ℕ}} (hi :
   · exact hi
 
 private theorem known_original_prefix {{n : ℕ}} (hn : n ≤ {last+1})
-    (hl : (row n).length ≤ {width}) {{i : ℕ}} (hi : i < (row n).length) :
+    (hl : (row n).length ≤ {width}) (i : ℕ) (hi : i < (row n).length) :
     (coefficient (row n) i:ℝ) = (canonicalReducedRow n {k}).coeff i := by
-  change (exactListRead (row n) i:ℝ) = ((enumerator n {k}).divX).coeff i
+  change (exactListRead (row n) i:ℝ) = (canonicalReducedRow n {k}).coeff i
   rw [known_prefix hn (by omega),originalReducedCount_eq]
 ''']
     for n in range(first,last+1):
@@ -182,7 +182,8 @@ private theorem known_original_prefix {{n : ℕ}} (hn : n ≤ {last+1})
   · apply exterior_from_prefix_windows (seamBits:={seam}) (by decide : 144≤{n}) (by decide : 2≤{k})
       (finite_two_cycle_front_rank (by decide : 192≤{n}) (by decide) : uniformJoinRank {n} = {H})
       (by decide) (row {n}) (row {n+1})
-      (known_original_prefix (by decide) (by decide)) (known_original_prefix (by decide) (by decide))
+      (known_original_prefix (n:={n}) (by decide) (by decide))
+      (known_original_prefix (n:={n+1}) (by decide) (by decide))
       (fun i => (bounds{n} i).1) (fun i => (bounds{n} i).2.1) (fun i => (bounds{n} i).2.2)
     · decide +kernel
     · decide +kernel
