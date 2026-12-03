@@ -31,6 +31,8 @@ def stage(archive, wd):
     for patch in sorted((HERE/'ports').glob('*.patch')):
         p=wd/(patch.stem.replace('.','/')+'.lean')
         subprocess.run(['patch','-s','--batch','--fuzz=0',str(p),str(patch)],check=True)
+    import compatibility
+    compatibility.apply(wd)
     for f in ('lean-toolchain','lake-manifest.json'):shutil.copy(PUBLICATION/f,wd)
     (wd/'lakefile.toml').write_text(f'''name = "all_cutoffs"
 version = "0.1.0"
@@ -88,6 +90,8 @@ def selections(d):
         add(f'short{i}',[f'FiniteOccupationCutoff{k}' for k in range(9+i,84,5)])
     add('early',[n for n in d if re.fullmatch('FiniteOccupationDataK[0-9]+',n)]+['ExactInsertionTable','FinitePrefixPhaseWindows'])
     add('angles',['RationalAmplitudeWeights','ProjectionNumericCap','LowerAspect13Box','RationalAmplitudeSelection'])
+    for i in range(4):
+        add(f'repair{i}',[n for n in d if re.fullmatch('OccupationSlab[0-9]+',n) and int(n[14:])%32==4+8*i])
     groups['join']=set(d)
     return groups
 
