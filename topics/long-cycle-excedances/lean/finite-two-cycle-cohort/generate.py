@@ -7,7 +7,7 @@ source_path = Path(__file__).resolve().parent.parent / 'finite-two-cycle-prefix/
 source = run_path(str(source_path))
 
 
-def group_numeric(k, first, last):
+def group_numeric(k, first, last, stem="FiniteTwoCycle"):
     table = source['prefixes'](k, last+1, 8)
     top = f'''import FiniteTwoCycleWindows
 
@@ -15,7 +15,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 0
 
-namespace FiniteTwoCycleDataK{k}
+namespace {stem}DataK{k}
 open OpenMathResearch.LongCycleExcedances.FinitePrefix
 
 def row (n : Nat) : List Nat :=
@@ -45,24 +45,24 @@ theorem windows_checked : ∀ m : Fin {last+1-first},
     windowsOK n b (row n) (row (n+1)) windows = true := by
   decide +kernel
 
-end FiniteTwoCycleDataK{k}
+end {stem}DataK{k}
 ''')
     return '\n'.join(bodies)
 
 
-def group_proof(k, first, last):
+def group_proof(k, first, last, stem="FiniteTwoCycle"):
     return f'''import FiniteTwoCycleCertificate
 import FiniteTwoCyclePrefixRows
-import FiniteTwoCycleDataK{k}
+import {stem}DataK{k}
 
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 0
 
-namespace RepositoryQuotientAudit.FiniteTwoCycleCutoff{k}
+namespace RepositoryQuotientAudit.{stem}Cutoff{k}
 open LongCycles LongCycleFinite
 open OpenMathResearch.LongCycleExcedances FiniteSigns TruncatedRows
-open FiniteTwoCycleDataK{k}
+open {stem}DataK{k}
 
 private theorem seed_checked : ∀ i : Fin 8,
     exactListRead (row {k}) i.val = compactCycleWeight {k} i.val := by decide +kernel
@@ -104,7 +104,7 @@ theorem original_pairs {{n : ℕ}} (hn : {first}≤n) (hN : n≤{last}) :
     (certificate n).1 (certificate n).2 test
 
 #print axioms original_pairs
-end RepositoryQuotientAudit.FiniteTwoCycleCutoff{k}
+end RepositoryQuotientAudit.{stem}Cutoff{k}
 '''
 
 if __name__ == '__main__':
