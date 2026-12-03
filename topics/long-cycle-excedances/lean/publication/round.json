@@ -1,46 +1,9 @@
 {
   "groups": [
-    "mid",
-    "circle",
-    "outer",
     "analytic",
-    "projection",
-    "locate"
+    "companion"
   ],
   "previous": [
-    {
-      "id": 15766661859,
-      "sha256": "84256a13af24e12ced600e1c359e048216a0788f20b5a774b934dc0a4c1c728c",
-      "group": "slab6",
-      "run": 47175174443,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
-    {
-      "id": 15766420591,
-      "sha256": "eb960f8c0333f726b384e0fec8a00598dbe26f215fd81e384bddea2b9328071b",
-      "group": "slab0",
-      "run": 47175174443,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
-    {
-      "id": 15765377278,
-      "sha256": "697729ad2ef9e5e1b72d1f7ee6d3c62c973ec7e9e73f353ce88fd30fe8771089",
-      "group": "slab1",
-      "run": 47175174443,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
     {
       "id": 15765330655,
       "sha256": "9f3df02bb7e94aabb320b2ededcc6cf07128e0c55bf080eb7bb5de3df8f89c55",
@@ -48,28 +11,6 @@
       "run": 47175174443,
       "use": [
         "*"
-      ]
-    },
-    {
-      "id": 15764869493,
-      "sha256": "8321924289a102f99bc9dc1ccbe50dcb7c69fefd8736332b2513333935d185fc",
-      "group": "slab5",
-      "run": 47175174443,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
-    {
-      "id": 15764309118,
-      "sha256": "2a5dabe840eab2d79ef1446c328cb3f4079a29eea28c29bbdeec24a3fde29914",
-      "group": "slab7",
-      "run": 47175174443,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
       ]
     },
     {
@@ -91,63 +32,12 @@
       ]
     },
     {
-      "id": 15760533158,
-      "sha256": "530e7a3dcb6ff6064ff116f4fef3742070fbfd0b3fb7916b25660b39c6b56526",
-      "group": "early",
-      "run": 47176249175,
-      "use": [
-        "locate"
-      ]
-    },
-    {
       "id": 15760214472,
       "sha256": "e863832553d7a34cc5f1dee3e2bbebfff3c53451c8e79a4254c69cb3d3896283",
       "group": "sign0",
       "run": 47176249175,
       "use": [
         "*"
-      ]
-    },
-    {
-      "id": 15765475353,
-      "sha256": "a6730507156db50f7671198462a35e8f5e6fd276f350df770fdf00bb7d7675d4",
-      "group": "sign0",
-      "run": 47177303958,
-      "use": [
-        "locate"
-      ]
-    },
-    {
-      "id": 15766130445,
-      "sha256": "2b22fdbc5fb3f7e8d9a40b41ca5d1ab30cb74e4dc7623a87273d72905eb3a708",
-      "group": "repair2",
-      "run": 47177959521,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
-    {
-      "id": 15765464618,
-      "sha256": "47785491bda47ce3792d38122b9f55f3c6f4a1f3d577d28d552ebe1dc0307d5c",
-      "group": "repair3",
-      "run": 47177959521,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
-    {
-      "id": 15765322426,
-      "sha256": "1209d139e1f4d396a47e74d2172e0ae32b1818e0e2a4fb209cbc3ce25e0ffd9c",
-      "group": "repair0",
-      "run": 47177959521,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
       ]
     },
     {
@@ -160,17 +50,6 @@
       ]
     },
     {
-      "id": 15764728587,
-      "sha256": "84ab53e182561769b886e3dbf68528248c03931a12599f2424f29f4344e7e105",
-      "group": "repair1",
-      "run": 47177959521,
-      "use": [
-        "outer",
-        "projection",
-        "locate"
-      ]
-    },
-    {
       "id": 15765557121,
       "sha256": "71ed501c5fb70bb0dcf83388506f27ca613ae2847ba7e8f4d221d403df8d6772",
       "group": "analytic",
@@ -180,31 +59,12 @@
       ]
     },
     {
-      "id": 15767315394,
-      "sha256": "a867ef63b807e3da917067ed71c37004dccf5f1ed447b93c70c0ce9c5afe9a4a",
-      "group": "projectionData",
+      "id": 15767470893,
+      "sha256": "cc432dd884859f0b28e469a74360990a2f0894a56c8fbe9c9078e33781189576",
+      "group": "companionData",
       "run": 47184220578,
       "use": [
-        "projection"
-      ]
-    },
-    {
-      "id": 15767070476,
-      "sha256": "55d7a215e91d7c3905b1b62c0faa955a0601408471862eddc68306f433e84861",
-      "group": "outerData",
-      "run": 47184220578,
-      "use": [
-        "circle",
-        "outer"
-      ]
-    },
-    {
-      "id": 15764454481,
-      "sha256": "48d64a27792bf2292e418297366b63afd824525779d6795e7cd3bfb936685375",
-      "group": "midData",
-      "run": 47184220578,
-      "use": [
-        "mid"
+        "companion"
       ]
     },
     {
@@ -239,6 +99,15 @@
       "sha256": "e2915706ea5955b237a9e157a8fc747b10e309f01f4742d8cb3f8e891eec6a48",
       "group": "angles",
       "run": 47186927589,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15766826566,
+      "sha256": "66c3a5bbacd3a0c55eb2258d20f6d90e6933930b34ff86866f016c775064fbbc",
+      "group": "analytic",
+      "run": 47188403245,
       "use": [
         "*"
       ]

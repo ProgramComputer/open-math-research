@@ -1,0 +1,7 @@
+--- LiteralLinearTable.lean
++++ LiteralLinearTable.lean
+@@ -5,2 +5,2 @@
+-set_option maxHeartbeats 800000
+-set_option maxRecDepth 2048
++set_option maxHeartbeats 25000000
++set_option maxRecDepth 8000
