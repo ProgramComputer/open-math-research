@@ -43,3 +43,5 @@ The [Lean scope theorem](OriginalFiniteScopeCover.lean) partitions all pairs wit
 topic=topics/long-cycle-excedances/lean/finite-occupation
 python3 -B "$topic/plan-campaign.py" /tmp/full-finite-occupation-plan --include-tiny --scalar-lanes 12 --lanes 10
 ```
+
+The proposed [final original theorem](OriginalAllFiniteThrough250.lean) combines the verified cutoff-eight rows, the two cutoff-nine rows, both exact two-cycle bands, and the short residual proof with the occupation ranges. It proves strict negative interlacing after removing their common zero and weak interlacing for the original permutation rows. The staging audit reproduced the earlier 18 cutoff-eight archive digests, checked all 1,186 lane module receipts, and authenticated the 216 original two-cycle lane proof objects against the regenerated sources. The final quantified theorem awaits the combined Lean replay.

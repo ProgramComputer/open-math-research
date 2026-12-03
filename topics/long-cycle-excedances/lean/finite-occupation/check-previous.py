@@ -12,6 +12,24 @@ HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent
 
 
+def recover_two_cycle_leaves(driver, size_range, directory, objects):
+    modules = 0
+    for lane,domain in enumerate(driver["lane_ranges"](size_range)):
+        folder = driver["lane_directory"](directory,lane)
+        manifest = json.loads((folder/"manifest.json").read_text())
+        expected = {name:sha256(source.encode()).hexdigest()
+                    for name,source,_ in driver["staged_sources"](size_range,domain)}
+        if set(manifest) != set(expected):
+            raise ValueError(f"Different {size_range.stem} two-cycle lane {lane}")
+        for name,source in expected.items():
+            obj = folder/(name+".olean")
+            if manifest[name] != {"source":source,"object":sha256(obj.read_bytes()).hexdigest()}:
+                raise ValueError(f"Different two-cycle proof at {name}")
+            shutil.copyfile(obj,objects/obj.name)
+            modules += 1
+    print(f"Authenticated {modules} {size_range.stem} proof objects",flush=True)
+
+
 def load_two_cycle(project, evidence, checked, objects):
     driver = runpy.run_path(str(LEAN/"finite-two-cycle-cohort/check-domain.py"))
     ordered, frozen, inputs = {}, set(), set()
@@ -27,18 +45,7 @@ def load_two_cycle(project, evidence, checked, objects):
     for group in ("UPPER","LOWER"):
         size_range = driver[group]
         directory = evidence / group.lower()
-        for lane,domain in enumerate(driver["lane_ranges"](size_range)):
-            folder = driver["lane_directory"](directory,lane)
-            manifest = json.loads((folder/"manifest.json").read_text())
-            expected = {name:sha256(source.encode()).hexdigest()
-                        for name,source,_ in driver["staged_sources"](size_range,domain)}
-            if set(manifest) != set(expected):
-                raise ValueError(f"Different {group.lower()} two-cycle lane {lane}")
-            for name,source in expected.items():
-                obj = folder/(name+".olean")
-                if manifest[name] != {"source":source,"object":sha256(obj.read_bytes()).hexdigest()}:
-                    raise ValueError(f"Different two-cycle proof at {name}")
-                shutil.copyfile(obj,objects/obj.name)
+        recover_two_cycle_leaves(driver,size_range,directory,objects)
         name = size_range.joined_module
         payload = driver["join_source"](size_range)
         if (LEAN/"finite-two-cycle-cohort"/(name+".lean")).read_text() != payload:
