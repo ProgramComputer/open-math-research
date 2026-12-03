@@ -51,17 +51,18 @@ private theorem lower_caps_for_box {n k : ℕ} {s R : ℝ} {b : Box}
     exact (sum_le_sum hf).trans
       (sum_le_sum_of_subset_of_nonneg hlabels (fun i hi _ => hcap₀ i hi))
   have hweight : (∑ i ∈ I, (2*(i+1:ℕ)+1:ℝ)*f i) ≤ (b.sumWeightedMinorCaps:ℝ) := by
-    unfold Box.sumWeightedMinorCaps
-    push_cast
     have h := (sum_le_sum (fun i hi => mul_le_mul_of_nonneg_left (hf i hi)
       (show (0:ℝ) ≤ 2*(i+1:ℕ)+1 by positivity))).trans
       (sum_le_sum_of_subset_of_nonneg hlabels (fun i hi _ =>
         mul_nonneg (show (0:ℝ) ≤ 2*(i+1:ℕ)+1 by positivity) (hcap₀ i hi)))
-    convert h using 1
-    apply sum_congr rfl
-    intro i _
-    push_cast
-    ring
+    have he : (∑ i ∈ range 5, (2*(i+1:ℕ)+1:ℝ)*(b.minorCap i:ℝ)) =
+        (b.sumWeightedMinorCaps:ℝ) := by
+      unfold Box.sumWeightedMinorCaps
+      push_cast
+      apply sum_congr rfl
+      intro i _
+      ring
+    exact h.trans_eq he
   have hcontrast (i : ℕ) (_hi : i ∈ I) :
       ‖(r:ℂ)/w i-((s/r:ℝ):ℂ)‖ ≤ (2*(i+1:ℕ)+1:ℝ)*(π/r) := by
     have h := original_fourier_contrast_weight hr hr2 ((i+1:ℕ):ℤ)
