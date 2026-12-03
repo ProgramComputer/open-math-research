@@ -29,10 +29,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh --scalar-lane ${{ matrix.lane }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: scalar-${{ matrix.lane }}
           path: ${{ runner.temp }}/finite-occupation-evidence/scalar-${{ matrix.lane }}
-          if-no-files-found: error
+          overwrite: true
           retention-days: 30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
@@ -58,10 +59,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: bash topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh --cutoff-lane ${{ matrix.lane }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
         with:
           name: cutoff-${{ matrix.lane }}
           path: ${{ runner.temp }}/finite-occupation-evidence/cutoff-${{ matrix.lane }}
-          if-no-files-found: error
+          overwrite: true
           retention-days: 30
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
