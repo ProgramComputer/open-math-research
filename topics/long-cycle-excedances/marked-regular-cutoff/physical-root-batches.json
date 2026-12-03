@@ -157,13 +157,31 @@
         99
       ],
       "signs": "compile"
+    },
+    "lane1": {
+      "cutoffs": [
+        21,
+        31,
+        41,
+        51,
+        61,
+        71,
+        81,
+        91
+      ],
+      "id": 15679899621,
+      "sha256": "405fbbaa497458b112e4b3fcf8042478b33cb2dfffe053b434a72a69c0b984e8"
+    },
+    "cutoff20": {
+      "cutoffs": [
+        20
+      ],
+      "id": 15673046160,
+      "sha256": "db1eb9be9d0927269e6188e338f7c1a3b67332730aa8e988a2762e4101455605"
     }
   },
   "active": [
-    "lane5",
-    "lane6",
-    "lane7",
-    "lane8",
-    "lane9"
+    "lane1",
+    "cutoff20"
   ]
 }
