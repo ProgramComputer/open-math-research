@@ -58,8 +58,22 @@ private theorem logTaylor_neg_eq (k : ℕ) (hk : 2 ≤ k) (z : ℂ) :
   conv_lhs => rw [hk',sum_range_succ',sum_range_succ']
   simp [principalHarmonic,Nat.add_assoc,sub_eq_add_neg]
 
+/-- The real linear term cancels in the quadratic upper bound for the
+logarithm at an interior pole. -/
+theorem log_one_sub_re_add_le (z : ℂ) (hz : 1-z ≠ 0) :
+    (Complex.log (1-z)).re + z.re ≤ ‖z‖^2/2 := by
+  have h := Real.log_le_sub_one_of_pos (sq_pos_of_pos (norm_pos_iff.mpr hz))
+  rw [Real.log_pow] at h
+  have id : ‖(1:ℂ)-z‖^2 = 1-2*z.re+‖z‖^2 := by
+    simp only [Complex.sq_norm,Complex.normSq_apply,Complex.sub_re,Complex.one_re,
+      Complex.sub_im,Complex.one_im,zero_sub]
+    ring
+  rw [Complex.log_re]
+  norm_num at h
+  linarith only [h,id]
+
 private theorem inner_harmonic_le {k : ℕ} (hk : 2 ≤ k) {z : ℂ}
-    (hz : ‖z‖ = 1-1/(k:ℝ)) : -(principalHarmonic k z).re ≤ 17/10+(1-1/(k:ℝ))^k := by
+    (hz : ‖z‖ = 1-1/(k:ℝ)) : -(principalHarmonic k z).re ≤ 1/2+(1-1/(k:ℝ))^k := by
   have hk₀ : (0:ℝ) < k := Nat.cast_pos.mpr (by omega)
   have hz₁ : ‖z‖ < 1 := by rw [hz]; linarith only [one_div_pos.mpr hk₀]
   have hb := Complex.norm_log_sub_logTaylor_le (k-1) (z := -z) (by simpa only [norm_neg] using hz₁)
@@ -75,23 +89,17 @@ private theorem inner_harmonic_le {k : ℕ} (hk : 2 ≤ k) {z : ℂ}
     have he := sub_eq_zero.mp h
     rw [←he,norm_one] at hz₁
     linarith
-  have hlog : (Complex.log (1-z)).re ≤ 7/10 := by
-    rw [Complex.log_re]
-    have hnorm : ‖(1:ℂ)-z‖ ≤ 2 := by
-      have h := norm_sub_le (1:ℂ) z
-      rw [norm_one] at h
-      linarith only [h,hz₁]
-    exact (Real.log_le_log (norm_pos_iff.mpr hz') hnorm).trans (by linarith only [log_two_lt_d9])
-  have hre := (Complex.re_le_norm z).trans hz₁.le
+  have hlog := log_one_sub_re_add_le z hz'
+  have hnorm : ‖z‖^2 ≤ 1 := pow_le_one₀ (norm_nonneg _) hz₁.le
   rw [hz] at herror
-  linarith only [herror,hlog,hre]
+  linarith only [herror,hlog,hnorm]
 
 /-- On the allowed inflated circle the real part of the actual, signed
 one-pole logarithm stays uniformly small throughout the lower cutoffs. -/
-theorem harmonic_circle_of_radial_cost {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
+theorem harmonic_circle_of_sharp_radial_cost {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
     (hB : radialHarmonicCost k ≤ B)
     {A : ℝ} (hA : 1 ≤ A) (ha : A ≤ 1+3/(k:ℝ)) {u : ℂ} (hu : ‖u‖ = 1) :
-    -(principalHarmonic k ((A:ℂ)*u)).re ≤ 17/10+(B:ℝ) := by
+    -(principalHarmonic k ((A:ℂ)*u)).re ≤ 1/2+(B:ℝ) := by
   let q : ℝ := 1-1/(k:ℝ)
   let a : ℝ := 1+3/(k:ℝ)
   let z : ℂ := (q:ℂ)*u
@@ -122,9 +130,15 @@ theorem harmonic_circle_of_radial_cost {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
   rw [Complex.sub_re] at hdiff
   have hsum := real_radialHarmonicCost hB
   change q^k+(∑ j ∈ range (k-2), (a^(j+2)-q^(j+2))/((j+2:ℕ):ℝ)) ≤ (B:ℝ) at hsum
-  change -(principalHarmonic k w).re ≤ 17/10+(B:ℝ)
-  change -(principalHarmonic k z).re ≤ 17/10+q^k at hinner
+  change -(principalHarmonic k w).re ≤ 1/2+(B:ℝ)
+  change -(principalHarmonic k z).re ≤ 1/2+q^k at hinner
   linarith only [hsum,hdiff,hinner]
+
+theorem harmonic_circle_of_radial_cost {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
+    (hB : radialHarmonicCost k ≤ B)
+    {A : ℝ} (hA : 1 ≤ A) (ha : A ≤ 1+3/(k:ℝ)) {u : ℂ} (hu : ‖u‖ = 1) :
+    -(principalHarmonic k ((A:ℂ)*u)).re ≤ 17/10+(B:ℝ) := by
+  linarith only [harmonic_circle_of_sharp_radial_cost hk hB hA ha hu]
 
 theorem lower_aspect13_radial_harmonic {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76) :
     radialHarmonicCost k ≤ 9 := lower_radialHarmonicCost hk hK
