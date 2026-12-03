@@ -3,9 +3,10 @@
 This exact scalar replay covers 129,234 pairs at $1000\le n\le3000$,
 $k\lt200$ and $6k\le n\le15k$. It uses the integer middle sample from the
 [original exterior theorem](../../lean/all-aspect-exterior/IntermediateOrderedExterior.lean).
-The bounds are arithmetic inputs for a determinant proof. The
-comparison from the original row coefficients and the signed
-singletons to these scalar bounds remains to be formalized in Lean.
+The bounds are arithmetic inputs for a determinant proof. Lean checks
+the signed contribution of an actual principal singleton coefficient.
+The comparison for the full occupied bin budget and determinant remains
+open in Lean.
 
 ## Angle loads
 
@@ -72,6 +73,29 @@ factors are both used. The exploratory wholly unsigned product still
 had a negative margin in this domain. The verified scalar replay uses
 the ordinary $|a|$ bound on the nonprincipal value projection and
 requires no fractional phase subdivisions.
+
+### Lean check for an original principal coefficient
+
+At lattice index $q\ne0$ the companion pole is $2q+1$. The declaration
+`centered_principal_primitive_real` applies to the coefficient of the
+repository's `occupiedPrimitive`, multiplied by the actual principal
+phase factor. It uses the principal complex argument on either half of
+the lattice. `centered_principal_primitive_loss_le` bounds the negative
+real part using an upper bound on the appropriate signed sine at every
+degree $k\le s<2k$. It uses the literal numerator coefficients at the
+cutoff and throughout the first regular block.
+[Lean statements and proofs](../../lean/paired-profile/OccupationSignedPrimitive.lean)
+
+Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474` compiled and replayed the
+source of SHA-256
+`8689448f197c5dd8ec9ca18e1276a1ce8b6985fb6e77f698615a0e9c3d7b846d`.
+Both declarations use `propext`, `Classical.choice` and `Quot.sound`.
+After staging the pinned paired-profile imports, place the proof source
+at `OccupationSignedPrimitive.lean` in the staged Lake project. Run
+`lake env lean -DwarningAsError=true -o .lake/build/lib/lean/OccupationSignedPrimitive.olean OccupationSignedPrimitive.lean`
+and `lake env leanchecker --verbose OccupationSignedPrimitive`.
+[Pinned paired-profile build](../../lean/paired-profile/check.py)
 
 All 24,830 cells pass in 114 signed boxes. Their smallest margin is
 $9210320959/200000000000$. The [integer-phase transfer](https://github.com/ProgramComputer/open-math-research/pull/415)
