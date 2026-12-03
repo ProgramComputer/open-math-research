@@ -1,13 +1,13 @@
 # Interlacing from the conjugate principal pole
 
-Write $E_{n,k}(t)$ for the strict-excedance enumerator of permutations of $[n]$ whose cycles all have length at least $k$. At fixed $k$, the proposed Lean endpoints give simple negative roots and strict interlacing for $E_{n,k}/t$ and $E_{n+1,k}/t$, and weak interlacing for the original two polynomials, on the following disjoint parts of Alexandersson’s conjecture. [Original statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
+Write $E_{n,k}(t)$ for the strict-excedance enumerator of permutations of $[n]$ whose cycles all have length at least $k$. At fixed $k$, the Lean theorems give simple negative roots and strict interlacing for $E_{n,k}/t$ and $E_{n+1,k}/t$, and weak interlacing for the original two polynomials, on the following disjoint parts of Alexandersson’s conjecture. [Original statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
 
 | Lower size | Cutoff | Aspect | Pairs |
 | --- | --- | --- | ---: |
-| $1000\le n\le2071$ | $72\le k\le148$ | $13k\le n<14k$ | 8,280 |
-| $1000\le n\le2474$ | $67\le k\le165$ | $14k\le n<15k$ | 11,314 |
+| $1000\le n\le2071$ | $72\le k\le148$ | $13k\le n\lt14k$ | 8,280 |
+| $1000\le n\le2474$ | $67\le k\le165$ | $14k\le n\lt15k$ | 11,314 |
 
-**Formal verification.** Lean 4.33.1 checked the [signed harmonic estimate](../lower-aspect-13/LowerAspect13Harmonic.lean), [Abel bound](../lower-aspect-13/ConjugateHarmonic.lean), the [actual numerator logarithm](../lower-aspect-13/LowerAspect13ActualLog.lean), and the [cutoff-dependent radial bound](CompanionRadial.lean). Their reported axioms are propositional extensionality, classical choice and quotient soundness. The [original-root endpoints](OriginalCompanionBands.lean) are pending a complete build and replay.
+**Formal verification.** Lean 4.33.1 checked the [signed harmonic estimate](../lower-aspect-13/LowerAspect13Harmonic.lean), [Abel bound](../lower-aspect-13/ConjugateHarmonic.lean), the [actual numerator logarithm](../lower-aspect-13/LowerAspect13ActualLog.lean), and the [cutoff-dependent radial bound](CompanionRadial.lean). Their reported axioms are propositional extensionality, classical choice and quotient soundness. Both [original-root theorems](OriginalCompanionBands.lean) passed compilation, axiom audit and replay with Lean’s bundled checker. This verifies the two stated ranges. The all-cutoff theorem has partial Lean coverage. [Verification record](verification.md)
 
 ## Argument
 

@@ -1,0 +1,2779 @@
+{
+  "scale": 10000000000,
+  "slabs": [
+    {
+      "region": "first_boundary",
+      "lower_aspect": "248/83",
+      "upper_aspect": "3",
+      "min_cutoff": 84,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "7245688373/1250000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2651325506,
+        "far_value": 1687229751,
+        "regular_jump": 1359688746,
+        "marked_cutoff": 288049727,
+        "cutoff_atoms": 2568840077
+      },
+      "margin_floor_millionths": 144486
+    },
+    {
+      "region": "three_to_four",
+      "lower_aspect": "3",
+      "upper_aspect": "13/4",
+      "min_cutoff": 78,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "53665631459/10000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3148889727,
+        "far_value": 2206682923,
+        "regular_jump": 824721081,
+        "marked_cutoff": 242146370,
+        "cutoff_atoms": 146125430
+      },
+      "margin_floor_millionths": 437143
+    },
+    {
+      "region": "three_to_four",
+      "lower_aspect": "13/4",
+      "upper_aspect": "7/2",
+      "min_cutoff": 72,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "3105295017/625000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3593090556,
+        "far_value": 2434104646,
+        "regular_jump": 929594531,
+        "marked_cutoff": 288808523,
+        "cutoff_atoms": 203658946
+      },
+      "margin_floor_millionths": 349074
+    },
+    {
+      "region": "three_to_four",
+      "lower_aspect": "7/2",
+      "upper_aspect": "15/4",
+      "min_cutoff": 67,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "46303347611/10000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3975718524,
+        "far_value": 2561336111,
+        "regular_jump": 1028475974,
+        "marked_cutoff": 350780589,
+        "cutoff_atoms": 276910219
+      },
+      "margin_floor_millionths": 274677
+    },
+    {
+      "region": "three_to_four",
+      "lower_aspect": "15/4",
+      "upper_aspect": "4",
+      "min_cutoff": 63,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "21737065119/5000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4479602098,
+        "far_value": 2843339319,
+        "regular_jump": 1172113908,
+        "marked_cutoff": 430785192,
+        "cutoff_atoms": 367145249
+      },
+      "margin_floor_millionths": 164701
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "19364916731/2500000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2490794894,
+        "far_value": 2032612924,
+        "regular_jump": 241558123,
+        "marked_cutoff": 62863600,
+        "cutoff_atoms": 5264276
+      },
+      "margin_floor_millionths": 610690
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "35355339059/5000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2851541285,
+        "far_value": 1724210765,
+        "regular_jump": 126852293,
+        "marked_cutoff": 40731445,
+        "cutoff_atoms": 288049
+      },
+      "margin_floor_millionths": 619637
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "6546536707/1000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3272479215,
+        "far_value": 1484692908,
+        "regular_jump": 63653177,
+        "marked_cutoff": 24290201,
+        "cutoff_atoms": 15164
+      },
+      "margin_floor_millionths": 609486
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "61237243569/10000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3729203616,
+        "far_value": 1336576655,
+        "regular_jump": 30800667,
+        "marked_cutoff": 13568490,
+        "cutoff_atoms": 775
+      },
+      "margin_floor_millionths": 582984
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "28867513459/5000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4204871636,
+        "far_value": 1250970020,
+        "regular_jump": 14543928,
+        "marked_cutoff": 7203264,
+        "cutoff_atoms": 39
+      },
+      "margin_floor_millionths": 546241
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "219089023/40000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4692168282,
+        "far_value": 1203280061,
+        "regular_jump": 6769032,
+        "marked_cutoff": 3689895,
+        "cutoff_atoms": 2
+      },
+      "margin_floor_millionths": 503409
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "26111648393/5000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 5188207498,
+        "far_value": 1178566260,
+        "regular_jump": 3128776,
+        "marked_cutoff": 1847505,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 456824
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 5691852489,
+        "far_value": 1168134348,
+        "regular_jump": 1449139,
+        "marked_cutoff": 914637,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 407764
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "48038446141/10000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 6202716158,
+        "far_value": 1167195192,
+        "regular_jump": 741489,
+        "marked_cutoff": 480726,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 356886
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "11572751247/2500000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 6720704853,
+        "far_value": 1172840784,
+        "regular_jump": 537919,
+        "marked_cutoff": 330271,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 304558
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "44721359549/10000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 7245893106,
+        "far_value": 1183694246,
+        "regular_jump": 714198,
+        "marked_cutoff": 406619,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 250929
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "43301270189/10000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 7778485828,
+        "far_value": 1199959569,
+        "regular_jump": 1489692,
+        "marked_cutoff": 850818,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 195921
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "1050210063/250000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 8318707299,
+        "far_value": 1222361395,
+        "regular_jump": 3208402,
+        "marked_cutoff": 1918771,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 139380
+    },
+    {
+      "region": "large_cutoff",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 250,
+      "max_cutoff": null,
+      "min_k_sin": 0,
+      "load_floor": "6/5",
+      "k_sin_floor": "20412414523/5000000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 8866978483,
+        "far_value": 1254635312,
+        "regular_jump": 6953232,
+        "marked_cutoff": 4384056,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 80704
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 51,
+      "max_cutoff": 61,
+      "min_k_sin": 7,
+      "load_floor": "196/61",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2112056559,
+        "far_value": 227806920,
+        "regular_jump": 207141606,
+        "marked_cutoff": 41733669,
+        "cutoff_atoms": 529048
+      },
+      "margin_floor_millionths": 835073
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 62,
+      "max_cutoff": 74,
+      "min_k_sin": 7,
+      "load_floor": "98/37",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2197590099,
+        "far_value": 370176278,
+        "regular_jump": 215955383,
+        "marked_cutoff": 46224411,
+        "cutoff_atoms": 855695
+      },
+      "margin_floor_millionths": 810919
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 75,
+      "max_cutoff": 90,
+      "min_k_sin": 7,
+      "load_floor": "98/45",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2317213651,
+        "far_value": 590034236,
+        "regular_jump": 228884233,
+        "marked_cutoff": 52337479,
+        "cutoff_atoms": 1425032
+      },
+      "margin_floor_millionths": 775010
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 91,
+      "max_cutoff": 109,
+      "min_k_sin": 7,
+      "load_floor": "196/109",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2465958955,
+        "far_value": 918888284,
+        "regular_jump": 245820839,
+        "marked_cutoff": 60064237,
+        "cutoff_atoms": 2378520
+      },
+      "margin_floor_millionths": 724688
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 110,
+      "max_cutoff": 132,
+      "min_k_sin": 7,
+      "load_floor": "49/33",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2582200513,
+        "far_value": 1402961565,
+        "regular_jump": 267673443,
+        "marked_cutoff": 69837736,
+        "cutoff_atoms": 4000077
+      },
+      "margin_floor_millionths": 661332
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 133,
+      "max_cutoff": 159,
+      "min_k_sin": 7,
+      "load_floor": "196/159",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2782910288,
+        "far_value": 2128264585,
+        "regular_jump": 294214864,
+        "marked_cutoff": 81664637,
+        "cutoff_atoms": 6657087
+      },
+      "margin_floor_millionths": 564628
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 160,
+      "max_cutoff": 192,
+      "min_k_sin": 7,
+      "load_floor": "6/5",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2806055556,
+        "far_value": 2251595764,
+        "regular_jump": 297446623,
+        "marked_cutoff": 83360021,
+        "cutoff_atoms": 7155944
+      },
+      "margin_floor_millionths": 549438
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 193,
+      "max_cutoff": 231,
+      "min_k_sin": 7,
+      "load_floor": "6/5",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2797808230,
+        "far_value": 2244322478,
+        "regular_jump": 296362994,
+        "marked_cutoff": 83129950,
+        "cutoff_atoms": 7145023
+      },
+      "margin_floor_millionths": 551123
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "4",
+      "upper_aspect": "5",
+      "min_cutoff": 232,
+      "max_cutoff": 249,
+      "min_k_sin": 7,
+      "load_floor": "6/5",
+      "k_sin_floor": "9327379053/1250000000",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2598660787,
+        "far_value": 2106292783,
+        "regular_jump": 260232152,
+        "marked_cutoff": 69631652,
+        "cutoff_atoms": 5891270
+      },
+      "margin_floor_millionths": 589929
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 42,
+      "max_cutoff": 50,
+      "min_k_sin": 7,
+      "load_floor": "49/10",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 1938989728,
+        "far_value": 45840566,
+        "regular_jump": 76682607,
+        "marked_cutoff": 15789577,
+        "cutoff_atoms": 5046
+      },
+      "margin_floor_millionths": 886269
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 51,
+      "max_cutoff": 61,
+      "min_k_sin": 7,
+      "load_floor": "245/61",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 1991496829,
+        "far_value": 80857748,
+        "regular_jump": 78490051,
+        "marked_cutoff": 17102426,
+        "cutoff_atoms": 8360
+      },
+      "margin_floor_millionths": 877204
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 62,
+      "max_cutoff": 74,
+      "min_k_sin": 7,
+      "load_floor": "245/74",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2070503143,
+        "far_value": 134863464,
+        "regular_jump": 81590209,
+        "marked_cutoff": 18941329,
+        "cutoff_atoms": 14203
+      },
+      "margin_floor_millionths": 863408
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 75,
+      "max_cutoff": 90,
+      "min_k_sin": 7,
+      "load_floor": "49/18",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2181807691,
+        "far_value": 221988836,
+        "regular_jump": 86392698,
+        "marked_cutoff": 21467598,
+        "cutoff_atoms": 24950
+      },
+      "margin_floor_millionths": 842831
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 91,
+      "max_cutoff": 109,
+      "min_k_sin": 7,
+      "load_floor": "245/109",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2320751679,
+        "far_value": 359870328,
+        "regular_jump": 92897017,
+        "marked_cutoff": 24669161,
+        "cutoff_atoms": 44030
+      },
+      "margin_floor_millionths": 814176
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 110,
+      "max_cutoff": 132,
+      "min_k_sin": 7,
+      "load_floor": "245/132",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2418314546,
+        "far_value": 576883934,
+        "regular_jump": 101518092,
+        "marked_cutoff": 28732327,
+        "cutoff_atoms": 78576
+      },
+      "margin_floor_millionths": 781447
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 133,
+      "max_cutoff": 159,
+      "min_k_sin": 7,
+      "load_floor": "245/159",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2605415934,
+        "far_value": 928681570,
+        "regular_jump": 112210568,
+        "marked_cutoff": 33676420,
+        "cutoff_atoms": 138995
+      },
+      "margin_floor_millionths": 725987
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 160,
+      "max_cutoff": 192,
+      "min_k_sin": 7,
+      "load_floor": "245/192",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2822436603,
+        "far_value": 1500512440,
+        "regular_jump": 125791680,
+        "marked_cutoff": 39934353,
+        "cutoff_atoms": 248847
+      },
+      "margin_floor_millionths": 645107
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "5",
+      "upper_aspect": "6",
+      "min_cutoff": 193,
+      "max_cutoff": 199,
+      "min_k_sin": 7,
+      "load_floor": "245/199",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2860063766,
+        "far_value": 1637463532,
+        "regular_jump": 128233445,
+        "marked_cutoff": 41157983,
+        "cutoff_atoms": 277576
+      },
+      "margin_floor_millionths": 627280
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 36,
+      "max_cutoff": 43,
+      "min_k_sin": 7,
+      "load_floor": "294/43",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 1871259312,
+        "far_value": 9164868,
+        "regular_jump": 27840195,
+        "marked_cutoff": 5796282,
+        "cutoff_atoms": 45
+      },
+      "margin_floor_millionths": 902593
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 44,
+      "max_cutoff": 52,
+      "min_k_sin": 7,
+      "load_floor": "147/26",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 1896835313,
+        "far_value": 16639227,
+        "regular_jump": 27941935,
+        "marked_cutoff": 6100664,
+        "cutoff_atoms": 73
+      },
+      "margin_floor_millionths": 899248
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 53,
+      "max_cutoff": 63,
+      "min_k_sin": 7,
+      "load_floor": "14/3",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 1949222932,
+        "far_value": 29100824,
+        "regular_jump": 28521873,
+        "marked_cutoff": 6611929,
+        "cutoff_atoms": 126
+      },
+      "margin_floor_millionths": 892654
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 64,
+      "max_cutoff": 76,
+      "min_k_sin": 7,
+      "load_floor": "147/38",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2026328214,
+        "far_value": 48942352,
+        "regular_jump": 29563367,
+        "marked_cutoff": 7327896,
+        "cutoff_atoms": 221
+      },
+      "margin_floor_millionths": 882783
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 77,
+      "max_cutoff": 92,
+      "min_k_sin": 7,
+      "load_floor": "147/46",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2133983589,
+        "far_value": 82659946,
+        "regular_jump": 31226901,
+        "marked_cutoff": 8313017,
+        "cutoff_atoms": 402
+      },
+      "margin_floor_millionths": 868381
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 93,
+      "max_cutoff": 111,
+      "min_k_sin": 7,
+      "load_floor": "98/37",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2267985000,
+        "far_value": 139865116,
+        "regular_jump": 33530515,
+        "marked_cutoff": 9561867,
+        "cutoff_atoms": 738
+      },
+      "margin_floor_millionths": 848905
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 112,
+      "max_cutoff": 134,
+      "min_k_sin": 7,
+      "load_floor": "147/67",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2356684588,
+        "far_value": 237213107,
+        "regular_jump": 36651141,
+        "marked_cutoff": 11148786,
+        "cutoff_atoms": 1380
+      },
+      "margin_floor_millionths": 829830
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 135,
+      "max_cutoff": 162,
+      "min_k_sin": 7,
+      "load_floor": "49/27",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2543417146,
+        "far_value": 417247382,
+        "regular_jump": 40759975,
+        "marked_cutoff": 13159982,
+        "cutoff_atoms": 2623
+      },
+      "margin_floor_millionths": 792541
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "6",
+      "upper_aspect": "7",
+      "min_cutoff": 163,
+      "max_cutoff": 166,
+      "min_k_sin": 7,
+      "load_floor": "147/83",
+      "k_sin_floor": "7",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2561984085,
+        "far_value": 447133572,
+        "regular_jump": 41138526,
+        "marked_cutoff": 13388835,
+        "cutoff_atoms": 2844
+      },
+      "margin_floor_millionths": 787635
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 32,
+      "max_cutoff": 38,
+      "min_k_sin": 5,
+      "load_floor": "175/38",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 3002992793,
+        "far_value": 33516765,
+        "regular_jump": 26261323,
+        "marked_cutoff": 8898576,
+        "cutoff_atoms": 21
+      },
+      "margin_floor_millionths": 786833
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 39,
+      "max_cutoff": 46,
+      "min_k_sin": 5,
+      "load_floor": "175/46",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3134115313,
+        "far_value": 53964469,
+        "regular_jump": 27461673,
+        "marked_cutoff": 10008254,
+        "cutoff_atoms": 39
+      },
+      "margin_floor_millionths": 771445
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 47,
+      "max_cutoff": 56,
+      "min_k_sin": 5,
+      "load_floor": "25/8",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3326011178,
+        "far_value": 92458146,
+        "regular_jump": 29593116,
+        "marked_cutoff": 11609184,
+        "cutoff_atoms": 76
+      },
+      "margin_floor_millionths": 748032
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 57,
+      "max_cutoff": 68,
+      "min_k_sin": 5,
+      "load_floor": "175/68",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3562106472,
+        "far_value": 162391510,
+        "regular_jump": 32565947,
+        "marked_cutoff": 13652540,
+        "cutoff_atoms": 152
+      },
+      "margin_floor_millionths": 716928
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 69,
+      "max_cutoff": 82,
+      "min_k_sin": 5,
+      "load_floor": "175/82",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3833881136,
+        "far_value": 287866470,
+        "regular_jump": 36436712,
+        "marked_cutoff": 16171024,
+        "cutoff_atoms": 302
+      },
+      "margin_floor_millionths": 676564
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 83,
+      "max_cutoff": 99,
+      "min_k_sin": 5,
+      "load_floor": "175/99",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4151867893,
+        "far_value": 519871893,
+        "regular_jump": 41582221,
+        "marked_cutoff": 19421532,
+        "cutoff_atoms": 610
+      },
+      "margin_floor_millionths": 620725
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 100,
+      "max_cutoff": 120,
+      "min_k_sin": 5,
+      "load_floor": "35/24",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4379694354,
+        "far_value": 918838357,
+        "regular_jump": 48384982,
+        "marked_cutoff": 23699606,
+        "cutoff_atoms": 1263
+      },
+      "margin_floor_millionths": 556938
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "7",
+      "upper_aspect": "8",
+      "min_cutoff": 121,
+      "max_cutoff": 142,
+      "min_k_sin": 5,
+      "load_floor": "175/142",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4722572650,
+        "far_value": 1513511449,
+        "regular_jump": 55796373,
+        "marked_cutoff": 28432173,
+        "cutoff_atoms": 2389
+      },
+      "margin_floor_millionths": 461968
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 28,
+      "max_cutoff": 33,
+      "min_k_sin": 5,
+      "load_floor": "200/33",
+      "k_sin_floor": "5",
+      "kernel_exponent": 13,
+      "costs_in_scale_units": {
+        "principal": 2919772245,
+        "far_value": 8781085,
+        "regular_jump": 9249926,
+        "marked_cutoff": 3136407,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 799906
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 34,
+      "max_cutoff": 40,
+      "min_k_sin": 5,
+      "load_floor": "5",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3006645975,
+        "far_value": 13352002,
+        "regular_jump": 9437863,
+        "marked_cutoff": 3429896,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 790713
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 41,
+      "max_cutoff": 49,
+      "min_k_sin": 5,
+      "load_floor": "200/49",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3166473000,
+        "far_value": 23551491,
+        "regular_jump": 10000300,
+        "marked_cutoff": 3938807,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 773603
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 50,
+      "max_cutoff": 60,
+      "min_k_sin": 5,
+      "load_floor": "10/3",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3375604119,
+        "far_value": 43586975,
+        "regular_jump": 10865076,
+        "marked_cutoff": 4613142,
+        "cutoff_atoms": 2
+      },
+      "margin_floor_millionths": 750533
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 61,
+      "max_cutoff": 73,
+      "min_k_sin": 5,
+      "load_floor": "200/73",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3626500781,
+        "far_value": 83916285,
+        "regular_jump": 12065481,
+        "marked_cutoff": 5462589,
+        "cutoff_atoms": 4
+      },
+      "margin_floor_millionths": 721205
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 74,
+      "max_cutoff": 88,
+      "min_k_sin": 5,
+      "load_floor": "25/11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3909585013,
+        "far_value": 163090576,
+        "regular_jump": 13623932,
+        "marked_cutoff": 6503277,
+        "cutoff_atoms": 8
+      },
+      "margin_floor_millionths": 684719
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 89,
+      "max_cutoff": 106,
+      "min_k_sin": 5,
+      "load_floor": "100/53",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4234495294,
+        "far_value": 319798019,
+        "regular_jump": 15688770,
+        "marked_cutoff": 7840772,
+        "cutoff_atoms": 17
+      },
+      "margin_floor_millionths": 636217
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "8",
+      "upper_aspect": "9",
+      "min_cutoff": 107,
+      "max_cutoff": 124,
+      "min_k_sin": 5,
+      "load_floor": "50/31",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4394079802,
+        "far_value": 540731038,
+        "regular_jump": 17868835,
+        "marked_cutoff": 9251543,
+        "cutoff_atoms": 32
+      },
+      "margin_floor_millionths": 597806
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 26,
+      "max_cutoff": 31,
+      "min_k_sin": 5,
+      "load_floor": "225/31",
+      "k_sin_floor": "5",
+      "kernel_exponent": 12,
+      "costs_in_scale_units": {
+        "principal": 2894640020,
+        "far_value": 2806697,
+        "regular_jump": 3226534,
+        "marked_cutoff": 1116235,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 803821
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 32,
+      "max_cutoff": 38,
+      "min_k_sin": 5,
+      "load_floor": "225/38",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 2968966618,
+        "far_value": 4283799,
+        "regular_jump": 3254042,
+        "marked_cutoff": 1211729,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 796228
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 39,
+      "max_cutoff": 46,
+      "min_k_sin": 5,
+      "load_floor": "225/46",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3094059307,
+        "far_value": 7097636,
+        "regular_jump": 3381681,
+        "marked_cutoff": 1360449,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 783410
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 47,
+      "max_cutoff": 56,
+      "min_k_sin": 5,
+      "load_floor": "225/56",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3279107652,
+        "far_value": 13235678,
+        "regular_jump": 3634268,
+        "marked_cutoff": 1578587,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 764244
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 57,
+      "max_cutoff": 68,
+      "min_k_sin": 5,
+      "load_floor": "225/68",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3508152185,
+        "far_value": 26675471,
+        "regular_jump": 4000670,
+        "marked_cutoff": 1858082,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 739931
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 69,
+      "max_cutoff": 82,
+      "min_k_sin": 5,
+      "load_floor": "225/82",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3772889524,
+        "far_value": 56089755,
+        "regular_jump": 4493080,
+        "marked_cutoff": 2204484,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 710432
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 83,
+      "max_cutoff": 99,
+      "min_k_sin": 5,
+      "load_floor": "25/11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4083511240,
+        "far_value": 122015043,
+        "regular_jump": 5168194,
+        "marked_cutoff": 2656212,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 672664
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "9",
+      "upper_aspect": "10",
+      "min_cutoff": 100,
+      "max_cutoff": 111,
+      "min_k_sin": 5,
+      "load_floor": "75/37",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4148969729,
+        "far_value": 188711997,
+        "regular_jump": 5647536,
+        "marked_cutoff": 2977551,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 659369
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 23,
+      "max_cutoff": 27,
+      "min_k_sin": 5,
+      "load_floor": "250/27",
+      "k_sin_floor": "5",
+      "kernel_exponent": 11,
+      "costs_in_scale_units": {
+        "principal": 2855212550,
+        "far_value": 789167,
+        "regular_jump": 1111380,
+        "marked_cutoff": 377974,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 808250
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 28,
+      "max_cutoff": 33,
+      "min_k_sin": 5,
+      "load_floor": "250/33",
+      "k_sin_floor": "5",
+      "kernel_exponent": 13,
+      "costs_in_scale_units": {
+        "principal": 2901195978,
+        "far_value": 1171542,
+        "regular_jump": 1100434,
+        "marked_cutoff": 401339,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 803613
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 34,
+      "max_cutoff": 40,
+      "min_k_sin": 5,
+      "load_floor": "25/4",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2983812713,
+        "far_value": 1733842,
+        "regular_jump": 1114536,
+        "marked_cutoff": 438027,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 795290
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 41,
+      "max_cutoff": 49,
+      "min_k_sin": 5,
+      "load_floor": "250/49",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3138394375,
+        "far_value": 3170189,
+        "regular_jump": 1176011,
+        "marked_cutoff": 503579,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 779675
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 50,
+      "max_cutoff": 60,
+      "min_k_sin": 5,
+      "load_floor": "25/6",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3342081057,
+        "far_value": 6542562,
+        "regular_jump": 1275629,
+        "marked_cutoff": 590585,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 758951
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 61,
+      "max_cutoff": 73,
+      "min_k_sin": 5,
+      "load_floor": "250/73",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3587604099,
+        "far_value": 14923560,
+        "regular_jump": 1418669,
+        "marked_cutoff": 700404,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 733535
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 74,
+      "max_cutoff": 88,
+      "min_k_sin": 5,
+      "load_floor": "125/44",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3865521666,
+        "far_value": 35104470,
+        "regular_jump": 1609440,
+        "marked_cutoff": 835573,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 703692
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "10",
+      "upper_aspect": "11",
+      "min_cutoff": 89,
+      "max_cutoff": 99,
+      "min_k_sin": 5,
+      "load_floor": "250/99",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 4054492317,
+        "far_value": 60553900,
+        "regular_jump": 1752566,
+        "marked_cutoff": 935196,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 682226
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 21,
+      "max_cutoff": 25,
+      "min_k_sin": 5,
+      "load_floor": "11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 10,
+      "costs_in_scale_units": {
+        "principal": 2948930719,
+        "far_value": 327950,
+        "regular_jump": 392257,
+        "marked_cutoff": 132179,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 799021
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 26,
+      "max_cutoff": 31,
+      "min_k_sin": 5,
+      "load_floor": "275/31",
+      "k_sin_floor": "5",
+      "kernel_exponent": 12,
+      "costs_in_scale_units": {
+        "principal": 2882453069,
+        "far_value": 445430,
+        "regular_jump": 382319,
+        "marked_cutoff": 138358,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 805658
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 32,
+      "max_cutoff": 38,
+      "min_k_sin": 5,
+      "load_floor": "275/38",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 2953270585,
+        "far_value": 621320,
+        "regular_jump": 382695,
+        "marked_cutoff": 149823,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798557
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 39,
+      "max_cutoff": 46,
+      "min_k_sin": 5,
+      "load_floor": "275/46",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3074544233,
+        "far_value": 995209,
+        "regular_jump": 395489,
+        "marked_cutoff": 168171,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 786389
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 47,
+      "max_cutoff": 56,
+      "min_k_sin": 5,
+      "load_floor": "275/56",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3255384539,
+        "far_value": 1966887,
+        "regular_jump": 423528,
+        "marked_cutoff": 195350,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 768202
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 57,
+      "max_cutoff": 68,
+      "min_k_sin": 5,
+      "load_floor": "275/68",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3480217053,
+        "far_value": 4596671,
+        "regular_jump": 465477,
+        "marked_cutoff": 230151,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 745449
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 69,
+      "max_cutoff": 82,
+      "min_k_sin": 5,
+      "load_floor": "275/82",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3740898421,
+        "far_value": 11691745,
+        "regular_jump": 523193,
+        "marked_cutoff": 273335,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 718661
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "11",
+      "upper_aspect": "12",
+      "min_cutoff": 83,
+      "max_cutoff": 90,
+      "min_k_sin": 5,
+      "load_floor": "55/18",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3874771226,
+        "far_value": 18827421,
+        "regular_jump": 554046,
+        "marked_cutoff": 296432,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 704555
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 20,
+      "max_cutoff": 24,
+      "min_k_sin": 5,
+      "load_floor": "25/2",
+      "k_sin_floor": "5",
+      "kernel_exponent": 9,
+      "costs_in_scale_units": {
+        "principal": 2953891890,
+        "far_value": 198624,
+        "regular_jump": 146876,
+        "marked_cutoff": 48148,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798571
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 25,
+      "max_cutoff": 30,
+      "min_k_sin": 5,
+      "load_floor": "10",
+      "k_sin_floor": "5",
+      "kernel_exponent": 12,
+      "costs_in_scale_units": {
+        "principal": 2870636865,
+        "far_value": 227172,
+        "regular_jump": 141734,
+        "marked_cutoff": 49495,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 806894
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 31,
+      "max_cutoff": 37,
+      "min_k_sin": 5,
+      "load_floor": "300/37",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 2935025492,
+        "far_value": 284920,
+        "regular_jump": 141122,
+        "marked_cutoff": 53310,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 800449
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 38,
+      "max_cutoff": 45,
+      "min_k_sin": 5,
+      "load_floor": "20/3",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3051646966,
+        "far_value": 412361,
+        "regular_jump": 145026,
+        "marked_cutoff": 59653,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 788773
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 46,
+      "max_cutoff": 55,
+      "min_k_sin": 5,
+      "load_floor": "60/11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3229215116,
+        "far_value": 773984,
+        "regular_jump": 154312,
+        "marked_cutoff": 69169,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 770978
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 56,
+      "max_cutoff": 67,
+      "min_k_sin": 5,
+      "load_floor": "300/67",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3451887689,
+        "far_value": 1875395,
+        "regular_jump": 168461,
+        "marked_cutoff": 81378,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 748598
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 68,
+      "max_cutoff": 81,
+      "min_k_sin": 5,
+      "load_floor": "100/27",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3711273463,
+        "far_value": 5215709,
+        "regular_jump": 188126,
+        "marked_cutoff": 96530,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 722322
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "12",
+      "upper_aspect": "13",
+      "min_cutoff": 82,
+      "max_cutoff": 83,
+      "min_k_sin": 5,
+      "load_floor": "300/83",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3726391787,
+        "far_value": 5926256,
+        "regular_jump": 187658,
+        "marked_cutoff": 96945,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 720739
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 18,
+      "max_cutoff": 21,
+      "min_k_sin": 5,
+      "load_floor": "325/21",
+      "k_sin_floor": "5",
+      "kernel_exponent": 8,
+      "costs_in_scale_units": {
+        "principal": 2952198146,
+        "far_value": 148343,
+        "regular_jump": 65571,
+        "marked_cutoff": 19271,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798756
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 22,
+      "max_cutoff": 26,
+      "min_k_sin": 5,
+      "load_floor": "25/2",
+      "k_sin_floor": "5",
+      "kernel_exponent": 10,
+      "costs_in_scale_units": {
+        "principal": 2848396058,
+        "far_value": 155520,
+        "regular_jump": 63446,
+        "marked_cutoff": 19440,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 809136
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 27,
+      "max_cutoff": 32,
+      "min_k_sin": 5,
+      "load_floor": "325/32",
+      "k_sin_floor": "5",
+      "kernel_exponent": 13,
+      "costs_in_scale_units": {
+        "principal": 2877787343,
+        "far_value": 167892,
+        "regular_jump": 62536,
+        "marked_cutoff": 20270,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 806196
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 33,
+      "max_cutoff": 39,
+      "min_k_sin": 5,
+      "load_floor": "25/3",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2952176933,
+        "far_value": 191087,
+        "regular_jump": 63008,
+        "marked_cutoff": 21907,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798754
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 40,
+      "max_cutoff": 48,
+      "min_k_sin": 5,
+      "load_floor": "325/48",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3099133069,
+        "far_value": 263614,
+        "regular_jump": 65591,
+        "marked_cutoff": 24917,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 784051
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 49,
+      "max_cutoff": 58,
+      "min_k_sin": 5,
+      "load_floor": "325/58",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3275078530,
+        "far_value": 462125,
+        "regular_jump": 69274,
+        "marked_cutoff": 28472,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 766436
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 59,
+      "max_cutoff": 70,
+      "min_k_sin": 5,
+      "load_floor": "65/14",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3497911304,
+        "far_value": 1120280,
+        "regular_jump": 74902,
+        "marked_cutoff": 33118,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 744086
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "13",
+      "upper_aspect": "14",
+      "min_cutoff": 71,
+      "max_cutoff": 76,
+      "min_k_sin": 5,
+      "load_floor": "325/76",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3594480481,
+        "far_value": 1767328,
+        "regular_jump": 77239,
+        "marked_cutoff": 35111,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 734363
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 17,
+      "max_cutoff": 20,
+      "min_k_sin": 5,
+      "load_floor": "35/2",
+      "k_sin_floor": "5",
+      "kernel_exponent": 8,
+      "costs_in_scale_units": {
+        "principal": 2958929829,
+        "far_value": 134388,
+        "regular_jump": 38467,
+        "marked_cutoff": 9817,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798088
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 21,
+      "max_cutoff": 25,
+      "min_k_sin": 5,
+      "load_floor": "14",
+      "k_sin_floor": "5",
+      "kernel_exponent": 10,
+      "costs_in_scale_units": {
+        "principal": 2941164460,
+        "far_value": 137353,
+        "regular_jump": 37747,
+        "marked_cutoff": 9903,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 799865
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 26,
+      "max_cutoff": 31,
+      "min_k_sin": 5,
+      "load_floor": "350/31",
+      "k_sin_floor": "5",
+      "kernel_exponent": 12,
+      "costs_in_scale_units": {
+        "principal": 2871878932,
+        "far_value": 143563,
+        "regular_jump": 37632,
+        "marked_cutoff": 10325,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 806792
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 32,
+      "max_cutoff": 38,
+      "min_k_sin": 5,
+      "load_floor": "175/19",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 2939267034,
+        "far_value": 152659,
+        "regular_jump": 38045,
+        "marked_cutoff": 11034,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 800053
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 39,
+      "max_cutoff": 46,
+      "min_k_sin": 5,
+      "load_floor": "175/23",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3056815433,
+        "far_value": 174360,
+        "regular_jump": 39102,
+        "marked_cutoff": 12124,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 788295
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 47,
+      "max_cutoff": 56,
+      "min_k_sin": 5,
+      "load_floor": "25/4",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3233567639,
+        "far_value": 246599,
+        "regular_jump": 40960,
+        "marked_cutoff": 13710,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 770613
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 57,
+      "max_cutoff": 68,
+      "min_k_sin": 5,
+      "load_floor": "175/34",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3454327035,
+        "far_value": 512853,
+        "regular_jump": 43546,
+        "marked_cutoff": 15728,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 748510
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "14",
+      "upper_aspect": "15",
+      "min_cutoff": 69,
+      "max_cutoff": 71,
+      "min_k_sin": 5,
+      "load_floor": "350/71",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3488404293,
+        "far_value": 633338,
+        "regular_jump": 43853,
+        "marked_cutoff": 16034,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 745090
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 16,
+      "max_cutoff": 19,
+      "min_k_sin": 5,
+      "load_floor": "375/19",
+      "k_sin_floor": "5",
+      "kernel_exponent": 7,
+      "costs_in_scale_units": {
+        "principal": 2979354695,
+        "far_value": 132178,
+        "regular_jump": 29725,
+        "marked_cutoff": 6750,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 796047
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 20,
+      "max_cutoff": 24,
+      "min_k_sin": 5,
+      "load_floor": "125/8",
+      "k_sin_floor": "5",
+      "kernel_exponent": 9,
+      "costs_in_scale_units": {
+        "principal": 2947674900,
+        "far_value": 132582,
+        "regular_jump": 29566,
+        "marked_cutoff": 6833,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 799215
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 25,
+      "max_cutoff": 30,
+      "min_k_sin": 5,
+      "load_floor": "25/2",
+      "k_sin_floor": "5",
+      "kernel_exponent": 12,
+      "costs_in_scale_units": {
+        "principal": 2862161563,
+        "far_value": 134789,
+        "regular_jump": 29695,
+        "marked_cutoff": 7066,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 807766
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 31,
+      "max_cutoff": 37,
+      "min_k_sin": 5,
+      "load_floor": "375/37",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 2923576215,
+        "far_value": 139422,
+        "regular_jump": 30157,
+        "marked_cutoff": 7491,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 801624
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 38,
+      "max_cutoff": 45,
+      "min_k_sin": 5,
+      "load_floor": "25/3",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3036947548,
+        "far_value": 149156,
+        "regular_jump": 30975,
+        "marked_cutoff": 8126,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 790286
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 46,
+      "max_cutoff": 55,
+      "min_k_sin": 5,
+      "load_floor": "75/11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3210943034,
+        "far_value": 180027,
+        "regular_jump": 32240,
+        "marked_cutoff": 9039,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 772883
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "15",
+      "upper_aspect": "16",
+      "min_cutoff": 56,
+      "max_cutoff": 66,
+      "min_k_sin": 5,
+      "load_floor": "125/22",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3409209055,
+        "far_value": 283848,
+        "regular_jump": 33749,
+        "marked_cutoff": 10094,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 753046
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 15,
+      "max_cutoff": 18,
+      "min_k_sin": 5,
+      "load_floor": "200/9",
+      "k_sin_floor": "5",
+      "kernel_exponent": 7,
+      "costs_in_scale_units": {
+        "principal": 2993938591,
+        "far_value": 129423,
+        "regular_jump": 26848,
+        "marked_cutoff": 5707,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 794589
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 19,
+      "max_cutoff": 22,
+      "min_k_sin": 5,
+      "load_floor": "200/11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 9,
+      "costs_in_scale_units": {
+        "principal": 2933718186,
+        "far_value": 129513,
+        "regular_jump": 26841,
+        "marked_cutoff": 5757,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 800611
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 23,
+      "max_cutoff": 27,
+      "min_k_sin": 5,
+      "load_floor": "400/27",
+      "k_sin_floor": "5",
+      "kernel_exponent": 11,
+      "costs_in_scale_units": {
+        "principal": 2838732132,
+        "far_value": 131098,
+        "regular_jump": 27051,
+        "marked_cutoff": 5921,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 810110
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 28,
+      "max_cutoff": 33,
+      "min_k_sin": 5,
+      "load_floor": "400/33",
+      "k_sin_floor": "5",
+      "kernel_exponent": 13,
+      "costs_in_scale_units": {
+        "principal": 2878807256,
+        "far_value": 133794,
+        "regular_jump": 27445,
+        "marked_cutoff": 6192,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 806102
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 34,
+      "max_cutoff": 40,
+      "min_k_sin": 5,
+      "load_floor": "10",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2954907262,
+        "far_value": 137438,
+        "regular_jump": 28011,
+        "marked_cutoff": 6564,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798492
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 41,
+      "max_cutoff": 49,
+      "min_k_sin": 5,
+      "load_floor": "400/49",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3101559977,
+        "far_value": 146563,
+        "regular_jump": 28948,
+        "marked_cutoff": 7163,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 783825
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 50,
+      "max_cutoff": 60,
+      "min_k_sin": 5,
+      "load_floor": "20/3",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3297099181,
+        "far_value": 175630,
+        "regular_jump": 30185,
+        "marked_cutoff": 7952,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 764268
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "16",
+      "upper_aspect": "17",
+      "min_cutoff": 61,
+      "max_cutoff": 62,
+      "min_k_sin": 5,
+      "load_floor": "200/31",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3307694615,
+        "far_value": 184863,
+        "regular_jump": 30353,
+        "marked_cutoff": 8062,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 763208
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 14,
+      "max_cutoff": 17,
+      "min_k_sin": 5,
+      "load_floor": "25",
+      "k_sin_floor": "5",
+      "kernel_exponent": 6,
+      "costs_in_scale_units": {
+        "principal": 3025355542,
+        "far_value": 130732,
+        "regular_jump": 25952,
+        "marked_cutoff": 5385,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 791448
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 18,
+      "max_cutoff": 21,
+      "min_k_sin": 5,
+      "load_floor": "425/21",
+      "k_sin_floor": "5",
+      "kernel_exponent": 8,
+      "costs_in_scale_units": {
+        "principal": 2946911045,
+        "far_value": 129148,
+        "regular_jump": 26018,
+        "marked_cutoff": 5441,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 799292
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 22,
+      "max_cutoff": 26,
+      "min_k_sin": 5,
+      "load_floor": "425/26",
+      "k_sin_floor": "5",
+      "kernel_exponent": 10,
+      "costs_in_scale_units": {
+        "principal": 2841102228,
+        "far_value": 130316,
+        "regular_jump": 26257,
+        "marked_cutoff": 5589,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 809873
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 27,
+      "max_cutoff": 32,
+      "min_k_sin": 5,
+      "load_floor": "425/32",
+      "k_sin_floor": "5",
+      "kernel_exponent": 13,
+      "costs_in_scale_units": {
+        "principal": 2867757255,
+        "far_value": 132285,
+        "regular_jump": 26629,
+        "marked_cutoff": 5814,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 807207
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 33,
+      "max_cutoff": 39,
+      "min_k_sin": 5,
+      "load_floor": "425/39",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2938941172,
+        "far_value": 135327,
+        "regular_jump": 27185,
+        "marked_cutoff": 6146,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 800089
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 40,
+      "max_cutoff": 48,
+      "min_k_sin": 5,
+      "load_floor": "425/48",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3081974174,
+        "far_value": 141426,
+        "regular_jump": 28075,
+        "marked_cutoff": 6679,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 785784
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "17",
+      "upper_aspect": "18",
+      "min_cutoff": 49,
+      "max_cutoff": 58,
+      "min_k_sin": 5,
+      "load_floor": "425/58",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3254241891,
+        "far_value": 154812,
+        "regular_jump": 29127,
+        "marked_cutoff": 7316,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 768556
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 14,
+      "max_cutoff": 17,
+      "min_k_sin": 5,
+      "load_floor": "450/17",
+      "k_sin_floor": "5",
+      "kernel_exponent": 6,
+      "costs_in_scale_units": {
+        "principal": 3024651998,
+        "far_value": 129790,
+        "regular_jump": 25657,
+        "marked_cutoff": 5276,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 791518
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 18,
+      "max_cutoff": 21,
+      "min_k_sin": 5,
+      "load_floor": "150/7",
+      "k_sin_floor": "5",
+      "kernel_exponent": 8,
+      "costs_in_scale_units": {
+        "principal": 2945970821,
+        "far_value": 128852,
+        "regular_jump": 25766,
+        "marked_cutoff": 5343,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 799386
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 22,
+      "max_cutoff": 26,
+      "min_k_sin": 5,
+      "load_floor": "225/13",
+      "k_sin_floor": "5",
+      "kernel_exponent": 10,
+      "costs_in_scale_units": {
+        "principal": 2839800982,
+        "far_value": 130038,
+        "regular_jump": 26022,
+        "marked_cutoff": 5491,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 810003
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 27,
+      "max_cutoff": 32,
+      "min_k_sin": 5,
+      "load_floor": "225/16",
+      "k_sin_floor": "5",
+      "kernel_exponent": 13,
+      "costs_in_scale_units": {
+        "principal": 2865962002,
+        "far_value": 131955,
+        "regular_jump": 26404,
+        "marked_cutoff": 5711,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 807387
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 33,
+      "max_cutoff": 39,
+      "min_k_sin": 5,
+      "load_floor": "150/13",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 2936564874,
+        "far_value": 134821,
+        "regular_jump": 26960,
+        "marked_cutoff": 6032,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 800326
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 40,
+      "max_cutoff": 48,
+      "min_k_sin": 5,
+      "load_floor": "75/8",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3078884494,
+        "far_value": 139954,
+        "regular_jump": 27837,
+        "marked_cutoff": 6545,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 786094
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "18",
+      "upper_aspect": "19",
+      "min_cutoff": 49,
+      "max_cutoff": 55,
+      "min_k_sin": 5,
+      "load_floor": "90/11",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3187728067,
+        "far_value": 145650,
+        "regular_jump": 28547,
+        "marked_cutoff": 6965,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 775209
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 13,
+      "max_cutoff": 16,
+      "min_k_sin": 5,
+      "load_floor": "475/16",
+      "k_sin_floor": "5",
+      "kernel_exponent": 6,
+      "costs_in_scale_units": {
+        "principal": 3049922818,
+        "far_value": 128570,
+        "regular_jump": 25517,
+        "marked_cutoff": 5214,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 788991
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 17,
+      "max_cutoff": 20,
+      "min_k_sin": 5,
+      "load_floor": "95/4",
+      "k_sin_floor": "5",
+      "kernel_exponent": 8,
+      "costs_in_scale_units": {
+        "principal": 2954003202,
+        "far_value": 128355,
+        "regular_jump": 25631,
+        "marked_cutoff": 5280,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 798583
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 21,
+      "max_cutoff": 25,
+      "min_k_sin": 5,
+      "load_floor": "19",
+      "k_sin_floor": "5",
+      "kernel_exponent": 10,
+      "costs_in_scale_units": {
+        "principal": 2933930844,
+        "far_value": 129551,
+        "regular_jump": 25880,
+        "marked_cutoff": 5420,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 800590
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 26,
+      "max_cutoff": 31,
+      "min_k_sin": 5,
+      "load_floor": "475/31",
+      "k_sin_floor": "5",
+      "kernel_exponent": 12,
+      "costs_in_scale_units": {
+        "principal": 2861934781,
+        "far_value": 131550,
+        "regular_jump": 26277,
+        "marked_cutoff": 5645,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 807790
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 32,
+      "max_cutoff": 38,
+      "min_k_sin": 5,
+      "load_floor": "25/2",
+      "k_sin_floor": "5",
+      "kernel_exponent": 15,
+      "costs_in_scale_units": {
+        "principal": 2925990168,
+        "far_value": 134268,
+        "regular_jump": 26815,
+        "marked_cutoff": 5952,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 801384
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 39,
+      "max_cutoff": 46,
+      "min_k_sin": 5,
+      "load_floor": "475/46",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3039900448,
+        "far_value": 138192,
+        "regular_jump": 27558,
+        "marked_cutoff": 6381,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 789992
+    },
+    {
+      "region": "finite_high_angle",
+      "lower_aspect": "19",
+      "upper_aspect": "20",
+      "min_cutoff": 47,
+      "max_cutoff": 52,
+      "min_k_sin": 5,
+      "load_floor": "475/52",
+      "k_sin_floor": "5",
+      "kernel_exponent": 16,
+      "costs_in_scale_units": {
+        "principal": 3129266532,
+        "far_value": 141776,
+        "regular_jump": 28154,
+        "marked_cutoff": 6730,
+        "cutoff_atoms": 1
+      },
+      "margin_floor_millionths": 781055
+    }
+  ]
+}

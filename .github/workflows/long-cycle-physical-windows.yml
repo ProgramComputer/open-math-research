@@ -1,0 +1,75 @@
+name: Original long-cycle signs below the physical entrance
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-marked-regular-cutoff]
+    paths:
+      - '.github/workflows/long-cycle-physical-windows.yml'
+      - 'topics/long-cycle-excedances/marked-regular-cutoff/generate_physical_windows.py'
+      - 'topics/long-cycle-excedances/marked-regular-cutoff/check_physical_phases.py'
+      - 'topics/long-cycle-excedances/marked-regular-cutoff/occupancy-physical-results.json'
+      - 'topics/long-cycle-excedances/lean/intermediate-sign-reflection/generate.py'
+      - 'topics/long-cycle-excedances/lean/intermediate-sign-reflection/check.py'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  original-windows:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        cutoff: [20, 50]
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Obtain the original dyadic ledger and pinned Lean release
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin 2f8aca2851ed5b4e7a93ef0ebf212840c7367873
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Retrieve authenticated common-pin import objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
+      - name: Compile and replay the signs for the original adjacent rows
+        env:
+          CUTOFF: ${{ matrix.cutoff }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          args=(--cutoff "$CUTOFF" --project "$RUNNER_TEMP/physical-signs")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/generate_physical_windows.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/physical-windows.log"
+      - name: Retain generated Lean sources and proof objects
+        if: success()
+        env:
+          CUTOFF: ${{ matrix.cutoff }}
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/physical-signs"
+          dest="$RUNNER_TEMP/physical-window-proof"
+          mkdir "$dest"
+          cp "$src"/generated-ledger-"$CUTOFF"/* "$dest/"
+          cp "$src/.lake/build/lib/lean"/PhysicalLedgerCutoff"$CUTOFF"*.olean "$dest/"
+          (cd "$dest" && sha256sum *.olean > object-hashes.txt)
+      - name: Preserve verification log and checked proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-window-cutoff-${{ matrix.cutoff }}
+          path: |
+            ${{ runner.temp }}/physical-windows.log
+            ${{ runner.temp }}/physical-window-proof
+          retention-days: 30
