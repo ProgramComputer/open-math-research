@@ -1,0 +1,73 @@
+name: All-cutoff stable source rebuild
+on:
+  push:
+    branches: [review/long-cycle-stable-full]
+    paths: ['topics/long-cycle-excedances/lean/publication/round.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: plan
+        run: echo "matrix=$(jq -c '.groups' topics/long-cycle-excedances/lean/publication/round.json)" >> "$GITHUB_OUTPUT"
+  rebuild:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LEAN_NUM_THREADS: 1
+      GROUP: ${{ matrix.group }}
+      SRC: topics/long-cycle-excedances/lean/publication
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Authenticate and stage the complete research proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for wait in 0 5 20 60; do
+            sleep "$wait"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15754509067/zip" > raw.zip && break
+          done
+          echo 'f8a9a2307578ac79455290b644839e46412503bdf86c7046469de7fd7eada9e0  raw.zip' | sha256sum -c
+          unzip raw.zip
+          python3 -B "$SRC/full.py" stage all-cutoff-sources.tar.gz stable
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: stable
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Fetch pinned mathlib
+        working-directory: stable
+        run: |
+          lake exe cache get
+          df -h .
+      - name: Rebuild and retain successful modules
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          cd stable
+          lake env python3 -Bu "../$SRC/full.py" build "$GROUP" "$RUNNER_TEMP/out" 2 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stable-${{ matrix.group }}
+          path: |
+            ${{ runner.temp }}/out/*.tar
+            ${{ runner.temp }}/build.log
+          retention-days: 30
