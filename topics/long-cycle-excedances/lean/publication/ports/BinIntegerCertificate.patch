@@ -1,0 +1,5 @@
+--- BinIntegerCertificate.lean
++++ BinIntegerCertificate.lean
+@@ -15 +15 @@
+-  simp [binScaledTable,finsetSum_coeff,coeff_monomial,show j<N+1 by omega,hj]
++  simp [binScaledTable,finsetSum_coeff,coeff_monomial_apply,show j<N+1 by omega,hj]

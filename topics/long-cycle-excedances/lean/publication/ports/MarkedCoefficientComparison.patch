@@ -1,0 +1,8 @@
+--- MarkedCoefficientComparison.lean
++++ MarkedCoefficientComparison.lean
+@@ -54 +54 @@
+-      simp [coeff_monomial,hs]
++      simp [coeff_monomial_apply,hs]
+@@ -59 +59 @@
+-    simp [coeff_monomial,hne]
++    simp [coeff_monomial_apply,hne]

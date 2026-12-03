@@ -95,6 +95,7 @@ def selections(d):
     for group in ('mid','companion','projection','outer','lower'):
         add(group+'Data',[n for n in groups[group] if re.fullmatch(
             r'(?:MidAspect|CompanionAspect|Projection|LowerAspect)\d+(?:Fourier)?Height\d+Trace|Projection\d+FourierArithmetic\d+|Aspect18Height\d+Link|RationalAmplitudeHeight\d+',n)])
+    add('locate',['OriginalSmallOccupationPhaseTail','CertifiedPhysicalRows','PhysicalLedgerCutoff20RootLists','FiniteOccupationCutoff9'])
     groups['join']=set(d)
     return groups
 
