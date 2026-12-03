@@ -1,8 +1,6 @@
 """Stable Lean ports for former open-private commands and changed mathlib names."""
-from pathlib import Path
 import re
 
-PRIVATE = re.compile(r'^open private ([\w \n]+?)\s+from ([\w.]+)( in)?[ \t]*$',re.M)
 NAMES = {
     "PowerSeries.derivative ℝ": "(PowerSeries.derivative (R := ℝ))",
     "derivative ℝ": "(PowerSeries.derivative (R := ℝ))",
@@ -21,32 +19,9 @@ def apply(wd):
                 'FourierCircleContrast','FourierResolventDerivative','WideDensity','BernsteinProbability',
                 'DiscreteOddTail','ReflectedLogTail','PrincipalFactor','NormalizedColorBounds','BinCostTail'):
             sources[p]=raw.decode()
-    for p,s in list(sources.items()):
-        for names,mod,local in PRIVATE.findall(s):
-            path=wd/(mod.replace('.','/')+'.lean')
-            if path not in sources:sources[path]=path.read_text()
-    promoted={}
     for p,s in sources.items():
-        for names,mod,local in PRIVATE.findall(s):
-            path=wd/(mod.replace('.','/')+'.lean')
-            for name in names.split():
-                m=re.search(r'private (?:noncomputable )?(?:lemma|theorem|def|abbrev) '+name+r'\b',sources[path])
-                assert m,(name,path)
-                ns=re.findall(r'^namespace (\S+)',sources[path][:m.start()],re.M)[-1]
-                promoted[mod,name]=ns
-    for p,s in sources.items():
-        name='.'.join(p.relative_to(wd).with_suffix('').parts)
-        for mod,ident in promoted:
-            if name==mod:
-                s=re.sub(r'private ((?:noncomputable )?(?:lemma|theorem|def|abbrev) '+ident+r'\b)',r'\1',s)
-        if name=='RepositoryWideResidues' or 'from RepositoryWideResidues' in s:
-            s=re.sub(r'\bverticalArgument_odd_pole\b','wide_verticalArgument_odd_pole',s)
-        def opened(m):
-            names,mod,local=m.groups()
-            names=names.split()
-            scope=promoted[mod,names[0].removeprefix('wide_')]
-            return f"open {scope} ({' '.join(names)})"+(local or '')
-        s=PRIVATE.sub(opened,s)
+        if 'open private ' in s and 'import Batteries.Tactic.OpenPrivate' not in s:
+            s='import Batteries.Tactic.OpenPrivate\n'+s
         for before,after in NAMES.items():s=s.replace(before,after)
         if p.stem in ('FourierCircleContrast','FourierResolventDerivative','WideDensity','BernsteinProbability',
                 'DiscreteOddTail','ReflectedLogTail','PrincipalFactor','NormalizedColorBounds','BinCostTail'):

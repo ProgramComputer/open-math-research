@@ -92,6 +92,9 @@ def selections(d):
     add('angles',['RationalAmplitudeWeights','ProjectionNumericCap','LowerAspect13Box','RationalAmplitudeSelection'])
     for i in range(4):
         add(f'repair{i}',[n for n in d if re.fullmatch('OccupationSlab[0-9]+',n) and int(n[14:])%32==4+8*i])
+    for group in ('mid','companion','projection','outer','lower'):
+        add(group+'Data',[n for n in groups[group] if re.fullmatch(
+            r'(?:MidAspect|CompanionAspect|Projection|LowerAspect)\d+(?:Fourier)?Height\d+Trace|Projection\d+FourierArithmetic\d+|Aspect18Height\d+Link|RationalAmplitudeHeight\d+',n)])
     groups['join']=set(d)
     return groups
 

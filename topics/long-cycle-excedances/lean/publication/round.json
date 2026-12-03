@@ -1,35 +1,10 @@
 {
   "groups": [
-    "analytic",
-    "two"
+    "midData",
+    "companionData",
+    "projectionData",
+    "outerData",
+    "lowerData"
   ],
-  "previous": [
-    {
-      "id": 15765330655,
-      "sha256": "9f3df02bb7e94aabb320b2ededcc6cf07128e0c55bf080eb7bb5de3df8f89c55",
-      "group": "analytic",
-      "run": 47175174443,
-      "use": [
-        "analytic"
-      ]
-    },
-    {
-      "id": 15762755092,
-      "sha256": "9fdbf06b47a765a35e38c9ee471cf1919a16094f69252ed165a45277ce5a6079",
-      "group": "two",
-      "run": 47175174443,
-      "use": [
-        "two"
-      ]
-    },
-    {
-      "id": 15760844159,
-      "sha256": "1a969fb33d77b692fd634b201f0bf87beba4053b4c600b577ac419f127f640d4",
-      "group": "angles",
-      "run": 47176249175,
-      "use": [
-        "analytic"
-      ]
-    }
-  ]
+  "previous": []
 }
