@@ -153,9 +153,14 @@ theorem lower_aspect13_minor_ratio {n k i : ℕ} {b : Box}
   have hp₀ : 0 ≤ (p:ℝ)-1 := sub_nonneg.mpr (by exact_mod_cast hp)
   have hch := intermediate_minor_log_chord (k:=k) (i:=i) hs hC
   have hdom : ‖wideLogNumerator k s pole-wideLogNumerator k s principal‖ ≤ (b.lowerChord p:ℝ) := by
-    apply hch.trans
-    unfold Box.lowerChord Box.upperPi
-    push_cast
+    have hbase : ‖wideLogNumerator k s pole-wideLogNumerator k s principal‖ ≤
+        π*((p:ℝ)-1)*D*C := hch
+    have hcast : (b.lowerChord p:ℝ) = (22/7:ℝ)*((p:ℝ)-1)*(b.lowerDensity:ℝ)*C := by
+      unfold Box.lowerChord Box.upperPi C
+      push_cast
+      rfl
+    apply hbase.trans
+    rw [hcast]
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul (mul_le_mul_of_nonneg_right hπ hp₀) hD hD₀ (by positivity)) hC₀
   have hk : 2 ≤ k := by have := hb.1; have := hbox.1; omega
