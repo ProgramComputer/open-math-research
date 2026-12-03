@@ -1,4 +1,4 @@
-"""Replay the checked physical entrance and early windows at cutoff 37."""
+"""Replay checked physical entrances and the corresponding exact early windows."""
 
 import argparse
 from hashlib import sha256
@@ -13,6 +13,7 @@ HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent
 OCCUPATION = HERE.parents[1] / "marked-regular-cutoff"
 PROOFS = {
+    "OccupationRow",
     "OriginalPhaseTail",
     "OriginalSmallOccupationPhaseTail",
     "FinitePrefixPhaseWindows",

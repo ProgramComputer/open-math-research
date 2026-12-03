@@ -1,8 +1,8 @@
-name: Original finite long-cycle occupation windows
+name: Small-cutoff and aspect-two occupation pilot
 on:
   workflow_dispatch:
   push:
-    branches: [review/long-cycle-small-occupation-pilot, review/long-cycle-finite-occupation-throughput]
+    branches: [review/long-cycle-small-occupation-relaxed]
     paths:
       - '.github/workflows/long-cycle-finite-occupation.yml'
       - 'topics/long-cycle-excedances/lean/finite-occupation/**'
@@ -14,7 +14,15 @@ permissions:
 jobs:
   finite-pilot:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cutoff: 9
+            size: 40
+          - cutoff: 13
+            size: 26
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -45,12 +53,10 @@ jobs:
           src=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic
           git fetch --no-tags --depth=1 origin "$pin"
           git archive "$pin" "$src" | tar -x -C "$RUNNER_TEMP"
-          if [[ "$GITHUB_REF_NAME" = review/long-cycle-small-occupation-pilot ]]; then
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15680685259/zip" > "$RUNNER_TEMP/checked-finite-scalars.zip"
-            echo "09293b19ec90dbfa3ca7576eaa0c2f03639fce64f82345a7a9bf4afa00772e3d  $RUNNER_TEMP/checked-finite-scalars.zip" | sha256sum -c
-            unzip -q "$RUNNER_TEMP/checked-finite-scalars.zip" -d "$RUNNER_TEMP/checked-finite-scalars"
-          fi
-      - name: Rebuild the literal original cutoff-37 interlacing
+      - name: Rebuild the literal original pair at the new boundary
+        env:
+          PAIR_CUTOFF: ${{ matrix.cutoff }}
+          OLD_SIZE: ${{ matrix.size }}
         run: |
           set -euo pipefail
           ulimit -Sn 65536
@@ -62,14 +68,7 @@ jobs:
           if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
             args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
           fi
-          scalar_objects="$RUNNER_TEMP/checked-finite-scalars/finite-occupation-scalars"
-          if [[ -f "$scalar_objects/hashes.txt" ]]; then
-            args+=(--scalar-bundle "$scalar_objects")
-          fi
-          if [[ "$GITHUB_REF_NAME" = review/long-cycle-finite-occupation-throughput ]]; then
-            python3 -Bu "$src/lean/finite-occupation/plan-campaign.py" "$RUNNER_TEMP/finite-plan"
-            args+=(--fixture "$RUNNER_TEMP/finite-plan" --whole)
-          fi
+          args+=(--fixture "$src/lean/finite-occupation/tiny" --cutoff "$PAIR_CUTOFF" --size "$OLD_SIZE")
           "$RUNNER_TEMP/finite-occupation-python/bin/python" -Bu "$src/lean/finite-occupation/check-pilot.py" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-occupation-pilot.log"
       - name: Package verified scalar sources and objects
         if: always()
@@ -90,11 +89,11 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: finite-occupation-pilot
+          name: finite-occupation-boundary-${{ matrix.cutoff }}
           path: |
             ${{ runner.temp }}/finite-occupation-pilot.log
-            ${{ runner.temp }}/finite-occupation-proof/windows-k37.json
-            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationDataK37.lean
-            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationCutoff37.lean
+            ${{ runner.temp }}/finite-occupation-proof/windows-k${{ matrix.cutoff }}.json
+            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationDataK${{ matrix.cutoff }}.lean
+            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationCutoff${{ matrix.cutoff }}.lean
             ${{ runner.temp }}/finite-occupation-scalars
           retention-days: 30
