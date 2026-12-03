@@ -21,7 +21,7 @@ private theorem lower_mesh_le {b : Box} {k : ℕ} {s : ℝ}
   have hs : 0 < s := hsL.trans_le hsl
   let u := Nat.sqrt (16*(b.kLo-1))
   have hu₀ : (0:ℝ) < (u:ℝ)/4 := by
-    have h : 0 < u := Nat.sqrt_pos.mpr (by dsimp only [u]; omega)
+    have h : 0 < u := Nat.sqrt_pos.mpr (by omega)
     exact div_pos (Nat.cast_pos.mpr h) (by norm_num)
   have hsq : (u:ℝ)^2 ≤ 16*((b.kLo-1:ℕ):ℝ) := by
     exact_mod_cast Nat.sqrt_le' (16*(b.kLo-1))
@@ -82,7 +82,7 @@ theorem lower_aspect13_minor_label {n k i : ℕ} {s r W : ℝ}
   have hbound : (p:ℝ)^2-1 ≤ 140 := calc
     _ ≤ (6/(k:ℝ)+9/(k:ℝ)^2)*(1+(s/π)^2) := hsup
     _ ≤ (7/(k:ℝ))*(20*(k:ℝ)) := mul_le_mul hf (hnorm.trans hU) (by positivity) (by positivity)
-    _ = _ := by field_simp
+    _ = _ := by field_simp; norm_num
   by_contra! h
   have hp : (13:ℝ) ≤ p := by exact_mod_cast (show 13 ≤ p by dsimp only [p]; omega)
   nlinarith only [hbound,pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 13) hp 2]

@@ -5,19 +5,19 @@ noncomputable section
 namespace OpenMathResearch.LongCycleExcedances
 open Real
 
-/-- A coefficient bound and a pole-gap budget for a common circle imply a
-pointwise bound with the principal amplitude canceled exactly. -/
-theorem intermediate_scaled_logistic_trace_of_budget {n : ℕ} {s r R δ M B : ℝ}
+/-- A real log-numerator bound and a pole-gap budget imply a pointwise
+bound with the principal amplitude canceled exactly. -/
+theorem intermediate_scaled_logistic_trace_of_re_budget {n : ℕ} {s r R δ M B : ℝ}
     (hr : 0 < r) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
     (hbudget : (r/((π/r)*δ))*exp M*(r/R)^n ≤ B)
-    (G : ℂ → ℂ) (w p : ℂ) (hG : ‖G w-G p‖ ≤ M)
+    (G : ℂ → ℂ) (w p : ℂ) (hG : (G w-G p).re ≤ M)
     (gap : ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) :
     (r/(2*‖Complex.exp (G p)‖)*(r/R)^n) *
         ‖Complex.exp (G w)/(1+Complex.exp (w-s))‖ ≤ (π/r)*B := by
   have hU : 0 < ‖Complex.exp (G p)‖ := by rw [Complex.norm_exp]; positivity
   have hS : 0 < π/r := div_pos pi_pos hr
   have h1 :=
-    intermediate_logistic_trace_bound hδ hδ1 G w p hG gap
+    intermediate_logistic_trace_bound_of_re hδ hδ1 G w p hG gap
   calc
     _ ≤ (r/(2*‖Complex.exp (G p)‖)*(r/R)^n) *
       ((2/δ)*exp M*‖Complex.exp (G p)‖) :=
@@ -25,6 +25,16 @@ theorem intermediate_scaled_logistic_trace_of_budget {n : ℕ} {s r R δ M B : �
     _ = (r/δ)*exp M*(r/R)^n := by field_simp
     _ = (π/r)*((r/((π/r)*δ))*exp M*(r/R)^n) := by field_simp
     _ ≤ (π/r)*B := mul_le_mul_of_nonneg_left hbudget hS.le
+
+theorem intermediate_scaled_logistic_trace_of_budget {n : ℕ} {s r R δ M B : ℝ}
+    (hr : 0 < r) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
+    (hbudget : (r/((π/r)*δ))*exp M*(r/R)^n ≤ B)
+    (G : ℂ → ℂ) (w p : ℂ) (hG : ‖G w-G p‖ ≤ M)
+    (gap : ∀ l : ℤ, δ ≤ ‖w-(⟨s,(2*(l:ℝ)+1)*π⟩:ℂ)‖) :
+    (r/(2*‖Complex.exp (G p)‖)*(r/R)^n) *
+        ‖Complex.exp (G w)/(1+Complex.exp (w-s))‖ ≤ (π/r)*B :=
+  intermediate_scaled_logistic_trace_of_re_budget hr hR hδ hδ1 hbudget G w p
+    ((Complex.re_le_norm _).trans hG) gap
 
 theorem intermediate_scaled_logistic_trace {n : ℕ} {s r R δ M B : ℝ}
     (hr : 0 < r) (hR : 0 < R) (hδ : 0 < δ) (hδ1 : δ ≤ 1)
@@ -49,6 +59,7 @@ theorem intermediate_exp_neg_five_lt : Real.exp (-5) < (1/100:ℝ) := by
   rw [Real.exp_neg, ← one_div]
   exact one_div_lt_one_div_of_lt (by norm_num) h5
 
+#print axioms intermediate_scaled_logistic_trace_of_re_budget
 #print axioms intermediate_scaled_logistic_trace_of_budget
 #print axioms intermediate_scaled_logistic_trace
 #print axioms intermediate_exp_neg_five_lt

@@ -20,6 +20,7 @@ NEW = {
     "LowerAspect13PoleDecomposition", "LowerAspect13Harmonic", "LowerAspect13Phase",
     "LowerAspect13PhaseScalars", "LowerAspect13MinorSums", "LowerAspect13MinorArithmetic",
     "LowerAspect13MinorCertificate", "LowerAspect13MinorMath", "RationalAmplitudeRadial",
+    "IntermediateCircleNumerator", "IntermediateScaledTrace",
 }
 
 

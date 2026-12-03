@@ -31,7 +31,6 @@ private theorem lower_aspect13_scaled_trace {n k : ℕ} (hk : 13 ≤ k) (hK : k 
   let G := fun v : ℂ => numeratorTaylor k (numeratorLogSeries s) (v/(ρ:ℂ))
   have hρ : 0 < ρ := numeratorRadius_pos s
   have hp : r = ρ := original_principal_radius s
-  have hr : 0 < r := hp.symm ▸ hρ
   have hw : ‖w‖ = R := (norm_circleMap_zero R y).trans (abs_of_pos hR)
   have hnum (v : ℂ) : Complex.exp (G v) = T v :=
     exp_normalized_taylor_eq_contourNumerator (by omega) hs v
@@ -54,34 +53,12 @@ private theorem lower_aspect13_scaled_trace {n k : ℕ} (hk : 13 ≤ k) (hK : k 
         simp [c,numeratorLogSeries,radialAmplitudeCost]
       simpa only [G,numeratorTaylor,hc] using hh
     · exact lower_aspect13_actual_log_bound hk hK hs (hw.symm ▸ hlo) (hw.symm ▸ hhi)
-  have hden := odd_logistic_denominator_gap (w-s) hδ.le (fun l => by
-    have he : (s:ℂ)+(2*(l:ℂ)+1)*π*Complex.I = (⟨s,(2*(l:ℝ)+1)*π⟩:ℂ) :=
-      original_row_pole_eq_point s l
-    rw [sub_sub,he]
-    exact hgap w hw l)
-  have hden' : δ/2 ≤ ‖1+Complex.exp (w-s)‖ := (div_le_div_of_nonneg_left hδ.le
-    (by linarith) (by linarith : 1+δ≤2)).trans hden
-  have hamplitude : ‖T w‖ ≤ exp (lowerAspect13LogCost k s)*‖T p‖ := by
-    rw [←hnum w,←hnum p,Complex.norm_exp,Complex.norm_exp,←Real.exp_add]
-    apply exp_le_exp.mpr
-    rw [Complex.sub_re] at hcost
-    linarith only [hcost]
-  have hvalue : ‖originalFourierTrace k s R y‖ ≤
-      (2/δ)*exp (lowerAspect13LogCost k s)*‖T p‖ := by
-    change ‖T w/(1+Complex.exp (w-s))‖ ≤ _
-    rw [norm_div]
-    apply (div_le_div_of_nonneg_left (norm_nonneg _) (by positivity : (0:ℝ)<δ/2) hden').trans
-    apply (div_le_iff₀ (by positivity : (0:ℝ)<δ/2)).mpr
-    exact hamplitude.trans_eq (by field_simp)
-  have hU : 0 < ‖T p‖ := by rw [←hnum p,Complex.norm_exp]; positivity
-  have hh := mul_le_mul_of_nonneg_left hvalue (show 0 ≤ W by dsimp only [W]; positivity)
-  have heq : W*((2/δ)*exp (lowerAspect13LogCost k s)*‖T p‖) =
-      (π/r)*((r/((π/r)*δ))*exp (lowerAspect13LogCost k s)*(r/R)^n) := by
-    dsimp only [W]
-    field_simp [hδ.ne',hU.ne',pi_ne_zero,hr.ne']; ring
-  rw [heq,hp] at hh
+  have htrace := intermediate_scaled_logistic_trace_of_re_budget hρ hR hδ hδ₁ hB
+    G w p hcost (hgap w hw)
+  rw [hnum w,hnum p] at htrace
+  change (r/(2*‖T p‖)*(r/R)^n)*‖T w/(1+Complex.exp (w-s))‖ ≤ (π/r)*B
   rw [hp]
-  exact hh.trans (mul_le_mul_of_nonneg_left hB (by positivity))
+  exact htrace
 
 /-- The uniform lower-size circle budget supplies both literal Fourier
 boundary errors with the same radius and original principal normalization. -/

@@ -3,6 +3,7 @@ import IntermediateMinorChord
 import IntermediateMinorDensity
 import RepositoryPoleTransport
 import SmallWideJoinAngle
+import MiddleAssembly
 
 set_option autoImplicit false
 noncomputable section

@@ -3,9 +3,8 @@ import Mathlib.Data.Rat.Cast.Order
 import Mathlib.Tactic
 
 set_option autoImplicit false
-namespace OpenMathResearch.IntermediateMinorPoles
+namespace OpenMathResearch.IntermediateMinorPoles.Box
 open Finset
-namespace Box
 
 /-- The gamma density uses a lower square root rounded to a quarter. -/
 def lowerMesh (b : Box) : ℚ :=
@@ -59,7 +58,6 @@ theorem lower_joint_of_check {b : Box} (h : b.lowerChecks = true) :
     push_cast at e
     exact e
 
-end Box
-#print axioms Box.lower_neg_of_check
-#print axioms Box.lower_joint_of_check
-end OpenMathResearch.IntermediateMinorPoles
+#print axioms lower_neg_of_check
+#print axioms lower_joint_of_check
+end OpenMathResearch.IntermediateMinorPoles.Box
