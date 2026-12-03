@@ -92,10 +92,78 @@
       ],
       "id": 15676964134,
       "sha256": "5b3954a76266b9762aebd4c03dc5e507a1b3ff8c539b74871be39265fd4fc95f"
+    },
+    "lane5": {
+      "cutoffs": [
+        25,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        95
+      ],
+      "signs": "compile"
+    },
+    "lane6": {
+      "cutoffs": [
+        26,
+        36,
+        46,
+        56,
+        66,
+        76,
+        86,
+        96
+      ],
+      "signs": "compile"
+    },
+    "lane7": {
+      "cutoffs": [
+        27,
+        37,
+        47,
+        57,
+        67,
+        77,
+        87,
+        97
+      ],
+      "signs": "compile"
+    },
+    "lane8": {
+      "cutoffs": [
+        28,
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98
+      ],
+      "signs": "compile"
+    },
+    "lane9": {
+      "cutoffs": [
+        29,
+        39,
+        49,
+        59,
+        69,
+        79,
+        89,
+        99
+      ],
+      "signs": "compile"
     }
   },
   "active": [
-    "cutoff50",
-    "lane0"
+    "lane5",
+    "lane6",
+    "lane7",
+    "lane8",
+    "lane9"
   ]
 }

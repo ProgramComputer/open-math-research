@@ -49,12 +49,16 @@ def main():
                         raise ValueError(f"Missing or ambiguous scalar input {name}")
                     (scalars/name).write_bytes(packed.read(hits[0]))
         signed=root/"signed.zip"
-        download(batch,signed)
+        compile_signs = batch.get("signs") == "compile"
+        if not compile_signs:
+            download(batch,signed)
         subprocess.run([sys.executable,"-Bu",str(HERE/"verify_ranges.py"),"physical",str(args.project),
                         "--arithmetic-tree",str(args.arithmetic_tree),"--bundle",str(scalars),
                         "--split-from","169","--only",*map(str,row_ids)],check=True)
         command=[sys.executable,"-Bu",str(HERE/"verify_physical_join.py"),str(cutoffs[0]),str(args.project),
-                 "--used-rows","--signed-zip",str(signed),"--signed-sha256",batch["sha256"]]
+                 "--used-rows"]
+        if not compile_signs:
+            command += ["--signed-zip",str(signed),"--signed-sha256",batch["sha256"]]
         if len(cutoffs)>1:
             command+=["--also-cutoffs",*map(str,cutoffs[1:])]
         subprocess.run(command,check=True)
