@@ -73,6 +73,7 @@ def main():
     parser.add_argument("--retained-imports",type=Path)
     parser.add_argument("--verified-upstream",type=Path)
     parser.add_argument("--scalar-lanes",type=int,default=4)
+    parser.add_argument("--include-tiny",action="store_true")
     parser.add_argument("--cutoff-lanes",type=int,default=8)
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument("--scalar-lane",type=int)
@@ -80,7 +81,7 @@ def main():
     stage.add_argument("--join",action="store_true")
     args = parser.parse_args()
 
-    slabs,pairs = PLANNER["build_roster"]()
+    slabs,pairs = PLANNER["build_roster"](args.include_tiny)
     lanes = PLANNER["cutoff_lanes"](pairs,args.cutoff_lanes)
     scalar_ids = sorted({i for _,_,_,_,i in pairs})
     if (not 1<=args.scalar_lanes<=len(scalar_ids) or
@@ -125,10 +126,8 @@ def main():
     recover_outputs(args.evidence,project,objects,expected,args.cutoff_lanes,"cutoff")
     name = "FiniteOccupationRange"
     (project/(name+".lean")).write_text(PLANNER["aggregate"](pairs))
-    checked(name,["RepositoryQuotientAudit."+theorem for theorem in (
-        "original_finite_occupation_at_least_three_minus_one",
-        "original_finite_occupation_below_three",
-    )])
+    statements = PLANNER["BASE_THEOREMS"]+(PLANNER["TINY_THEOREMS"] if args.include_tiny else ())
+    checked(name,["RepositoryQuotientAudit."+theorem for theorem in statements])
     print(f"PASS {len(pairs)} original adjacent pairs",flush=True)
 
 
