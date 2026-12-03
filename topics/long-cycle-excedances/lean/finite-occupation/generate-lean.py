@@ -185,7 +185,7 @@ theorem original_pair_{n} :
   let u (i : ℕ) := dyadicModulus (window{n} i).upper (window{n} i).bits
   apply original_occupation_interlacing_of_phase_tail (n:={n}) (k:={k}) (e:={e}) (v:={v}) (G:=10000000)
     Row{900+scalar:03d}.certificate (by decide) (by decide) (by decide) (by decide)
-    (by decide) (by decide) (by decide) (by decide) l u
+    (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel) l u
   · intro i hi
     let idx : Fin {e-1} := ⟨i,hi⟩
     obtain ⟨hpos,hord,hw,hcap⟩ := window_bounds{n} idx
