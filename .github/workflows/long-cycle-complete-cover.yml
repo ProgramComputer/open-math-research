@@ -38,6 +38,6 @@ jobs:
           src="$PWD/topics/long-cycle-excedances/all-cutoffs/lean"
           cd "$RUNNER_TEMP/cover-pin"
           lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
-          lake exe cache get Mathlib/Tactic/IntervalCases.lean
+          lake exe cache get Mathlib.Tactic.IntervalCases
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           lake env python3 -Bu "$src/check_cover.py" "$RUNNER_TEMP/cover"
