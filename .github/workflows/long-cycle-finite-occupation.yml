@@ -45,6 +45,11 @@ jobs:
           src=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic
           git fetch --no-tags --depth=1 origin "$pin"
           git archive "$pin" "$src" | tar -x -C "$RUNNER_TEMP"
+          if [[ "$GITHUB_REF_NAME" = review/long-cycle-small-occupation-pilot ]]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15680685259/zip" > "$RUNNER_TEMP/checked-finite-scalars.zip"
+            echo "09293b19ec90dbfa3ca7576eaa0c2f03639fce64f82345a7a9bf4afa00772e3d  $RUNNER_TEMP/checked-finite-scalars.zip" | sha256sum -c
+            unzip -q "$RUNNER_TEMP/checked-finite-scalars.zip" -d "$RUNNER_TEMP/checked-finite-scalars"
+          fi
       - name: Rebuild the literal original cutoff-37 interlacing
         run: |
           set -euo pipefail
@@ -56,6 +61,10 @@ jobs:
           fi
           if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
             args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
+          fi
+          scalar_objects="$RUNNER_TEMP/checked-finite-scalars/finite-occupation-scalars"
+          if [[ -f "$scalar_objects/hashes.txt" ]]; then
+            args+=(--scalar-bundle "$scalar_objects")
           fi
           if [[ "$GITHUB_REF_NAME" = review/long-cycle-finite-occupation-throughput ]]; then
             python3 -Bu "$src/lean/finite-occupation/plan-campaign.py" "$RUNNER_TEMP/finite-plan"

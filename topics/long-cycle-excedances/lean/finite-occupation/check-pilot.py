@@ -112,6 +112,7 @@ def main():
     choices.add_argument("--size", type=int, action="append")
     choices.add_argument("--whole", action="store_true")
     parser.add_argument("--fixture", type=Path, default=HERE)
+    parser.add_argument("--scalar-bundle", type=Path, help="scalar sources and objects from an audited run")
     parser.add_argument("--retained-imports", type=Path)
     parser.add_argument("--verified-upstream", type=Path)
     args = parser.parse_args()
@@ -133,9 +134,28 @@ def main():
     checked, run, objects = prepare(project, arithmetic, args.retained_imports, args.verified_upstream, plan)
     selected = sorted({i for k,n,_,_,i in inputs if k==cutoff and n in sizes})
     slabs = json.loads((args.fixture / "slabs.json").read_text())["slabs"]
+    cached = {}
+    if args.scalar_bundle:
+        manifest = args.scalar_bundle / "hashes.txt"
+        for line in manifest.read_text().splitlines():
+            value, key = line.split()
+            if key in cached:
+                raise ValueError(f"Repeated scalar receipt for {key}")
+            cached[key] = value
     for i in selected:
         module, decl = scalar_source(project, arithmetic, i, slabs[i])
-        checked(module, [decl])
+        source, obj = module+".lean", module+".olean"
+        if source in cached and obj in cached:
+            for filename in (source,obj):
+                artifact = args.scalar_bundle / filename
+                if sha256(artifact.read_bytes()).hexdigest() != cached[filename]:
+                    raise ValueError(f"Different cached scalar bytes in {artifact}")
+            if (args.scalar_bundle/source).read_bytes() != (project/source).read_bytes():
+                raise ValueError(f"Different staged scalar source for {module}")
+            shutil.copyfile(args.scalar_bundle/obj, objects/obj)
+            print(f"Authenticated checked scalar {module} {cached[source]} {cached[obj]}",flush=True)
+        else:
+            checked(module, [decl])
     check_cutoff(project,roster,cutoff,sizes,checked,run,objects)
 
 
