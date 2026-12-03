@@ -11,3 +11,5 @@ Run the following command with Lean 4.33.1 on the path and a fresh build directo
 ```sh
 python3 -Bu topics/long-cycle-excedances/lean/all-cutoff-aggregation/check.py /tmp/original-all-cutoff-join
 ```
+
+Add `--archive /tmp/low-cutoff-imports.tar.gz` to save the checked dependency closure of `RepositoryOriginalAllCutoffs`. The archive contains one Lean source and one compiled object for each of its 739 reachable proof modules, with per-file SHA-256 digests in `manifest.json`. The receiving build must use the same Lean and mathlib pins. The GitHub Actions artifact is named `low-cutoff-imports`.

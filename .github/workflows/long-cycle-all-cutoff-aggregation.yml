@@ -30,11 +30,21 @@ jobs:
         run: |
           set -euo pipefail
           ulimit -Sn 65536
-          python3 -Bu topics/long-cycle-excedances/lean/all-cutoff-aggregation/check.py "$RUNNER_TEMP/all-cutoff-join" 2>&1 | tee "$RUNNER_TEMP/all-cutoff-join.log"
+          python3 -Bu topics/long-cycle-excedances/lean/all-cutoff-aggregation/check.py "$RUNNER_TEMP/all-cutoff-join" \
+            --archive "$RUNNER_TEMP/low-cutoff-imports.tar.gz" 2>&1 | tee "$RUNNER_TEMP/all-cutoff-join.log"
+          sha256sum "$RUNNER_TEMP/low-cutoff-imports.tar.gz" | tee -a "$RUNNER_TEMP/all-cutoff-join.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: all-cutoff-join-report
           path: ${{ runner.temp }}/all-cutoff-join.log
+          retention-days: 30
+      - name: Preserve checked low-cutoff imports
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: low-cutoff-imports
+          path: ${{ runner.temp }}/low-cutoff-imports.tar.gz
+          if-no-files-found: error
+          compression-level: 0
           retention-days: 30

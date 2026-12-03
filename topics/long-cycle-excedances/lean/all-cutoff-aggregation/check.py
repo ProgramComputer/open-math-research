@@ -12,6 +12,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent
 EXTERNAL = LEAN.parent / 'external-verification'
+PACKER = LEAN.parent / 'all-cutoffs/lean/pack_modules.py'
 V12_COMMIT = '46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554'
 V12_URL = 'https://github.com/AlexZander-666/long-cycle-excedance-interlacing.git'
 EARLY = (
@@ -155,7 +156,10 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('project',type=Path,help='fresh build directory')
     parser.add_argument('--source-only',action='store_true')
+    parser.add_argument('--archive',type=Path,help='save the checked import closure as a .tar.gz')
     args = parser.parse_args()
+    if args.source_only and args.archive is not None:
+        parser.error('--archive requires a compiled and replayed build')
     project = args.project.resolve()
     project.mkdir(parents=True)
     common = runpy.run_path(str(LEAN/'common-pin/check.py'))
@@ -164,6 +168,9 @@ def main():
     stage_sources(project,{name: path.read_bytes() for path,name in SOURCE_MODULES})
     if not args.source_only:
         audit_project(project,common)
+    if args.archive is not None:
+        pack = runpy.run_path(str(PACKER))['pack']
+        pack(project, {'RepositoryOriginalAllCutoffs'}, [], args.archive.resolve())
 
 
 if __name__ == '__main__':
