@@ -34,3 +34,12 @@ python3 -B "$topic/check-pilot.py" /tmp/finite-occupation-k37 --arithmetic-tree 
 ```
 
 The bounded cutoff-37 measure covers 176 original pairs in the two rosters. The complete candidate build is defined in the [campaign workflow](../../../../.github/workflows/long-cycle-finite-occupation-campaign.yml).
+
+## Coverage of the complete finite range
+
+The [Lean scope theorem](OriginalFiniteScopeCover.lean) partitions all pairs with $8\le k$, $2k\le n\le250$ between the earlier exact theorems and the proposed occupation inputs. Independent enumeration confirms 3,748 pairs in the checked ranges and 10,176 distinct occupation pairs. The complete occupation planner includes 166 exact scalar slabs and 68,896 early windows.
+
+```sh
+topic=topics/long-cycle-excedances/lean/finite-occupation
+python3 -B "$topic/plan-campaign.py" /tmp/full-finite-occupation-plan --include-tiny --scalar-lanes 12 --lanes 10
+```

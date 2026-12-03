@@ -43,6 +43,9 @@ esac
 
 proof_args=("$RUNNER_TEMP/finite-occupation-proof" "$campaign_evidence"
   --arithmetic-tree "$campaign_artifacts/$scalar_source")
+if [[ "${FINITE_INCLUDE_TINY:-0}" == 1 ]]; then
+  proof_args+=(--include-tiny --scalar-lanes 12 --cutoff-lanes 10)
+fi
 if [[ -f "$campaign_artifacts/quotient-import-objects.tar.zst" ]]; then
   proof_args+=(--retained-imports "$campaign_artifacts/quotient-import-objects.tar.zst")
 fi

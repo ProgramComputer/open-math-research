@@ -1,12 +1,15 @@
-name: Original finite occupation campaign
+name: Complete original finite occupation campaign
 on:
   workflow_dispatch:
   push:
-    branches: [review/long-cycle-finite-occupation-campaign]
+    branches: [review/long-cycle-finite-occupation-complete]
 
 permissions:
   actions: read
   contents: read
+
+env:
+  FINITE_INCLUDE_TINY: 1
 
 jobs:
   scalar:
@@ -14,8 +17,9 @@ jobs:
     timeout-minutes: 110
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        lane: [0, 1, 2, 3]
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -42,8 +46,9 @@ jobs:
     timeout-minutes: 130
     strategy:
       fail-fast: false
+      max-parallel: 4
       matrix:
-        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
