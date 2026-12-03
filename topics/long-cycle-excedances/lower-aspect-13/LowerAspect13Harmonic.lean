@@ -13,7 +13,7 @@ two through the original cutoff minus one. -/
 def principalHarmonic (k : ℕ) (z : ℂ) : ℂ :=
   ∑ j ∈ range (k-2), z^(j+2)/((j+2:ℕ):ℂ)
 
-private def radialHarmonicCost (k : ℕ) : ℚ :=
+def radialHarmonicCost (k : ℕ) : ℚ :=
   let a : ℚ := 1+3/k
   let q : ℚ := 1-1/k
   q^k+((List.range (k-2)).map fun j => (a^(j+2)-q^(j+2))/((j+2:ℕ):ℚ)).sum
@@ -29,13 +29,16 @@ private theorem list_sum_range {A : Type*} [AddCommMonoid A] (n : ℕ) (f : ℕ 
   | zero => simp
   | succ n ih => simp [List.range_succ,Finset.sum_range_succ,ih]
 
-private theorem real_radialHarmonicCost {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76) :
-    (1-1/(k:ℝ))^k+(∑ j ∈ range (k-2),
-      ((1+3/(k:ℝ))^(j+2)-(1-1/(k:ℝ))^(j+2))/((j+2:ℕ):ℝ)) ≤ 9 := by
+private theorem lower_radialHarmonicCost {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76) :
+    radialHarmonicCost k ≤ 9 := by
   let i : Fin 64 := ⟨k-13, by omega⟩
   have h := radialHarmonicCost_checked i
   change radialHarmonicCost (k-13+13) ≤ 9 at h
-  rw [Nat.sub_add_cancel hk] at h
+  rwa [Nat.sub_add_cancel hk] at h
+
+private theorem real_radialHarmonicCost {k : ℕ} {B : ℚ} (h : radialHarmonicCost k ≤ B) :
+    (1-1/(k:ℝ))^k+(∑ j ∈ range (k-2),
+      ((1+3/(k:ℝ))^(j+2)-(1-1/(k:ℝ))^(j+2))/((j+2:ℕ):ℝ)) ≤ (B:ℝ) := by
   have e := (Rat.cast_le (K:=ℝ)).mpr h
   unfold radialHarmonicCost at e
   rw [Rat.cast_add,Rat.cast_list_sum,List.map_map,list_sum_range] at e
@@ -85,9 +88,10 @@ private theorem inner_harmonic_le {k : ℕ} (hk : 2 ≤ k) {z : ℂ}
 
 /-- On the allowed inflated circle the real part of the actual, signed
 one-pole logarithm stays uniformly small throughout the lower cutoffs. -/
-theorem lower_aspect13_harmonic_circle {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+theorem harmonic_circle_of_radial_cost {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
+    (hB : radialHarmonicCost k ≤ B)
     {A : ℝ} (hA : 1 ≤ A) (ha : A ≤ 1+3/(k:ℝ)) {u : ℂ} (hu : ‖u‖ = 1) :
-    -(principalHarmonic k ((A:ℂ)*u)).re ≤ 107/10 := by
+    -(principalHarmonic k ((A:ℂ)*u)).re ≤ 17/10+(B:ℝ) := by
   let q : ℝ := 1-1/(k:ℝ)
   let a : ℝ := 1+3/(k:ℝ)
   let z : ℂ := (q:ℂ)*u
@@ -98,7 +102,7 @@ theorem lower_aspect13_harmonic_circle {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
   have hz : ‖z‖ = q := by
     change ‖(q:ℂ)*u‖ = q
     rw [norm_mul,Complex.norm_of_nonneg hq,hu,mul_one]
-  have hinner := inner_harmonic_le (by omega : 2 ≤ k) hz
+  have hinner := inner_harmonic_le hk hz
   have hd :
       ‖principalHarmonic k w-principalHarmonic k z‖ ≤
         ∑ j ∈ range (k-2), (a^(j+2)-q^(j+2))/((j+2:ℕ):ℝ) := by
@@ -116,11 +120,22 @@ theorem lower_aspect13_harmonic_circle {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
   have hdiff := (Complex.re_le_norm (principalHarmonic k z-principalHarmonic k w)).trans
     ((norm_sub_rev _ _).le.trans hd)
   rw [Complex.sub_re] at hdiff
-  have hsum := real_radialHarmonicCost hk hK
-  change q^k+(∑ j ∈ range (k-2), (a^(j+2)-q^(j+2))/((j+2:ℕ):ℝ)) ≤ 9 at hsum
-  change -(principalHarmonic k w).re ≤ 107/10
+  have hsum := real_radialHarmonicCost hB
+  change q^k+(∑ j ∈ range (k-2), (a^(j+2)-q^(j+2))/((j+2:ℕ):ℝ)) ≤ (B:ℝ) at hsum
+  change -(principalHarmonic k w).re ≤ 17/10+(B:ℝ)
   change -(principalHarmonic k z).re ≤ 17/10+q^k at hinner
   linarith only [hsum,hdiff,hinner]
 
+theorem lower_aspect13_radial_harmonic {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76) :
+    radialHarmonicCost k ≤ 9 := lower_radialHarmonicCost hk hK
+
+theorem lower_aspect13_harmonic_circle {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+    {A : ℝ} (hA : 1 ≤ A) (ha : A ≤ 1+3/(k:ℝ)) {u : ℂ} (hu : ‖u‖ = 1) :
+    -(principalHarmonic k ((A:ℂ)*u)).re ≤ 107/10 := by
+  convert harmonic_circle_of_radial_cost (by omega) (lower_aspect13_radial_harmonic hk hK)
+    hA ha hu using 1
+  norm_num
+
+#print axioms harmonic_circle_of_radial_cost
 #print axioms lower_aspect13_harmonic_circle
 end OpenMathResearch.LongCycleExcedances
