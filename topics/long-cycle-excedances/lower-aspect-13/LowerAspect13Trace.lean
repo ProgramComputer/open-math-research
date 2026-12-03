@@ -65,14 +65,14 @@ private theorem scaled_trace_of_radial_cost {n k : ℕ} (hk : 2 ≤ k) {loss : �
 
 /-- The uniform lower-size circle budget supplies both literal Fourier
 boundary errors with the same radius and original principal normalization. -/
-theorem contour_boundary_of_budget {n k : ℕ} {s : ℝ} {loss : ℚ}
+theorem contour_boundary_of_variable_budget {n k : ℕ} {s margin cap : ℝ} {loss : ℚ}
     (hk : 2 ≤ k) (hLoss : radialHarmonicCost k ≤ loss) (hs : 0 ≤ s)
     (budget : TwoCircleBudgetAt n k 2 s (numeratorRadius s)
-      (contourLogCost (loss:ℝ) k s) (13/8)) :
+      (contourLogCost (loss:ℝ) k s) margin) (hc : exp (-margin) < cap) :
     ∃ R : ℝ, ‖fourierRowPole s 0‖ < R ∧
       R ≤ (1+3/(k:ℝ))*‖fourierRowPole s 0‖ ∧
       (∀ l : ℤ, ‖fourierRowPole s l‖ ≠ R) ∧
-      OriginalFourierBoundaryCaps n k s R (1/5) (2/5) := by
+      OriginalFourierBoundaryCaps n k s R cap (2*cap) := by
   obtain ⟨R,δ,hlo,hhi,hδ,hδ₁,hgap,hbudget⟩ := budget
   have hreg (l : ℤ) : ‖fourierRowPole s l‖ ≠ R := by
     intro h
@@ -82,6 +82,26 @@ theorem contour_boundary_of_budget {n k : ℕ} {s : ℝ} {loss : ℚ}
   have hr := numeratorRadius_pos s
   have hi : ‖fourierRowPole s 0‖ < R := by rwa [original_principal_radius]
   have hi' : R ≤ (1+3/(k:ℝ))*‖fourierRowPole s 0‖ := by rwa [original_principal_radius]
+  have hbudget' : (numeratorRadius s/((π/numeratorRadius s)*δ))*exp (contourLogCost (loss:ℝ) k s)*
+      (numeratorRadius s/R)^n ≤ exp (-margin) := by
+    norm_num only [Rat.cast_div,Rat.cast_ofNat,Nat.cast_ofNat] at hbudget
+    rw [show (2*numeratorRadius s/((π/numeratorRadius s)*δ))/2 =
+      numeratorRadius s/((π/numeratorRadius s)*δ) by ring] at hbudget
+    exact hbudget.le
+  refine ⟨R,hi,hi',hreg,?_⟩
+  apply original_fourier_boundary_caps_of_scaled_trace hk hs hi.le
+    (exp_pos (-margin)).le hc (by linarith only [hc])
+  exact scaled_trace_of_radial_cost hk hLoss hs (hr.trans hlo) hlo.le hhi
+    hδ (hδ₁.trans (by norm_num)) hgap hbudget'
+
+theorem contour_boundary_of_budget {n k : ℕ} {s : ℝ} {loss : ℚ}
+    (hk : 2 ≤ k) (hLoss : radialHarmonicCost k ≤ loss) (hs : 0 ≤ s)
+    (budget : TwoCircleBudgetAt n k 2 s (numeratorRadius s)
+      (contourLogCost (loss:ℝ) k s) (13/8)) :
+    ∃ R : ℝ, ‖fourierRowPole s 0‖ < R ∧
+      R ≤ (1+3/(k:ℝ))*‖fourierRowPole s 0‖ ∧
+      (∀ l : ℤ, ‖fourierRowPole s l‖ ≠ R) ∧
+      OriginalFourierBoundaryCaps n k s R (1/5) (2/5) := by
   have hc : exp (-(13/8:ℝ)) < 1/5 := by
     have he := sum_le_exp_of_nonneg (by norm_num : (0:ℝ) ≤ 13/8) 7
     have he' : (5:ℝ) < exp (13/8) := by
@@ -89,17 +109,8 @@ theorem contour_boundary_of_budget {n k : ℕ} {s : ℝ} {loss : ℚ}
       linarith only [he]
     rw [exp_neg,←one_div]
     exact one_div_lt_one_div_of_lt (by norm_num) he'
-  have hbudget' : (numeratorRadius s/((π/numeratorRadius s)*δ))*exp (contourLogCost (loss:ℝ) k s)*
-      (numeratorRadius s/R)^n ≤ exp (-(13/8:ℝ)) := by
-    norm_num only [Rat.cast_div,Rat.cast_ofNat,Nat.cast_ofNat] at hbudget
-    rw [show (2*numeratorRadius s/((π/numeratorRadius s)*δ))/2 =
-      numeratorRadius s/((π/numeratorRadius s)*δ) by ring] at hbudget
-    exact hbudget.le
-  refine ⟨R,hi,hi',hreg,?_⟩
-  apply original_fourier_boundary_caps_of_scaled_trace hk hs hi.le
-    (exp_pos (-(13/8:ℝ))).le hc (by linarith only [hc])
-  exact scaled_trace_of_radial_cost hk hLoss hs (hr.trans hlo) hlo.le hhi
-    hδ (hδ₁.trans (by norm_num)) hgap hbudget'
+  simpa only [show (2:ℝ)*(1/5)=2/5 by norm_num] using
+    contour_boundary_of_variable_budget hk hLoss hs budget hc
 
 theorem lower_aspect13_boundary_of_budget {n k : ℕ} {s : ℝ}
     (hk : 13 ≤ k) (hK : k ≤ 76) (hs : 0 ≤ s)
