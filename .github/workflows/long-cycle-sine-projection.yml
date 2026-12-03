@@ -52,10 +52,25 @@ jobs:
             args+=(--verified-upstream "$RUNNER_TEMP/marked-upstream.zip")
           fi
           python3 -Bu topics/long-cycle-excedances/sine-projection/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/sine-projection.log"
+      - name: Retain the transitive source and object closure for the all-cutoff proof
+        run: |
+          set -euo pipefail
+          pin=69f21804484923773da3604ef97b74c9f385b911
+          git fetch --no-tags --depth=1 origin "$pin"
+          git show "$pin:topics/long-cycle-excedances/all-cutoffs/lean/pack_modules.py" > "$RUNNER_TEMP/pack_modules.py"
+          cd "$RUNNER_TEMP"
+          python3 -B - <<'PYTHON'
+          from pathlib import Path
+          from pack_modules import pack
+          project = Path("sine-projection")
+          pack(project, {"OriginalProjectionRanges"}, [project / "generated-amplitude"], Path("projection.tar.gz"))
+          PYTHON
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: sine-projection-report
-          path: ${{ runner.temp }}/sine-projection.log
+          path: |
+            ${{ runner.temp }}/sine-projection.log
+            ${{ runner.temp }}/projection.tar.gz
           retention-days: 30
