@@ -1,19 +1,7 @@
 --- PositiveCeilHorner.lean
 +++ PositiveCeilHorner.lean
-@@ -67,14 +67,14 @@
-       (s:ℝ)*∑ i ∈ range w, (c i : ℝ)*(-(y:ℝ))^i := by
-     have h := cast_le hlo
-     push_cast at h
--    exact h
-+    simpa only [Rat.cast_pow, Rat.cast_neg, Rat.cast_ofNat] using h
-   have hu := uncertainty_upper p d c w hy
-   change (∑ i ∈ range w, (c i : ℚ)*y^i)/2^36 ≤ (uncertainty p d cs : ℚ) at hu
-   have hupper : (∑ i ∈ range w, (c i : ℝ)*(y:ℝ)^i)/(2:ℝ)^36 ≤
-       (uncertainty p d cs : ℝ) := by
-     have h := cast_le hu
-     push_cast at h
--    exact h
-+    simpa only [Rat.cast_pow, Rat.cast_neg, Rat.cast_ofNat] using h
-   rw [← one_div_mul_eq_div] at hupper
-   push_cast
-   exact compressed_lower (by exact_mod_cast hs) perturb hupper hrounded
+@@ -1,3 +1,4 @@
++import Mathlib.Data.Rat.Cast.Lemmas
+ import RoundedHorner
+ import Mathlib.Data.Rat.BigOperators
+ import Mathlib.Data.Real.Basic
