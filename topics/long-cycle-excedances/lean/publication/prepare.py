@@ -50,11 +50,19 @@ def prepare_pilot(workspace):
                     workspace / "LiteralCycleLengthStatement.lean")
     shutil.copyfile(HERE / "AuditLongCycleFirstSplit.lean", workspace / "AuditLongCycleFirstSplit.lean")
     runpy.run_path(str(first_split / "emit.py"))["emit_cases"](workspace)
+    receipt_data = (first_split / "receipt.json").read_bytes()
+    proof_sources = json.loads(receipt_data)["sources"]
+    for module, expected in proof_sources.items():
+        relative = Path(*module.split(".")).with_suffix(".lean")
+        if digest((workspace / relative).read_bytes()) != expected:
+            raise ValueError(f"{module} differs from the first-split research receipt")
+    print(f"{len(proof_sources)} raw sources match the first-split research receipt")
     return {
         "source_revision": git_commit(),
         "original_research_compiler": common["COMPILER"],
         "original_research_mathlib": common["MATHLIB"],
         "certificate_data": FIRST_SPLIT_DATA,
+        "research_receipt_sha256": digest(receipt_data),
     }
 
 

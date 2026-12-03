@@ -9,6 +9,8 @@ successor row that can contain two cycles. [Original theorem](../early-first-spl
 
 The pilot stages the authenticated common-pin dependency sources and
 regenerates the 47 finite certificate modules from the checked data.
+It compares all 51 inputs named by the research receipt before applying
+the stable ports.
 The stable build uses Lean 4.36.0 at
 `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9` and mathlib at
 `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The staging report lists the
@@ -70,6 +72,14 @@ archive. The shared Lean 4.33.1 project held 5.8 GiB of mathlib build
 objects and the compiler occupied 2.7 GiB separately. The stable pilot
 uses a hosted Linux runner to keep the research cache available and to
 use the matching release binaries.
+
+The existing all-large-sizes source plan contains 442 repository
+modules and 16 direct frozen-module imports. The all-cutoff assembly
+also stages hundreds of authenticated external low-cutoff source
+modules and the separately generated finite-range proofs. Run the
+staging tool before estimating the full build from the number of local
+modules, and use the declaration and expression counts from the proof
+export to estimate replay.
 
 The published Catalan audit had 55,664 declarations and a 399,433,127-byte
 uncompressed export. The prism audit had 28,385 declarations and a
