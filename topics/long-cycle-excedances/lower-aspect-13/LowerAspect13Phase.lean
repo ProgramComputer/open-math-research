@@ -26,7 +26,9 @@ theorem principal_tilt_im_le_gamma_mesh {k : ℕ} {s C : ℝ} (hs : 0 < s)
   have hc : coherentPole s (-1) = (starRingEnd ℂ) (coherentPole s 0) := by
     simpa using coherentPole_conj s 0
   have hL : verticalArgument s (-π) = coherentPole s (-1) := by
-    convert verticalArgument_odd_pole s (-1) using 2 <;> norm_num
+    have he := verticalArgument_odd_pole s (-1)
+    norm_num at he
+    exact he
   have hU : verticalArgument s π = coherentPole s 0 := by
     simpa only [Int.cast_zero,mul_zero,zero_add,one_mul] using verticalArgument_odd_pole s 0
   have hpow : r^m ≤ s^m*C := by
@@ -75,7 +77,7 @@ theorem original_lower_aspect13_join_phase {n k : ℕ} (hn : 251 ≤ n) (hk : 13
     (principal_coherentPole_sq s)
   have hD := gamma_mesh_peak (show 1 ≤ k-1 by omega) hs₀
   simp only [Nat.cast_add_one] at hD
-  have hm := hD.trans (add_le_add_left (poisson_peak_stirling (show 0 < k-1 by omega)) _)
+  have hm := hD.trans (add_le_add (le_refl _) (poisson_peak_stirling (show 0 < k-1 by omega)))
   have him := (principal_tilt_im_le_gamma_mesh hs₀ hp).trans_lt (lower_aspect13_phase_mesh hn hk hs hm)
   have hangle : poleAngle s = smallWideJoinAngle n := by
     rw [poleAngle,show s = smallWideJoinLog n from rfl,small_wide_arctan_join hn]

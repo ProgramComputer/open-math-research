@@ -37,7 +37,7 @@ def lowerBoxChecks (box : ScalarBox) (c₁ : ℕ) (costs factors : List ℕ) : B
 
 private theorem geom_prefix_le {x : ℝ} (h₀ : 0 ≤ x) (h₁ : x < 1) (m : ℕ) :
     (∑ j ∈ range m, x^j) ≤ 1/(1-x) := by
-  rw [←tsum_geometric_of_lt_one h₀ h₁]
+  rw [one_div,←tsum_geometric_of_lt_one h₀ h₁]
   exact (summable_geometric_of_lt_one h₀ h₁).sum_le_tsum _ (fun j _ => pow_nonneg h₀ j)
 
 private theorem nonprincipal_log_cost_le_geom {k : ℕ} {s A Q R : ℝ}
@@ -52,11 +52,11 @@ private theorem nonprincipal_log_cost_le_geom {k : ℕ} {s A Q R : ℝ}
   have hA₀ := zero_le_one.trans hA₁
   have hq : Q < 1 := (le_mul_of_one_le_left hQ hA₁).trans_lt hgeo
   have hR : (numeratorRadius s/π)^2 ≤ (R/(piLower:ℝ))^2 := by
-    apply pow_le_pow_left₀ (by positivity)
+    apply pow_le_pow_left₀ (div_nonneg (numeratorRadius_pos s).le pi_pos.le)
     exact div_le_div₀ hr₀ hr hc pi_enclosure.1
   have hcoeff (j : ℕ) : ‖nonprincipalLogSeries s (j+2)‖ ≤ X*Q^j := by
     have hb := nonprincipal_log_series_bound s (show 2 ≤ j+2 by omega)
-    have hj : (2:ℝ) ≤ ((j+2:ℕ):ℝ) := by push_cast; positivity
+    have hj : (2:ℝ) ≤ ((j+2:ℕ):ℝ) := by exact_mod_cast (show 2 ≤ j+2 by omega)
     have hrj : (numeratorRadius s/π)^2/(2*((j+2:ℕ):ℝ)) ≤ X := by
       exact div_le_div₀ (sq_nonneg _) hR (by norm_num) (by linarith only [hj])
     have hm : 0 ≤ normalizedOddRadius s 1 := by
@@ -68,14 +68,15 @@ private theorem nonprincipal_log_cost_le_geom {k : ℕ} {s A Q R : ℝ}
       apply sum_le_sum
       intro j _
       have hpow := pow_le_pow_left₀ (show 0 ≤ 1+3/(k:ℝ) by positivity) hA (j+2)
-      refine (mul_le_mul (hcoeff j) (add_le_add_right hpow 1) (by positivity) (by positivity)).trans_eq ?_
+      refine (mul_le_mul (hcoeff j) (add_le_add hpow (le_refl 1)) (by positivity) (by positivity)).trans_eq ?_
       rw [pow_add A,mul_pow]
       ring
     _ = X*(A^2*(∑ j ∈ range (k-2), (A*Q)^j)+∑ j ∈ range (k-2), Q^j) := by
-      rw [mul_sum,sum_add_distrib,←mul_sum]
-    _ ≤ _ := mul_le_mul_of_nonneg_left
+      rw [←mul_sum,sum_add_distrib,←mul_sum]
+    _ ≤ X*(A^2*(1/(1-A*Q))+1/(1-Q)) := mul_le_mul_of_nonneg_left
       (add_le_add (mul_le_mul_of_nonneg_left (geom_prefix_le (mul_nonneg hA₀ hQ) hgeo _) (sq_nonneg A))
         (geom_prefix_le hQ hq _)) (by positivity)
+    _ = _ := by dsimp only [X]; ring
 
 private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
     {costs factors : List ℕ} (hfirst : 0 < box.firstCutoff)
@@ -106,8 +107,7 @@ private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
         dsimp only [A,lowerBoxGain]
         push_cast
         have hfirst' : (0:ℝ) < box.firstCutoff := Nat.cast_pos.mpr hfirst
-        apply add_le_add_left
-        exact div_le_div_of_nonneg_left (by norm_num) hfirst' (by exact_mod_cast hk₁)
+        exact add_le_add le_rfl (div_le_div_of_nonneg_left (by norm_num) hfirst' (by exact_mod_cast hk₁))
       have hR : numeratorRadius s ≤ R := by
         dsimp only [R,lowerBoxRadius]
         push_cast
@@ -118,7 +118,10 @@ private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
         exact (normalizedOddRadius_box hs hv (by norm_num [piLower]) pi_enclosure.1 1).trans
           (ratioArgument_upper box.lastHeight 1)
       have hQ : 0 ≤ Q := by dsimp only [Q,lowerBoxFirstMinor]; push_cast; positivity
-      have hgeoR : A*Q < 1 := by exact_mod_cast hgeo
+      have hgeoR : A*Q < 1 := by
+        have h := (Rat.cast_lt (K:=ℝ)).mpr hgeo
+        push_cast at h
+        exact h
       have htail := nonprincipal_log_cost_le_geom hA hR hQ hm hgeoR
       have hH : lowerHarmonicPrefix k ≤ (lowerHarmonicPrefixRat box.lastCutoff:ℝ) := by
         unfold lowerHarmonicPrefix lowerHarmonicPrefixRat
@@ -168,9 +171,13 @@ theorem lower_aspect13_leaf {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
   have hlog := lower_box_log_bound hfirst hk₁ hk₂ hk hs hhi hru hweights hcs hfs hv h₁
   simp only [lowerBoxChecks,Bool.and_eq_true,decide_eq_true_eq] at hcheck
   have hcost : (box.tick:ℝ)/8+(lowerBoxAmplitude box c₁ (c₁::costs) factors:ℝ)-
-      box.penaltyLowerAt 251 13 < -((13/8:ℚ):ℝ) := by exact_mod_cast hcheck.2
-  exact ScalarBox.twoCircleBudgetAt_of_log_bound hfirst (by decide) hcheck.1 hlog hcost
+      box.penaltyLowerAt 251 13 < -((13/8:ℚ):ℝ) := by
+    have h := (Rat.cast_lt (K:=ℝ)).mpr hcheck.2
+    push_cast at h ⊢
+    exact h
+  have h := ScalarBox.twoCircleBudgetAt_of_log_bound hfirst (by decide) hcheck.1 hlog hcost
     (by omega) hk₁ hk₂ hn ha hs hlo hhi (numeratorRadius_pos s) (sq_sqrt (by positivity)) hphase hru
+  simpa only [Rat.cast_div,Rat.cast_ofNat,Nat.cast_ofNat] using h
 
 /-- A lower-size rectangle in the cutoff and twice the contour height. -/
 def LowerBoxBudget (a b lo hi : ℕ) : Prop :=
