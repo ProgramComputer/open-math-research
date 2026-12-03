@@ -1,17 +1,9 @@
 {
   "groups": [
-    "low"
+    "rounding",
+    "analytic"
   ],
   "previous": [
-    {
-      "id": 15765908028,
-      "sha256": "8ba27c9185bfb829a633ba876e2c983904801fd475aeb2d621824877b11c628f",
-      "group": "low",
-      "run": 47175174443,
-      "use": [
-        "*"
-      ]
-    },
     {
       "id": 15765330655,
       "sha256": "9f3df02bb7e94aabb320b2ededcc6cf07128e0c55bf080eb7bb5de3df8f89c55",
@@ -107,6 +99,15 @@
       "sha256": "66c3a5bbacd3a0c55eb2258d20f6d90e6933930b34ff86866f016c775064fbbc",
       "group": "analytic",
       "run": 47188403245,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15770550662,
+      "sha256": "2d37ac1347a983006162c29c008503a8dca12c6d5cf1427fba2eaf0ec7e16456",
+      "group": "analytic",
+      "run": 47189306295,
       "use": [
         "*"
       ]
