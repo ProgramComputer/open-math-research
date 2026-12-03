@@ -1,6 +1,7 @@
-"""Verify every original two-cycle pair at lower sizes 192 through 250."""
+"""Verify original two-cycle pairs in a bounded lower-size range."""
 
 from argparse import ArgumentParser
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -15,22 +16,47 @@ BASE = WIDE['BASE']
 COMMON = runpy.run_path(str(LEAN / 'common-pin/check.py'))
 AUDIT = runpy.run_path(str(LEAN / 'compact-rows/check.py'))['audit_module']
 GENERATE = runpy.run_path(str(HERE / 'generate.py'))
-DIRS = (HERE, LEAN / 'finite-two-cycle-prefix', LEAN / 'finite-halfaxis',
+DIRS = (HERE, LEAN / 'finite-two-cycle-prefix', LEAN / 'finite-two-cycle-lower', LEAN / 'finite-halfaxis',
         LEAN / 'finite-halfaxis-block', LEAN / 'compact-rows', LEAN / 'two-cycle-determinant',
         *BASE['SOURCE_DIRS'], *(p for p in sorted(LEAN.glob('fourier-*')) if p.is_dir()))
 CHECKED = {'FiniteTwoCycleWindows', 'FiniteTwoCycleCertificate', 'FiniteTwoCyclePrefixRows'}
-STEM = 'FiniteTwoCycleDomain'
-LANES = 4
 
 
-def ranges():
-    return [(k, max(192, 2*k), min(250, 3*k-2)) for k in range(65,126)]
+@dataclass(frozen=True)
+class SizeRange:
+    first: int
+    last: int
+    stem: str
+    joined_module: str
+    endpoint: str
+    certificate_module: str
+    certificate_theorem: str
+    lanes: int
+
+    def cutoff_bounds(self):
+        return (self.first+1)//3+1, self.last//2
 
 
-def join_source(domain):
-    imports = '\n'.join(f'import {STEM}ProofK{k}' for k,_,_ in domain)
+UPPER = SizeRange(192, 250, 'FiniteTwoCycleDomain', 'FiniteTwoCycleRange',
+    'original_interlacing_two_cycle_through250', 'FiniteTwoCycleCertificate',
+    'original_two_cycle_interlacing_of_checked_windows', 4)
+LOWER = SizeRange(144, 191, 'LowerTwoCycleDomain', 'LowerTwoCycleRange',
+    'original_interlacing_two_cycle_144_through191', 'LowerSizeTwoCycleCertificate',
+    'original_lower_size_two_cycle_interlacing_of_checked_windows', 3)
+
+
+def ranges(size_range):
+    lo, hi = size_range.cutoff_bounds()
+    return [(k, max(size_range.first, 2*k), min(size_range.last, 3*k-2))
+            for k in range(lo, hi+1)]
+
+
+def join_source(size_range):
+    domain = ranges(size_range)
+    k_min, k_max = size_range.cutoff_bounds()
+    imports = '\n'.join(f'import {size_range.stem}ProofK{k}' for k,_,_ in domain)
     cases = '\n'.join(
-        f'  · exact {STEM}Cutoff{k}.original_pairs (n:=n) (by omega) (by omega)'
+        f'  · exact {size_range.stem}Cutoff{k}.original_pairs (n:=n) (by omega) (by omega)'
         for k,_,_ in domain)
     return f'''{imports}
 import Mathlib.Tactic.IntervalCases
@@ -42,24 +68,24 @@ set_option maxHeartbeats 0
 namespace RepositoryQuotientAudit
 open LongCycles LongCycleFinite
 
-theorem original_interlacing_two_cycle_through250 {{n k : ℕ}}
-    (hn : 192 ≤ n) (hN : n ≤ 250) (hlo : 2*k ≤ n) (hhi : n+1 < 3*k) :
+theorem {size_range.endpoint} {{n k : ℕ}}
+    (hn : {size_range.first} ≤ n) (hN : n ≤ {size_range.last}) (hlo : 2*k ≤ n) (hhi : n+1 < 3*k) :
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
-  have hk : 65 ≤ k := by omega
-  have hK : k ≤ 125 := by omega
+  have hk : {k_min} ≤ k := by omega
+  have hK : k ≤ {k_max} := by omega
   interval_cases k
 {cases}
 
-#print axioms original_interlacing_two_cycle_through250
+#print axioms {size_range.endpoint}
 end RepositoryQuotientAudit
 '''
 
 
-def plan():
+def plan(size_range):
     ordered = {}
     frozen = set()
-    for root in ('FiniteTwoCycleCertificate', 'FiniteTwoCyclePrefixRows'):
+    for root in (size_range.certificate_module, 'FiniteTwoCyclePrefixRows'):
         sources, pinned = BASE['plan'](root, {root}, DIRS)
         ordered.update(sources)
         frozen.update(pinned)
@@ -67,31 +93,36 @@ def plan():
     return ordered, frozen
 
 
-def lane_ranges():
-    lanes = [[] for _ in range(LANES)]
-    costs = [0] * LANES
+def lane_ranges(size_range):
+    lanes = [[] for _ in range(size_range.lanes)]
+    costs = [0] * size_range.lanes
     weighted = []
-    for k, first, last in ranges():
+    for k, first, last in ranges(size_range):
         windows = sum(4 if n <= 204 else 5 for n in range(first, last+1))
         weighted.append((2 * windows + 90, k, first, last))
     for cost, k, first, last in sorted(weighted, reverse=True):
-        lane = min(range(LANES), key=costs.__getitem__)
+        lane = min(range(size_range.lanes), key=costs.__getitem__)
         costs[lane] += cost
         lanes[lane].append((k, first, last))
     return tuple(tuple(sorted(lane)) for lane in lanes)
 
 
-def staged_sources(domain):
+def staged_sources(size_range, domain):
     for k, first, last in domain:
-        yield f'{STEM}DataK{k}', GENERATE['group_numeric'](k, first, last, stem=STEM), set()
-        yield f'{STEM}ProofK{k}', GENERATE['group_proof'](k, first, last, stem=STEM), {'original_pairs'}
+        yield f'{size_range.stem}DataK{k}', GENERATE['group_numeric'](k, first, last, stem=size_range.stem), set()
+        yield f'{size_range.stem}ProofK{k}', GENERATE['group_proof'](k, first, last, stem=size_range.stem,
+            certificate_module=size_range.certificate_module,
+            certificate_theorem=size_range.certificate_theorem), {'original_pairs'}
 
 
-def prepare(project, retained):
-    ordered, frozen = plan()
+def prepare(project, retained, size_range):
+    ordered, frozen = plan(size_range)
+    checked = CHECKED | {size_range.certificate_module}
+    if size_range == LOWER:
+        checked.add('LowerSizeTwoCycleDeterminant')
     BASE['start'](project, retained, COMMON)
-    BASE['compile_closure'](project, ordered, frozen, new=CHECKED, strict=True,
-        final='RepositoryQuotientAudit.original_two_cycle_interlacing_of_checked_windows')
+    BASE['compile_closure'](project, ordered, frozen, new=checked, strict=True,
+        final=f'RepositoryQuotientAudit.{size_range.certificate_theorem}')
     return project / '.lake/build/lib/lean'
 
 
@@ -99,14 +130,14 @@ def lane_directory(evidence, lane):
     return evidence / f'finite-two-cycle-objects-{lane}'
 
 
-def lane_check(project, retained, evidence, lane):
+def lane_check(project, retained, evidence, lane, size_range):
     started = perf_counter()
     destination = lane_directory(evidence, lane)
     destination.mkdir(parents=True)
-    objects = prepare(project, retained)
-    domain = lane_ranges()[lane]
+    objects = prepare(project, retained, size_range)
+    domain = lane_ranges(size_range)[lane]
     manifest = {}
-    for name, source, axioms in staged_sources(domain):
+    for name, source, axioms in staged_sources(size_range, domain):
         before = perf_counter()
         data = source.encode('utf-8')
         (project / f'{name}.lean').write_bytes(data)
@@ -120,13 +151,13 @@ def lane_check(project, retained, evidence, lane):
           f'{perf_counter()-started:.3f} wall seconds', flush=True)
 
 
-def join(project, retained, evidence):
-    objects = prepare(project, retained)
-    for lane, domain in enumerate(lane_ranges()):
+def join(project, retained, evidence, size_range):
+    objects = prepare(project, retained, size_range)
+    for lane, domain in enumerate(lane_ranges(size_range)):
         directory = lane_directory(evidence, lane)
         manifest = json.loads((directory / 'manifest.json').read_text())
         expected = {name: sha256(source.encode('utf-8')).hexdigest()
-                    for name, source, _ in staged_sources(domain)}
+                    for name, source, _ in staged_sources(size_range, domain)}
         if set(manifest) != set(expected):
             raise ValueError(f'Unexpected module set in lane {lane}')
         for name, source in expected.items():
@@ -135,10 +166,10 @@ def join(project, retained, evidence):
                 raise ValueError(f'Source or object hash mismatch for {name}')
             copyfile(obj, objects / obj.name)
             print(f'Loaded checked lane {lane} input {name}: {manifest[name]}', flush=True)
-    name = 'FiniteTwoCycleRange'
-    (project / f'{name}.lean').write_text(join_source(ranges()))
-    AUDIT(project, name, {'original_interlacing_two_cycle_through250'})
-    print(f'PASS: {sum(last+1-first for _,first,last in ranges())} original adjacent pairs', flush=True)
+    name = size_range.joined_module
+    (project / f'{name}.lean').write_text(join_source(size_range))
+    AUDIT(project, name, {size_range.endpoint})
+    print(f'PASS: {sum(last+1-first for _,first,last in ranges(size_range))} original adjacent pairs', flush=True)
 
 
 if __name__ == '__main__':
@@ -146,22 +177,26 @@ if __name__ == '__main__':
     parser.add_argument('project', type=Path, nargs='?')
     parser.add_argument('--retained-imports', type=Path)
     parser.add_argument('--evidence', type=Path)
-    parser.add_argument('--lane', type=int, choices=range(LANES))
+    parser.add_argument('--lane', type=int)
+    parser.add_argument('--lower-range', action='store_true')
     parser.add_argument('--plan', action='store_true')
     args = parser.parse_args()
+    size_range = LOWER if args.lower_range else UPPER
+    if args.lane is not None and args.lane not in range(size_range.lanes):
+        parser.error('lane number outside the selected range')
     if args.plan:
-        ordered, frozen = plan()
+        ordered, frozen = plan(size_range)
         print(f'{len(ordered)} common modules and {len(frozen)} frozen imports')
-        for lane, domain in enumerate(lane_ranges()):
+        for lane, domain in enumerate(lane_ranges(size_range)):
             pairs = sum(last+1-first for _,first,last in domain)
             print(f'Lane {lane}: {len(domain)} cutoffs, {pairs} pairs')
-        domain = ranges()
+        domain = ranges(size_range)
         print(f'{sum(last+1-first for _,first,last in domain)} pairs, {2*len(domain)+1} generated modules')
     elif args.project is None or args.evidence is None:
         parser.error('a fresh project directory and an evidence directory are required')
     else:
         archive = args.retained_imports.resolve(strict=True) if args.retained_imports is not None else None
         if args.lane is None:
-            join(args.project.resolve(), archive, args.evidence.resolve())
+            join(args.project.resolve(), archive, args.evidence.resolve(), size_range)
         else:
-            lane_check(args.project.resolve(), archive, args.evidence.resolve(), args.lane)
+            lane_check(args.project.resolve(), archive, args.evidence.resolve(), args.lane, size_range)
