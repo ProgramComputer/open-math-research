@@ -158,3 +158,18 @@ python3 -B check_high_physical_windows.py --upper --cutoff 222 --join-output "$f
 ```
 
 The three-row fixture has SHA-256 `d798cc8563cf531dc6c66bb319e65f1e7d1f261878da79d53acd3089337b7604`. At cutoff 222, every one of the 221 entrances in the remaining interval is immediate.
+
+### Outer range verification
+
+At revision `d9d0eccbb08de6f4fe2b6432d28530d27850b9f1`, Lean 4.33.1 (`819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` checked `RepositoryQuotientAudit.original_all_sizes_outer_occupation` and `RepositoryQuotientAudit.literal_all_sizes_outer_occupation`. The former proves strict interlacing after division by $X$ and weak interlacing of the original rows. The latter gives complete factorizations of the literal permutation sums for $8\le k\le n$ with $223\le k$ or $3996\le n$. Both declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. [Theorems](OriginalOuterOccupation.lean) · [Literal definition](../lean/all-large-sizes/LiteralCycleLengthStatement.lean) · [Hosted build](https://github.com/ProgramComputer/open-math-research/actions/runs/47010353313)
+
+The outer stage checked 566 tracked modules and generated two families of 328 amplitude modules each. The bundled checker replayed both amplitude roots and `OriginalOuterOccupation` successfully. The report archive has SHA-256 `ae0eef55252b64c5b186d089d38bb04d811ce3774cf003cf74d063c974e63b4e`. The range theorem combines previously checked deductions, so it contributes zero additional pairs to their union.
+
+From this directory, use a fresh absolute project path and set `arithmetic` to the arithmetic subdirectory at revision `d275bbd29f3e4e7736ffaf297f1a5ce3a5bfdee1`. The workflow shows the optional reuse of checked arithmetic objects. [Reproduction workflow](../../../.github/workflows/long-cycle-marked-regular.yml)
+
+~~~sh
+python3 -Bu verify_lean.py "$project"
+python3 -Bu verify_ranges.py early "$project" --arithmetic-tree "$arithmetic"
+python3 -Bu verify_ranges.py adaptive "$project" --arithmetic-tree "$arithmetic" --split-from 155
+python3 -Bu verify_outer.py "$project" --jobs 2
+~~~

@@ -1,10 +1,14 @@
-# The cutoff coefficient with a distinguished regular factor
+# Consecutive interlacing at large cutoff or large lower size
 
-For $n\ge600$ and $4k\le n\le6k$, consider the strict-excedance polynomials $E_{n,k}$ and $E_{n+1,k}$ on permutations whose cycles all have length at least $k$. The proposed estimate below supplies a positive determinant for their middle roots. With the existing exterior theorem, this would cover 984,900 pairs of the remaining Lean criterion. That count restricts to $8\le k<1000$ and $n<10000$. The complete mathematical interlacing argument already appears in the [all-cutoff package](../all-cutoffs/README.md). This shorter estimate addresses its formal verification. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
+Let $8\le k\le n$. If $k\ge223$ or $n\ge3996$, the strict-excedance polynomials of permutations with minimum cycle length $k$ at sizes $n$ and $n+1$ have a simple common zero at the origin. All their other roots are simple and negative. They strictly alternate, with both outside roots in the successor row. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) · [Proof by ranges](OriginalOuterOccupation.lean) · [All-cutoff argument](../all-cutoffs/README.md)
 
-**Formal verification**　⬜ None for the determinant on this range. The two rational calculations have run. An independent agent checked the marked-factor argument, both pole tails and the two original row sizes. Its separate fixed-point calculation reproduced both bounds. The original-row Lean integration remains pending. [Independent review](https://github.com/ProgramComputer/open-math-research/pull/413#pullrequestreview-6159623895) · [Separate calculation](review.py)
+**Formal verification**　🟨 Partial · Lean 4 for the all-cutoff conjecture. Lean checks the entire outer range above, including the translation to literal permutation sums and complete linear factorizations. The remaining rectangle for this step has $8\le k\le222$ and $k\le n\le3995$. [Verification record](occupation.md#outer-range-verification) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
 
-The [degree-dependent exponential bound](occupation.md) extends the determinant comparison to the first four-cycle boundary, all aspects from four through eighteen at minimum cutoff 250, and the archived high-angle regimes. A separate implementation reconstructs the coefficient majorant by powering the positive series.
+The argument splits at $n=2k$, $3k-1$, $4k$, $18k$, $20k$ and the large-size threshold. The [occupation estimate](occupation.md) bounds the contributions of nonprincipal poles by keeping track of the degrees used in each product. Fourteen closed bands cover the central region once $k\ge223$. If $n\ge3996$ and $n\lt18k$, then $k\gt222$ as well.
+
+## Earlier determinant estimate
+
+The estimate below treats $n\ge600$ and $4k\le n\le6k$. An independent agent checked the marked-factor argument, both pole tails and the two original row sizes. Its separate fixed-point calculation reproduced both bounds. The Lean proof of the outer theorem uses the degree-dependent occupation estimate. [Independent review](https://github.com/ProgramComputer/open-math-research/pull/413#pullrequestreview-6159623895) · [Separate calculation](review.py)
 
 ## Statement and existing identity
 
