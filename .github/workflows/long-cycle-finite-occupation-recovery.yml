@@ -9,6 +9,8 @@ permissions:
 
 env:
   FINITE_INCLUDE_TINY: '1'
+  FINITE_RECLAIM_EARLY: '0'
+  FINITE_PRIOR_SCALAR_PRODUCERS: ''
   FINITE_ORIGINAL_RUN: '47027554339'
   FINITE_ORIGINAL_SHA: 5826deb95af90f6d806b252cdae7c8012cdc9462
   FINITE_DRIVER: topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh
@@ -18,8 +20,9 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
-      prior-run: ${{ steps.plan.outputs.reuse == 'true' && env.FINITE_ORIGINAL_RUN || '' }}
+      prior-run: ${{ steps.plan.outputs.prior-run }}
       repair: ${{ steps.plan.outputs.repair }}
+      early: ${{ steps.plan.outputs.early }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -30,17 +33,42 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          read -r proof_sha status result < <(gh run view "$FINITE_ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" \
-            --json headSha,status,conclusion --jq '[.headSha,.status,.conclusion] | @tsv')
-          [[ "$proof_sha" == "$FINITE_ORIGINAL_SHA" && "$status" == completed && "$result" != success ]]
+          state="$RUNNER_TEMP/original-scalar-state.json"
+          gh run view "$FINITE_ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" --json headSha,status,conclusion,jobs > "$state"
+          read -r proof_sha status result < <(jq -r '[.headSha,.status,.conclusion] | @tsv' "$state")
+          [[ "$proof_sha" == "$FINITE_ORIGINAL_SHA" && "$result" != success ]]
+          echo "early=$FINITE_RECLAIM_EARLY" >> "$GITHUB_OUTPUT"
+          held_args=()
+          if [[ "$FINITE_RECLAIM_EARLY" == 1 ]]; then
+            while IFS= read -r lane; do
+              held_args+=(--held-lane "$lane")
+            done < <(jq -r '.jobs[] | select(.status == "in_progress") | .name | capture("^scalar \\((?<lane>[0-9]+)\\)$").lane' "$state")
+          else
+            [[ "$status" == completed ]]
+          fi
           old="$RUNNER_TEMP/original-scalar-checkpoints"
           mkdir -p "$old"
-          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$FINITE_ORIGINAL_RUN/artifacts" \
-            --jq '.artifacts[] | select(.name | startswith("scalar-")) | .name')
-          if [[ -n "$existing" ]]; then
-            gh run download "$FINITE_ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$old"
+          if [[ -n "$FINITE_PRIOR_SCALAR_PRODUCERS" ]]; then
+            python3 -B topics/long-cycle-excedances/lean/finite-occupation/download-scalar-checkpoints.py "$old"
+          else
+            existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$FINITE_ORIGINAL_RUN/artifacts" \
+              --jq '.artifacts[] | select(.name | startswith("scalar-")) | .name')
+            if [[ -n "$existing" ]]; then
+              gh run download "$FINITE_ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$old"
+              echo "prior-run=$FINITE_ORIGINAL_RUN" >> "$GITHUB_OUTPUT"
+            fi
           fi
-          python3 -B topics/long-cycle-excedances/lean/finite-occupation/plan-scalar-recovery.py "$old" | tee -a "$GITHUB_OUTPUT"
+          printf '%s\n' "${held_args[@]}" > "$RUNNER_TEMP/held-lanes.txt"
+          python3 -B topics/long-cycle-excedances/lean/finite-occupation/plan-scalar-recovery.py "$old" "${held_args[@]}" \
+            | tee "$RUNNER_TEMP/scalar-repair-matrix.txt" | tee -a "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finite-reclaim-plan
+          path: |
+            ${{ runner.temp }}/original-scalar-state.json
+            ${{ runner.temp }}/held-lanes.txt
+            ${{ runner.temp }}/scalar-repair-matrix.txt
+          retention-days: 30
 
   repair:
     if: ${{ needs.plan.outputs.repair == 'true' }}
@@ -83,7 +111,7 @@ jobs:
           retention-days: 30
 
   cutoff:
-    if: ${{ always() && needs.plan.result == 'success' && (needs.repair.result == 'success' || (needs.repair.result == 'skipped' && needs.plan.outputs.repair == 'false')) }}
+    if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.early != '1' && (needs.repair.result == 'success' || (needs.repair.result == 'skipped' && needs.plan.outputs.repair == 'false')) }}
     needs: [plan, repair]
     runs-on: ubuntu-24.04
     timeout-minutes: 145

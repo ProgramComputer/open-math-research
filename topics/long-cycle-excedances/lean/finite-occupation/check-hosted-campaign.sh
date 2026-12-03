@@ -33,7 +33,9 @@ git archive "$scalar_pin" "$scalar_source" | tar -x -C "$campaign_artifacts"
 case "$1" in
   --scalar-lane|--repair-scalar) ;;
   --cutoff-lane|--join)
-    if [[ -n "${FINITE_PRIOR_SCALAR_RUN:-}" ]]; then
+    if [[ -n "${FINITE_PRIOR_SCALAR_PRODUCERS:-}" ]]; then
+      "$campaign_python" -B "$campaign_topic/lean/finite-occupation/download-scalar-checkpoints.py" "$campaign_evidence"
+    elif [[ -n "${FINITE_PRIOR_SCALAR_RUN:-}" ]]; then
       gh run download "$FINITE_PRIOR_SCALAR_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$campaign_evidence"
     fi
     if [[ "${FINITE_SKIP_CURRENT_SCALAR:-0}" != 1 ]]; then
