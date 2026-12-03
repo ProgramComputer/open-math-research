@@ -127,9 +127,19 @@ and `lake env leanchecker --verbose OccupationAdaptiveRanges`.
 [Checked selector at the source commit](https://github.com/ProgramComputer/open-math-research/blob/589dd310dce74697d7c21e52963a53de6cbd9d9f/topics/long-cycle-excedances/marked-regular-cutoff/OccupationAdaptiveRanges.lean)
 
 The physical-angle reification reproduced all five ceilings and the
-exact margin of each of the eighteen input rows. The hosted kernel
-checks are staged one row per job.
-[Physical-angle batch](https://github.com/ProgramComputer/open-math-research/actions/runs/47002183926)
+exact margin of each of the eighteen input rows. All eighteen hosted
+jobs completed, with 72 module replays. Their retained sources and
+objects match the regenerated files and checked hashes.
+[Physical-angle compiler and replay reports](https://github.com/ProgramComputer/open-math-research/actions/runs/47002183926)
+
+All three higher-size certificates `Row187.certificate` through
+`Row189.certificate` compiled and replayed in twelve module checks.
+The retained Lean sources reproduced byte for byte. Their compiled
+objects matched the archived hashes.
+[Higher-size compiler and replay reports](https://github.com/ProgramComputer/open-math-research/actions/runs/47006946736)
+
+The three upper-size rows use the same split checker.
+[Upper-size arithmetic batch](https://github.com/ProgramComputer/open-math-research/actions/runs/47010602700)
 
 An independent agent-assisted review at
 `e09a96f04f6d1130171ab2c372572cb9d3d21579` compared the sixteen
