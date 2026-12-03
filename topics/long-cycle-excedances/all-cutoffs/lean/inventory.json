@@ -1,0 +1,49 @@
+{
+  "bundles": {
+    "contours": {
+      "id": 15686001222,
+      "member": "contours.tar.gz",
+      "sha256": "68c9e0152a0099b1b7835c24b14ca9ba46348d8c5a47427faf1096347920ecb4"
+    },
+    "low": {
+      "id": 15689804625,
+      "member": "low-cutoff-imports.tar.gz",
+      "sha256": "6741325de1aa69ee3077f77f1daa4f21517090b2e5510198cc155d03f759bfdb"
+    },
+    "outer": {
+      "id": 15743992665,
+      "member": "outer-aligned.tar.gz",
+      "sha256": "df72b21cbcf30cb22ce5974a1d418fe8528bb31aeef925ec767680571f5af290"
+    },
+    "physical-0": {
+      "id": 15748228594,
+      "member": "physical-0.tar.gz",
+      "sha256": "9d0ef54a0e7476eb4418bc84b3f0c22ac5b49296da7e335ce190dfa0ce0b8f07"
+    },
+    "physical-1": {
+      "id": 15749360139,
+      "member": "physical-1.tar.gz",
+      "sha256": "02985c0da7c2af9423c2280f3bde110a4dc945732926bb8a7aa74fcfad96767c"
+    },
+    "physical-2": {
+      "id": 15748202516,
+      "member": "physical-2.tar.gz",
+      "sha256": "5b0eba95671fbea6123bfe35bf1f753aea3b36437998ff626b1301baf287f48f"
+    },
+    "physical-3": {
+      "id": 15747003683,
+      "member": "physical-3.tar.gz",
+      "sha256": "eb380aa8a5087a31e7dea21cfc19b24659214c99b9826cdedd9d29dd9c1c0cad"
+    },
+    "projection": {
+      "id": 15748715785,
+      "member": "projection-aligned.tar.gz",
+      "sha256": "2748912efb79e37400bc0c6f654ee32dd2c60915b5eeef7ab551cfc4ff65565d"
+    },
+    "short": {
+      "id": 15755295932,
+      "member": "original-short-complete.tar.gz",
+      "sha256": "45854afc485e013739c2c5429539a1da60ad1cc2701843c652fed2de7ce77bee"
+    }
+  }
+}
