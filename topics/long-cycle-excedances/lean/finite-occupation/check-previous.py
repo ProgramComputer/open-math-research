@@ -12,19 +12,20 @@ HERE = Path(__file__).resolve().parent
 LEAN = HERE.parent
 
 
-def recover_two_cycle_leaves(driver, size_range, directory, objects):
+def recover_two_cycle_leaves(driver, size_range, directory, project, objects):
     modules = 0
     for lane,domain in enumerate(driver["lane_ranges"](size_range)):
         folder = driver["lane_directory"](directory,lane)
         manifest = json.loads((folder/"manifest.json").read_text())
-        expected = {name:sha256(source.encode()).hexdigest()
+        expected = {name:source.encode()
                     for name,source,_ in driver["staged_sources"](size_range,domain)}
         if set(manifest) != set(expected):
             raise ValueError(f"Different {size_range.stem} two-cycle lane {lane}")
         for name,source in expected.items():
             obj = folder/(name+".olean")
-            if manifest[name] != {"source":source,"object":sha256(obj.read_bytes()).hexdigest()}:
+            if manifest[name] != {"source":sha256(source).hexdigest(),"object":sha256(obj.read_bytes()).hexdigest()}:
                 raise ValueError(f"Different two-cycle proof at {name}")
+            (project/(name+".lean")).write_bytes(source)
             shutil.copyfile(obj,objects/obj.name)
             modules += 1
     print(f"Authenticated {modules} {size_range.stem} proof objects",flush=True)
@@ -45,7 +46,7 @@ def load_two_cycle(project, evidence, checked, objects):
     for group in ("UPPER","LOWER"):
         size_range = driver[group]
         directory = evidence / group.lower()
-        recover_two_cycle_leaves(driver,size_range,directory,objects)
+        recover_two_cycle_leaves(driver,size_range,directory,project,objects)
         name = size_range.joined_module
         payload = driver["join_source"](size_range)
         if (LEAN/"finite-two-cycle-cohort"/(name+".lean")).read_text() != payload:
@@ -58,7 +59,8 @@ def build_direct(project, base):
     dirs = (LEAN/"finite-residual", LEAN/"finite-halfaxis-block", LEAN/"finite-halfaxis",
             LEAN/"compact-rows", *base["SOURCE_DIRS"])
     ordered, frozen = {}, set()
-    for root in ("FiniteResidualRange","ActiveCutoffNineProof"):
+    for root in ("FiniteResidualRange","ActiveCutoffNineProof","HalfAxisBlock",
+                 "ArithmeticBlocks","SplitHalfAxis"):
         sources,pinned = base["plan"](root,set(),tuple(dict.fromkeys(dirs)))
         ordered.update(sources)
         frozen.update(pinned)
@@ -69,7 +71,7 @@ def build_direct(project, base):
                             final="RepositoryQuotientAudit.original_short_finite_residual")
 
 
-def load_cutoff_eight(evidence, objects):
+def load_cutoff_eight(evidence, project, objects):
     folder = LEAN/"finite-halfaxis-block"
     driver = runpy.run_path(str(folder/"check_prefix.py"))
     expected_archives = dict(re.findall(r"^\| `(common|lane-\d+|final)` \| \d+ \| `([a-f0-9]{64})`",
@@ -99,6 +101,11 @@ def load_cutoff_eight(evidence, objects):
         if count!=1186:
             raise ValueError("Unexpected number of cutoff-eight lane modules")
         print(f"Authenticated {count} archived cutoff-eight lane objects",flush=True)
+        for source in (archived/driver["GENERATED"]).glob("*.lean"):
+            target = project/source.name
+            if target.exists() and target.read_bytes()!=source.read_bytes():
+                raise ValueError(f"Conflicting generated cutoff-eight source for {source.name}")
+            shutil.copyfile(source,target)
         for source in (archived/driver["OBJECTS"]).rglob("*.olean*"):
             relative = source.relative_to(archived/driver["OBJECTS"])
             target = objects/relative
@@ -110,7 +117,7 @@ def load_cutoff_eight(evidence, objects):
 def complete(project, evidence, checked, objects, base):
     build_direct(project,base)
     load_two_cycle(project,evidence,checked,objects)
-    load_cutoff_eight(evidence/"cutoff-eight",objects)
+    load_cutoff_eight(evidence/"cutoff-eight",project,objects)
     for module, theorem in (
         ("OriginalFiniteCoverDispatch","original_finite_scope_dispatch"),
         ("OriginalShortComplete","original_short_complete"),

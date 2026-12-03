@@ -93,3 +93,11 @@ jobs:
             ${{ runner.temp }}/finite-occupation-proof/OriginalShortComplete.lean
             ${{ runner.temp }}/finite-occupation-evidence/short-final
           retention-days: 30
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-short-complete-proof
+          path: ${{ runner.temp }}/finite-occupation-evidence/original-short-complete.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

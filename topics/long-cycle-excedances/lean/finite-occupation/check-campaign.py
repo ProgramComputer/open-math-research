@@ -78,12 +78,18 @@ def main():
     parser.add_argument("--scalar-lanes",type=int,default=4)
     parser.add_argument("--include-tiny",action="store_true")
     parser.add_argument("--prior-proofs",type=Path,help="pinned original proof artifacts for the smaller already checked ranges")
+    parser.add_argument("--proof-packer",type=Path)
+    parser.add_argument("--closure-archive",type=Path)
     parser.add_argument("--cutoff-lanes",type=int,default=8)
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument("--scalar-lane",type=int)
     stage.add_argument("--cutoff-lane",type=int)
     stage.add_argument("--join",action="store_true")
     args = parser.parse_args()
+    if bool(args.proof_packer)!=bool(args.closure_archive):
+        parser.error("Supply both the proof packer and closure archive")
+    if args.proof_packer and not (args.join and args.include_tiny and args.prior_proofs):
+        parser.error("The complete proof closure requires the original aggregate and prior proofs")
 
     slabs,pairs = PLANNER["build_roster"](args.include_tiny)
     lanes = PLANNER["cutoff_lanes"](pairs,args.cutoff_lanes)
@@ -142,6 +148,12 @@ def main():
             save_outputs(project,objects,args.evidence/"short-final",
                 ["FiniteOccupationRange", "OriginalFiniteScopeCover", "OriginalFiniteCoverDispatch",
                  "OriginalShortComplete", "FiniteResidualRange", "FiniteTwoCycleRange", "LowerTwoCycleRange"])
+            if args.proof_packer:
+                pack = runpy.run_path(str(args.proof_packer))["pack"]
+                archive = args.closure_archive.resolve()
+                archive.parent.mkdir(parents=True,exist_ok=True)
+                pack(project,{"OriginalShortComplete"},[],archive)
+                print("Original short proof archive SHA-256",digest(archive),flush=True)
     print(f"PASS {len(pairs)} original adjacent pairs",flush=True)
 
 

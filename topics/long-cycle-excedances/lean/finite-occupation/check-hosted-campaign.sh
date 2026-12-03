@@ -51,7 +51,13 @@ if [[ "${FINITE_INCLUDE_TINY:-0}" == 1 ]]; then
     gh run download 46882283690 --repo "$GITHUB_REPOSITORY" --pattern 'common' --pattern 'lane-*' --pattern 'final-attempt-1' --dir "$prior_artifacts/cutoff-eight"
     gh run download 47004465224 --repo "$GITHUB_REPOSITORY" --pattern 'finite-two-cycle-objects-*' --dir "$prior_artifacts/upper"
     gh run download 47014369403 --repo "$GITHUB_REPOSITORY" --pattern 'finite-two-cycle-objects-*' --dir "$prior_artifacts/lower"
-    proof_args+=(--prior-proofs "$prior_artifacts")
+    pack_pin=69f21804484923773da3604ef97b74c9f385b911
+    git fetch --no-tags --depth=1 origin "$pack_pin"
+    pack_module="$campaign_artifacts/pack_modules.py"
+    git show "$pack_pin:$campaign_topic/all-cutoffs/lean/pack_modules.py" > "$pack_module"
+    echo "0b09b1b623e8f295736f3c81bf69aefde52f0ab9c0a5919404f1eef25337bcfb  $pack_module" | sha256sum -c
+    proof_args+=(--prior-proofs "$prior_artifacts" --proof-packer "$pack_module"
+      --closure-archive "$campaign_evidence/original-short-complete.tar.gz")
   fi
 fi
 if [[ -f "$campaign_artifacts/quotient-import-objects.tar.zst" ]]; then
