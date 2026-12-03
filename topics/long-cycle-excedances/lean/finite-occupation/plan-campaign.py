@@ -2,6 +2,7 @@
 
 import argparse
 from collections import defaultdict
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -40,21 +41,34 @@ def build_roster(include_tiny=False):
     return slabs,sorted(pairs)
 
 
+def balance_lanes(costs, count):
+    if not 1 <= count <= len(costs):
+        raise ValueError(f"Lane count must lie in 1 through {len(costs)}")
+    lanes = [[] for _ in range(count)]
+    total = [0]*count
+    for weight,key in sorted(costs,reverse=True):
+        lane = min(range(count),key=total.__getitem__)
+        lanes[lane].append(key)
+        total[lane] += weight
+    return [(sorted(lane),total[i]) for i,lane in enumerate(lanes)]
+
+
 def cutoff_lanes(pairs, count):
     groups = defaultdict(list)
     for k,n,e,v,i in pairs:
-        groups[k].append((n,e,i))
-    if not 1 <= count <= len(groups):
-        raise ValueError(f"Lane count must lie in 1 through {len(groups)}")
-    lanes = [[] for _ in range(count)]
-    total = [0]*count
-    costs = [(sum(4*(e-1) for _,e,_ in group) + 4*max(n for n,_,_ in group), k)
+        groups[k].append((n,e))
+    costs = [(sum(4*(e-1) for n,e in group)+4*max(n for n,e in group), k)
              for k,group in groups.items()]
-    for weight,k in sorted(costs,reverse=True):
-        lane = min(range(count),key=total.__getitem__)
-        lanes[lane].append(k)
-        total[lane] += weight
-    return [(sorted(lane),total[i]) for i,lane in enumerate(lanes)]
+    return balance_lanes(costs,count)
+
+
+def scalar_lanes(slabs, pairs, count):
+    costs = []
+    for i in sorted({i for _,_,_,_,i in pairs}):
+        slab = slabs[i]
+        last = int(5*(Fraction(slab["upper_aspect"])-1+Fraction(1,slab["min_cutoff"])))
+        costs.append((last*(last+20)+2000,i))
+    return balance_lanes(costs,count)
 
 
 def aggregate(pairs):
@@ -117,6 +131,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--lanes", type=int, default=8)
+    parser.add_argument("--scalar-lanes", type=int, default=4)
     parser.add_argument("--include-tiny",action="store_true")
     args = parser.parse_args()
     slabs,pairs = build_roster(args.include_tiny)
@@ -125,6 +140,7 @@ def main():
     write_json(args.output/"phase-entrances.json",pairs)
     write_json(args.output/"slabs.json",{"scale":10**10,"slabs":slabs})
     write_json(args.output/"lanes.json",plan)
+    write_json(args.output/"scalar-lanes.json",scalar_lanes(slabs,pairs,args.scalar_lanes))
     (args.output/"FiniteOccupationRange.lean").write_text(aggregate(pairs))
     print(len(pairs),"pairs",len(slabs),"slabs",sum(e-1 for _,_,e,_,_ in pairs),"early windows",flush=True)
     for entry in sorted(args.output.iterdir()):

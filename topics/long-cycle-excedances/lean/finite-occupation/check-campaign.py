@@ -84,6 +84,7 @@ def main():
     slabs,pairs = PLANNER["build_roster"](args.include_tiny)
     lanes = PLANNER["cutoff_lanes"](pairs,args.cutoff_lanes)
     scalar_ids = sorted({i for _,_,_,_,i in pairs})
+    scalar_plan = PLANNER["scalar_lanes"](slabs,pairs,args.scalar_lanes)
     if (not 1<=args.scalar_lanes<=len(scalar_ids) or
         (args.scalar_lane is not None and not 0<=args.scalar_lane<args.scalar_lanes) or
         (args.cutoff_lane is not None and not 0<=args.cutoff_lane<args.cutoff_lanes)):
@@ -102,7 +103,7 @@ def main():
 
     if args.scalar_lane is not None:
         modules = []
-        for name,theorem in build_scalars(scalar_ids[args.scalar_lane::args.scalar_lanes]):
+        for name,theorem in build_scalars(scalar_plan[args.scalar_lane][0]):
             checked(name,[theorem])
             modules.append(name)
         save_outputs(project,objects,args.evidence/f"scalar-{args.scalar_lane}",modules)
@@ -128,6 +129,10 @@ def main():
     (project/(name+".lean")).write_text(PLANNER["aggregate"](pairs))
     statements = PLANNER["BASE_THEOREMS"]+(PLANNER["TINY_THEOREMS"] if args.include_tiny else ())
     checked(name,["RepositoryQuotientAudit."+theorem for theorem in statements])
+    if args.include_tiny:
+        name = "OriginalFiniteScopeCover"
+        shutil.copyfile(HERE/(name+".lean"),project/(name+".lean"))
+        checked(name,["RepositoryQuotientAudit.original_finite_scope_cover"])
     print(f"PASS {len(pairs)} original adjacent pairs",flush=True)
 
 
