@@ -23,9 +23,9 @@ theorem original_fourier_sine_determinant {k n : ℕ} {θ R z B₀ B₁ M₀ M�
   have hs : 0 ≤ s := (mul_pos (div_pos pi_pos hsin) hcos).le
   obtain ⟨_,old,next⟩ := centered_errors_at_original_fourier_contour hk hs hR hpr hreg boundary minor
   apply original_determinant_of_principal_errors hk hθ hhalf (z:=z) (b₀:=M₀+B₀) (b₁:=M₁+B₁)
-  · simpa only [highAnglePrincipal,highAngleAmplitude,highAngleUnit,contourNumerator,
+  · simpa only [s,highAnglePrincipal,highAngleAmplitude,highAngleUnit,contourNumerator,
       div_mul_eq_mul_div] using old.le
-  · simpa only [highAnglePrincipal,highAngleAmplitude,highAngleUnit,contourNumerator,
+  · simpa only [s,highAnglePrincipal,highAngleAmplitude,highAngleUnit,contourNumerator,
       div_mul_eq_mul_div] using next.le
   · exact ht
   · exact hc

@@ -12,7 +12,7 @@ If the errors of $Y_n$ and $Z$ relative to $\cos\phi$ and $-\sin\phi$ have respe
 
 ## Verification
 
-🟨 Partial · Lean 4.33.1. The native build checks the projection, the original normalization, the principal-error criterion, the first-rank and height exclusions, and the radius-power bound. The new aspect-ten occupation slab passed a separate native build. The hosted audit of the literal paired Fourier errors and the connection from the rectangle certificates to complete root lists are pending. [Original Fourier endpoint](OriginalFourierSineDeterminant.lean) · [Rectangle geometry](ProjectionBoxGeometry.lean) · [Occupation inputs](occupation-slabs.json)
+🟨 Partial · Lean 4.33.1. The native build checks the projection, the original normalization, the principal-error criterion, the first-rank and height exclusions, the radius-power bound, the rational phase cap and the exponential boundary cap. The new aspect-ten occupation slab passed a separate native build. The hosted audit of the literal paired Fourier errors and the connection from the rectangle certificates to complete root lists are pending. [Original Fourier endpoint](OriginalFourierSineDeterminant.lean) · [Rectangle geometry](ProjectionBoxGeometry.lean) · [Occupation inputs](occupation-slabs.json)
 
 The exact arithmetic partition covers $1000\le n\le N$ and $xk\le n<(x+1)k$ on the inclusive cutoff intervals below. “Before middle” uses the lower bound on the first middle rank. “Empty phase” uses the upper bound on the principal height. The rightmost column gives a downward-rounded lower bound in millionths on $(1-z^2/2)^2-b_0^2-b_1^2$ over the Fourier rectangles.
 
@@ -28,6 +28,8 @@ Run from the repository root with Python 3. The common-pin checker installs the 
 p=topics/long-cycle-excedances/sine-projection
 python3 -Bu "$p/check_boxes.py" --output /tmp/long-cycle-projection-boxes
 python3 -B "$p/generate_slabs.py" /tmp/long-cycle-projection-slabs
+python3 -B "$p/generate_fourier.py" /tmp/long-cycle-projection-sources
+python3 -B "$p/generate_dispatch.py" /tmp/long-cycle-projection-sources --trees /tmp/long-cycle-projection-boxes
 python3 -B "$p/check.py" --plan
 python3 -Bu "$p/check.py" /tmp/long-cycle-projection-build
 ```

@@ -8,6 +8,7 @@ set_option autoImplicit false
 noncomputable section
 namespace RepositoryQuotientAudit
 open Real OpenMathResearch.LongCycleExcedances OpenMathResearch.IntermediateMinorPoles
+open OpenMathResearch.LongCycleExcedances.RationalAmplitude
 
 open private minor_caps_for_box_at from LowerAspect13MinorSums
 open private principal_coherentPole_sq from RepositoryPoleTransport
@@ -55,7 +56,7 @@ theorem projection_fourier_box {b : ProjectionBox} {m : Box} {aspect : ℕ} {mar
   have hms : m.Contains k s := by
     have low : 2*(m.lo:ℝ) ≤ b.s2Lo := by exact_mod_cast hmS.1
     have high : (b.s2Hi:ℝ) ≤ 2*(m.hi:ℝ) := by exact_mod_cast hmS.2
-    exact ⟨hmK.1.symm ▸ hkLo,hmK.2.symm ▸ hkHi,by linarith only [low,hslo],by linarith only [high,hshi]⟩
+    exact ⟨by simpa only [hmK.1] using hkLo,by simpa only [hmK.2] using hkHi,by linarith only [low,hslo],by linarith only [high,hshi]⟩
   have hphase' : 1 ≤ (n:ℝ)*(π/‖fourierRowPole s 0‖)^2 := by rwa [original_principal_radius]
   have minor := minor_caps_for_box_at hn hlow (original_mid_aspect_minor_label (by omega : 18 ≤ k) hsize)
     hs hm hms hcheck hrhi hphase'

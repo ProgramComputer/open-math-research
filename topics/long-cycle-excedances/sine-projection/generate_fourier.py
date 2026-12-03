@@ -88,7 +88,8 @@ private theorem amplitude{i} : contourBoxChecksAt {margin} {b.first} {aspect} (1
 
 theorem leaf{i} (frequency : AllFrequencies) : {bterm}.Sound {aspect} := by
   apply projection_fourier_box (m:={minor}) (margin:={margin}) (cap:={cap}) (z:={phase})
-    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) residue{i}
+    (by decide) (by decide) (by decide) (by unfold Box.Admissible; decide +kernel)
+    (by decide) (by decide) residue{i}
     scalar{i}.1 scalar{i}.2.1 scalar{i}.2.2
   intro k n s hcontains haspect hs hphase
   obtain ⟨hfirst,_,hkLo,hkHi,hsLo,hsHi⟩ := hcontains

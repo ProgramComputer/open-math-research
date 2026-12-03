@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 350
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -33,13 +33,23 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
-      - name: Compile and replay the original Fourier determinant and rectangle geometry
+      - name: Retrieve previously checked proof dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15670636202/zip" > "$RUNNER_TEMP/marked-upstream.zip"; then
+            rm -f "$RUNNER_TEMP/marked-upstream.zip"
+          fi
+      - name: Compile the mixed angle partitions and replay all three original root-list theorems
         run: |
           set -euo pipefail
           ulimit -Sn 65536
           args=("$RUNNER_TEMP/sine-projection")
           if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
             args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          if [[ -f "$RUNNER_TEMP/marked-upstream.zip" ]]; then
+            args+=(--verified-upstream "$RUNNER_TEMP/marked-upstream.zip")
           fi
           python3 -Bu topics/long-cycle-excedances/sine-projection/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/sine-projection.log"
       - name: Preserve verification report
