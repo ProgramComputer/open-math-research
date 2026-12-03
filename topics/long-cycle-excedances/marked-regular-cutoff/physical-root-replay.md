@@ -16,3 +16,20 @@ The signed input has 753 phase windows. Its 39 generated Lean sources and proof 
 With the pinned dependencies on the Lean search path, the native final commands were `lean -DwarningAsError=true -o PhysicalLedgerCutoff50RootLists.olean PhysicalLedgerCutoff50RootLists.lean` and `leanchecker --verbose PhysicalLedgerCutoff50RootLists`. Both returned zero. The fresh-project hosted reproduction uses the authenticated inputs listed in the manifest. [Root-list workflow](../../../.github/workflows/long-cycle-physical-root-batches.yml) · [Archive manifest](physical-root-batches.json) · [Original root-list generator](generate_physical_join.py)
 
 The individual theorem contributes to the all-cutoff formalization in issue 4. The complete conjecture still has partial Lean coverage.
+
+## All 80 cutoffs
+
+On December 3, the 80 root-list theorems from cutoff 20 through 99 passed the hosted Lean 4.33.1 builds with the pins above. Their 25,447 adjacent pairs use 43,303 lower phase windows. Nine pairs at four times the cutoff, for cutoffs 63 through 71, also occur in the earlier boundary theorem. This leaves 25,438 distinct additional pairs.
+
+For each cutoff, the axiom audit of `original_selected_pair` and `original_interlacing_in_ranges` reported only the standard axioms listed above. The bundled checker replayed every `PhysicalLedgerCutoff…RootLists` module. A separate local audit regenerated the ledger sources, checked their bytes against the archives and matched the reported pair counts and final source hashes. [Input archive hashes and cutoffs](https://github.com/ProgramComputer/open-math-research/blob/bcd19194/topics/long-cycle-excedances/all-cutoffs/lean/physical-inventory.json)
+
+| Cutoffs grouped by last digit | Hosted runs |
+|---|---|
+| 0 | [20](https://github.com/ProgramComputer/open-math-research/actions/runs/47026045151) · [remaining cutoffs and 50](https://github.com/ProgramComputer/open-math-research/actions/runs/47023402366) |
+| 1 | [Eight cutoffs](https://github.com/ProgramComputer/open-math-research/actions/runs/47026045151) |
+| 2 | [Eight cutoffs and common dependency archive](https://github.com/ProgramComputer/open-math-research/actions/runs/47031909365) |
+| 3 | [Successful lane 3](https://github.com/ProgramComputer/open-math-research/actions/runs/47130225854) |
+| 4 | [Successful retry after a download failure](https://github.com/ProgramComputer/open-math-research/actions/runs/47133248756) |
+| 5 through 9 | [Forty cutoffs](https://github.com/ProgramComputer/open-math-research/actions/runs/47025964759) |
+
+Run `python3 -Bu check_physical_root_batch.py lane3 PROJECT --arithmetic-tree ARITHMETIC` in this directory with the prerequisites from the linked workflow. The manifest lists the other batch keys. The [combined proof](https://github.com/ProgramComputer/open-math-research/pull/431) uses a more general slab definition and rechecks its dependents separately.
