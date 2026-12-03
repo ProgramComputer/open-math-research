@@ -74,6 +74,7 @@ def main():
     parser.add_argument("--verified-upstream",type=Path)
     parser.add_argument("--scalar-lanes",type=int,default=4)
     parser.add_argument("--include-tiny",action="store_true")
+    parser.add_argument("--prior-proofs",type=Path,help="pinned original proof artifacts for the smaller already checked ranges")
     parser.add_argument("--cutoff-lanes",type=int,default=8)
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument("--scalar-lane",type=int)
@@ -133,6 +134,9 @@ def main():
         name = "OriginalFiniteScopeCover"
         shutil.copyfile(HERE/(name+".lean"),project/(name+".lean"))
         checked(name,["RepositoryQuotientAudit.original_finite_scope_cover"])
+        if args.prior_proofs:
+            previous = runpy.run_path(str(HERE/"check-previous.py"))
+            previous["complete"](project,args.prior_proofs,checked,objects,PILOT["proof_plan"]()[1])
     print(f"PASS {len(pairs)} original adjacent pairs",flush=True)
 
 

@@ -72,7 +72,7 @@ jobs:
   join:
     needs: cutoff
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -88,4 +88,5 @@ jobs:
           path: |
             ${{ runner.temp }}/finite-occupation-campaign.log
             ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationRange.lean
+            ${{ runner.temp }}/finite-occupation-proof/OriginalAllFiniteThrough250.lean
           retention-days: 30

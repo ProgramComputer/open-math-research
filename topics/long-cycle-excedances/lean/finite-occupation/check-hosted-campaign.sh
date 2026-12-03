@@ -45,6 +45,14 @@ proof_args=("$RUNNER_TEMP/finite-occupation-proof" "$campaign_evidence"
   --arithmetic-tree "$campaign_artifacts/$scalar_source")
 if [[ "${FINITE_INCLUDE_TINY:-0}" == 1 ]]; then
   proof_args+=(--include-tiny --scalar-lanes 12 --cutoff-lanes 10)
+  if [[ "$1" == --join ]]; then
+    prior_artifacts="$RUNNER_TEMP/finite-occupation-previous"
+    mkdir -p "$prior_artifacts"
+    gh run download 46882283690 --repo "$GITHUB_REPOSITORY" --pattern 'common' --pattern 'lane-*' --pattern 'final-attempt-1' --dir "$prior_artifacts/cutoff-eight"
+    gh run download 47004465224 --repo "$GITHUB_REPOSITORY" --pattern 'finite-two-cycle-objects-*' --dir "$prior_artifacts/upper"
+    gh run download 47014369403 --repo "$GITHUB_REPOSITORY" --pattern 'finite-two-cycle-objects-*' --dir "$prior_artifacts/lower"
+    proof_args+=(--prior-proofs "$prior_artifacts")
+  fi
 fi
 if [[ -f "$campaign_artifacts/quotient-import-objects.tar.zst" ]]; then
   proof_args+=(--retained-imports "$campaign_artifacts/quotient-import-objects.tar.zst")
