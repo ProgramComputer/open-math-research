@@ -88,4 +88,6 @@ Run the [exact checker](check.py) from the repository root with Python
 python3 -B topics/long-cycle-excedances/bounded-aspect/marked-occupation-scout/check.py
 ~~~
 
+Lean 4 checks the signed principal coefficient comparison below twice
+the cutoff. The signed wedge has partial formal verification.
 [Signed first middle cells below cutoff 200](low-angle-wedge.md)
