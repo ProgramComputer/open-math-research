@@ -1,6 +1,6 @@
 # Exhaustive case split for the original adjacent rows
 
-**Formal verification**　🟨 Partial · Lean 4. The range proof is complete. The assembly with the original root lists is pending.
+**Formal verification**　🟩 Full · Lean 4.33.1 on the research pin. The [unconditional theorem](OriginalLongCycleExcedance.lean) checks every cutoff from three and every lower size at least that cutoff. Publication checks remain pending.
 
 [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) compares the unweighted permutation rows at lower size $n$ and successor size $n+1$ with the same minimum cycle length $k$. The [all-cutoff argument](../README.md) gives the separate credits for $3\le k\le7$.
 
@@ -13,6 +13,18 @@ For any predicate $P(n,k)$, the 18 implications in [complete_aspect_cover](Compl
 [OriginalCompleteAtLeastEight](OriginalCompleteAtLeastEight.lean) specifies the final application to strict interlacing after division by $X$ and weak interlacing of the original rows. It requires all original range modules, including the generated physical root lists and the finite proof for $2k\le n\le250$. The final target uses the [literal permutation sums and complete factorizations](../../lean/all-large-sizes/LiteralCycleLengthStatement.lean).
 
 ## Verification record
+
+On December 3, 2026, [run 47163587331](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331) at `68f16a1974181e1343a6cfa260b11658ef24e7a8` checked `RepositoryQuotientAudit.original_long_cycle_excedance_conjecture` with the Lean and mathlib pins below. The printed statement quantifies over all admissible cutoffs and sizes. It uses the strict-excedance sum over permutations filtered by least periods, factors both original polynomials with a single zero at the origin, and puts every old negative root strictly between successive new ones. The [small-cutoff proof](https://github.com/ProgramComputer/open-math-research/pull/432) imports Bowen Zuo’s verified results for three through seven. The [remaining proof](OriginalCompleteAtLeastEight.lean) starts at eight.
+
+From the repository root with the pinned toolchain, run the following in a fresh directory using the [pinned archive inventory](inventory.json) while the GitHub artifacts remain available.
+
+```sh
+ulimit -Sn 65536
+src=topics/long-cycle-excedances/all-cutoffs/lean
+LEAN_NUM_THREADS=1 python3 -Bu "$src/assemble.py" "$src/inventory.json" "$RUNNER_TEMP/assembled"
+```
+
+The final `#print axioms` listed only `propext`, `Classical.choice` and `Quot.sound`. The bundled `leanchecker --verbose OriginalLongCycleExcedance` returned zero. The [source archive](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331/artifacts/15754509067) contains 9,613 reachable Lean modules. Its inner gzip file has SHA-256 `d095ecbd42b2eca075c60f268d22feb948cfceb985d4dba4018669eca4b0f83f`. [Compiled proofs and transcript](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331/artifacts/15756645823). The stable-release port, independent kernel replay and exported statement comparison remain pending for publication.
 
 On December 2, 2026 (Chicago), Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` compiled the following modules. The bundled `leanchecker --verbose` replayed each module successfully. Independent kernel replay of the original all-cutoff theorem remains pending.
 
