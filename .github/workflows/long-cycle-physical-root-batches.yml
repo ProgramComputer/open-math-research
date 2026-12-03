@@ -1,0 +1,100 @@
+name: Original long-cycle root lists below the physical entrance
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-physical-root-batches]
+    paths:
+      - 'topics/long-cycle-excedances/marked-regular-cutoff/physical-root-batches.json'
+      - '.github/workflows/long-cycle-physical-root-batches.yml'
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  selection:
+    runs-on: ubuntu-24.04
+    outputs:
+      batches: ${{ steps.keys.outputs.batches }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - id: keys
+        run: |
+          keys=$(jq -c '.active' topics/long-cycle-excedances/marked-regular-cutoff/physical-root-batches.json)
+          echo "batches=$keys" >> "$GITHUB_OUTPUT"
+  root-lists:
+    needs: selection
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        batch: ${{ fromJSON(needs.selection.outputs.batches) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Obtain the original signed ledger
+        run: git fetch --no-tags --depth=1 origin 2f8aca2851ed5b4e7a93ef0ebf212840c7367873
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Retrieve authenticated common-pin import objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
+      - name: Retrieve checked repository prerequisites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15670636202/zip" > "$RUNNER_TEMP/marked-verified-upstream.zip"; then
+            rm -f "$RUNNER_TEMP/marked-verified-upstream.zip"
+          fi
+      - name: Compile and replay the marked-factor inputs
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          args=("$RUNNER_TEMP/marked-regular-cutoff")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
+            args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
+          fi
+          python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_lean.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/marked-regular-cutoff.log"
+      - name: Compile and replay each original root theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances/marked-regular-cutoff
+          pin=f872cd05881c2b9219aa872f27a674c74683aa0b
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src/arithmetic" | tar -x -C "$RUNNER_TEMP"
+          python3 -Bu "$src/check_physical_root_batch.py" "$BATCH" "$RUNNER_TEMP/marked-regular-cutoff" \
+            --arithmetic-tree "$RUNNER_TEMP/$src/arithmetic" 2>&1 | tee "$RUNNER_TEMP/original-root-lists.log"
+      - name: Preserve the checked root theorems and transcript
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-root-${{ matrix.batch }}
+          path: |
+            ${{ runner.temp }}/original-root-lists.log
+            ${{ runner.temp }}/marked-regular-cutoff.log
+            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*Located*.lean
+            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*RootLists.lean
+            ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*Slabs.lean
+            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*Located*.olean
+            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*RootLists.olean
+            ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*Slabs.olean
+          include-hidden-files: true
+          retention-days: 30
