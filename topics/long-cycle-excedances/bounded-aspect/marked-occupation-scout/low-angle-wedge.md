@@ -117,6 +117,18 @@ coefficient. The normalized sine argument gains one unit of pi at the
 regular degrees.
 [Lean phase and interval bounds](../../lean/paired-profile/OccupationSignedPhase.lean)
 
+`signed_principal_row_deficit_with_singletons` applies these per-degree
+comparisons to the old row. The proof uses the literal cutoff weight
+and its nonnegativity to sum the signed bounds. At degree $2k$ and later
+it uses the ordinary occupied coefficient norm.
+[Lean principal deficit](../../lean/paired-profile/OccupationSignedPrincipalLoss.lean)
+
+An independent agent reviewed the signed primitive and phase sources
+at `8de093991454acbf031fa49c3b7c6dd612de76e9`. The comparison matched the
+pole gap, the two argument conventions, the numerator coefficient signs,
+the exact reflected phase and the absolute charge at degree $2k$ with
+the scalar checker.
+
 Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474` compiled and replayed the
 primitive source at SHA-256
@@ -125,15 +137,17 @@ the product source at SHA-256
 `e99836e4b8316c68d776571d5910cbe04b43f43bf7ca1e55129be37b25c94008`,
 the separated-product source at SHA-256
 `379d045f8830f5672d6bf3f40f4208a867312b2ff3d2abc02fe195bbbafd340d`
-and the phase source at SHA-256
-`8d4780731ecfb9b487e0c0075e4a368f1b0a62c016b4e90f02797929cad161f9`.
+the phase source at SHA-256
+`8d4780731ecfb9b487e0c0075e4a368f1b0a62c016b4e90f02797929cad161f9`
+and the deficit source at SHA-256
+`c8c6941f2e3475f51175a9cb3e2eeaf9ddfb126fd1ffd44a666271fb1a40869b`.
 The audited declarations use `propext`, `Classical.choice` and `Quot.sound`.
-After staging the pinned paired-profile imports, copy the four proof
+After staging the pinned paired-profile imports, copy the five proof
 files to the Lake project directory and run the module checks.
 [Pinned paired-profile build](../../lean/paired-profile/check.py)
 
 ~~~sh
-for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors OccupationSignedPhase
+for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors OccupationSignedPhase OccupationSignedPrincipalLoss
 do
   lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean"
   lake env leanchecker --verbose "$module"
