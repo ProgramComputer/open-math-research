@@ -137,6 +137,9 @@ def main():
         if args.prior_proofs:
             previous = runpy.run_path(str(HERE/"check-previous.py"))
             previous["complete"](project,args.prior_proofs,checked,objects,PILOT["proof_plan"]()[1])
+            save_outputs(project,objects,args.evidence/"short-final",
+                ["FiniteOccupationRange", "OriginalFiniteScopeCover", "OriginalFiniteCoverDispatch",
+                 "OriginalShortComplete", "FiniteResidualRange", "FiniteTwoCycleRange", "LowerTwoCycleRange"])
     print(f"PASS {len(pairs)} original adjacent pairs",flush=True)
 
 

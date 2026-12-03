@@ -113,7 +113,7 @@ def complete(project, evidence, checked, objects, base):
     load_cutoff_eight(evidence/"cutoff-eight",objects)
     for module, theorem in (
         ("OriginalFiniteCoverDispatch","original_finite_scope_dispatch"),
-        ("OriginalAllFiniteThrough250","original_interlacing_through250_after_first_split"),
+        ("OriginalShortComplete","original_short_complete"),
     ):
         shutil.copyfile(HERE/(module+".lean"),project/(module+".lean"))
         checked(module,["RepositoryQuotientAudit."+theorem])

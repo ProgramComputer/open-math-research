@@ -11,7 +11,7 @@ namespace RepositoryQuotientAudit
 open LongCycles LongCycleFinite
 
 /-- All original adjacent pairs in the finite branch after the first two-cycle split. -/
-theorem original_interlacing_through250_after_first_split {n k : ℕ}
+theorem original_short_complete {n k : ℕ}
     (hk : 8 ≤ k) (hn : 2*k ≤ n) (hN : n ≤ 250) :
     StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
     WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
@@ -33,5 +33,5 @@ theorem original_interlacing_through250_after_first_split {n k : ℕ}
     apply original_finite_occupation_low_cutoffs h₉ h₁₂
     interval_cases c <;> simpa only [occupiedSmallCutoffPair,finiteOccupationLowSize] using certificate
 
-#print axioms original_interlacing_through250_after_first_split
+#print axioms original_short_complete
 end RepositoryQuotientAudit

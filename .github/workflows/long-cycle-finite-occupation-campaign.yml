@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  FINITE_INCLUDE_TINY: 1
+  FINITE_INCLUDE_TINY: '1'
 
 jobs:
   scalar:
@@ -88,5 +88,6 @@ jobs:
           path: |
             ${{ runner.temp }}/finite-occupation-campaign.log
             ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationRange.lean
-            ${{ runner.temp }}/finite-occupation-proof/OriginalAllFiniteThrough250.lean
+            ${{ runner.temp }}/finite-occupation-proof/OriginalShortComplete.lean
+            ${{ runner.temp }}/finite-occupation-evidence/short-final
           retention-days: 30
