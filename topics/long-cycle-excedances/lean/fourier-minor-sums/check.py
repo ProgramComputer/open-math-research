@@ -7,7 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 MODULES = (
-    ("FourierMinorSum", ("empty_minor_window", "normalized_minor_residue_sums",
+    ("FourierMinorSum", ("empty_minor_window", "normalized_minor_residue_sums_at", "normalized_minor_residue_sums",
                          "paired_fourier_error_margin", "paired_fourier_sign_at_zero")),
     ("FourierMinorGeometry", ("minor_window_at_zero", "principal_radius_le_minor")),
     ("LiteralMinorSums", ("literal_minor_sums_of_positive_budgets",)),

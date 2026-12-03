@@ -48,21 +48,36 @@ def OriginalFourierBoundaryPair (n k : ℕ) (s R : ℝ) : Prop :=
   W*‖F n‖ < 1/25 ∧
     W*‖((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(s/r:ℝ)*F n‖ < (π/r)/25
 
-/-- The original centered pair from the two boundary estimates and the
-actual minor sums on any regular circle enclosing the principal pole. -/
-theorem centered_rows_at_original_fourier_contour {n k : ℕ} (hk : 2 ≤ k) {s R : ℝ} (hs : 0 ≤ s)
+/-- The two boundary terms with explicit bounds for the old coefficient
+and the adjacent contrast in units of the principal sine. -/
+def OriginalFourierBoundaryCaps (n k : ℕ) (s R B₀ B₁ : ℝ) : Prop :=
+  let p := fourierRowPole s 0
+  let r := ‖p‖
+  let T := contourNumerator k s
+  let F := normalizedFourierIntegral (originalFourierTrace k s R)
+  let W := r/(2*‖T p‖)*(r/R)^n
+  W*‖F n‖ < B₀ ∧
+    W*‖((r:ℂ)/(R:ℂ))*F ((n:ℤ)+1)-(s/r:ℝ)*F n‖ < B₁*(π/r)
+
+/-- The minor-pole bounds use the same normalization for both rows. -/
+def OriginalMinorPoleCaps (n k : ℕ) (s R M₀ M₁ : ℝ) : Prop :=
+  ∀ I : Finset ℕ,
+    let p := fourierRowPole s 0
+    let r := ‖p‖
+    let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
+    let T := contourNumerator k s
+    let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
+    (∀ i ∈ I, ‖w i‖ ≤ R) →
+      ‖∑ i ∈ I, u i‖ ≤ M₀ ∧
+      ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ M₁*(π/r)
+
+/-- On one regular circle the original row errors use separate contour and
+minor-residue budgets. -/
+theorem centered_errors_at_original_fourier_contour {n k : ℕ} {B₀ B₁ M₀ M₁ : ℝ} (hk : 2 ≤ k) {s R : ℝ} (hs : 0 ≤ s)
     (hR : 0 < R) (hpr : ‖fourierRowPole s 0‖ < R)
     (hregular : ∀ l : ℤ, ‖fourierRowPole s l‖ ≠ R)
-    (hboundary : OriginalFourierBoundaryPair n k s R)
-    (hminor : ∀ I : Finset ℕ,
-      let p := fourierRowPole s 0
-      let r := ‖p‖
-      let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
-      let T := contourNumerator k s
-      let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
-      (∀ i ∈ I, ‖w i‖ ≤ R) →
-        ‖∑ i ∈ I, u i‖ ≤ 1/12 ∧
-          ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ (π/r)/4) :
+    (hboundary : OriginalFourierBoundaryCaps n k s R B₀ B₁)
+    (hminor : OriginalMinorPoleCaps n k s R M₀ M₁) :
     let p := fourierRowPole s 0
     let r := ‖p‖
     let S := π/r
@@ -72,9 +87,8 @@ theorem centered_rows_at_original_fourier_contour {n k : ℕ} (hk : 2 ≤ k) {s 
     let a := T p/(U:ℂ)*((r:ℂ)/p)^(n+1)
     let Y := fun q : ℕ => r^(q+1)/(2*U) *
       ((enumerator q k).eval (-Real.exp (-s))/((1+Real.exp (-s))^(q+1)*q.factorial))
-    |Y n-a.re| < 37/300 ∧ |Y (n+1)-C*Y n-S*a.im| < (29/100)*S ∧
-      ((enumerator n k).eval (-Real.exp (-s))=0 →
-        99/100 < |a.im| ∧ 0<(enumerator (n+1) k).eval (-Real.exp (-s))*a.im) := by
+    ‖a‖ = 1 ∧ |Y n-a.re| < M₀+B₀ ∧
+      |Y (n+1)-C*Y n-S*a.im| < (M₁+B₁)*S := by
   intro p r S C T U a Y
   have him : p.im=π := by simp [p,fourierRowPole]
   have hr : 0<r := Real.pi_pos.trans_le (him ▸ (le_abs_self p.im).trans (Complex.abs_im_le_norm p))
@@ -110,22 +124,75 @@ theorem centered_rows_at_original_fourier_contour {n k : ℕ} (hk : 2 ≤ k) {s 
       ∑ w ∈ P, ((r:ℂ)/w-(C:ℂ))*(T w/w^(n+1)) := by
     simp only [Complex.ofReal_sub, Complex.ofReal_mul]
     exact ha
-  have h := paired_rows_from_contour n s R P T hN old next (F n) G hpr hP hU ho
-    hadj hF hG hv hv'
-  obtain ⟨h₀,h₁,hzero⟩ := h
+  obtain ⟨hunit,hY,hZ⟩ := paired_row_errors_from_contour n s R P T hN old next (F n) G hpr hP hU ho hadj
+  refine ⟨hunit,hY.trans_lt ?_,hZ.trans_lt ?_⟩
+  · linarith only [hF,hv]
+  · rw [add_mul]
+    linarith only [hG,hv']
+
+/-- The original centered pair from the two boundary estimates and the
+actual minor sums on any regular circle enclosing the principal pole. -/
+theorem centered_rows_at_original_fourier_contour {n k : ℕ} (hk : 2 ≤ k) {s R : ℝ} (hs : 0 ≤ s)
+    (hR : 0 < R) (hpr : ‖fourierRowPole s 0‖ < R)
+    (hregular : ∀ l : ℤ, ‖fourierRowPole s l‖ ≠ R)
+    (hboundary : OriginalFourierBoundaryPair n k s R)
+    (hminor : ∀ I : Finset ℕ,
+      let p := fourierRowPole s 0
+      let r := ‖p‖
+      let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
+      let T := contourNumerator k s
+      let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
+      (∀ i ∈ I, ‖w i‖ ≤ R) →
+        ‖∑ i ∈ I, u i‖ ≤ 1/12 ∧
+          ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ (π/r)/4) :
+    let p := fourierRowPole s 0
+    let r := ‖p‖
+    let S := π/r
+    let C := s/r
+    let T := contourNumerator k s
+    let U := ‖T p‖
+    let a := T p/(U:ℂ)*((r:ℂ)/p)^(n+1)
+    let Y := fun q : ℕ => r^(q+1)/(2*U) *
+      ((enumerator q k).eval (-Real.exp (-s))/((1+Real.exp (-s))^(q+1)*q.factorial))
+    |Y n-a.re| < 37/300 ∧ |Y (n+1)-C*Y n-S*a.im| < (29/100)*S ∧
+      ((enumerator n k).eval (-Real.exp (-s))=0 →
+        99/100 < |a.im| ∧ 0<(enumerator (n+1) k).eval (-Real.exp (-s))*a.im) := by
+  intro p r S C T U a Y
+  have hb : OriginalFourierBoundaryCaps n k s R (1/25) (1/25) := by
+    refine ⟨hboundary.1,hboundary.2.trans_eq ?_⟩
+    ring
+  have hm : ∀ I : Finset ℕ,
+      let w := fun i : ℕ => fourierRowPole s ((i+1:ℕ):ℤ)
+      let u := fun i => (T (w i)/(‖T p‖:ℂ))*((r:ℂ)/w i)^(n+1)
+      (∀ i ∈ I, ‖w i‖ ≤ R) →
+        ‖∑ i ∈ I, u i‖ ≤ 1/12 ∧
+          ‖∑ i ∈ I, ((r:ℂ)/w i-(s/r:ℝ))*u i‖ ≤ (1/4)*(π/r) := by
+    intro I w u h
+    obtain ⟨h₀,h₁⟩ := hminor I h
+    exact ⟨h₀,h₁.trans_eq (by ring)⟩
+  obtain ⟨hunit,hE,hD⟩ :=
+    centered_errors_at_original_fourier_contour hk hs hR hpr hregular hb hm
+  have h₀ : |Y n-a.re| < 37/300 := hE.trans_eq (by norm_num)
+  have h₁ : |Y (n+1)-C*Y n-S*a.im| < 29/100*S := hD.trans_eq (by ring)
   refine ⟨h₀,h₁,?_⟩
-  intro he
-  have hz : old=0 := by simp [old,contourCoeff,he]
-  obtain ⟨hi,hn⟩ := hzero (by rw [hz,mul_zero])
-  refine ⟨hi,?_⟩
-  let v := (enumerator (n+1) k).eval (-Real.exp (-s))
-  let t := (1+Real.exp (-s))^(n+2)*((n+1).factorial:ℝ)
-  have ht : 0<t := by dsimp only [t]; positivity
-  have hw : 0 < (r^(n+2)/(2*U))/t := by positivity
-  have he' : r^(n+2)/(2*U)*next*a.im = ((r^(n+2)/(2*U))/t)*(v*a.im) := by
-    dsimp only [next,contourCoeff,Complex.ofReal_re,v,t]; ring
-  rw [he'] at hn
-  exact pos_of_mul_pos_right hn hw.le
+  intro root
+  have hY : Y n = 0 := by dsimp only [Y]; rw [root]; simp
+  rw [hY,zero_sub,abs_neg] at h₀
+  have hr : 0 < r := pi_pos.trans_le (pi_le_row_pole_norm s 0)
+  have hS : 0 < S := div_pos pi_pos hr
+  obtain ⟨hIm,hNext⟩ := paired_fourier_sign_at_zero hS hunit h₀
+    (by simpa only [hY,mul_zero,sub_zero] using h₁)
+  have hU : 0 < U := by
+    dsimp only [U,T,contourNumerator]
+    rw [seriesValue_original_coherentTilt hk,Complex.norm_exp]
+    exact exp_pos _
+  let v := (enumerator (n+1) k).eval (-exp (-s))
+  let q := r^(n+2)/(2*U)/((1+exp (-s))^(n+2)*(n+1).factorial)
+  have hq : 0 < q := by dsimp only [q]; positivity
+  have heq : Y (n+1)*a.im = q*(v*a.im) := by dsimp only [Y,q,v]; ring
+  rw [heq] at hNext
+  exact ⟨hIm,pos_of_mul_pos_right hNext hq.le⟩
+
 
 theorem centered_rows_from_original_fourier_bounds {n k : ℕ} (hk : 2 ≤ k) {s : ℝ} (hs : 0 ≤ s)
     (hx : 48 ≤ (n:ℝ)/k) (hb : WideBoundaryBounds n k s) (hminor : WideMinorBounds n k s) :
@@ -179,6 +246,7 @@ theorem original_wide_centered_rows {n k : ℕ} (hk : 100 ≤ k) {s : ℝ} (hs :
     exact hm
   · exact fun hR I => original_fourier_minor_sums hk hs hR I
 
+#print axioms centered_errors_at_original_fourier_contour
 #print axioms centered_rows_at_original_fourier_contour
 #print axioms centered_rows_from_original_fourier_bounds
 #print axioms original_wide_centered_rows

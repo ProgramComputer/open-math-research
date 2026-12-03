@@ -113,7 +113,29 @@ theorem scalarBounds {box : ScalarBox} {costs factors : List ℕ}
   exact sub_le_sub_right
     (add_le_add_right (div_le_div_of_nonneg_right hr (sq_nonneg (scale:ℚ))) _) _
 
+theorem ScalarBox.acceptsAt_of_legacy {box : ScalarBox} {costs factors : List ℕ}
+    (h : box.accepts costs factors = true) :
+    box.acceptsAt 251 20 1 5 costs factors = true := by
+  simp only [ScalarBox.acceptsAt,ScalarBox.accepts,ScalarBox.penaltyLowerAt,ScalarBox.penaltyLower,
+    ScalarBox.logUpper,penalty,Nat.cast_one,div_one,Bool.and_eq_true,decide_eq_true_eq] at h ⊢
+  exact h
+
+theorem scalarBoundsAt {box : ScalarBox} {sizeFloor aspect prefactorDivisor : Nat}
+    {margin : Rat} {costs factors : List Nat}
+    (h : box.acceptsAt sizeFloor aspect prefactorDivisor margin costs factors = true) :
+    box.prefactorUpper / prefactorDivisor ≤ expTaylorLower (1/8)^box.tick ∧
+      (box.tick:Rat)/8+(weightedSum costs factors:Rat)/(scale^2)-
+        box.penaltyLowerAt sizeFloor aspect < -margin := by
+  unfold ScalarBox.acceptsAt at h
+  simp only [Bool.and_eq_true,decide_eq_true_eq] at h
+  refine ⟨h.1.2, lt_of_le_of_lt ?_ h.2⟩
+  have hr : (weightedSum costs factors:ℚ) ≤ (box.amplitudeCap:ℚ) := by
+    exact_mod_cast h.1.1
+  exact sub_le_sub_right
+    (add_le_add_right (div_le_div_of_nonneg_right hr (sq_nonneg (scale:ℚ))) _) _
+
 #print axioms factors_upper
 #print axioms weightedSum_upper
+#print axioms scalarBoundsAt
 #print axioms scalarBounds
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude

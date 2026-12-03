@@ -1,5 +1,8 @@
 # Cutoff-eight finite certificate verification
 
+The [shorter coefficient block checker](active-signs-verification.md) proves
+two additional original interlacing pairs at cutoff nine and old sizes 36 and 37.
+
 The scaling pilot exercises the two largest old sizes in the [compact window
 archive](../../finite-prefix/dyadic-windows/README.md) from #331. It reuses the
 [exact first-pair proof and quantified block
