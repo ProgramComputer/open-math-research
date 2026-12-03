@@ -279,6 +279,7 @@ theorem contour_box_split_height {sizeFloor aspect : ℕ} {loss : ℚ} {a b lo h
   · exact left hk ha hb hn haspect hs hLo hm hp
   · exact right hk ha hb hn haspect hs (le_of_not_ge hm) hHi hp
 
+#print axioms contour_box_leaf_at
 #print axioms contour_box_leaf
 #print axioms lower_aspect13_leaf
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude

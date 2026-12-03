@@ -123,6 +123,7 @@ theorem lower_aspect13_boundary_of_budget {n k : ℕ} {s : ℝ}
   contour_boundary_of_budget (by omega) (lower_aspect13_radial_harmonic hk hK) hs
     (by simpa only [Rat.cast_ofNat] using budget)
 
+#print axioms contour_boundary_of_variable_budget
 #print axioms contour_boundary_of_budget
 #print axioms lower_aspect13_boundary_of_budget
 end RepositoryQuotientAudit

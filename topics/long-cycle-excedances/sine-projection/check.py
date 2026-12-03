@@ -2,21 +2,27 @@
 from argparse import ArgumentParser
 from pathlib import Path
 import runpy
+import subprocess
 
 HERE=Path(__file__).resolve().parent
 LEAN=HERE.parent/"lean"
 MID=runpy.run_path(str(HERE.parent/"mid-aspect-15/check.py"))
 BASE=MID["BASE"]
 NEW={"FourierSineProjection","OriginalCenteredProjection","UnshiftedPhase","OriginalPrincipalProjection",
-     "OriginalFourierSineDeterminant","ProjectionBoxGeometry"}
-ROOTS=("OriginalFourierSineDeterminant","ProjectionBoxGeometry")
-FINAL="RepositoryQuotientAudit.original_fourier_sine_determinant"
+     "OriginalFourierSineDeterminant","ProjectionBoxGeometry","ProjectionNumericCap",
+     "ProjectionFourierBox","LowerAspect13Box","LowerAspect13Trace"}
+ROOTS=("ProjectionFourierBox","LowerAspect13Box")
+FINAL="RepositoryQuotientAudit.projection_fourier_box"
 
 
 def plan():
     ordered={}
     frozen=set()
-    dirs=(HERE,*BASE["SOURCE_DIRS"],*(p for p in sorted(LEAN.glob("fourier-*")) if p.is_dir()))
+    repo=BASE["REPO"]
+    tracked=subprocess.check_output(
+        ["git","ls-files","-z","topics/long-cycle-excedances/**/*.lean"],cwd=repo
+    ).decode().split("\0")
+    dirs=tuple(dict.fromkeys((*BASE["SOURCE_DIRS"],*(repo/Path(path).parent for path in tracked if path))))
     for root in ROOTS:
         code,imports=BASE["plan"](root,{root},dirs)
         ordered.update(code)
