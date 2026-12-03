@@ -25,7 +25,7 @@ fresh build and evidence directory.
 ~~~bash
 workspace=$(mktemp -d)
 project="$workspace/build"
-python3 topics/long-cycle-excedances/lean/publication/prepare_first_split.py "$project"
+python3 topics/long-cycle-excedances/lean/publication/prepare.py "$project"
 (
   cd "$project"
   mapfile -t imports < cache-imports.txt
@@ -40,8 +40,20 @@ bash shared/lean/publication/replay-kernel.sh "$project" "$workspace/evidence" l
   AuditLongCycleFirstSplit.original
 ~~~
 
-For the assembled theorem, supply the rebuilt Lake workspace and replace
-the module and theorem lists with the final declarations. Include the
+For the assembled theorem, use the production build driver to collect
+and authenticate the source files, including the generated certificates
+and imported pinned releases. Stage only that source closure in a new
+directory. The staging command copies Lean source files and applies the
+recorded ports. It reads no research build objects.
+
+~~~bash
+python3 topics/long-cycle-excedances/lean/publication/prepare.py "$project" \
+  --source-tree "$assembled_sources" --proof-revision "$proof_commit" \
+  --module RepositoryOriginalAllCutoffs
+~~~
+
+Build the stable workspace as above. Pass it to the replay script with
+the final module and theorem lists. Include the
 theorem matching the original claim, the theorem comparing it with the
 separate literal statement, and any bridge used in that comparison. The
 checker fingerprints the binaries and export, inventories the reachable
