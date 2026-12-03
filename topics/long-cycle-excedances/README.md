@@ -4,7 +4,7 @@ The [weighted-cycle proof and original coefficient bounds](weighted-cycle-bound/
 
 The case assembly gives real-rootedness and consecutive interlacing for every fixed minimum cycle length $k\ge3$ and every old size $n\ge k$. It combines ProgramComputer’s proofs for cutoff three and cutoffs at least seven with Bowen Zuo’s independently rebuilt all-size theorems for cutoffs four, five and six. Zuo also gives an independent cutoff-three proof. Joint formal verification is 🟨 Partial · Lean 4. [All-cutoff proof, attribution and verification](all-cutoffs/README.md) · [Large-cutoff manuscript and certificates](all-large-cutoffs/README.md) · [Finite endpoint kernel benchmarks](lean/fast-packed-checks/README.md)
 
-Lean proves consecutive interlacing of the original rows at every old size $n\ge k$ for $k\ge1667$. For all cutoffs $k\ge8$, the literal statement is equivalent to checking 11,560,595 remaining size and cutoff pairs. [All-size theorem and finite criterion](lean/all-sizes-high-cutoff/README.md)
+Lean checks the original adjacent permutation rows at every admissible size from cutoff 223 onward. From cutoff eight it also checks every lower size at least 3,996. This leaves a rectangle of 834,415 admissible pairs before applying the other range proofs. [Outer theorem and verification](marked-regular-cutoff/README.md) · [Earlier finite criterion](lean/all-sizes-high-cutoff/README.md)
 
 Bowen Zuo’s independent cutoff-seven theorem also covers every original unweighted adjacent pair starting with sizes 7 and 8. The supplying release was independently rebuilt and replayed in Lean 4.33.1. [Cutoff-seven verification](external-verification/cutoff-seven/README.md)
 
