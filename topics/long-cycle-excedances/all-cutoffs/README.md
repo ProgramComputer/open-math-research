@@ -6,6 +6,8 @@ For $k\ge3$ and $n\ge k$, define $E_{n,k}(t)$ by summing $t^{\mathrm{exc}(\pi)}$
 
 Lean also checks both original root lists when $251\le n<10000$, $8\le k$, and $2k\le n\le3k-2$. This removes 493,334 pairs from the sufficient finite verification criterion. [Two-cycle proof and research verification](../lean/two-cycle-determinant/README.md)
 
+Lean has checked that the proposed ranges exhaust every pair with $8\le k\le n$. Assembling all original root-list proofs against these ranges remains in progress. [Case split and verification record](lean/README.md)
+
 ## Proof by cutoff
 
 Every admissible cycle has at least one excedance. A permutation with exactly one excedance therefore consists of a single cycle. Writing that cycle starting at its largest element forces all entries to occur in descending order before the unique ascent from the least label back to the greatest. Consequently the coefficient of $t$ is one. Inversion preserves cycle lengths and interchanges excedances and deficiencies, giving one permutation with $n-1$ excedances. Thus $E_{n,k}=tP_{n,k}$ with $P_{n,k}$ monic of degree $n-2$ and constant term one.

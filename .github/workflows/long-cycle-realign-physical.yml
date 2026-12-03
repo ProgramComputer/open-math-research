@@ -1,0 +1,63 @@
+name: Realign original physical root lists
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-complete-cover]
+    paths:
+      - 'topics/long-cycle-excedances/all-cutoffs/lean/physical-inventory.json'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  audit:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6106196636577c02136492f21b4f69b9fc83a3f9
+          path: physical
+          persist-credentials: false
+      - name: Retrieve the original signed window ledger
+        working-directory: physical
+        run: git fetch --no-tags --depth=1 origin 2f8aca2851ed5b4e7a93ef0ebf212840c7367873
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Regenerate the signed inputs and recompile dependent proofs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          topic=topics/long-cycle-excedances
+          python3 -Bu "$topic/all-cutoffs/lean/realign_physical.py" "$GROUP" "physical/$topic" "$RUNNER_TEMP/physical" \
+            2>&1 | tee "$RUNNER_TEMP/physical.log"
+      - name: Preserve the aligned root lists and transcript
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: physical-group-${{ matrix.group }}
+          path: |
+            ${{ runner.temp }}/physical.log
+            ${{ runner.temp }}/physical-*.tar.gz
+          compression-level: 0
+          retention-days: 30
