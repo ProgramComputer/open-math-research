@@ -49,6 +49,11 @@ def main():
             _,count = remove(available,lo,hi)
             totals[key] += count
         totals["remainder"] += sum(b-a+1 for a,b in available)
+        for cutoff,lo,hi in [(20,251,259),(56,1000,1007)]:
+            if k == cutoff:
+                available,count = remove(available,lo,hi)
+                totals[f"physical_cutoff_{cutoff}"] += count
+        totals["after_two_physical_pilots"] += sum(b-a+1 for a,b in available)
     print(json.dumps(totals,indent=2))
 
 

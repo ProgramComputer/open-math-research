@@ -38,15 +38,22 @@ def group_fences(records):
     return fences
 
 
-def write(output, cutoff, work, tasks, *, high=False):
+def write(output, cutoff, work, tasks, *, high=False, row_ids=None, module_prefix=None):
     output.mkdir(parents=True,exist_ok=True)
     records = list(GEN["endpoint_groups"](work,64))
+    if not tasks:
+        raise ValueError("No root lists to certify")
     starts = [chunk[0][0] for chunk in records]
+    if not starts:
+        if any(first_rank(n) != e for n,e,_ in tasks):
+            raise ValueError("An empty sign ledger cannot cover a positive rank interval")
+        starts = [min(n for n,_,_ in tasks)]
+        records = [[]]
     tasks_at = defaultdict(list)
     for n,e,v in tasks:
         position = max(0,bisect_right(starts,n)-1)
         tasks_at[starts[position]].append((n,e,v))
-    prefix = ("HighPhysicalCutoff" if high else "PhysicalLedgerCutoff") + str(cutoff)
+    prefix = (module_prefix or ("HighPhysicalCutoff" if high else "PhysicalLedgerCutoff")) + str(cutoff)
     namespace = f"RepositoryQuotientAudit.{prefix}"
     predicate = "t.checkRegion OccupationCertificate.highPhysicalRegion" if high else "t.OK"
     lemma = "original_interlacing_of_high_physical_task" if high else "original_interlacing_of_physical_task"
@@ -60,6 +67,18 @@ def write(output, cutoff, work, tasks, *, high=False):
                 f"namespace {namespace}\n"+opens+body+f"\nend {namespace}\n").encode()
         (output/f"{name}.lean").write_bytes(data)
         hashes[name] = sha256(data).hexdigest()
+
+    if row_ids is not None:
+        ids = sorted(set(row_ids))
+        if not ids or any(type(i) != int or i < 0 for i in ids):
+            raise ValueError("Expected a nonempty set of numeric slab IDs")
+        support = prefix+"Slabs"
+        inputs = ["CertifiedPhysicalRows"]+[f"OccupationSlab{i:03d}" for i in ids]
+        rows = ",".join(f"⟨Row{i:03d}.slab,Row{i:03d}.certificate⟩" for i in ids)
+        module(support,inputs,"open OccupationCertificate\n"+
+               f"def checkedSlabs : List (Sigma SlabCertificate) := [{rows}]\n")
+        predicate = "t.checkRegion (certifiedPhysicalRegion checkedSlabs)"
+        lemma = "original_interlacing_of_certified_rows checkedSlabs"
 
     modules=[]
     for n,group in zip(starts,records):
@@ -80,6 +99,22 @@ def write(output, cutoff, work, tasks, *, high=False):
                           "    tauto")
         name=prefix+f"Located{n}"
         modules.append(name)
+        if not group:
+            module(name,[support],f"""
+def tasks{n} : List PhysicalLedgerTask := [
+  {task_code}]
+
+private theorem checked : tasks{n}.all (fun t => {predicate} {cutoff} [])=true := by decide +kernel
+
+theorem original_block{n} (t : PhysicalLedgerTask) (ht : t ∈ tasks{n}) :
+    StrictNegativeInterlacing (enumerator t.n {cutoff}).divX (enumerator (t.n+1) {cutoff}).divX (t.n-2) ∧
+      WeakRealInterlacing (enumerator t.n {cutoff}) (enumerator (t.n+1) {cutoff}) := by
+  apply {lemma} {cutoff} t [] (List.all_eq_true.mp checked t ht)
+  all_goals intro g hg; simp at hg
+
+#print axioms original_block{n}
+""")
+            continue
         module(name,[prefix+"Original",support],f"""
 {fence_code}
 
@@ -109,9 +144,20 @@ theorem original_block{n} (t : PhysicalLedgerTask) (ht : t ∈ tasks{n}) :
     if len(starts)==1:
         proof=f"  exact original_block{starts[0]} t ht"
     else:
-        proof=("  simp only [allTasks,List.mem_append,or_assoc] at ht\n  rcases ht with "+
+        proof=("  simp only [allTasks,List.mem_append] at ht\n  rcases ht with "+
                " | ".join("h" for _ in starts)+"\n"+
                "\n".join(f"  · exact original_block{n} t h" for n in starts))
+    ranges = []
+    for n,_,_ in tasks:
+        if ranges and n <= ranges[-1][1]:
+            raise ValueError("The lower sizes must be strictly increasing")
+        if ranges and n == ranges[-1][1]+1:
+            ranges[-1] = ranges[-1][0], n
+        else:
+            ranges.append((n,n))
+    interval_list = " ++ ".join(f"List.range' {lo} {hi-lo+1}" for lo,hi in ranges)
+    domain = " ∨ ".join(f"({lo} ≤ n ∧ n ≤ {hi})" for lo,hi in ranges)
+    membership = "List.mem_range'_1" if len(ranges)==1 else "List.mem_append,List.mem_range'_1"
     module(prefix+"RootLists",modules,f"""
 def allTasks : List PhysicalLedgerTask := {joined}
 def lowerSizes : List ℕ := allTasks.map PhysicalLedgerTask.n
@@ -122,7 +168,18 @@ theorem original_selected_pair (n : ℕ) (hn : n ∈ lowerSizes) :
   obtain ⟨t,ht,rfl⟩ := List.mem_map.mp hn
 {proof}
 
+private theorem lowerSizes_exact : lowerSizes = {interval_list} := by decide +kernel
+
+theorem original_interlacing_in_ranges (n : ℕ) (hn : {domain}) :
+    StrictNegativeInterlacing (enumerator n {cutoff}).divX (enumerator (n+1) {cutoff}).divX (n-2) ∧
+      WeakRealInterlacing (enumerator n {cutoff}) (enumerator (n+1) {cutoff}) := by
+  apply original_selected_pair
+  rw [lowerSizes_exact]
+  simp only [{membership}]
+  omega
+
 #print axioms original_selected_pair
+#print axioms original_interlacing_in_ranges
 """)
     (output/"join-hashes.json").write_text(json.dumps(hashes,sort_keys=True,indent=2)+"\n")
     return len(tasks),sum(map(len,records)),len(modules)

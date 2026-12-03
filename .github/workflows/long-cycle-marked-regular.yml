@@ -71,6 +71,37 @@ jobs:
             adaptive=(--bundle "$RUNNER_TEMP/adaptive-rows")
           fi
           python3 -Bu "$src/verify_ranges.py" adaptive "${common[@]}" --split-from 155 "${adaptive[@]}" 2>&1 | tee "$RUNNER_TEMP/adaptive-root-lists.log"
+      - name: Join finite windows to the original rows at cutoffs 20 and 56
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances/marked-regular-cutoff
+          project="$RUNNER_TEMP/marked-regular-cutoff"
+          stage="$RUNNER_TEMP/physical-join-inputs"
+          mkdir -p "$stage"
+          pin=f872cd05881c2b9219aa872f27a674c74683aa0b
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src/arithmetic" | tar -x -C "$stage"
+          arith="$stage/$src/arithmetic"
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$stage/$1.zip"
+            echo "$2  $stage/$1.zip" | sha256sum -c
+          }
+          fetch_zip 15673627784 19f5bf7a8e8535c49b4e2f33a3d751c7abb8d1223bec94acc44bf1a4697cb930
+          fetch_zip 15674057233 e3b87aa772f1873a052f0008990fa27b995b628fa9128612077b4f12fa14a989
+          fetch_zip 15673046160 db1eb9be9d0927269e6188e338f7c1a3b67332730aa8e988a2762e4101455605
+          fetch_zip 15673174919 48fc7e45eaa9d7a5a6939283adcc9265b18b5407afbcb7ec8965df5e44a9ad8b
+          unzip -q "$stage/15673627784.zip" -d "$stage/scalar-186"
+          unzip -q "$stage/15674057233.zip" -d "$stage/scalar-189"
+          common=("$project" --arithmetic-tree "$arith")
+          {
+            python3 -Bu "$src/verify_ranges.py" physical "${common[@]}" --only 186 --split-from 169 --bundle "$stage/scalar-186"
+            python3 -Bu "$src/verify_physical_join.py" 20 "$project" --used-rows --signed-zip "$stage/15673046160.zip" --signed-sha256 db1eb9be9d0927269e6188e338f7c1a3b67332730aa8e988a2762e4101455605
+            python3 -Bu "$src/verify_ranges.py" higher "${common[@]}" --only 189 --split-from 187 --bundle "$stage/scalar-189"
+            python3 -Bu "$src/verify_physical_join.py" 56 "$project" --higher --used-rows --signed-zip "$stage/15673174919.zip" --signed-sha256 48fc7e45eaa9d7a5a6939283adcc9265b18b5407afbcb7ec8965df5e44a9ad8b
+          } 2>&1 | tee "$RUNNER_TEMP/physical-root-lists.log"
       - name: Check both universal outer ranges
         run: |
           set -euo pipefail
@@ -85,6 +116,7 @@ jobs:
             ${{ runner.temp }}/marked-regular-cutoff.log
             ${{ runner.temp }}/early-root-lists.log
             ${{ runner.temp }}/adaptive-root-lists.log
+            ${{ runner.temp }}/physical-root-lists.log
             ${{ runner.temp }}/outer-root-lists.log
           retention-days: 30
       - name: Pack compiled upstream modules for local proof development

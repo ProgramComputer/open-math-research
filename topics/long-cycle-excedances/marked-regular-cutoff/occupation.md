@@ -126,3 +126,35 @@ The native build at research revision `b5cdc54` compiled `RepositoryQuotientAudi
 Among the 4,881,535 pairs previously outstanding in the literal cutoff-1000 criterion, the boundary $n=3k-1$ accounts for 916, the closed interval from $3k$ to $4k$ for 497,812, and the adaptive bands for a further 4,245,200. Two independent integer counts gave the same remainder of 137,607. Of these pairs, 13,701 have $n\le250$, 38,044 have $251\le n<1000$, and 85,862 have $1000\le n\le3995$. The largest remaining cutoff is 222. Run `python3 -B count_occupation_ranges.py` for the interval subtraction. These figures count the deductions named in issue #4. [Exact count](count_occupation_ranges.py) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/4)
 
 The cutoff-20 and cutoff-50 pilots passed hosted compilation and kernel replay of the original polynomial signs. The remaining 78 lower-size cutoffs are partitioned into ten lanes, with at most two lanes running concurrently. Each completed cutoff retains its regenerated Lean sources, checked proof objects and hashes. The placement and root-list verifier can read such a bundle with `--signed-zip` and its independently supplied `--signed-sha256`. [Cutoff-20 proof build](https://github.com/ProgramComputer/open-math-research/actions/runs/47005907022) · [Cutoff-50 proof build](https://github.com/ProgramComputer/open-math-research/actions/runs/47002404337) · [Lane verifier](check_physical_lane.py)
+
+### Original root lists at two physical entrances
+
+The pinned native build checked the complete quotient and original root lists in these two ranges. The range hypothesis refers to the smaller permutation size. Both rows use the displayed cutoff.
+
+| Cutoff | Lower sizes | Pairs | Dyadic brackets | Original sign checks |
+|---:|---|---:|---:|---:|
+| 20 | $251\le n\le259$ | 9 | 45 | 180 |
+| 56 | $1000\le n\le1007$ | 8 | 48 | 192 |
+
+In each generated namespace, `original_interlacing_in_ranges` states strict negative interlacing of the degree-$n-2$ quotient and its successor, and weak real interlacing of the original enumerators. A separate kernel computation identifies the list of checked sizes with the integer interval in the statement. Both declarations compiled using only `propext`, `Classical.choice`, and `Quot.sound`. The bundled `leanchecker --verbose` replay exited successfully for each terminal module on the Lean and mathlib pins above. The native checks used the regenerated signed source files, authenticated proof objects and the single scalar row used at each cutoff. [Root-list generator](generate_physical_join.py) · [Transfer from a certified set of slabs](CertifiedPhysicalRows.lean) · [Cutoff-20 signs](https://github.com/ProgramComputer/open-math-research/actions/runs/47005907022) · [Cutoff-56 signs](https://github.com/ProgramComputer/open-math-research/actions/runs/47007701973)
+
+The two pilots remove 17 distinct pairs from the 137,607-pair count above. The updated interval checker reports 137,590 before deductions by separate finite-size and contour developments. Rebuild each endpoint in the checked project using the indicated numeric rows from arithmetic revision `f872cd05881c2b9219aa872f27a674c74683aa0b`. The verification workflow also gives the immutable archive identifiers and digests for reusing the signed inputs. [Reproduction workflow](../../../.github/workflows/long-cycle-marked-regular.yml)
+
+```sh
+python3 -Bu verify_ranges.py physical "$project" --arithmetic-tree "$arithmetic" --only 186 --split-from 169
+python3 -Bu verify_physical_join.py 20 "$project" --used-rows
+python3 -Bu verify_ranges.py higher "$project" --arithmetic-tree "$arithmetic" --only 189 --split-from 187
+python3 -Bu verify_physical_join.py 56 "$project" --higher --used-rows
+```
+
+### Finite windows above size 3000
+
+After the all-angle deductions, 13,950 pairs have $3001\le n\le3995$. Three independently checked rational slabs bring the entrance within three cells of the first middle rank. In increasing order of the number of required windows, the four pair counts are 5,385, 5,347, 3,093 and 125. For the 11,908 windows, exact insertion coefficients and independently rounded insertion rows passed all 47,632 strict endpoint tests, with certified angular placement. The widths 21 through 24 occur 3,920, 5,832, 1,958 and 198 times. These are exact computational certificates. The numeric inputs for the corresponding original-root Lean transfers are under verification. This fallback includes a generator for cutoffs whose entrances require zero signed windows. [Certificates and source generation](check_high_physical_windows.py) · [Scalar arithmetic](https://github.com/ProgramComputer/open-math-research/pull/418)
+
+```sh
+python3 -B check_high_physical_windows.py --upper
+python3 -B check_high_physical_windows.py --upper --slabs | sha256sum
+python3 -B check_high_physical_windows.py --upper --cutoff 222 --join-output "$fresh_directory"
+```
+
+The three-row fixture has SHA-256 `d798cc8563cf531dc6c66bb319e65f1e7d1f261878da79d53acd3089337b7604`. At cutoff 222, every one of the 221 entrances in the remaining interval is immediate.

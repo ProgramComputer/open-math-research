@@ -12,6 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 GROUPS = {
+    "upper": (190,193,None,None,[]),
     "higher": (187, 190, "HigherPhysicalSlabs", None, ["higher_occupation_certificate"]),
     "early": (0, 5, "OccupationEarlySlabs", "OriginalEarlyOccupationRanges", ["early_occupation_certificate"]),
     "adaptive": (155, 169, "OccupationAdaptiveRanges", "OriginalAdaptiveOccupationRange",
@@ -34,6 +35,7 @@ def main():
     parser.add_argument("--arithmetic-tree", type=Path, default=HERE / "arithmetic",
                         help="directory containing the pinned slab checker and generator")
     parser.add_argument("--bundle", type=Path, help="row objects from the cited successful arithmetic build")
+    parser.add_argument("--only",type=int,nargs="+",help="check just these numeric rows for a cutoff-specific join")
     parser.add_argument("--split-from", type=int, help="first row checked using separate pole equalities")
     args = parser.parse_args()
     project = args.project.resolve()
@@ -57,12 +59,15 @@ def main():
         arith["checked_compile"](project, name, [f"{namespace}.{decl}" for decl in declarations], common, objects)
 
     first, stop, selector, endpoint, declarations = GROUPS[args.group]
+    required = list(range(first,stop)) if args.only is None else sorted(set(args.only))
+    if not required or not set(required) <= set(range(first,stop)):
+        parser.error(f"The {args.group} group uses rows {first} through {stop-1}")
     fixture = HERE / "occupancy-results.json"
     if sha256(fixture.read_bytes()).hexdigest() != arith["FIXTURE_SHA"]:
         raise ValueError("Unexpected original occupation table")
     command = [sys.executable, "-B", str(arithmetic / "generate.py"), str(fixture), str(project),
                "--start", str(first), "--stop", str(stop), "--cached"]
-    if args.group not in ("early", "adaptive", "physical", "higher"):
+    if args.group not in ("early", "adaptive", "physical", "higher", "upper"):
         command += ["--dispatch", args.group]
     if args.split_from is not None:
         command += ["--split-from", str(args.split_from)]
@@ -76,10 +81,13 @@ def main():
         if sha256(extra.read_bytes()).hexdigest() != "18b0876a3df498d28fd81e9f98024e48ee32abc63c7b7a6193948c17abc6b0eb":
             raise ValueError("Unexpected physical occupation table")
         command += ["--physical", str(extra)]
-    if args.group in ("adaptive","higher"):
+    if args.group in ("adaptive","higher","upper"):
         if args.group == "adaptive":
             table = HERE / "occupancy-adaptive-results.json"
             digest = "2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27"
+        elif args.group == "upper":
+            table = arithmetic / "occupancy-physical-upper-results.json"
+            digest = "d798cc8563cf531dc6c66bb319e65f1e7d1f261878da79d53acd3089337b7604"
         else:
             table = arithmetic / "occupancy-physical-higher-results.json"
             digest = "87117da43e7f025c998b00ae6c189ab43ebf83a7a309622d267f499a63228d84"
@@ -91,6 +99,8 @@ def main():
             raise ValueError("Unexpected number of aspect-dependent slabs")
         emit = runpy.run_path(str(arithmetic / "generate.py"))["emit"]
         for i, row in enumerate(rows, start=first):
+            if i not in required:
+                continue
             if args.split_from is not None and args.split_from <= i:
                 emit(i, row, project, cached=True, split=True)
             else:
@@ -104,13 +114,15 @@ def main():
     for module, proofs in helpers:
         shutil.copyfile(arithmetic / f"{module}.lean", project / f"{module}.lean")
         compile_module(module, proofs)
-    for i in range(first, stop):
+    for i in required:
         name = f"OccupationSlab{i:03d}"
         if args.bundle:
             arith["reuse_object"](project, objects, name, args.bundle.resolve())
             run(project, "lake", "env", "leanchecker", "--verbose", name)
         else:
             compile_module(name, [f"Row{i:03d}.certificate"])
+    if args.only is not None or selector is None:
+        return
     if args.group in ("early", "adaptive", "physical", "higher"):
         shutil.copyfile(HERE / f"{selector}.lean", project / f"{selector}.lean")
     compile_module(selector, declarations)
