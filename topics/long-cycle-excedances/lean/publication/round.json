@@ -1,9 +1,17 @@
 {
   "groups": [
-    "analytic",
-    "companion"
+    "low"
   ],
   "previous": [
+    {
+      "id": 15765908028,
+      "sha256": "8ba27c9185bfb829a633ba876e2c983904801fd475aeb2d621824877b11c628f",
+      "group": "low",
+      "run": 47175174443,
+      "use": [
+        "*"
+      ]
+    },
     {
       "id": 15765330655,
       "sha256": "9f3df02bb7e94aabb320b2ededcc6cf07128e0c55bf080eb7bb5de3df8f89c55",
@@ -56,15 +64,6 @@
       "run": 47182843784,
       "use": [
         "*"
-      ]
-    },
-    {
-      "id": 15767470893,
-      "sha256": "cc432dd884859f0b28e469a74360990a2f0894a56c8fbe9c9078e33781189576",
-      "group": "companionData",
-      "run": 47184220578,
-      "use": [
-        "companion"
       ]
     },
     {
