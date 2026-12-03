@@ -1,0 +1,43 @@
+name: Long-cycle exhaustive range proof
+on:
+  pull_request:
+    branches: [research]
+    paths:
+      - 'topics/long-cycle-excedances/all-cutoffs/lean/**'
+      - '.github/workflows/long-cycle-complete-cover.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the arithmetic split and replay the three coverage proofs
+        run: |
+          set -euo pipefail
+          python3 -B - <<'PY'
+          import os, runpy
+          from pathlib import Path
+          pin = runpy.run_path('topics/long-cycle-excedances/lean/common-pin/check.py')
+          project = Path(os.environ['RUNNER_TEMP']) / 'cover-pin'
+          project.mkdir()
+          pin['prepare'](project)
+          PY
+          src="$PWD/topics/long-cycle-excedances/all-cutoffs/lean"
+          cd "$RUNNER_TEMP/cover-pin"
+          lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          lake exe cache get Mathlib/Tactic/IntervalCases.lean
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env python3 -Bu "$src/check_cover.py" "$RUNNER_TEMP/cover"
