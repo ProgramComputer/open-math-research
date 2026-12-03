@@ -24,7 +24,7 @@ theorem occupation_degree_floor_cast {b : ℕ} (hb : 4 ≤ b) :
       linarith
     simp [checkerDegreeFloor,h,max_eq_right h₄]
 
-theorem occupation_slab_exponent (s : Slab) (hk : 13 ≤ s.minCutoff) : 3 ≤ s.exponent := by
+theorem occupation_slab_exponent (s : Slab) (hk : 9 ≤ s.minCutoff) : 3 ≤ s.exponent := by
   unfold Slab.exponent
   omega
 

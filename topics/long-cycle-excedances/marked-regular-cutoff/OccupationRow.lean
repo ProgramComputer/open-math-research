@@ -7,16 +7,31 @@ noncomputable section
 namespace OpenMathResearch.LongCycleExcedances
 open Real Finset CycleProbability
 
+private theorem occupation_log_nine :
+    Real.log (1/(61/100 : ℝ)) ≤ 61/100-1/9 := by
+  apply (Real.log_le_iff_le_exp (by norm_num : (0:ℝ)<1/(61/100:ℝ))).mpr
+  apply le_trans _ (Real.sum_le_exp_of_nonneg (by norm_num : (0:ℝ)≤61/100-1/9) 6)
+  norm_num [Finset.sum_range_succ, Nat.factorial]
+
+/-- The same probability bound is valid throughout the small-cutoff lane. -/
+theorem occupation_upper61 {k r : ℕ} (hk : 9 ≤ k) (hr : 2*k ≤ r) :
+    (k:ℝ)*originalProbability k r ≤ 61/100 := by
+  have h := one_div_le_one_div_of_le (by norm_num : (0:ℝ)<9)
+    (by exact_mod_cast hk : (9:ℝ)≤k)
+  apply upper_of_tangent (originalProbability_spec (by omega)) (by omega)
+    (by norm_num : (0:ℝ)<61/100) _ r hr
+  linarith only [h,occupation_log_nine]
+
 def occupationProb (K : ℕ) : ℝ := if 100 ≤ K then 4/7 else if 22 ≤ K then 59/100 else 61/100
 
-theorem occupation_prob_upper {K k : ℕ} (hK : 13 ≤ K) (hKk : K ≤ k) :
+theorem occupation_prob_upper {K k : ℕ} (hK : 9 ≤ K) (hKk : K ≤ k) :
     ∀ r, 2*k ≤ r → (k:ℝ)*originalProbability k r ≤ occupationProb K := by
   unfold occupationProb
   split
   · exact fun _ hr => original_upper47 (by omega) hr
   split
   · exact fun _ hr => original_upper59 (by omega) hr
-  · exact fun _ hr => original_upper61 (by omega) hr
+  · exact fun _ hr => occupation_upper61 (by omega) hr
 
 def occupationLength (l : ℝ) (b : ℕ) : ℝ := max 1 (l-(b:ℝ)/4)
 
@@ -39,7 +54,7 @@ theorem occupation_row_kernel_nonneg (e : ℕ) {u x l : ℝ} (hu : 0 ≤ u) (hx 
 
 /-- The two ordinary contributions in a supported degree bin of the literal
 row, with the full radial exponent retained at bin zero. -/
-theorem occupation_row_caps {k K n b t e : ℕ} (hK : 13 ≤ K) (hKk : K ≤ k)
+theorem occupation_row_caps {k K n b t e : ℕ} (hK : 9 ≤ K) (hKk : K ≤ k)
     (he : 0 < e) (hek : 2*e ≤ k) {u x l θ A : ℝ} (hu : 0 ≤ u) (hx : 0 < x)
     (hS : 0 < sin θ) (hload : u ≤ (n:ℝ)*sin θ^2)
     (hl : l*(k:ℝ) ≤ n) (hX : (n:ℝ) ≤ x*k) (hA : 0 < A) (hAs : A ≤ (k:ℝ)*sin θ)
@@ -94,5 +109,6 @@ theorem occupation_row_caps {k K n b t e : ℕ} (hK : 13 ≤ K) (hKk : K ≤ k)
     · rw [if_neg hbM,if_neg hbM]
       exact ⟨le_rfl,le_rfl⟩
 
+#print axioms occupation_upper61
 #print axioms occupation_row_caps
 end OpenMathResearch.LongCycleExcedances

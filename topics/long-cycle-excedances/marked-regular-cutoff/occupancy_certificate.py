@@ -21,7 +21,7 @@ class Slab:
     min_angle_load: int = 0
 
     def __post_init__(self):
-        assert 2 < self.lower <= self.upper and self.min_cutoff >= 13
+        assert 2 <= self.lower <= self.upper and self.min_cutoff >= 9
         if self.min_angle_load:
             assert self.max_cutoff >= self.min_cutoff
 

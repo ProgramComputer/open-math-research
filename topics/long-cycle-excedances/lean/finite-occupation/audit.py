@@ -14,7 +14,7 @@ OCCUPATION = HERE.parents[1] / "marked-regular-cutoff"
 SINE_SCALE = 10**7
 
 
-def audit_plan(directory, below_three):
+def audit_plan(directory, scope):
     sys.path.insert(0, str(OCCUPATION))
     from occupancy_certificate import Slab, certify, SCALE
 
@@ -46,7 +46,12 @@ def audit_plan(directory, below_three):
                 and Fraction(row["load_floor"])*SINE_SCALE**2 <= n*v*v):
             raise ValueError((k,n,"sine"))
         roster[k,n] = e
-    if below_three:
+    if scope == "tiny":
+        short = {9: tuple(range(18,27))+(30,31,36,37),
+                 10: (20,23,24,25,26,27,31,32,33,34), 11: (26,27,34), 12: ()}
+        expected = {(k,n) for k in range(9,13) for n in range(2*k,251) if n not in short[k]}
+        expected.update((k,2*k) for k in range(13,72))
+    elif scope == "below-three":
         expected = {(k,n) for n in range(1,144) for k in range(13,72) if 2*k < n <= 3*k-2}
     else:
         expected = {(k,n) for n in range(1,251) for k in range(13,84) if 3*k-1 <= n <= 20*k}
@@ -128,9 +133,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("windows", type=Path, nargs="*")
     parser.add_argument("--full", action="store_true", help="also check complete rational polynomial signs")
-    parser.add_argument("--below-three", action="store_true", help="check the separate lower-aspect roster")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--below-three", action="store_true", help="check the separate lower-aspect roster")
+    scope.add_argument("--tiny", action="store_true", help="check additions using the relaxed slab hypotheses")
     args = parser.parse_args()
-    roster = audit_plan(HERE / "below-three" if args.below_three else HERE, args.below_three)
+    name = "tiny" if args.tiny else "below-three" if args.below_three else ""
+    roster = audit_plan(HERE / name, name)
     for path in args.windows:
         audit_windows(roster,path,args.full)
 

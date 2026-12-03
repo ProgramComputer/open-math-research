@@ -13,7 +13,7 @@ def occupationOldCost (k n : ℕ) (θ : ℝ) (P : Finset ℤ) (a : ℤ) : ℝ :=
 def occupationJumpCost (k n : ℕ) (θ : ℝ) (P : Finset ℤ) (a : ℤ) : ℝ :=
   ∑ t ∈ range (n+2), scaledRegularTerm k n t (originalProbability k) θ a * ‖occupiedCoeffAt k t θ P a‖
 
-theorem occupation_head_costs {k K n e G : ℕ} (hK : 13 ≤ K) (hKk : K ≤ k)
+theorem occupation_head_costs {k K n e G : ℕ} (hK : 9 ≤ K) (hKk : K ≤ k)
     (he : 0 < e) (hek : 2*e ≤ k) {u x l θ A : ℝ} (hu : 0 ≤ u) (hx : 0 < x)
     (hS : 0 < sin θ) (hload : u ≤ (n:ℝ)*sin θ^2) (hl : l*(k:ℝ) ≤ n)
     (hX : (n:ℝ) ≤ x*k) (hA : 0 < A) (hAs : A ≤ (k:ℝ)*sin θ)

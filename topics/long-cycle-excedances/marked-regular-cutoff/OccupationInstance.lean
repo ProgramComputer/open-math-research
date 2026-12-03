@@ -22,11 +22,11 @@ structure OccupationInstance (s : Slab) (k n : ℕ) (θ : ℝ) where
 variable {s : Slab} {k n : ℕ} {θ : ℝ}
 
 theorem OccupationInstance.constants (h : OccupationInstance s k n θ) :
-    13 ≤ s.minCutoff ∧ 3 ≤ s.exponent ∧ 2*s.exponent+1 ≤ s.minCutoff ∧
+    9 ≤ s.minCutoff ∧ 3 ≤ s.exponent ∧ 2*s.exponent+1 ≤ s.minCutoff ∧
     0 < (s.upper:ℝ) ∧ 0 < (s.load:ℝ) ∧ 0 < (s.angle:ℝ) ∧ 2*k ≤ n := by
   obtain ⟨hl,hx,hmin,_,heK,hvalid,hload,_,_,_⟩ := h.geometry
   have hkR : 0 ≤ (k:ℝ) := Nat.cast_nonneg _
-  have hl' : (2:ℝ) ≤ s.lower := by exact_mod_cast hl.le
+  have hl' : (2:ℝ) ≤ s.lower := by exact_mod_cast hl
   refine ⟨hmin,occupation_slab_exponent s hmin,heK,?_,?_,?_,?_⟩
   · exact_mod_cast (show (0:ℚ) < s.upper by linarith)
   · exact_mod_cast (show (0:ℚ) < s.load by linarith)
