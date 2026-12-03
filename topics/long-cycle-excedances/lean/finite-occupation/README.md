@@ -1,0 +1,21 @@
+# Original interlacing from a finite early prefix
+
+Let $E_{n,k}(t)$ count strict excedances in the permutations of $n$ labels with all cycle lengths at least $k$. At phase rank $e$, the entrance test certifies both a sine floor and the radial load for the two original rows. The proof uses the existing occupation determinant at and after that entrance. It uses the preceding $e-1$ old and successor sign windows through the exact coefficient recurrence.
+
+The [phase-tail splice](OriginalPhaseTail.lean) combines ordered original windows below the entrance with the analytic cells that follow. A single lower entrance fence suffices for all early windows. The [prefix transfer](FinitePrefixPhaseWindows.lean) checks the original quotient signs using the tail bound and the [occupation splice](OriginalSmallOccupationPhaseTail.lean) applies the determinant directly to the original adjacent pairs.
+
+The proposed finite cohort is $k\ge13$ and $3k-1\le n\le\min(250,20k)$. It has 7,668 pairs. Exact rational replay confirms the 44 slab certificates with a minimum positive margin of 2,018 millionths. These certificates place 625,779 later cells after their analytic entrance. Exact early checks remain for 50,931 windows. The cutoff-37 pilot stages only the original pairs with lower sizes 143, 144 and 192. The independent coefficient reconstruction checked all 72 endpoint signs using complete original rows for these three pairs.
+
+## Reproduce the rational checks and the pilot
+
+Use Python-FLINT 0.9.0. The [roster auditor](audit.py) checks the exact scalar margins, each sine lower bound, the complete proposed cohort, and any supplied window file from the cycle containing the least label. The first two commands use approximate proposals followed by exact rational acceptance. The supplied fixtures can also be replayed directly.
+
+```sh
+topic=topics/long-cycle-excedances/lean/finite-occupation
+python3 -B "$topic/scout-occupation.py" /tmp/finite-scout.json
+python3 -B "$topic/select-slabs.py" /tmp/finite-scout.json /tmp/finite-slab-reproduction
+python3 -B "$topic/generate-windows.py" "$topic/phase-entrances.json" /tmp/finite-windows-k37.json --cutoff 37 --size 143 --size 144 --size 192
+python3 -B "$topic/audit.py" /tmp/finite-windows-k37.json --full
+```
+
+The [pinned workflow](../../../../.github/workflows/long-cycle-finite-occupation.yml) stages Lean 4.33.1 and the common mathlib revision. It checks the scalar arithmetic from revision `52d854b0d9f964d7cca5c749b9d0cba77366730c` and builds the original cutoff-37 statements. The full 7,668-pair Lean build remains pending.

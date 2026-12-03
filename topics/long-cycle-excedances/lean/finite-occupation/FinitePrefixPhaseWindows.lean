@@ -43,7 +43,8 @@ theorem original_phase_window_of_prefix_signs {n k a b bits i : ℕ} (hk : 2 ≤
       (FiniteSigns.sign (odd i)*(canonicalReducedRow n k).eval (-U)) < 0 at product
   rw [combine] at product
   have hLU : L < U := (div_lt_div_iff_of_pos_right (by positivity)).mpr (by exact_mod_cast hord)
-  exact ⟨Or.inr ⟨hLU,product⟩,by simpa only [sign_odd] using sl,by simpa only [sign_odd] using sr⟩
+  rw [sign_odd, show canonicalReducedRow (n+1) k = (enumerator (n+1) k).divX from rfl] at sl sr
+  exact ⟨Or.inr ⟨hLU,product⟩,sl,sr⟩
 
 /-- Exact dyadic comparison to the single lower entrance fence. -/
 theorem dyadic_before_phase_entrance {n e u bits : ℕ} (hn : 0 < n)
