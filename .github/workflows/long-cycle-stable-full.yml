@@ -75,3 +75,18 @@ jobs:
             ${{ runner.temp }}/out/*.tar
             ${{ runner.temp }}/build.log
           retention-days: 30
+      - name: Check the statement and replay all three roots
+        if: success() && matrix.group == 'final'
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/previous"
+          bash "$SRC/verify-full.sh" stable "$RUNNER_TEMP/evidence" 2>&1 | tee "$RUNNER_TEMP/replay.log"
+      - if: always() && matrix.group == 'final'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-cutoff-replay
+          path: |
+            ${{ runner.temp }}/replay.log
+            ${{ runner.temp }}/evidence/
+            !${{ runner.temp }}/evidence/long-cycle/solution.ndjson
+          retention-days: 60

@@ -1,0 +1,22 @@
+--- LongCycleBounds/MarkedLogistic.lean
++++ LongCycleBounds/MarkedLogistic.lean
+@@ -98,0 +99,3 @@
++  have hsub : ContinuousAt (fun y : ℝ ↦ 1 - y) t :=
++    continuousAt_const.sub continuousAt_id
++  have hne : 1 - t ≠ 0 := sub_ne_zero.mpr ht.symm
+@@ -100,7 +103,8 @@
+-  · simp only [logisticMoment,z,if_true]
+-    exact continuousAt_const.div (continuousAt_const.sub continuousAt_id) (by simpa using sub_ne_zero.mpr ht.symm)
+-  · simp only [logisticMoment,z,if_false]
+-    apply ContinuousAt.div
+-    · fun_prop
+-    · fun_prop
+-    · exact pow_ne_zero _ (sub_ne_zero.mpr ht.symm)
++  · simp only [logisticMoment,z,ite_true]
++    exact ContinuousAt.div (f := fun _ : ℝ ↦ 1) (g := fun y : ℝ ↦ 1 - y)
++      continuousAt_const hsub hne
++  · simp only [logisticMoment,z,ite_false]
++    have hnum : ContinuousAt (fun y : ℝ ↦ y * (LongCycles.eulerian j).eval y) t :=
++      continuousAt_id.mul (LongCycles.eulerian j).continuousAt
++    exact ContinuousAt.div (f := fun y : ℝ ↦ y * (LongCycles.eulerian j).eval y)
++      (g := fun y : ℝ ↦ (1 - y) ^ (j + 1)) hnum (hsub.pow (j + 1)) (pow_ne_zero _ hne)

@@ -1,0 +1,10 @@
+--- FourierResolventDerivative.lean
++++ FourierResolventDerivative.lean
+@@ -23,0 +24 @@
++set_option maxHeartbeats 12000000 in
+@@ -48 +49,4 @@
+-  exact hasDerivAt_tsum_of_isPreconnected (hs.mul_left (M^2)) isOpen_ball
++  exact hasDerivAt_tsum_of_isPreconnected
++    (g := fun i w => w / (P i * (P i - w)))
++    (g' := fun i w => 1 / (P i - w)^2)
++    (hs.mul_left (M^2)) isOpen_ball

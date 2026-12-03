@@ -1,10 +1,53 @@
 {
   "groups": [
-    "midData",
-    "companionData",
-    "projectionData",
-    "outerData",
-    "lowerData"
+    "angles",
+    "analytic"
   ],
-  "previous": []
+  "previous": [
+    {
+      "id": 15765330655,
+      "sha256": "9f3df02bb7e94aabb320b2ededcc6cf07128e0c55bf080eb7bb5de3df8f89c55",
+      "group": "analytic",
+      "run": 47175174443,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15760787534,
+      "sha256": "e338054334f028d623b3ba9ae60dc8dbc02d55687588709f6563366caae99c54",
+      "group": "sign0",
+      "run": 47175174443,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15760844159,
+      "sha256": "1a969fb33d77b692fd634b201f0bf87beba4053b4c600b577ac419f127f640d4",
+      "group": "angles",
+      "run": 47176249175,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15760214472,
+      "sha256": "e863832553d7a34cc5f1dee3e2bbebfff3c53451c8e79a4254c69cb3d3896283",
+      "group": "sign0",
+      "run": 47176249175,
+      "use": [
+        "*"
+      ]
+    },
+    {
+      "id": 15765023166,
+      "sha256": "997fb4838423800810c947309a0095fc3c4f0ae3886aef2d4aa3034127f453f2",
+      "group": "angles",
+      "run": 47177959521,
+      "use": [
+        "*"
+      ]
+    }
+  ]
 }

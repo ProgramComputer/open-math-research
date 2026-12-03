@@ -1,9 +1,5 @@
 --- FourierComplexPoleBound.lean
 +++ FourierComplexPoleBound.lean
-@@ -1,5 +1,5 @@
- import FourierInfinitePoleBound
+@@ -2 +2 @@
 -import Mathlib.Analysis.NormedSpace.FunctionSeries
 +import Mathlib.Analysis.Normed.Group.FunctionSeries
- 
- set_option autoImplicit false
- noncomputable section
