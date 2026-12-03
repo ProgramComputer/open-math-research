@@ -93,6 +93,15 @@ dependencies in each job. Every retained source reproduced byte for
 byte and every object matched its archived hash.
 [Hosted compiles, axiom reports and objects](https://github.com/ProgramComputer/open-math-research/actions/runs/46998311358)
 
+The closed arithmetic selector `adaptive_occupation_certificate` also
+compiled and replayed against all fourteen authenticated objects with
+the same pins and axiom set. Its source SHA-256 is
+`e55f452b815631d4d09ae6c073ffda8af2ada1362efb5041b52cb35b7f906e71`.
+With the supplying object directory on `LEAN_PATH`, the commands are
+`lake env lean -DwarningAsError=true --root="$selector" -o "$selector/OccupationAdaptiveRanges.olean" "$selector/OccupationAdaptiveRanges.lean"`
+and `lake env leanchecker --verbose OccupationAdaptiveRanges`.
+[Checked selector at the source commit](https://github.com/ProgramComputer/open-math-research/blob/589dd310dce74697d7c21e52963a53de6cbd9d9f/topics/long-cycle-excedances/marked-regular-cutoff/OccupationAdaptiveRanges.lean)
+
 The physical-angle reification reproduced all five ceilings and the
 exact margin of each of the eighteen input rows. The hosted kernel
 checks are staged one row per job.
