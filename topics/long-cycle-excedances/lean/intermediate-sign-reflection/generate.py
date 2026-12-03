@@ -287,6 +287,8 @@ theorem ledgerChecks{n} :
         projection_facts = f"  change g.k = {k} at hcutoff\n  change g.n + 1 ≤ {last} at hn\n"
         checked_entry, membership = "(g, width)", "hm"
         readout = "original_ledger_gap_of_prefix_check (by decide) ledgerRow width g"
+    combined_checks = (f"exact {checks}" if len(endpoint_checks) == 1 else
+                       f"simp only [{checked_list}, List.all_append, {checks}, Bool.and_self]")
     module(prefix + "Original", [name for name, *_ in steps + endpoint_checks], f"""
 open WitnessLedger
 
@@ -302,7 +304,7 @@ theorem ledgerOriginalSigns (g : Gap) (hg : g ∈ ledgerGaps) :
     originalLedgerSign g.k (g.n+1) g.a (-(ledgerOldSign g.rank)) ∧
     originalLedgerSign g.k (g.n+1) g.b (-(ledgerOldSign g.rank)) := by
 {projection_match}  have hall : {checked_list}.all ({checker}) = true := by
-    simp only [{checked_list}, List.all_append, {checks}, Bool.and_self]
+    {combined_checks}
   have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hall {checked_entry} {membership})
   obtain ⟨hcutoff, hn⟩ := of_decide_eq_true h.1
 {projection_facts}  refine ⟨hcutoff, ?_⟩

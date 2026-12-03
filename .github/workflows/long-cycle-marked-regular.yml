@@ -11,7 +11,7 @@ permissions:
 jobs:
   audit:
     runs-on: ubuntu-24.04
-    timeout-minutes: 105
+    timeout-minutes: 300
     env:
       LEAN_NUM_THREADS: '1'
     steps:
@@ -50,12 +50,36 @@ jobs:
             args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
           fi
           python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_lean.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/marked-regular-cutoff.log"
+      - name: Apply checked certificates to the original root lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances/marked-regular-cutoff
+          pin=d275bbd29f3e4e7736ffaf297f1a5ce3a5bfdee1
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src/arithmetic" | tar -x -C "$RUNNER_TEMP"
+          common=("$RUNNER_TEMP/marked-regular-cutoff" --arithmetic-tree "$RUNNER_TEMP/$src/arithmetic")
+          early=()
+          if gh run download 46994540445 --repo "$GITHUB_REPOSITORY" --name occupation-objects-0 --dir "$RUNNER_TEMP/early-rows"; then
+            early=(--bundle "$RUNNER_TEMP/early-rows")
+          fi
+          python3 -Bu "$src/verify_ranges.py" early "${common[@]}" "${early[@]}" 2>&1 | tee "$RUNNER_TEMP/early-root-lists.log"
+          adaptive=()
+          if gh run download 46998311358 --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/adaptive-rows"; then
+            adaptive=(--bundle "$RUNNER_TEMP/adaptive-rows")
+          fi
+          python3 -Bu "$src/verify_ranges.py" adaptive "${common[@]}" --split-from 155 "${adaptive[@]}" 2>&1 | tee "$RUNNER_TEMP/adaptive-root-lists.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: marked-regular-cutoff-report
-          path: ${{ runner.temp }}/marked-regular-cutoff.log
+          path: |
+            ${{ runner.temp }}/marked-regular-cutoff.log
+            ${{ runner.temp }}/early-root-lists.log
+            ${{ runner.temp }}/adaptive-root-lists.log
           retention-days: 30
       - name: Pack compiled upstream modules for local proof development
         if: always()

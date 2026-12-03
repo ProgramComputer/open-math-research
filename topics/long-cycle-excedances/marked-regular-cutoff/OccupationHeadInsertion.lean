@@ -38,12 +38,14 @@ theorem occupation_center_insertion {s : Slab} {k n : ℕ} {θ : ℝ} (h : Occup
     a (P.erase a) (notMem_erase a P) T
   rw [←occupation_last_marked_cast s] at hmark
   simp_rw [hq] at hmark
-  have hout := occupation_insertion_cap (by omega : 2 ≤ k) h.sine a (P.erase a)
-    (h.outer_radial a |>.trans (occupation_kernel_le_pos_tick s a 1)) hmark hatom
+  have hr : ‖primitiveAngularPole a θ‖^k ≤ W := (h.outer_radial a).trans (by
+    simpa only [Rat.cast_one] using occupation_kernel_le_pos_tick s a 1)
+  have hout := occupation_insertion_cap (by omega : 2 ≤ k) h.sine a (P.erase a) hr hmark hatom
   have hM := occupation_head_component s p Q (fun x => (x.markedCutoff:ℝ)) (fun _ _ => Rat.cast_add ..)
   have hF := occupation_head_component s p Q (fun x => (x.cutoffAtoms:ℝ)) (fun _ _ => Rat.cast_add ..)
   simp only [Rat.cast_zero,zero_add] at hM
   simp only [binCosts,Rat.cast_zero,sum_const_zero,add_zero,Rat.cast_mul,Rat.cast_ofNat] at hF
+  change 2*occupationInsertion k n θ a (P.erase a) ≤ ((headCosts s p Q).markedCutoff:ℝ)+((headCosts s p Q).cutoffAtoms:ℝ)
   rw [hM,hF]
   have hmiddle : 2*W*(∑ b ∈ range (s.last+1),C b*((Q[b]!:ℝ)/scale)) ≤
       ∑ b ∈ range (s.last+1),((binCosts s p b Q).markedCutoff:ℝ) := by
