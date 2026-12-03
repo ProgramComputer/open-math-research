@@ -92,12 +92,13 @@ theorem original_mid_aspect_of_budgets {n k sizeFloor aspect : ℕ} {loss : ℚ}
     (original_mid_aspect_join_phase hn (by omega) ha)
     (original_intermediate_exterior_before_fractional_sample hn hN (by omega) (by omega) (by omega))
   intro s hs _p _r _S _T _U _a _Y hphase
-  have hp : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2 := by
-    simpa only [original_principal_radius] using hphase
+  have hphase' : 1 ≤ (n:ℝ)*(π/‖fourierRowPole s 0‖)^2 := hphase
+  have hp := hphase'
+  rw [original_principal_radius] at hp
   obtain ⟨R,hlo,hhi,hreg,hB⟩ := contour_boundary_of_budget (by omega) hLoss hs (budget s hs hp)
   obtain ⟨M₀,M₁,hM,hB₀,hB₁,hhalf,hjoint⟩ := original_minor_caps_of_certificates
     hsize hN (by omega) haspect (original_mid_aspect_minor_label hk hu)
-    (fun h => minor s h hp) hs hhi hphase
+    (fun h => minor s h hp) hs hhi hphase'
   have hρ : 0 < ‖fourierRowPole s 0‖ := by
     rw [original_principal_radius]
     exact numeratorRadius_pos s
