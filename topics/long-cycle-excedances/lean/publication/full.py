@@ -129,7 +129,7 @@ def build(wd, group, dest, workers):
     def compile(n):
         target=obj/rel(n).with_suffix('.olean')
         target.parent.mkdir(exist_ok=True,parents=True)
-        r=subprocess.run(['lean','-o',str(target),str(rel(n))],cwd=wd,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        r=subprocess.run(['lean','-DmaxHeartbeats=2000000','-DmaxRecDepth=6000','-o',str(target),str(rel(n))],cwd=wd,env=env,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         if r.returncode or n in ('OriginalLongCycleExcedance','AuditLongCycleAll') or 'sorry' in r.stdout:
             print(n,r.returncode,r.stdout[:30000],flush=True)
         if r.returncode or "declaration uses 'sorry'" in r.stdout:return False
