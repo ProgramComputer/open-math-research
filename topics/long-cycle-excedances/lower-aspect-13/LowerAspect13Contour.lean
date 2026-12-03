@@ -28,11 +28,12 @@ theorem original_lower_aspect13_of_budget {n k : ℕ}
     (small_wide_join_geometry hn).2.2.2.2.le _
     (original_lower_aspect13_join_phase hn hk ha) exterior
   intro s hs _p _r _S _T _U _a _Y hphase
-  have hp : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2 := by
-    simpa only [original_principal_radius] using hphase
+  have hphase' : 1 ≤ (n:ℝ)*(π/‖fourierRowPole s 0‖)^2 := hphase
+  have hp := hphase'
+  rw [original_principal_radius] at hp
   obtain ⟨R,hlo,hhi,hreg,hB⟩ := lower_aspect13_boundary_of_budget hk (by omega) hs (budget s hs hp)
   obtain ⟨M₀,M₁,hM,hB₀,hB₁,hhalf,hjoint⟩ :=
-    original_lower_aspect13_minor_caps hn hN hk ha hu hs hhi hphase
+    original_lower_aspect13_minor_caps hn hN hk ha hu hs hhi hphase'
   have hρ : 0 < ‖fourierRowPole s 0‖ := by
     rw [original_principal_radius]
     exact numeratorRadius_pos s
