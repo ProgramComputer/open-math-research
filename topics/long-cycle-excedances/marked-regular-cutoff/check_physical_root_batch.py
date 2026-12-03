@@ -7,15 +7,22 @@ from zipfile import ZipFile
 import json
 import subprocess
 import sys
+import time
 
 from check_physical_phases import entrances
 from generate_physical_windows import HERE
 
 
 def download(artifact, output):
-    with output.open("wb") as stream:
-        subprocess.run(["gh","api",f"repos/ProgramComputer/open-math-research/actions/artifacts/{artifact['id']}/zip"],
-                       stdout=stream,check=True)
+    for delay in (0, 4, 12, 30, 60):
+        time.sleep(delay)
+        with output.open("wb") as stream:
+            result = subprocess.run(["gh", "api",
+                f"repos/ProgramComputer/open-math-research/actions/artifacts/{artifact['id']}/zip"],
+                stdout=stream)
+        if result.returncode == 0:
+            break
+    result.check_returncode()
     if sha256(output.read_bytes()).hexdigest()!=artifact["sha256"]:
         raise ValueError(f"Unexpected archive digest for {artifact['id']}")
 
