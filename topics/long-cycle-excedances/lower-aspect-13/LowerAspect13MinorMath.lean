@@ -87,14 +87,14 @@ theorem lower_aspect13_minor_label {n k i : ℕ} {s r W : ℝ}
   have hp : (13:ℝ) ≤ p := by exact_mod_cast (show 13 ≤ p by dsimp only [p]; omega)
   nlinarith only [hbound,pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 13) hp 2]
 
-private theorem lower_minor_exp_cap {b : Box} {i : ℕ} (hi : i < 5)
-    (h : b.lowerChecks = true) (hs : b.possiblyEnclosed i) :
-    exp (b.lowerLogRatio (3+2*i):ℝ) ≤ (b.minorCap i:ℝ) := by
-  let q := -b.lowerLogRatio (3+2*i)
+theorem minor_exp_cap_at {sizeFloor aspect labels : ℕ} {b : Box} {i : ℕ} (hi : i < labels)
+    (h : Box.checksAt sizeFloor aspect labels b = true) (hs : b.possiblyEnclosed i) :
+    exp (b.logRatioAt (3+2*i) sizeFloor aspect:ℝ) ≤ (b.minorCapAt i sizeFloor aspect:ℝ) := by
+  let q := -b.logRatioAt (3+2*i) sizeFloor aspect
   have hq : 0 < (q:ℝ) := by
-    change 0 < ((-b.lowerLogRatio (3+2*i):ℚ):ℝ)
+    change 0 < ((-b.logRatioAt (3+2*i) sizeFloor aspect:ℚ):ℝ)
     rw [Rat.cast_neg]
-    exact neg_pos.mpr ((Rat.cast_lt_zero (K:=ℝ)).mpr (Box.lower_neg_of_check h hi hs))
+    exact neg_pos.mpr ((Rat.cast_lt_zero (K:=ℝ)).mpr (Box.neg_of_checkAt h hi hs))
   have he : (Box.lowerTaylor q:ℝ) = ∑ j ∈ range 16, (q:ℝ)^(j+1)/((j+1).factorial:ℝ) := by
     simp [Box.lowerTaylor]
   have hpositive : 0 ≤ (Box.lowerTaylor q:ℝ) := by
@@ -106,21 +106,21 @@ private theorem lower_minor_exp_cap {b : Box} {i : ℕ} (hi : i < 5)
   have hupper : 1+(Box.lowerTaylor q:ℝ) ≤ exp (q:ℝ) := by
     rw [he]
     linarith only [ht]
-  unfold Box.minorCap
+  unfold Box.minorCapAt
   rw [if_pos hs,Rat.cast_div,Rat.cast_add,Rat.cast_one]
-  have hq' : (b.lowerLogRatio (3+2*i):ℝ) = -(q:ℝ) := by simp [q]
+  have hq' : (b.logRatioAt (3+2*i) sizeFloor aspect:ℝ) = -(q:ℝ) := by simp [q]
   rw [hq',exp_neg,←one_div]
   exact one_div_le_one_div_of_le (by positivity) hupper
 
-theorem lower_aspect13_minor_ratio {n k i : ℕ} {b : Box}
-    (hn : 251 ≤ n) (ha : 13*k ≤ n) (hi : i < 5) (hb : b.Admissible)
-    {s : ℝ} (hs : 0 < s) (hbox : b.Contains k s) (hcheck : b.lowerChecks = true)
+theorem minor_ratio_at {n k i sizeFloor aspect labels : ℕ} {b : Box}
+    (hn : sizeFloor ≤ n) (ha : aspect*k ≤ n) (hi : i < labels) (hb : b.Admissible)
+    {s : ℝ} (hs : 0 < s) (hbox : b.Contains k s) (hcheck : Box.checksAt sizeFloor aspect labels b = true)
     (hcap : ‖coherentPole s ((i+1:ℕ):ℤ)‖ ≤ (1+3/(k:ℝ))*‖coherentPole s 0‖)
     (hsine : 1 ≤ (n:ℝ)*(π/‖coherentPole s 0‖)^2) :
     let p := coherentPole s 0
     let w := coherentPole s ((i+1:ℕ):ℤ)
     let T := seriesValue (coherentTilt k (-exp (-s)))
-    (‖p‖/‖w‖)^n * ‖T w/T p‖ ≤ (b.minorCap i:ℝ) := by
+    (‖p‖/‖w‖)^n * ‖T w/T p‖ ≤ (b.minorCapAt i sizeFloor aspect:ℝ) := by
   intro principal pole T
   let r := ‖principal‖
   let W := ‖pole‖
@@ -142,7 +142,7 @@ theorem lower_aspect13_minor_ratio {n k i : ℕ} {b : Box}
       box_support hb hbox hW hrsq hWsq hcap
   have hp : 1 ≤ p := by dsimp [p]; omega
   have hsize := box_size_at hn ha hbox hr hrsq hsine
-  have radial := box_radial_at (sizeFloor := 251) (aspect := 13) hp hs.le hr hW hrsq hWsq hbox.2.2.2 hsize
+  have radial := box_radial_at (sizeFloor := sizeFloor) (aspect := aspect) hp hs.le hr hW hrsq hWsq hbox.2.2.2 hsize
   let C := (1+(b.verticalSq p:ℝ))^(b.kHi/2)
   have hC := box_vertical hb hbox hW hrsq hWsq hcap
   have hC₀ : 0 ≤ C := (pow_nonneg (div_nonneg hW.le hs.le) _).trans hC
@@ -171,12 +171,24 @@ theorem lower_aspect13_minor_ratio {n k i : ℕ} {b : Box}
     exact exp_le_exp.mpr ((Complex.re_le_norm _).trans hdom)
   apply (mul_le_mul radial htilt (norm_nonneg _) (exp_pos _).le).trans
   rw [←exp_add]
-  refine (le_of_eq ?_).trans (lower_minor_exp_cap hi hcheck hsQ)
-  unfold Box.lowerLogRatio
+  refine (le_of_eq ?_).trans (minor_exp_cap_at hi hcheck hsQ)
+  unfold Box.logRatioAt
   push_cast
   congr 1
   ring
 
+theorem lower_aspect13_minor_ratio {n k i : ℕ} {b : Box}
+    (hn : 251 ≤ n) (ha : 13*k ≤ n) (hi : i < 5) (hb : b.Admissible)
+    {s : ℝ} (hs : 0 < s) (hbox : b.Contains k s) (hcheck : b.lowerChecks = true)
+    (hcap : ‖coherentPole s ((i+1:ℕ):ℤ)‖ ≤ (1+3/(k:ℝ))*‖coherentPole s 0‖)
+    (hsine : 1 ≤ (n:ℝ)*(π/‖coherentPole s 0‖)^2) :
+    let p := coherentPole s 0
+    let w := coherentPole s ((i+1:ℕ):ℤ)
+    let T := seriesValue (coherentTilt k (-exp (-s)))
+    (‖p‖/‖w‖)^n * ‖T w/T p‖ ≤ (b.minorCap i:ℝ) :=
+  minor_ratio_at hn ha hi hb hs hbox hcheck hcap hsine
+
+#print axioms minor_ratio_at
 #print axioms lower_aspect13_minor_label
 #print axioms lower_aspect13_minor_ratio
 end RepositoryQuotientAudit

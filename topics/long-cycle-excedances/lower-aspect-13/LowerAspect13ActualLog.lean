@@ -11,9 +11,11 @@ open private pole_norm_on_half pole_norm_zero from NumeratorOddPoleMoment
 def lowerHarmonicPrefix (k : ℕ) : ℝ :=
   ∑ j ∈ range (k-2), 1/((j+2:ℕ):ℝ)
 
-def lowerHarmonicLogCost (k : ℕ) (s : ℝ) : ℝ :=
-  (107/5)+2*lowerHarmonicPrefix k+(1+3/(k:ℝ))*‖numeratorLogSeries s 1‖+
+def harmonicLogCost (B : ℝ) (k : ℕ) (s : ℝ) : ℝ :=
+  2*(17/10+B)+2*lowerHarmonicPrefix k+(1+3/(k:ℝ))*‖numeratorLogSeries s 1‖+
     ∑ j ∈ range (k-2), ‖nonprincipalLogSeries s (j+2)‖*((1+3/(k:ℝ))^(j+2)+1)
+
+abbrev lowerHarmonicLogCost := harmonicLogCost 9
 
 private def remainingNumeratorTaylor (k : ℕ) (s : ℝ) (z : ℂ) : ℂ :=
   ∑ j ∈ range (k-2), nonprincipalLogSeries s (j+2)*z^(j+2)
@@ -61,9 +63,10 @@ private theorem principal_harmonic_abs {k : ℕ} {z : ℂ} (hz : ‖z‖ = 1) :
   intro j _
   rw [norm_div,norm_pow,hz,one_pow,Complex.norm_natCast]
 
-private theorem principal_harmonic_circle_point {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+private theorem principal_harmonic_circle_point {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
+    (hB : radialHarmonicCost k ≤ B)
     {z : ℂ} (hz : 1 ≤ ‖z‖) (hA : ‖z‖ ≤ 1+3/(k:ℝ)) :
-    -(principalHarmonic k z).re ≤ 107/10 := by
+    -(principalHarmonic k z).re ≤ 17/10+(B:ℝ) := by
   let u := z/(‖z‖:ℂ)
   have hs : 0 < ‖z‖ := lt_of_lt_of_le zero_lt_one hz
   have hu : ‖u‖ = 1 := by
@@ -72,7 +75,7 @@ private theorem principal_harmonic_circle_point {k : ℕ} (hk : 13 ≤ k) (hK : 
     dsimp only [u]
     field_simp [Complex.ofReal_ne_zero.mpr hs.ne']
   rw [←hu']
-  exact lower_aspect13_harmonic_circle hk hK hz hA hu
+  exact harmonic_circle_of_radial_cost hk hB hz hA hu
 
 private theorem remaining_real_difference {k : ℕ} {s A : ℝ} {z p : ℂ}
     (hz : ‖z‖ ≤ A) (hp : ‖p‖ = 1) :
@@ -92,13 +95,14 @@ private theorem remaining_real_difference {k : ℕ} {s A : ℝ} {z p : ℂ}
 
 /-- Actual numerator growth on any admissible circle, using only the real
 logarithm difference that enters its modulus. -/
-theorem lower_aspect13_actual_log_bound {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+theorem actual_log_bound_of_radial_cost {k : ℕ} (hk : 2 ≤ k) {B : ℚ}
+    (hB : radialHarmonicCost k ≤ B)
     {s : ℝ} (hs : 0 ≤ s) {w : ℂ}
     (hlo : numeratorRadius s ≤ ‖w‖)
     (hhi : ‖w‖ ≤ (1+3/(k:ℝ))*numeratorRadius s) :
     let r := numeratorRadius s
     let G := fun v : ℂ => numeratorTaylor k (numeratorLogSeries s) (v/(r:ℂ))
-    (G w-G (numeratorPole s 0)).re ≤ lowerHarmonicLogCost k s := by
+    (G w-G (numeratorPole s 0)).re ≤ harmonicLogCost (B:ℝ) k s := by
   intro r G
   let z := w/(r:ℂ)
   let p := numeratorPole s 0/(r:ℂ)
@@ -119,8 +123,8 @@ theorem lower_aspect13_actual_log_bound {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76
     apply principal_harmonic_abs
     rw [norm_mul,principalRatio_norm s hi,hp,mul_one]
   have hneg (i : ℤ) (hi : i=0 ∨ i= -1) :
-      -(principalHarmonic k (principalRatio s i*z)).re ≤ 107/10 := by
-    apply principal_harmonic_circle_point hk hK
+      -(principalHarmonic k (principalRatio s i*z)).re ≤ 17/10+(B:ℝ) := by
+    apply principal_harmonic_circle_point hk hB
     · rwa [norm_mul,principalRatio_norm s hi,one_mul]
     · rwa [norm_mul,principalRatio_norm s hi,one_mul]
   have hlin₀ : 0 ≤ (numeratorLogSeries s 1*p).re := by
@@ -136,11 +140,22 @@ theorem lower_aspect13_actual_log_bound {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76
   have hrest := remaining_real_difference (k:=k) (s:=s) hzhi hp
   change (numeratorTaylor k (numeratorLogSeries s) z-
     numeratorTaylor k (numeratorLogSeries s) p).re ≤ _
-  rw [numerator_taylor_split_principal (by omega) s z,numerator_taylor_split_principal (by omega) s p]
-  simp only [lowerHarmonicLogCost,Complex.sub_re,Complex.add_re] at hrest ⊢
-  change _ ≤ 107/5+2*lowerHarmonicPrefix k+A*‖numeratorLogSeries s 1‖+_
+  rw [numerator_taylor_split_principal hk s z,numerator_taylor_split_principal hk s p]
+  simp only [harmonicLogCost,Complex.sub_re,Complex.add_re] at hrest ⊢
+  change _ ≤ 2*(17/10+(B:ℝ))+2*lowerHarmonicPrefix k+A*‖numeratorLogSeries s 1‖+_
   linarith only [hrest,hlin,hlin₀,hpos 0 (Or.inl rfl),hpos (-1) (Or.inr rfl),
     hneg 0 (Or.inl rfl),hneg (-1) (Or.inr rfl)]
 
+theorem lower_aspect13_actual_log_bound {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
+    {s : ℝ} (hs : 0 ≤ s) {w : ℂ}
+    (hlo : numeratorRadius s ≤ ‖w‖)
+    (hhi : ‖w‖ ≤ (1+3/(k:ℝ))*numeratorRadius s) :
+    let r := numeratorRadius s
+    let G := fun v : ℂ => numeratorTaylor k (numeratorLogSeries s) (v/(r:ℂ))
+    (G w-G (numeratorPole s 0)).re ≤ lowerHarmonicLogCost k s := by
+  simpa only [Rat.cast_ofNat] using
+    actual_log_bound_of_radial_cost (by omega) (lower_aspect13_radial_harmonic hk hK) hs hlo hhi
+
+#print axioms actual_log_bound_of_radial_cost
 #print axioms lower_aspect13_actual_log_bound
 end OpenMathResearch.LongCycleExcedances

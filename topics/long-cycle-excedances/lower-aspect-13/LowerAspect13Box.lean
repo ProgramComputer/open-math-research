@@ -15,25 +15,29 @@ private def lowerBoxFirstMinor (box : ScalarBox) : ℚ :=
 private def lowerHarmonicPrefixRat (k : ℕ) : ℚ :=
   ∑ j ∈ range (k-2), 1/((j+2:ℕ):ℚ)
 
-private def lowerBoxHarmonicUpper (box : ScalarBox) (c₁ : ℕ) : ℚ :=
+private def boxHarmonicUpper (loss : ℚ) (box : ScalarBox) (c₁ : ℕ) : ℚ :=
   let A := lowerBoxGain box
   let Q := lowerBoxFirstMinor box
   let R := lowerBoxRadius box
-  107/5+2*lowerHarmonicPrefixRat box.lastCutoff+A*((c₁:ℚ)/scale)+
+  2*(17/10+loss)+2*lowerHarmonicPrefixRat box.lastCutoff+A*((c₁:ℚ)/scale)+
     (R/piLower)^2/4*(A^2/(1-A*Q)+1/(1-Q))
 
 /-- Use the validated coefficient vector or the principal-pole estimate,
 whichever gives a smaller upper bound on this rectangle. -/
-def lowerBoxAmplitude (box : ScalarBox) (c₁ : ℕ) (costs factors : List ℕ) : ℚ :=
+def contourBoxAmplitude (loss : ℚ) (box : ScalarBox) (c₁ : ℕ) (costs factors : List ℕ) : ℚ :=
   let full := (weightedSum costs factors:ℚ)/(scale:ℚ)^2
   if lowerBoxGain box*lowerBoxFirstMinor box < 1 then
-    min full (lowerBoxHarmonicUpper box c₁)
+    min full (boxHarmonicUpper loss box c₁)
   else full
 
-def lowerBoxChecks (box : ScalarBox) (c₁ : ℕ) (costs factors : List ℕ) : Bool :=
+def contourBoxChecks (sizeFloor aspect : ℕ) (loss : ℚ)
+    (box : ScalarBox) (c₁ : ℕ) (costs factors : List ℕ) : Bool :=
   decide (box.prefactorUpper/2 ≤ expTaylorLower (1/8)^box.tick) &&
-  decide ((box.tick:ℚ)/8+lowerBoxAmplitude box c₁ costs factors-
-    box.penaltyLowerAt 251 13 < -(13/8:ℚ))
+  decide ((box.tick:ℚ)/8+contourBoxAmplitude loss box c₁ costs factors-
+    box.penaltyLowerAt sizeFloor aspect < -(13/8:ℚ))
+
+abbrev lowerBoxAmplitude := contourBoxAmplitude 9
+abbrev lowerBoxChecks := contourBoxChecks 251 13 9
 
 private theorem geom_prefix_le {x : ℝ} (h₀ : 0 ≤ x) (h₁ : x < 1) (m : ℕ) :
     (∑ j ∈ range m, x^j) ≤ 1/(1-x) := by
@@ -78,16 +82,16 @@ private theorem nonprincipal_log_cost_le_geom {k : ℕ} {s A Q R : ℝ}
         (geom_prefix_le hQ hq _)) (by positivity)
     _ = _ := by dsimp only [X]; ring
 
-private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
+private theorem contour_box_log_bound {loss : ℚ} {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
     {costs factors : List ℕ} (hfirst : 0 < box.firstCutoff)
     (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
-    (hk : 13 ≤ k) (hs : 0 ≤ s) (hv : s ≤ (box.lastHeight:ℝ)/2)
+    (hs : 0 ≤ s) (hv : s ≤ (box.lastHeight:ℝ)/2)
     (hr : numeratorRadius s ≤ fixedValue box.radius)
     (hfactors : factorsValid box.firstCutoff factors = true)
     (hc : k-1 ≤ costs.length) (hf : k-1 ≤ factors.length)
     (hvector : ∀ j < k-1, ‖numeratorLogSeries s (j+1)‖ ≤ fixedValue (costs[j]?.getD 0))
     (hlin : ‖numeratorLogSeries s 1‖ ≤ fixedValue c₁) :
-    lowerAspect13LogCost k s ≤ (lowerBoxAmplitude box c₁ costs factors:ℝ) := by
+    contourLogCost (loss:ℝ) k s ≤ (contourBoxAmplitude loss box c₁ costs factors:ℝ) := by
   have hfull : radialAmplitudeCost k (fun j => ‖numeratorLogSeries s j‖) ≤
       (weightedSum costs factors:ℝ)/(scale:ℝ)^2 := by
     apply weightedSum_upper hc hf _ _ (fun j hj => ⟨norm_nonneg _,hvector j hj⟩)
@@ -96,7 +100,7 @@ private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
   let A := (lowerBoxGain box:ℝ)
   let Q := (lowerBoxFirstMinor box:ℝ)
   let R := (lowerBoxRadius box:ℝ)
-  unfold lowerBoxAmplitude lowerAspect13LogCost
+  unfold contourBoxAmplitude contourLogCost
   split_ifs with hgeo
   · rw [Rat.cast_min]
     apply le_min
@@ -129,9 +133,9 @@ private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
         exact sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) (fun _ _ _ => by positivity)
       have hline : (1+3/(k:ℝ))*‖numeratorLogSeries s 1‖ ≤ A*fixedValue c₁ :=
         mul_le_mul hA hlin (norm_nonneg _) (by linarith only [hA,show (0:ℝ)≤1+3/(k:ℝ) by positivity])
-      unfold lowerHarmonicLogCost lowerBoxHarmonicUpper
+      unfold harmonicLogCost boxHarmonicUpper
       push_cast
-      change _ ≤ 107/5 + 2*(lowerHarmonicPrefixRat box.lastCutoff:ℝ)+A*fixedValue c₁+
+      change _ ≤ 2*(17/10+(loss:ℝ)) + 2*(lowerHarmonicPrefixRat box.lastCutoff:ℝ)+A*fixedValue c₁+
         (R/(piLower:ℝ))^2/4*(A^2/(1-A*Q)+1/(1-Q))
       linarith only [hH,hline,htail]
   · push_cast
@@ -139,6 +143,46 @@ private theorem lower_box_log_bound {box : ScalarBox} {k c₁ : ℕ} {s : ℝ}
 
 /-- One certified height and cutoff rectangle supplies the original
 real-part radial budget. -/
+theorem contour_box_leaf {sizeFloor aspect : ℕ} {loss : ℚ} {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
+    {inputs : HeightInputs} {state : HeightState} {costs factors : List ℕ}
+    (hlayout : box.radius = inputs.radius)
+    (hvalid : inputs.initialValid box.firstHeight box.lastHeight c₁ q qHalf state = true)
+    (htrace : HeightTrace inputs 2 state costs)
+    (hweights : factorsValid box.firstCutoff factors = true)
+    (hcheck : contourBoxChecks sizeFloor aspect loss box c₁ (c₁::costs) factors = true)
+    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k)
+    (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
+    (hn : sizeFloor ≤ n) (ha : aspect*k ≤ n) (hs : 0 ≤ s)
+    (hlo : (box.firstHeight:ℝ)/2 ≤ s) (hhi : s ≤ (box.lastHeight:ℝ)/2)
+    (hphase : 1 ≤ (n:ℝ)*(π/numeratorRadius s)^2)
+    (hcount : box.lastCutoff-1 ≤ (c₁::costs).length)
+    (hfactors : box.lastCutoff-1 ≤ factors.length)
+    (hfrequency : AllFrequencies) :
+    TwoCircleBudgetAt n k 2 s (numeratorRadius s) (contourLogCost (loss:ℝ) k s) (13/8) := by
+  obtain ⟨hru,hcoef⟩ := actualHeightCoefficients hvalid htrace (by omega) hs hlo hhi
+    (hfrequency s box.firstHeight k (by omega) hlo)
+  rw [←hlayout] at hru
+  have hfirst : 0 < box.firstCutoff := by
+    have h := hweights
+    simp only [factorsValid,Bool.and_eq_true,decide_eq_true_eq] at h
+    exact h.1
+  have hcs : k-1 ≤ (c₁::costs).length := by omega
+  have hfs : k-1 ≤ factors.length := by omega
+  have hv (j : ℕ) (hj : j < k-1) :
+      ‖numeratorLogSeries s (j+1)‖ ≤ fixedValue ((c₁::costs)[j]?.getD 0) :=
+    hcoef j (hj.trans_le hcs) (by omega)
+  have h₁ : ‖numeratorLogSeries s 1‖ ≤ fixedValue c₁ := by simpa using hv 0 (by omega)
+  have hlog := contour_box_log_bound (loss:=loss) hfirst hk₁ hk₂ hs hhi hru hweights hcs hfs hv h₁
+  simp only [contourBoxChecks,Bool.and_eq_true,decide_eq_true_eq] at hcheck
+  have hcost : (box.tick:ℝ)/8+(contourBoxAmplitude loss box c₁ (c₁::costs) factors:ℝ)-
+      box.penaltyLowerAt sizeFloor aspect < -((13/8:ℚ):ℝ) := by
+    have h := (Rat.cast_lt (K:=ℝ)).mpr hcheck.2
+    push_cast at h ⊢
+    exact h
+  have h := ScalarBox.twoCircleBudgetAt_of_log_bound hfirst (by decide) hcheck.1 hlog hcost
+    (by omega) hk₁ hk₂ hn ha hs hlo hhi (numeratorRadius_pos s) (sq_sqrt (by positivity)) hphase hru
+  simpa only [Rat.cast_div,Rat.cast_ofNat,Nat.cast_ofNat] using h
+
 theorem lower_aspect13_leaf {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
     {inputs : HeightInputs} {state : HeightState} {costs factors : List ℕ}
     (hlayout : box.radius = inputs.radius)
@@ -154,30 +198,10 @@ theorem lower_aspect13_leaf {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
     (hcount : box.lastCutoff-1 ≤ (c₁::costs).length)
     (hfactors : box.lastCutoff-1 ≤ factors.length)
     (hfrequency : AllFrequencies) :
-    TwoCircleBudgetAt n k 2 s (numeratorRadius s) (lowerAspect13LogCost k s) (13/8) := by
-  obtain ⟨hru,hcoef⟩ := actualHeightCoefficients hvalid htrace (by omega) hs hlo hhi
-    (hfrequency s box.firstHeight k (by omega) hlo)
-  rw [←hlayout] at hru
-  have hfirst : 0 < box.firstCutoff := by
-    have h := hweights
-    simp only [factorsValid,Bool.and_eq_true,decide_eq_true_eq] at h
-    exact h.1
-  have hcs : k-1 ≤ (c₁::costs).length := by omega
-  have hfs : k-1 ≤ factors.length := by omega
-  have hv (j : ℕ) (hj : j < k-1) :
-      ‖numeratorLogSeries s (j+1)‖ ≤ fixedValue ((c₁::costs)[j]?.getD 0) :=
-    hcoef j (hj.trans_le hcs) (by omega)
-  have h₁ : ‖numeratorLogSeries s 1‖ ≤ fixedValue c₁ := by simpa using hv 0 (by omega)
-  have hlog := lower_box_log_bound hfirst hk₁ hk₂ hk hs hhi hru hweights hcs hfs hv h₁
-  simp only [lowerBoxChecks,Bool.and_eq_true,decide_eq_true_eq] at hcheck
-  have hcost : (box.tick:ℝ)/8+(lowerBoxAmplitude box c₁ (c₁::costs) factors:ℝ)-
-      box.penaltyLowerAt 251 13 < -((13/8:ℚ):ℝ) := by
-    have h := (Rat.cast_lt (K:=ℝ)).mpr hcheck.2
-    push_cast at h ⊢
-    exact h
-  have h := ScalarBox.twoCircleBudgetAt_of_log_bound hfirst (by decide) hcheck.1 hlog hcost
-    (by omega) hk₁ hk₂ hn ha hs hlo hhi (numeratorRadius_pos s) (sq_sqrt (by positivity)) hphase hru
-  simpa only [Rat.cast_div,Rat.cast_ofNat,Nat.cast_ofNat] using h
+    TwoCircleBudgetAt n k 2 s (numeratorRadius s) (lowerAspect13LogCost k s) (13/8) :=
+  (by simpa only [Rat.cast_ofNat] using
+    contour_box_leaf hlayout hvalid htrace hweights hcheck
+      hk hk₁ hk₂ hn ha hs hlo hhi hphase hcount hfactors hfrequency)
 
 /-- A lower-size rectangle in the cutoff and twice the contour height. -/
 def LowerBoxBudget (a b lo hi : ℕ) : Prop :=
@@ -202,5 +226,31 @@ theorem lower_box_split_height {a b lo hi m : ℕ}
   · exact left hk hK ha hb hn haspect hs hLo hm hp
   · exact right hk hK ha hb hn haspect hs (le_of_not_ge hm) hHi hp
 
+/-- A certified rectangle in the cutoff and twice the contour height. -/
+def ContourBoxBudget (sizeFloor aspect : ℕ) (loss : ℚ) (a b lo hi : ℕ) : Prop :=
+  ∀ {n k : ℕ} {s : ℝ}, 13 ≤ k → a ≤ k → k ≤ b →
+    sizeFloor ≤ n → aspect*k ≤ n → 0 ≤ s → (lo:ℝ)/2 ≤ s → s ≤ (hi:ℝ)/2 →
+    1 ≤ (n:ℝ)*(π/numeratorRadius s)^2 →
+    TwoCircleBudgetAt n k 2 s (numeratorRadius s) (contourLogCost (loss:ℝ) k s) (13/8)
+
+theorem contour_box_split_cutoff {sizeFloor aspect : ℕ} {loss : ℚ} {a b m lo hi : ℕ}
+    (left : ContourBoxBudget sizeFloor aspect loss a m lo hi)
+    (right : ContourBoxBudget sizeFloor aspect loss (m+1) b lo hi) :
+    ContourBoxBudget sizeFloor aspect loss a b lo hi := by
+  intro n k s hk ha hb hn haspect hs hLo hHi hp
+  by_cases hm : k ≤ m
+  · exact left hk ha hm hn haspect hs hLo hHi hp
+  · exact right hk (by omega) hb hn haspect hs hLo hHi hp
+
+theorem contour_box_split_height {sizeFloor aspect : ℕ} {loss : ℚ} {a b lo hi m : ℕ}
+    (left : ContourBoxBudget sizeFloor aspect loss a b lo m)
+    (right : ContourBoxBudget sizeFloor aspect loss a b m hi) :
+    ContourBoxBudget sizeFloor aspect loss a b lo hi := by
+  intro n k s hk ha hb hn haspect hs hLo hHi hp
+  by_cases hm : s ≤ (m:ℝ)/2
+  · exact left hk ha hb hn haspect hs hLo hm hp
+  · exact right hk ha hb hn haspect hs (le_of_not_ge hm) hHi hp
+
+#print axioms contour_box_leaf
 #print axioms lower_aspect13_leaf
 end OpenMathResearch.LongCycleExcedances.RationalAmplitude
