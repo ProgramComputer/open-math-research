@@ -59,6 +59,15 @@ checks the slab geometry, including `0 < angle` and the condition
 `angle ≤ minAngle ∨ angle^2 * upper ≤ load * minCutoff`. The
 original-row transfer supplies the actual angle and load hypotheses.
 
+The [higher-size physical fixture](occupancy-physical-higher-results.json)
+supplies IDs 187 through 189 for the aspect intervals $[15,16]$,
+$[16,17]$ and $[17,18]$. Their cutoff floors are 63, 59 and 56.
+All three use radial load 2. Their physical angle bounds are 3,
+$25/8$ and $25/8$. The exact margins in millionths are 26,393,
+48,636 and 15,056. The independent dyadic convolution gives
+26,469, 48,706 and 15,122 millionths. The reified split heads and
+tail reproduce all fifteen recorded cost ceilings.
+
 ## Verification receipts
 
 The cached build for rows 0 through 4 completed all seven Lean compiler
@@ -135,5 +144,6 @@ git fetch --no-tags origin 589dd310dce74697d7c21e52963a53de6cbd9d9f
 python3 -Bu "$driver" /tmp/occupation-adaptive --start 155 --stop 169 --split --retain /tmp/occupation-adaptive-objects
 git fetch --no-tags origin 7f6cf17a76bb372823b97217b023896cfed1f12d
 python3 -Bu "$driver" /tmp/occupation-physical --start 169 --stop 187 --split --retain /tmp/occupation-physical-objects
+python3 -Bu "$driver" /tmp/occupation-physical-higher --start 187 --stop 190 --split --retain /tmp/occupation-physical-higher-objects
 python3 -B topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/review_split.py
 ~~~
