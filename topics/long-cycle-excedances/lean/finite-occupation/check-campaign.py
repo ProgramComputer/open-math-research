@@ -1,6 +1,7 @@
 """Check the finite occupation cohorts in scalar, cutoff and aggregate stages."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -34,10 +35,9 @@ def save_outputs(project, objects, destination, modules):
             completed.rename(destination/name)
 
 
-def recover_outputs(directory, project, objects, expected, nslots, stem):
+def recover_outputs(directory, project, objects, expected, stem):
     recovered = set()
-    for lane in range(nslots):
-        folder = directory/f"{stem}-{lane}"
+    for folder in sorted(directory.glob(f"{stem}-*")):
         for checkpoint in sorted(folder.iterdir()):
             name = checkpoint.name
             if not checkpoint.is_dir() or name in recovered or name not in expected:
@@ -81,9 +81,11 @@ def main():
     parser.add_argument("--proof-packer",type=Path)
     parser.add_argument("--closure-archive",type=Path)
     parser.add_argument("--cutoff-lanes",type=int,default=8)
+    parser.add_argument("--repair-workers",type=int,choices=(1,2),default=1)
     stage = parser.add_mutually_exclusive_group(required=True)
     stage.add_argument("--scalar-lane",type=int)
     stage.add_argument("--cutoff-lane",type=int)
+    stage.add_argument("--repair-scalar",type=int,nargs="+")
     stage.add_argument("--join",action="store_true")
     args = parser.parse_args()
     if bool(args.proof_packer)!=bool(args.closure_archive):
@@ -97,7 +99,9 @@ def main():
     scalar_plan = PLANNER["scalar_lanes"](slabs,pairs,args.scalar_lanes)
     if (not 1<=args.scalar_lanes<=len(scalar_ids) or
         (args.scalar_lane is not None and not 0<=args.scalar_lane<args.scalar_lanes) or
-        (args.cutoff_lane is not None and not 0<=args.cutoff_lane<args.cutoff_lanes)):
+        (args.cutoff_lane is not None and not 0<=args.cutoff_lane<args.cutoff_lanes) or
+        (args.repair_scalar and (len(args.repair_scalar)!=len(set(args.repair_scalar)) or
+                                 not set(args.repair_scalar)<=set(scalar_ids)))):
         parser.error("Unexpected scalar or cutoff lane index")
     project = args.project.resolve()
     arithmetic = args.arithmetic_tree.resolve(strict=True)
@@ -111,15 +115,30 @@ def main():
             name, theorem = PILOT["scalar_source"](project,arithmetic,index,slabs[index])
             yield name,theorem
 
-    if args.scalar_lane is not None:
-        destination = args.evidence/f"scalar-{args.scalar_lane}"
-        for name,theorem in build_scalars(scalar_plan[args.scalar_lane][0]):
+    if args.scalar_lane is not None or args.repair_scalar:
+        if args.repair_scalar:
+            selected = args.repair_scalar
+            destination = args.evidence/f"scalar-repair-{min(selected)}"
+        else:
+            selected = scalar_plan[args.scalar_lane][0]
+            destination = args.evidence/f"scalar-{args.scalar_lane}"
+
+        def prove(proof):
+            name,theorem = proof
             checked(name,[theorem])
             save_outputs(project,objects,destination,[name])
+
+        proofs = list(build_scalars(selected))
+        if args.repair_workers == 1:
+            for proof in proofs:
+                prove(proof)
+        else:
+            with ThreadPoolExecutor(max_workers=args.repair_workers) as executor:
+                list(executor.map(prove, proofs))
         return
 
     expected = {name:(project/(name+".lean")).read_bytes() for name,_ in build_scalars(scalar_ids)}
-    recover_outputs(args.evidence,project,objects,expected,args.scalar_lanes,"scalar")
+    recover_outputs(args.evidence,project,objects,expected,"scalar")
     if args.cutoff_lane is not None:
         cutoffs = lanes[args.cutoff_lane][0]
         destination = args.evidence/f"cutoff-{args.cutoff_lane}"
@@ -133,7 +152,7 @@ def main():
         return
 
     expected = generated_sources(project,fixture)
-    recover_outputs(args.evidence,project,objects,expected,args.cutoff_lanes,"cutoff")
+    recover_outputs(args.evidence,project,objects,expected,"cutoff")
     name = "FiniteOccupationRange"
     (project/(name+".lean")).write_text(PLANNER["aggregate"](pairs))
     statements = PLANNER["BASE_THEOREMS"]+(PLANNER["TINY_THEOREMS"] if args.include_tiny else ())

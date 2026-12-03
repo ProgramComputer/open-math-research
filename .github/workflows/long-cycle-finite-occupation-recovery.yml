@@ -1,0 +1,149 @@
+name: Recover original finite occupation campaign
+on:
+  push:
+    branches: [review/long-cycle-finite-occupation-recovery]
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  FINITE_INCLUDE_TINY: '1'
+  FINITE_ORIGINAL_RUN: '47027554339'
+  FINITE_ORIGINAL_SHA: 5826deb95af90f6d806b252cdae7c8012cdc9462
+  FINITE_DRIVER: topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      prior-run: ${{ steps.plan.outputs.reuse == 'true' && env.FINITE_ORIGINAL_RUN || '' }}
+      repair: ${{ steps.plan.outputs.repair }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Identify missing checkpoints from the pinned source run
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          read -r proof_sha status result < <(gh run view "$FINITE_ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" \
+            --json headSha,status,conclusion --jq '[.headSha,.status,.conclusion] | @tsv')
+          [[ "$proof_sha" == "$FINITE_ORIGINAL_SHA" && "$status" == completed && "$result" != success ]]
+          old="$RUNNER_TEMP/original-scalar-checkpoints"
+          mkdir -p "$old"
+          existing=$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$FINITE_ORIGINAL_RUN/artifacts" \
+            --jq '.artifacts[] | select(.name | startswith("scalar-")) | .name')
+          if [[ -n "$existing" ]]; then
+            gh run download "$FINITE_ORIGINAL_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$old"
+          fi
+          python3 -B topics/long-cycle-excedances/lean/finite-occupation/plan-scalar-recovery.py "$old" | tee -a "$GITHUB_OUTPUT"
+
+  repair:
+    if: ${{ needs.plan.outputs.repair == 'true' }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile and replay only missing scalar slabs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINITE_MISSING_INDICES: ${{ matrix.indices }}
+        run: |
+          set -euo pipefail
+          read -ra indices <<< "$FINITE_MISSING_INDICES"
+          workers=1
+          available_kb=$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)
+          if (( $(nproc) >= 4 && available_kb >= 12582912 )); then
+            workers=2
+          fi
+          timeout --kill-after=90s 150m bash "$FINITE_DRIVER" --repair-scalar "${indices[@]}" --repair-workers "$workers"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: scalar-repair-${{ matrix.first }}
+          path: ${{ runner.temp }}/finite-occupation-evidence/scalar-repair-${{ matrix.first }}
+          overwrite: true
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: recovery-slab-report-${{ matrix.first }}
+          path: ${{ runner.temp }}/finite-occupation-campaign.log
+          retention-days: 30
+
+  cutoff:
+    if: ${{ always() && needs.plan.result == 'success' && (needs.repair.result == 'success' || (needs.repair.result == 'skipped' && needs.plan.outputs.repair == 'false')) }}
+    needs: [plan, repair]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check original rows and signed order
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINITE_PRIOR_SCALAR_RUN: ${{ needs.plan.outputs.prior-run }}
+          FINITE_SKIP_CURRENT_SCALAR: ${{ needs.plan.outputs.repair == 'true' && '0' || '1' }}
+        run: timeout --kill-after=90s 120m bash "$FINITE_DRIVER" --cutoff-lane ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: cutoff-${{ matrix.lane }}
+          path: ${{ runner.temp }}/finite-occupation-evidence/cutoff-${{ matrix.lane }}
+          overwrite: true
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-cutoff-report-${{ matrix.lane }}
+          path: ${{ runner.temp }}/finite-occupation-campaign.log
+          retention-days: 30
+
+  join:
+    needs: [plan, cutoff]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Authenticate all checked modules and replay the final theorem
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINITE_PRIOR_SCALAR_RUN: ${{ needs.plan.outputs.prior-run }}
+          FINITE_SKIP_CURRENT_SCALAR: ${{ needs.plan.outputs.repair == 'true' && '0' || '1' }}
+        run: timeout --kill-after=90s 75m bash "$FINITE_DRIVER" --join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-occupation-campaign-report
+          path: |
+            ${{ runner.temp }}/finite-occupation-campaign.log
+            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationRange.lean
+            ${{ runner.temp }}/finite-occupation-proof/OriginalShortComplete.lean
+            ${{ runner.temp }}/finite-occupation-evidence/short-final
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-short-complete-proof
+          path: ${{ runner.temp }}/finite-occupation-evidence/original-short-complete.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

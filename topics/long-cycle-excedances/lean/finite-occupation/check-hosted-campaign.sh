@@ -31,14 +31,19 @@ git fetch --no-tags --depth=1 origin "$scalar_pin"
 git archive "$scalar_pin" "$scalar_source" | tar -x -C "$campaign_artifacts"
 
 case "$1" in
-  --scalar-lane) ;;
-  --cutoff-lane)
-    gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$campaign_evidence"
+  --scalar-lane|--repair-scalar) ;;
+  --cutoff-lane|--join)
+    if [[ -n "${FINITE_PRIOR_SCALAR_RUN:-}" ]]; then
+      gh run download "$FINITE_PRIOR_SCALAR_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$campaign_evidence"
+    fi
+    if [[ "${FINITE_SKIP_CURRENT_SCALAR:-0}" != 1 ]]; then
+      gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$campaign_evidence"
+    fi
+    if [[ "$1" == --join ]]; then
+      gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'cutoff-*' --dir "$campaign_evidence"
+    fi
     ;;
-  --join)
-    gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --pattern 'cutoff-*' --dir "$campaign_evidence"
-    ;;
-  *) echo 'Expected --scalar-lane, --cutoff-lane or --join' >&2; exit 2 ;;
+  *) echo 'Expected --scalar-lane, --repair-scalar, --cutoff-lane or --join' >&2; exit 2 ;;
 esac
 
 proof_args=("$RUNNER_TEMP/finite-occupation-proof" "$campaign_evidence"
