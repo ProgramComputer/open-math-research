@@ -45,10 +45,11 @@ jobs:
           src=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic
           git fetch --no-tags --depth=1 origin "$pin"
           git archive "$pin" "$src" | tar -x -C "$RUNNER_TEMP"
-          if [[ "$GITHUB_REF_NAME" = review/long-cycle-small-occupation-pilot ]]; then
-            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15680685259/zip" > "$RUNNER_TEMP/checked-finite-scalars.zip"
+          if gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15680685259/zip" > "$RUNNER_TEMP/checked-finite-scalars.zip"; then
             echo "09293b19ec90dbfa3ca7576eaa0c2f03639fce64f82345a7a9bf4afa00772e3d  $RUNNER_TEMP/checked-finite-scalars.zip" | sha256sum -c
             unzip -q "$RUNNER_TEMP/checked-finite-scalars.zip" -d "$RUNNER_TEMP/checked-finite-scalars"
+          else
+            rm -f "$RUNNER_TEMP/checked-finite-scalars.zip"
           fi
       - name: Rebuild the literal original cutoff-37 interlacing
         run: |
