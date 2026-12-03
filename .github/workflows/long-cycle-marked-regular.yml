@@ -51,6 +51,7 @@ jobs:
           fi
           python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_lean.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/marked-regular-cutoff.log"
       - name: Apply checked certificates to the original root lists
+        id: ranges
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -79,6 +80,9 @@ jobs:
           ulimit -Sn 65536
           src=topics/long-cycle-excedances/marked-regular-cutoff
           project="$RUNNER_TEMP/marked-regular-cutoff"
+          ledger=2f8aca2851ed5b4e7a93ef0ebf212840c7367873
+          git fetch --no-tags --depth=1 origin "$ledger"
+          git cat-file -e "$ledger:topics/long-cycle-excedances/intermediate/witness-ledger/shards/manifest.json"
           stage="$RUNNER_TEMP/physical-join-inputs"
           mkdir -p "$stage"
           pin=f872cd05881c2b9219aa872f27a674c74683aa0b
@@ -103,6 +107,7 @@ jobs:
             python3 -Bu "$src/verify_physical_join.py" 56 "$project" --higher --used-rows --signed-zip "$stage/15673174919.zip" --signed-sha256 48fc7e45eaa9d7a5a6939283adcc9265b18b5407afbcb7ec8965df5e44a9ad8b
           } 2>&1 | tee "$RUNNER_TEMP/physical-root-lists.log"
       - name: Check both universal outer ranges
+        if: ${{ !cancelled() && steps.ranges.outcome == 'success' }}
         run: |
           set -euo pipefail
           ulimit -Sn 65536
