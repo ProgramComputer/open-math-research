@@ -26,7 +26,7 @@ def main():
         if actual!=commit:
             raise ValueError(f"Different head for scalar run {run}")
         for artifact in artifacts:
-            if artifact in seen or not re.fullmatch(r"scalar-(?:repair-)?[0-9]+",artifact):
+            if artifact in seen or not re.fullmatch(r"scalar-(?:repair-[0-9]+-)?[0-9]+",artifact):
                 raise ValueError(f"Unexpected or repeated scalar artifact {artifact}")
             subprocess.run(["gh","run","download",run,"--repo",repository,"--name",artifact,
                             "--dir",str(args.output/artifact)],check=True)
