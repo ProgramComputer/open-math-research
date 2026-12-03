@@ -35,7 +35,7 @@ python3 -B "$topic/plan-campaign.py" /tmp/finite-occupation-plan
 python3 -B "$topic/check-pilot.py" /tmp/finite-occupation-k37 --arithmetic-tree /tmp/pinned-occupation-arithmetic --fixture /tmp/finite-occupation-plan --whole
 ```
 
-The bounded cutoff-37 workload contains 176 original pairs and 1,021 early windows in the two rosters. Its 4,084 numerical endpoint signs compiled in 24.41 wall seconds and replayed in 13.96 seconds on the native toolchain. This measures the numerical module. [Hosted group](https://github.com/ProgramComputer/open-math-research/actions/runs/47023306380) The complete candidate build is defined in the [campaign workflow](../../../../.github/workflows/long-cycle-finite-occupation-campaign.yml).
+The cutoff-37 proof compiled and replayed for all 176 original pairs with $75\le n\le250$. It checks 1,021 early windows and 4,084 exact endpoint signs. The hosted run at `c1cb1ed597146ad9c956cbd8dc24c21b439428e9` took 37 minutes 25 seconds. It compiled and replayed eleven scalar slabs in just under 27 minutes and authenticated two retained slab proofs. The numerical endpoint module and literal original theorem compiled and replayed in 72 seconds. The final source has SHA-256 `3064036a64cb7865454d88626bb65a530e91404cf499f2b549ec1db08e0bf670`. [Hosted run](https://github.com/ProgramComputer/open-math-research/actions/runs/47023306380) · [Report and fixtures](https://github.com/ProgramComputer/open-math-research/actions/runs/47023306380/artifacts/15682467917)
 
 ## Coverage of the complete finite range
 
@@ -47,6 +47,8 @@ python3 -B "$topic/plan-campaign.py" /tmp/full-finite-occupation-plan --include-
 ```
 
 The proposed [final original theorem](OriginalShortComplete.lean) combines the verified cutoff-eight rows, the two cutoff-nine rows, both exact two-cycle bands, and the short residual proof with the occupation ranges. It proves strict negative interlacing after removing their common zero and weak interlacing for the original permutation rows. The staging audit reproduced the earlier 18 cutoff-eight archive digests, checked all 1,186 lane module receipts, and authenticated the 216 original two-cycle lane proof objects against the regenerated sources. The final quantified theorem awaits the combined Lean replay.
+
+The [campaign workflow](../../../../.github/workflows/long-cycle-finite-occupation-campaign.yml) uses 12 scalar lanes and 10 cutoff lanes, with at most four jobs per stage running at once. A cutoff job authenticates the replayed scalar sources and objects before checking the literal original rows. The final job regenerates the expected sources, authenticates all lane objects, and uses the previous proof archives for the disjoint finite cases. The generated `FiniteOccupationRange.lean` has SHA-256 `f493bd7d4817b3eb66cf183ae63bf08f43f6addbd27c5f9902d9d4860a890d07`. [Full hosted campaign at proof commit `5826deb9`](https://github.com/ProgramComputer/open-math-research/actions/runs/47027554339)
 
 ## Independent scope review
 
