@@ -8,5 +8,10 @@
     "id": 15687434026,
     "sha256": "c1d5d4a0d50b85fd874ca6183f177ae8da7c1435044c0cb66c1752de9af8c530",
     "member": "physical-base.tar.gz"
+  },
+  "projection": {
+    "id": 15745494178,
+    "sha256": "fd92a7d70997f739e3b7fe32323b35e6025a539f86e2ce37b8aba9aadb0ec422",
+    "member": "projection.tar.gz"
   }
 }
