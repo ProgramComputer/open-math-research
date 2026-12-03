@@ -1,6 +1,6 @@
 import OccupationRow
 import OccupationCosts
-import ActualWindowError
+import ActualWindowParts
 
 set_option autoImplicit false
 noncomputable section

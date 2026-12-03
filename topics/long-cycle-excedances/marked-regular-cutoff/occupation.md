@@ -75,3 +75,17 @@ python3 -B review_occupancy.py occupancy-adaptive-results.json
 ```
 
 The original-root Lean theorem for these rows is pending. The same general transfer applies at all fourteen cutoffs.
+
+## Testing the radial and angular floors at the same phase
+
+At an entrance rank $e$ let $v/G$ be a positive rational lower bound for $\sin(e\pi/n)$ supplied by the degree-seven sine inequality. For every later angle $\theta$ up to $\pi/2$, monotonicity gives $v/G\le\sin\theta$. A slab with radial floor $u$ and angular floor $A$ therefore applies when
+
+$$
+uG^2\le nv^2,\qquad AG\le kv.
+$$
+
+These comparisons allow different amounts of radial and angular decay at the same aspect. The auxiliary integer 8 and the denominator in each scalar record encode $u=\max(6/5,64L/D)$, where $L$ is its lower aspect and $D$ its denominator. The explicit rational $A$ in that record is the physical angular floor. Lean checked the transfer of both inequalities to an actual angle, using its usual three axioms. [Lean theorem](OccupationPhysicalEntrance.lean)
+
+The exact scan first removes the fourteen all-angle regions above. In $251\le n<1000$ and $4k\le n<13k$, this leaves 25,447 pairs. For those pairs the earlier angular rule requires 183,024 archived lower cells. Eighteen rational slabs reduce that count to 43,303, with 3,033 pairs passing at the first rank. Both counts use identical pairs, and every retained rank occurs in its original archived prefix. The independent scalar computation gives a minimum reserve of $2101/10^6$. The reductions count obligations for the proposed proof. Their transfer to full original root lists also requires the closed slab certificates, the sum over poles, and the signs in the remaining cells. [Scalar data](occupancy-physical-results.json) · [Rank scan](check_physical_phases.py) · [Independent scalar check](review_occupancy.py)
+
+Run `python3 -B check_physical_phases.py` for the rank counts, `python3 -B check_physical_phases.py --slabs` for the scalar data, and `python3 -B review_occupancy.py occupancy-physical-results.json` for the second calculation. The ordered entrance records have SHA-256 `8e0efbaef8dbe40348c864826c93bc4b902a0a834030ca9c4ea48700a2f9b9a2`.

@@ -40,7 +40,7 @@ theorem occupation_head_bin_caps {s : Slab} {n k : ℕ} {θ : ℝ} (h : Occupati
   have hr : 0 ≤ occupationRegWeight g := (occupation_regular_weight_pos (occupation_length_pos ..)).le
   have hm : (tickValue (2*q[b]!):ℝ)=2*v := by simp [tickValue,v]; ring
   have hprob : ((max (probability s.minCutoff) (1/max 1 (s.lower-(b:ℚ)/4)):ℚ):ℝ)=pr := by
-    simp only [Rat.cast_max,Rat.cast_div,Rat.cast_one,occupation_prob_cast,occupation_rounded_length,pr,g]
+    rw [Rat.cast_max,Rat.cast_div,Rat.cast_one,occupation_prob_cast,occupation_rounded_length]
   have hreg : (regularWeight (max 1 (s.lower-(b:ℚ)/4)):ℝ)=occupationRegWeight g := by
     rw [occupation_regular_weight_cast,occupation_rounded_length]
   dsimp only
@@ -48,8 +48,9 @@ theorem occupation_head_bin_caps {s : Slab} {n k : ℕ} {θ : ℝ} (h : Occupati
   · intro hp
     by_cases hb : b=0
     · simp [binCosts,hb]
-    · simp only [binCosts,hp,hb,not_false_eq_true,and_self,if_true,if_false,Rat.cast_mul,hm,hprob]
-      ring_nf
+    · simp only [binCosts,if_pos (And.intro hp hb),if_neg hb,Rat.cast_mul,hm,hprob]
+      change 2*pr*v ≤ 2*v*pr
+      exact le_of_eq (by ring)
   · intro hp
     simp only [binCosts,if_pos hp,Rat.cast_mul,Rat.cast_natCast,hm,hprob]
     rw [occupation_abs_argument]

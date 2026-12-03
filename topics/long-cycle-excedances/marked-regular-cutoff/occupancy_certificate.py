@@ -58,14 +58,16 @@ def degree_mass(index, cutoff):
     return (Q(1, 4) + Q(1, cutoff)) / (2 * factorial((index - 1) // 4))
 
 
-def certify(slab):
+def certify(slab, angle_floor=None):
     lo, hi, cutoff = Q(slab.lower), Q(slab.upper), slab.min_cutoff
     exponent = min(16, (cutoff - 1) // 2)
     load = Q(6, 5)
     if slab.min_angle_load:
         load = max(load, lo * slab.min_angle_load**2 / slab.max_cutoff)
     angle = max(Q(slab.min_angle_load), Q(isqrt(floor(SCALE**2 * load * cutoff / hi)), SCALE))
-    assert angle > 0
+    if angle_floor is not None:
+        angle = Q(angle_floor)
+    assert angle > 0 and (angle <= slab.min_angle_load or angle**2 * hi <= load * cutoff)
 
     @cache
     def kernel(pole, length):

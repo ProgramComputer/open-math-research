@@ -1,7 +1,7 @@
 import OriginalOccupationInterlacing
 import OriginalDeterminantPhaseWindow
 import IntermediateAngularMiddle
-import OccupationPhaseEntrance
+import OccupationPhysicalEntrance
 
 set_option autoImplicit false
 noncomputable section
@@ -58,6 +58,46 @@ theorem original_occupation_interlacing_of_lower_windows {n k e a : ℕ} {s : Sl
   · apply original_occupation_phase_window c (by omega) hj hc hK hK' hl hx
     exact (Nat.cast_le.mpr ha).trans (occupation_entrance_sine (by omega) (by omega) (by omega) entrance)
 
+/-- Both rational floors are checked against the same lower sine at the
+entrance. This applies at every later cell of the original rows. -/
+theorem original_physical_phase_window {n k e j v G : ℕ} {s : Slab} (c : SlabCertificate s)
+    (hn : 0 < n) (hj : 0 < j) (he : e ≤ j) (hc : j+1 ≤ n/2)
+    (hK : s.minCutoff ≤ k) (hl : s.lower ≤ (n:ℚ)/k) (hx : (n:ℚ)/k ≤ s.upper)
+    (check : occupationPhysicalCheck s n k e v G=true) :
+    ∃ l u : ℝ, exp (-angleCoordinate (integerPhaseAngle n j)) < l ∧
+      u < exp (-angleCoordinate (integerPhaseAngle n (j+1))) ∧
+      intermediateWindow (enumerator n k).divX (enumerator (n+1) k).divX j l u := by
+  have hm := c.geometry.2.2.1
+  apply original_phase_window_of_determinant hn (by omega) hj hc
+  intro θ hθ
+  have hb := integer_phase_cell_in_half_axis hn hj hc hθ
+  exact original_occupation_determinant
+    (occupation_physical_instance c.geometry hK hl hx hn he (by omega) hθ.1 hb.2 check) c
+    (cos_nonneg_of_mem_Icc ⟨by linarith only [hb.1,pi_pos],hb.2⟩)
+
+/-- Checked exterior roots are available on both sides of size 1000.
+A physical entrance leaves only the strictly earlier integer cells. -/
+theorem original_interlacing_of_physical_entrance {n k e v G : ℕ} {s : Slab} (c : SlabCertificate s)
+    (hn : 251 ≤ n) (hN : n < 10000) (hk : 8 ≤ k) (hkn : 2*k ≤ n) (haspect : n ≤ 20*k)
+    (hK : s.minCutoff ≤ k) (hl : s.lower ≤ (n:ℚ)/k) (hx : (n:ℚ)/k ≤ s.upper)
+    (check : occupationPhysicalCheck s n k e v G=true)
+    (lower : ∀ j : ℕ, uniformJoinRank n+1 ≤ j → j+1 ≤ n/2 → j < e →
+      ∃ l u : ℝ, exp (-angleCoordinate (integerPhaseAngle n j)) < l ∧
+        u < exp (-angleCoordinate (integerPhaseAngle n (j+1))) ∧
+        intermediateWindow (enumerator n k).divX (enumerator (n+1) k).divX j l u) :
+    StrictNegativeInterlacing (enumerator n k).divX (enumerator (n+1) k).divX (n-2) ∧
+      WeakRealInterlacing (enumerator n k) (enumerator (n+1) k) := by
+  apply original_interlacing_of_mixed_phase_cells (by omega) (by omega) (by omega)
+  · by_cases small : n < 1000
+    · exact original_small_intermediate_ordered_exterior hn small hk hkn
+    · exact original_intermediate_exterior_roots_from_two (by omega) hN hkn haspect
+  · intro j hj hc
+    by_cases early : j < e
+    · exact lower j hj hc early
+    · exact original_physical_phase_window c (by omega) (by omega) (by omega) hc hK hl hx check
+
+#print axioms original_physical_phase_window
+#print axioms original_interlacing_of_physical_entrance
 #print axioms original_occupation_phase_window
 #print axioms original_occupation_interlacing_of_lower_windows
 end RepositoryQuotientAudit

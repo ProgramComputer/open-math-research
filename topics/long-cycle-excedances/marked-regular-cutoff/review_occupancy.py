@@ -36,13 +36,16 @@ def series_exp(terms, cap):
     return [Q(m,SCALE) for m in output]
 
 
-def bound(lo, hi, k, limit=0, inlet=0):
+def bound(lo, hi, k, limit=0, inlet=0, physical_angle=None):
     lo,hi,inlet = map(Q, (lo,hi,inlet))
     e = min(16,(k-1)//2)
     assert e>=3 and k>=13
     load=max(Q(6,5),lo*inlet**2/limit) if limit else Q(6,5)
     t=load*k/hi
     A=max(inlet,Q(isqrt(floor(SCALE**2*t)),SCALE))
+    if physical_angle is not None:
+        A=Q(physical_angle)
+    assert 0<A and (A<=inlet or A*A<=t)
     least=1-Q(1,k)
     assert (P*P+1)*load*least>=2*e*hi
     @cache
@@ -128,7 +131,8 @@ if __name__ == '__main__':
     for row in ledger["slabs"]:
         lo, hi = Q(row["lower_aspect"]), Q(row["upper_aspect"])
         limit = row["max_cutoff"] or 0
-        answer = bound(lo, hi, row["min_cutoff"], limit, row["min_k_sin"])
+        angle = row["k_sin_floor"] if row["region"] == "physical_angle" else None
+        answer = bound(lo, hi, row["min_cutoff"], limit, row["min_k_sin"], angle)
         assert floor(10**6*answer) >= row["margin_floor_millionths"]
         outcomes.setdefault(row["region"], []).append(floor(10**6*answer))
     for name, values in outcomes.items():

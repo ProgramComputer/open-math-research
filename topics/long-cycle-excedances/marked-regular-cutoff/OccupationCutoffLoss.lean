@@ -1,6 +1,5 @@
 import OccupationAtomCost
 import OccupationMarkedStar
-import RepositoryCutoffJump
 
 set_option autoImplicit false
 noncomputable section
