@@ -140,13 +140,29 @@ theorem original_block{n} (t : PhysicalLedgerTask) (ht : t ∈ tasks{n}) :
 
 #print axioms original_block{n}
 """)
-    joined=" ++ ".join(f"tasks{n}" for n in starts)
+    joined=f"tasks{starts[-1]}"
+    combined=f"original_block{starts[-1]}"
+    for n in reversed(starts[:-1]):
+        joined=f"tasks{n} ++ ({joined})"
+        combined=f"appendBlocks original_block{n} ({combined})"
+    helper=""
     if len(starts)==1:
         proof=f"  exact original_block{starts[0]} t ht"
     else:
-        proof=("  simp only [allTasks,List.mem_append] at ht\n  rcases ht with "+
-               " | ".join("h" for _ in starts)+"\n"+
-               "\n".join(f"  · exact original_block{n} t h" for n in starts))
+        helper=f"""
+private def ValidBlock (rows : List PhysicalLedgerTask) : Prop :=
+  ∀ t ∈ rows, StrictNegativeInterlacing (enumerator t.n {cutoff}).divX
+    (enumerator (t.n+1) {cutoff}).divX (t.n-2) ∧
+    WeakRealInterlacing (enumerator t.n {cutoff}) (enumerator (t.n+1) {cutoff})
+
+private theorem appendBlocks {{xs ys : List PhysicalLedgerTask}}
+    (left : ValidBlock xs) (right : ValidBlock ys) : ValidBlock (xs ++ ys) := by
+  intro t ht
+  obtain h | h := List.mem_append.mp ht
+  · exact left t h
+  · exact right t h
+"""
+        proof=f"  exact ({combined}) t ht"
     ranges = []
     for n,_,_ in tasks:
         if ranges and n <= ranges[-1][1]:
@@ -161,7 +177,7 @@ theorem original_block{n} (t : PhysicalLedgerTask) (ht : t ∈ tasks{n}) :
     module(prefix+"RootLists",modules,f"""
 def allTasks : List PhysicalLedgerTask := {joined}
 def lowerSizes : List ℕ := allTasks.map PhysicalLedgerTask.n
-
+{helper}
 theorem original_selected_pair (n : ℕ) (hn : n ∈ lowerSizes) :
     StrictNegativeInterlacing (enumerator n {cutoff}).divX (enumerator (n+1) {cutoff}).divX (n-2) ∧
       WeakRealInterlacing (enumerator n {cutoff}) (enumerator (n+1) {cutoff}) := by

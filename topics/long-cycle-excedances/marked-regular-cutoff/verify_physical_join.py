@@ -1,4 +1,4 @@
-"""Rebuild one cutoff's surviving signed gaps and join them to the original root theorem."""
+"""Join surviving signed gaps to the original root theorem at one cutoff or a batch."""
 
 import argparse
 from hashlib import sha256
@@ -53,6 +53,8 @@ def restore_signs(project, generated, archive_path, digest, run):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cutoff", type=int)
+    parser.add_argument("--also-cutoffs", type=int, nargs="+", default=[],
+                        help="verify additional lower-size cutoffs from the same signed archive")
     parser.add_argument("project", type=Path, help="the project checked by verify_ranges.py physical")
     band = parser.add_mutually_exclusive_group()
     band.add_argument("--higher",action="store_true",help="join the size-1000-to-1399 windows")
@@ -64,6 +66,10 @@ def main():
     if bool(args.signed_zip) != bool(args.signed_sha256):
         parser.error("--signed-zip and --signed-sha256 must be used together")
     high = args.upper or args.higher
+    if args.also_cutoffs and high:
+        parser.error("Additional cutoffs currently use the lower-size archive")
+    if len(set([args.cutoff, *args.also_cutoffs])) != len(args.also_cutoffs) + 1:
+        parser.error("Cutoffs must be distinct")
     individual = args.upper or args.used_rows
     group = "upper" if args.upper else "higher" if args.higher else "physical"
     selector = "HigherPhysicalSlabs" if args.higher else "OccupationPhysicalSlabs"
@@ -95,6 +101,18 @@ def main():
     ordered, frozen = closure["plan"](support, new, dirs, supplied)
     closure["compile_closure"](project, ordered, frozen, new=new, strict=True, reuse=True,
                                final="RepositoryQuotientAudit."+lemma)
+    cutoffs = [args.cutoff, *args.also_cutoffs]
+    archive, by_cutoff = {}, {}
+    if not high:
+        archive = selected_archive()
+        slabs = json.loads((HERE / "occupancy-physical-results.json").read_bytes())["slabs"]
+        for n, k, _, _, e, v, i in entrances(slabs):
+            by_cutoff.setdefault(k, []).append((n, e, v, i))
+    for cutoff in cutoffs:
+        verify_cutoff(args, cutoff, project, reflection, high, individual, prefix, archive, by_cutoff)
+
+
+def verify_cutoff(args, cutoff, project, reflection, high, individual, prefix, archive, by_cutoff):
     high_widths = None
     row_ids = None
     width = WIDTH
@@ -103,30 +121,28 @@ def main():
         rows = list(high_windows.upper_slabs() if args.upper else high_windows.slabs())
         cutoff_rows = high_windows.upper_cutoff_rows if args.upper else high_windows.cutoff_rows
         work, tasks, high_widths = {}, [], {}
-        for n,e,v,windows in cutoff_rows(args.cutoff,rows):
+        for n,e,v,windows in cutoff_rows(cutoff,rows):
             tasks.append((n,e,v))
             work[n] = [[j,left,high_windows.BITS,right,high_windows.BITS] for j,left,right,_ in windows]
             high_widths.update({(n,j):width for j,_,_,width in windows})
         if individual:
-            row_ids = high_windows.used_slabs(rows,190 if args.upper else 187,args.cutoff,tasks)
+            row_ids = high_windows.used_slabs(rows,190 if args.upper else 187,cutoff,tasks)
         for module, decls in [("HighSizeLedgerSign",{"high_size_prefix_error","original_high_size_ledger_sign"}),
                               ("HighSizeLedgerGaps",{"original_high_ledger_gap_prefix"})]:
             reflection["AUDIT"](project,module,decls,HERE/f"{module}.lean")
     else:
-        archive = selected_archive()
-        if args.cutoff not in archive:
-            parser.error("This cutoff has no surviving signed windows")
-        slabs = json.loads((HERE / "occupancy-physical-results.json").read_bytes())["slabs"]
-        chosen = [(n,e,v,i) for n,k,_,_,e,v,i in entrances(slabs) if k==args.cutoff]
+        if cutoff not in archive:
+            raise ValueError(f"No surviving signed windows at cutoff {cutoff}")
+        chosen = by_cutoff[cutoff]
         tasks = [r[:3] for r in chosen]
         row_ids = [r[3] for r in chosen] if individual else None
-        work = archive[args.cutoff]
+        work = archive[cutoff]
     audit = reflection["AUDIT"]
     with TemporaryDirectory() as temp:
         signed = Path(temp) / "signed"
         signed_groups = list(GEN["endpoint_groups"](work,64))
         if signed_groups:
-            GEN["write"](signed, args.cutoff, width, 24, adaptive=True, gap_block=64, packed_recurrence=True,
+            GEN["write"](signed, cutoff, width, 24, adaptive=True, gap_block=64, packed_recurrence=True,
                          selected_archive=work, module_prefix=prefix, width_choices=WIDTH_CHOICES, high_widths=high_widths)
             if args.signed_zip:
                 restore_signs(project,signed,args.signed_zip,args.signed_sha256,reflection["COMPACT"]["COMMON"]["run"])
@@ -134,17 +150,17 @@ def main():
                 for name, declarations in json.loads((signed / "plan.json").read_text()):
                     audit(project, name, set(declarations), signed / f"{name}.lean")
         elif args.signed_zip:
-            parser.error("All entrances are immediate; this cutoff has no signed archive")
+            raise ValueError("All entrances are immediate at this cutoff")
         located = Path(temp) / "located"
-        counts = write(located,args.cutoff,work,tasks,high=high,row_ids=row_ids,module_prefix=prefix)
+        counts = write(located,cutoff,work,tasks,high=high,row_ids=row_ids,module_prefix=prefix)
         if individual:
-            name = f"{prefix}{args.cutoff}Slabs"
+            name = f"{prefix}{cutoff}Slabs"
             audit(project,name,set(),located/f"{name}.lean")
         starts = [chunk[0][0] for chunk in signed_groups] or [min(t[0] for t in tasks)]
         for n in starts:
-            name = f"{prefix}{args.cutoff}Located{n}"
+            name = f"{prefix}{cutoff}Located{n}"
             audit(project, name, {f"original_block{n}"}, located / f"{name}.lean")
-        name = f"{prefix}{args.cutoff}RootLists"
+        name = f"{prefix}{cutoff}RootLists"
         audit(project, name, {"original_selected_pair","original_interlacing_in_ranges"}, located / f"{name}.lean")
         print("Checked original pairs, lower windows and sign groups:", *counts, flush=True)
 
