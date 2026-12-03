@@ -20,6 +20,7 @@ class ContourRange:
     root: tuple[int, int, int, int]
     prefix: str
     name: str
+    use_conjugate_bound: bool = False
 
 
 LOWER = ContourRange(251, 13, Fraction(9), (13, 76, 0, 200), "LowerAspect13", "lower")
@@ -73,6 +74,9 @@ def scalar_box(box, slab):
     gain = 1 + Fraction(3, a)
     if gain * first_minor < 1:
         principal = 2 * (Fraction(17, 10) + slab.harmonic_loss) + 2 * harmonic_prefix(b)
+        if slab.use_conjugate_bound:
+            prefix = harmonic_prefix(b)
+            principal = 2 * (Fraction(1, 2) + slab.harmonic_loss) + prefix + min(prefix, radius/(2*PI_LO))
         linear = gain * Fraction(costs[1], S)
         remaining = (radius / PI_LO)**2 / 4 * (
             gain**2 / (1 - gain * first_minor) + 1 / (1 - first_minor)

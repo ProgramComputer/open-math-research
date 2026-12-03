@@ -19,7 +19,8 @@ private def boxHarmonicUpper (loss : ℚ) (box : ScalarBox) (c₁ : ℕ) : ℚ :
   let A := lowerBoxGain box
   let Q := lowerBoxFirstMinor box
   let R := lowerBoxRadius box
-  2*(17/10+loss)+2*lowerHarmonicPrefixRat box.lastCutoff+A*((c₁:ℚ)/scale)+
+  2*(1/2+loss)+lowerHarmonicPrefixRat box.lastCutoff+
+    min (lowerHarmonicPrefixRat box.lastCutoff) (R/(2*piLower))+A*((c₁:ℚ)/scale)+
     (R/piLower)^2/4*(A^2/(1-A*Q)+1/(1-Q))
 
 /-- Use the validated coefficient vector or the principal-pole estimate,
@@ -133,11 +134,16 @@ private theorem contour_box_log_bound {loss : ℚ} {box : ScalarBox} {k c₁ : �
         exact sum_le_sum_of_subset_of_nonneg (range_mono (by omega)) (fun _ _ _ => by positivity)
       have hline : (1+3/(k:ℝ))*‖numeratorLogSeries s 1‖ ≤ A*fixedValue c₁ :=
         mul_le_mul hA hlin (norm_nonneg _) (by linarith only [hA,show (0:ℝ)≤1+3/(k:ℝ) by positivity])
+      have hratio : numeratorRadius s/(2*π) ≤ R/(2*(piLower:ℝ)) :=
+        div_le_div₀ ((numeratorRadius_pos s).le.trans hR) hR (by norm_num [piLower])
+          (mul_le_mul_of_nonneg_left pi_enclosure.1 (by norm_num))
+      have hcomp := min_le_min hH hratio
       unfold harmonicLogCost boxHarmonicUpper
       push_cast
-      change _ ≤ 2*(17/10+(loss:ℝ)) + 2*(lowerHarmonicPrefixRat box.lastCutoff:ℝ)+A*fixedValue c₁+
+      change _ ≤ 2*(1/2+(loss:ℝ)) + (lowerHarmonicPrefixRat box.lastCutoff:ℝ)+
+        min (lowerHarmonicPrefixRat box.lastCutoff:ℝ) (R/(2*(piLower:ℝ)))+A*fixedValue c₁+
         (R/(piLower:ℝ))^2/4*(A^2/(1-A*Q)+1/(1-Q))
-      linarith only [hH,hline,htail]
+      linarith only [hH,hcomp,hline,htail]
   · push_cast
     exact (min_le_left _ _).trans hfull
 
