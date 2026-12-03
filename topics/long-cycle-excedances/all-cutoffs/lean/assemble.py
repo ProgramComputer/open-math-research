@@ -10,7 +10,7 @@ import sys
 
 from pack_modules import pack, source_archive
 from restore_modules import fetch, restore_bundle
-from restore_physical import restore
+from physical_groups import grouped_roots
 
 HERE = Path(__file__).resolve().parent
 TOPIC = HERE.parents[1]
@@ -29,12 +29,13 @@ ROOTS = {
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inventory", type=Path)
-    parser.add_argument("physical_topic", type=Path, help="pinned tree with the original ledger generators")
     parser.add_argument("project", type=Path, help="fresh directory")
     args = parser.parse_args()
     inventory = json.loads(args.inventory.read_text())
-    if set(inventory["bundles"]) != set(ROOTS):
-        raise ValueError("Require all six source closures")
+    expected = {key: value for key, value in ROOTS.items() if key != "physical"}
+    expected.update(grouped_roots())
+    if set(inventory["bundles"]) != set(expected):
+        raise ValueError("Require all five range closures and four physical groups")
     project = args.project.resolve()
     project.mkdir(parents=True)
     common = runpy.run_path(str(TOPIC / "lean/common-pin/check.py"))
@@ -50,10 +51,11 @@ def main():
     cache = project / "inputs"
     cache.mkdir()
     download = partial(fetch, cache)
-    for key, roots in ROOTS.items():
+    for key, roots in expected.items():
         record = inventory["bundles"][key]
-        restore_bundle(project, download(record), record["member"], roots)
-    restore(project, args.physical_topic.resolve(), inventory["physical"], download)
+        archive = download(record)
+        restore_bundle(project, archive, record["member"], roots)
+        archive.unlink()
     literal = TOPIC / "lean/all-large-sizes/LiteralCycleLengthStatement.lean"
     if literal.read_bytes() != (project / literal.name).read_bytes():
         raise ValueError("The literal permutation definition differs from the reviewed source")

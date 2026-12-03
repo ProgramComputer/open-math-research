@@ -20,14 +20,6 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          ref: 6106196636577c02136492f21b4f69b9fc83a3f9
-          path: physical
-          persist-credentials: false
-      - name: Retrieve the original signed window ledger
-        working-directory: physical
-        run: git fetch --no-tags --depth=1 origin 2f8aca2851ed5b4e7a93ef0ebf212840c7367873
       - name: Install pinned Lean 4.33.1
         run: |
           set -euo pipefail
@@ -45,7 +37,7 @@ jobs:
           ulimit -Sn 65536
           topic=topics/long-cycle-excedances
           src="$topic/all-cutoffs/lean"
-          python3 -Bu "$src/assemble.py" "$src/inventory.json" "physical/$topic" "$RUNNER_TEMP/assembled" \
+          python3 -Bu "$src/assemble.py" "$src/inventory.json" "$RUNNER_TEMP/assembled" \
             2>&1 | tee "$RUNNER_TEMP/all-cutoffs.log"
       - name: Retain the complete theorem and build transcript
         if: always()

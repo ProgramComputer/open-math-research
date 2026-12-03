@@ -32,3 +32,9 @@ lake env python3 -Bu "$src/check_cover.py" "$project/cover"
 ```
 
 The driver generates the interval proof, compiles each module with `lean -DwarningAsError=true -o Module.olean Module.lean`, audits the named declarations and replays the module. Add `--adaptive` in a project containing the compiled `OccupationAdaptiveRanges` to check the fourth module. Use `--original` only in a project containing all the original theorem dependencies. Each run requires a fresh output path.
+
+## Combining the original proofs
+
+The [alignment driver](align_occupation.py) replaces the earlier occupation bound with the version needed for short rows, including the lower endpoint and cutoff nine. It removes the compiled objects of every changed module and its dependents before recompilation. The [physical proof driver](realign_physical.py) regenerates the signed windows from the original ledger and checks the sources byte for byte. It rebuilds the dependent slab, location and root-list proofs in [four disjoint groups](physical_groups.py), checks the two axiom reports at every cutoff and replays each root module.
+
+The [assembly driver](assemble.py) requires all four groups and the five remaining proof archives. It checks their hashes and reachable imports, rejects different sources for a shared module, and compares the literal permutation definition with the tracked statement. The [final declaration](OriginalLongCycleExcedance.lean) applies the attributed small-cutoff proof to the literal theorem from eight onward. Run the checker with `--all-cutoffs` to include the final axiom audit and bundled replay. The driver also creates a source-only archive of reachable modules. These are the checks required for the research theorem. Independent replay on the publication toolchain is a separate check.
