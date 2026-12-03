@@ -86,8 +86,17 @@ both batches and checks the closed `high_angle_certificate` statement.
 The generated source for adaptive row 155 has SHA-256
 `29359ffd4bd738a3ce09c4da447372dd6a307209855192ee70b739d308603b07`.
 Its local compiler and kernel replay completed with the same three
-axioms. The hosted batch runs all fourteen adaptive rows.
-[Hosted adaptive replay](https://github.com/ProgramComputer/open-math-research/actions/runs/46998311358)
+axioms. Every hosted adaptive module, `Row155.certificate` through
+`Row168.certificate`, passed with the same allowed axioms. The
+fourteen jobs completed 56 arithmetic replays, including the shared
+dependencies in each job. Every retained source reproduced byte for
+byte and every object matched its archived hash.
+[Hosted compiles, axiom reports and objects](https://github.com/ProgramComputer/open-math-research/actions/runs/46998311358)
+
+The physical-angle reification reproduced all five ceilings and the
+exact margin of each of the eighteen input rows. The hosted kernel
+checks are staged one row per job.
+[Physical-angle batch](https://github.com/ProgramComputer/open-math-research/actions/runs/47002183926)
 
 An independent agent-assisted review at
 `e09a96f04f6d1130171ab2c372572cb9d3d21579` compared the sixteen
