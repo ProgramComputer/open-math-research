@@ -14,11 +14,11 @@ OCCUPATION = HERE.parents[1] / "marked-regular-cutoff"
 SINE_SCALE = 10**7
 
 
-def audit_plan():
+def audit_plan(directory, below_three):
     sys.path.insert(0, str(OCCUPATION))
     from occupancy_certificate import Slab, certify, SCALE
 
-    raw = (HERE / "slabs.json").read_bytes()
+    raw = (directory / "slabs.json").read_bytes()
     fixture = json.loads(raw)
     if fixture["scale"] != SCALE:
         raise ValueError("Unexpected occupation scale")
@@ -28,7 +28,7 @@ def audit_plan():
         if {"region": row["region"], **certify(slab)} != row:
             raise ValueError(f"Exact scalar replay differed at {slab}")
 
-    phase = (HERE / "phase-entrances.json").read_bytes()
+    phase = (directory / "phase-entrances.json").read_bytes()
     plan = json.loads(phase)
     roster = {}
     for k,n,e,v,i in plan:
@@ -46,7 +46,10 @@ def audit_plan():
                 and Fraction(row["load_floor"])*SINE_SCALE**2 <= n*v*v):
             raise ValueError((k,n,"sine"))
         roster[k,n] = e
-    expected = {(k,n) for n in range(1,251) for k in range(13,84) if 3*k-1 <= n <= 20*k}
+    if below_three:
+        expected = {(k,n) for n in range(1,144) for k in range(13,72) if 2*k < n <= 3*k-2}
+    else:
+        expected = {(k,n) for n in range(1,251) for k in range(13,84) if 3*k-1 <= n <= 20*k}
     if set(roster) != expected or list(roster) != sorted(expected):
         raise ValueError("The ordered plan does not cover precisely the intended cohort")
     print(len(fixture["slabs"]),"rational slabs",sha256(raw).hexdigest(),flush=True)
@@ -125,8 +128,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("windows", type=Path, nargs="*")
     parser.add_argument("--full", action="store_true", help="also check complete rational polynomial signs")
+    parser.add_argument("--below-three", action="store_true", help="check the separate lower-aspect roster")
     args = parser.parse_args()
-    roster = audit_plan()
+    roster = audit_plan(HERE / "below-three" if args.below_three else HERE, args.below_three)
     for path in args.windows:
         audit_windows(roster,path,args.full)
 

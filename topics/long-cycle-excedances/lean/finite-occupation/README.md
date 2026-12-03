@@ -4,7 +4,9 @@ Let $E_{n,k}(t)$ count strict excedances in the permutations of $n$ labels with 
 
 The [phase-tail splice](OriginalPhaseTail.lean) combines ordered original windows below the entrance with the analytic cells that follow. A single lower entrance fence suffices for all early windows. The [prefix transfer](FinitePrefixPhaseWindows.lean) checks the original quotient signs using the tail bound and the [occupation splice](OriginalSmallOccupationPhaseTail.lean) applies the determinant directly to the original adjacent pairs.
 
-The proposed finite cohort is $k\ge13$ and $3k-1\le n\le\min(250,20k)$. It has 7,668 pairs. Exact rational replay confirms the 44 slab certificates with a minimum positive margin of 2,018 millionths. These certificates place 625,779 later cells after their analytic entrance. Exact early checks remain for 50,931 windows. The cutoff-37 pilot stages only the original pairs with lower sizes 143, 144 and 192. The independent coefficient reconstruction checked all 72 endpoint signs using complete original rows for these three pairs.
+The proposed finite cohort is $k\ge13$ and $3k-1\le n\le\min(250,20k)$. It has 7,668 pairs. Exact rational replay confirms the 44 slab certificates with a minimum positive margin of 2,018 millionths. These certificates place 625,779 later cells after their analytic entrance. Exact original-polynomial reconstruction checks all 50,931 early windows. The independent least-label-cycle replay confirms all 203,724 early signs and their strict entrance cap with at most 32 retained coefficients. The cutoff-37 pilot stages only the original pairs with lower sizes 143, 144 and 192. The independent coefficient reconstruction checked all 72 endpoint signs using complete original rows for these three pairs.
+
+A separate [lower-aspect fixture](below-three/phase-entrances.json) covers $k\ge13$ and $2k<n\le\min(143,3k-2)$. Its 13 exact scalar slabs handle 69,079 later cells. Independent arithmetic checks all 6,585 early windows with at most 12 retained coefficients across the 1,555 pairs. This cohort uses the same Lean transfer. Its end-to-end replay remains pending.
 
 ## Reproduce the rational checks and the pilot
 
@@ -16,6 +18,7 @@ python3 -B "$topic/scout-occupation.py" /tmp/finite-scout.json
 python3 -B "$topic/select-slabs.py" /tmp/finite-scout.json /tmp/finite-slab-reproduction
 python3 -B "$topic/generate-windows.py" "$topic/phase-entrances.json" /tmp/finite-windows-k37.json --cutoff 37 --size 143 --size 144 --size 192
 python3 -B "$topic/audit.py" /tmp/finite-windows-k37.json --full
+python3 -B "$topic/audit.py" --below-three
 ```
 
 The [pinned workflow](../../../../.github/workflows/long-cycle-finite-occupation.yml) stages Lean 4.33.1 and the common mathlib revision. It checks the scalar arithmetic from revision `52d854b0d9f964d7cca5c749b9d0cba77366730c` and builds the original cutoff-37 statements. The full 7,668-pair Lean build remains pending.

@@ -27,6 +27,10 @@ def main():
     parser.add_argument("project", type=Path)
     parser.add_argument("--arithmetic-tree", type=Path)
     parser.add_argument("--plan", action="store_true")
+    parser.add_argument("--cutoff", type=int, default=37)
+    choices = parser.add_mutually_exclusive_group()
+    choices.add_argument("--size", type=int, action="append")
+    choices.add_argument("--whole", action="store_true")
     parser.add_argument("--retained-imports", type=Path)
     parser.add_argument("--verified-upstream", type=Path)
     args = parser.parse_args()
@@ -68,7 +72,12 @@ def main():
     objects = project / ".lake/build/lib/lean"
 
     def checked(module, declarations):
-        arith["checked_compile"](project, module, declarations, common, objects)
+        try:
+            arith["checked_compile"](project, module, declarations, common, objects)
+        except subprocess.CalledProcessError as error:
+            print(error.stdout or "", end="", flush=True)
+            print(error.stderr or "", end="", flush=True)
+            raise
 
     for module, declarations in [
         ("OccupationFastArithmetic", ["cachedCosts_eq", "certificateOfCachedChecks"]),
@@ -81,8 +90,12 @@ def main():
         checked(module, [f"{PREFIX}.{d}" for d in declarations])
 
     inputs = json.loads((HERE / "phase-entrances.json").read_text())
-    sizes = (143,144,192)
-    selected = sorted({i for k,n,_,_,i in inputs if k==37 and n in sizes})
+    cutoff = args.cutoff
+    available = {n for k,n,*_ in inputs if k==cutoff}
+    sizes = sorted(available if args.whole else (args.size or (143,144,192)))
+    if not sizes or not set(sizes) <= available:
+        parser.error(f"Cannot verify the requested old sizes at cutoff {cutoff}")
+    selected = sorted({i for k,n,_,_,i in inputs if k==cutoff and n in sizes})
     slabs = json.loads((HERE / "slabs.json").read_text())["slabs"]
     emit = runpy.run_path(str(arithmetic / "generate.py"))["emit"]
     for i in selected:
@@ -91,16 +104,17 @@ def main():
 
     windows = project / "pilot-windows.json"
     subprocess.run([sys.executable, "-B", str(HERE / "generate-windows.py"), str(HERE / "phase-entrances.json"),
-                    str(windows), "--cutoff", "37", *[arg for n in sizes for arg in ("--size", str(n))]], check=True)
+                    str(windows), "--cutoff", str(cutoff), *[arg for n in sizes for arg in ("--size", str(n))]], check=True)
     subprocess.run([sys.executable, "-B", str(HERE / "generate-lean.py"), str(windows), str(project)], check=True)
-    module = "FiniteOccupationDataK37"
+    module = f"FiniteOccupationDataK{cutoff}"
     source = project / (module+".lean")
     print(module, "source-sha256="+sha256(source.read_bytes()).hexdigest(), flush=True)
     run(project, "lake", "env", "lean", "-DwarningAsError=true", "-o",
         str(objects / (module+".olean")), str(source))
     run(project, "lake", "env", "leanchecker", "--verbose", module)
-    checked("FiniteOccupationCutoff37",
-            [f"RepositoryQuotientAudit.FiniteOccupationCutoff37.original_pair_{n}" for n in sizes])
+    ns = f"RepositoryQuotientAudit.FiniteOccupationCutoff{cutoff}"
+    checked(f"FiniteOccupationCutoff{cutoff}",
+            [f"{ns}.original_pair_{n}" for n in sizes] + [f"{ns}.original_pairs"])
 
 
 if __name__ == "__main__":

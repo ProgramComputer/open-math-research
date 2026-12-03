@@ -58,6 +58,21 @@ jobs:
             args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
           fi
           "$RUNNER_TEMP/finite-occupation-python/bin/python" -Bu "$src/lean/finite-occupation/check-pilot.py" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-occupation-pilot.log"
+      - name: Package verified scalar sources and objects
+        if: always()
+        run: |
+          set -euo pipefail
+          project="$RUNNER_TEMP/finite-occupation-proof"
+          dest="$RUNNER_TEMP/finite-occupation-scalars"
+          mkdir -p "$dest"
+          shopt -s nullglob
+          for object in "$project/.lake/build/lib/lean/"OccupationSlab*.olean; do
+            module=${object##*/}
+            cp "$object" "$project/${module%.olean}.lean" "$dest/"
+          done
+          if compgen -G "$dest/*.olean" > /dev/null; then
+            (cd "$dest" && sha256sum *.lean *.olean > hashes.txt)
+          fi
       - name: Preserve the verification report and generated fixture
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -68,4 +83,5 @@ jobs:
             ${{ runner.temp }}/finite-occupation-proof/pilot-windows.json
             ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationDataK37.lean
             ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationCutoff37.lean
+            ${{ runner.temp }}/finite-occupation-scalars
           retention-days: 30

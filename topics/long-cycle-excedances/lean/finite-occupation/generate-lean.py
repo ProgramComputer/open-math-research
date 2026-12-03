@@ -83,9 +83,36 @@ def fence(n, e):
     return e, n, m, M, lo, d, 1, 0
 
 
+def cutoff_range(k, sizes):
+    intervals = []
+    for n in sorted(sizes):
+        if intervals and intervals[-1][1]+1 == n:
+            intervals[-1][1] = n
+        else:
+            intervals.append([n,n])
+    domain = " ∨ ".join(f"({a} ≤ n ∧ n ≤ {b})" for a,b in intervals)
+    body = [f"""theorem original_pairs {{n : ℕ}} (bounds : {domain}) :
+    StrictNegativeInterlacing (enumerator n {k}).divX (enumerator (n+1) {k}).divX (n-2) ∧
+    WeakRealInterlacing (enumerator n {k}) (enumerator (n+1) {k}) := by"""]
+    if len(intervals) > 1:
+        body.append("  rcases bounds with " + " | ".join("bounds" for _ in intervals))
+    for a,b in intervals:
+        prefix = "    " if len(intervals)>1 else "  "
+        body.append(("  · " if len(intervals)>1 else "  ") + "obtain ⟨hfirst,hlast⟩ := bounds")
+        if a==b:
+            body.append(prefix + f"have equal : n = {a} := by omega")
+            body.append(prefix + "subst n")
+            body.append(prefix + f"exact original_pair_{a}")
+        else:
+            body.append(prefix + "interval_cases n")
+            body.extend(prefix + f"· exact original_pair_{n}" for n in range(a,b+1))
+    body.append("#print axioms original_pairs\n")
+    return "\n".join(body)
+
+
 def proof(k, pairs, roster, width, last, output):
     slabs = sorted({roster[k,n][2] for n, _, _ in pairs})
-    body = [module_header(["FinitePrefixPhaseWindows", "OriginalSmallOccupationPhaseTail",
+    body = [module_header(["Mathlib.Tactic.IntervalCases", "FinitePrefixPhaseWindows", "OriginalSmallOccupationPhaseTail",
         "ExactInsertionTable", f"FiniteOccupationDataK{k}",
         *(f"OccupationSlab{900+i:03d}" for i in slabs)]), f"""
 noncomputable section
@@ -156,7 +183,7 @@ theorem original_pair_{n} :
     WeakRealInterlacing (enumerator {n} {k}) (enumerator {n+1} {k}) := by
   let l (i : ℕ) := dyadicModulus (window{n} i).lower (window{n} i).bits
   let u (i : ℕ) := dyadicModulus (window{n} i).upper (window{n} i).bits
-  apply original_occupation_interlacing_of_phase_tail (e:={e}) (v:={v}) (G:=10000000)
+  apply original_occupation_interlacing_of_phase_tail (n:={n}) (k:={k}) (e:={e}) (v:={v}) (G:=10000000)
     Row{900+scalar:03d}.certificate (by decide) (by decide) (by decide) (by decide)
     (by decide) (by decide) (by decide) (by decide) l u
   · intro i hi
@@ -166,7 +193,7 @@ theorem original_pair_{n} :
     have hq := known_original_prefix (n:={n+1}) (by decide) hw
     refine ⟨div_pos (by exact_mod_cast hpos) (by positivity),
       dyadic_before_phase_entrance (by decide) fence{n} (by decide +kernel) (by decide) hcap, ?_⟩
-    exact original_phase_window_of_prefix_signs (by decide) _ _ hord hp hq
+    exact original_phase_window_of_prefix_signs (n:={n}) (k:={k}) (i:=i) (by decide) _ _ hord hp hq
       (signs{n} idx).1 (signs{n} idx).2.1 (signs{n} idx).2.2.1 (signs{n} idx).2.2.2
   · intro i j hij hj
     let ii : Fin {e-1} := ⟨i,hij.trans hj⟩
@@ -178,6 +205,7 @@ theorem original_pair_{n} :
 
 #print axioms original_pair_{n}
 """)
+    body.append(cutoff_range(k, [n for n,e,_ in pairs]))
     body.append(f"end RepositoryQuotientAudit.FiniteOccupationCutoff{k}\n")
     (output / f"FiniteOccupationCutoff{k}.lean").write_text("\n".join(body))
 
@@ -186,8 +214,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("windows", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--roster", type=Path, default=HERE / "phase-entrances.json")
     args = parser.parse_args()
-    rows = json.loads((HERE / "phase-entrances.json").read_text())
+    rows = json.loads(args.roster.read_text())
     roster = {(k,n):(e,v,i) for k,n,e,v,i in rows}
     groups = {}
     for k,n,e,records in json.loads(args.windows.read_text()):
