@@ -5,8 +5,9 @@ $k\lt200$ and $6k\le n\le15k$. It uses the integer middle sample from the
 [original exterior theorem](../../lean/all-aspect-exterior/IntermediateOrderedExterior.lean).
 The bounds are arithmetic inputs for a determinant proof. Lean checks
 the signed comparison for the full positive-degree principal coefficient
-below twice the cutoff. The comparison for the rounded bin budget and
-determinant remains open in Lean.
+below twice the cutoff and the rounded envelope with two factored
+companions. Assigning the signed allowances to every bin and transferring
+the resulting budget to the determinant remain open in Lean.
 
 ## Angle loads
 
@@ -94,19 +95,34 @@ two selected companion poles starts at degree $2k$ or higher.
 complete finite pole set in the principal row.
 [Lean coefficient comparison](../../lean/paired-profile/OccupationSignedProduct.lean)
 
+`bin_two_separated_product_bounds` bounds both the full bin polynomial
+and its part with at least two selected companions. For the ordinary
+product $P$ with singleton polynomial $L$, and individually bounded
+companion polynomials $U,V$, the exact multiple part is
+
+$$
+P(1+U)(1+V)-1-(L+U+V)=(P-1-L)+(U+V)(P-1)+UVP.
+$$
+
+The existing rounded recurrence bounds $P$ and $P-1-L$. Coefficientwise
+multiplication then carries both bounds through the two retained factors.
+[Lean product bounds](../../lean/sine-comparison/OccupationSeparatedFactors.lean)
+
 Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` and mathlib
 `0df444a360eaa60ab8c11dca51a86af692955474` compiled and replayed the
 primitive source at SHA-256
 `8689448f197c5dd8ec9ca18e1276a1ce8b6985fb6e77f698615a0e9c3d7b846d`
-and the product source at SHA-256
-`e99836e4b8316c68d776571d5910cbe04b43f43bf7ca1e55129be37b25c94008`.
-All four declarations use `propext`, `Classical.choice` and `Quot.sound`.
-After staging the pinned paired-profile imports, copy both proof files
-to the Lake project directory and run the two checks.
+the product source at SHA-256
+`e99836e4b8316c68d776571d5910cbe04b43f43bf7ca1e55129be37b25c94008`,
+and the separated-product source at SHA-256
+`379d045f8830f5672d6bf3f40f4208a867312b2ff3d2abc02fe195bbbafd340d`.
+The five declarations use `propext`, `Classical.choice` and `Quot.sound`.
+After staging the pinned paired-profile imports, copy the three proof
+files to the Lake project directory and run the checks.
 [Pinned paired-profile build](../../lean/paired-profile/check.py)
 
 ~~~sh
-for module in OccupationSignedPrimitive OccupationSignedProduct
+for module in OccupationSignedPrimitive OccupationSignedProduct OccupationSeparatedFactors
 do
   lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$module.olean" "$module.lean"
   lake env leanchecker --verbose "$module"
