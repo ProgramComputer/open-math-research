@@ -22,6 +22,9 @@ SUPPLEMENT_SHA = "f4e2b69a188cd0b86c5f5aa8f356db4b6d4d06151647eb5cac8e8b94e9744d
 ADAPTIVE_COMMIT = "589dd310dce74697d7c21e52963a53de6cbd9d9f"
 ADAPTIVE_PATH = "topics/long-cycle-excedances/marked-regular-cutoff/occupancy-adaptive-results.json"
 ADAPTIVE_SHA = "2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27"
+PHYSICAL_COMMIT = "7f6cf17a76bb372823b97217b023896cfed1f12d"
+PHYSICAL_PATH = "topics/long-cycle-excedances/marked-regular-cutoff/occupancy-physical-results.json"
+PHYSICAL_SHA = "18b0876a3df498d28fd81e9f98024e48ee32abc63c7b7a6193948c17abc6b0eb"
 PREFIX = "OpenMathResearch.LongCycleExcedances.OccupationCertificate"
 AXIOMS = re.compile(r"'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)")
 
@@ -99,8 +102,8 @@ def main():
         parser.error("reuse is for composing a selector from checked slab modules")
     if args.retain:
         args.retain.mkdir(parents=True)
-    if not 0 <= args.start < args.stop <= 169:
-        parser.error("choose a nonempty row span between 0 and 169")
+    if not 0 <= args.start < args.stop <= 187:
+        parser.error("choose a nonempty row span between 0 and 187")
     if args.dispatch in ("whole", "both") and (args.start != 0 or args.stop < 19):
         parser.error("the whole-band selector requires rows 0 through 18")
     if args.dispatch in ("high", "both") and (args.start > 19 or args.stop < 146):
@@ -128,9 +131,12 @@ def main():
     if args.start < 155 and 146 < args.stop:
         supplement = read_fixture(project, SUPPLEMENT_COMMIT, SUPPLEMENT_PATH, SUPPLEMENT_SHA)
         generator_args.extend(["--supplemental", str(supplement)])
-    if 155 < args.stop:
+    if args.start < 169 and 155 < args.stop:
         adaptive = read_fixture(project, ADAPTIVE_COMMIT, ADAPTIVE_PATH, ADAPTIVE_SHA)
         generator_args.extend(["--adaptive", str(adaptive)])
+    if 169 < args.stop:
+        physical = read_fixture(project, PHYSICAL_COMMIT, PHYSICAL_PATH, PHYSICAL_SHA)
+        generator_args.extend(["--physical", str(physical)])
     if args.cached:
         generator_args.append("--cached")
     if args.split:

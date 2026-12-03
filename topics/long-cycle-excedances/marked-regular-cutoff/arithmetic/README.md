@@ -51,6 +51,14 @@ The split check verifies the linear coefficients, recurrence and five
 costs separately at each distinguished pole. It then verifies their sum.
 [Split arithmetic proof](OccupationSplitArithmetic.lean)
 
+The [physical-angle fixture](https://github.com/ProgramComputer/open-math-research/blob/7f6cf17a76bb372823b97217b023896cfed1f12d/topics/long-cycle-excedances/marked-regular-cutoff/occupancy-physical-results.json)
+supplies rows 169 through 186 for aspects from four to thirteen.
+Its SHA-256 is `18b0876a3df498d28fd81e9f98024e48ee32abc63c7b7a6193948c17abc6b0eb`.
+Each row states a rational angle bound `angle`. The generated proof
+checks the slab geometry, including `0 < angle` and the condition
+`angle ≤ minAngle ∨ angle^2 * upper ≤ load * minCutoff`. The
+original-row transfer supplies the actual angle and load hypotheses.
+
 ## Verification receipts
 
 The cached build for rows 0 through 4 completed all seven Lean compiler
@@ -65,6 +73,15 @@ three supporting arithmetic modules. The row and its source hash are
 retained in archive `15668822017`, SHA-256
 `360f7a184a0d3b7768da09f0bce21d2a3dc795c4477dd2e4704353c9569bb961`.
 [Split checker replay and axiom report](https://github.com/ProgramComputer/open-math-research/actions/runs/46997070543)
+
+All 59 cached high-angle rows 19 through 77 passed the hosted compiler
+and kernel replay. All fourteen job archives were downloaded, and every
+retained source and object hash was checked against its manifest and
+the regenerated Lean source. [High-angle prefix replays](https://github.com/ProgramComputer/open-math-research/actions/runs/46996260924)
+
+The split batch checks rows 78 through 145. Its selector job combines
+both batches and checks the closed `high_angle_certificate` statement.
+[High-angle split replays and selector](https://github.com/ProgramComputer/open-math-research/actions/runs/46998598210)
 
 The generated source for adaptive row 155 has SHA-256
 `29359ffd4bd738a3ce09c4da447372dd6a307209855192ee70b739d308603b07`.
@@ -98,5 +115,7 @@ git fetch --no-tags origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
 python3 -Bu "$driver" /tmp/occupation-200 --start 146 --stop 155 --cached --dispatch cutoff200
 git fetch --no-tags origin 589dd310dce74697d7c21e52963a53de6cbd9d9f
 python3 -Bu "$driver" /tmp/occupation-adaptive --start 155 --stop 169 --split --retain /tmp/occupation-adaptive-objects
+git fetch --no-tags origin 7f6cf17a76bb372823b97217b023896cfed1f12d
+python3 -Bu "$driver" /tmp/occupation-physical --start 169 --stop 187 --split --retain /tmp/occupation-physical-objects
 python3 -B topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/review_split.py
 ~~~
