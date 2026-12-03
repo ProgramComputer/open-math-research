@@ -100,12 +100,21 @@ the regenerated Lean source. [High-angle prefix replays](https://github.com/Prog
 The split batch preserved 64 compiled and replayed objects for rows
 78 through 145. Four shards reached the hosted time limit after
 archiving three rows each. The missing rows 129, 137, 141 and 145
-have individual replays. The closed selector uses the original
+passed individual replays. The closed selector used the original
 archives and these four rows.
 [Original split replays](https://github.com/ProgramComputer/open-math-research/actions/runs/46998598210) ·
 [Row 129](https://github.com/ProgramComputer/open-math-research/actions/runs/47009683195) ·
 [Row 137](https://github.com/ProgramComputer/open-math-research/actions/runs/47011218942) ·
 [Rows 141 and 145](https://github.com/ProgramComputer/open-math-research/actions/runs/47010387604)
+
+The resulting `high_angle_certificate` compiled and replayed with the
+three standard axioms. Its source SHA-256 is
+`6a9a951f59b88c7aadf399ceb32d4ee3cf0163fe42084db8190e7f97bb9390c6`.
+All 132 retained modules, comprising the 127 slabs, four shared
+modules and the selector, matched their recorded source and object
+hashes. Bundle `15674644666` has SHA-256
+`713d46ed035c4e66e47a962fabaa62a3d1174ec3b4d9713cf30f92bb083fbca7`.
+[Closed selector build and replay](https://github.com/ProgramComputer/open-math-research/actions/runs/47014844264)
 
 The generated source for adaptive row 155 has SHA-256
 `29359ffd4bd738a3ce09c4da447372dd6a307209855192ee70b739d308603b07`.
@@ -138,8 +147,10 @@ The retained Lean sources reproduced byte for byte. Their compiled
 objects matched the archived hashes.
 [Higher-size compiler and replay reports](https://github.com/ProgramComputer/open-math-research/actions/runs/47006946736)
 
-The three upper-size rows use the same split checker.
-[Upper-size arithmetic batch](https://github.com/ProgramComputer/open-math-research/actions/runs/47010602700)
+All three upper-size certificates `Row190.certificate` through
+`Row192.certificate` compiled and replayed in twelve module checks.
+Their sources and objects matched the regenerated files and hashes.
+[Upper-size compiler and replay reports](https://github.com/ProgramComputer/open-math-research/actions/runs/47010602700)
 
 An independent agent-assisted review at
 `e09a96f04f6d1130171ab2c372572cb9d3d21579` compared the sixteen
