@@ -82,8 +82,11 @@ def selections(d):
         add(f'slab{i}',[n for n in d if re.fullmatch('OccupationSlab[0-9]+',n) and int(n[14:])%8==i])
     for key,root in [('outer','OriginalOuterOccupation'),('mid','OriginalMidAspectInterlacing'),('companion','OriginalCompanionBands'),('projection','OriginalProjectionRanges'),('lower','OriginalLowerAspect13Interlacing'),('circle','OriginalSmallTwoCircleInterlacing')]:
         add(key,[root])
-        groups[key]-=set.union(*(groups[k] for k in ['analytic','two','eight','low']))
-        groups[key]={n for n in groups[key] if not re.fullmatch('OccupationSlab[0-9]+',n)}
+    for i in range(5):
+        add(f'physical{i}',[f'PhysicalLedgerCutoff{k}RootLists' for k in range(20+i,100,5)])
+    for i in range(5):
+        add(f'short{i}',[f'FiniteOccupationCutoff{k}' for k in range(9+i,84,5)])
+    groups['join']=set(d)
     return groups
 
 if __name__=='__main__' and sys.argv[1]=='stage':
@@ -109,6 +112,10 @@ def build(wd, group, dest, workers):
                 (obj/path).parent.mkdir(parents=True,exist_ok=True)
                 (obj/path).write_bytes(data)
                 good.add(n)
+    for n in TopologicalSorter(d).static_order():
+        if n in good and not d[n]<=good:
+            good.remove(n)
+            (obj/rel(n).with_suffix('.olean')).unlink()
     original=set(good)
     print('Selected',len(selected),'prior',len(good),'shared',len(selected&good),flush=True)
     failed=[]
@@ -153,7 +160,7 @@ def build(wd, group, dest, workers):
         p.write_text(json.dumps(receipt,sort_keys=True))
         tar.add(p,arcname='receipt.json')
     print('New',len(receipt),'missing',len(selected-good),'errors',failed,flush=True)
-    if failed or (group=='final' and selected-good):sys.exit(1)
+    if failed or selected-good:sys.exit(1)
 
 if __name__=='__main__' and sys.argv[1]=='build':
     build(Path.cwd(),sys.argv[2],Path(sys.argv[3]).resolve(),int(sys.argv[4]))
