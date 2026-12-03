@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import subprocess
 import tarfile
+import time
 from zipfile import ZipFile
 
 from pack_modules import imports, EXTERNAL
@@ -15,9 +16,15 @@ def fetch(directory, record):
     path = directory / f"{artifact}.zip"
     if not path.exists():
         temp = path.with_suffix(".part")
-        with temp.open("wb") as stream:
-            subprocess.run(["gh", "api", f"repos/ProgramComputer/open-math-research/actions/artifacts/{artifact}/zip"],
-                           stdout=stream, check=True)
+        for delay in (0, 4, 12, 30, 60):
+            time.sleep(delay)
+            with temp.open("wb") as stream:
+                result = subprocess.run(["gh", "api",
+                    f"repos/ProgramComputer/open-math-research/actions/artifacts/{artifact}/zip"],
+                    stdout=stream)
+            if result.returncode == 0:
+                break
+        result.check_returncode()
         temp.replace(path)
     h = sha256()
     with path.open("rb") as f:
