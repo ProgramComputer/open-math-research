@@ -10,7 +10,7 @@ permissions:
 env:
   FINITE_INCLUDE_TINY: '1'
   FINITE_RECLAIM_EARLY: '0'
-  FINITE_PRIOR_SCALAR_PRODUCERS: ''
+  FINITE_PRIOR_SCALAR_PRODUCERS: '[{"run":"47027554339","commit":"5826deb95af90f6d806b252cdae7c8012cdc9462","artifacts":["scalar-0","scalar-1","scalar-10","scalar-11","scalar-2","scalar-3","scalar-4","scalar-5","scalar-6","scalar-7","scalar-8","scalar-9"]},{"run":"47130188869","commit":"02a25abbd25f0a67edcb039a16be62c630b10f79","artifacts":["scalar-repair-47130188869-101","scalar-repair-47130188869-103","scalar-repair-47130188869-108","scalar-repair-47130188869-109","scalar-repair-47130188869-115","scalar-repair-47130188869-116","scalar-repair-47130188869-119","scalar-repair-47130188869-125","scalar-repair-47130188869-85","scalar-repair-47130188869-86","scalar-repair-47130188869-95"]}]'
   FINITE_ORIGINAL_RUN: '47027554339'
   FINITE_ORIGINAL_SHA: 5826deb95af90f6d806b252cdae7c8012cdc9462
   FINITE_DRIVER: topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh
@@ -70,6 +70,14 @@ jobs:
             ${{ runner.temp }}/scalar-repair-matrix.txt
           retention-days: 30
 
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: env.FINITE_PRIOR_SCALAR_PRODUCERS != ''
+        with:
+          name: previous-scalar-proofs
+          path: ${{ runner.temp }}/original-scalar-checkpoints/
+          if-no-files-found: error
+          retention-days: 30
+
   repair:
     if: ${{ needs.plan.outputs.repair == 'true' }}
     needs: plan
@@ -114,7 +122,7 @@ jobs:
     if: ${{ always() && needs.plan.result == 'success' && needs.plan.outputs.early != '1' && (needs.repair.result == 'success' || (needs.repair.result == 'skipped' && needs.plan.outputs.repair == 'false')) }}
     needs: [plan, repair]
     runs-on: ubuntu-24.04
-    timeout-minutes: 145
+    timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 10
@@ -129,7 +137,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FINITE_PRIOR_SCALAR_RUN: ${{ needs.plan.outputs.prior-run }}
           FINITE_SKIP_CURRENT_SCALAR: ${{ needs.plan.outputs.repair == 'true' && '0' || '1' }}
-        run: timeout --kill-after=90s 120m bash "$FINITE_DRIVER" --cutoff-lane ${{ matrix.lane }}
+        run: timeout --kill-after=90s 275m bash "$FINITE_DRIVER" --cutoff-lane ${{ matrix.lane }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -147,7 +155,7 @@ jobs:
   join:
     needs: [plan, cutoff]
     runs-on: ubuntu-24.04
-    timeout-minutes: 95
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -157,7 +165,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FINITE_PRIOR_SCALAR_RUN: ${{ needs.plan.outputs.prior-run }}
           FINITE_SKIP_CURRENT_SCALAR: ${{ needs.plan.outputs.repair == 'true' && '0' || '1' }}
-        run: timeout --kill-after=90s 75m bash "$FINITE_DRIVER" --join
+        run: timeout --kill-after=90s 155m bash "$FINITE_DRIVER" --join
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

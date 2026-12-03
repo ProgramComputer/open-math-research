@@ -34,7 +34,7 @@ case "$1" in
   --scalar-lane|--repair-scalar) ;;
   --cutoff-lane|--join)
     if [[ -n "${FINITE_PRIOR_SCALAR_PRODUCERS:-}" ]]; then
-      "$campaign_python" -B "$campaign_topic/lean/finite-occupation/download-scalar-checkpoints.py" "$campaign_evidence"
+      gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name previous-scalar-proofs --dir "$campaign_evidence"
     elif [[ -n "${FINITE_PRIOR_SCALAR_RUN:-}" ]]; then
       gh run download "$FINITE_PRIOR_SCALAR_RUN" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$campaign_evidence"
     fi

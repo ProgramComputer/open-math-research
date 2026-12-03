@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import time
+from tempfile import TemporaryDirectory
 
 
 def main():
@@ -28,8 +30,16 @@ def main():
         for artifact in artifacts:
             if artifact in seen or not re.fullmatch(r"scalar-(?:repair-[0-9]+-)?[0-9]+",artifact):
                 raise ValueError(f"Unexpected or repeated scalar artifact {artifact}")
-            subprocess.run(["gh","run","download",run,"--repo",repository,"--name",artifact,
-                            "--dir",str(args.output/artifact)],check=True)
+            for delay in (0, 5, 15, 30):
+                time.sleep(delay)
+                with TemporaryDirectory(dir=args.output) as tmp:
+                    target = Path(tmp)/artifact
+                    result = subprocess.run(["gh","run","download",run,"--repo",repository,
+                                    "--name",artifact,"--dir",str(target)])
+                    if result.returncode == 0:
+                        target.rename(args.output/artifact)
+                        break
+            result.check_returncode()
             seen.add(artifact)
             print(f"Selected scalar artifact {run}/{artifact} from {commit}",flush=True)
 
