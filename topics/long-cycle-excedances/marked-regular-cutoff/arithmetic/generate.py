@@ -278,6 +278,7 @@ def main():
     parser.add_argument("--adaptive", type=Path, help="separately pinned adaptive-cutoff fixture")
     parser.add_argument("--physical", type=Path, help="separately pinned physical-angle fixture")
     parser.add_argument("--physical-higher", type=Path, help="higher-size physical-angle fixture")
+    parser.add_argument("--physical-upper", type=Path, help="upper-size physical-angle fixture")
     parser.add_argument("--cached", action="store_true",
                         help="emit the kernel-verified shared radial lookups")
     parser.add_argument("--split", action="store_true",
@@ -317,6 +318,13 @@ def main():
             assert row["region"] == "physical_angle"
             assert Q(row["lower_aspect"]) == lower and Q(row["upper_aspect"]) == lower + 1
         rows.update(enumerate(extra["slabs"], start=187))
+    if args.physical_upper:
+        extra = json.loads(args.physical_upper.read_text())
+        assert extra["scale"] == SCALE and len(extra["slabs"]) == 3
+        for lower, row in zip((16, 17, 17), extra["slabs"], strict=True):
+            assert row["region"] == "physical_angle"
+            assert Q(row["lower_aspect"]) == lower and Q(row["upper_aspect"]) == lower + 1
+        rows.update(enumerate(extra["slabs"], start=190))
     if not (0 <= args.start < args.stop and all(i in rows for i in range(args.start, args.stop))):
         parser.error("the requested span includes rows without a supplied fixture")
     args.output.mkdir(parents=True, exist_ok=True)

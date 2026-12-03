@@ -68,6 +68,15 @@ $25/8$ and $25/8$. The exact margins in millionths are 26,393,
 26,469, 48,706 and 15,122 millionths. The reified split heads and
 tail reproduce all fifteen recorded cost ceilings.
 
+The [upper-size physical fixture](occupancy-physical-upper-results.json)
+supplies IDs 190 through 192. Its row for aspect interval $[16,17]$
+uses cutoff floor 176, load $6/5$ and angle bound $61/16$.
+The two rows for $[17,18]$ use cutoff floor 167 and load-angle pairs
+$(6/5,31/8)$ and $(544/363,55/16)$. Their exact margins are
+9,967, 4,815 and 25,629 millionths. Independent dyadic convolution
+gives 10,009, 4,848 and 25,629 millionths. All fifteen split head and
+tail ceilings match the fixture.
+
 ## Verification receipts
 
 The cached build for rows 0 through 4 completed all seven Lean compiler
@@ -145,5 +154,6 @@ python3 -Bu "$driver" /tmp/occupation-adaptive --start 155 --stop 169 --split --
 git fetch --no-tags origin 7f6cf17a76bb372823b97217b023896cfed1f12d
 python3 -Bu "$driver" /tmp/occupation-physical --start 169 --stop 187 --split --retain /tmp/occupation-physical-objects
 python3 -Bu "$driver" /tmp/occupation-physical-higher --start 187 --stop 190 --split --retain /tmp/occupation-physical-higher-objects
+python3 -Bu "$driver" /tmp/occupation-physical-upper --start 190 --stop 193 --split --retain /tmp/occupation-physical-upper-objects
 python3 -B topics/long-cycle-excedances/marked-regular-cutoff/arithmetic/review_split.py
 ~~~

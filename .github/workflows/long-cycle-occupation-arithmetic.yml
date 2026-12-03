@@ -20,6 +20,7 @@ on:
       - review/long-cycle-occupancy-arithmetic-adaptive
       - review/long-cycle-occupancy-arithmetic-physical
       - review/long-cycle-occupancy-arithmetic-physical-higher
+      - review/long-cycle-occupancy-arithmetic-physical-upper
   pull_request:
     branches: [research]
     paths:
@@ -40,6 +41,7 @@ jobs:
       matrix:
         span: >-
           ${{ fromJSON(
+          github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical-upper' && '["190:191", "191:192", "192:193"]' ||
           github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-repair-1' && '["129:130"]' ||
           github.ref_name == 'review/long-cycle-occupancy-arithmetic-high-repair-2' && '["141:142", "145:146"]' ||
           github.ref_name == 'review/long-cycle-occupancy-arithmetic-physical-higher' && '["187:188", "188:189", "189:190"]' ||
@@ -66,7 +68,9 @@ jobs:
           if [[ "$SPAN" == 146:155 ]]; then
             git fetch --no-tags --depth=1 origin a4f16eef6759df4fecfc59434b1efc759f59f5d9
           fi
-          if (( ${SPAN%:*} >= 187 )); then
+          if (( ${SPAN%:*} >= 190 )); then
+            git fetch --no-tags --depth=1 origin f872cd05881c2b9219aa872f27a674c74683aa0b
+          elif (( ${SPAN%:*} >= 187 )); then
             git fetch --no-tags --depth=1 origin 38b84fcf2d5d4e5eab06fe2ceb3ddc98fbbbc9f7
           elif (( ${SPAN%:*} >= 169 )); then
             git fetch --no-tags --depth=1 origin 7f6cf17a76bb372823b97217b023896cfed1f12d
