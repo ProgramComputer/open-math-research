@@ -29,8 +29,7 @@ def proof_plan(new):
     return ordered, frozen
 
 
-def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
-          packed_recurrence=False, *, generate_modules=None, additional_modules=()):
+def prepare(project, imports, adaptive, packed_recurrence):
     new = NEW | {"AdaptiveLedgerPrefix"} if adaptive else NEW
     if packed_recurrence:
         new = new | {"PackedConvolutionSound", "PackedRecurrenceCheck"}
@@ -38,6 +37,20 @@ def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
     ordered, frozen = proof_plan(new)
     CLOSURE["start"](project, imports, COMPACT["COMMON"])
     CLOSURE["compile_closure"](project, ordered, frozen, new=new, final=final, strict=True)
+
+
+def audit_generated(project, generated):
+    for name, axioms in json.loads((generated / "plan.json").read_text()):
+        start = perf_counter()
+        AUDIT(project, name, set(axioms), generated / (name + ".lean"))
+        obj = project / ".lake/build/lib/lean" / (name + ".olean")
+        print(f"LedgerCheck {name} seconds={perf_counter()-start:.3f} "
+              f"olean_bytes={obj.stat().st_size}", flush=True)
+
+
+def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
+          packed_recurrence=False, *, generate_modules=None, additional_modules=()):
+    prepare(project, imports, adaptive, packed_recurrence)
     for source, declarations in additional_modules:
         AUDIT(project, source.stem, set(declarations), source)
     generated = project / f"generated-ledger-{cutoff}"
@@ -45,12 +58,7 @@ def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
         GENERATE["write"](generated, cutoff, width, block, adaptive, gap_block, packed_recurrence)
     else:
         generate_modules(generated)
-    for name, axioms in json.loads((generated / "plan.json").read_text()):
-        start = perf_counter()
-        AUDIT(project, name, set(axioms), generated / (name + ".lean"))
-        obj = project / ".lake/build/lib/lean" / (name + ".olean")
-        print(f"LedgerCheck {name} seconds={perf_counter()-start:.3f} "
-              f"olean_bytes={obj.stat().st_size}", flush=True)
+    audit_generated(project, generated)
 
 
 if __name__ == "__main__":

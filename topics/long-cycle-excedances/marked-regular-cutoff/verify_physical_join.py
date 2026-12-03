@@ -1,6 +1,8 @@
 """Rebuild one cutoff's surviving signed gaps and join them to the original root theorem."""
 
 import argparse
+from hashlib import sha256
+from zipfile import ZipFile
 from pathlib import Path
 import json
 import runpy
@@ -12,12 +14,52 @@ from generate_physical_join import write
 from generate_physical_windows import GEN, HERE, WIDTH, WIDTH_CHOICES, selected_archive
 
 
+def restore_signs(project, generated, archive_path, digest, run):
+    """Use only exact source matches from a pinned, previously replayed sign build."""
+    raw = archive_path.read_bytes()
+    if sha256(raw).hexdigest() != digest:
+        raise ValueError("The signed proof archive has an unexpected digest")
+    plan = json.loads((generated / "plan.json").read_text())
+    terminal = plan[-1][0]
+    objects = project / ".lake/build/lib/lean"
+    with ZipFile(archive_path) as bundle:
+        entries = bundle.namelist()
+        anchors = [name for name in entries if name.endswith("/" + terminal + ".olean")]
+        if len(anchors) != 1:
+            raise ValueError("Expected exactly one signed cutoff in the archive")
+        folder = anchors[0].rsplit("/",1)[0] + "/"
+        manifest = {}
+        for line in bundle.read(folder+"object-hashes.txt").decode().splitlines():
+            value,name = line.split()
+            if name in manifest:
+                raise ValueError(f"Duplicate archived object {name}")
+            manifest[name] = value
+        if set(manifest) != {module+".olean" for module,_ in plan}:
+            raise ValueError("The archived module inventory differs from the regenerated plan")
+        for module,_ in plan:
+            source = generated/(module+".lean")
+            if bundle.read(folder+source.name) != source.read_bytes():
+                raise ValueError(f"Different archived source for {module}")
+            name = module+".olean"
+            binary = bundle.read(folder+name)
+            if sha256(binary).hexdigest() != manifest[name]:
+                raise ValueError(f"Different archived proof object for {module}")
+            (project/source.name).write_bytes(source.read_bytes())
+            (objects/name).write_bytes(binary)
+    run(project,"lake","env","leanchecker","--verbose",terminal)
+    print(f"Authenticated {len(plan)} signed modules and replayed {terminal}",flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("cutoff", type=int)
     parser.add_argument("project", type=Path, help="the project checked by verify_ranges.py physical")
     parser.add_argument("--higher",action="store_true",help="join the newly constructed size-1000-to-1399 windows")
+    parser.add_argument("--signed-zip",type=Path,help="proof archive from a successful cutoff or lane")
+    parser.add_argument("--signed-sha256",help="SHA-256 of the entire archive, as reported by the hosted build")
     args = parser.parse_args()
+    if bool(args.signed_zip) != bool(args.signed_sha256):
+        parser.error("--signed-zip and --signed-sha256 must be used together")
     group = "higher" if args.higher else "physical"
     selector = "HigherPhysicalSlabs" if args.higher else "OccupationPhysicalSlabs"
     prefix = "HighPhysicalCutoff" if args.higher else "PhysicalLedgerCutoff"
@@ -65,8 +107,11 @@ def main():
         signed = Path(temp) / "signed"
         GEN["write"](signed, args.cutoff, high_windows.WIDTH if args.higher else WIDTH, 24, adaptive=True, gap_block=64, packed_recurrence=True,
                      selected_archive=work, module_prefix=prefix, width_choices=WIDTH_CHOICES, high_widths=high_widths)
-        for name, declarations in json.loads((signed / "plan.json").read_text()):
-            audit(project, name, set(declarations), signed / f"{name}.lean")
+        if args.signed_zip:
+            restore_signs(project,signed,args.signed_zip,args.signed_sha256,reflection["COMPACT"]["COMMON"]["run"])
+        else:
+            for name, declarations in json.loads((signed / "plan.json").read_text()):
+                audit(project, name, set(declarations), signed / f"{name}.lean")
         located = Path(temp) / "located"
         counts = write(located, args.cutoff, work, tasks, high=args.higher)
         for group in GEN["endpoint_groups"](work,64):
