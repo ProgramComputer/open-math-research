@@ -1,0 +1,71 @@
+name: Original finite long-cycle occupation windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-small-occupation-pilot]
+    paths:
+      - '.github/workflows/long-cycle-finite-occupation.yml'
+      - 'topics/long-cycle-excedances/lean/finite-occupation/**'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  finite-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the pinned Lean release and finite window generator dependency
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/finite-occupation-python"
+          "$RUNNER_TEMP/finite-occupation-python/bin/pip" install python-flint==0.9.0
+      - name: Retrieve the common pin and exact scalar arithmetic sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15670636202/zip" > "$RUNNER_TEMP/marked-verified-upstream.zip"; then
+            rm -f "$RUNNER_TEMP/marked-verified-upstream.zip"
+          fi
+          pin=52d854b0d9f964d7cca5c749b9d0cba77366730c
+          src=topics/long-cycle-excedances/marked-regular-cutoff/arithmetic
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src" | tar -x -C "$RUNNER_TEMP"
+      - name: Rebuild the literal original interlacing at three sizes
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances
+          args=("$RUNNER_TEMP/finite-occupation-proof" --arithmetic-tree "$RUNNER_TEMP/$src/marked-regular-cutoff/arithmetic")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
+            args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
+          fi
+          "$RUNNER_TEMP/finite-occupation-python/bin/python" -Bu "$src/lean/finite-occupation/check-pilot.py" "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/finite-occupation-pilot.log"
+      - name: Preserve the verification report and generated fixture
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finite-occupation-pilot
+          path: |
+            ${{ runner.temp }}/finite-occupation-pilot.log
+            ${{ runner.temp }}/finite-occupation-proof/pilot-windows.json
+            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationDataK37.lean
+            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationCutoff37.lean
+          retention-days: 30
