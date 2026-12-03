@@ -30,7 +30,7 @@ def proof_plan(new):
 
 
 def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
-          packed_recurrence=False, *, generate_modules=None):
+          packed_recurrence=False, *, generate_modules=None, additional_modules=()):
     new = NEW | {"AdaptiveLedgerPrefix"} if adaptive else NEW
     if packed_recurrence:
         new = new | {"PackedConvolutionSound", "PackedRecurrenceCheck"}
@@ -38,6 +38,8 @@ def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
     ordered, frozen = proof_plan(new)
     CLOSURE["start"](project, imports, COMPACT["COMMON"])
     CLOSURE["compile_closure"](project, ordered, frozen, new=new, final=final, strict=True)
+    for source, declarations in additional_modules:
+        AUDIT(project, source.stem, set(declarations), source)
     generated = project / f"generated-ledger-{cutoff}"
     if generate_modules is None:
         GENERATE["write"](generated, cutoff, width, block, adaptive, gap_block, packed_recurrence)

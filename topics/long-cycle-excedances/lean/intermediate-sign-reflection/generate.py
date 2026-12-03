@@ -142,14 +142,22 @@ def packed_radix_schedule(k, last, width, weights, rows):
 
 
 def write(output, k, width, block, adaptive=False, gap_block=0, packed_recurrence=False,
-          *, selected_archive=None, module_prefix="LedgerCutoff", width_choices=None):
+          *, selected_archive=None, module_prefix="LedgerCutoff", width_choices=None, high_widths=None):
     archive = read_cutoff(k) if selected_archive is None else selected_archive
     last = max(archive) + 1
     weights, rows = rounded_rows(k, width, last)
+    if high_widths is not None and (not adaptive or set(high_widths) !=
+            {(n,g[0]) for n,gaps in archive.items() for g in gaps} or
+            not all(1 <= w <= width for w in high_widths.values()) or last > 16384):
+        raise ValueError("The high-size certificate needs one admissible prefix per rank")
+    prefix_checker = "highLedgerGapPrefix" if high_widths is not None else "packedLedgerGapPrefix"
+    prefix_module = "HighSizeLedgerGaps" if high_widths is not None else "AdaptiveLedgerPrefix"
     widths = None
     if adaptive:
-        widths = (prefix_schedule(archive, rows, width) if width_choices is None else
-                  prefix_schedule(archive, rows, width, width_choices))
+        widths = high_widths
+        if widths is None:
+            widths = (prefix_schedule(archive, rows, width) if width_choices is None else
+                      prefix_schedule(archive, rows, width, width_choices))
         width = max(widths.values())
         mean_width = sum(widths.values()) / len(widths)
         print(f"Using at most {width} coefficients, mean gap width {mean_width:.2f}", flush=True)
@@ -252,7 +260,7 @@ theorem ledgerChecks{n} :
         else:
             entries = ",\n".join(f"  ({gap}, {widths[size, rank]})"
                                   for gap, (size, rank, *_) in zip(gap_defs, group))
-            module(name, [data, "AdaptiveLedgerPrefix"], f"""
+            module(name, [data, prefix_module], f"""
 open WitnessLedger
 
 def ledgerTasks{n} : List (Gap × ℕ) := [
@@ -260,7 +268,7 @@ def ledgerTasks{n} : List (Gap × ℕ) := [
 theorem ledgerChecks{n} :
     (ledgerTasks{n}).all (fun p =>
       decide (p.1.k = {k} ∧ p.1.n + 1 ≤ {last}) &&
-        packedLedgerGapPrefix ledgerRow p.2 p.1) = true := by {step_tactic}
+        {prefix_checker} ledgerRow p.2 p.1) = true := by {step_tactic}
 """, f"ledgerChecks{n}")
 
     proof = "".join(f"  by_cases h{hi} : n < {hi}\n  · exact {theorem} n (by omega) h{hi}\n"
@@ -281,12 +289,14 @@ theorem ledgerChecks{n} :
                     "def ledgerGaps : List Gap := ledgerTasks.map Prod.fst")
         checked_list = "ledgerTasks"
         checker = (f"fun p =>\n      decide (p.1.k = {k} ∧ p.1.n + 1 ≤ {last}) &&\n"
-                   "        packedLedgerGapPrefix ledgerRow p.2 p.1")
+                   f"        {prefix_checker} ledgerRow p.2 p.1")
         projection_match = ("  obtain ⟨⟨g', width⟩, hm, he⟩ := List.mem_map.mp hg\n"
                             "  change g' = g at he\n  subst g'\n")
         projection_facts = f"  change g.k = {k} at hcutoff\n  change g.n + 1 ≤ {last} at hn\n"
         checked_entry, membership = "(g, width)", "hm"
-        readout = "original_ledger_gap_of_prefix_check (by decide) ledgerRow width g"
+        theorem = ("original_high_ledger_gap_prefix" if high_widths is not None else
+                   "original_ledger_gap_of_prefix_check")
+        readout = f"{theorem} (by decide) ledgerRow width g"
     combined_checks = (f"exact {checks}" if len(endpoint_checks) == 1 else
                        f"simp only [{checked_list}, List.all_append, {checks}, Bool.and_self]")
     module(prefix + "Original", [name for name, *_ in steps + endpoint_checks], f"""

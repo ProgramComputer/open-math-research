@@ -100,3 +100,20 @@ python3 -Bu verify_ranges.py adaptive "$project" --arithmetic-tree "$arithmetic"
 ```
 
 For the lower-size physical windows, the cutoff verifier regenerates the rounded permutation rows, locates both endpoints of every window in the appropriate open phase cell, and requires every rank preceding its entrance to occur. After `verify_ranges.py physical`, run `python3 -Bu verify_physical_join.py 20 "$project"` for the first cutoff. Full replay of these joined physical windows is pending. [Proof from the signed and located gaps](OriginalPhysicalLedger.lean) · [Cutoff verifier](verify_physical_join.py)
+
+
+### Newly constructed windows above size 999
+
+For $1000 \le n < 1400$ and $15k \le n < 18k$, the old ledger ends before most of the required sizes. A fresh calculation constructs 22,882 windows at all 5,334 pairs. Each of the 91,528 endpoint signs passes both an exact-coefficient test and a separate test on the 48-bit downward-rounded recurrence. Both tests pay for the entire omitted tail. The largest retained prefix has 20 entries. The program checks that every bracket lies in its required open phase cell. The ordered witness stream has SHA-256 `45c04d1010f30329062b4e033962563b06dc8053fec34465d6373aa63d9378a3`. [Exact construction and replay commands](check_high_physical_windows.py)
+
+Three rational slabs suffice at the entrance. All three use radial load $2$. Their angular floors in increasing aspect order are $3$, $25/8$, and $25/8$. The independent convolution gives positive reserves of at least $26469/10^6$, $48706/10^6$, and $15122/10^6$, respectively. On Lean 4.33.1 the theorem `original_high_size_ledger_sign` proves the full polynomial sign from the exact integer comparisons and the rounded insertion row through size 16,384. The four-sign theorem `original_high_ledger_gap_prefix` preserves the cutoff and uses sizes $n$ and $n+1$. Both axiom reports contain only the three standard axioms. Individual numeral proofs and the full root lists for the rectangle require further replay. [Whole-polynomial sign](HighSizeLedgerSign.lean) · [Four-sign theorem](HighSizeLedgerGaps.lean) · [Independent slab arithmetic](https://github.com/ProgramComputer/open-math-research/pull/418)
+
+```sh
+python3 -B check_high_physical_windows.py
+python3 -B check_high_physical_windows.py --slabs | sha256sum
+python3 -Bu check_high_physical_windows.py --cutoff 56 --project "$fresh_sign_project"
+python3 -Bu verify_ranges.py higher "$project" --arithmetic-tree "$higher_arithmetic" --split-from 187
+python3 -Bu verify_physical_join.py 56 "$project" --higher
+```
+
+The second command regenerates the three-row fixture with SHA-256 `87117da43e7f025c998b00ae6c189ab43ebf83a7a309622d267f499a63228d84`. The directory `$higher_arithmetic` must include that fixture from revision `38b84fcf2d5d4e5eab06fe2ceb3ddc98fbbbc9f7` and the split arithmetic generator. The one-cutoff example has eight original pairs and 48 lower windows.

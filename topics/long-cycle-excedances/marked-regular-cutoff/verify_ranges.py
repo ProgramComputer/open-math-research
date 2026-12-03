@@ -12,6 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 GROUPS = {
+    "higher": (187, 190, "HigherPhysicalSlabs", None, ["higher_occupation_certificate"]),
     "early": (0, 5, "OccupationEarlySlabs", "OriginalEarlyOccupationRanges", ["early_occupation_certificate"]),
     "adaptive": (155, 169, "OccupationAdaptiveRanges", "OriginalAdaptiveOccupationRange",
                  ["adaptive_occupation_certificate"]),
@@ -61,7 +62,7 @@ def main():
         raise ValueError("Unexpected original occupation table")
     command = [sys.executable, "-B", str(arithmetic / "generate.py"), str(fixture), str(project),
                "--start", str(first), "--stop", str(stop), "--cached"]
-    if args.group not in ("early", "adaptive", "physical"):
+    if args.group not in ("early", "adaptive", "physical", "higher"):
         command += ["--dispatch", args.group]
     if args.split_from is not None:
         command += ["--split-from", str(args.split_from)]
@@ -75,10 +76,16 @@ def main():
         if sha256(extra.read_bytes()).hexdigest() != "18b0876a3df498d28fd81e9f98024e48ee32abc63c7b7a6193948c17abc6b0eb":
             raise ValueError("Unexpected physical occupation table")
         command += ["--physical", str(extra)]
-    if args.group == "adaptive":
-        data = (HERE / "occupancy-adaptive-results.json").read_bytes()
-        if sha256(data).hexdigest() != "2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27":
-            raise ValueError("Unexpected aspect-dependent occupation table")
+    if args.group in ("adaptive","higher"):
+        if args.group == "adaptive":
+            table = HERE / "occupancy-adaptive-results.json"
+            digest = "2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27"
+        else:
+            table = arithmetic / "occupancy-physical-higher-results.json"
+            digest = "87117da43e7f025c998b00ae6c189ab43ebf83a7a309622d267f499a63228d84"
+        data = table.read_bytes()
+        if sha256(data).hexdigest() != digest:
+            raise ValueError(f"Unexpected certificate table {table}")
         rows = json.loads(data)["slabs"]
         if len(rows) != stop-first:
             raise ValueError("Unexpected number of aspect-dependent slabs")
@@ -104,9 +111,11 @@ def main():
             run(project, "lake", "env", "leanchecker", "--verbose", name)
         else:
             compile_module(name, [f"Row{i:03d}.certificate"])
-    if args.group in ("early", "adaptive", "physical"):
+    if args.group in ("early", "adaptive", "physical", "higher"):
         shutil.copyfile(HERE / f"{selector}.lean", project / f"{selector}.lean")
     compile_module(selector, declarations)
+    if endpoint is None:
+        return
     source = HERE / f"{endpoint}.lean"
     shutil.copyfile(source, project / source.name)
     proofs = [s.removeprefix("#print axioms ") for s in source.read_text().splitlines() if s.startswith("#print axioms ")]

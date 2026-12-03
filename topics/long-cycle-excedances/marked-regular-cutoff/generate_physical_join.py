@@ -38,7 +38,7 @@ def group_fences(records):
     return fences
 
 
-def write(output, cutoff, work, tasks):
+def write(output, cutoff, work, tasks, *, high=False):
     output.mkdir(parents=True,exist_ok=True)
     records = list(GEN["endpoint_groups"](work,64))
     starts = [chunk[0][0] for chunk in records]
@@ -46,8 +46,11 @@ def write(output, cutoff, work, tasks):
     for n,e,v in tasks:
         position = max(0,bisect_right(starts,n)-1)
         tasks_at[starts[position]].append((n,e,v))
-    namespace = f"RepositoryQuotientAudit.PhysicalLedgerCutoff{cutoff}"
-    prefix = f"PhysicalLedgerCutoff{cutoff}"
+    prefix = ("HighPhysicalCutoff" if high else "PhysicalLedgerCutoff") + str(cutoff)
+    namespace = f"RepositoryQuotientAudit.{prefix}"
+    predicate = "t.checkRegion OccupationCertificate.highPhysicalRegion" if high else "t.OK"
+    lemma = "original_interlacing_of_high_physical_task" if high else "original_interlacing_of_physical_task"
+    support = "HighPhysicalRegion" if high else "OriginalPhysicalLedger"
     opts = "set_option maxRecDepth 20000\nset_option maxHeartbeats 0\n"
     opens = ("open RepositoryQuotientAudit OpenMathResearch.LongCycleExcedances WitnessLedger\n"
              "open LongCycles LongCycleFinite\n")
@@ -77,7 +80,7 @@ def write(output, cutoff, work, tasks):
                           "    tauto")
         name=prefix+f"Located{n}"
         modules.append(name)
-        module(name,[prefix+"Original","OriginalPhysicalLedger"],f"""
+        module(name,[prefix+"Original",support],f"""
 {fence_code}
 
 private def witnesses : List (AngularFence × AngularFence) := [
@@ -88,12 +91,12 @@ def tasks{n} : List PhysicalLedgerTask := [
   {task_code}]
 
 private theorem located : angularGapTable blockGaps witnesses=true := by decide +kernel
-private theorem checked : tasks{n}.all (fun t => t.OK {cutoff} blockGaps)=true := by decide +kernel
+private theorem checked : tasks{n}.all (fun t => {predicate} {cutoff} blockGaps)=true := by decide +kernel
 
 theorem original_block{n} (t : PhysicalLedgerTask) (ht : t ∈ tasks{n}) :
     StrictNegativeInterlacing (enumerator t.n {cutoff}).divX (enumerator (t.n+1) {cutoff}).divX (t.n-2) ∧
       WeakRealInterlacing (enumerator t.n {cutoff}) (enumerator (t.n+1) {cutoff}) := by
-  apply original_interlacing_of_physical_task {cutoff} t blockGaps (List.all_eq_true.mp checked t ht)
+  apply {lemma} {cutoff} t blockGaps (List.all_eq_true.mp checked t ht)
   · exact fun _ hg => originalGapPlacement_of_table located hg
   · intro g hg
     have mem : g ∈ ledgerGaps := by
