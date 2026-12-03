@@ -6,7 +6,8 @@ import PointedMiddleInterlacing
 set_option autoImplicit false
 
 namespace RepositoryQuotientAudit
-open LongCycles LongCycleFinite
+open LongCycles
+open LongCycleFinite (StrictNegativeInterlacing)
 open OpenMathResearch.LongCycleExcedances FinitePrefix FiniteSigns
 
 /-- Check the short exact prefixes before the seam, and use the already
