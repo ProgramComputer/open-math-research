@@ -82,6 +82,23 @@ jobs:
           git archive "$pin" "$src/arithmetic" | tar -x -C "$RUNNER_TEMP"
           python3 -Bu "$src/check_physical_root_batch.py" "$BATCH" "$RUNNER_TEMP/marked-regular-cutoff" \
             --arithmetic-tree "$RUNNER_TEMP/$src/arithmetic" 2>&1 | tee "$RUNNER_TEMP/original-root-lists.log"
+      - name: Retain the common physical dependencies for all eighty cutoffs
+        if: matrix.batch == 'lane2'
+        run: |
+          set -euo pipefail
+          pin=69f21804484923773da3604ef97b74c9f385b911
+          git fetch --no-tags --depth=1 origin "$pin"
+          git show "$pin:topics/long-cycle-excedances/all-cutoffs/lean/pack_modules.py" > "$RUNNER_TEMP/pack_modules.py"
+          cd "$RUNNER_TEMP"
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from pack_modules import pack
+          project = Path("marked-regular-cutoff")
+          roots = {"CertifiedPhysicalRows", "AdaptiveLedgerPrefix", "PackedConvolutionSound",
+                   "PackedRecurrenceCheck", "PackedRowsParameterized", "RepositoryLedgerGapSigns"}
+          roots.update(f"OccupationSlab{i:03d}" for i in range(169, 187))
+          pack(project, roots, [], Path("physical-base.tar.gz"))
+          PY
       - name: Preserve the checked root theorems and transcript
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -89,6 +106,7 @@ jobs:
           name: physical-root-${{ matrix.batch }}
           path: |
             ${{ runner.temp }}/original-root-lists.log
+            ${{ runner.temp }}/physical-base.tar.gz
             ${{ runner.temp }}/marked-regular-cutoff.log
             ${{ runner.temp }}/marked-regular-cutoff/PhysicalLedgerCutoff*.lean
             ${{ runner.temp }}/marked-regular-cutoff/.lake/build/lib/lean/PhysicalLedgerCutoff*.olean
