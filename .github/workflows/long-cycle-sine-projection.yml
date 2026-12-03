@@ -52,6 +52,11 @@ jobs:
             args+=(--verified-upstream "$RUNNER_TEMP/marked-upstream.zip")
           fi
           python3 -Bu topics/long-cycle-excedances/sine-projection/check.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/sine-projection.log"
+      - name: Save completed projection inputs after an interrupted proof
+        if: failure()
+        run: |
+          cd "$RUNNER_TEMP/sine-projection"
+          tar -cf - -- *.lean OpenMathResearch generated-amplitude .lake/build/lib/lean | zstd -T2 -3 -o "$RUNNER_TEMP/projection-inputs.tar.zst"
       - name: Retain the transitive source and object closure for the all-cutoff proof
         run: |
           set -euo pipefail
@@ -73,4 +78,5 @@ jobs:
           path: |
             ${{ runner.temp }}/sine-projection.log
             ${{ runner.temp }}/projection.tar.gz
+            ${{ runner.temp }}/projection-inputs.tar.zst
           retention-days: 30

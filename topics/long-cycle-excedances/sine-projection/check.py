@@ -90,9 +90,9 @@ def main():
     for name in ("ProjectionPartition", "ProjectionBoxLeaves"):
         common["run"](project, "lake", "env", "leanchecker", "--verbose", name)
         print(f"kernel_replay_exit=0 {name}", flush=True)
-    generator = runpy.run_path(str(HERE.parent / "aspect-20/middle/two-circles/check-original.py"))
-    generator["compile_generated"](
-        project, common, args.jobs, generated_root=GENERATED,
+    compiler = runpy.run_path(str(HERE / "compile_projection.py"))
+    compiler["compile_generated"](
+        project, common, args.jobs, generated_root=GENERATED, imports_of=BASE["imports"],
         generators=((HERE / "generate_slabs.py", ()), (HERE / "generate_fourier.py", ()),
                     (HERE / "generate_dispatch.py", ())),
     )

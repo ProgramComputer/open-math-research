@@ -86,18 +86,19 @@ private def {weights} : List ℕ := {factors}
 private theorem amplitude{i} : contourBoxChecksAt {margin} {b.first} {aspect} (183/20) {box} {c1}
     {costs} {weights} = true := by decide +kernel
 
+set_option maxHeartbeats 4000000 in
 theorem leaf{i} (frequency : AllFrequencies) : {bterm}.Sound {aspect} := by
-  apply projection_fourier_box (m:={minor}) (margin:={margin}) (cap:={cap}) (z:={phase})
+  refine projection_fourier_box (b:={bterm}) (aspect:={aspect}) (m:={minor}) (margin:={margin}) (cap:={cap}) (z:={phase})
     (by decide) (by decide) (by decide) (by unfold Box.Admissible; decide +kernel)
     (by decide) (by decide) residue{i}
-    scalar{i}.1 scalar{i}.2.1 scalar{i}.2.2
+    scalar{i}.1 scalar{i}.2.1 scalar{i}.2.2 ?_
   intro k n s hcontains haspect hs hphase
   obtain ⟨hfirst,_,hkLo,hkHi,hsLo,hsHi⟩ := hcontains
   change {a} ≤ k at hkLo
   change k ≤ {k} at hkHi
-  exact contour_box_leaf_at (margin:={margin}) (sizeFloor:={b.first}) (aspect:={aspect})
+  exact contour_box_leaf_at (loss:=183/20) (margin:={margin}) (sizeFloor:={b.first}) (aspect:={aspect})
     (box:={box}) (factors:={weights}) rfl {trace}.initial {trace}.certifiedTrace
-    (by decide +kernel) amplitude{i} (by omega) (by omega) hkLo hkHi hfirst haspect hs hsLo hsHi hphase
+    (by decide +kernel) amplitude{i} (Nat.le_trans (by decide) hkLo) (Nat.le_trans hkHi (by decide)) hkLo hkHi hfirst haspect hs hsLo hsHi hphase
     (by decide +kernel) (by decide +kernel) frequency
 """)
     for module, content in [(arithmetic_name,arithmetic),(batch_name,body)]:
