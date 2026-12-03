@@ -44,9 +44,12 @@ theorem numerator_log_split_principal (s : ℝ) {j : ℕ} (hj : 2 ≤ j) :
   simp only [Int.natCast_zero,Nat.cast_add,Nat.cast_one,zero_add] at hplus' hminus'
   have hm : (fun i : ℕ => f (-((i:ℤ)+1+1))) = fun i : ℕ => f (-((i:ℤ)+2)) := by
     funext i
-    congr 2
-    ring
+    simp only [add_assoc,show (1:ℤ)+1=2 by decide]
   rw [hm] at hminus'
+  have hp : (fun i : ℕ => f ((i:ℤ)+1)) = fun i : ℕ => f ((i+1:ℕ):ℤ) := by
+    funext i
+    simp only [Nat.cast_add,Nat.cast_one]
+  rw [hp] at hplus'
   unfold numeratorLogSeries
   rw [if_neg (by omega),if_neg (by omega)]
   change -(∑' l : ℤ, f l)/(j:ℂ) = _

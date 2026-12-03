@@ -31,6 +31,7 @@ private theorem lower_aspect13_scaled_trace {n k : ℕ} (hk : 13 ≤ k) (hK : k 
   let G := fun v : ℂ => numeratorTaylor k (numeratorLogSeries s) (v/(ρ:ℂ))
   have hρ : 0 < ρ := numeratorRadius_pos s
   have hp : r = ρ := original_principal_radius s
+  have hr : 0 < r := hp.symm ▸ hρ
   have hw : ‖w‖ = R := (norm_circleMap_zero R y).trans (abs_of_pos hR)
   have hnum (v : ℂ) : Complex.exp (G v) = T v :=
     exp_normalized_taylor_eq_contourNumerator (by omega) hs v
@@ -46,12 +47,17 @@ private theorem lower_aspect13_scaled_trace {n k : ℕ} (hk : 13 ≤ k) (hK : k 
     · let c := numeratorLogSeries s
       have hh := intermediate_normalized_log_difference k c (fun j => ‖c j‖)
         (fun _ _ => le_rfl) hwcap hpcap
-      have hrange : range k = range (k-1+1) := congrArg range (by omega)
-      rw [hrange,sum_range_succ'] at hh
-      simpa [G,numeratorTaylor,c,numeratorLogSeries,radialAmplitudeCost] using hh
+      have hc : (∑ j ∈ range k, ‖c j‖*((1+3/(k:ℝ))^j+1)) =
+          radialAmplitudeCost k (fun j => ‖numeratorLogSeries s j‖) := by
+        have hrange : range k = range (k-1+1) := congrArg range (by omega)
+        rw [hrange,sum_range_succ']
+        simp [c,numeratorLogSeries,radialAmplitudeCost]
+      simpa only [G,numeratorTaylor,hc] using hh
     · exact lower_aspect13_actual_log_bound hk hK hs (hw.symm ▸ hlo) (hw.symm ▸ hhi)
   have hden := odd_logistic_denominator_gap (w-s) hδ.le (fun l => by
-    rw [sub_sub,original_row_pole_eq_point s l]
+    have he : (s:ℂ)+(2*(l:ℂ)+1)*π*Complex.I = (⟨s,(2*(l:ℝ)+1)*π⟩:ℂ) :=
+      original_row_pole_eq_point s l
+    rw [sub_sub,he]
     exact hgap w hw l)
   have hden' : δ/2 ≤ ‖1+Complex.exp (w-s)‖ := (div_le_div_of_nonneg_left hδ.le
     (by linarith) (by linarith : 1+δ≤2)).trans hden
@@ -72,7 +78,7 @@ private theorem lower_aspect13_scaled_trace {n k : ℕ} (hk : 13 ≤ k) (hK : k 
   have heq : W*((2/δ)*exp (lowerAspect13LogCost k s)*‖T p‖) =
       (π/r)*((r/((π/r)*δ))*exp (lowerAspect13LogCost k s)*(r/R)^n) := by
     dsimp only [W]
-    field_simp [hδ.ne',hU.ne',pi_ne_zero]
+    field_simp [hδ.ne',hU.ne',pi_ne_zero,hr.ne']; ring
   rw [heq,hp] at hh
   rw [hp]
   exact hh.trans (mul_le_mul_of_nonneg_left hB (by positivity))

@@ -60,8 +60,7 @@ private theorem nonprincipal_log_cost_le_geom {k : ℕ} {s A Q R : ℝ}
     have hrj : (numeratorRadius s/π)^2/(2*((j+2:ℕ):ℝ)) ≤ X := by
       exact div_le_div₀ (sq_nonneg _) hR (by norm_num) (by linarith only [hj])
     have hm : 0 ≤ normalizedOddRadius s 1 := by
-      unfold normalizedOddRadius
-      positivity
+      exact div_nonneg (numeratorRadius_pos s).le (norm_nonneg _)
     rw [Nat.add_sub_cancel] at hb
     exact hb.trans (mul_le_mul hrj (pow_le_pow_left₀ hm hminor _) (by positivity) (by positivity))
   calc

@@ -38,13 +38,17 @@ private theorem numerator_taylor_split_principal {k : ℕ} (hk : 2 ≤ k) (s : �
   simp only [show (2:ℕ)=1+1 by decide,sum_range_succ,range_one,sum_singleton,
     numeratorLogSeries,if_true,pow_zero,zero_mul,zero_add,pow_one]
   simp only [remainingNumeratorTaylor,principalHarmonic,Nat.add_comm 2]
+  norm_num
+  ring
 
 private theorem principalRatio_norm (s : ℝ) {i : ℤ} (hi : i=0 ∨ i= -1) :
     ‖principalRatio s i‖ = 1 := by
   have he : ‖numeratorPole s i‖ = numeratorRadius s := by
     rcases hi with h | h
     · rw [h,pole_norm_zero]
-    · rw [h,show (-1:ℤ) = -(0:ℤ)-1 by norm_num,pole_norm_on_half,pole_norm_zero]
+    · rw [h]
+      simpa only [Int.natCast_zero,neg_zero,zero_sub] using
+        (pole_norm_on_half s 0).trans (pole_norm_zero s)
   rw [principalRatio,norm_div,he,Complex.norm_of_nonneg (numeratorRadius_pos s).le,
     div_self (numeratorRadius_pos s).ne']
 
@@ -55,7 +59,7 @@ private theorem principal_harmonic_abs {k : ℕ} {z : ℂ} (hz : ‖z‖ = 1) :
   apply (norm_sum_le _ _).trans
   apply sum_le_sum
   intro j _
-  simp [norm_div,norm_pow,hz]
+  rw [norm_div,norm_pow,hz,one_pow,Complex.norm_natCast]
 
 private theorem principal_harmonic_circle_point {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76)
     {z : ℂ} (hz : 1 ≤ ‖z‖) (hA : ‖z‖ ≤ 1+3/(k:ℝ)) :
@@ -84,7 +88,7 @@ private theorem remaining_real_difference {k : ℕ} {s A : ℝ} {z p : ℂ}
   apply mul_le_mul_of_nonneg_left _ (norm_nonneg _)
   apply (norm_sub_le _ _).trans
   rw [norm_pow,norm_pow,hp,one_pow]
-  exact add_le_add_right (pow_le_pow_left₀ (norm_nonneg _) hz _) _
+  exact add_le_add (pow_le_pow_left₀ (norm_nonneg _) hz _) le_rfl
 
 /-- Actual numerator growth on any admissible circle, using only the real
 logarithm difference that enters its modulus. -/
@@ -122,7 +126,7 @@ theorem lower_aspect13_actual_log_bound {k : ℕ} (hk : 13 ≤ k) (hK : k ≤ 76
   have hlin₀ : 0 ≤ (numeratorLogSeries s 1*p).re := by
     unfold numeratorLogSeries
     simp only [one_ne_zero,if_false,if_true,Complex.mul_re,Complex.ofReal_im,Complex.div_ofReal_re,
-      p,numeratorPole,Complex.add_re,Complex.mul_I_re,Complex.ofReal_re]
+      p,numeratorPole,Complex.add_re,Complex.ofReal_re]
     norm_num
     positivity
   have hlin : (numeratorLogSeries s 1*z).re ≤ A*‖numeratorLogSeries s 1‖ := by

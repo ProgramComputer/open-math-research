@@ -1,7 +1,7 @@
 # Lower-size aspect-thirteen contour
 
 This development targets the original permutation rows at sizes $n,n+1$
-with the same cutoff $k$, for $251\le n<1000$ and $13k\le n<20k$.
+with the same cutoff $k$, for $251\le n\lt1000$ and $13k\le n\lt20k$.
 The old quotient would have degree $n-2$ and the complete nonzero root
 lists would strictly interlace. There are 12,615 pairs in the slab.
 Nine cutoff-thirteen pairs already have an end-to-end Lean check.
