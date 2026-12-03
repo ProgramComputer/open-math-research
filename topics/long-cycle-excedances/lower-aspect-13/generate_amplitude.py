@@ -122,7 +122,8 @@ def emit_leaves(output, leaves, trace_data, slab, batch_size=12):
     box_checks = "lowerBoxChecks" if legacy else f"contourBoxChecks {params}"
     box_budget = "LowerBoxBudget" if legacy else f"ContourBoxBudget {params}"
     leaf_lemma = "lower_aspect13_leaf" if legacy else "contour_box_leaf"
-    k_upper = " hK" if legacy else ""
+    k_intro = " hK" if legacy else ""
+    k_bound = "hK" if legacy else "(by omega)"
     batch_modules = []
     for start in range(0, len(leaves), batch_size):
         batch = leaves[start:start+batch_size]
@@ -145,10 +146,10 @@ private theorem checked{i:03} :
     {box_checks} {box} {c1} ({c1} :: ([{", ".join(chunks)}] : List (List ℕ)).flatten) {weights}
       = true := by decide +kernel
 theorem budget{i:03} (frequency : AllFrequencies) : {box_budget} {a} {b} {lo} {hi} := by
-  intro n k s hk{k_upper} hA hB hn ha hs hlo hhi hp
+  intro n k s hk{k_intro} hA hB hn ha hs hlo hhi hp
   exact {leaf_lemma} (box:={box}) (factors:={weights}) rfl {trace}.initial
     {trace}.certifiedTrace (by decide +kernel) checked{i:03}
-    hk{k_upper} hA hB hn ha hs hlo hhi hp (by decide +kernel) (by decide +kernel) frequency
+    hk {k_bound} hA hB hn ha hs hlo hhi hp (by decide +kernel) (by decide +kernel) frequency
 """)
         (output / f"{module}.lean").write_text("\n".join(header+body+[f"end {NAMESPACE}.{namespace}", ""]))
     return batch_modules

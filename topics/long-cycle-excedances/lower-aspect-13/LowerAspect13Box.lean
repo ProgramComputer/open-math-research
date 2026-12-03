@@ -150,7 +150,7 @@ theorem contour_box_leaf {sizeFloor aspect : ℕ} {loss : ℚ} {box : ScalarBox}
     (htrace : HeightTrace inputs 2 state costs)
     (hweights : factorsValid box.firstCutoff factors = true)
     (hcheck : contourBoxChecks sizeFloor aspect loss box c₁ (c₁::costs) factors = true)
-    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k)
+    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k) (hK : k ≤ 499)
     (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
     (hn : sizeFloor ≤ n) (ha : aspect*k ≤ n) (hs : 0 ≤ s)
     (hlo : (box.firstHeight:ℝ)/2 ≤ s) (hhi : s ≤ (box.lastHeight:ℝ)/2)
@@ -160,7 +160,7 @@ theorem contour_box_leaf {sizeFloor aspect : ℕ} {loss : ℚ} {box : ScalarBox}
     (hfrequency : AllFrequencies) :
     TwoCircleBudgetAt n k 2 s (numeratorRadius s) (contourLogCost (loss:ℝ) k s) (13/8) := by
   obtain ⟨hru,hcoef⟩ := actualHeightCoefficients hvalid htrace (by omega) hs hlo hhi
-    (hfrequency s box.firstHeight k (by omega) hlo)
+    (hfrequency s box.firstHeight k hK hlo)
   rw [←hlayout] at hru
   have hfirst : 0 < box.firstCutoff := by
     have h := hweights
@@ -190,7 +190,7 @@ theorem lower_aspect13_leaf {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
     (htrace : HeightTrace inputs 2 state costs)
     (hweights : factorsValid box.firstCutoff factors = true)
     (hcheck : lowerBoxChecks box c₁ (c₁::costs) factors = true)
-    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k) (_hK : k ≤ 76)
+    {n k : ℕ} {s : ℝ} (hk : 13 ≤ k) (hK : k ≤ 76)
     (hk₁ : box.firstCutoff ≤ k) (hk₂ : k ≤ box.lastCutoff)
     (hn : 251 ≤ n) (ha : 13*k ≤ n) (hs : 0 ≤ s)
     (hlo : (box.firstHeight:ℝ)/2 ≤ s) (hhi : s ≤ (box.lastHeight:ℝ)/2)
@@ -198,10 +198,10 @@ theorem lower_aspect13_leaf {box : ScalarBox} {c₁ : ℕ} {q qHalf : UpDyadic}
     (hcount : box.lastCutoff-1 ≤ (c₁::costs).length)
     (hfactors : box.lastCutoff-1 ≤ factors.length)
     (hfrequency : AllFrequencies) :
-    TwoCircleBudgetAt n k 2 s (numeratorRadius s) (lowerAspect13LogCost k s) (13/8) :=
-  (by simpa only [Rat.cast_ofNat] using
-    contour_box_leaf hlayout hvalid htrace hweights hcheck
-      hk hk₁ hk₂ hn ha hs hlo hhi hphase hcount hfactors hfrequency)
+    TwoCircleBudgetAt n k 2 s (numeratorRadius s) (lowerAspect13LogCost k s) (13/8) := by
+  have h := contour_box_leaf hlayout hvalid htrace hweights hcheck
+    hk (by omega) hk₁ hk₂ hn ha hs hlo hhi hphase hcount hfactors hfrequency
+  simpa only [Rat.cast_ofNat] using h
 
 /-- A lower-size rectangle in the cutoff and twice the contour height. -/
 def LowerBoxBudget (a b lo hi : ℕ) : Prop :=
