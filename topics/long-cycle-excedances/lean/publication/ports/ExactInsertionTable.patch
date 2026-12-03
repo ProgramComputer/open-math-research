@@ -1,0 +1,11 @@
+--- ExactInsertionTable.lean
++++ ExactInsertionTable.lean
+@@ -39,7 +39,7 @@
+     ∀ n ≤ limit, ∀ i < width, exactListRead (row n) i = originalReducedCount n k i := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     intro hn i hi
+     rcases lt_trichotomy n k with h | heq | h
+     · rw [short n h i hi, originalReducedCount_short n k i h]

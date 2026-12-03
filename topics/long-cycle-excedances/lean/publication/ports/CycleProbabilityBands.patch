@@ -1,0 +1,20 @@
+--- CycleProbabilityBands.lean
++++ CycleProbabilityBands.lean
+@@ -44,7 +44,7 @@
+     ∀ r, l ≤ r → (k : ℝ)*d r ≤ B := by
+   intro r
+   induction r using Nat.strong_induction_on with
+-  | h r ih =>
++  | ind r ih =>
+     intro hr
+     by_cases hs : r < l+k
+     · exact seed r hr hs
+@@ -72,7 +72,7 @@
+     ∀ r, l ≤ r → B < (k : ℝ)*d r := by
+   intro r
+   induction r using Nat.strong_induction_on with
+-  | h r ih =>
++  | ind r ih =>
+     intro hr
+     by_cases hs : r < l+k
+     · exact seed r hr hs

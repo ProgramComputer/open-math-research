@@ -1,0 +1,11 @@
+--- RoundedQDominated.lean
++++ RoundedQDominated.lean
+@@ -11,7 +11,7 @@
+     (hrec : ∀ m < N, ∑ ij ∈ antidiagonal m, (ij.1+1)*l (ij.1+1)*q ij.2 ≤ (m+1)*q (m+1)*G)
+     (b : ℕ) (hb : b ≤ N) : roundedQ G l b ≤ q b := by
+   induction b using Nat.strong_induction_on with
+-  | h b ih =>
++  | ind b ih =>
+     cases b with
+     | zero => rw [roundedQ_zero, hq]
+     | succ m =>

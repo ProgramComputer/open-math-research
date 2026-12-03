@@ -1,0 +1,11 @@
+--- LongCycleBounds/CycleProfileReadout.lean
++++ LongCycleBounds/CycleProfileReadout.lean
+@@ -17,7 +17,7 @@
+ theorem row_reciprocal (n : ℕ) (w : ℕ → ℝ) {t : ℝ} (ht : t ≠ 0) :
+     t ^ n * (row n w).eval t⁻¹ = (row n w).eval t := by
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     by_cases z : n = 0
+     · subst n
+       simp only [pow_zero, one_mul]

@@ -1,0 +1,11 @@
+--- SuppressionRepresentation.lean
++++ SuppressionRepresentation.lean
+@@ -19,7 +19,7 @@
+ private theorem roughQ_eq_spec {b : ℕ} (hb : 0 < b) {d : ℕ → ℝ} (hd : Spec b d) (p : ℕ) :
+     (roughQ b p:ℝ) = d p := by
+   induction p using Nat.strong_induction_on with
+-  | h p ih =>
++  | ind p ih =>
+     rw [roughQ]
+     by_cases hp : p=0
+     · simp [hp,hd.zero]

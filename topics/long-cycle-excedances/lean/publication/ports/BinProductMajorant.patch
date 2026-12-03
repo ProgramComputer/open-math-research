@@ -1,0 +1,11 @@
+--- BinProductMajorant.lean
++++ BinProductMajorant.lean
+@@ -129,7 +129,7 @@
+     exact sum_eq_zero (fun i hi => hz i hi)
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     intro hn
+     cases n with
+     | zero => simp [binMultiple,hF0,hlin0,hl0,hq0]

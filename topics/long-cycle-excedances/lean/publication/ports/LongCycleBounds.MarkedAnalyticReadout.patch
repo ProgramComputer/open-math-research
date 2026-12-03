@@ -1,0 +1,11 @@
+--- LongCycleBounds/MarkedAnalyticReadout.lean
++++ LongCycleBounds/MarkedAnalyticReadout.lean
+@@ -9,7 +9,7 @@
+ theorem row_reciprocal (n : ℕ) (u : ℝ) {t : ℝ} (ht : t≠0) :
+     t^n*(row n u).eval t⁻¹=(row n u).eval t := by
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     by_cases z : n=0
+     · subst n
+       simp only [pow_zero,one_mul]

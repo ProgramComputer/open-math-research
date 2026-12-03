@@ -1,0 +1,11 @@
+--- RepositoryCenterSign.lean
++++ RepositoryCenterSign.lean
+@@ -41,7 +41,7 @@
+     0 ≤ (-1 : ℝ)^m * (enumerator (m + m) k).eval (-1) ∧
+       (k ≤ m + m → 0 < (-1 : ℝ)^m * (enumerator (m + m) k).eval (-1)) := by
+   induction m using Nat.strong_induction_on with
+-  | h m ih =>
++  | ind m ih =>
+     by_cases hm : m = 0
+     · subst m
+       simp [enumerator_empty_row k hk]

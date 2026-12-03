@@ -1,0 +1,11 @@
+--- TruncatedRows.lean
++++ TruncatedRows.lean
+@@ -160,7 +160,7 @@
+     ∀ n i, i<w → Within (1/2^(b-1)) n (low n i) (exactRow n i) := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     intro i hi
+     rcases lt_trichotomy n k with h | h | h
+     · obtain ⟨he,hl⟩ := short n h i hi

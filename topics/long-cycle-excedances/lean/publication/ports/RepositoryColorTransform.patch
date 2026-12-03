@@ -1,0 +1,11 @@
+--- RepositoryColorTransform.lean
++++ RepositoryColorTransform.lean
+@@ -23,7 +23,7 @@
+       C (R := ℝ) (((n-1).choose (a-1)):ℝ)*colorPowerSeries (a-1)*F (n-a)) (n : ℕ) :
+     F n=colorTransform n (enumerator n k) := by
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     rcases Nat.eq_zero_or_pos n with h|h
+     · subst n
+       have hempty : enumerator 0 k=1 := by
