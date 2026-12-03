@@ -36,8 +36,9 @@ private theorem known_row {n : ℕ} (h₀ : 11≤n) (h₁ : n≤35) (hl : (row n
   · intro m hm hM i hi
     have hc := insertion_checks ⟨m-11,by omega⟩ ⟨i,hi⟩
     have he : 11+(m-11)=m := by omega
-    simpa only [he,shortExactStep_eq 11 _ (exactListRead weight)
-      (fun j hj => by rw [weight_eq]; exact compactCycleWeight_support 11 j (by decide) hj),weight_eq] using hc
+    rw [← shortExactStep_eq 11 m (compactCycleWeight 11)
+      (fun j => compactCycleWeight_support 11 j (by decide))]
+    simpa only [he,weight_eq] using hc
   · exact h₁
 
 

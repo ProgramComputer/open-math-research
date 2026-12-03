@@ -36,8 +36,9 @@ private theorem known_row {n : ℕ} (h₀ : 8≤n) (h₁ : n≤32) (hl : (row n)
   · intro m hm hM i hi
     have hc := insertion_checks ⟨m-8,by omega⟩ ⟨i,hi⟩
     have he : 8+(m-8)=m := by omega
-    simpa only [he,shortExactStep_eq 8 _ (exactListRead weight)
-      (fun j hj => by rw [weight_eq]; exact compactCycleWeight_support 8 j (by decide) hj),weight_eq] using hc
+    rw [← shortExactStep_eq 8 m (compactCycleWeight 8)
+      (fun j => compactCycleWeight_support 8 j (by decide))]
+    simpa only [he,weight_eq] using hc
   · exact h₁
 
 

@@ -95,8 +95,9 @@ private theorem known_row {{n : ℕ}} (h₀ : {k}≤n) (h₁ : n≤{last}) (hl :
   · intro m hm hM i hi
     have hc := insertion_checks ⟨m-{k},by omega⟩ ⟨i,hi⟩
     have he : {k}+(m-{k})=m := by omega
-    simpa only [he,shortExactStep_eq {k} _ (exactListRead weight)
-      (fun j hj => by rw [weight_eq]; exact compactCycleWeight_support {k} j (by decide) hj),weight_eq] using hc
+    rw [← shortExactStep_eq {k} m (compactCycleWeight {k})
+      (fun j => compactCycleWeight_support {k} j (by decide))]
+    simpa only [he,weight_eq] using hc
   · exact h₁
 """]
     for n in sizes:
