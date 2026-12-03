@@ -97,9 +97,15 @@ and kernel replay. All fourteen job archives were downloaded, and every
 retained source and object hash was checked against its manifest and
 the regenerated Lean source. [High-angle prefix replays](https://github.com/ProgramComputer/open-math-research/actions/runs/46996260924)
 
-The split batch checks rows 78 through 145. Its selector job combines
-both batches and checks the closed `high_angle_certificate` statement.
-[High-angle split replays and selector](https://github.com/ProgramComputer/open-math-research/actions/runs/46998598210)
+The split batch preserved 64 compiled and replayed objects for rows
+78 through 145. Four shards reached the hosted time limit after
+archiving three rows each. The missing rows 129, 137, 141 and 145
+have individual replays. The closed selector uses the original
+archives and these four rows.
+[Original split replays](https://github.com/ProgramComputer/open-math-research/actions/runs/46998598210) ·
+[Row 129](https://github.com/ProgramComputer/open-math-research/actions/runs/47009683195) ·
+[Row 137](https://github.com/ProgramComputer/open-math-research/actions/runs/47011218942) ·
+[Rows 141 and 145](https://github.com/ProgramComputer/open-math-research/actions/runs/47010387604)
 
 The generated source for adaptive row 155 has SHA-256
 `29359ffd4bd738a3ce09c4da447372dd6a307209855192ee70b739d308603b07`.

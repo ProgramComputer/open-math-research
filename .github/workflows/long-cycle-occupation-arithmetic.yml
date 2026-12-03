@@ -152,12 +152,9 @@ jobs:
           }
           if [[ "$GITHUB_REF_NAME" == review/long-cycle-occupancy-arithmetic-high-compose ]]; then
             download_objects 46998598210
-            gh run list --repo "$GITHUB_REPOSITORY" --limit 100 --status success --json headBranch,workflowName,databaseId --jq '
-              .[] | select(.workflowName == "Long-cycle occupation arithmetic" and
-                (.headBranch | startswith("review/long-cycle-occupancy-arithmetic-high-repair-"))) | .databaseId' |
-              while read -r repair; do
-                download_objects "$repair"
-              done
+            for repair in 47009683195 47010387604 47011218942; do
+              download_objects "$repair"
+            done
           else
             download_objects "$GITHUB_RUN_ID"
           fi
