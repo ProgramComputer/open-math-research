@@ -47,3 +47,9 @@ python3 -B "$topic/plan-campaign.py" /tmp/full-finite-occupation-plan --include-
 ```
 
 The proposed [final original theorem](OriginalShortComplete.lean) combines the verified cutoff-eight rows, the two cutoff-nine rows, both exact two-cycle bands, and the short residual proof with the occupation ranges. It proves strict negative interlacing after removing their common zero and weak interlacing for the original permutation rows. The staging audit reproduced the earlier 18 cutoff-eight archive digests, checked all 1,186 lane module receipts, and authenticated the 216 original two-cycle lane proof objects against the regenerated sources. The final quantified theorem awaits the combined Lean replay.
+
+## Independent scope review
+
+An independent agent-assisted review at proof commit `5826deb95af90f6d806b252cdae7c8012cdc9462` enumerated all 13,924 pairs with $8\le k$ and $2k\le n\le250$. The reviewer reconstructed the 3,748 earlier cases from the original cutoff-eight and cutoff-nine theorems, the two exact two-cycle ranges, and the short residual roster. The remaining 10,176 pairs matched the three occupation inputs exactly, with no gaps or duplicates. They give 7,668, 1,555 and 953 pairs across 75 cutoffs and 68,896 early windows. Every slab reference is in range.
+
+The reviewer also compared the literal original declarations, including the archived cutoff-eight theorem, with the finite dispatch and the requested final statement in [OriginalShortComplete.lean](OriginalShortComplete.lean). The review checks statement and coverage. Kernel verification is recorded separately.
