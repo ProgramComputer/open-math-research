@@ -51,15 +51,12 @@ def accepts(load, angle, n, k, rank):
             and angle.numerator*DENOMINATOR <= angle.denominator*k*v)
 
 
-def audit(rows):
-    ends, ledger_sha = archived_ends()
+def entrances(rows):
     adaptive = [s for _, s in adaptive_cutoff_regions()]
     covers = {x: [] for x in PHYSICAL}
-    for row in rows:
+    for index, row in enumerate(rows, 169):
         x = int(Q(row["lower_aspect"]))
-        covers[x].append((row["min_cutoff"], Q(row["load_floor"]), Q(row["k_sin_floor"])))
-    pairs = immediate = physical_windows = original_windows = 0
-    digest = sha256()
+        covers[x].append((index, row["min_cutoff"], Q(row["load_floor"]), Q(row["k_sin_floor"])))
     for n in range(251, 1000):
         first = first_rank(n)
         for k in range(n//13 + 1, n//4 + 1):
@@ -69,18 +66,31 @@ def audit(rows):
             old = first
             while not entrance_ok(n, k, old, 7 if n < 7*k else 5):
                 old += 1
-            if old > ends.get((n, k), first):
-                raise ValueError(f"Missing original lower phase ranks for {(n, k)}")
-            entrance = next((j for j in range(first, old) if any(
-                K <= k and accepts(load, angle, n, k, j) for K, load, angle in covers[x])), old)
-            pairs += 1
-            immediate += entrance == first
-            physical_windows += entrance - first
-            original_windows += old - first
-            digest.update(f"{n},{k},{first},{old},{entrance}\n".encode("ascii"))
+            witness = next(((j,index) for j in range(first,old+1) for index,K,load,angle in covers[x]
+                            if K <= k and accepts(load,angle,n,k,j)), None)
+            if witness is None:
+                raise ValueError(f"No physical entrance through the archived entrance for {(n,k)}")
+            entrance,index = witness
+            yield n, k, first, old, entrance, sine_numerator(n,entrance), index
+
+
+def audit(rows):
+    ends, ledger_sha = archived_ends()
+    pairs = immediate = physical_windows = original_windows = 0
+    digest = sha256()
+    witnesses = sha256()
+    for n, k, first, old, entrance, v, index in entrances(rows):
+        if old > ends.get((n, k), first):
+            raise ValueError(f"Missing original lower phase ranks for {(n, k)}")
+        pairs += 1
+        immediate += entrance == first
+        physical_windows += entrance - first
+        original_windows += old - first
+        digest.update(f"{n},{k},{first},{old},{entrance}\n".encode("ascii"))
+        witnesses.update(f"{n},{k},{entrance},{v},{index}\n".encode("ascii"))
     return dict(pairs=pairs, entrance_at_first_rank=immediate, required_lower_ranks=physical_windows,
                 original_lower_ranks=original_windows, saved_lower_ranks=original_windows-physical_windows,
-                ledger_sha256=ledger_sha, pair_entrances_sha256=digest.hexdigest())
+                ledger_sha256=ledger_sha, pair_entrances_sha256=digest.hexdigest(), witnesses_sha256=witnesses.hexdigest())
 
 
 if __name__ == "__main__":

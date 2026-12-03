@@ -94,9 +94,9 @@ def endpoint_passes(row, n, width, p, bits, sign, bounds):
             < (margin * difference) << (width * bits))
 
 
-def prefix_schedule(archive, rows, width):
+def prefix_schedule(archive, rows, width, choices=(16, 24, 32, 40, 50)):
     """Suggest certificate widths. Lean repeats all selected sign checks."""
-    choices = [w for w in (16, 24, 32, 40, 50) if w < width] + [width]
+    choices = [w for w in choices if 0 < w < width] + [width]
     bounds = {}
     schedule = {}
     decode = SOURCE["decode"]
@@ -141,20 +141,23 @@ def packed_radix_schedule(k, last, width, weights, rows):
     return packed
 
 
-def write(output, k, width, block, adaptive=False, gap_block=0, packed_recurrence=False):
-    archive = read_cutoff(k)
+def write(output, k, width, block, adaptive=False, gap_block=0, packed_recurrence=False,
+          *, selected_archive=None, module_prefix="LedgerCutoff", width_choices=None):
+    archive = read_cutoff(k) if selected_archive is None else selected_archive
     last = max(archive) + 1
     weights, rows = rounded_rows(k, width, last)
     widths = None
     if adaptive:
-        widths = prefix_schedule(archive, rows, width)
+        widths = (prefix_schedule(archive, rows, width) if width_choices is None else
+                  prefix_schedule(archive, rows, width, width_choices))
         width = max(widths.values())
         mean_width = sum(widths.values()) / len(widths)
         print(f"Using at most {width} coefficients, mean gap width {mean_width:.2f}", flush=True)
         weights = weights[:width]
         rows = [row[:width] for row in rows]
     output.mkdir(parents=True)
-    namespace = f"RepositoryQuotientAudit.LedgerCutoff{k}"
+    prefix = f"{module_prefix}{k}"
+    namespace = f"RepositoryQuotientAudit.{prefix}"
     hashes = []
     plan = []
 
@@ -169,7 +172,6 @@ def write(output, k, width, block, adaptive=False, gap_block=0, packed_recurrenc
         hashes.append(f"{sha256(raw).hexdigest()}  {path.name}\n")
         plan.append((name, axioms))
 
-    prefix = f"LedgerCutoff{k}"
     data = prefix + "Data"
     packed = [sum(word << (64*i) for i, word in enumerate(row)) for row in rows]
     storage = "\n".join(f"private def row{n} : ℕ := {packed[n]:#x}" for n in range(k, last + 1))

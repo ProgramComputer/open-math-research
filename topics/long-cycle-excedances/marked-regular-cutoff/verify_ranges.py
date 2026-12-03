@@ -15,6 +15,8 @@ GROUPS = {
     "early": (0, 5, "OccupationEarlySlabs", "OriginalEarlyOccupationRanges", ["early_occupation_certificate"]),
     "adaptive": (155, 169, "OccupationAdaptiveRanges", "OriginalAdaptiveOccupationRange",
                  ["adaptive_occupation_certificate"]),
+    "physical": (169, 187, "OccupationPhysicalSlabs", "OriginalPhysicalOccupationRange",
+                 ["physical_occupation_certificate"]),
     "whole": (0, 19, "OccupationWholeBandSlabs", "OriginalWholeOccupationRanges",
               ["boundary_certificate", "three_four_certificate", "large_cutoff_certificate"]),
     "cutoff200": (146, 155, "OccupationCutoff200Slabs", "OriginalCutoff200OccupationRange",
@@ -59,7 +61,7 @@ def main():
         raise ValueError("Unexpected original occupation table")
     command = [sys.executable, "-B", str(arithmetic / "generate.py"), str(fixture), str(project),
                "--start", str(first), "--stop", str(stop), "--cached"]
-    if args.group not in ("early", "adaptive"):
+    if args.group not in ("early", "adaptive", "physical"):
         command += ["--dispatch", args.group]
     if args.split_from is not None:
         command += ["--split-from", str(args.split_from)]
@@ -68,6 +70,11 @@ def main():
         if sha256(extra.read_bytes()).hexdigest() != arith["SUPPLEMENT_SHA"]:
             raise ValueError("Unexpected supplemental occupation table")
         command += ["--supplemental", str(extra)]
+    if args.group == "physical":
+        extra = HERE / "occupancy-physical-results.json"
+        if sha256(extra.read_bytes()).hexdigest() != "18b0876a3df498d28fd81e9f98024e48ee32abc63c7b7a6193948c17abc6b0eb":
+            raise ValueError("Unexpected physical occupation table")
+        command += ["--physical", str(extra)]
     if args.group == "adaptive":
         data = (HERE / "occupancy-adaptive-results.json").read_bytes()
         if sha256(data).hexdigest() != "2d404e0c8c0a5ea4527b77fee01e36ea0a6aa3730a7aacb522f7be96ff5f2b27":
@@ -97,7 +104,7 @@ def main():
             run(project, "lake", "env", "leanchecker", "--verbose", name)
         else:
             compile_module(name, [f"Row{i:03d}.certificate"])
-    if args.group in ("early", "adaptive"):
+    if args.group in ("early", "adaptive", "physical"):
         shutil.copyfile(HERE / f"{selector}.lean", project / f"{selector}.lean")
     compile_module(selector, declarations)
     source = HERE / f"{endpoint}.lean"

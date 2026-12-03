@@ -54,7 +54,7 @@ theorem OccupationInstance.omitted_costs {s : Slab} {k n : ℕ} {θ : ℝ}
   have hp := primitive_odd_abs_ge_one a
   have hW : 0 ≤ W (1-1/(s.minCutoff:ℝ)) := occupation_kernel_nonnegative hu.le hx (sub_nonneg.mpr hKinv) a
   have hz : W 1 ≤ Z := hcomp.trans (le_mul_of_one_le_left hW hp)
-  have hJ : 0 ≤ J := by simpa using h.uniform_star a ∅ (notMem_empty a)
+  have hJq : (0:ℚ) ≤ uniformGap s := by simpa using h.uniform_star a ∅ (notMem_empty a)
   have hE : 0 ≤ E := by
     change 0 ≤ (uniformProduct s:ℝ)
     exact_mod_cast (show 0 ≤ uniformProduct s from inv_nonneg.mpr (Even.pow_nonneg (by decide) _))
@@ -63,8 +63,13 @@ theorem OccupationInstance.omitted_costs {s : Slab} {k n : ℕ} {θ : ℝ}
   have hU := h.uniform_star a (P.erase a) (notMem_erase a P)
   have hm := occupation_uniform_mark (N:=n+1-k) he (by omega : 2 ≤ s.minCutoff) heK hk hx hu.le h.sine
     h.load h.upper hA h.angle hE (P.erase a) a (fun q _ => by
-      simpa only [erase_comm] using h.uniform_product (P.erase q) a (n+1-k)) hU
-  have hat := h.atom_budget a (P.erase a) (uniformGap s) (by exact_mod_cast hJ) hU
+      have heq : (P.erase a).erase q=(P.erase q).erase a := by
+        ext x
+        simp only [mem_erase]
+        tauto
+      rw [heq]
+      exact h.uniform_product (P.erase q) a (n+1-k)) hU
+  have hat := h.atom_budget a (P.erase a) (uniformGap s) hJq hU
   have hi := occupation_insertion_cap (by omega : 2 ≤ k) h.sine a (P.erase a)
     ((h.outer_radial a).trans hz) hm hat
   refine ⟨hR.1.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hcomp (abs_nonneg _)) hE),?_,hi⟩

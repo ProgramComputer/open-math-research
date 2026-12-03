@@ -27,11 +27,13 @@ theorem original_occupation_determinant {s : Slab} {k n : ℕ} {θ : ℝ} (h : O
   let E : ℝ := uniformProduct s
   let J : ℝ := uniformGap s
   let atom : ℝ := atomCost s (uniformGap s)
-  have hJ : 0 ≤ J := by simpa using h.uniform_star 0 ∅ (notMem_empty 0)
-  have hE : 0 ≤ E := by exact_mod_cast (show 0 ≤ uniformProduct s from inv_nonneg.mpr (Even.pow_nonneg (by decide) _))
-  have hAtom : 0 ≤ atom := by exact_mod_cast occupation_atom_cost_nonneg s (uniformGap s)
+  have hJq : (0:ℚ) ≤ uniformGap s := by simpa using h.uniform_star 0 ∅ (notMem_empty 0)
+  have hJ : 0 ≤ J := (Rat.cast_nonneg (K:=ℝ)).mpr hJq
+  have hE : 0 ≤ E := (Rat.cast_nonneg (K:=ℝ)).mpr (show 0 ≤ uniformProduct s from inv_nonneg.mpr (Even.pow_nonneg (by decide) _))
+  have hAtom : 0 ≤ atom := (Rat.cast_nonneg (K:=ℝ)).mpr (occupation_atom_cost_nonneg s (uniformGap s))
   let total : ℝ := (D.principal:ℝ)+D.farValue+D.regularJump+D.markedCutoff+D.cutoffAtoms
-  have hnum : total < (s.baseline:ℝ) := by exact_mod_cast c.numeric_positive
+  have hnum : total < (s.baseline:ℝ) := by
+    simpa only [total,D,Rat.cast_add] using (Rat.cast_lt (K:=ℝ)).mpr c.numeric_positive
   have hmargin := hnum.trans (occupation_slab_baseline s (by omega : 2≤k) (by omega : k≤n) h.lower)
   apply occupation_determinant_positive (by omega) h.sine hC (sub_pos.mpr hmargin)
   intro M

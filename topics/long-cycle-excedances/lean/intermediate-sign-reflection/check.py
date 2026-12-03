@@ -30,7 +30,7 @@ def proof_plan(new):
 
 
 def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
-          packed_recurrence=False):
+          packed_recurrence=False, *, generate_modules=None):
     new = NEW | {"AdaptiveLedgerPrefix"} if adaptive else NEW
     if packed_recurrence:
         new = new | {"PackedConvolutionSound", "PackedRecurrenceCheck"}
@@ -39,7 +39,10 @@ def check(project, imports, cutoff, width, block, adaptive=False, gap_block=0,
     CLOSURE["start"](project, imports, COMPACT["COMMON"])
     CLOSURE["compile_closure"](project, ordered, frozen, new=new, final=final, strict=True)
     generated = project / f"generated-ledger-{cutoff}"
-    GENERATE["write"](generated, cutoff, width, block, adaptive, gap_block, packed_recurrence)
+    if generate_modules is None:
+        GENERATE["write"](generated, cutoff, width, block, adaptive, gap_block, packed_recurrence)
+    else:
+        generate_modules(generated)
     for name, axioms in json.loads((generated / "plan.json").read_text()):
         start = perf_counter()
         AUDIT(project, name, set(axioms), generated / (name + ".lean"))
