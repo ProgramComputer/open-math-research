@@ -1,5 +1,10 @@
 # Stable Lean and independent kernel check
 
+The original first-split theorem and its separate literal statement
+passed the Lean 4.36.0 source build and replay of the declaration-closed
+export with both standalone Lean and Rust Nanoda. Each root uses
+`propext`, `Classical.choice` and `Quot.sound`. [Verification receipt](first-split-receipt.json) · [Hosted replay](https://github.com/ProgramComputer/open-math-research/actions/runs/47025869956/job/143978509088)
+
 The first-split pilot rebuilds
 `OpenMathResearch.LongCycleExcedances.original_through_first_split` and
 compares it with the separately written permutation sum and explicit
@@ -84,10 +89,13 @@ export to estimate replay.
 The published Catalan audit had 55,664 declarations and a 399,433,127-byte
 uncompressed export. The prism audit had 28,385 declarations and a
 143,398,964-byte export. These are measured reference sizes from the
-archived workflow artifacts. The pilot records disk space before and
-after fetching mathlib and peak resident memory of export and replay.
-Measure the assembled evaluation separately because finite certificates
-can have very different expression counts per declaration.
+archived workflow artifacts. The first-split pilot exported 60,521
+declarations and 6,618,151 expressions in 378,160,759 bytes. Its stable
+source build took 11 minutes 12 seconds. The export, dependency audit
+and two kernel replays took 15 minutes together and peaked at 7,512,816
+KiB resident memory. The assembled proof may need a larger hosted
+runner. Measure it separately because the finite certificates can have
+very different expression counts per declaration.
 [Catalan audit artifact](https://github.com/ProgramComputer/open-math-research/actions/runs/45767591098/artifacts/15093426289) · [Prism audit artifact](https://github.com/ProgramComputer/open-math-research/actions/runs/45767591098/artifacts/15091704550)
 
 The first hosted source build found a recursion-depth failure in
@@ -97,3 +105,7 @@ The build records the release's module-system, deprecation and linter
 warnings from the older sources. The declaration and independent
 kernel audits apply their full checks to the resulting export.
 [First hosted build diagnostics](https://github.com/ProgramComputer/open-math-research/actions/runs/47025109023/job/143975975414) · [Local depth port](ports/LongCycleFinite.Rounded.patch)
+
+The staged source and patch hashes from the generalized staging
+command match all 118 modules of the successful hosted first-split
+build. The durable receipt names that exact hosted checkout.
