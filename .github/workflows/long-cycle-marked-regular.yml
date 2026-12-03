@@ -1,0 +1,161 @@
+name: Marked regular factors at the minimum cycle length
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-marked-regular-cutoff]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Retrieve authenticated common-pin import objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
+      - name: Retrieve checked repository prerequisites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15670636202/zip" > "$RUNNER_TEMP/marked-verified-upstream.zip"; then
+            rm -f "$RUNNER_TEMP/marked-verified-upstream.zip"
+          fi
+      - name: Compile and replay the marked-factor inputs
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          args=("$RUNNER_TEMP/marked-regular-cutoff")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
+            args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
+          fi
+          python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_lean.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/marked-regular-cutoff.log"
+      - name: Apply checked certificates to the original root lists
+        id: ranges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances/marked-regular-cutoff
+          pin=d275bbd29f3e4e7736ffaf297f1a5ce3a5bfdee1
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src/arithmetic" | tar -x -C "$RUNNER_TEMP"
+          common=("$RUNNER_TEMP/marked-regular-cutoff" --arithmetic-tree "$RUNNER_TEMP/$src/arithmetic")
+          early=()
+          if gh run download 46994540445 --repo "$GITHUB_REPOSITORY" --name occupation-objects-0 --dir "$RUNNER_TEMP/early-rows"; then
+            early=(--bundle "$RUNNER_TEMP/early-rows")
+          fi
+          python3 -Bu "$src/verify_ranges.py" early "${common[@]}" "${early[@]}" 2>&1 | tee "$RUNNER_TEMP/early-root-lists.log"
+          adaptive=()
+          if gh run download 46998311358 --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/adaptive-rows"; then
+            adaptive=(--bundle "$RUNNER_TEMP/adaptive-rows")
+          fi
+          python3 -Bu "$src/verify_ranges.py" adaptive "${common[@]}" --split-from 155 "${adaptive[@]}" 2>&1 | tee "$RUNNER_TEMP/adaptive-root-lists.log"
+      - name: Join finite windows to the original rows at cutoffs 20 and 56
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances/marked-regular-cutoff
+          project="$RUNNER_TEMP/marked-regular-cutoff"
+          ledger=2f8aca2851ed5b4e7a93ef0ebf212840c7367873
+          git fetch --no-tags --depth=1 origin "$ledger"
+          git cat-file -e "$ledger:topics/long-cycle-excedances/intermediate/witness-ledger/shards/manifest.json"
+          stage="$RUNNER_TEMP/physical-join-inputs"
+          mkdir -p "$stage"
+          pin=f872cd05881c2b9219aa872f27a674c74683aa0b
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src/arithmetic" | tar -x -C "$stage"
+          arith="$stage/$src/arithmetic"
+          fetch_zip() {
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$1/zip" > "$stage/$1.zip"
+            echo "$2  $stage/$1.zip" | sha256sum -c
+          }
+          fetch_zip 15673627784 19f5bf7a8e8535c49b4e2f33a3d751c7abb8d1223bec94acc44bf1a4697cb930
+          fetch_zip 15674057233 e3b87aa772f1873a052f0008990fa27b995b628fa9128612077b4f12fa14a989
+          fetch_zip 15673046160 db1eb9be9d0927269e6188e338f7c1a3b67332730aa8e988a2762e4101455605
+          fetch_zip 15673174919 48fc7e45eaa9d7a5a6939283adcc9265b18b5407afbcb7ec8965df5e44a9ad8b
+          unzip -q "$stage/15673627784.zip" -d "$stage/scalar-186"
+          unzip -q "$stage/15674057233.zip" -d "$stage/scalar-189"
+          common=("$project" --arithmetic-tree "$arith")
+          {
+            python3 -Bu "$src/verify_ranges.py" physical "${common[@]}" --only 186 --split-from 169 --bundle "$stage/scalar-186"
+            python3 -Bu "$src/verify_physical_join.py" 20 "$project" --used-rows --signed-zip "$stage/15673046160.zip" --signed-sha256 db1eb9be9d0927269e6188e338f7c1a3b67332730aa8e988a2762e4101455605
+            python3 -Bu "$src/verify_ranges.py" higher "${common[@]}" --only 189 --split-from 187 --bundle "$stage/scalar-189"
+            python3 -Bu "$src/verify_physical_join.py" 56 "$project" --higher --used-rows --signed-zip "$stage/15673174919.zip" --signed-sha256 48fc7e45eaa9d7a5a6939283adcc9265b18b5407afbcb7ec8965df5e44a9ad8b
+          } 2>&1 | tee "$RUNNER_TEMP/physical-root-lists.log"
+      - name: Check both universal outer ranges
+        if: ${{ !cancelled() && steps.ranges.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_outer.py "$RUNNER_TEMP/marked-regular-cutoff" --jobs 2 2>&1 | tee "$RUNNER_TEMP/outer-root-lists.log"
+      - name: Preserve verification report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marked-regular-cutoff-report
+          path: |
+            ${{ runner.temp }}/marked-regular-cutoff.log
+            ${{ runner.temp }}/early-root-lists.log
+            ${{ runner.temp }}/adaptive-root-lists.log
+            ${{ runner.temp }}/physical-root-lists.log
+            ${{ runner.temp }}/outer-root-lists.log
+          retention-days: 30
+      - name: Pack compiled upstream modules for local proof development
+        if: always()
+        run: |
+          python3 - <<'PY'
+          from hashlib import sha256
+          import json, os
+          from pathlib import Path
+          import tarfile
+
+          temp = Path(os.environ["RUNNER_TEMP"])
+          project = temp / "marked-regular-cutoff"
+          objects = project / ".lake/build/lib/lean"
+          topic = Path("topics/long-cycle-excedances/marked-regular-cutoff")
+          local = {p.stem for p in topic.rglob("*.lean")}
+          entries = {}
+          with tarfile.open(temp / "marked-upstream.tar.gz", "w:gz") as archive:
+              for obj in sorted(objects.glob("*.olean")):
+                  source = project / f"{obj.stem}.lean"
+                  if obj.stem in local or not source.is_file():
+                      continue
+                  for item in (source, obj):
+                      entries[item.name] = sha256(item.read_bytes()).hexdigest()
+                      archive.add(item, arcname=item.name)
+              manifest = temp / "upstream-hashes.json"
+              manifest.write_text(json.dumps(entries, sort_keys=True))
+              archive.add(manifest, arcname=manifest.name)
+          print(f"Retained {len(entries)//2} upstream source and object pairs")
+          PY
+      - name: Preserve upstream modules
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: marked-regular-upstream
+          path: ${{ runner.temp }}/marked-upstream.tar.gz
+          retention-days: 5

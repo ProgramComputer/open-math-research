@@ -2,8 +2,8 @@
 # Replay the declaration-closed export from an already built v4.36.0 workspace.
 set -euo pipefail
 
-if [[ $# != 3 ]]; then
-  echo 'Usage: replay-kernel.sh <built shared/lean directory> <artifact directory> prism|catalan|ribbon-foundation' >&2
+if [[ $# -lt 3 ]]; then
+  echo 'Usage: replay-kernel.sh BUILD ARTIFACTS TOPIC [MODULE ... -- THEOREM ...]' >&2
   exit 2
 fi
 
@@ -12,7 +12,31 @@ workspace="$(cd -- "$1" && pwd -P)"
 mkdir -p -- "$2"
 artifact_root="$(cd -- "$2" && pwd -P)"
 topic="$3"
-case "$topic" in
+shift 3
+if [[ ! "$topic" =~ ^[a-z][a-z0-9-]*$ ]]; then
+  echo "Invalid audit label: $topic" >&2
+  exit 2
+fi
+if [[ $# -gt 0 ]]; then
+  modules=()
+  while [[ $# -gt 0 && "$1" != -- ]]; do
+    modules+=("$1")
+    shift
+  done
+  if [[ ${#modules[@]} -eq 0 || $# -lt 2 ]]; then
+    echo 'Provide at least one module and one theorem, separated by --.' >&2
+    exit 2
+  fi
+  shift
+  theorems=("$@")
+  for name in "${modules[@]}" "${theorems[@]}"; do
+    if [[ ! "$name" =~ ^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_][A-Za-z0-9_]*)*$ ]]; then
+      echo "Invalid module or theorem name: $name" >&2
+      exit 2
+    fi
+  done
+else
+  case "$topic" in
   prism)
     modules=(PrismDimensions PrismFamilyInterlacing AuditPrismExportType AuditPrismSourceBridge)
     theorems=(PrismSplit.finBoxSplitCounterexample PrismFamily.familyBoxSplitCounterexample AuditExportType.prismSix AuditExportType.prismFamily AuditReference.prismSourcePublished AuditReference.prismSourceAdmissible)
@@ -29,7 +53,8 @@ case "$topic" in
     echo "Unknown audit topic: $topic" >&2
     exit 2
     ;;
-esac
+  esac
+fi
 
 artifact_dir="$artifact_root/$topic"
 mkdir -- "$artifact_dir"
@@ -42,6 +67,11 @@ if [[ "$mathlib_actual" != "$mathlib_expected" ]]; then
 fi
 
 lean_prefix="$(lake env lean --print-prefix)"
+lean_version="$("$lean_prefix/bin/lean" --version)"
+if [[ "$lean_version" != *'611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'* ]]; then
+  echo "Wrong Lean version: $lean_version" >&2
+  exit 1
+fi
 exporter="$lean_prefix/bin/leanexport"
 official_checker="$lean_prefix/bin/leanchecker"
 independent_checker="$lean_prefix/bin/nanoda_bin"
@@ -49,7 +79,7 @@ for tool in "$exporter" "$official_checker" "$independent_checker"; do
   [[ -x "$tool" ]] || { echo "Missing release executable: $tool" >&2; exit 1; }
 done
 {
-  "$lean_prefix/bin/lean" --version
+  echo "$lean_version"
   echo "Mathlib commit $mathlib_actual"
   echo 'Bundled Nanoda source 4c544ed4099c8227f07d5de77ad1e69fb0740a27'
   sha256sum -- "$lean_prefix/bin/lean" "$exporter" "$official_checker" "$independent_checker"
