@@ -1,0 +1,115 @@
+name: Long-cycle outer theorem with shared contour dependencies
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-complete-cover]
+    paths:
+      - '.github/workflows/long-cycle-outer-assembly.yml'
+      - 'topics/long-cycle-excedances/all-cutoffs/lean/finish_outer.py'
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6106196636577c02136492f21b4f69b9fc83a3f9
+          path: outer
+          persist-credentials: false
+      - name: Use the same two-circle sources as the mixed contour proof
+        working-directory: outer
+        run: |
+          set -euo pipefail
+          pin=c6e50a5474f899824af6ef575428971d0dfe0ece
+          git fetch --depth=1 --no-tags origin "$pin"
+          git restore --source="$pin" --staged --worktree -- topics/long-cycle-excedances/aspect-20/middle/two-circles
+          git diff --cached --stat
+          python3 -B topics/long-cycle-excedances/marked-regular-cutoff/verify_outer.py --plan
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+          tar --zstd -xf pinned.tar.zst
+          rm pinned.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Retrieve authenticated common-pin import objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$RUNNER_TEMP" || true
+      - name: Retrieve checked repository prerequisites
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15670636202/zip" > "$RUNNER_TEMP/marked-verified-upstream.zip"; then
+            rm -f "$RUNNER_TEMP/marked-verified-upstream.zip"
+          fi
+      - name: Compile and replay the marked-factor inputs
+        working-directory: outer
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          args=("$RUNNER_TEMP/marked-regular-cutoff")
+          if [[ -f "$RUNNER_TEMP/quotient-import-objects.tar.zst" ]]; then
+            args+=(--retained-imports "$RUNNER_TEMP/quotient-import-objects.tar.zst")
+          fi
+          if [[ -f "$RUNNER_TEMP/marked-verified-upstream.zip" ]]; then
+            args+=(--verified-upstream "$RUNNER_TEMP/marked-verified-upstream.zip")
+          fi
+          python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_lean.py "${args[@]}" 2>&1 | tee "$RUNNER_TEMP/marked-regular-cutoff.log"
+      - name: Apply checked certificates to the original root lists
+        working-directory: outer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          src=topics/long-cycle-excedances/marked-regular-cutoff
+          pin=d275bbd29f3e4e7736ffaf297f1a5ce3a5bfdee1
+          git fetch --no-tags --depth=1 origin "$pin"
+          git archive "$pin" "$src/arithmetic" | tar -x -C "$RUNNER_TEMP"
+          common=("$RUNNER_TEMP/marked-regular-cutoff" --arithmetic-tree "$RUNNER_TEMP/$src/arithmetic")
+          early=()
+          if gh run download 46994540445 --repo "$GITHUB_REPOSITORY" --name occupation-objects-0 --dir "$RUNNER_TEMP/early-rows"; then
+            early=(--bundle "$RUNNER_TEMP/early-rows")
+          fi
+          python3 -Bu "$src/verify_ranges.py" early "${common[@]}" "${early[@]}" 2>&1 | tee "$RUNNER_TEMP/early-root-lists.log"
+          adaptive=()
+          if gh run download 46998311358 --repo "$GITHUB_REPOSITORY" --pattern 'occupation-objects-*' --dir "$RUNNER_TEMP/adaptive-rows"; then
+            adaptive=(--bundle "$RUNNER_TEMP/adaptive-rows")
+          fi
+          python3 -Bu "$src/verify_ranges.py" adaptive "${common[@]}" --split-from 155 "${adaptive[@]}" 2>&1 | tee "$RUNNER_TEMP/adaptive-root-lists.log"
+      - name: Compose the outer ranges with the lower and upper wide theorems
+        working-directory: outer
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          topic=topics/long-cycle-excedances
+          project="$RUNNER_TEMP/marked-regular-cutoff"
+          {
+            python3 -Bu "$topic/marked-regular-cutoff/verify_outer.py" "$project" --jobs 2
+            python3 -Bu "$GITHUB_WORKSPACE/$topic/all-cutoffs/lean/finish_outer.py" "$topic" "$project"
+          } 2>&1 | tee "$RUNNER_TEMP/outer.log"
+      - name: Retain the proof closure and verification logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-outer
+          path: |
+            ${{ runner.temp }}/marked-regular-cutoff.log
+            ${{ runner.temp }}/early-root-lists.log
+            ${{ runner.temp }}/adaptive-root-lists.log
+            ${{ runner.temp }}/outer.log
+            ${{ runner.temp }}/outer.tar.gz
+          retention-days: 30
