@@ -38,19 +38,23 @@ jobs:
           mapfile -t imports < cache-imports.txt
           lake exe cache get "${imports[@]}"
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          du -sh .lake/packages
+          df -h .
       - name: Build the original theorem and literal comparison from source
         working-directory: .long-cycle-stable
         run: |
           set -o pipefail
           mapfile -t targets < targets.txt
-          lake --wfail build "${targets[@]}" 2>&1 | tee "$RUNNER_TEMP/long-cycle-stable-build.log"
+          lake build "${targets[@]}" 2>&1 | tee "$RUNNER_TEMP/long-cycle-stable-build.log"
       - name: Export and replay both statements with standalone kernels
         run: |
-          bash shared/lean/publication/replay-kernel.sh .long-cycle-stable "$RUNNER_TEMP/long-cycle-kernel" long-cycle-first-split \
+          /usr/bin/time -v -o "$RUNNER_TEMP/long-cycle-kernel-resources.txt" \
+            bash shared/lean/publication/replay-kernel.sh .long-cycle-stable "$RUNNER_TEMP/long-cycle-kernel" long-cycle-first-split \
             AuditLongCycleFirstSplit -- \
             OpenMathResearch.LongCycleExcedances.original_through_first_split \
             LiteralCycleLengthStatement.row_eq_enumerator \
             AuditLongCycleFirstSplit.original
+          wc -c "$RUNNER_TEMP/long-cycle-kernel/long-cycle-first-split/solution.ndjson"
       - name: Preserve source hashes, build diagnostics and kernel summaries
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -63,6 +67,7 @@ jobs:
             .long-cycle-stable/sources.json
             .long-cycle-stable/cache-imports.txt
             ${{ runner.temp }}/long-cycle-stable-build.log
+            ${{ runner.temp }}/long-cycle-kernel-resources.txt
             ${{ runner.temp }}/long-cycle-kernel/long-cycle-first-split/*.txt
             ${{ runner.temp }}/long-cycle-kernel/long-cycle-first-split/*.log
             ${{ runner.temp }}/long-cycle-kernel/long-cycle-first-split/summary.json

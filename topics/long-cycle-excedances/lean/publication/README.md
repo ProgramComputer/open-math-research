@@ -31,7 +31,7 @@ python3 topics/long-cycle-excedances/lean/publication/prepare_first_split.py "$p
   mapfile -t imports < cache-imports.txt
   mapfile -t targets < targets.txt
   lake exe cache get "${imports[@]}"
-  lake --wfail build "${targets[@]}"
+  lake build "${targets[@]}"
 )
 bash shared/lean/publication/replay-kernel.sh "$project" "$workspace/evidence" long-cycle-first-split \
   AuditLongCycleFirstSplit -- \
@@ -48,3 +48,30 @@ checker fingerprints the binaries and export, inventories the reachable
 declarations and rejects axioms outside the three allowed by the prior
 publication audits. Keep the stable build report, staged source hashes,
 and both standalone kernel verdicts with the result.
+
+## Build space and replay measurements
+
+The first-split staging plan contains 118 proof modules and 19 direct
+mathlib imports. Its authenticated dependencies include umbrella
+`import Mathlib`, so the cache step loads the full pinned mathlib object
+archive. The shared Lean 4.33.1 project held 5.8 GiB of mathlib build
+objects and the compiler occupied 2.7 GiB separately. The stable pilot
+uses a hosted Linux runner to keep the research cache available and to
+use the matching release binaries.
+
+The published Catalan audit had 55,664 declarations and a 399,433,127-byte
+uncompressed export. The prism audit had 28,385 declarations and a
+143,398,964-byte export. These are measured reference sizes from the
+archived workflow artifacts. The pilot records disk space before and
+after fetching mathlib and peak resident memory of export and replay.
+Measure the assembled evaluation separately because finite certificates
+can have very different expression counts per declaration.
+[Catalan audit artifact](https://github.com/ProgramComputer/open-math-research/actions/runs/45767591098/artifacts/15093426289) · [Prism audit artifact](https://github.com/ProgramComputer/open-math-research/actions/runs/45767591098/artifacts/15091704550)
+
+The first hosted source build found a recursion-depth failure in
+`LongCycleFinite.roundedSign_sound` on Lean 4.36.0. The compatibility
+patch raises the local limit and preserves the theorem and proof text.
+The build records the release's module-system, deprecation and linter
+warnings from the older sources. The declaration and independent
+kernel audits apply their full checks to the resulting export.
+[First hosted build diagnostics](https://github.com/ProgramComputer/open-math-research/actions/runs/47025109023/job/143975975414) · [Local depth port](ports/LongCycleFinite.Rounded.patch)
