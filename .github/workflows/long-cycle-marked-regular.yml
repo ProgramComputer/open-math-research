@@ -71,6 +71,11 @@ jobs:
             adaptive=(--bundle "$RUNNER_TEMP/adaptive-rows")
           fi
           python3 -Bu "$src/verify_ranges.py" adaptive "${common[@]}" --split-from 155 "${adaptive[@]}" 2>&1 | tee "$RUNNER_TEMP/adaptive-root-lists.log"
+      - name: Check both universal outer ranges
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          python3 -Bu topics/long-cycle-excedances/marked-regular-cutoff/verify_outer.py "$RUNNER_TEMP/marked-regular-cutoff" --jobs 2 2>&1 | tee "$RUNNER_TEMP/outer-root-lists.log"
       - name: Preserve verification report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -80,6 +85,7 @@ jobs:
             ${{ runner.temp }}/marked-regular-cutoff.log
             ${{ runner.temp }}/early-root-lists.log
             ${{ runner.temp }}/adaptive-root-lists.log
+            ${{ runner.temp }}/outer-root-lists.log
           retention-days: 30
       - name: Pack compiled upstream modules for local proof development
         if: always()
