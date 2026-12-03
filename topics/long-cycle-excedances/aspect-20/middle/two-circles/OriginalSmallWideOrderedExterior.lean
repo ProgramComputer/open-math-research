@@ -6,7 +6,7 @@ import SuppressionComplete
 set_option autoImplicit false
 noncomputable section
 namespace RepositoryQuotientAudit
-open OpenMathResearch.LongCycleExcedances LongCycles LongCycleFinite Real
+open OpenMathResearch.LongCycleExcedances LongCycles Real
 
 /-- The signed exterior roots of the actual old row, with strict position
 before the four-fifths sample, including the root in the last window. -/
