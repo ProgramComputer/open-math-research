@@ -1,0 +1,86 @@
+name: Original finite occupation campaign
+on:
+  workflow_dispatch:
+  push:
+    branches: [review/long-cycle-finite-occupation-campaign]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  scalar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compile and replay the assigned exact scalar slabs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh --scalar-lane ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: scalar-${{ matrix.lane }}
+          path: ${{ runner.temp }}/finite-occupation-evidence/scalar-${{ matrix.lane }}
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: slab-report-${{ matrix.lane }}
+          path: ${{ runner.temp }}/finite-occupation-campaign.log
+          retention-days: 30
+  cutoff:
+    needs: scalar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the original cutoff rows and signed order
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh --cutoff-lane ${{ matrix.lane }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cutoff-${{ matrix.lane }}
+          path: ${{ runner.temp }}/finite-occupation-evidence/cutoff-${{ matrix.lane }}
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-cutoff-report-${{ matrix.lane }}
+          path: ${{ runner.temp }}/finite-occupation-campaign.log
+          retention-days: 30
+  join:
+    needs: cutoff
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Authenticate all checked modules and replay the original theorems
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash topics/long-cycle-excedances/lean/finite-occupation/check-hosted-campaign.sh --join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-occupation-campaign-report
+          path: |
+            ${{ runner.temp }}/finite-occupation-campaign.log
+            ${{ runner.temp }}/finite-occupation-proof/FiniteOccupationRange.lean
+          retention-days: 30

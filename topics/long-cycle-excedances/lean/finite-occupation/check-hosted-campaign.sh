@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+ulimit -Sn 65536
+
+campaign_topic=topics/long-cycle-excedances
+campaign_artifacts="$RUNNER_TEMP/finite-occupation-artifacts"
+campaign_evidence="$RUNNER_TEMP/finite-occupation-evidence"
+mkdir -p "$campaign_artifacts" "$campaign_evidence"
+
+(
+  cd "$RUNNER_TEMP"
+  curl -fLsS --retry 3 -o pinned.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+  echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  pinned.tar.zst' | sha256sum -c
+  tar --zstd -xf pinned.tar.zst
+  rm pinned.tar.zst
+)
+export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+export LEAN_NUM_THREADS=1
+python3 -m venv "$RUNNER_TEMP/finite-campaign-python"
+campaign_python="$RUNNER_TEMP/finite-campaign-python/bin/python"
+"$campaign_python" -m pip install python-flint==0.9.0
+
+gh run download 45917288503 --repo "$GITHUB_REPOSITORY" --name quotient-import-objects --dir "$campaign_artifacts" || true
+if ! gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15670636202/zip" > "$campaign_artifacts/marked-verified-upstream.zip"; then
+  rm -f "$campaign_artifacts/marked-verified-upstream.zip"
+fi
+
+scalar_pin=52d854b0d9f964d7cca5c749b9d0cba77366730c
+scalar_source="$campaign_topic/marked-regular-cutoff/arithmetic"
+git fetch --no-tags --depth=1 origin "$scalar_pin"
+git archive "$scalar_pin" "$scalar_source" | tar -x -C "$campaign_artifacts"
+
+case "$1" in
+  --scalar-lane) ;;
+  --cutoff-lane)
+    gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --dir "$campaign_evidence"
+    ;;
+  --join)
+    gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --pattern 'scalar-*' --pattern 'cutoff-*' --dir "$campaign_evidence"
+    ;;
+  *) echo 'Expected --scalar-lane, --cutoff-lane or --join' >&2; exit 2 ;;
+esac
+
+proof_args=("$RUNNER_TEMP/finite-occupation-proof" "$campaign_evidence"
+  --arithmetic-tree "$campaign_artifacts/$scalar_source")
+if [[ -f "$campaign_artifacts/quotient-import-objects.tar.zst" ]]; then
+  proof_args+=(--retained-imports "$campaign_artifacts/quotient-import-objects.tar.zst")
+fi
+if [[ -f "$campaign_artifacts/marked-verified-upstream.zip" ]]; then
+  proof_args+=(--verified-upstream "$campaign_artifacts/marked-verified-upstream.zip")
+fi
+
+"$campaign_python" -Bu "$campaign_topic/lean/finite-occupation/check-campaign.py" "${proof_args[@]}" "$@" 2>&1 | tee "$RUNNER_TEMP/finite-occupation-campaign.log"

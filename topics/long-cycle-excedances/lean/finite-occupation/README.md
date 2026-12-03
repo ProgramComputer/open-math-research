@@ -22,3 +22,15 @@ python3 -B "$topic/audit.py" --below-three
 ```
 
 The [pinned workflow](../../../../.github/workflows/long-cycle-finite-occupation.yml) stages Lean 4.33.1 and the common mathlib revision. It checks the scalar arithmetic from revision `52d854b0d9f964d7cca5c749b9d0cba77366730c` and builds the original cutoff-37 statements. The full 7,668-pair Lean build remains pending.
+
+## Bounded production check for cutoffs at least thirteen
+
+The [campaign planner](plan-campaign.py) joins the two disjoint input rosters. It assigns 9,223 pairs and 57,516 early windows to eight cutoff lanes. The 57 scalar certificates are built once across four lanes. A cutoff lane regenerates its actual old and successor rows and consumes the verified scalar objects. The final stage regenerates every source, matches both source and object digests from the same run, and replays the two quantified original theorems.
+
+```sh
+topic=topics/long-cycle-excedances/lean/finite-occupation
+python3 -B "$topic/plan-campaign.py" /tmp/finite-occupation-plan
+python3 -B "$topic/check-pilot.py" /tmp/finite-occupation-k37 --arithmetic-tree /tmp/pinned-occupation-arithmetic --fixture /tmp/finite-occupation-plan --whole
+```
+
+The bounded cutoff-37 measure covers 176 original pairs in the two rosters. The complete candidate build is defined in the [campaign workflow](../../../../.github/workflows/long-cycle-finite-occupation-campaign.yml).
