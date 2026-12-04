@@ -1,0 +1,71 @@
+name: Long-cycle independent declaration replay
+on:
+  push:
+    branches: [review/long-cycle-stable-full]
+    paths: ['topics/long-cycle-excedances/lean/publication/nanoda-lanes.rs', 'topics/long-cycle-excedances/lean/publication/replay-lane.sh', '.github/workflows/long-cycle-declaration-replay.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  SRC: topics/long-cycle-excedances/lean/publication
+jobs:
+  lane:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: topics/long-cycle-excedances/lean/publication
+      - name: Restore the pinned three-root export
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for delay in 0 5 20 45 90; do
+            sleep "$delay"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15803752099/zip" > pinned.zip && break
+          done
+          echo '45cdba5ed6d96138b5a486a12d3e6455a2a47ca13a6383e89d8107985fd9eb98  pinned.zip' | sha256sum -c
+          unzip pinned.zip solution.ndjson
+      - name: Check the assigned declarations with the pinned library
+        run: |
+          set -euo pipefail
+          swap="$RUNNER_TEMP/kernel.swap"
+          sudo fallocate -l 16G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap" || echo 'Additional swap unavailable'
+          bash "$SRC/replay-lane.sh" ${{ matrix.index }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lane-${{ matrix.index }}
+          path: |
+            lane-${{ matrix.index }}/checked.txt
+            lane-${{ matrix.index }}/order.sha256
+            lane-${{ matrix.index }}/export.sha256
+            lane-${{ matrix.index }}/nanoda.json
+          if-no-files-found: error
+          retention-days: 60
+  coverage:
+    needs: lane
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: lane-*
+          path: evidence
+      - run: python3 -I "$SRC/check-lanes.py" evidence | tee coverage.json
+        shell: bash
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: coverage
+          path: coverage.json
+          retention-days: 60
