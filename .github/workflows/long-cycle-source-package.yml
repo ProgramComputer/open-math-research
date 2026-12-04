@@ -1,0 +1,33 @@
+name: Long-cycle Lean source package
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/long-cycle-excedances/lean/publication/**'
+      - '.github/workflows/long-cycle-source-package.yml'
+      - 'shared/lean/publication/lean-toolchain'
+      - 'shared/lean/publication/lake-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-integrity:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Match all sources to the audited manifest and check import closure
+        working-directory: topics/long-cycle-excedances/lean/publication
+        run: |
+          set -euo pipefail
+          echo 'e492e01ce4fb4c96e05efcac137138264bdf6cf0a67615969e0ebc41bcb78a0e  sources/modules.json' | sha256sum -c
+          python3 -B rebuild.py prepare sources "$RUNNER_TEMP/verified"
+          python3 -B source_package.py archive "$RUNNER_TEMP/verified" "$RUNNER_TEMP/lean-only.zip"
+          grep -Fx 'leanprover/lean4:v4.36.0' "$RUNNER_TEMP/verified/lean-toolchain"
+          jq -e '.packages[] | select(.name == "mathlib") | .rev == "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"' "$RUNNER_TEMP/verified/lake-manifest.json"
+          jq -e '.export_sha256 == "55aee3352a8f8d61ac21ea9904a9485731b4bb7cd7fdec65a3be7a980ab774de" and
+            .declaration_count == 572831 and (.roots | length == 3) and
+            all(.roots[]; .axioms == ["Classical.choice","Quot.sound","propext"])' summary.json
+          bash -n verify-full.sh
+          bash -n check-export.sh
