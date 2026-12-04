@@ -100,12 +100,12 @@ jobs:
           /usr/bin/time -v lake env leanexport OriginalPhysicalResidual -- RepositoryQuotientAudit.original_physical_residual > "$RUNNER_TEMP/residual.ndjson"
           wc -cl "$RUNNER_TEMP/residual.ndjson"
           sha256sum "$RUNNER_TEMP/residual.ndjson"
-      - name: Check the statement and replay all three roots
+      - name: Check the statement and export all three roots
         if: success() && matrix.group == 'final'
         run: |
           set -euo pipefail
           rm -rf "$RUNNER_TEMP/previous"
-          bash "$SRC/verify-full.sh" stable "$RUNNER_TEMP/evidence" 2>&1 | tee "$RUNNER_TEMP/replay.log"
+          bash "$SRC/verify-full.sh" stable "$RUNNER_TEMP/evidence" export-only 2>&1 | tee "$RUNNER_TEMP/replay.log"
       - if: always() && matrix.group == 'final'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -113,5 +113,68 @@ jobs:
           path: |
             ${{ runner.temp }}/replay.log
             ${{ runner.temp }}/evidence/
-            !${{ runner.temp }}/evidence/long-cycle/solution.ndjson
+            !${{ runner.temp }}/evidence/solution.ndjson
+          retention-days: 60
+
+      - if: success() && matrix.group == 'final'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-export
+          path: |
+            ${{ runner.temp }}/evidence/solution.ndjson
+            ${{ runner.temp }}/evidence/export.sha256
+            ${{ runner.temp }}/evidence/summary.json
+          if-no-files-found: error
+          retention-days: 14
+  replay:
+    needs: [plan, rebuild]
+    if: success() && contains(fromJSON(needs.plan.outputs.matrix), 'final')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: [nanoda, leanchecker]
+    env:
+      SRC: topics/long-cycle-excedances/lean/publication
+      CHECKER: ${{ matrix.checker }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Select pinned Lean toolchain
+        run: |
+          mkdir tools
+          cp shared/lean/publication/lean-toolchain tools/
+          echo 'name = "replay"' > tools/lakefile.toml
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: tools
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: checked-export
+          path: evidence
+      - name: Replay the audited bytes
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          swap="$RUNNER_TEMP/kernel.swap"
+          sudo fallocate -l 32G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap" || echo 'Additional swap unavailable'
+          free -h
+          cd tools
+          bash "../$SRC/check-export.sh" ../evidence "$CHECKER"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kernel-${{ matrix.checker }}
+          path: |
+            evidence/*.json
+            evidence/*.log
+            evidence/export.sha256
           retention-days: 60

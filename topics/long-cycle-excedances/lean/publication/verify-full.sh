@@ -34,6 +34,26 @@ for name in ['RepositoryQuotientAudit.original_long_cycle_excedance_conjecture',
 PY
 df -h .
 free -h
-/usr/bin/time -v bash "$repo/shared/lean/publication/replay-kernel.sh" "$wd" "$out" long-cycle AuditLongCycleAll -- \
-  RepositoryQuotientAudit.original_long_cycle_excedance_conjecture AuditLongCycleAll.comparison AuditLongCycleAll.original
-sha256sum "$out/long-cycle/solution.ndjson" | tee "$out/export.sha256"
+prefix="$(lake env lean --print-prefix)"
+lean --version | tee "$out/toolchain.txt"
+grep -Fq '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9' "$out/toolchain.txt"
+git -C .lake/packages/mathlib rev-parse HEAD | tee -a "$out/toolchain.txt"
+grep -Fxq 'fc4f59e577feb1a4956671bc04ac18aaaf8cd842' "$out/toolchain.txt"
+sha256sum "$prefix/bin/"{lean,leanexport,leanchecker,nanoda_bin} | tee -a "$out/toolchain.txt"
+roots=(RepositoryQuotientAudit.original_long_cycle_excedance_conjecture AuditLongCycleAll.comparison AuditLongCycleAll.original)
+/usr/bin/time -v lake env "$prefix/bin/leanexport" AuditLongCycleAll -- "${roots[@]}" > "$out/solution.ndjson"
+(cd "$out" && sha256sum solution.ndjson | tee export.sha256)
+/usr/bin/time -v python3 -I "$repo/shared/lean/publication/audit_export.py" "$out/solution.ndjson" "${roots[@]}" > "$out/dependencies.json"
+python3 -I - "$out" <<'PY' | tee "$out/summary.json"
+import json,sys,pathlib
+out=pathlib.Path(sys.argv[1])
+d=json.loads((out/'dependencies.json').read_text())
+if d['export_sha256']!=(out/'export.sha256').read_text().split()[0]:
+    raise SystemExit('Export hash mismatch')
+for r in d['roots'].values():
+    del r['reachable_declarations']
+print(json.dumps(d,indent=2,sort_keys=True))
+PY
+if [[ ${3:-both} == export-only ]]; then exit 0; fi
+bash "$here/check-export.sh" "$out" nanoda
+bash "$here/check-export.sh" "$out" leanchecker
