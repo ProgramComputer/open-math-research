@@ -26,8 +26,9 @@ private theorem signedEval_rec {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
       101000000 * signedEval W (n+1) - 100000000 * signedEval W n := by
   unfold signedEval
   rw [h.recur n]
-  simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_one, eval_natCast, pow_add]
-  norm_num <;> ring
+  simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_one, pow_add]
+  norm_num
+  ring
 
 private def signedDifference (W : ℕ → ℝ[X]) (n : ℕ) : ℝ :=
   signedEval W (n+2) - 133 * signedEval W (n+1)
@@ -65,13 +66,15 @@ private theorem signedEval_pos {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
     norm_num [u1, u2, u3, u4, u5, u6] at hr
     exact hr
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn : n < 6
     · interval_cases n <;>
         simp only [signedDifference, Nat.reduceAdd, u1, u2, u3, u4, u5, u6, u7] <;>
         norm_num
-    · obtain ⟨k, hk⟩ := Nat.exists_eq_add_of_le (show 6 ≤ n by omega)
-      have hk' : n = k+6 := by omega
+    · let k := n - 6
+      have hk' : n = k+6 := by
+        dsimp [k]
+        omega
       rw [hk']
       have a := ih (k+5) (by omega)
       have b := ih (k+4) (by omega)

@@ -67,7 +67,7 @@ theorem ev_nn {x : ℝ} (hx : 0 < x) {u : Co} (h : nn u = true) : 0 ≤ ev x u :
   | nil => simp [ev]
   | cons a u ih =>
     simp only [nn, List.all_cons, Bool.and_eq_true, decide_eq_true_eq] at h
-    exact add_nonneg (Int.cast_nonneg.mpr h.1) (mul_nonneg hx.le (ih h.2))
+    exact add_nonneg (by exact_mod_cast h.1) (mul_nonneg hx.le (ih h.2))
 
 theorem ev_pos {x : ℝ} (hx : 0 < x) {u : Co} (h : nn u = true) (g : nz u = true) :
     0 < ev x u := by
@@ -78,7 +78,7 @@ theorem ev_pos {x : ℝ} (hx : 0 < x) {u : Co} (h : nn u = true) (g : nz u = tru
     simp only [nz, List.any_cons, Bool.or_eq_true, decide_eq_true_eq] at g
     rcases g with g|g
     · exact add_pos_of_pos_of_nonneg (Int.cast_pos.mpr g) (mul_nonneg hx.le (ev_nn hx h.2))
-    · exact add_pos_of_nonneg_of_pos (Int.cast_nonneg.mpr h.1) (mul_pos hx (ih h.2 g))
+    · exact add_pos_of_nonneg_of_pos (by exact_mod_cast h.1) (mul_pos hx (ih h.2 g))
 
 theorem bounded_pos {x : ℝ} {B : ℤ} (hx : 0 < x) (hb : x ≤ B) {u v : Co}
     (hu : nn u = true) (gu : nz u = true) (hv : nn v = true) :

@@ -180,7 +180,7 @@ private theorem packingSeries_eq_transfer (n : ℕ) (f : Frontier) (i : Fin 6)
       rcases f with ⟨a, b⟩
       cases a <;> cases b <;> simp [frontierIndex] at h <;> subst i <;>
         simp only [choices, List.filter_cons, List.filter_nil, clears, batchFootprint,
-          Piece.footprint, Footprint.union, Mask.union, Mask.separated,
+          Piece.footprint, Footprint.union, Mask.union, Mask.separated, Bool.and,
           List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
           List.length_cons, List.length_nil, ite_true, ite_false,
           Bool.false_eq_true, advance, transferPolynomial, transferStep,

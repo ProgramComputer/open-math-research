@@ -32,8 +32,9 @@ private theorem bounded_step {m : ℕ} {P : ℝ[X]} {s : Fin m → ℝ} {b : ℝ
     · exact hpos _
     · exact hb
   have horder (i : Fin ((m+1) - 1)) :
-      u ⟨i.val, by omega⟩ ≤ l ⟨i.val + 1, by omega⟩ := by
-    have hi : i.val < m := by omega
+      u ⟨i.val, Nat.lt_succ_of_lt i.isLt⟩ ≤
+        l ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩ := by
+    have hi : i.val < m := i.isLt
     have hp : 0 < i.val + 1 := Nat.zero_lt_succ _
     unfold u l
     rw [dif_pos hi, dif_pos hp]
@@ -77,7 +78,10 @@ private theorem bounded_step {m : ℕ} {P : ℝ[X]} {s : Fin m → ℝ} {b : ℝ
     have hl : l j = s i := by
       unfold l
       rw [dif_pos hj]
-      exact congrArg s (Fin.ext (by omega))
+      apply congrArg s
+      apply Fin.ext
+      change j.val - 1 = i.val
+      omega
     rw [← hl]
     exact (hbox j).1
   · intro i

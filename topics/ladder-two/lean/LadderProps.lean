@@ -12,7 +12,7 @@ private theorem row_estimates {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
     (W n).natDegree ≤ n ∧ 0 < (W n).coeff n ∧ (W n).eval 0 = 1 ∧
       (W (n-1)).coeff (n-1) ≤ (W n).coeff n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases hn : n < 6
     · have casesN : n = 0 ∨ n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 5 := by omega
       rcases casesN with rfl | rfl | rfl | rfl | rfl | rfl <;>
