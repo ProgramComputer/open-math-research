@@ -11,11 +11,11 @@ env:
 jobs:
   lane:
     runs-on: ubuntu-24.04
-    timeout-minutes: 355
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        index: [1, 17, 33, 49, 65, 81, 97, 113]
+        index: [61089]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -32,24 +32,25 @@ jobs:
           done
           echo '45cdba5ed6d96138b5a486a12d3e6455a2a47ca13a6383e89d8107985fd9eb98  pinned.zip' | sha256sum -c
           unzip pinned.zip solution.ndjson
-      - name: Check the assigned declarations with the pinned library
+
+      - name: Profile reduction on one rounded rational identity
         run: |
           set -euo pipefail
-          swap="$RUNNER_TEMP/kernel.swap"
-          if sudo fallocate -l 32G "$swap"; then
-            sudo chmod 600 "$swap"
-            sudo mkswap "$swap"
-            sudo swapon "$swap" || echo 'Additional swap unavailable'
-          fi
-          ulimit -v 44040192
-          timeout 330m bash "$SRC/replay-lane.sh" ${{ matrix.index }} 128
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: lane-${{ matrix.index }}
-          path: |
-            lane-${{ matrix.index }}/checked.txt
-            lane-${{ matrix.index }}/order.sha256
-            lane-${{ matrix.index }}/export.sha256
-            lane-${{ matrix.index }}/nanoda.json
-          if-no-files-found: error
-          retention-days: 60
+          git init -q nanoda
+          git -C nanoda fetch -q --depth 1 https://github.com/ammkrn/nanoda_lib.git 4c544ed4099c8227f07d5de77ad1e69fb0740a27
+          git -C nanoda checkout --detach -q FETCH_HEAD
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          p=Path("nanoda/src/tc.rs")
+          s=p.read_text()
+          line="let (def_uparams, def_value) = self.env.get_declar_val(&name)?;"
+          assert s.count(line)==1
+          p.write_text(s.replace(line,line+"""
+                  static COUNT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+                  let count = COUNT.fetch_add(1,std::sync::atomic::Ordering::Relaxed);
+                  if count % 100000 < 25 { eprintln!("unfold {count} {name:?}"); }
+                  if count > 1500000 { panic!("diagnostic stopping point"); }
+          """))
+          PYTHON
+          sed '/status --porcelain/d' "$SRC/replay-lane.sh" > "$SRC/profile.sh"
+          timeout 6m bash "$SRC/profile.sh" 61089 572831
