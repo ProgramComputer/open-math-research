@@ -11,12 +11,16 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.plan.outputs.matrix }}
+      checkers: ${{ steps.plan.outputs.checkers }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
       - id: plan
-        run: echo "matrix=$(jq -c '.groups' topics/long-cycle-excedances/lean/publication/round.json)" >> "$GITHUB_OUTPUT"
+        run: |
+          file=topics/long-cycle-excedances/lean/publication/round.json
+          echo "matrix=$(jq -c '.groups' "$file")" >> "$GITHUB_OUTPUT"
+          echo "checkers=$(jq -c '.checkers // ["nanoda","leanchecker"]' "$file")" >> "$GITHUB_OUTPUT"
   rebuild:
     if: ${{ !contains(fromJSON(needs.plan.outputs.matrix), 'exported') }}
     needs: plan
@@ -135,7 +139,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        checker: [nanoda, leanchecker]
+        checker: ${{ fromJSON(needs.plan.outputs.checkers) }}
     env:
       SRC: topics/long-cycle-excedances/lean/publication
       CHECKER: ${{ matrix.checker }}

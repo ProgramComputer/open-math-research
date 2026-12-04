@@ -8,6 +8,8 @@ lean --version | grep -F '611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9'
 (cd "$out" && sha256sum --check export.sha256)
 case "$2" in
   nanoda)
+    # The parallel workers have fixed 16 MiB stacks. Use the main thread.
+    ulimit -s 1048576
     cat > "$out/nanoda.json" <<'JSON'
 {
   "use_stdin": true,
@@ -16,7 +18,7 @@ case "$2" in
   "unsafe_permit_all_axioms": false,
   "nat_extension": true,
   "string_extension": true,
-  "num_threads": 4,
+  "num_threads": 1,
   "print_axioms": false,
   "print_success_message": true
 }
