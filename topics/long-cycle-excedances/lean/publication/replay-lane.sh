@@ -3,6 +3,7 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd -P)"
 lane="$1"
 lanes="${2:-16}"
+mode="${3:-all}"
 pin=4c544ed4099c8227f07d5de77ad1e69fb0740a27
 if [[ ! -d nanoda/.git ]]; then
   git init -q nanoda
@@ -11,6 +12,9 @@ if [[ ! -d nanoda/.git ]]; then
 fi
 test "$(git -C nanoda rev-parse HEAD)" = "$pin"
 test -z "$(git -C nanoda status --porcelain --untracked-files=no)"
+if [[ $mode == arithmetic ]]; then
+  git -C nanoda apply "$here/opaque-theorems.patch"
+fi
 mkdir -p nanoda/src/bin
 cp "$here/nanoda-lanes.rs" nanoda/src/bin/lanes.rs
 cargo --version
@@ -34,5 +38,8 @@ cat > nanoda.json <<'JSON'
   "print_success_message": true
 }
 JSON
-/usr/bin/time -v ../nanoda/target/release/lanes "$lane" "$lanes" nanoda.json < ../solution.ndjson
+/usr/bin/time -v ../nanoda/target/release/lanes "$lane" "$lanes" nanoda.json "$mode" < ../solution.ndjson
 sha256sum order.txt > order.sha256
+if [[ $mode == arithmetic ]]; then
+  git -C ../nanoda apply --reverse "$here/opaque-theorems.patch"
+fi

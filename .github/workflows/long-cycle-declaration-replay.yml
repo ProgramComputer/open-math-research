@@ -11,11 +11,11 @@ env:
 jobs:
   lane:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
-        index: [61089, 61082, 60416, 60423]
+        index: [0, 7, 23, 26, 33, 39, 55, 64, 71, 87, 90, 103, 119, 60416]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -32,14 +32,29 @@ jobs:
           done
           echo '45cdba5ed6d96138b5a486a12d3e6455a2a47ca13a6383e89d8107985fd9eb98  pinned.zip' | sha256sum -c
           unzip pinned.zip solution.ndjson
-
-      - name: Check the four arithmetic terms with theorem unfolding disabled
+      - name: Check the assigned declarations with the pinned library
         run: |
           set -euo pipefail
-          git init -q nanoda
-          git -C nanoda fetch -q --depth 1 https://github.com/ammkrn/nanoda_lib.git 4c544ed4099c8227f07d5de77ad1e69fb0740a27
-          git -C nanoda checkout --detach -q FETCH_HEAD
-          git -C nanoda apply "../$SRC/opaque-theorems.patch"
-          sed '/status --porcelain/d' "$SRC/replay-lane.sh" > "$SRC/profile.sh"
-          RUST_BACKTRACE=1 timeout 8m bash "$SRC/profile.sh" ${{ matrix.index }} 572831
-          head -2 lane-${{ matrix.index }}/order.txt
+          swap="$RUNNER_TEMP/kernel.swap"
+          if sudo fallocate -l 32G "$swap"; then
+            sudo chmod 600 "$swap"
+            sudo mkswap "$swap"
+            sudo swapon "$swap" || echo 'Additional swap unavailable'
+          fi
+          ulimit -v 44040192
+          if [[ ${{ matrix.index }} == 60416 ]]; then
+            bash "$SRC/replay-lane.sh" 0 1 arithmetic
+            mv lane-0 lane-60416
+          else
+            bash "$SRC/replay-lane.sh" ${{ matrix.index }} 128 ordinary
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lane-${{ matrix.index }}
+          path: |
+            lane-${{ matrix.index }}/checked.txt
+            lane-${{ matrix.index }}/order.sha256
+            lane-${{ matrix.index }}/export.sha256
+            lane-${{ matrix.index }}/nanoda.json
+          if-no-files-found: error
+          retention-days: 60

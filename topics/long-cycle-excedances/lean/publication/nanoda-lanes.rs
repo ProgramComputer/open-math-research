@@ -1,4 +1,4 @@
-// Scheduler for the pinned, unmodified nanoda_lib. Each process loads the
+// Scheduler for the pinned nanoda_lib. Each process loads the
 // complete export. Only the outer loop over declarations is partitioned.
 use nanoda_lib::util::Config;
 use std::io::{BufWriter, Write};
@@ -9,7 +9,16 @@ use std::thread;
 
 fn main() {
     let args: Vec<_> = std::env::args().collect();
-    assert_eq!(args.len(), 4);
+    assert_eq!(args.len(), 5);
+    let selected = |i: usize| {
+        let arithmetic = [60416, 60423, 61082, 61089].contains(&i);
+        match args[4].as_str() {
+            "all" => true,
+            "ordinary" => !arithmetic,
+            "arithmetic" => arithmetic,
+            _ => panic!("unknown job"),
+        }
+    };
     let lane: usize = args[1].parse().unwrap();
     let lanes: usize = args[2].parse().unwrap();
     assert!(lane < lanes);
@@ -31,6 +40,7 @@ fn main() {
             workers.push(thread::Builder::new().stack_size(1usize << 33).spawn_scoped(scope, || loop {
                 let idx = next.fetch_add(lanes, Relaxed);
                 if idx >= n { break; }
+                if !selected(idx) { continue; }
                 let (_, decl) = export.declars.get_index(idx).unwrap();
                 eprintln!("Checking {idx}");
                 export.check_declar(decl);
@@ -45,7 +55,7 @@ fn main() {
     });
     let mut actual = checked.into_inner().unwrap();
     actual.sort_unstable();
-    assert!(actual.iter().copied().eq((lane..n).step_by(lanes)));
+    assert!(actual.iter().copied().eq((lane..n).step_by(lanes).filter(|&i| selected(i))));
     let mut out = BufWriter::new(std::fs::File::create("checked.txt").unwrap());
     for entry in &actual { writeln!(out, "{entry}").unwrap(); }
     out.flush().unwrap();
