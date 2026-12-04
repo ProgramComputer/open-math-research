@@ -1,5 +1,9 @@
 import LadderData
-import Mathlib.Tactic
+import Mathlib.Tactic.SplitIfs
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.IntervalCases
+import Mathlib.Tactic.Linarith
 
 open Polynomial
 

@@ -1,4 +1,5 @@
 import Packing
+import Mathlib.Data.List.Nodup
 
 namespace LadderTwo
 
@@ -105,12 +106,28 @@ theorem packings_nodup (n : ℕ) (f : Frontier) : (packings n f).Nodup := by
           exact h (List.cons.inj eq).1.symm
 
 /-- Legality in the left-to-right placement description. The frontier stores sites
-of the current and next columns occupied by pieces with earlier starting columns. -/
+of the current and next columns occupied by pieces with earlier starting columns.
+Such pieces cannot reach the third column of the window. An empty frontier after
+the last batch requires all sites of the selected pieces to be on the board. -/
 def LegalPacking : ℕ → Frontier → Packing → Prop
   | 0, f, [] => f = emptyFrontier
   | n + 1, f, b :: bs =>
       batchWellFormed b = true ∧ clears f b = true ∧ LegalPacking n (advance f b) bs
   | _, _, _ => False
+
+theorem LegalPacking.length_eq {n : ℕ} {f : Frontier} {p : Packing}
+    (h : LegalPacking n f p) : p.length = n := by
+  induction n generalizing f p with
+  | zero =>
+      cases p with
+      | nil => rfl
+      | cons b bs => exact False.elim h
+  | succ n ih =>
+      cases p with
+      | nil => exact False.elim h
+      | cons b bs =>
+          have ht : LegalPacking n (advance f b) bs := h.2.2
+          simp [ih ht]
 
 theorem mem_packings_iff (n : ℕ) (f : Frontier) (p : Packing) :
     p ∈ packings n f ↔ LegalPacking n f p := by

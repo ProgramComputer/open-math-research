@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Polynomial.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Data.Fin.VecNotation
+import Mathlib.Tactic.Ring
 
 namespace LadderTwo
 
