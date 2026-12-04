@@ -10,6 +10,8 @@ This answers the unweighted cap-two conjecture. The separate cap-three question 
 
 **🟩 Full · Lean 4.36.0** [Lean 4.36.0 theorem](lean/LadderSolution.lean) · [Independent statement](lean/LadderStatement.lean) · [Build and audit](verification.md)
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24834377](https://zenodo.org/badge/DOI/10.5281/zenodo.24834377.svg)](https://doi.org/10.5281/zenodo.24834377)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](blind-review.md) · [Formal scope review](formal-review.md) · [Independent transfer check](checks/review-check.py) · [Exact signs](checks/certificate.py)
 
 The proof uses a recurrence advancing by two columns. The adjacent determinant changes sign far from the zeros. Bounding the zeros first lets the recurrence certify positivity on just the required interval.
