@@ -4,6 +4,8 @@ For $k\ge3$ and $n\ge k$, define $E_{n,k}(t)$ by summing $t^{\mathrm{exc}(\pi)}$
 
 **Formal verification**　🟩 Full · Lean 4.36.0
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24817517](https://zenodo.org/badge/DOI/10.5281/zenodo.24817517.svg)](https://doi.org/10.5281/zenodo.24817517)
+
 [Lean theorem](../lean/publication/sources/OriginalLongCycleExcedance.lean) · [Build, axiom audit and independent replay](../lean/publication/verification.md) · [Separate statement](../lean/publication/sources/AuditLongCycleAll.lean)
 
 ## Proof and attribution
