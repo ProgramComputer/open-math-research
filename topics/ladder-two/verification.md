@@ -39,3 +39,11 @@ The first three calculations passed on December 4, 2026. The fourth reproduced t
 [Hosted audit 47346590705](https://github.com/ProgramComputer/open-math-research/actions/runs/47346590705) at [6e349075](https://github.com/ProgramComputer/open-math-research/commit/6e349075571b103bd30f63315243881e2ddef789) passed on December 4, 2026. Lean 4.36.0 was the latest stable release at the check. The only axioms of both `Ladder.original` and `Ladder.all_ladders` were `propext`, `Classical.choice` and `Quot.sound`. Lean’s default checker and independent Rust Nanoda (bundled revision `4c544ed4099c8227f07d5de77ad1e69fb0740a27`) accepted the same export of 18,629 declarations. The exported type matched the independently specified claim. The export SHA-256 was `ee811707bd2e0e4ad5257196ab79d74100c212577684e313cca7ff3561e603b2`. The identical shared endpoint source subsequently moved to [shared/lean](../../shared/lean/Endpoint.lean).
 
 The [blind mathematical review](blind-review.md) preceded the Lean build. A [separate agent-assisted review](formal-review.md) examined the formal definition and proof. No human peer review is claimed.
+
+## Published source archive
+
+[Zenodo version DOI 10.5281/zenodo.24834377](https://doi.org/10.5281/zenodo.24834377) · [Verified main commit a9a36679](https://github.com/ProgramComputer/open-math-research/commit/a9a36679574807ea44fcd9aed040ed1374ca43af) · [Publication audit](https://github.com/ProgramComputer/open-math-research/actions/runs/47347746774)
+
+The first publication attempt compiled the theorem but the older replay script on main did not accept a list of modules and theorems. Including the reviewed checker interface fixed the invocation. The publication audit then passed both kernels, the three-axiom check and the exact target comparison. The shared sign lemma is private on main. The 17 archived Lean files use the publication build’s version of that dependency. The export contained 18,629 declarations with SHA-256 `ee811707bd2e0e4ad5257196ab79d74100c212577684e313cca7ff3561e603b2`.
+
+The archive contains only Lean sources. To reconstruct the project, run the preparation command above at the verified commit and extract the archive into `.ladder/` with paths preserved. The resulting source files match those staged by the preparation script.
