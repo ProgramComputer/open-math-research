@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        index: [0, 16, 32, 48]
+        index: [1, 17, 33, 49, 65, 81, 97, 113]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -41,7 +41,8 @@ jobs:
             sudo mkswap "$swap"
             sudo swapon "$swap" || echo 'Additional swap unavailable'
           fi
-          bash "$SRC/replay-lane.sh" ${{ matrix.index }} 64
+          ulimit -v 44040192
+          timeout 330m bash "$SRC/replay-lane.sh" ${{ matrix.index }} 128
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: lane-${{ matrix.index }}

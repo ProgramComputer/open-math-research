@@ -27,11 +27,12 @@ fn main() {
     let checked = Mutex::new(Vec::new());
     thread::scope(|scope| {
         let mut workers = Vec::new();
-        for _ in 0..2 {
+        for _ in 0..1 {
             workers.push(thread::Builder::new().stack_size(1usize << 33).spawn_scoped(scope, || loop {
                 let idx = next.fetch_add(lanes, Relaxed);
                 if idx >= n { break; }
                 let (_, decl) = export.declars.get_index(idx).unwrap();
+                eprintln!("Checking {idx}");
                 export.check_declar(decl);
                 let mut done = checked.lock().unwrap();
                 done.push(idx);
