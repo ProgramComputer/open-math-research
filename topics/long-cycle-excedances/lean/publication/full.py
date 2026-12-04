@@ -88,7 +88,7 @@ def selections(d):
         add(f'physical{i}',[f'PhysicalLedgerCutoff{k}RootLists' for k in range(20+i,100,5)])
     for i in range(5):
         add(f'short{i}',[f'FiniteOccupationCutoff{k}' for k in range(9+i,84,5)])
-    add('shortProbe',['FiniteOccupationCutoff83','FiniteOccupationCutoff81'])
+    add('shortPilot',['FiniteOccupationCutoff83','FiniteOccupationCutoff82'])
     for i in range(15):
         add(f'shortLane{i}',[f'FiniteOccupationCutoff{k}' for k in range(9+i,84,15)])
     add('early',[n for n in d if re.fullmatch('FiniteOccupationDataK[0-9]+',n)]+['ExactInsertionTable','FinitePrefixPhaseWindows'])

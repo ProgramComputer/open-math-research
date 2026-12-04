@@ -38,7 +38,7 @@ def apply(wd):
     def phase(m):
         n=int(m[1])
         x=f'(window{n} i)'
-        return (f'    exact original_phase_window_of_prefix_signs (n:={n}) (k:={m[2]}) (i:=i)\n'
+        return (f'    exact phase_window_at_successor (n:={n}) (m:={n+1}) (k:={m[2]}) (i:=i)\n'
                 f'      (a:={x}.lower) (b:={x}.upper) (bits:={x}.bits) (by decide)\n'
                 f'      ((row {n}).take {x}.width) ((row {n+1}).take {x}.width) hord hp hq')
     for p in wd.glob('FiniteOccupationCutoff[0-9]*.lean'):
