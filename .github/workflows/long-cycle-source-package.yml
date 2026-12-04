@@ -31,3 +31,7 @@ jobs:
             all(.roots[]; .axioms == ["Classical.choice","Quot.sound","propext"])' summary.json
           bash -n verify-full.sh
           bash -n check-export.sh
+          bash -n replay-lane.sh
+          python3 -I verify-coverage.py coverage
+          python3 -m py_compile reproduce.py check-order.py
+          echo '9e7aaee3b6c36b987af64954246f59c38d1b6d02be88d52418b6df0b11f91153  opaque-theorems.patch' | sha256sum -c

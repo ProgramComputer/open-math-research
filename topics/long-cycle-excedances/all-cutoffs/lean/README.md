@@ -1,6 +1,6 @@
 # Exhaustive case split for the original adjacent rows
 
-**Formal verification**　🟩 Full · Lean 4.33.1 on the research pin. The [unconditional theorem](OriginalLongCycleExcedance.lean) checks every cutoff from three and every lower size at least that cutoff. Publication checks remain pending.
+**Formal verification**　🟩 Full · Lean 4.33.1 on the research pin. The [unconditional theorem](OriginalLongCycleExcedance.lean) checks every cutoff from three and every lower size at least that cutoff. [Stable Lean publication checks](../../lean/publication/verification.md)
 
 [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances) compares the unweighted permutation rows at lower size $n$ and successor size $n+1$ with the same minimum cycle length $k$. The [all-cutoff argument](../README.md) gives the separate credits for $3\le k\le7$.
 
@@ -24,7 +24,7 @@ src=topics/long-cycle-excedances/all-cutoffs/lean
 LEAN_NUM_THREADS=1 python3 -Bu "$src/assemble.py" "$src/inventory.json" "$RUNNER_TEMP/assembled"
 ```
 
-The final `#print axioms` listed only `propext`, `Classical.choice` and `Quot.sound`. The bundled `leanchecker --verbose OriginalLongCycleExcedance` returned zero. The [source archive](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331/artifacts/15754509067) contains 9,613 reachable Lean modules. Its inner gzip file has SHA-256 `d095ecbd42b2eca075c60f268d22feb948cfceb985d4dba4018669eca4b0f83f`. [Compiled proofs and transcript](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331/artifacts/15756645823). The stable-release port, independent kernel replay and exported statement comparison remain pending for publication.
+The final `#print axioms` listed only `propext`, `Classical.choice` and `Quot.sound`. The bundled `leanchecker --verbose OriginalLongCycleExcedance` returned zero. The [source archive](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331/artifacts/15754509067) contains 9,613 reachable Lean modules. Its inner gzip file has SHA-256 `d095ecbd42b2eca075c60f268d22feb948cfceb985d4dba4018669eca4b0f83f`. [Compiled proofs and transcript](https://github.com/ProgramComputer/open-math-research/actions/runs/47163587331/artifacts/15756645823). The later stable-release port, independent kernel replay and statement comparison passed. See the linked publication record above.
 
 On December 2, 2026 (Chicago), Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` with mathlib `0df444a360eaa60ab8c11dca51a86af692955474` compiled the following modules. The bundled `leanchecker --verbose` replayed each module successfully. Independent kernel replay of the original all-cutoff theorem remains pending.
 

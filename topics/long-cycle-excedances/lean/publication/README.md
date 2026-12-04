@@ -1,6 +1,6 @@
 # Stable Lean verification of long-cycle excedances
 
-The [all-cutoff verification record](verification.md) covers the literal permutation sums and the separately written statement. The Lean 4.36.0 build and export audit passed. Independent kernel replay remains pending. [Source package](sources/) · [Statement review](statement-review.md)
+The [all-cutoff verification record](verification.md) covers the literal permutation sums and the separately written statement. The Lean 4.36.0 build and export audit passed. Nanoda checked all 572,831 declarations, with theorem unfolding disabled for four arithmetic proofs. [Source package](sources/) · [Statement review](statement-review.md)
 
 ## First-split pilot
 

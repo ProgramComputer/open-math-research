@@ -16,13 +16,19 @@ The port changed mathlib API calls, tactic arguments and resource settings. An e
 
 The [export and axiom audit](https://github.com/ProgramComputer/open-math-research/actions/runs/47249356419/job/144760873608) passed. The export contains 572,831 declarations and 38,291,497 expressions. The audit followed the dependencies of all three roots and found no extra declaration groups. The source manifest SHA-256 is `e492e01ce4fb4c96e05efcac137138264bdf6cf0a67615969e0ebc41bcb78a0e`. The export SHA-256 is `55aee3352a8f8d61ac21ea9904a9485731b4bb7cd7fdec65a3be7a980ab774de`. [Export summary](summary.json) · [Definitions and axiom report](axioms.log) · [Tool hashes](toolchain.txt)
 
-Kernel replay pending. The initial replay workers lacked the Lake manifest. The parallel Nanoda retry exhausted a 16 MiB worker stack. The serial retry uses the unchanged release executable on the main thread with an enlarged stack. Both standalone checkers validate the export hash before reading it.
+**Independent replay passed.** All 572,831 declarations were checked exactly once in the accepted set of 39 successful jobs. Every worker parsed the same complete export and rejected skipped declarations. The [Rust driver](nanoda-lanes.rs) assigns declaration indices to [Nanoda 0.4.17](https://github.com/ammkrn/nanoda_lib/tree/4c544ed4099c8227f07d5de77ad1e69fb0740a27) at commit `4c544ed4099c8227f07d5de77ad1e69fb0740a27`, built with Cargo 1.100.1 and rustc 1.100.1 using the locked dependencies. Each job records an index only after the kernel returns from checking that declaration. The driver preserves the original environment, dependency order and declaration cutoffs. [Scheduler review](lanes-review.md)
+
+The unmodified library checked 572,827 declarations. For four closed rational computations in Bowen Zuo’s cutoff-five and cutoff-six proofs, the [opacity patch](opaque-theorems.patch) disables unfolding earlier theorem bodies. It changes neither the proof terms nor the theorem-body check. The type checker still validates the statement, infers the type of the proof and compares it with the statement. A diagnostic trace showed repeated expansion of the proof of `Nat.eq_or_lt_of_le`. All four original bodies passed [individually](https://github.com/ProgramComputer/open-math-research/actions/runs/47282534560) and [together](https://github.com/ProgramComputer/open-math-research/actions/runs/47282692144/job/144871870951). Only the combined job counts toward coverage. [Independent source review of the patch](opacity-review.md)
+
+The [worker inventory](coverage/workers.json) identifies the run, job, checkout, executable, artifact and hashes for each successful check. The [coverage verifier](verify-coverage.py) checks the archived receipts, kernel options, exact index lists and disjoint union. An [independent scan](check-order.py) of the export reconstructed the order digest `e06b6c49dafa4e77722485ec1726bbd4dad90688d6f126caa3ad4355ec618d08` and placed the two exponential and two rounding proofs at indices 60416, 60423, 61082 and 61089. Receipts document the run. A fresh proof check requires replaying the export.
+
+Earlier attempts with a missing manifest, a stack overflow or disconnected runners supply no coverage. Superseded workers were cancelled. The separate single-process trials of the bundled checkers are excluded from the independent result. The successful replay used the Rust library and the scheduling and opacity changes described above.
 
 ## Rebuilding from the published sources
 
 The package includes the six entry and comparison files as readable Lean source. Three tar archives contain the remaining Lean files. The modules manifest gives the SHA-256 digest of every source in the exact transitive import closure of `AuditLongCycleAll`. The build needs no research-branch checkout, expiring CI artifacts, external certificate downloads or precompiled repository objects.
 
-On Linux, install elan, Python 3.11 or later, Git, Bash, GNU time and coreutils. Allow space for the pinned toolchain, the mathlib cache, proof objects and the uncompressed export. A full sequential rebuild is expensive. Use a fresh directory and adjust the number of parallel compiler processes to the host's memory. From the repository root run
+On Linux, install elan, Python 3.11 or later, Git, Bash, GNU time, coreutils and Rust 1.100.1 with Cargo. Allow space for the pinned toolchain, the mathlib cache, proof objects and the uncompressed export. A full sequential rebuild is expensive. Use a fresh directory and adjust the number of parallel compiler processes to the host's memory. From the repository root run
 
 ```sh
 set -eu
@@ -36,8 +42,11 @@ python3 -B "$src/rebuild.py" prepare "$src/sources" "$work/build"
   lake exe cache get
   lake env python3 -B "$src/rebuild.py" build "$src/sources" "$work/build" --jobs 2
 )
-bash "$src/verify-full.sh" "$work/build" "$work/evidence"
+bash "$src/verify-full.sh" "$work/build" "$work/evidence" export-only
+python3 -I "$src/reproduce.py" "$work/evidence"
 ```
+
+To check just the archived receipts, run `python3 -I topics/long-cycle-excedances/lean/publication/verify-coverage.py topics/long-cycle-excedances/lean/publication/coverage` from the repository root. The full command above instead regenerates the export, verifies its digest and declaration order, and repeats each job serially in a fresh directory. Different thread counts do not affect the sorted indices.
 
 The build checks the Lean and mathlib revisions, verifies every source digest and compiles the modules in import order. The replay script prints both definitions, checks the axiom lists and exports the three theorem roots and their dependencies. The independently specified claim quantifies over the lower size, so its two sums use sizes $n$ and $n+1$. The equality proof is by reflexivity after unfolding. The proof at the separate type is also included in the export. [Statement comparison](statement-review.md)
 
