@@ -39,7 +39,7 @@ theorem smaller_sign {m d : ℕ} {P : ℝ[X]} {r : Fin m → ℝ} {s : Fin d →
     let f : Fin i.val → Fin m := fun a => ⟨a.val, by omega⟩
     have hi : Function.Injective f := by
       intro a b hab
-      exact Fin.ext (congrArg Fin.val hab)
+      exact Fin.ext (congrArg (fun y : Fin m => y.val) hab)
     have he : univ.filter (fun j : Fin m => j.val < i.val) = univ.image f := by
       ext j
       simp only [mem_filter, mem_univ, true_and, mem_image]
@@ -75,6 +75,7 @@ theorem endpoint_step {m d e : ℕ} {M L R F : ℝ[X]}
   intro i
   have hmem : -s i ∈ L.roots := by
     rw [hs.2.2.2]
+    change -s i ∈ Finset.univ.image (fun j => -s j)
     exact Finset.mem_image.mpr ⟨i, mem_univ _, rfl⟩
   have hzero : L.eval (-s i) = 0 := (mem_roots'.mp hmem).2
   have g := gap i
@@ -90,4 +91,44 @@ theorem endpoint_step {m d e : ℕ} {M L R F : ℝ[X]}
   exact pos_of_mul_pos_left (pos_of_mul_pos_left b (sq_nonneg _)) a.le
 
 #print axioms endpoint_step
+
+/-- Orientation together with complete root lists, including the constant case. -/
+def Link (a b : ℝ[X]) : Prop :=
+  ∃ (r : Fin a.natDegree → ℝ) (s : Fin b.natDegree → ℝ),
+    CompleteNegativeRoots a r ∧ CompleteNegativeRoots b s ∧ Oriented r s
+
+def StepDegree (a b : ℝ[X]) : Prop :=
+  b.natDegree = a.natDegree ∨ b.natDegree = a.natDegree + 1
+
+theorem lift_link {L R F M : ℝ[X]} (link : Link M L)
+    (d₁ : StepDegree M L) (d₂ : StepDegree L F)
+    (hm : 0 < M.leadingCoeff) (hz : 0 < F.eval 0) (hl : 0 < F.leadingCoeff)
+    (gap : ∀ x : ℝ, x < 0 → 0 < Gap L R F M x) : Link L F := by
+  obtain ⟨r,s,hr,hs,ho⟩ := link
+  obtain ⟨u,hu,huo⟩ := endpoint_step hr hs hm d₁ ho rfl d₂ hz hl
+    (fun i => gap _ (neg_neg_of_pos (hs.2.2.1 i)))
+  exact ⟨s,u,hs,hu,huo⟩
+
+/-- Row i, length n. No root hypotheses beyond length one. -/
+theorem interval_induction (W : ℕ → ℕ → ℝ[X])
+    (base : ∀ i, Link (W i 0) (W i 1) ∧ Link (W (i+1) 0) (W i 1))
+    (degree : ∀ i n, StepDegree (W i n) (W i (n+1)) ∧
+        StepDegree (W (i+1) n) (W i (n+1)))
+    (lead : ∀ i n, 0 < (W i n).leadingCoeff)
+    (zero : ∀ i n, 0 < (W i n).eval 0)
+    (gap : ∀ i n (x : ℝ), x < 0 →
+        0 < Gap (W i (n+1)) (W (i+1) (n+1)) (W i (n+2)) (W (i+1) n) x)
+    (n i : ℕ) : Link (W i n) (W i (n+1)) ∧ Link (W (i+1) n) (W i (n+1)) := by
+  induction n generalizing i with
+  | zero => exact base i
+  | succ n ih =>
+    constructor
+    · exact lift_link (ih i).2 (degree i n).2 (degree i (n+1)).1
+        (lead _ _) (zero _ _) (lead _ _) (gap i n)
+    · apply lift_link (R := W i (n+1)) (ih (i+1)).1 (degree (i+1) n).1
+        (degree i (n+1)).2 (lead _ _) (zero _ _) (lead _ _)
+      intro x hx
+      simpa only [Gap, mul_comm] using gap i n x hx
+
+#print axioms interval_induction
 end Semiorder
