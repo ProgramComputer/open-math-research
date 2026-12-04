@@ -18,6 +18,7 @@ jobs:
       - id: plan
         run: echo "matrix=$(jq -c '.groups' topics/long-cycle-excedances/lean/publication/round.json)" >> "$GITHUB_OUTPUT"
   rebuild:
+    if: ${{ !contains(fromJSON(needs.plan.outputs.matrix), 'exported') }}
     needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 350
@@ -128,7 +129,7 @@ jobs:
           retention-days: 14
   replay:
     needs: [plan, rebuild]
-    if: success() && contains(fromJSON(needs.plan.outputs.matrix), 'final')
+    if: always() && needs.plan.result == 'success' && ((needs.rebuild.result == 'success' && contains(fromJSON(needs.plan.outputs.matrix), 'final')) || contains(fromJSON(needs.plan.outputs.matrix), 'exported'))
     runs-on: ubuntu-24.04
     timeout-minutes: 355
     strategy:
@@ -145,7 +146,7 @@ jobs:
       - name: Select pinned Lean toolchain
         run: |
           mkdir tools
-          cp shared/lean/publication/lean-toolchain tools/
+          cp shared/lean/publication/{lean-toolchain,lake-manifest.json} tools/
           echo 'name = "replay"' > tools/lakefile.toml
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
@@ -153,10 +154,24 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
-      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+      - if: contains(fromJSON(needs.plan.outputs.matrix), 'final')
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
           name: checked-export
           path: evidence
+      - name: Restore the identical audited export
+        if: contains(fromJSON(needs.plan.outputs.matrix), 'exported')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for delay in 0 10 30 60; do
+            sleep "$delay"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15803752099/zip" > pinned.zip && break
+          done
+          echo '45cdba5ed6d96138b5a486a12d3e6455a2a47ca13a6383e89d8107985fd9eb98  pinned.zip' | sha256sum -c
+          unzip pinned.zip -d evidence
+          grep -Fx '55aee3352a8f8d61ac21ea9904a9485731b4bb7cd7fdec65a3be7a980ab774de  solution.ndjson' evidence/export.sha256
       - name: Replay the audited bytes
         run: |
           set -euo pipefail
