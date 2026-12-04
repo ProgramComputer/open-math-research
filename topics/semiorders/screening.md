@@ -1,0 +1,17 @@
+**Active question.** Does the descent polynomial of a naturally labelled semiorder have only real zeros, and does the stronger convex-combination assertion survive each single comparability deletion? The orchestrator is checking the recurrence at the last clique, including possible multiple-root obstructions from ordinal sums. No resolution claimed.
+
+## Original claim and scope
+
+[Per Alexandersson’s SymCat problem, “Unit interval orders”](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#semiorderEulerianZeros) · [dated source, lines 497–533](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/dcd4ee96401863a8b84236df2554f399226b5821/tex-source/realRootedOpenProblems.tex#L497-L533).
+
+Label equal-length intervals by increasing left endpoint. Write $i<_P j$ if interval $i$ ends strictly before interval $j$ begins. Let $W_P(t)$ be the sum of $t^{\mathrm{des}(w)}$ over all linear extensions, with descents of the integer labels. Must every $W_P$ be real-rooted? If $P'$ removes one comparability with a common left-endpoint order, must $(1-\lambda)W_P+\lambda W_{P'}$ be real-rooted for every $0\le\lambda\le1$? A disproof of the second question alone answers only that separate stronger problem. A proof of the second would imply the first for nontrivial orders once admissible edge transitions are justified.
+
+## Screening, 2026-12-04
+
+The source gives width two by matching polynomials and verifies the questions through sizes 12 and 10 respectively. The known counterexamples to the unrestricted Neggers–Stanley conjecture do not establish either claim for this subclass. Searched the web, arXiv-indexed pages, GitHub repositories and issues, Zenodo, aiXiv and indexed X results for combinations of “unit interval orders”, “semiorders”, “Neggers–Stanley”, “real-rooted”, “Eulerian”, “comparability”, “interlacing” and “Alexandersson”. No matching settlement found. GitHub CLI searches included “semiorder Neggers-Stanley” and “unit interval orders real-rooted”. X search returned a client shell, and indexing and repository descriptions are incomplete. This is a provisional eligibility assessment. Repeat searches before a claim.
+
+## Why this target
+
+A proof would give a structural real-rooted class for the naturally labelled Neggers–Stanley problem and extend the path matching theorem beyond width two. A counterexample would confine the scope of the clique expansion as a zero-preserving construction. The problem admits exact recursive checks on independent clique partitions and direct extension enumeration, whereas the existing eventual theorems for balanced arrays and ordered partitions still need effective uniform cutoffs. The 2012 Jacobi–Stirling conjecture was excluded after finding [Tang and Ding’s reported all-orders Lean proof](https://github.com/Tang1206cc/glz-conjecture-proof/blob/main/lean/GLZ/AllOrders.lean). The binomial Eulerian case has a [reported proof](https://github.com/aredddd/binomial-eulerian-interlacing). Neither is an original target here.
+
+First test whether deleting the last vertex preserves a common interlacer for the clique recurrence, and whether gluing two equal components by one new incomparability forces a nonreal split at a double zero. Reassess after the gluing test and a check of the refined recurrence. Continue if these produce a structural induction or isolate a genuine obstruction. Larger root tables alone are insufficient.
