@@ -1,0 +1,31 @@
+name: Two-edge ladder theorem
+on:
+  push:
+    branches: [review/ladder-two]
+    paths: ['topics/ladder-two/lean/**', '.github/workflows/ladder.yml']
+  pull_request:
+    branches: [research, main]
+    paths: ['topics/ladder-two/lean/**', '.github/workflows/ladder.yml']
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/ladder-two/lean/prepare.sh
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - working-directory: .ladder
+        run: |
+          set -eo pipefail
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean OpenMathResearch/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake build $(for f in *.lean; do basename "$f" .lean; done)
