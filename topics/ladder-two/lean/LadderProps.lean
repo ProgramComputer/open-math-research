@@ -58,8 +58,8 @@ private theorem row_estimates {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
       have htop : (W (k+6)).coeff (k+6) =
           2*(W (k+5)).coeff (k+5) - (W (k+3)).coeff (k+3) := by
         rw [hcoeff _ le_rfl]
-        have c1 := coeff_mul_of_natDegree_le p1 d5
-        have c3 := coeff_mul_of_natDegree_le p3 d3
+        have c1 := coeff_mul_add_eq_of_natDegree_le p1 d5
+        have c3 := coeff_mul_add_eq_of_natDegree_le p3 d3
         rw [show 1+(k+5) = k+6 by omega] at c1
         rw [show 3+(k+3) = k+6 by omega] at c3
         have cp3 : (X*(1+7*X-X^2) : ℝ[X]).coeff 3 = -1 := by

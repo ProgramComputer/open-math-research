@@ -75,11 +75,10 @@ set_option maxHeartbeats 1000000 in
 theorem validPlacedEdges_iff (es : List WindowEdge) :
     validPlacedEdges es ↔ ∃ p : Piece, p.edges = es := by
   constructor
-  · suffices es ∈ allPieces.map Piece.edges by
-      intro _
+  · intro hv
+    suffices es ∈ allPieces.map Piece.edges by
       obtain ⟨p, _, hp⟩ := List.mem_map.mp this
       exact ⟨p, hp⟩
-    intro hv
     rcases es with _ | ⟨e, _ | ⟨f, _ | ⟨g, es⟩⟩⟩
     · exact False.elim hv
     · cases e <;> first | decide | (exfalso; revert hv; decide)
@@ -137,6 +136,12 @@ theorem mem_packings_iff (n : ℕ) (f : Frontier) (p : Packing) :
   | succ n ih =>
       cases p <;> simp [packings, LegalPacking, List.mem_flatMap, List.mem_filter, mem_choices_iff, ih,
         and_assoc]
+
+
+theorem pieceCount_eq_flatten_length (p : Packing) : pieceCount p = p.flatten.length := by
+  induction p with
+  | nil => rfl
+  | cons b bs ih => simp [pieceCount, List.flatten_cons, ih]
 
 
 end LadderTwo

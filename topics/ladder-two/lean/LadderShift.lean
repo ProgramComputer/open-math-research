@@ -61,6 +61,7 @@ def Rec (x : ℝ) (f : ℕ → ℝ) : Prop := ∀ n : ℕ, f (n+6) =
 theorem rec_eval {W : ℕ → ℝ[X]} (h : Rows W) (x : ℝ) :
     Rec x (fun n => (W n).eval (-x)) := by
   intro n
+  dsimp only
   rw [h.recur]
   simp only [eval_add, eval_sub, eval_mul, eval_X, eval_pow, eval_one, eval_ofNat]
   ring

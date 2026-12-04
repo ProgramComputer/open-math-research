@@ -29,3 +29,20 @@ jobs:
           lake exe cache get "${imports[@]}"
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
           lake build $(for f in *.lean; do basename "$f" .lean; done)
+      - name: Replay the closed export and compare the source statement
+        run: |
+          bash shared/lean/publication/replay-kernel.sh .ladder "$RUNNER_TEMP/audit" ladder \
+            LadderSolution -- Ladder.original Ladder.all_ladders LadderTwo.validPlacedEdges_iff \
+            LadderTwo.Piece.edges_injective LadderTwo.Piece.edges_footprint LadderTwo.packings_nodup
+          python3 -I topics/ladder-two/lean/compare.py "$RUNNER_TEMP/audit/ladder/solution.ndjson" | tee "$RUNNER_TEMP/audit/ladder/statement.txt"
+          grep -q '^PASS:' "$RUNNER_TEMP/audit/ladder/statement.txt"
+      - name: Save kernel and statement reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-verification
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/audit/ladder/*.txt
+            ${{ runner.temp }}/audit/ladder/*.log
+            ${{ runner.temp }}/audit/ladder/summary.json
