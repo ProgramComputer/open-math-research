@@ -184,7 +184,7 @@ private theorem packingSeries_eq_transfer (n : ℕ) (f : Frontier) (i : Fin 6)
           List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
           List.length_cons, List.length_nil, ite_true, ite_false,
           Bool.false_eq_true, advance, transferPolynomial, transferStep,
-          Matrix.cons_val_zero, Matrix.cons_val_succ] <;>
+          Matrix.cons_val] <;>
         simp only [he, ht, hb, htt, hbb, hd, hdt, hdb, hdd] <;> ring
 
 theorem packingPolynomial_eq_transfer (n : ℕ) :
