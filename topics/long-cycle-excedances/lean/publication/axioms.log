@@ -1,0 +1,43 @@
+def RepositoryQuotientAudit.OriginalLongCycleExcedanceConjecture : Prop :=
+∀ (k n : ℕ), 3 ≤ k → k ≤ n → LiteralCycleLengthStatement.consecutive n k
+def LiteralCycleLengthStatement.row : ℕ → ℕ → Polynomial ℝ :=
+fun n k => ∑ σ with ∀ (x : Fin n), k ≤ Function.minimalPeriod (⇑σ) x, Polynomial.X ^ {x | ↑x < ↑(σ x)}.card
+def LiteralCycleLengthStatement.consecutive : ℕ → ℕ → Prop :=
+fun n k =>
+  ∃ old next a b,
+    a ≠ 0 ∧
+      b ≠ 0 ∧
+        LiteralCycleLengthStatement.row n k =
+            Polynomial.X * (Polynomial.C a * ∏ i, (Polynomial.X - Polynomial.C (old i))) ∧
+          LiteralCycleLengthStatement.row (n + 1) k =
+              Polynomial.X * (Polynomial.C b * ∏ i, (Polynomial.X - Polynomial.C (next i))) ∧
+            StrictMono old ∧
+              StrictMono next ∧
+                (∀ (i : Fin (n - 2)), old i < 0) ∧
+                  (∀ (i : Fin (n - 2 + 1)), next i < 0) ∧
+                    ∀ (i : Fin (n - 2)), next i.castSucc < old i ∧ old i < next i.succ
+def AuditLongCycleAll.polynomial : ℕ → ℕ → Polynomial ℝ :=
+fun k m => ∑ f with ∀ (i : Fin m), k ≤ Function.minimalPeriod (⇑f) i, Polynomial.X ^ {i | ↑i < ↑(f i)}.card
+def AuditLongCycleAll.claim : Prop :=
+∀ (k n : ℕ),
+  3 ≤ k →
+    k ≤ n →
+      ∃ x y u v,
+        u ≠ 0 ∧
+          v ≠ 0 ∧
+            AuditLongCycleAll.polynomial k n =
+                Polynomial.X * (Polynomial.C u * ∏ i, (Polynomial.X - Polynomial.C (x i))) ∧
+              AuditLongCycleAll.polynomial k (n + 1) =
+                  Polynomial.X * (Polynomial.C v * ∏ i, (Polynomial.X - Polynomial.C (y i))) ∧
+                StrictMono x ∧
+                  StrictMono y ∧
+                    (∀ (i : Fin (n - 2)), x i < 0) ∧
+                      (∀ (j : Fin (n - 2 + 1)), y j < 0) ∧ ∀ (i : Fin (n - 2)), y i.castSucc < x i ∧ x i < y i.succ
+@[defeq] theorem AuditLongCycleAll.comparison : RepositoryQuotientAudit.OriginalLongCycleExcedanceConjecture =
+  AuditLongCycleAll.claim :=
+rfl
+'RepositoryQuotientAudit.original_long_cycle_excedance_conjecture' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AuditLongCycleAll.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AuditLongCycleAll.original' depends on axioms: [propext, Classical.choice, Quot.sound]

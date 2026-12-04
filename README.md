@@ -4,6 +4,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 | Result | Outcome | Formal verification |
 |---|---|---|
+| [Consecutive interlacing for permutations with every minimum cycle length](topics/long-cycle-excedances/all-cutoffs/README.md) | Proof for every $n\ge k\ge3$ combining ProgramComputer’s and Bowen Zuo’s theorems | 🟩 Full · Lean 4 |
 | [A prism-slice split can destroy interlacing](topics/prism-splitting/README.md) | Disproof by an infinite family | 🟩 Full · Lean 4<br>🟩 Full · Rocq |
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | ⬜ None |
@@ -22,7 +23,6 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Fixed balanced-array minors and positivity through 18 cells](topics/balanced-arrays/fixed-shapes/README.md) | Exact decision for each skew shape and universal binomial-basis positivity through 18 cells at unit weights | ⬜ None |
 | [Simple negative zeros for balanced arrays in growing dimensions](topics/balanced-arrays/dense-regime/README.md) | All roots for $d\ge Cn/\log n$ at large $n$ and in a rank-dependent range, plus all 508,000 simple negative roots in one million-row instance | ⬜ None |
 | [Root distributions of balanced binary arrays](topics/balanced-arrays/root-distributions/README.md) | Finite disk counts and five limiting laws, including the uniform law for growing sparse caps | ⬜ None |
-| [Excedance zeros for permutations with long cycles](topics/long-cycle-excedances/README.md) | Strict interlacing at every threshold for old sizes $n\le250$ or $n\ge10{,}000$, at all sizes for $k=3$, and through old size $4k-1$ | ⬜ None |
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Strict interlacing for every row count and dimension at $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Zeros of ordered partitions counted by large blocks](topics/ordered-large-blocks/README.md) | Eventual strict interlacing at each fixed threshold and at all fixed outer ranks uniformly in the threshold, with all sizes at thresholds two through four | 🟨 Partial · Lean 4 (earlier components) |
 | [Eventual real-rootedness of the Eulerian matrix square](topics/eulerian-matrix-square/README.md) | Partial theorem covering every sufficiently large row | 🟨 Partial · Lean 4 |
@@ -44,7 +44,6 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 - Earlier balanced-array bounds: [five-thirds row bound and polynomial cap or corank range](topics/balanced-arrays/fifth-thirds/README.md), [all fixed quadratic aspects](topics/balanced-arrays/critical-aspect/README.md), [absolute quadratic cutoff](topics/balanced-arrays/quadratic/README.md), [quartic-log cutoff](topics/balanced-arrays/very-tall/README.md), and [dimension-uniform fixed-cap threshold](topics/balanced-arrays/fixed-cap/README.md).
 - For [balanced arrays](topics/balanced-arrays/README.md), the corank-one theorem covers every dimension. Other caps are settled [through 36 rows](topics/balanced-arrays/finite-36/README.md) and [through degree fourteen](topics/balanced-arrays/low-degree.md).
 - Every sufficiently large [Eulerian-square row](topics/eulerian-matrix-square/README.md) has only simple real roots. At every row from $n=3$, the two extreme roots at each end strictly alternate with the next row. The all-root cutoff is unknown.
-- The published long-cycle excedance results cover every size at $k=3$ and all thresholds through old size 250 or from 10,000 onward. Bowen Zuo’s independently rebuilt Lean proofs cover every size at $k=4,5,6$. [Repository result](topics/long-cycle-excedances/README.md) · [External proof audits](topics/long-cycle-excedances/external-verification/README.md)
 - Bowen Zuo’s full ordinary-descent theorem passed the [independent Lean rebuild](topics/long-cycle-descents/external-verification/README.md). The repository’s earlier partial theorem also covers arbitrary allowed cycle-type mixtures in its large-cutoff range. [Long-cycle descents](topics/long-cycle-descents/README.md)
 
 ## Citation

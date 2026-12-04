@@ -1,6 +1,10 @@
 # Excedance zeros for permutations with long cycles
 
-For every $3\le k\le n$ with $n\le250$ or $n\ge10{,}000$, the nonzero roots of the minimum-cycle-length excedance polynomial are simple, negative and strictly interlace those of the next row at the same $k$. The three-cycle and threshold-three proofs also give all sizes $n<4k$ and all sizes at $k=3$. [Large-size manuscript](paper.pdf) · [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjLongCycleExcedances)
+The [all-cutoff theorem](all-cutoffs/README.md) proves Alexandersson’s conjecture for every admissible pair of consecutive sizes. The nonzero roots are simple, negative and strictly interlace. The original rows share a simple zero at the origin. 🟩 Full · Lean 4.36.0. [Proof](paper.pdf) · [Verification](lean/publication/verification.md)
+
+## Earlier component results
+
+The following records describe the individual arguments and their verification at the time.
 
 Bowen Zuo’s independently rebuilt Lean theorems cover every old size at each cutoff $k=4,5,6$. The comparison theorems use the original unweighted permutation rows, including their single common zero and the strict order of all remaining roots. The first pairs are $(4,5)$, $(5,6)$ and $(6,7)$. [Frozen releases, theorem statements, dependency pins and independent receipts](external-verification/README.md)
 
