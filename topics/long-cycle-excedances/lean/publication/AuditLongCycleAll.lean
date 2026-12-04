@@ -9,7 +9,7 @@ open Polynomial Finset Function
 def polynomial (k m : ℕ) : ℝ[X] := by
   classical
   exact ∑ f ∈ (univ : Finset (Equiv.Perm (Fin m))).filter
-    (fun f => ∀ i, k ≤ minimalPeriod (f : Fin m → Fin m) i),
+    (fun f : Equiv.Perm (Fin m) => ∀ i, k ≤ minimalPeriod (f : Fin m → Fin m) i),
     X ^ ((univ : Finset (Fin m)).filter fun i => i.val < (f i).val).card
 
 def claim : Prop :=
