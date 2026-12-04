@@ -163,6 +163,15 @@ private theorem packingSeries_eq_transfer (n : ℕ) (f : Frontier) (i : Fin 6)
       cases a <;> cases b <;> simp [frontierIndex] at h <;> subst i <;>
         simp [packingSeries, packings, emptyFrontier, transferPolynomial, pieceCount]
   | succ n ih =>
+      have he := ih (.empty, .empty) 0 rfl
+      have ht := ih (.top, .empty) 1 rfl
+      have hb := ih (.bottom, .empty) 1 rfl
+      have htt := ih (.top, .top) 2 rfl
+      have hbb := ih (.bottom, .bottom) 2 rfl
+      have hd := ih (.both, .empty) 3 rfl
+      have hdt := ih (.both, .top) 4 rfl
+      have hdb := ih (.both, .bottom) 4 rfl
+      have hdd := ih (.both, .both) 5 rfl
       rw [packingSeries_succ]
       rcases f with ⟨a, b⟩
       cases a <;> cases b <;> simp [frontierIndex] at h <;> subst i <;>
@@ -172,7 +181,7 @@ private theorem packingSeries_eq_transfer (n : ℕ) (f : Frontier) (i : Fin 6)
           List.length_cons, List.length_nil, ite_true, ite_false, Bool.true_eq,
           Bool.false_eq_true, advance, transferPolynomial, transferStep,
           Matrix.cons_val_zero, Matrix.cons_val_succ] <;>
-        simp only [ih _ _ rfl] <;> ring
+        simp only [he, ht, hb, htt, hbb, hd, hdt, hdb, hdd] <;> ring
 
 theorem packingPolynomial_eq_transfer (n : ℕ) :
     packingPolynomial n = transferPolynomial n 0 :=
