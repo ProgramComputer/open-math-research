@@ -48,7 +48,7 @@ private theorem row_estimates {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
       have hcoeff (j : ℕ) (hj : k+6 ≤ j) :
           (W (k+6)).coeff j =
             ((1+2*X)*W (k+5)).coeff j + (X*(1+7*X-X^2)*W (k+3)).coeff j := by
-        rw [h.rec]
+        rw [h.recur]
         simp only [Polynomial.coeff_add, Polynomial.coeff_sub]
         rw [coeff_eq_zero_of_natDegree_lt (b2.trans_lt (by omega : 1+(k+4) < j)),
           coeff_eq_zero_of_natDegree_lt (b4.trans_lt (by omega : 3+(k+2) < j)),
@@ -80,7 +80,7 @@ private theorem row_estimates {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
           coeff_eq_zero_of_natDegree_lt (b3.trans_lt (by omega)), add_zero]
       · rw [htop]
         linarith
-      · rw [h.rec]
+      · rw [h.recur]
         simpa [Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul,
           Polynomial.eval_pow, Polynomial.eval_natCast] using (ih (k+5) (by omega)).2.2.1
       · rw [show k+6-1 = k+5 by omega, htop]

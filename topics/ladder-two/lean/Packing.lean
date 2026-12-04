@@ -130,8 +130,12 @@ theorem packingSeries_succ (n : ℕ) (f : Frontier) :
   congr 1
   apply List.map_congr_left
   intro b _
-  simp only [List.map_map, Function.comp_apply, pieceCount, pow_add]
-  exact sum_map_const_mul _ _ _
+  rw [List.map_map, ← sum_map_const_mul]
+  congr 1
+  apply List.map_congr_left
+  intro p _
+  change X ^ (b.length + pieceCount p) = X ^ b.length * X ^ pieceCount p
+  exact pow_add _ _ _
 
 def frontierIndex : Frontier → Option (Fin 6)
   | (.empty, .empty) => some 0
@@ -177,8 +181,8 @@ private theorem packingSeries_eq_transfer (n : ℕ) (f : Frontier) (i : Fin 6)
       cases a <;> cases b <;> simp [frontierIndex] at h <;> subst i <;>
         simp only [choices, List.filter_cons, List.filter_nil, clears, batchFootprint,
           Piece.footprint, Footprint.union, Mask.union, Mask.separated,
-          Bool.and, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
-          List.length_cons, List.length_nil, ite_true, ite_false, Bool.true_eq,
+          List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+          List.length_cons, List.length_nil, ite_true, ite_false,
           Bool.false_eq_true, advance, transferPolynomial, transferStep,
           Matrix.cons_val_zero, Matrix.cons_val_succ] <;>
         simp only [he, ht, hb, htt, hbb, hd, hdt, hdb, hdd] <;> ring

@@ -25,7 +25,7 @@ private theorem signedEval_rec {W : ℕ → ℝ[X]} (h : Rows W) (n : ℕ) :
       1069900 * signedEval W (n+3) - 990000 * signedEval W (n+2) -
       101000000 * signedEval W (n+1) - 100000000 * signedEval W n := by
   unfold signedEval
-  rw [h.rec n]
+  rw [h.recur n]
   simp only [eval_add, eval_sub, eval_mul, eval_pow, eval_X, eval_one, eval_natCast, pow_add]
   norm_num <;> ring
 

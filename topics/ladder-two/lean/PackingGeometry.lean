@@ -37,6 +37,10 @@ def validPlacedEdges : List WindowEdge → Prop
       (e.footprint.union f.footprint).1 ≠ .empty
   | _ => False
 
+instance (es : List WindowEdge) : Decidable (validPlacedEdges es) := by
+  rcases es with _ | ⟨e, _ | ⟨f, _ | ⟨g, es⟩⟩⟩ <;> unfold validPlacedEdges <;>
+    infer_instance
+
 def Piece.edges : Piece → List WindowEdge
   | .vertical => [.vertical0]
   | .topEdge => [.top01]
@@ -66,27 +70,56 @@ private def allPieces : List Piece :=
   [.vertical, .topEdge, .bottomEdge, .topPath, .bottomPath, .doubleFirstTop,
    .doubleFirstBottom, .doubleLastTop, .doubleLastBottom]
 
-private theorem mem_allPieces (p : Piece) : p ∈ allPieces := by
-  cases p <;> decide
-
-instance (es : List WindowEdge) : Decidable (validPlacedEdges es) := by
-  rcases es with _ | ⟨e, _ | ⟨f, _ | ⟨g, es⟩⟩⟩ <;> unfold validPlacedEdges <;>
-    infer_instance
-
 set_option maxHeartbeats 1000000 in
 theorem validPlacedEdges_iff (es : List WindowEdge) :
     validPlacedEdges es ↔ ∃ p : Piece, p.edges = es := by
   constructor
   · suffices es ∈ allPieces.map Piece.edges by
       intro _
-      simpa only [List.mem_map] using this
+      obtain ⟨p, _, hp⟩ := List.mem_map.mp this
+      exact ⟨p, hp⟩
     intro hv
     rcases es with _ | ⟨e, _ | ⟨f, _ | ⟨g, es⟩⟩⟩
     · exact False.elim hv
-    · cases e <;> first | contradiction | decide
-    · cases e <;> cases f <;> first | contradiction | decide
+    · cases e <;> first | decide | (exfalso; revert hv; decide)
+    · cases e <;> cases f <;> first | decide | (exfalso; revert hv; decide)
     · exact False.elim hv
   · rintro ⟨p, rfl⟩
     exact Piece.edges_valid p
+
+/-- Each batch column occurs once in the enumerator. Starting columns order the batches,
+and within a two-piece batch the row order is fixed. -/
+theorem packings_nodup (n : ℕ) (f : Frontier) : (packings n f).Nodup := by
+  induction n generalizing f with
+  | zero =>
+      simp only [packings]
+      split <;> simp
+  | succ n ih =>
+      rw [packings, List.nodup_flatMap]
+      refine ⟨?_, ?_⟩
+      · intro b _
+        exact (ih _).map (fun _ _ h => (List.cons.inj h).2)
+      · exact (choices_nodup.filter _).imp fun {_ _} h _ hl hr => by
+          rcases List.mem_map.mp hl with ⟨_, _, rfl⟩
+          rcases List.mem_map.mp hr with ⟨_, _, eq⟩
+          exact h (List.cons.inj eq).1.symm
+
+/-- Legality in the left-to-right placement description. The frontier stores sites
+of the current and next columns occupied by pieces with earlier starting columns. -/
+def LegalPacking : ℕ → Frontier → Packing → Prop
+  | 0, f, [] => f = emptyFrontier
+  | n + 1, f, b :: bs =>
+      batchWellFormed b = true ∧ clears f b = true ∧ LegalPacking n (advance f b) bs
+  | _, _, _ => False
+
+theorem mem_packings_iff (n : ℕ) (f : Frontier) (p : Packing) :
+    p ∈ packings n f ↔ LegalPacking n f p := by
+  induction n generalizing f p with
+  | zero =>
+      cases p <;> by_cases h : f = emptyFrontier <;> simp [packings, LegalPacking, h]
+  | succ n ih =>
+      cases p <;> simp [packings, LegalPacking, List.mem_flatMap, List.mem_filter, mem_choices_iff, ih,
+        and_assoc]
+
 
 end LadderTwo

@@ -32,9 +32,12 @@ private theorem bounded_step {m : ℕ} {P : ℝ[X]} {s : Fin m → ℝ} {b : ℝ
     · exact hpos _
     · exact hb
   have horder (i : Fin ((m+1) - 1)) :
-      u ⟨i, by omega⟩ ≤ l ⟨i.val + 1, by omega⟩ := by
+      u ⟨i.val, by omega⟩ ≤ l ⟨i.val + 1, by omega⟩ := by
     have hi : i.val < m := by omega
-    simp [u, l, hi]
+    have hp : 0 < i.val + 1 := Nat.zero_lt_succ _
+    unfold u l
+    rw [dif_pos hi, dif_pos hp]
+    exact le_of_eq (congrArg s (Fin.ext (by simp)))
   have hleft (i : Fin (m+1)) : 0 < (-1 : ℝ)^i.val * P.eval (-l i) := by
     dsimp [l]
     split
@@ -62,7 +65,7 @@ private theorem bounded_step {m : ℕ} {P : ℝ[X]} {s : Fin m → ℝ} {b : ℝ
     have hp : 0 < ((-1 : ℝ)^i.val)^2 := by
       rw [pow_two]
       exact mul_self_pos.mpr (pow_ne_zero _ (by norm_num))
-    exact (mul_neg_iff_of_pos_left hp).mp (neg_pos.mp h)
+    exact ((mul_neg_iff.mp (neg_pos.mp h)).resolve_right (fun hh => hp.not_gt hh.1)).2
   obtain ⟨r, hr, hbox⟩ :=
     roots_of_disjoint_intervals l u hdegree hne hnonneg hwidth horder hopposite
   refine ⟨r, hr, ⟨?_, ?_⟩, ?_⟩
@@ -71,7 +74,12 @@ private theorem bounded_step {m : ℕ} {P : ℝ[X]} {s : Fin m → ℝ} {b : ℝ
     simpa [u, hj, hij] using (hbox j).2
   · intro i j hij
     have hj : 0 < j.val := by omega
-    simpa [l, hj, hij] using (hbox j).1
+    have hl : l j = s i := by
+      unfold l
+      rw [dif_pos hj]
+      exact congrArg s (Fin.ext (by omega))
+    rw [← hl]
+    exact (hbox j).1
   · intro i
     have hi : u i ≤ b := by
       dsimp [u]
