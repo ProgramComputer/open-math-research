@@ -1,0 +1,22 @@
+--- LiteralLinearTable.lean
++++ LiteralLinearTable.lean
+@@ -5 +5 @@
+-set_option maxHeartbeats 800000
++set_option maxHeartbeats 3000000
+@@ -164,0 +165,4 @@
++private theorem rounding_algebra (m x y g a : ℝ) (hg : g ≠ 0) (ha : a ≠ 0) :
++    m * (x / g + (2 * y / g) / 2) / a * g = m * (x + y) / a := by
++  field_simp [hg, ha] <;> ring
++
+@@ -174,2 +178 @@
+-  push_cast at hu
+-  rw [cast_mass] at hu
++  rw [Rat.cast_div, Rat.cast_mul, Rat.cast_natCast, Nat.cast_add, cast_mass] at hu
+@@ -181,5 +184,2 @@
+-  convert hu using 1
+-  · field_simp [hG.ne',hA] <;> ring
+-  · congr 1
+-    push_cast
+-    ring
++  rw [rounding_algebra _ _ _ _ _ hG.ne' hA]
++  exact hu

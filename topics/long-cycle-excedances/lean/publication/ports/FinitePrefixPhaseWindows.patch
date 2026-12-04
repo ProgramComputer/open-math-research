@@ -1,0 +1,16 @@
+--- FinitePrefixPhaseWindows.lean
++++ FinitePrefixPhaseWindows.lean
+@@ -58,0 +59,13 @@
++theorem phase_window_at_successor {n m k a b bits i : ℕ} (hm : m = n+1) (hk : 2 ≤ k)
++    (p q : List ℕ) (hord : a < b)
++    (hp : ∀ j < p.length, (coefficient p j:ℝ) = (canonicalReducedRow n k).coeff j)
++    (hq : ∀ j < q.length, (coefficient q j:ℝ) = (canonicalReducedRow m k).coeff j)
++    (hL : intervalOK n p a a bits (odd i) = true)
++    (hR : intervalOK n p b b bits (!odd i) = true)
++    (hsL : intervalOK m q a a bits (odd (i+1)) = true)
++    (hsR : intervalOK m q b b bits (odd (i+1)) = true) :
++    intermediateWindow (enumerator n k).divX (enumerator (n+1) k).divX (i+1)
++      (dyadicModulus a bits) (dyadicModulus b bits) := by
++  subst m
++  exact original_phase_window_of_prefix_signs hk p q hord hp hq hL hR hsL hsR
++

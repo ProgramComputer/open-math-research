@@ -1,0 +1,5 @@
+--- FourierCircleContrast.lean
++++ FourierCircleContrast.lean
+@@ -14 +14 @@
+-  congr 1
++  apply congrArg (fun w : ℂ => w / (2 * (π : ℂ)))

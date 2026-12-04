@@ -1,0 +1,7 @@
+--- PositiveCeilHorner.lean
++++ PositiveCeilHorner.lean
+@@ -1,3 +1,4 @@
++import Mathlib.Data.Rat.Cast.Lemmas
+ import RoundedHorner
+ import Mathlib.Data.Rat.BigOperators
+ import Mathlib.Data.Real.Basic

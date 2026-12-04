@@ -1,0 +1,11 @@
+--- PackedRowCore.lean
++++ PackedRowCore.lean
+@@ -125,7 +125,7 @@
+       readCount (table n) i = lowerRows 48 13 (by decide) a n i := by
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+       intro hn i hi
+       by_cases hshorter : n < 13
+       · rw [hshort n hshorter, lowerRows_short (by decide) hshorter]

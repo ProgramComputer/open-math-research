@@ -1,0 +1,11 @@
+--- CutoffCycleSeriesRecurrence.lean
++++ CutoffCycleSeriesRecurrence.lean
+@@ -116,7 +116,7 @@
+     (hd : CycleProbability.Spec k d) (hk : 0 < k) (n : ℕ) :
+     PowerSeries.coeff (R := ℂ) n (cutoffCycleSeries k) = (d n:ℂ) := by
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     by_cases hz : n = 0
+     · subst n
+       rw [hd.zero,cutoffCycleSeries,coeff_cutoffExp hk (vanishesBelow_cutoffLog k)]

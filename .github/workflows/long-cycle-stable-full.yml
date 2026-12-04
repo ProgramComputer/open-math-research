@@ -1,0 +1,199 @@
+name: All-cutoff stable source rebuild
+on:
+  push:
+    branches: [review/long-cycle-stable-full]
+    paths: ['topics/long-cycle-excedances/lean/publication/round.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      checkers: ${{ steps.plan.outputs.checkers }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: plan
+        run: |
+          file=topics/long-cycle-excedances/lean/publication/round.json
+          echo "matrix=$(jq -c '.groups' "$file")" >> "$GITHUB_OUTPUT"
+          echo "checkers=$(jq -c '.checkers // ["nanoda","leanchecker"]' "$file")" >> "$GITHUB_OUTPUT"
+  rebuild:
+    if: ${{ !contains(fromJSON(needs.plan.outputs.matrix), 'exported') }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      LEAN_NUM_THREADS: 1
+      GROUP: ${{ matrix.group }}
+      SRC: topics/long-cycle-excedances/lean/publication
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Authenticate and stage the complete research proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for wait in 0 5 20 60; do
+            sleep "$wait"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15754509067/zip" > raw.zip && break
+          done
+          echo 'f8a9a2307578ac79455290b644839e46412503bdf86c7046469de7fd7eada9e0  raw.zip' | sha256sum -c
+          unzip raw.zip
+          python3 -B "$SRC/full.py" stage all-cutoff-sources.tar.gz stable
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: stable
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Fetch pinned mathlib
+        working-directory: stable
+        run: |
+          lake exe cache get
+          df -h .
+      - name: Reserve replay space on the ephemeral hosted runner
+        if: matrix.group == 'final' || matrix.group == 'residual'
+        run: |
+          set -euo pipefail
+          free -h
+          df -h .
+          if (( $(df --output=avail -k . | tail -1) > 55000000 )); then
+            swap="$RUNNER_TEMP/lean.swap"
+            if sudo fallocate -l 24G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap"; then
+              free -h
+            else
+              sudo rm -f "$swap"
+              echo "Additional swap unavailable on this worker"
+            fi
+          fi
+      - name: Restore compatible stable proofs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -Bu "$SRC/recover.py" "$RUNNER_TEMP/previous"
+      - name: Rebuild and retain successful modules
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          cd stable
+          lake env python3 -Bu "../$SRC/full.py" build "$GROUP" "$RUNNER_TEMP/out" 2 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stable-${{ matrix.group }}
+          path: |
+            ${{ runner.temp }}/out/*.tar
+            ${{ runner.temp }}/build.log
+          retention-days: 30
+      - name: Measure the physical residual export before the full replay
+        if: success() && matrix.group == 'residual'
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          cd stable
+          export LEAN_PATH="$PWD/.lake/build/lib/lean"
+          /usr/bin/time -v lake env leanexport OriginalPhysicalResidual -- RepositoryQuotientAudit.original_physical_residual > "$RUNNER_TEMP/residual.ndjson"
+          wc -cl "$RUNNER_TEMP/residual.ndjson"
+          sha256sum "$RUNNER_TEMP/residual.ndjson"
+      - name: Check the statement and export all three roots
+        if: success() && matrix.group == 'final'
+        run: |
+          set -euo pipefail
+          rm -rf "$RUNNER_TEMP/previous"
+          bash "$SRC/verify-full.sh" stable "$RUNNER_TEMP/evidence" export-only 2>&1 | tee "$RUNNER_TEMP/replay.log"
+      - if: always() && matrix.group == 'final'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: all-cutoff-replay
+          path: |
+            ${{ runner.temp }}/replay.log
+            ${{ runner.temp }}/evidence/
+            !${{ runner.temp }}/evidence/solution.ndjson
+          retention-days: 60
+
+      - if: success() && matrix.group == 'final'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: checked-export
+          path: |
+            ${{ runner.temp }}/evidence/solution.ndjson
+            ${{ runner.temp }}/evidence/export.sha256
+            ${{ runner.temp }}/evidence/summary.json
+          if-no-files-found: error
+          retention-days: 14
+  replay:
+    needs: [plan, rebuild]
+    if: always() && needs.plan.result == 'success' && ((needs.rebuild.result == 'success' && contains(fromJSON(needs.plan.outputs.matrix), 'final')) || contains(fromJSON(needs.plan.outputs.matrix), 'exported'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        checker: ${{ fromJSON(needs.plan.outputs.checkers) }}
+    env:
+      SRC: topics/long-cycle-excedances/lean/publication
+      CHECKER: ${{ matrix.checker }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Select pinned Lean toolchain
+        run: |
+          mkdir tools
+          cp shared/lean/publication/{lean-toolchain,lake-manifest.json} tools/
+          echo 'name = "replay"' > tools/lakefile.toml
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: tools
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - if: contains(fromJSON(needs.plan.outputs.matrix), 'final')
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: checked-export
+          path: evidence
+      - name: Restore the identical audited export
+        if: contains(fromJSON(needs.plan.outputs.matrix), 'exported')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for delay in 0 10 30 60; do
+            sleep "$delay"
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15803752099/zip" > pinned.zip && break
+          done
+          echo '45cdba5ed6d96138b5a486a12d3e6455a2a47ca13a6383e89d8107985fd9eb98  pinned.zip' | sha256sum -c
+          unzip pinned.zip -d evidence
+          grep -Fx '55aee3352a8f8d61ac21ea9904a9485731b4bb7cd7fdec65a3be7a980ab774de  solution.ndjson' evidence/export.sha256
+      - name: Replay the audited bytes
+        run: |
+          set -euo pipefail
+          ulimit -Sn 65536
+          swap="$RUNNER_TEMP/kernel.swap"
+          sudo fallocate -l 32G "$swap"
+          sudo chmod 600 "$swap"
+          sudo mkswap "$swap"
+          sudo swapon "$swap" || echo 'Additional swap unavailable'
+          free -h
+          cd tools
+          bash "../$SRC/check-export.sh" ../evidence "$CHECKER"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kernel-${{ matrix.checker }}
+          path: |
+            evidence/*.json
+            evidence/*.log
+            evidence/export.sha256
+          retention-days: 60

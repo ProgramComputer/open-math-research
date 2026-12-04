@@ -1,0 +1,5 @@
+--- FourierComplexPoleBound.lean
++++ FourierComplexPoleBound.lean
+@@ -2 +2 @@
+-import Mathlib.Analysis.NormedSpace.FunctionSeries
++import Mathlib.Analysis.Normed.Group.FunctionSeries

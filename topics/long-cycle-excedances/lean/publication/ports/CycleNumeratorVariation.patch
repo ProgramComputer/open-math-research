@@ -1,0 +1,11 @@
+--- CycleNumeratorVariation.lean
++++ CycleNumeratorVariation.lean
+@@ -167,7 +167,7 @@
+     |numeratorDiff k d s| ≤ 1/(2*(j.factorial:ℝ)*(k:ℝ)^2) := by
+   change |numeratorDiff k d s| ≤ numeratorBlockBound k j
+   induction s using Nat.strong_induction_on generalizing j with
+-  | h s ih =>
++  | ind s ih =>
+     have hs : 2*k < s := (Nat.mul_le_mul_right k hj).trans_lt hlo
+     by_cases hj2 : j = 2
+     · subst j

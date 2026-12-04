@@ -1,0 +1,11 @@
+--- RepositoryOrbitBaseline.lean
++++ RepositoryOrbitBaseline.lean
+@@ -13,7 +13,7 @@
+     (hb : 0 < b) (hp : b ≤ p) :
+     1/(2*(b:ℝ)-1) ≤ d p ∧ d p ≤ 1/(b:ℝ) := by
+   induction p using Nat.strong_induction_on with
+-  | h p ih =>
++  | ind p ih =>
+     have hp' : (0:ℝ) < p := by exact_mod_cast hb.trans_le hp
+     by_cases hbase : p < 2*b
+     · rw [one_cycle h hp hbase]

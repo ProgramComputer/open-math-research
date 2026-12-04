@@ -1,0 +1,45 @@
+{
+  "additional_checked_groups": 0,
+  "declaration_count": 572831,
+  "export_sha256": "55aee3352a8f8d61ac21ea9904a9485731b4bb7cd7fdec65a3be7a980ab774de",
+  "expression_count": 38291497,
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+      "version": "4.36.0"
+    }
+  },
+  "roots": {
+    "AuditLongCycleAll.comparison": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_count": 9497
+    },
+    "AuditLongCycleAll.original": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_count": 572830
+    },
+    "RepositoryQuotientAudit.original_long_cycle_excedance_conjecture": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "declaration_count": 572827
+    }
+  }
+}

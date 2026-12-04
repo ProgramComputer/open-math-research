@@ -1,0 +1,11 @@
+--- FourierInfinitePoleBound.lean
++++ FourierInfinitePoleBound.lean
+@@ -49,2 +49,6 @@
+-    · exact continuous_finset_sum _ (fun i _ => continuous_const.mul (normalizedPole_continuous hR (hp i)))
+-    · exact continuous_finset_sum _ (fun j _ => continuous_const.mul (normalizedPole_continuous hR (hq j)))
++    · change Continuous (fun x => ∑ i ∈ Finset.range n, a i * normalizedPole (P i) R x)
++      exact continuous_finsetSum (f := fun i x => a i * normalizedPole (P i) R x)
++        (Finset.range n) (fun i _ => continuous_const.mul (normalizedPole_continuous hR (hp i)))
++    · change Continuous (fun x => ∑ j ∈ Finset.range n, b j * normalizedPole (Q j) R x)
++      exact continuous_finsetSum (f := fun j x => b j * normalizedPole (Q j) R x)
++        (Finset.range n) (fun j _ => continuous_const.mul (normalizedPole_continuous hR (hq j)))

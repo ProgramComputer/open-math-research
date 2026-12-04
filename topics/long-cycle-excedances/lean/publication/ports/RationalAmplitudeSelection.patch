@@ -1,0 +1,10 @@
+--- RationalAmplitudeSelection.lean
++++ RationalAmplitudeSelection.lean
+@@ -131 +131,2 @@
+-    exact ScalarBox.acceptsAt_of_legacy (List.all_eq_true.mp haccept _ hmem)
++    exact ScalarBox.acceptsAt_of_legacy (box := box) (costs := costs) (factors := factors)
++      (List.all_eq_true.mp haccept (box, factors) hmem)
+@@ -133 +134,2 @@
+-  have budget := selectedHeightBudgetAt hfrequencies hgroups (by decide) (by decide)
++  have budget := selectedHeightBudgetAt (sizeFloor := 251) (aspect := 20)
++    (prefactorDivisor := 1) (margin := 5) hfrequencies hgroups (by decide) (by decide)

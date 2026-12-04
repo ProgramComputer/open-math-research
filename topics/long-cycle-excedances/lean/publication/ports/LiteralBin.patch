@@ -1,0 +1,5 @@
+--- LiteralBin.lean
++++ LiteralBin.lean
+@@ -31 +31 @@
+-  rw [coeff_monomial]
++  rw [coeff_monomial_apply]

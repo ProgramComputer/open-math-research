@@ -1,0 +1,17 @@
+--- BivariateBin.lean
++++ BivariateBin.lean
+@@ -47 +47 @@
+-  rw [coeff_monomial]
++  rw [coeff_monomial_apply]
+@@ -49 +49 @@
+-  · rw [coeff_monomial]
++  · rw [coeff_monomial_apply]
+@@ -62 +62 @@
+-    · by_cases hb : degreeBin k d=b <;> simp [coeff_monomial, hd,hb]
++    · by_cases hb : degreeBin k d=b <;> simp [coeff_monomial_apply, hd,hb]
+@@ -64 +64 @@
+-      by_cases hb : degreeBin k s=b <;> simp [coeff_monomial,hb,hs]
++      by_cases hb : degreeBin k s=b <;> simp [coeff_monomial_apply,hb,hs]
+@@ -69 +69 @@
+-      by_cases hb : degreeBin k s=b <;> simp [coeff_monomial,hb,hsd]
++      by_cases hb : degreeBin k s=b <;> simp [coeff_monomial_apply,hb,hsd]

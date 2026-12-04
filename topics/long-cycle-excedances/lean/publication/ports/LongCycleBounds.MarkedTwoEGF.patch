@@ -1,0 +1,11 @@
+--- LongCycleBounds/MarkedTwoEGF.lean
++++ LongCycleBounds/MarkedTwoEGF.lean
+@@ -139,7 +139,7 @@
+   apply PowerSeries.ext
+   intro n
+   induction n using Nat.strong_induction_on with
+-  | h n ih =>
++  | ind n ih =>
+     cases n with
+     | zero => exact f0
+     | succ n =>
