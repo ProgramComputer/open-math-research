@@ -50,6 +50,10 @@ To check just the archived receipts, run `python3 -I topics/long-cycle-excedance
 
 The build checks the Lean and mathlib revisions, verifies every source digest and compiles the modules in import order. The replay script prints both definitions, checks the axiom lists and exports the three theorem roots and their dependencies. The independently specified claim quantifies over the lower size, so its two sums use sizes $n$ and $n+1$. The equality proof is by reflexivity after unfolding. The proof at the separate type is also included in the export. [Statement comparison](statement-review.md)
 
+## Archived Lean proof sources
+
+[DOI 10.5281/zenodo.24817517](https://doi.org/10.5281/zenodo.24817517) archives the 9,614 Lean sources from [verified commit c6eb086b](https://github.com/ProgramComputer/open-math-research/commit/c6eb086b48d6168d921e34cfc6c6733b77525bb8). The ZIP SHA-256 is `95ecb7af2382063b1004487d38f345ccc860ccb57b006eb133a6232cd072c5e7`. Every module matches [the checked inventory](sources/modules.json). The archive credits ProgramComputer and Bowen Zuo.
+
 ## Credits and license
 
 ProgramComputer supplied the assembly and the all-size argument for cutoffs at least eight in this formal proof. The fixed-cutoff sources credited to Bowen Zuo come from [v1.2.0](https://github.com/AlexZander-666/long-cycle-excedance-interlacing/tree/46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554) for cutoffs three through six and [v1.3.0](https://github.com/AlexZander-666/long-cycle-excedance-interlacing/tree/84418bbac7f071f49394c9dc297501671e1a2052) for cutoff seven. ProgramComputer adapted these sources to the common toolchain. Zuo's Lean software retains its [Apache 2.0 license](LICENSE-Apache-2.0) and [notice](NOTICE). The [upstream license scope](LICENSE-SCOPE.md) distinguishes software from separately distributed documents. The repository's original code is under the [ISC license](../../../../LICENSE). The Lean archive includes the notices at the end of the comparison module.
