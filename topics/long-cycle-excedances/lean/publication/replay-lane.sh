@@ -2,6 +2,7 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd -P)"
 lane="$1"
+lanes="${2:-16}"
 pin=4c544ed4099c8227f07d5de77ad1e69fb0740a27
 if [[ ! -d nanoda/.git ]]; then
   git init -q nanoda
@@ -33,5 +34,5 @@ cat > nanoda.json <<'JSON'
   "print_success_message": true
 }
 JSON
-/usr/bin/time -v ../nanoda/target/release/lanes "$lane" 16 nanoda.json < ../solution.ndjson
+/usr/bin/time -v ../nanoda/target/release/lanes "$lane" "$lanes" nanoda.json < ../solution.ndjson
 sha256sum order.txt > order.sha256

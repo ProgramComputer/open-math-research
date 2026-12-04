@@ -27,15 +27,15 @@ fn main() {
     let checked = Mutex::new(Vec::new());
     thread::scope(|scope| {
         let mut workers = Vec::new();
-        for _ in 0..4 {
-            workers.push(thread::Builder::new().stack_size(1 << 29).spawn_scoped(scope, || loop {
+        for _ in 0..2 {
+            workers.push(thread::Builder::new().stack_size(1usize << 33).spawn_scoped(scope, || loop {
                 let idx = next.fetch_add(lanes, Relaxed);
                 if idx >= n { break; }
                 let (_, decl) = export.declars.get_index(idx).unwrap();
                 export.check_declar(decl);
                 let mut done = checked.lock().unwrap();
                 done.push(idx);
-                if done.len() % 2000 == 0 {
+                if done.len() % 250 == 0 {
                     eprintln!("Lane {lane} checked {} declarations", done.len());
                 }
             }).unwrap());
