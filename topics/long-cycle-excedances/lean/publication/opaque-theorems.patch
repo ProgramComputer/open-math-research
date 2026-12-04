@@ -1,0 +1,27 @@
+--- a/src/tc.rs
++++ b/src/tc.rs
+@@ -1139,8 +1139,6 @@
+         if let Const { name, .. } = self.ctx.read_expr(self.ctx.unfold_apps_fun(e)) {
+             if let Some(Declar::Definition { info, hint, .. }) = self.env.get_declar(&name) {
+                 return Some((info.name, *hint))
+-            } else if let Some(Declar::Theorem { info, .. }) = self.env.get_declar(&name) {
+-                return Some((info.name, ReducibilityHint::Opaque))
+             }
+         }
+         None
+--- a/src/env.rs
++++ b/src/env.rs
+@@ -321,8 +321,8 @@
+     /// definitions and theorems have values). Also returns the declaration's universe parameters.
+     pub fn get_declar_val(&self, n: &NamePtr<'a>) -> Option<(LevelsPtr<'a>, ExprPtr<'a>)> {
+         match self.get_declar(n)? {
+-            Declar::Definition { info, val, .. } | Declar::Theorem { info, val, .. } => Some((info.uparams, *val)),
+-            _ => None,
+-        }
+-    }
+-}
++            Declar::Definition { info, val, .. } => Some((info.uparams, *val)),
++            _ => None,
++        }
++    }
++}

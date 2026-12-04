@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        index: [61089]
+        index: [61089, 61082, 60416, 60423]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -33,24 +33,13 @@ jobs:
           echo '45cdba5ed6d96138b5a486a12d3e6455a2a47ca13a6383e89d8107985fd9eb98  pinned.zip' | sha256sum -c
           unzip pinned.zip solution.ndjson
 
-      - name: Profile reduction on one rounded rational identity
+      - name: Check the four arithmetic terms with theorem unfolding disabled
         run: |
           set -euo pipefail
           git init -q nanoda
           git -C nanoda fetch -q --depth 1 https://github.com/ammkrn/nanoda_lib.git 4c544ed4099c8227f07d5de77ad1e69fb0740a27
           git -C nanoda checkout --detach -q FETCH_HEAD
-          python3 - <<'PYTHON'
-          from pathlib import Path
-          p=Path("nanoda/src/tc.rs")
-          s=p.read_text()
-          line="let (def_uparams, def_value) = self.env.get_declar_val(&name)?;"
-          assert s.count(line)==1
-          p.write_text(s.replace(line,line+"""
-                  static COUNT: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
-                  let count = COUNT.fetch_add(1,std::sync::atomic::Ordering::Relaxed);
-                  if count % 100000 < 25 { eprintln!("unfold {count} {name:?}"); }
-                  if count > 1500000 { panic!("diagnostic stopping point"); }
-          """))
-          PYTHON
+          git -C nanoda apply "../$SRC/opaque-theorems.patch"
           sed '/status --porcelain/d' "$SRC/replay-lane.sh" > "$SRC/profile.sh"
-          timeout 6m bash "$SRC/profile.sh" 61089 572831
+          RUST_BACKTRACE=1 timeout 8m bash "$SRC/profile.sh" ${{ matrix.index }} 572831
+          head -2 lane-${{ matrix.index }}/order.txt
