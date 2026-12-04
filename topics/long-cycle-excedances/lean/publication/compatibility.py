@@ -32,14 +32,14 @@ def apply(wd):
             s=s.replace('apply prod_le_prod\n','apply Finset.prod_le_prod₀\n')
         p.write_text(s)
 
-    # With implicit lists, elaboration unfolds the certified rows while trying
-    # to infer p and q from a quantified coefficient comparison.
+    # Use an explicit equality of sizes so the kernel need not unfold the
+    # successor polynomial when comparing the two coefficient statements.
     count=0
     def phase(m):
         n=int(m[1])
         x=f'(window{n} i)'
         return (f'    exact phase_window_at_successor (n:={n}) (m:={n+1}) (k:={m[2]}) (i:=i)\n'
-                f'      (a:={x}.lower) (b:={x}.upper) (bits:={x}.bits) (by decide)\n'
+                f'      (a:={x}.lower) (b:={x}.upper) (bits:={x}.bits) (hm := rfl) (hk := by decide)\n'
                 f'      ((row {n}).take {x}.width) ((row {n+1}).take {x}.width) hord hp hq')
     for p in wd.glob('FiniteOccupationCutoff[0-9]*.lean'):
         s,c=re.subn(r'    exact original_phase_window_of_prefix_signs \(n:=(\d+)\) \(k:=(\d+)\) \(i:=i\) \(by decide\) _ _ hord hp hq',phase,p.read_text())
