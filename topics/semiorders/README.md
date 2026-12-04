@@ -14,4 +14,4 @@ The original questions are open beyond this width bound. In particular the argum
 
 [Proof and exact coefficient certificates](width-three.md) · [Independent agent-assisted review](review.md) · [Verification record](verification.md)
 
-**🟨 Partial · Lean 4.36.0** checks the [conditional endpoint induction](lean/Endpoint.lean). The combinatorial interpretation, determinant inequalities and weighted interpolation remain outside Lean.
+**🟨 Partial · Lean 4.36.0** checks the [conditional endpoint induction](../../shared/lean/Endpoint.lean). The combinatorial interpretation, determinant inequalities and weighted interpolation remain outside Lean.

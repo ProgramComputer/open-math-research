@@ -8,7 +8,7 @@ for m in AlternatingSignRoots OrientedNegativeInterlace; do
   cp "shared/lean/OpenMathResearch/$m.lean" "$out/OpenMathResearch/"
   patch "$out/OpenMathResearch/$m.lean" < "$shared/ports/OpenMathResearch.$m.patch"
 done
-cp topics/semiorders/lean/*.lean "$out/"
+cp shared/lean/Endpoint.lean "$out/"
 cat > "$out/lakefile.toml" <<'TOML'
 name = "semiorder"
 version = "0.1.0"

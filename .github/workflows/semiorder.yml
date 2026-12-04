@@ -2,10 +2,10 @@ name: Semiorder endpoint induction
 on:
   push:
     branches: [review/semiorder-extensions]
-    paths: ['topics/semiorders/lean/**', '.github/workflows/semiorder.yml']
+    paths: ['shared/lean/Endpoint.lean', 'topics/semiorders/lean/**', '.github/workflows/semiorder.yml']
   pull_request:
     branches: [research, main]
-    paths: ['topics/semiorders/lean/**', '.github/workflows/semiorder.yml']
+    paths: ['shared/lean/Endpoint.lean', 'topics/semiorders/lean/**', '.github/workflows/semiorder.yml']
 permissions:
   contents: read
 jobs:

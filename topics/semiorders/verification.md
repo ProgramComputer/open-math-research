@@ -1,6 +1,6 @@
 # Verification record
 
-On December 4, 2026, [run 47342453519](https://github.com/ProgramComputer/open-math-research/actions/runs/47342453519) built [the endpoint argument](lean/Endpoint.lean) at commit `50f7ab8f698558625cfa229ec482e84d7307dd49`. Lean 4.36.0 and mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` are pinned through [the shared project](../../shared/lean/publication/) and [preparation script](lean/prepare.sh). From the repository root run
+On December 4, 2026, [run 47342453519](https://github.com/ProgramComputer/open-math-research/actions/runs/47342453519) built [the endpoint argument](../../shared/lean/Endpoint.lean) at commit `50f7ab8f698558625cfa229ec482e84d7307dd49`. Lean 4.36.0 and mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` are pinned through [the shared project](../../shared/lean/publication/) and [preparation script](lean/prepare.sh). From the repository root run
 
 ```sh
 bash topics/semiorders/lean/prepare.sh

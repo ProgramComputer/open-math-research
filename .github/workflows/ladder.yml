@@ -1,11 +1,8 @@
 name: Two-edge ladder theorem
 on:
-  push:
-    branches: [review/ladder-two]
-    paths: ['topics/ladder-two/lean/**', '.github/workflows/ladder.yml']
   pull_request:
     branches: [research, main]
-    paths: ['topics/ladder-two/lean/**', '.github/workflows/ladder.yml']
+    paths: ['shared/lean/Endpoint.lean', 'topics/ladder-two/lean/**', '.github/workflows/ladder.yml']
 permissions:
   contents: read
 jobs:

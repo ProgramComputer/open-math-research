@@ -8,6 +8,7 @@ for m in AlternatingSignRoots OrientedNegativeInterlace; do
   cp "shared/lean/OpenMathResearch/$m.lean" "$out/OpenMathResearch/"
   patch "$out/OpenMathResearch/$m.lean" < "$shared/ports/OpenMathResearch.$m.patch"
 done
+cp shared/lean/Endpoint.lean "$out/"
 cp topics/ladder-two/lean/*.lean "$out/"
 cat > "$out/lakefile.toml" <<'TOML'
 name = "ladder"
