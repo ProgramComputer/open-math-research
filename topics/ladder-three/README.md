@@ -8,6 +8,8 @@ On a two-row ladder of length $n$, give weight $t$ to each connected piece with 
 
 **🟩 Full · Lean 4.36.0** [Checked theorem](lean/LadderSolution.lean) · [Separate statement](lean/LadderStatement.lean) · [Verification and build instructions](verification.md)
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24861564](https://zenodo.org/badge/DOI/10.5281/zenodo.24861564.svg)](https://doi.org/10.5281/zenodo.24861564)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](blind-review.md) · [Final board review](board-review.md) · [Exact checks](checks/) · [Provenance](provenance.md)
 
 The proof uses a second-order difference of adjacent determinants. The global vertex-capacity test in [the board definition](lean/BoardSpec.lean) excludes both overlaps and pieces crossing the right boundary. [The equivalence proof](lean/Board.lean) connects it to the counting algorithm.
