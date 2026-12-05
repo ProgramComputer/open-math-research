@@ -29,7 +29,7 @@ jobs:
       - name: Replay the closed export and compare the source statement
         run: |
           bash shared/lean/publication/replay-kernel.sh .three "$RUNNER_TEMP/audit" ladder \
-            LadderSolution -- Ladder.original Ladder.all_ladders LadderThree.validPlacedEdges_iff \
+            LadderSolution -- Ladder.original Ladder.all_ladders LadderThree.onBoard_iff LadderThree.validPlacedEdges_iff \
             LadderThree.Piece.edges_injective LadderThree.Piece.edges_footprint LadderThree.packings_nodup
           python3 -I topics/ladder-three/lean/compare.py "$RUNNER_TEMP/audit/ladder/solution.ndjson" | tee "$RUNNER_TEMP/audit/ladder/statement.txt"
           grep -q '^PASS:' "$RUNNER_TEMP/audit/ladder/statement.txt"
