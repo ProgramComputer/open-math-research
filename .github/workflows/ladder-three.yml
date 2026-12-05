@@ -1,0 +1,45 @@
+name: Three-edge ladder theorem
+on:
+  pull_request:
+    branches: [research, main]
+    paths: ['shared/lean/Endpoint.lean', 'topics/ladder-three/lean/**', '.github/workflows/ladder-three.yml']
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/ladder-three/lean/prepare.sh
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .three
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - working-directory: .three
+        run: |
+          set -eo pipefail
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean OpenMathResearch/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake build $(for f in *.lean; do basename "$f" .lean; done)
+      - name: Replay the closed export and compare the source statement
+        run: |
+          bash shared/lean/publication/replay-kernel.sh .three "$RUNNER_TEMP/audit" ladder \
+            LadderSolution -- Ladder.original Ladder.all_ladders LadderThree.onBoard_iff LadderThree.validPlacedEdges_iff \
+            LadderThree.Piece.edges_injective LadderThree.Piece.edges_footprint LadderThree.packings_nodup
+          python3 -I topics/ladder-three/lean/compare.py "$RUNNER_TEMP/audit/ladder/solution.ndjson" | tee "$RUNNER_TEMP/audit/ladder/statement.txt"
+          grep -q '^PASS:' "$RUNNER_TEMP/audit/ladder/statement.txt"
+      - name: Save kernel and statement reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-three-verification
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/audit/ladder/*.txt
+            ${{ runner.temp }}/audit/ladder/*.log
+            ${{ runner.temp }}/audit/ladder/summary.json
