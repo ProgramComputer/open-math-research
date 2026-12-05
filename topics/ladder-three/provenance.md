@@ -1,0 +1,11 @@
+# Source, prior work and scope
+
+[Per Alexandersson’s issue #2646](https://github.com/PerAlexandersson/RealRooted/issues/2646), opened November 24, 2026, states separate conjectures under “Two-row ladders”. This result addresses edge cap three, ordinary unweighted packings and every positive length. The question already supplies the order-ten recurrence and generating function, exact evidence through length 100 and direct enumeration through ten. No journal version of this question was identified.
+
+The [earlier cap-two theorem](../ladder-two/README.md) used a first-order difference after advancing two columns. Here the key step is to subtract two prior determinants with different polynomial multipliers and advance a single column. The source thread's weighted counterexample concerns a different claim. The balanced complete bipartite and complete graph questions also have different transfers.
+
+On December 5, 2026, initial screening and a second search after deriving the argument covered GitHub issues and repositories, indexed arXiv and web results, and X. Queries included “Alexandersson 2646 two-row ladders cap three”, “clustering polynomials ladders interlacing”, “ladder packing polynomials connected edge sets three edges”, “vertex-disjoint”, “dimers trimers tetramers” and “real rooted zeros”. The [source and comments](https://github.com/PerAlexandersson/RealRooted/issues/2646) appeared unresolved at this cap. [X search](https://x.com/search?q=Alexandersson%202646%20ladder%20clustering%20polynomials%20cap%20three) returned a client page. Site-restricted indexing and GitHub search are incomplete. No prior solution of this exact claim was found. Priority remains provisional.
+
+[Issue #448](https://github.com/ProgramComputer/open-math-research/issues/448) records target selection and alternatives. At strides one and two a first-order subtraction proportional to the trace failed the coefficient test for the sampled factors. Stride four gave a candidate with many more initial checks. The single-step construction reduces the main recurrence to 43 prior differences and two positive tail terms.
+
+ProgramComputer developed this proof with AI assistance. Review was agent-assisted. No human peer review is claimed.

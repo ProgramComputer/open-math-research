@@ -4,7 +4,7 @@
 
 On the ordinary two-row ladder of length $n$, let $L_n(t)$ count unordered packings of pairwise vertex-disjoint connected edge sets of sizes one, two or three, with a factor $t$ per piece. Different edge sets count separately. Unused vertices are allowed. For all $n\ge1$, the polynomial $L_n$ has $n$ simple negative roots, one strictly inside each gap between successive roots of $L_{n+1}$.
 
-The main step is a second-order difference of the adjacent determinants. The determinants can be negative far from the roots. We control them only on a sequence of intervals that contains the roots.
+This answers [Alexandersson’s November 24, 2026 question](https://github.com/PerAlexandersson/RealRooted/issues/2646) under “Two-row ladders” at cap three. The main step is a second-order difference of the adjacent determinants. The determinants can be negative far from the roots. We control them only on a sequence of intervals that contains the roots.
 
 ## Counting the packings
 
@@ -15,7 +15,7 @@ Write a packing as batches in order of starting column. The only possible batch 
 Before placing a batch, store the occupied sites of the next three columns as a bit mask. Add the batch footprint, then discard the first two bits. Begin and end with mask zero. Identifying row swaps, the reachable masks in transfer order are
 
 $$
-0,1,3,5,7,\{13,15\},21,23,31,63.
+0,1,3,5,7,\lbrace 13,15\rbrace,21,23,31,63.
 $$
 
 Masks 13 and 15 have the same continuation because no piece can start on the lone free site of 13 and both shift to 3. The resulting ten-state matrix $T$ is given explicitly in [the transfer](lean/Packing.lean). Its entries count legal batches by size. Thus $L_n=(T^n)_{00}$. The empty packing and the perfect matching of rungs give constant coefficient one and degree $n$, since every piece uses at least two sites.
