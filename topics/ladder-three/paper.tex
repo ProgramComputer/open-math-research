@@ -107,6 +107,17 @@ The boundary check~\cite{code} verifies $U_1,\ldots,U_{11}>0$, $V_2,\ldots,V_{11
 
 Finally $F_0=1$ and $F_1=1-x$. Suppose $F_n$ has positive roots $y_1<\cdots<y_n<B_n$ strictly separated by the roots of $F_{n-1}$. At $y_i$, positivity of $D_n$ makes the sign of $F_{n+1}$ opposite to that of $F_{n-1}$, hence $(-1)^i$. Together with $F_{n+1}(0)=1$ and the boundary sign at $B_{n+1}$ this gives a root in each of $n+1$ disjoint open intervals. Degree forces simplicity and exhausts the roots. Negating the variable proves the theorem.
 
+\section{A proposed classification fails at cap six}
+A follow-up suggested in this project asks whether the all-length property holds exactly for $1\le s\le 6$. This is false. Write $P$ for the polynomial with $s=6$ and $n=89$. Integer arithmetic gives
+\[
+ -14\cdot10^{279}<5^{176}\big((P')^2-PP''\big)(-33/5)<-13\cdot10^{279}.
+\]
+If every zero $r_i$ were real, logarithmic differentiation would give $(P')^2-PP''=P^2\sum_i (t-r_i)^{-2}\ge0$ off the roots, with nonnegativity at the roots by continuity.
+
+Here is a reproducible enumeration for the inequality. Each packing corresponds uniquely to an edge subset whose nontrivial components have at most six edges. Store the partition of the last two sites by connectivity, recording the edge count of each active component, zero for isolated sites. Start with either choice of first rung. On adding a column, try the eight subsets of the two rails and one rung. Join components along selected edges, counting each new edge once even in a cycle. Discard oversized components and count a factor $t$ for every positive-size component leaving the frontier. Close the remaining components at the end. The frontier separates the processed vertices from future columns, so each edge subset contributes exactly once. For degree $d$, compute $5^df(-33/5)$ by homogeneous Horner evaluation, giving the common multiplier $5^{176}$ above. The full coefficient lists and integer checks are supplied in the classification supplement to~\cite{code}.
+
+In addition, the Wronskian $P_{85}'P_{84}-P_{84}'P_{85}$ at cap six is negative at $-659/100$. Strict alternation would make all residues of $P_{84}/P_{85}$ positive and thus the Wronskian positive. The supplement gives a negative Laguerre value for each cap from 6 to 84. These finite computations are separate from the Lean theorem for cap three. The complete classification remains open.
+
 \paragraph{Acknowledgment.} The proof and Lean development were produced with AI assistance.
 \begin{thebibliography}{9}
 \bibitem{alex} P. Alexandersson, \emph{Strict interlacing of clustering polynomials on complete graphs, balanced complete bipartite graphs, and two-row ladders}, RealRooted, issue 2646, 24 November 2026, section “Two-row ladders”. \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.

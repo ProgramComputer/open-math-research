@@ -11,3 +11,7 @@ On a two-row ladder of length $n$, give weight $t$ to each connected piece with 
 [Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](blind-review.md) · [Final board review](board-review.md) · [Exact checks](checks/) · [Provenance](provenance.md)
 
 The proof uses a second-order difference of adjacent determinants. The global vertex-capacity test in [the board definition](lean/BoardSpec.lean) excludes both overlaps and pieces crossing the right boundary. [The equivalence proof](lean/Board.lean) connects it to the counting algorithm.
+
+## Other caps
+
+The proposed cutoff $1\le s\le6$ fails at cap six. [Exact counterexamples and the remaining classification question](classification/README.md) are separate from the Lean theorem above.

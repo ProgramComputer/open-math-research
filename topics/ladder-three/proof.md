@@ -91,3 +91,13 @@ $$
 The [boundary check](checks/boundary.py) verifies $U_1,\ldots,U_{11}>0$, $V_2,\ldots,V_{11}>0$ and the moving signs through length five. Induction yields $(-1)^n F_n(B_n)>0$ for every length.
 
 Finally $F_0=1$ and $F_1=1-x$. Suppose $F_n$ has positive roots $y_1<\cdots<y_n<B_n$ strictly separated by the roots of $F_{n-1}$. At $y_i$, positivity of $D_n$ makes the sign of $F_{n+1}$ opposite to that of $F_{n-1}$, hence $(-1)^i$. Together with $F_{n+1}(0)=1$ and the boundary sign at $B_{n+1}$ this gives a root in each of $n+1$ disjoint open intervals. Degree forces simplicity and exhausts the roots. Negating the variable proves the theorem.
+
+## A proposed classification fails at cap six
+
+A separate follow-up in this project asked whether the all-length property holds exactly for $1\le s\le6$. **It does not.** Let $P$ count packings with at most six edges per piece on the ladder of length 89. Exact integer evaluation gives
+
+$$
+-14\cdot10^{279}<5^{176}\bigl((P')^2-PP''\bigr)(-33/5)<-13\cdot10^{279}.
+$$
+
+For a real-rooted polynomial the expression in parentheses is nonnegative by logarithmic differentiation. Thus cap six already permits nonreal roots. At lengths 84 and 85 the strict interlacing condition also fails. The [complete vectors, enumeration proof and exact checks](classification/README.md) give obstructions for every cap from 6 through 84. This finite computation is separate from the Lean proof above. Caps 4 and 5 passed exact checks through length 100. The full classification remains open.
