@@ -39,3 +39,9 @@ Each of the nine audited theorems used only `Classical.choice`, `Quot.sound` and
 ## Independent reproduction
 
 Run `uv run --with python-flint==0.9.0 python topics/covered-ladder/verify.py` with assertions enabled. The [independent checker](verify.py) reproduced the 32 initial rows, 25 orbit vectors and all 36 sign polynomials across 73 subintervals, as well as the boundary signs. It reconstructs the four-state transition and also enumerates every subset of the edges through five columns. Only its source-file lookup was adjusted for the repository directory layout.
+
+## Published source archive
+
+[Zenodo version DOI 10.5281/zenodo.24899943](https://doi.org/10.5281/zenodo.24899943) · [Verified main commit 73a7b351](https://github.com/ProgramComputer/open-math-research/commit/73a7b351ff426dcaf02bca132067f1d5c61ce045) · [Publication replay](https://github.com/ProgramComputer/open-math-research/actions/runs/47680099026)
+
+The publication build checked 18,831 declarations with Lean and Nanoda and passed the axiom and statement checks. Its export SHA-256 was `db5c61e444b8d3c88aa869ac43898f0f12dd05421db5595980dbd5779f2f70a7`. The archive contains just the 29 checked Lean sources from this build. To restore the project, run the preparation command above at the verified commit and extract the archive into `.covered/` with paths preserved. The downloaded public ZIP had SHA-256 `63e527903c924126c8eef8d36d00435eaec57a610949542b4298394b5d6f1031`. All 29 files matched the verified commit byte for byte.

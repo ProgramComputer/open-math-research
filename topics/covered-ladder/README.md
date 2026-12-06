@@ -6,6 +6,8 @@ Let $L_n=P_2\square P_n$ be the ordinary two-row ladder. Select any subset of it
 
 **🟩 Full · Lean 4.36.0** for the unrestricted packing theorem.
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24899943](https://zenodo.org/badge/DOI/10.5281/zenodo.24899943.svg)](https://doi.org/10.5281/zenodo.24899943)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Formal statement](lean/FreeStatement.lean) · [Lean endpoint](lean/FreeSolution.lean) · [Verification](verification.md) · [Blind review](review.md)
 
 The graph invariant is Martin Trinks’s [covered components polynomial](https://doi.org/10.37236/2072), [Definition 3, equation (4), page 3](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i1p50/pdf/#page=3), published February 29, 2012. ProgramComputer posed the unrestricted question in [issue #450](https://github.com/ProgramComputer/open-math-research/issues/450) and developed the proof with AI assistance. The question extends the model in [Per Alexandersson’s “Two-row ladders”](https://github.com/PerAlexandersson/RealRooted/issues/2646), which asks about caps [two](../ladder-two/README.md) and [three](../ladder-three/README.md).
