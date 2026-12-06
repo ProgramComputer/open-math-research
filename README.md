@@ -9,7 +9,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Strict interlacing for three-edge packings on two-row ladders](topics/ladder-three/README.md) | Proof for every length at cap three | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for two-edge packings on two-row ladders](topics/ladder-two/README.md) | Proof for every length at cap two | 🟩 Full · Lean 4.36.0 |
-| [The proposed ladder cutoff $1\le s\le6$ fails](topics/ladder-six/README.md) | Disproof by a nonreal root at cap six and length 89 | 🟩 Full · Lean 4.36.0 |
+| [The proposed ladder cutoff at six fails](topics/ladder-six/README.md) | Disproof by a nonreal root at cap six and length 89 | 🟩 Full · Lean 4.36.0 |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | ⬜ None |
 | [Uniform eventual interlacing for ordered large-block partitions](topics/ordered-large-blocks/uniform-eventual/README.md) | Partial theorem with one eventual old-size cutoff across all thresholds and ranks | ⬜ None |
 | [Tuza’s inequality at maximum degree eleven and book number four](topics/tuza/book-four-eleven/README.md) | Partial theorem for all finite simple graphs under these two bounds | ⬜ None |
