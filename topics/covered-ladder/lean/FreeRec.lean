@@ -62,8 +62,8 @@ theorem recF (x : ℝ) (n : ℕ) :
   ring
 
 theorem degree_le (n : ℕ) : (poly n).natDegree ≤ n := by
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strong_induction_on
+  · rename_i n ih
     match n with
     | 0 => rw [poly_zero]; compute_degree
     | 1 => rw [poly_one]; compute_degree
