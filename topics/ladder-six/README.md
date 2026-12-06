@@ -1,0 +1,21 @@
+# The proposed ladder cutoff fails at six
+
+For a fixed positive integer $s$, let $P_{s,n}(t)$ count unordered vertex-disjoint packings of connected edge sets of size one through $s$ on the ordinary two-row ladder with $n$ columns. Each piece has weight $t$. Let $H(s)$ mean that for every $n\ge1$ there are $n$ simple negative roots, one in each gap between successive roots at length $n+1$.
+
+[The proposed classification](https://github.com/ProgramComputer/open-math-research/issues/450) was $H(s)\iff 1\le s\le6$. **This equivalence is false.** At $s=6$ and $n=89$ the polynomial has a nonreal root. With $P=P_{6,89}$ the exact certificate is
+
+$$
+\bigl((P')^2-PP''\bigr)(-33/5)<0.
+$$
+
+**🟩 Full · Lean 4.36.0** for the disproof of this equivalence.
+
+[Proof](proof.md) · [Manuscript](paper.tex) · [Formal statement](lean/SixStatement.lean) · [Lean theorem](lean/SixSolution.lean) · [Verification and reproduction](verification.md) · [Blind review](review.md)
+
+The [graph definition](lean/SixGraph.lean) uses actual edges. The [transfer theorem](lean/SixTransfer.lean) derives the recurrence from the sum over packings for all caps and lengths. The [integer certificate](lean/SixCalcRows.lean) computes only the value and first two derivatives needed for the sign.
+
+## Scope and attribution
+
+ProgramComputer proposed this extension on December 5, 2026 and developed the disproof with AI assistance. Per Alexandersson’s [“Two-row ladders” questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) concern [cap two](../ladder-two/README.md) and [cap three](../ladder-three/README.md). Both positive theorems stand.
+
+The true classification remains open. The [broader computational investigation](../ladder-three/classification/README.md) records additional obstructions, including the earlier pair 84 and 85, and finite evidence for caps four and five. Those computations lie outside this Lean theorem.
