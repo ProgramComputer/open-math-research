@@ -53,8 +53,8 @@ private theorem merge_until_valid (n : ℕ) (p : Packing) (hn : p.card = n)
     (hp : ∀ a ∈ p, Connected a) :
     ∃ q : Packing, Valid q ∧ edges q = edges p := by
   classical
-  induction n using Nat.strong_induction_on generalizing p with
-  | h n ih =>
+  induction n using Nat.strong_induction_on generalizing p
+  · rename_i n ih
     by_cases hv : Valid p
     · exact ⟨p, hv, rfl⟩
     have hw : ∃ a ∈ p, ∃ b ∈ p, meets a b ∧ a ≠ b := by
