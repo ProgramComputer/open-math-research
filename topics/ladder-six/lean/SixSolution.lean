@@ -18,10 +18,19 @@ theorem witness : Bad (poly 6 89) := by
 private theorem nonsplit (p : ℝ[X]) (h : Bad p) : ¬ p.Splits :=
   fun hs => not_lt_of_ge (laguerre p hs (-33/5)) h
 
-set_option maxRecDepth 8192 in
+private theorem conclude (p : ℝ[X]) (obstruction : ¬ p.Splits → ¬ cutoff)
+    (sign : Bad p) :
+    ¬ p.Splits ∧
+    (∃ z : ℂ, (p.map Complex.ofRealHom).IsRoot z ∧ z.im ≠ 0) ∧ ¬ cutoff := by
+  have h := nonsplit p sign
+  exact ⟨h, exists_nonreal_root p h, obstruction h⟩
+
+attribute [local irreducible] poly boards grid Bad in
 theorem original : originalClaim := by
-  have h := nonsplit (poly 6 89) witness
-  exact ⟨h, exists_nonreal_root _ h, violates h⟩
+  unfold originalClaim
+  apply conclude
+  · apply violates
+  · apply Six.witness
 
 #print axioms poly_output
 #print axioms connected_iff_noCut
