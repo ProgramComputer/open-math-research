@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,hyperref}
+\title{A six-edge obstruction to real-rootedness on two-row ladders}
+\author{ProgramComputer}
+\date{December 6, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A proposed extension of two ladder packing questions predicts strict
+interlacing at all lengths exactly for caps one through six.
+We disprove sufficiency at six by a negative Laguerre expression.
+A finite-state recurrence computes the needed derivatives without finding roots.
+\end{abstract}
+\section{Claim}
+In the ordinary grid $P_2\square P_n$, a piece is a connected set of
+one through $s$ edges. A packing is an unordered family of vertex-disjoint
+pieces, possibly empty. Distinct edge sets are distinguished even on
+identical vertex sets. Let $P_{s,n}(t)$ be the sum of $t^{|A|}$ over
+packings $A$. Its degree is $n$ by counting vertices and taking all rungs.
+Let $H(s)$ mean that for each $n\ge1$ there are $n$ simple negative
+zeros of $P_{s,n}$, one in each gap of $P_{s,n+1}$.
+Alexandersson asked about $s=2,3$ \cite{model}. The proposed extension
+\cite{proposal} asks whether $H(s)\iff 1\le s\le6$ for positive integers $s$.
+
+\paragraph{Theorem.} The proposed equivalence fails. The polynomial
+$P=P_{6,89}$ has a nonreal root.
+
+\section{Counting}
+Taking the union of a packing is a bijection onto edge subsets whose
+components have at most $s$ edges, ignoring isolated vertices. Indeed,
+edges sharing a vertex cannot belong to different pieces. Each piece
+is connected, so the inverse is decomposition into components.
+
+Process the first rung and then successive columns by adding the two
+rails individually and then the new rung. Track the two vertices at
+which further edges can meet the processed subset. Write $S(a,b)$
+when the vertices belong to separate components with $a,b$ edges,
+allowing zero for unused vertices. Write $J(k)$ when they share a
+component of $k$ edges. A component receives its factor $t$ when its
+last tracked vertex disappears.
+
+Begin at $S(0,0)$. Sum both choices for each edge, discarding transitions
+above the cap. An absent rung does nothing. A present rung sends
+$S(a,b)$ to $J(a+b+1)$ and $J(k)$ to $J(k+1)$. A rail replacing the
+first vertex by a fresh vertex acts as follows, with coefficients denoting
+weights.
+\[
+\begin{array}{c|cc}
+ &\mathrm{absent}&\mathrm{present}\\\hline
+ S(a,b)&t^{[a>0]}S(0,b)&S(a+1,b)\\
+ J(k)&S(0,k)&J(k+1)
+\end{array}
+\]
+Exchange the roles for the second rail. At termination give each
+remaining distinct component its factor $t$. These rules merge exactly
+the components meeting a chosen edge. A closed component cannot grow
+again and an oversized one cannot shrink. Thus every admissible subset
+contributes exactly its packing weight.
+
+\section{Certificate}
+Evaluate the recurrence backwards at $x=-33/5$, storing a common
+positive multiple of $(f(x),f'(x),f''(x))$ for each completion polynomial.
+The terminal weights $1,t,t^2$ give $(25,0,0),(-165,25,0),(1089,-330,50)$
+at scale 25. For each rail multiply the scale by five. Unit weight sends
+$(a,b,c)$ to $(5a,5b,5c)$ and weight $t$ sends it to
+$(-33a,5a-33b,10b-33c)$ by the product rule. Rungs only add alternatives.
+After 88 full steps and the initial rung the resulting triple $(A,B,C)$
+satisfies
+\[
+ B^2-AC=25^{178}\bigl((P')^2-PP''\bigr)(x)<0.
+\]
+The accompanying \texttt{SixCalcRows.lean} verifies the integer comparison
+and all 22 four-step transitions from the terminal table by kernel reduction.
+The independent \texttt{independent.py} reconstructs the coefficients by
+placing whole connected pieces at their first available vertices.
+
+For $D(f)=(f')^2-ff''$, differentiation gives
+$D(fg)=g^2D(f)+f^2D(g)$. Since $D$ is nonnegative on constants
+and real linear factors, a real-split polynomial cannot have the
+certified sign. Hence $P$ has a nonreal root, contradicting $H(6)$.
+The set of caps satisfying $H$ remains undetermined.
+
+\paragraph{Disclosure.} The argument and formalization were developed with
+AI assistance. The repository records an agent-assisted blind review.
+\begin{thebibliography}{9}
+\bibitem{model} P. Alexandersson, Two-row ladders,
+\url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
+\bibitem{proposal} ProgramComputer, Proposed edge-cap classification for
+strict ladder interlacing, \url{https://github.com/ProgramComputer/open-math-research/issues/450}.
+\end{thebibliography}
+\end{document}

@@ -1,6 +1,6 @@
 # How far can the edge cap increase?
 
-The proposed classification “exactly $1\le s\le6$” is **false**. This is a follow-up proposed in this project, separate from [Alexandersson’s questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) at caps two and three. The following finite certificates are exact integer computations. They are outside the cap-three Lean proof.
+The proposed classification “exactly $1\le s\le6$” is **false**. This is a follow-up proposed in this project, separate from [Alexandersson’s questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) at caps two and three. The following finite certificates are exact integer computations. The [separate Lean disproof](../../ladder-six/README.md) checks the cap-six counterexample at length 89 and refutes the proposed equivalence. The other finite certificates remain outside that proof.
 
 For fixed $s$, let $P_n$ count unordered vertex-disjoint packings on the ordinary two-row ladder of length $n$, with a factor $t$ per connected piece of one through $s$ edges. Every edge set counts separately. The desired property is that $P_n$ has $n$ simple negative roots, one in each gap of $P_{n+1}$, for every $n\ge1$.
 
