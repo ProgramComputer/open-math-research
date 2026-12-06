@@ -10,6 +10,8 @@ $$
 
 **🟩 Full · Lean 4.36.0** for the disproof of this equivalence.
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24889257](https://zenodo.org/badge/DOI/10.5281/zenodo.24889257.svg)](https://doi.org/10.5281/zenodo.24889257)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Formal statement](lean/SixStatement.lean) · [Lean theorem](lean/SixSolution.lean) · [Verification and reproduction](verification.md) · [Blind review](review.md)
 
 The [graph definition](lean/SixGraph.lean) uses actual edges. The [transfer theorem](lean/SixTransfer.lean) derives the recurrence from the sum over packings for all caps and lengths. The [integer certificate](lean/SixCalcRows.lean) computes only the value and first two derivatives needed for the sign.
