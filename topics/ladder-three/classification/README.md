@@ -42,6 +42,10 @@ The Laguerre value at $-4$ is $-434928510089$, so the diagonal variant fails too
 
 These examples exclude every cap from 6 through 84. They do not settle all larger caps, since increasing the cap changes the polynomial until all edge sets are allowed. The [cap-two](../../ladder-two/README.md) and [cap-three](../README.md) proofs hold for all lengths. The complete classification remains open. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/450)
 
+## Unrestricted components
+
+The [all-length theorem without a cap](../../covered-ladder/README.md) rules out a single fixed ladder or adjacent pair as a counterexample for every sufficiently large cap. It leaves the finite-cap classification open.
+
 ## Reproduction and independent review
 
 The [component audit](audit.md) gives the independent transfer and Euclidean test. A [blind review](blind-review.md) covers the decisive cap-six counterexample. The blind reviewer also checked the original certificate range 6 through 38. The extension from 39 through 84 was checked separately with two implementations. Neither review constitutes human peer review.
