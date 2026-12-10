@@ -9,10 +9,10 @@ private lemma exists_mul_exponents {f g : MvPolynomial (Fin m) R} {a : Fin m →
   have h := mem_support_iff.mp ha
   rw [coeff_mul] at h
   obtain ⟨r, hr, hrc⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
-  have hb : coeff r.1 f ≠ 0 := by
+  have hb : f.coeff r.1 ≠ 0 := by
     intro hz
     simp [hz] at hrc
-  have hc : coeff r.2 g ≠ 0 := by
+  have hc : g.coeff r.2 ≠ 0 := by
     intro hz
     simp [hz] at hrc
   exact ⟨r.1, mem_support_iff.mpr hb, r.2, mem_support_iff.mpr hc,
@@ -69,7 +69,7 @@ private lemma TopBox.mul {D E : ℕ} {f g : MvPolynomial (Fin m) R}
     let c : Fin m →₀ ℕ := expMon (fun _ => E)
     have hbc : b + c = expMon (fun _ => D + E) := by ext i; simp [b, c]
     rw [coeff_mul, Finset.sum_eq_single (b, c)]
-    · exact show coeff b f * coeff c g = 1 by rw [hf.2, hg.2, mul_one]
+    · exact show f.coeff b * g.coeff c = 1 by rw [hf.2, hg.2, mul_one]
     · intro a ha hne
       by_contra h
       have hb : a.1 ∈ f.support := mem_support_iff.mpr (by
@@ -102,7 +102,7 @@ lemma TopBox.pow {D : ℕ} {f : MvPolynomial (Fin m) R} (hf : TopBox D f) (e : �
 
 /-- The coefficient at the upper corner of a shift is one. -/
 lemma coeff_shift_top {D : ℕ} {f : MvPolynomial (Fin m) R} (hf : TopBox D f)
-    (u : Exp m) (e : ℕ) : coeff (expMon (fun i => u i + D * e)) (shift f u e) = 1 := by
+    (u : Exp m) (e : ℕ) : (shift f u e).coeff (expMon (fun i => u i + D * e)) = 1 := by
   have hexp : expMon u + expMon (fun _ => D * e) = expMon (fun i => u i + D * e) := by
     ext i
     simp
@@ -128,8 +128,7 @@ private lemma gridMatrix_diag {D t : ℕ} {M : Finset (Exp m)} {h : Exp m → �
     funext i
     exact Nat.sub_add_cancel ((hfit x.val x.prop).1 i)
   have hc := coeff_shift_top hf (fun i => x.val i - D * h x.val) (h x.val)
-  change coeff (expMon (fun i => x.val i - D * h x.val + D * h x.val))
-    (gridShift D h f x.val) = 1 at hc
+  change (gridShift D h f x.val).coeff (expMon (fun i => x.val i - D * h x.val + D * h x.val)) = 1 at hc
   rw [hx] at hc
   rw [gridMatrix, hc, mul_one]
 
@@ -137,7 +136,7 @@ private lemma gridMatrix_le {D t : ℕ} {M : Finset (Exp m)} {h : Exp m → ℕ}
     (hfit : Fits D M h) {f : MvPolynomial (Fin m) R} (hf : TopBox D f)
     {p B : R} {x y : ↥M} (hn : gridMatrix D t M h f p B x y ≠ 0) (i : Fin m) :
     y.val i ≤ x.val i := by
-  have hc : coeff (expMon y.val) (gridShift D h f x.val) ≠ 0 := by
+  have hc : (gridShift D h f x.val).coeff (expMon y.val) ≠ 0 := by
     intro hz
     exact hn (by simp [gridMatrix, hz])
   have hb := (support_shift_bounds hf.1 (mem_support_iff.mpr hc) i).2

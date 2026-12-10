@@ -6,7 +6,7 @@ namespace BoxShift
 /-- The unscaled integer coefficient matrix for shifts indexed by the column set. -/
 noncomputable def shiftCoefficientMatrix {m : ℕ} (M : Finset (Exp m))
     (f : MvPolynomial (Fin m) ℤ) (u : ↥M → Exp m) (k : ↥M → ℕ) : Matrix ↥M ↥M ℤ :=
-  fun s x => MvPolynomial.coeff (expMon x.val) (shift f (u s) (k s))
+  fun s x => (shift f (u s) (k s)).coeff (expMon x.val)
 
 /-- Scale each row by its modulus power and each column by its total-degree weight. -/
 noncomputable def scaledShiftMatrix {m : ℕ} (t : ℕ) (M : Finset (Exp m))

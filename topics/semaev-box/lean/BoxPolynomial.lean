@@ -7,7 +7,7 @@ noncomputable section
 variable {m : ℕ}
 
 theorem coeff_polynomial (hm : 1 ≤ m) (A B c : ℤ) (e : Exp m) :
-    coeff (expMon e) (polynomial m A B c) = coefficient A B c e := by
+    (polynomial m A B c).coeff (expMon e) = coefficient A B c e := by
   classical
   rw [polynomial, coeff_sum, Finset.sum_eq_single e]
   · rw [coeff_monomial, if_pos rfl]

@@ -88,7 +88,7 @@ theorem independent_shift_upper {m D : ℕ} {ι : Type*} [Fintype ι]
     -- Coefficients at the translated corners determine every linear
     -- combination of these quotient rows.
     let v (s : rows) (x : corners) :=
-      MvPolynomial.coeff (expMon (fun i => x.val i - D * e)) (q s)
+      (q s).coeff (expMon (fun i => x.val i - D * e))
     have hvi : LinearIndependent ℚ v := by
       rw [Fintype.linearIndependent_iff]
       intro c hc
@@ -102,9 +102,9 @@ theorem independent_shift_upper {m D : ℕ} {ι : Type*} [Fintype ι]
           ext i
           simp [x]
         simpa only [v, Finset.sum_apply, Pi.smul_apply, Pi.zero_apply, he,
-          MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, MvPolynomial.coeff_zero] using
+          MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] using
           congrFun hc x
-      · simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, MvPolynomial.coeff_zero]
+      · simp only [MvPolynomial.coeff_sum, MvPolynomial.coeff_smul, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
         apply Finset.sum_eq_zero
         intro s _
         rw [MvPolynomial.notMem_support_iff.mp (fun hs => ha ⟨s, hs⟩), smul_zero]

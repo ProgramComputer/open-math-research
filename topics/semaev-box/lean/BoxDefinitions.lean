@@ -24,7 +24,7 @@ noncomputable def shift (f : MvPolynomial (Fin m) R) (u : Exp m) (e : ℕ) :=
 
 /-- A polynomial supported in the specified box and with coefficient one at its upper corner. -/
 def TopBox (D : ℕ) (f : MvPolynomial (Fin m) R) : Prop :=
-  (∀ a ∈ f.support, ∀ i, a i ≤ D) ∧ coeff (expMon (fun _ => D)) f = 1
+  (∀ a ∈ f.support, ∀ i, a i ≤ D) ∧ f.coeff (expMon (fun _ => D)) = 1
 
 /-- The shift whose upper budget corner is `x`. -/
 noncomputable def gridShift (D : ℕ) (h : Exp m → ℕ) (f : MvPolynomial (Fin m) R)
@@ -34,7 +34,7 @@ noncomputable def gridShift (D : ℕ) (h : Exp m → ℕ) (f : MvPolynomial (Fin
 /-- The coefficient matrix of the grid shifts with modulus and variable scalings. -/
 noncomputable def gridMatrix (D t : ℕ) (M : Finset (Exp m)) (h : Exp m → ℕ)
     (f : MvPolynomial (Fin m) R) (p B : R) : Matrix ↥M ↥M R := fun x y =>
-  p ^ (t - h x.val) * coeff (expMon y.val) (gridShift D h f x.val) * B ^ (∑ i, y.val i)
+  p ^ (t - h x.val) * (gridShift D h f x.val).coeff (expMon y.val) * B ^ (∑ i, y.val i)
 
 end BoxShift
 

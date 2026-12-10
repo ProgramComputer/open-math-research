@@ -73,8 +73,8 @@ theorem natAbs_det_scaledShiftMatrix_ge {m D t : ℕ} (M : Finset (Exp m))
     funext s x
     have hmap : MvPolynomial.map c (shift f (u s) (k s)) = shift g (u s) (k s) := by
       simp [shift, MvPolynomial.map_monomial, g]
-    change MvPolynomial.coeff (expMon x.val) (shift g (u s) (k s)) =
-      c (MvPolynomial.coeff (expMon x.val) (shift f (u s) (k s)))
+    change (shift g (u s) (k s)).coeff (expMon x.val) =
+      c ((shift f (u s) (k s)).coeff (expMon x.val))
     rw [← hmap, MvPolynomial.coeff_map]
   have hli : LinearIndependent ℚ (fun s => shift g (u s) (k s)) := by
     apply LinearIndependent.of_comp C
