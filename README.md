@@ -7,6 +7,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [A prism-slice split can destroy interlacing](topics/prism-splitting/README.md) | Disproof by an infinite family | 🟩 Full · Lean 4<br>🟩 Full · Rocq |
 | [Consecutive interlacing for permutations with every minimum cycle length](topics/long-cycle-excedances/all-cutoffs/README.md) | Proof for every $n\ge k\ge3$ by combining the repository and Bowen Zuo’s cutoff theorems | 🟩 Full · Lean 4.36.0 |
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
+| [Optimal determinant threshold for Semaev box shifts](topics/semaev-box/README.md) | Sharp bound for arbitrary pruning, with a secp256k1 corollary | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for three-edge packings on two-row ladders](topics/ladder-three/README.md) | Proof for every length at cap three | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for two-edge packings on two-row ladders](topics/ladder-two/README.md) | Proof for every length at cap two | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for five-edge packings on two-row ladders](topics/ladder-five/README.md) | Proof for every length at cap five | 🟩 Full · Lean 4.36.0 |
