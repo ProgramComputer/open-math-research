@@ -10,6 +10,8 @@ Every shift must budget its entire translated degree box, including internal zer
 
 **🟩 Full · Lean 4.36.0** for the determinant threshold and secp256k1 corollary.
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.25063349](https://zenodo.org/badge/DOI/10.5281/zenodo.25063349.svg)](https://doi.org/10.5281/zenodo.25063349)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](review.md) · [Independent checker](check.py) · [Standalone claim](lean/BoxStatement.lean) · [Lean proof](lean/BoxSolution.lean) · [Verification](verification.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/480)
 
 ## The question and prior work

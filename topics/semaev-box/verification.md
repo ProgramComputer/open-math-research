@@ -35,3 +35,9 @@ The dependency audit covered all twelve roots in the command above. Only `propex
 The [blind agent-assisted review](review.md) compared the statement and proof with the two source reports and the SEC 2 parameters. The [independent checker](check.py) tests the counting inequality on 131,322 positive-weight subsets and separately expands the four-variable Sylvester determinant. Run `python3 topics/semaev-box/check.py` with assertions enabled. The Lean proof uses no output of this computation.
 
 The verified theorem is about the integer matrix for the recursively defined polynomial. The interpretation as reduction of integral lifts is explained in the [argument](proof.md). There is no assertion that a small determinant solves a discrete logarithm.
+
+## Published source archive
+
+[Zenodo version DOI 10.5281/zenodo.25063349](https://doi.org/10.5281/zenodo.25063349) · [Verified main commit 790eeeed](https://github.com/ProgramComputer/open-math-research/commit/790eeeed9e5b3154c7311eae8bf2ce5d8e56f41b) · [Publication replay](https://github.com/ProgramComputer/open-math-research/actions/runs/48599891270)
+
+The publication build checked 17,736 declarations with Lean and Nanoda and passed the axiom and statement checks. Its export SHA-256 was `f2095b9f9c0a098d79da715692fc81099e2b70ea05b4001ae36ba7f2b62e45f3`. The archive contains just the 14 checked Lean sources from this build. To restore the project, run the preparation command above at the verified commit and extract the archive into `.box/` with paths preserved. The downloaded public ZIP had SHA-256 `7aa2bf15dfe381d494b2977039e2dd91a4fa96dd8163b3e02d4b9b40459458f9`. All 14 files matched the verified commit byte for byte.
