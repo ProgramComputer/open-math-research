@@ -10,6 +10,8 @@ In particular the upper bound is attained for every $m\ge3$, even at $k=\lceil n
 
 **🟩 Full · Lean 4.36.0** for attainment of the first fall bound.
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.25064285](https://zenodo.org/badge/DOI/10.5281/zenodo.25064285.svg)](https://doi.org/10.5281/zenodo.25064285)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](review.md) · [Independent computation](check.py) · [Formal statement](lean/KWGraded.lean) · [Lean theorem](lean/KWProof.lean) · [Verification](verification.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/479)
 
 ## Which question does this answer?
