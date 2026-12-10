@@ -6,6 +6,8 @@ Let $P_n(t)$ count unordered vertex-disjoint packings on the ordinary two-row la
 
 **🟩 Full · Lean 4.36.0** for cap four at every length.
 
+Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.25040344](https://zenodo.org/badge/DOI/10.5281/zenodo.25040344.svg)](https://doi.org/10.5281/zenodo.25040344)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Formal statement](lean/FourStatement.lean) · [Lean proof](lean/FourSolution.lean) · [Verification and reproduction](verification.md) · [Blind review](review.md)
 
 ProgramComputer posed the [fixed-cap classification question](https://github.com/ProgramComputer/open-math-research/issues/450) and developed this proof with AI assistance. [Per Alexandersson’s original “Two-row ladders” questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) concern caps [two](../ladder-two/README.md) and [three](../ladder-three/README.md). Cap four allows an entire square as one piece for the first time. The proof derives a 15-term recurrence and uses four intervals to control the signs of its adjacent determinants.

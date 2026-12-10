@@ -45,3 +45,9 @@ The [second stable run](https://github.com/ProgramComputer/open-math-research/ac
 The [stable verification run](https://github.com/ProgramComputer/open-math-research/actions/runs/48499824219) at [commit b8adbd2d](https://github.com/ProgramComputer/open-math-research/commit/b8adbd2d76ae43be926d0c6a983735e6e7397c19) passed. Lean 4.36.0 was the latest stable release. Lean's kernel and the independent Rust implementation Nanoda at `4c544ed4099c8227f07d5de77ad1e69fb0740a27` accepted the same 21,350 declarations. The SHA-256 of the export was `e8b346fded316323c1d5e617b22f9e2c2856f96dffba0a930d6d087b9a24c808`.
 
 The axiom audit of the eleven roots listed above found only `Classical.choice`, `Quot.sound` and `propext`. The exported theorem had exactly the type `Four.original : CapFourStatement.claim`. The workflow artifact includes the toolchain identifiers, axiom summary, comparison result and both kernel logs.
+
+## Published source archive
+
+[Zenodo version DOI 10.5281/zenodo.25040344](https://doi.org/10.5281/zenodo.25040344) · [Verified main commit 47b4fcfd](https://github.com/ProgramComputer/open-math-research/commit/47b4fcfd4cc7ac1a125d482ad1d6ca6e5781f893) · [Publication replay](https://github.com/ProgramComputer/open-math-research/actions/runs/48502459069)
+
+The publication build checked 21,350 declarations with Lean and Nanoda and passed the axiom and statement checks. Its export SHA-256 was `e8b346fded316323c1d5e617b22f9e2c2856f96dffba0a930d6d087b9a24c808`. The archive contains just the 39 checked Lean sources from this build. To restore the project, run the preparation command above at the verified commit and extract the archive into `.four/` with paths preserved. The downloaded public ZIP had SHA-256 `0008fb30a0e6f17cb6c8dfbe28eb5f35bbe1210ad98517ba5d445e381e822a3c`. All 39 files matched the verified commit byte for byte.
