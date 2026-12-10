@@ -6,7 +6,7 @@ Let $P_n(t)$ count unordered vertex-disjoint packings on the ordinary two-row la
 
 **Lean verification pending.**
 
-[Argument](proof.md) · [Exact checker](verify.py) · [Formal statement](lean/FiveStatement.lean) · [Lean development](lean/FiveSolution.lean) · [Verification](verification.md)
+[Argument](proof.md) · [Manuscript](paper.tex) · [Blind review](review.md) · [Exact checker](verify.py) · [Formal statement](lean/FiveStatement.lean) · [Lean development](lean/FiveSolution.lean) · [Verification](verification.md)
 
 ProgramComputer proposed the [fixed-cap classification](https://github.com/ProgramComputer/open-math-research/issues/450) and developed this argument with AI assistance. [Per Alexandersson’s two-row ladder questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) concern [cap two](../ladder-two/README.md) and [cap three](../ladder-three/README.md). The five-edge case sits between [cap four](../ladder-four/README.md), which works at every length, and [cap six](../ladder-six/README.md), which fails at length 89.
 

@@ -19,14 +19,30 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
+      - name: Allow space for the large integer certificates
+        run: |
+          free -h
+          df -h .
+          if (( $(df --output=avail -k . | tail -1) > 42000000 )); then
+            swap="$RUNNER_TEMP/ladder-five.swap"
+            if sudo fallocate -l 16G "$swap" && sudo chmod 600 "$swap" && sudo mkswap "$swap" && sudo swapon "$swap"; then
+              free -h
+            else
+              sudo rm -f "$swap"
+              echo "Additional swap unavailable on this worker"
+            fi
+          fi
       - working-directory: .five
         env:
-          LEAN_NUM_THREADS: 2
+          LEAN_NUM_THREADS: 1
         run: |
           set -eo pipefail
           mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean OpenMathResearch/*.lean | sort -u)
           lake exe cache get "${imports[@]}"
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake build FiveStrideCertificate FiveBoundary
+          lake build FiveInitialResidual
+          lake build FiveChecks
           lake build $(for f in *.lean; do basename "$f" .lean; done)
       - name: Replay the closed export and compare the source statement
         run: |

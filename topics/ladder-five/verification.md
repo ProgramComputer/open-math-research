@@ -27,6 +27,18 @@ uv run --with python-flint==0.9.0 python topics/ladder-five/verify.py
 
 The [preparation script](lean/prepare.sh) stages the shared ports, normalizes helper visibility and removes the unrelated cap-three data import from the polynomial arithmetic. The [workflow](../../.github/workflows/ladder-five.yml) limits cache downloads to imported modules. The [type check](lean/compare.py) requires the definition of `CapFiveStatement.claim` and the exported theorem to have exactly that type.
 
-## Development status
+## Independent checks
 
-The exact checker passed all 2,334 polynomial sign checks and the boundary tests. Local Lean 4.33.1 checked the moving boundary and the endpoint propagation, using only the three standard axioms. The complete build, independent kernel replay, statement comparison and blind review are pending.
+An [independent blind agent](review.md) compared the statement with the original graph definitions and checked the mathematical proof. The [independent checker](independent_check.py) used 41 oriented states and enumerated all edge subsets through seven columns. Both checkers verified all 2,334 polynomial signs and the endpoint tests. Run the second checker from the repository root with
+
+```bash
+uv run --with python-flint==0.9.0 python topics/ladder-five/independent_check.py
+```
+
+[FiveInitialResidual](lean/FiveInitialResidual.lean) partitions the initial 210 residuals into seven batches. For the stride-two recurrence, [FiveStrideCertificate](lean/FiveStrideCertificate.lean) checks all 421 coefficients in the product of the monic annihilator with its reflection. [FiveStride](lean/FiveStride.lean) evaluates the identity at the forward shift. [FiveBlocks](lean/FiveBlocks.lean) splits homogeneous polynomial evaluations into shorter lists to reduce intermediate integer sizes.
+
+## Build history
+
+The [initial stable build](https://github.com/ProgramComputer/open-math-research/actions/runs/48545503350) checked the graph transfer and recurrence but stopped at a recursion limit in the boundary argument and unfinished coefficient identities in the stride proof. The update specifies the common minuend explicitly and uses natural-number subtraction bounds and the current mathlib lemma for coefficients of sums. These were formal proof obligations. The integer certificate is unchanged.
+
+The end-to-end stable build and independent kernel replay are pending.

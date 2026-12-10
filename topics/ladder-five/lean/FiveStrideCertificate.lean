@@ -1,6 +1,6 @@
 import FiveResidual
 import FiveStride
-import Mathlib.Algebra.Polynomial.Degree.Lemmas
+import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
 open scoped BigOperators
 open Polynomial
@@ -26,21 +26,43 @@ private theorem repCoeff (w : ℕ) (x : ℝ) {k : ℕ} (hk : k = 1 ∨ k = 2) (n
   unfold packedCoeff
   split
   · simpa using repC w x 1
-  · split
-    · rename_i i _
+  · cases hi : strideIndex 210 k n with
+    | some i =>
       have hu : Rep w x (Y w) (x*1) := by simpa using repY w x
       have hv : Rep w x (C 1) 1 := by simpa using repC w x 1
       have hh := repHom hu hv _ _ (clen k hk i)
       simpa using (repC w x 0).sub hh
-    · simpa using repC w x 0
+    | none => simpa using repC w x 0
+
+private noncomputable def reflected (a : Fin 210 → ℝ) : ℝ[X] :=
+  stridePoly 210 1 (fun i => (-1 : ℝ)^(209-i.val) * a i)
+
+private theorem coeff_reflected (a : Fin 210 → ℝ) (n : ℕ) :
+    (reflected a).coeff n = (-1 : ℝ)^n * (stridePoly 210 1 a).coeff n := by
+  rw [reflected, coeff_stride 210 1 (by decide), coeff_stride 210 1 (by decide)]
+  by_cases hn : n = 210
+  · subst n
+    norm_num
+  · have hn' : n ≠ 210*1 := by simpa using hn
+    simp only [hn', if_false]
+    unfold strideIndex
+    by_cases h : n/1 < 210 ∧ n%1 = 0
+    · rw [dif_pos h]
+      have hlt : n < 210 := by simpa using h.1
+      have he : 209 - (209 - n / 1) = n := by rw [Nat.div_one]; omega
+      change -((-1 : ℝ)^(209-(209-n/1))*a _) = (-1 : ℝ)^n * -a _
+      rw [he]
+      ring
+    · rw [dif_neg h]
+      simp
 
 private def signedCoeff (w n : ℕ) : Code :=
   C ((-1 : ℤ)^n) * packedCoeff w 1 n
 
 private theorem repSigned (w : ℕ) (x : ℝ) (n : ℕ) :
     Rep w x (signedCoeff w n)
-      (((stridePoly 210 1 (fun i => ev x (coeff 1 i))).comp (-X)).coeff n) := by
-  rw [Polynomial.coeff_comp_neg_X]
+      ((reflected (fun i => ev x (coeff 1 i))).coeff n) := by
+  rw [coeff_reflected]
   simpa [signedCoeff, mul_comm] using
     (repC w x ((-1 : ℤ)^n)).mul (repCoeff w x (.inl rfl) n)
 
@@ -50,7 +72,7 @@ private def productCheck (w n : ℕ) : Bool :=
 
 private theorem productCheck_ok (w : ℕ) (x : ℝ) (n : ℕ) (h : productCheck w n) :
     let p := stridePoly 210 1 (fun i => ev x (coeff 1 i))
-    (p.comp (-X) * p).coeff n = (stridePoly 210 2 (fun i => ev x (coeff 2 i))).coeff n := by
+    (reflected (fun i => ev x (coeff 1 i)) * p).coeff n = (stridePoly 210 2 (fun i => ev x (coeff 2 i))).coeff n := by
   dsimp only
   rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range]
   exact (repSum _ _ (fun i => (repSigned w x i.val).mul
@@ -62,7 +84,7 @@ private theorem productChecks : allOn 0 421 (productCheck 225) = true := by deci
 polynomial by its value at the negative of the shift. -/
 theorem stridePoly_product (x : ℝ) :
     let p := stridePoly 210 1 (fun i => ev x (coeff 1 i))
-    p.comp (-X) * p = stridePoly 210 2 (fun i => ev x (coeff 2 i)) := by
+    reflected (fun i => ev x (coeff 1 i)) * p = stridePoly 210 2 (fun i => ev x (coeff 2 i)) := by
   dsimp only
   ext n
   by_cases hn : n < 421
@@ -70,10 +92,10 @@ theorem stridePoly_product (x : ℝ) :
   · rw [coeff_stride_large 210 2 (by decide) _ _ (by omega), Polynomial.coeff_mul]
     refine Finset.sum_eq_zero ?_
     intro i hi
-    have hn' := Finset.Nat.mem_antidiagonal.mp hi
+    have hn' := Finset.mem_antidiagonal.mp hi
     by_cases hl : 210 < i.1
-    · rw [Polynomial.coeff_comp_neg_X, coeff_stride_large 210 1 (by decide) _ _ (by omega)]
+    · rw [coeff_reflected, coeff_stride_large 210 1 (by decide) _ i.1 (by omega)]
       simp
-    · rw [coeff_stride_large 210 1 (by decide) _ _ (by omega), mul_zero]
+    · rw [coeff_stride_large 210 1 (by decide) _ i.2 (by omega), mul_zero]
 
 end Five.Packed

@@ -139,6 +139,7 @@ private theorem signed108_eq (f : ℝ → ℕ → ℝ)
       intro i _
       rw [ih _ (by omega) (by omega)]
 
+set_option maxRecDepth 16000 in
 private theorem stride108 (u : ℕ → ℝ)
     (hu : ∀ n, u (n+21) = ∑ i : Fin 21, (signedLags108 i : ℝ) * u (n+(20-i.val)))
     (hi : ∀ n < 84, u n = values108 n)
@@ -151,7 +152,7 @@ private theorem stride108 (u : ℕ → ℝ)
         ∑ j : Fin 21, (signedLags108 j : ℝ) * u (m+(20-j.val)+k) := by
       simpa [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hu (m+k)
     simp only [v, q, mul_sub, Finset.sum_sub_distrib, Finset.mul_sum]
-    congr 1
+    refine congrArg (fun z : ℝ => (∑ j : Fin 21, (signedLags108 j : ℝ) * u (m+(20-j.val)+63)) - z) ?_
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl
     intro i _
