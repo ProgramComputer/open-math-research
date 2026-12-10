@@ -1,0 +1,47 @@
+name: Five-edge ladder interlacing
+on:
+  pull_request:
+    branches: [research, main]
+    paths: ['shared/lean/publication/**', 'shared/lean/Endpoint.lean', 'shared/lean/OpenMathResearch/AlternatingSignRoots.lean', 'shared/lean/OpenMathResearch/OrientedNegativeInterlace.lean', 'topics/ladder-three/lean/LadderPoly.lean', 'topics/ladder-three/lean/LadderRoots.lean', 'topics/ladder-six/lean/Six*.lean', 'topics/ladder-five/lean/**', '.github/workflows/ladder-five.yml']
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/ladder-five/lean/prepare.sh
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .five
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - working-directory: .five
+        env:
+          LEAN_NUM_THREADS: 2
+        run: |
+          set -eo pipefail
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean OpenMathResearch/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake build $(for f in *.lean; do basename "$f" .lean; done)
+      - name: Replay the closed export and compare the source statement
+        run: |
+          bash shared/lean/publication/replay-kernel.sh .five "$RUNNER_TEMP/audit" five \
+            FiveSolution -- Five.original Five.allRows Five.recF Five.F_initial Five.degree \
+            Five.Packed.gap Five.boundary Five.determinant_recurrence Five.propagate_positive Six.connected_iff_noCut Six.poly_output
+          python3 -I topics/ladder-five/lean/compare.py "$RUNNER_TEMP/audit/five/solution.ndjson" | tee "$RUNNER_TEMP/audit/five/statement.txt"
+          grep -q '^PASS:' "$RUNNER_TEMP/audit/five/statement.txt"
+      - name: Save kernel and statement reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-five-verification
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/audit/five/*.txt
+            ${{ runner.temp }}/audit/five/*.log
+            ${{ runner.temp }}/audit/five/summary.json

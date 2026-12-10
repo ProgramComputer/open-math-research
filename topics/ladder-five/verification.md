@@ -1,0 +1,32 @@
+# Verifying the cap-five ladder theorem
+
+[Five.original](lean/FiveSolution.lean) targets the [separate statement](lean/FiveStatement.lean) directly. It gives the degrees, complete root multisets with strict decreasing enumerations, negative signs and both gap inequalities. The statement imports [graph definitions](../ladder-six/lean/SixGraph.lean) and mathlib. It enumerates families of edge sets and imposes connectivity, vertex disjointness and the five-edge bound.
+
+## Formal argument
+
+1. [Graph transfer](../ladder-six/lean/SixTransfer.lean) and [connectivity](../ladder-six/lean/SixConnectivity.lean) apply to arbitrary caps. [FiveTransfer](lean/FiveTransfer.lean) implements the 26-state reduction. [FiveCert](lean/FiveCert.lean) checks the first 22 observation vectors, and [FiveRec](lean/FiveRec.lean) proves the recurrence and all initial values. [FiveDegree](lean/FiveDegree.lean) counts vertices to bound the number of pieces.
+2. [FiveSeries](lean/FiveSeries.lean) proves propagation of a zero residual by Cayley–Hamilton on the exterior square. [FiveIdentities](lean/FiveIdentities.lean) supplies the recurrence identities for both strides. This justifies the [candidate lag lists](lean/FiveLags.lean) without assuming any determinant formula for them. Lean indexes the determinant in the written proof at $n+1$ by $n$.
+3. [Radix](lean/Radix.lean) proves soundness of the packed integer tests. For a polynomial with integer coefficients the code stores its value at $B=2^{w+1}$ and an upper bound on the sum of absolute coefficients. The bound must be below $B/2$. A negative low coefficient would give a residue in the upper half of the radix range. A mask checks the high bit of each digit, and a size check excludes untested digits. Removing the low digit and iterating proves nonnegativity. A nonzero low digit gives strict positivity even at zero. The same size bound makes equality at the radix decisive for identities.
+4. [FiveEval](lean/FiveEval.lean) connects this arithmetic to the row recurrence. [FivePatches](lean/FivePatches.lean), [FiveChecks](lean/FiveChecks.lean) and [FiveLagSigns](lean/FiveLagSigns.lean) turn sign checks into real inequalities. [FivePropagate](lean/FivePropagate.lean) and [FiveGap](lean/FiveGap.lean) extend them to all lengths. [FiveBoundary](lean/FiveBoundary.lean) supplies the endpoint signs for [root induction](../ladder-three/lean/LadderRoots.lean).
+
+## Reproduction
+
+Use Lean 4.36.0 at `611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9`, mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and the [shared manifest](../../shared/lean/publication/lake-manifest.json). From the repository root on Linux with a clean `.five` directory, run
+
+```bash
+bash topics/ladder-five/lean/prepare.sh
+(cd .five && lake exe cache get && LEAN_NUM_THREADS=2 lake build FiveSolution)
+out=$(mktemp -d)
+bash shared/lean/publication/replay-kernel.sh .five "$out" five \
+  FiveSolution -- Five.original Five.allRows Five.recF Five.F_initial Five.degree \
+  Five.Packed.gap Five.boundary Five.determinant_recurrence Five.propagate_positive \
+  Six.connected_iff_noCut Six.poly_output
+python3 -I topics/ladder-five/lean/compare.py "$out/five/solution.ndjson"
+uv run --with python-flint==0.9.0 python topics/ladder-five/verify.py
+```
+
+The [preparation script](lean/prepare.sh) stages the shared ports, normalizes helper visibility and removes the unrelated cap-three data import from the polynomial arithmetic. The [workflow](../../.github/workflows/ladder-five.yml) limits cache downloads to imported modules. The [type check](lean/compare.py) requires the definition of `CapFiveStatement.claim` and the exported theorem to have exactly that type.
+
+## Development status
+
+The exact checker passed all 2,334 polynomial sign checks and the boundary tests. Local Lean 4.33.1 checked the moving boundary and the endpoint propagation, using only the three standard axioms. The complete build, independent kernel replay, statement comparison and blind review are pending.
