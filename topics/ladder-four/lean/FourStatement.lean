@@ -10,7 +10,7 @@ open scoped Classical
 The cap is imposed on the cardinality of each edge set. -/
 noncomputable def count (n : ℕ) : ℝ[X] :=
   ∑ p ∈ (Six.grid n).powerset.powerset.filter
-    (fun p => Six.Valid p ∧ ∀ a ∈ p, a.card ≤ 4), X ^ p.card
+    (fun p => Six.Valid p ∧ Six.Small 4 p), X ^ p.card
 
 def claim : Prop :=
   ∀ n : ℕ, 1 ≤ n →

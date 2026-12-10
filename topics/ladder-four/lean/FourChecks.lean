@@ -15,7 +15,7 @@ theorem early {f : ℕ → ℝ} {x : ℝ} (hf : Rows x f) (hx : 0 < x)
       interval_cases n <;> norm_num [small, bound]
     constructor
     · exact .inl rfl
-    · exact ⟨by decide,by decide⟩
+    · norm_num [small]
     · change ((0:ℤ):ℝ) < x*(↑(1:ℤ) : ℝ)
       simpa using hx
     · rw [eq]

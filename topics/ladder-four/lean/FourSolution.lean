@@ -17,6 +17,7 @@ theorem allRows (n : ℕ) :
   intro m x hx hb
   exact Packed.gap (f := F x) ⟨F_initial x, recF x⟩ m hx hb
 
+set_option maxHeartbeats 3000000
 theorem original : CapFourStatement.claim := by
   intro n _
   obtain ⟨r,s,hr,hs,o⟩ := allRows n
