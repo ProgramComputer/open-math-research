@@ -1,0 +1,45 @@
+name: Semaev box-shift threshold
+on:
+  pull_request:
+    branches: [research, main]
+    paths: ['shared/lean/publication/**', 'topics/semaev-box/lean/**', '.github/workflows/semaev-box.yml']
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/semaev-box/lean/prepare.sh
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .box
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Build from the Sylvester recurrence and the integer matrix definition
+        working-directory: .box
+        env:
+          LEAN_NUM_THREADS: 2
+        run: |
+          set -eo pipefail
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          lake build BoxSolution
+      - name: Replay the closed proof and compare both original statements
+        run: |
+          bash shared/lean/publication/replay-kernel.sh .box "$RUNNER_TEMP/audit" box BoxSolution -- BoxShift.original BoxShift.secp256k1 BoxShift.threshold BoxShift.upper BoxShift.sharp BoxShift.independent_shift_upper BoxShift.det_gridMatrix BoxShift.det_gridMatrix_attain BoxShift.natAbs_det_scaledShiftMatrix_ge BoxShift.Semaev.topBox BoxShift.Semaev.coeff_polynomial BoxShift.Semaev.fold_top
+          python3 -I topics/semaev-box/lean/compare.py "$RUNNER_TEMP/audit/box/solution.ndjson" | tee "$RUNNER_TEMP/audit/box/statement.txt"
+          test "$(grep -c '^PASS:' "$RUNNER_TEMP/audit/box/statement.txt")" = 2
+      - name: Save kernel and statement reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: semaev-box-verification
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/audit/box/*.txt
+            ${{ runner.temp }}/audit/box/*.log
+            ${{ runner.temp }}/audit/box/summary.json
