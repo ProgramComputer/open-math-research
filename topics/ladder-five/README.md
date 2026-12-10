@@ -2,9 +2,9 @@
 
 Let $P_n(t)$ count unordered vertex-disjoint packings on the ordinary two-row ladder with $n$ columns. Each piece is a connected set of one through five edges and contributes a factor $t$. Distinct edge sets count separately. Vertices may remain unused.
 
-**Proposed theorem.** For every $n\ge1$, $P_n$ has $n$ simple negative roots. Each gap between successive roots of $P_{n+1}$ contains exactly one root of $P_n$.
+**Theorem.** For every $n\ge1$, $P_n$ has $n$ simple negative roots. Each gap between successive roots of $P_{n+1}$ contains exactly one root of $P_n$.
 
-**Lean verification pending.**
+**🟩 Full · Lean 4.36.0** for cap five at every length.
 
 [Argument](proof.md) · [Manuscript](paper.tex) · [Blind review](review.md) · [Exact checker](verify.py) · [Formal statement](lean/FiveStatement.lean) · [Lean development](lean/FiveSolution.lean) · [Verification](verification.md)
 

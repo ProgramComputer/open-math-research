@@ -1,6 +1,6 @@
 # Verifying the cap-five ladder theorem
 
-[Five.original](lean/FiveSolution.lean) targets the [separate statement](lean/FiveStatement.lean) directly. It gives the degrees, complete root multisets with strict decreasing enumerations, negative signs and both gap inequalities. The statement imports [graph definitions](../ladder-six/lean/SixGraph.lean) and mathlib. It enumerates families of edge sets and imposes connectivity, vertex disjointness and the five-edge bound.
+[Five.original](lean/FiveSolution.lean) proves the [separate statement](lean/FiveStatement.lean) directly. It gives the degrees, complete root multisets with strict decreasing enumerations, negative signs and both gap inequalities. The statement imports [graph definitions](../ladder-six/lean/SixGraph.lean) and mathlib. It enumerates families of edge sets and imposes connectivity, vertex disjointness and the five-edge bound.
 
 ## Formal argument
 
@@ -44,4 +44,8 @@ The [initial stable build](https://github.com/ProgramComputer/open-math-research
 
 The [second run](https://github.com/ProgramComputer/open-math-research/actions/runs/48546563994) passed the boundary and reflected product checks before the hosted runner lost contact. The cause was not established. The next revision changed the identity encoding, divided the reflected product into twelve batches and reduced the residual batch size to seven. The [review addendum](optimization.md) explains why this preserves the mathematical argument. The seven batches mentioned in the earlier review describe the earlier implementation.
 
-The end-to-end stable build and independent kernel replay are pending.
+## Stable build
+
+The [stable verification run](https://github.com/ProgramComputer/open-math-research/actions/runs/48567182184) at [commit f5aeef0e](https://github.com/ProgramComputer/open-math-research/commit/f5aeef0ea630a2fdcfaaeaf9b773365ecca7bb15) passed. Lean 4.36.0 was the latest stable release. Lean's kernel and the independent Rust implementation Nanoda at `4c544ed4099c8227f07d5de77ad1e69fb0740a27` accepted the same 21,987 declarations. The SHA-256 of the export was `bcd061e8e8029acaa2e706a99f6969bb92b78b3d86ba1454f30fcc8ee5edc306`.
+
+The axiom audit of the eleven roots listed above found only `Classical.choice`, `Quot.sound` and `propext`. The exported theorem had exactly the type `Five.original : CapFiveStatement.claim`. The workflow artifact includes the toolchain identifiers, axiom summary, comparison result and both kernel logs.

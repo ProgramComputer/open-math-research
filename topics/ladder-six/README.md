@@ -20,4 +20,4 @@ The [graph definition](lean/SixGraph.lean) uses actual edges. The [transfer theo
 
 ProgramComputer proposed this extension on December 5, 2026 and developed the disproof with AI assistance. Per Alexandersson’s [“Two-row ladders” questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) concern [cap two](../ladder-two/README.md) and [cap three](../ladder-three/README.md). Both positive theorems stand.
 
-The true classification remains open. The [broader computational investigation](../ladder-three/classification/README.md) records additional obstructions, including the earlier pair 84 and 85, and finite evidence for caps four and five. Those computations lie outside this Lean theorem.
+The true classification remains open. The [broader computational investigation](../ladder-three/classification/README.md) records additional obstructions, including the earlier pair 84 and 85, and finite evidence for caps four and five. Those computations lie outside this Lean theorem. Separate all-length proofs cover [cap four](../ladder-four/README.md) and [cap five](../ladder-five/README.md).
