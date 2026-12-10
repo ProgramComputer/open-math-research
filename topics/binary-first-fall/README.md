@@ -1,6 +1,6 @@
 # First fall degree of binary summation polynomials
 
-**Proposed theorem.** Take $3\le m\le k\le n$ with $n-1\le m(k-m+1)(m-1)$. In $\mathbb F_{2^n}$ use the first $k$ powers starting at $1$ of any element of degree $n$ as the input basis. For every ordinary binary curve in the model of the paper, any nonzero final argument and any output basis, the first fall degree of the descended $S_{m+1}$ equations is
+**Theorem.** Take $3\le m\le k\le n$ with $n-1\le m(k-m+1)(m-1)$. In $\mathbb F_{2^n}$ use the first $k$ powers starting at $1$ of any element of degree $n$ as the input basis. For every ordinary binary curve in the model of the paper, any nonzero final argument and any output basis, the first fall degree of the descended $S_{m+1}$ equations is
 
 $$
 m(m-1)+1.
@@ -8,9 +8,9 @@ $$
 
 In particular the upper bound is attained for every $m\ge3$, even at $k=\lceil n/m\rceil$ for $n\ge2m^2$.
 
-**Lean verification pending** for the full statement on the publication toolchain.
+**🟩 Full · Lean 4.36.0** for attainment of the first fall bound.
 
-[Proof](proof.md) · [Formal statement](lean/KWGraded.lean) · [Lean theorem](lean/KWProof.lean) · [Verification](verification.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/479)
+[Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](review.md) · [Independent computation](check.py) · [Formal statement](lean/KWGraded.lean) · [Lean theorem](lean/KWProof.lean) · [Verification](verification.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/479)
 
 ## Which question does this answer?
 
