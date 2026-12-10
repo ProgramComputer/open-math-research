@@ -87,8 +87,8 @@ private theorem repBPair {w k d : ℕ} {y x z r s : ℝ} {u v rc sc : Code}
 
 /-- A verified packed slot certifies the corresponding unscaled weight. -/
 theorem lagB_positive {w k d : ℕ} {y x z r s : ℝ} {u v rc sc : Code}
-    (hu : Rep w y u (x*z)) (hv : Rep w y v z)
-    (hr : Rep w y rc (16*r*z^d)) (hs : Rep w y sc (16*s*z^(2*d)))
+    (hu : Rep (base w) y u (x*z)) (hv : Rep (base w) y v z)
+    (hr : Rep (base w) y rc (16*r*z^d)) (hs : Rep (base w) y sc (16*s*z^(2*d)))
     (hlen : ∀ i : Fin 210, (coeff k i).length ≤ d*(i.val+1)+1)
     (hy : 0 ≤ y) (hz : 0 < z) (j : ℕ) (hhi : j ≤ 210)
     (h : pos w (d*j+1) (bCode u v rc sc k d j).2) :

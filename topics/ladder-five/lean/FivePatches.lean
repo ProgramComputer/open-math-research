@@ -24,8 +24,8 @@ def p₄ : Patch := ⟨3700,1,8,1,108,1,[0,128],[0,0,0,0,8]⟩
 
 namespace Patch
 variable (p : Patch)
-def u := C p.hi + C p.lo * Y p.w
-def v := C p.hd + C p.ld * Y p.w
+def u := C p.hi + C p.lo * Y (base p.w)
+def v := C p.hd + C p.ld * Y (base p.w)
 def rc := hom p.u p.v (2*p.k) p.R
 def sc := hom p.u p.v (2*(2*p.k)) p.S
 noncomputable def r (x : ℝ) := ev x p.R / 16
@@ -49,22 +49,22 @@ structure Valid (x : ℝ) : Prop where
 
 variable {p} {x : ℝ}
 theorem Valid.codes (h : p.Valid x) :
-    ∃ y z : ℝ, 0 ≤ y ∧ 0 < z ∧ Rep p.w y p.u (x*z) ∧ Rep p.w y p.v z ∧
-      Rep p.w y p.rc (16*p.r x*z^(2*p.k)) ∧ Rep p.w y p.sc (16*p.s x*z^(2*(2*p.k))) := by
+    ∃ y z : ℝ, 0 ≤ y ∧ 0 < z ∧ Rep (base p.w) y p.u (x*z) ∧ Rep (base p.w) y p.v z ∧
+      Rep (base p.w) y p.rc (16*p.r x*z^(2*p.k)) ∧ Rep (base p.w) y p.sc (16*p.s x*z^(2*(2*p.k))) := by
   let y := (p.hi-x*p.hd)/(x*p.ld-p.lo)
   let z := (p.hd:ℝ)+p.ld*y
   have ht := sub_pos.mpr h.low
   have hy : 0 ≤ y := div_nonneg (sub_nonneg.mpr h.high) ht.le
   have hz : 0 < z := add_pos_of_pos_of_nonneg (Int.cast_pos.mpr h.den.1)
     (mul_nonneg (Int.cast_pos.mpr h.den.2).le hy)
-  have hu : Rep p.w y p.u (x*z) := by
+  have hu : Rep (base p.w) y p.u (x*z) := by
     have eq : (p.hi:ℝ) + p.lo*y = x*z := by
       have hh : y * (x*p.ld-p.lo) = p.hi-x*p.hd := div_mul_cancel₀ _ ht.ne'
       unfold z
       linarith
     rw [← eq]
     exact (repC _ _ _).add ((repC _ _ _).mul (repY _ _))
-  have hv : Rep p.w y p.v z := (repC _ _ _).add ((repC _ _ _).mul (repY _ _))
+  have hv : Rep (base p.w) y p.v z := (repC _ _ _).add ((repC _ _ _).mul (repY _ _))
   refine ⟨y,z,hy,hz,hu,hv,?_,?_⟩
   · rw [show 16*p.r x = ev x p.R by unfold r; ring]
     exact repHom hu hv _ _ h.rd
@@ -83,7 +83,7 @@ theorem initialPos {f : ℕ → ℝ} (hf : Rows x f) (h : p.Valid x)
     exact pos_of_mul_pos_left ((hd n).positive hy ok) (by positivity)
   · rename_i hn
     rw [if_neg hn] at ok
-    have he := ((((repC p.w y 16).mul (hd n)).sub (hr.mul (hd (n-p.k)))).sub
+    have he := ((((repC (base p.w) y 16).mul (hd n)).sub (hr.mul (hd (n-p.k)))).sub
       (hs.mul (hd (n-2*p.k)))).positive hy ok
     push_cast at he
     have h1 : z^(2*p.k) * z^(2*(n-p.k)+2) = z^(2*n+2) := by rw [← pow_add]; congr 1; omega

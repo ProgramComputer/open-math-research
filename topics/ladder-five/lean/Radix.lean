@@ -143,13 +143,13 @@ structure Code where
   size : ℕ
 
 def C (i : ℤ) : Code := ⟨i,i.natAbs⟩
-def Y (w : ℕ) : Code := ⟨base w,1⟩
+def Y (w : ℕ) : Code := ⟨w,1⟩
 instance : Add Code := ⟨fun p q => ⟨p.val + q.val,p.size + q.size⟩⟩
 instance : Mul Code := ⟨fun p q => ⟨p.val * q.val,p.size * q.size⟩⟩
 instance : Sub Code := ⟨fun p q => ⟨p.val - q.val,p.size + q.size⟩⟩
 instance : Pow Code ℕ := ⟨fun p i => ⟨p.val^i,p.size^i⟩⟩
 def Rep (w : ℕ) (y : ℝ) (c : Code) (r : ℝ) : Prop :=
-  ∃ p : Co, enc ↑(base w) p = c.val ∧ mass p ≤ c.size ∧ ev y p = r
+  ∃ p : Co, enc ↑w p = c.val ∧ mass p ≤ c.size ∧ ev y p = r
 variable {w : ℕ} {y a b : ℝ} {u v : Code}
 theorem repC (w : ℕ) (y : ℝ) (i : ℤ) : Rep w y (C i) i :=
   ⟨[i], by simp [enc,C], by simp [mass,C], by simp [ev]⟩
@@ -187,7 +187,7 @@ def pos (w n : ℕ) (u : Code) : Bool :=
   decide (u.size < half w) && decide (v % base w ≠ 0) &&
     decide (v < base w ^ n) && decide (v &&& mask w n = 0)
 
-theorem Rep.positive (hu : Rep w y u a) (hy : 0 ≤ y) {n : ℕ} (ht : pos w n u) : 0 < a := by
+theorem Rep.positive (hu : Rep (base w) y u a) (hy : 0 ≤ y) {n : ℕ} (ht : pos w n u) : 0 < a := by
   obtain ⟨p,hp,mp,rfl⟩ := hu
   simp only [pos,Bool.and_eq_true,decide_eq_true_eq] at ht
   obtain ⟨⟨⟨sm, nz⟩, lt⟩, ht⟩ := ht
@@ -224,18 +224,30 @@ theorem Rep.positive (hu : Rep w y u a) (hy : 0 ≤ y) {n : ℕ} (ht : pos w n u
 
 def equal (w : ℕ) (u v : Code) : Bool :=
   decide ((u-v).size < half w) && decide ((u-v).val = 0)
-theorem enc_zero {p : Co} (sm : mass p < half w) (h : enc (base w) p = 0) (y : ℝ) :
+/-- The identity checker may use any radix larger than every absolute
+coefficient. An odd offset keeps nonzero high-degree terms visible in
+the low bits of the integer during kernel reduction. -/
+def oddBase (w : ℕ) := base w + 1000000007
+
+theorem enc_zero {p : Co} (sm : mass p < half w) (h : enc (oddBase w) p = 0) (y : ℝ) :
     ev y p = 0 := by
   induction p with
   | nil => rfl
   | cons a p ih =>
     rw [mass] at sm
     rw [enc] at h
-    have h' := head_tail (w:=w) (v:=0) (a:=a) (t:=enc ↑(base w) p) (by simpa using h)
-      (by omega) (by simpa using half_pos w)
-    simp only [Nat.zero_mod,Nat.zero_div,Int.natCast_zero] at h'
-    rw [ev,h'.1,ih (by omega) h'.2]; simp
-theorem Rep.eq (hu : Rep w y u a) (hv : Rep w y v b) (ht : equal w u v) : a=b := by
+    have ht : enc (oddBase w) p = 0 := by
+      by_contra hn
+      have ha : a = -((oddBase w : ℤ) * enc (oddBase w) p) := eq_neg_of_add_eq_zero_left h
+      have hm := congrArg Int.natAbs ha
+      rw [Int.natAbs_neg,Int.natAbs_mul,Int.natAbs_natCast] at hm
+      have ge := Nat.le_mul_of_pos_right (oddBase w) (Int.natAbs_pos.mpr hn)
+      have hb : half w ≤ oddBase w := by unfold oddBase; rw [base_twice]; omega
+      omega
+    have ha : a = 0 := by simpa [ht] using h
+    rw [ev,ha,ih (by omega) ht]; simp
+theorem Rep.eq (hu : Rep (oddBase w) y u a) (hv : Rep (oddBase w) y v b)
+    (ht : equal w u v) : a=b := by
   obtain ⟨p,hp,mp,hf⟩ := hu.sub hv
   simp only [equal,Bool.and_eq_true,decide_eq_true_eq] at ht
   exact sub_eq_zero.mp (hf.symm.trans (enc_zero (mp.trans_lt ht.1) (hp.trans ht.2) y))

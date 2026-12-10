@@ -40,10 +40,34 @@ jobs:
           mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean OpenMathResearch/*.lean | sort -u)
           lake exe cache get "${imports[@]}"
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-          lake build FiveStrideCertificate FiveBoundary
-          lake build FiveInitialResidual
-          lake build FiveChecks
-          lake build $(for f in *.lean; do basename "$f" .lean; done)
+      - name: Check reflected product and endpoint
+        working-directory: .five
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          free -h
+          /usr/bin/time -v lake build FiveStrideCertificate FiveBoundary
+      - name: Check 210 determinant residuals
+        working-directory: .five
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          free -h
+          /usr/bin/time -v lake build FiveInitialResidual
+      - name: Check initial determinant inequalities
+        working-directory: .five
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          free -h
+          /usr/bin/time -v lake build FiveChecks
+      - name: Check lag signs and assemble graph theorem
+        working-directory: .five
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          free -h
+          /usr/bin/time -v lake build $(for f in *.lean; do basename "$f" .lean; done)
       - name: Replay the closed export and compare the source statement
         run: |
           bash shared/lean/publication/replay-kernel.sh .five "$RUNNER_TEMP/audit" five \

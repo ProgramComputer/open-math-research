@@ -15,7 +15,7 @@ set_option maxRecDepth 64000
 private def packedCoeff (w k n : ℕ) : Code :=
   if n = 210*k then C 1 else
     match strideIndex 210 k n with
-    | some i => C 0 - hom (Y w) (C 1) (2*k*(i.val+1)) (coeff k i)
+    | some i => C 0 - direct w (coeff k i)
     | none => C 0
 
 private theorem repCoeff (w : ℕ) (x : ℝ) {k : ℕ} (hk : k = 1 ∨ k = 2) (n : ℕ) :
@@ -28,10 +28,7 @@ private theorem repCoeff (w : ℕ) (x : ℝ) {k : ℕ} (hk : k = 1 ∨ k = 2) (n
   · simpa using repC w x 1
   · cases hi : strideIndex 210 k n with
     | some i =>
-      have hu : Rep w x (Y w) (x*1) := by simpa using repY w x
-      have hv : Rep w x (C 1) 1 := by simpa using repC w x 1
-      have hh := repHom hu hv _ _ (clen k hk i)
-      simpa using (repC w x 0).sub hh
+      simpa using (repC w x 0).sub (repDirect w x (coeff k i))
     | none => simpa using repC w x 0
 
 private noncomputable def reflected (a : Fin 210 → ℝ) : ℝ[X] :=
@@ -67,18 +64,43 @@ private theorem repSigned (w : ℕ) (x : ℝ) (n : ℕ) :
     (repC w x ((-1 : ℤ)^n)).mul (repCoeff w x (.inl rfl) n)
 
 private def productCheck (w n : ℕ) : Bool :=
-  equal w (sumC (n+1) (fun i => signedCoeff w i.val * packedCoeff w 1 (n-i.val)))
-    (packedCoeff w 2 n)
+  equal w (sumN (fun i => signedCoeff (oddBase w) i * packedCoeff (oddBase w) 1 (n-i)) (n+1))
+    (packedCoeff (oddBase w) 2 n)
 
 private theorem productCheck_ok (w : ℕ) (x : ℝ) (n : ℕ) (h : productCheck w n) :
     let p := stridePoly 210 1 (fun i => ev x (coeff 1 i))
     (reflected (fun i => ev x (coeff 1 i)) * p).coeff n = (stridePoly 210 2 (fun i => ev x (coeff 2 i))).coeff n := by
   dsimp only
-  rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range]
-  exact (repSum _ _ (fun i => (repSigned w x i.val).mul
-    (repCoeff w x (.inl rfl) (n-i.val)))).eq (repCoeff w x (.inr rfl) n) h
+  rw [Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
+  exact (repSumN (n+1) _ _ (fun i => (repSigned (oddBase w) x i).mul
+    (repCoeff (oddBase w) x (.inl rfl) (n-i)))).eq (repCoeff (oddBase w) x (.inr rfl) n) h
 
-private theorem productChecks : allOn 0 421 (productCheck 225) = true := by decide +kernel
+set_option Elab.async false
+
+private theorem join {a m n : ℕ} {f : ℕ → Bool}
+    (h : allOn a m f) (g : allOn (a+m) n f) : allOn a (m+n) f := by
+  apply List.all_eq_true.mpr
+  intro i hi
+  have ht := List.mem_range.mp hi
+  by_cases he : i < m
+  · exact allOn_ok h (a+i) (by omega) (by omega)
+  · exact allOn_ok g (a+i) (by omega) (by omega)
+
+private theorem batch0 : allOn 0 36 (productCheck 225) = true := by decide +kernel
+private theorem batch36 : allOn 36 36 (productCheck 225) = true := by decide +kernel
+private theorem batch72 : allOn 72 36 (productCheck 225) = true := by decide +kernel
+private theorem batch108 : allOn 108 36 (productCheck 225) = true := by decide +kernel
+private theorem batch144 : allOn 144 36 (productCheck 225) = true := by decide +kernel
+private theorem batch180 : allOn 180 36 (productCheck 225) = true := by decide +kernel
+private theorem batch216 : allOn 216 36 (productCheck 225) = true := by decide +kernel
+private theorem batch252 : allOn 252 36 (productCheck 225) = true := by decide +kernel
+private theorem batch288 : allOn 288 36 (productCheck 225) = true := by decide +kernel
+private theorem batch324 : allOn 324 36 (productCheck 225) = true := by decide +kernel
+private theorem batch360 : allOn 360 36 (productCheck 225) = true := by decide +kernel
+private theorem batch396 : allOn 396 25 (productCheck 225) = true := by decide +kernel
+
+private theorem productChecks : allOn 0 421 (productCheck 225) = true :=
+  join (join (join (join (join (join (join (join (join (join (join (batch0) batch36) batch72) batch108) batch144) batch180) batch216) batch252) batch288) batch324) batch360) batch396
 
 /-- The stride-two characteristic polynomial follows from multiplying the stride-one
 polynomial by its value at the negative of the shift. -/
