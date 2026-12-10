@@ -101,6 +101,10 @@ private theorem cancellation (D : ℕ → ℝ) (a : Fin 105 → ℝ) (k : ℕ) (
   rw [show D (m+k) = X 1 by simp [X], show D (m+2*k) = X 2 by rfl]
   ring
 
+set_option maxRecDepth 12000
+set_option maxHeartbeats 2000000
+attribute [local irreducible] lagB
+
 /-- The inductive positivity test for a stride-one or stride-two determinant recurrence. -/
 theorem propagate_positive (D : ℕ → ℝ) (a : Fin 105 → ℝ) (k : ℕ) (r s : ℝ)
     (hk : 0 < k) (hr : 0 ≤ r) (hs : 0 ≤ s)
@@ -134,7 +138,7 @@ theorem propagate_positive (D : ℕ → ℝ) (a : Fin 105 → ℝ) (k : ℕ) (r 
       have hX1 : 0 < D (m+k) := (ih (m+k) (by simpa using hscale 1 (by decide))
         (by omega)).1
       have hX2 : 0 < D (m+2*k) := (ih (m+2*k) (hscale 2 (by decide)) (by omega)).1
-      apply add_pos_of_nonneg_of_pos
+      refine add_pos_of_nonneg_of_pos ?_ ?_
       · apply add_nonneg
         · apply Finset.sum_nonneg
           intro i hi

@@ -6,6 +6,8 @@ import LadderRoots
 import SixConnectivity
 
 namespace Four
+set_option maxRecDepth 12000
+set_option maxHeartbeats 3000000
 open Polynomial OpenMathResearch.OrientedNegativeInterlace
 
 theorem allRows (n : ℕ) :
