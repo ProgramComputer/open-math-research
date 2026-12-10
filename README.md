@@ -9,6 +9,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Strict interlacing for three-edge packings on two-row ladders](topics/ladder-three/README.md) | Proof for every length at cap three | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for two-edge packings on two-row ladders](topics/ladder-two/README.md) | Proof for every length at cap two | 🟩 Full · Lean 4.36.0 |
+| [Strict interlacing for four-edge packings on two-row ladders](topics/ladder-four/README.md) | Proof for every length at cap four | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for covered components on two-row ladders](topics/covered-ladder/README.md) | Proof for every length with unrestricted component size | 🟩 Full · Lean 4.36.0 |
 | [The proposed ladder cutoff at six fails](topics/ladder-six/README.md) | Disproof by a nonreal root at cap six and length 89 | 🟩 Full · Lean 4.36.0 |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | 🟨 Partial · Lean 4 (support, degree, one-column identity, sign reduction, phase first-hit radii and quantitative tilt) |

@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\title{Strict interlacing for packings of connected sets of up to four edges on a ladder}
+\author{ProgramComputer}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove strict consecutive interlacing of the packing polynomials of ordinary two-row ladders with a four-edge cap. The proof uses the exterior square of a recurrence of order 15. Choosing between two strides on four intervals converts its signed recurrence into positive inequalities for successive determinants.
+\end{abstract}
+The cases of two and three edges were posed by Alexandersson~\cite{model}. We consider the next case of the general classification question~\cite{problem}. The restriction on component size matters: the six-edge polynomial already has a nonreal root at length 89~\cite{six}.
+
+On the ordinary two-row ladder of length $n$, let $P_n(t)$ count unordered packings of vertex-disjoint nonempty connected edge sets of at most four edges. Give each piece weight $t$. Two different edge sets on the same vertices are different choices. Unused vertices have weight one.
+
+\paragraph{Theorem.} For every $n\ge1$, the polynomial $P_n$ has $n$ simple negative roots, one in each gap between consecutive roots of $P_{n+1}$.
+
+\section{From packings to a sequence}
+
+Union identifies packings with edge subsets whose nontrivial components have at most four edges. The inverse takes those components, since incident edges must belong to the same piece. Let $F_n(x)=P_n(-x)$. Its degree is $n$ because every piece needs two vertices and taking every rung gives $n$ pieces. Its constant term is one.
+
+At a vertical cut retain the two most recent vertices. Record either the sizes in edges of the two distinct components touching them (zero for an unused vertex) or the size of their common component. The two separate sizes may be sorted because reflection permutes the continuations. For each old state enumerate the eight subsets of the two new rails and new rung. Merge incident components and reject sizes over four. Multiply by $-x$ for each nonempty component leaving the frontier. No later edge can reach such a component. Begin with either choice of the first rung and finish by closing the remaining components.
+
+The exact checker~\cite{files} constructs the 19 reachable states and their transfer $T$. It computes $\det(I-zT)$ from traces by Newton identities. Its degree is 15. Write it as $1-\sum_{j=1}^{15}c_j z^j$. Cayley–Hamilton gives
+
+\[
+F_n=\sum_{j=1}^{15}c_j F_{n-j}
+\]
+
+for $n\ge20$ since the transfer starts at length one. Direct checks at lengths 15 through 19 give the recurrence for all $n\ge15$, with $F_0=1$. An alternative certificate verifies the 15-step identity on the initial row vector of the transfer and checks length 15 separately.
+
+\section{A positive difference of determinants}
+
+Write $D_n=F_n^2-F_{n-1}F_{n+1}$ for $n\ge1$. For the companion matrix $C$ advancing 15 consecutive values, the minors of two consecutive vectors advance by $M=\bigwedge^2 C$ of dimension 105. One minor up to sign is $D_n$. For stride $k$ put
+
+\[
+\det(I-zM^k)=1-\sum_{j=1}^{105}a_j z^j.
+\]
+
+The checker uses $\mathrm{tr}(M^i)=((\mathrm{tr}(C^i))^2-\mathrm{tr}(C^{2i}))/2$. This follows by summing the principal two-row minors of $C^i$. Cayley–Hamilton gives $D_n=\sum_{j=1}^{105}a_jD_{n-jk}$ for $n\ge1+105k$. Equivalently, one can verify 105 consecutive instances starting at $1+105k$. The residual is a fixed linear combination of shifts of a coordinate of the same matrix orbit, so it satisfies the characteristic recurrence of $M$.
+
+For each interval in the table choose nonnegative $r,s$ as indicated. The first endpoint is excluded and the second included.
+
+\begin{center}\begin{tabular}{lccc}\hline
+ Interval  &  $k$  &  $16r$  &  $16s$  \\
+\hline
+ $(0,1/100]$  &  1  &  $0$  &  $160x$  \\
+ $(1/100,4]$  &  2  &  $2+64x+640x^2$  &  $0$  \\
+ $(4,10]$  &  1  &  $94x$  &  $0$  \\
+ $(10,108]$  &  1  &  $64x$  &  $18x^4-80x^3$  \\
+\hline\end{tabular}\end{center}
+
+Put $E_n=D_n-rD_{n-k}-sD_{n-2k}$ and set $b_{-1}=0$, $b_0=-1$, $b_j=a_j+r b_{j-1}+s b_{j-2}$. Expanding and cancelling gives
+
+\[
+E_n=\sum_{j=1}^{103}b_jE_{n-jk}+b_{104}(D_{n-104k}-rD_{n-105k})+b_{105}D_{n-105k}.
+\]
+
+The finite tests are $b_j>0$ for $1\le j\le105$, $D_n>0$ for $8\le n<8+2k$ and $E_n>0$ for $8+2k\le n<8+107k$. At $n\ge8+107k$ the parenthesis equals $E_{n-104k}+sD_{n-106k}$. All required indices are earlier and within range. By induction $E_n$ is positive and so is $D_n$ after restoring the two subtracted terms. This gives $D_n>0$ for all $n\ge8$ and $0<x\le108$.
+
+For $n=1,\ldots,7$ use upper bounds $B_n=2,7,14,20,27,33,38$ respectively. Set $B_n=108$ thereafter. The checker also verifies $D_n>0$ on $(0,B_n]$ for these first seven indices. In all 962 sign tests, clear the positive denominators. On $(a/b,c/d]$ substitute $x=(c+ay)/(d+by)$ with $y\ge0$ and multiply by $(d+by)^e$ for a degree bound $e$. Every resulting coefficient is nonnegative and the constant term is positive, so the signs hold throughout.
+
+\section{Closing the two outside gaps}
+
+The finite signs $(-1)^nF_n(B_n)>0$ for $1\le n\le7$ follow by direct evaluation. At 108 put $U_n=(-1)^nF_n(108)$. Let $d_j$ be its 15 recurrence lags at stride four, obtained from the fourth power of the signed companion matrix. Put $q=367376368$, $V_n=U_n-qU_{n-4}$, $g_0=-1$, $g_j=d_j+qg_{j-1}$. As before,
+
+\[
+V_n=\sum_{j=1}^{14}g_j V_{n-4j}+g_{15}U_{n-60}.
+\]
+
+The checker obtains $g_j>0$ for $1\le j\le15$, $U_n>0$ for $0\le n\le63$ and $V_n>0$ for $4\le n\le63$. Induction from 64 gives the remaining signs.
+
+Begin with $F_0=1$ and $F_1=1-x$. Suppose the $n$ roots of $F_n$ in increasing order lie in $(0,B_n)$ and are separated by the roots of $F_{n-1}$. At root number $i$, $D_n>0$ forces $F_{n+1}$ to have sign $(-1)^i$, opposite to $F_{n-1}$. Since $F_{n+1}(0)=1$ and its sign at $B_{n+1}\ge B_n$ is $(-1)^{n+1}$, each of the $n+1$ gaps including the two outer gaps contains a root. Degree forces simplicity and exhausts the roots. Negating the roots proves the theorem.
+
+\paragraph{Verification and disclosure.}
+The Lean formalization begins with the sum over unordered graph packings. The accompanying integer checker reconstructs the transfer, computes characteristic polynomials by Newton identities, and checks the interval signs. The proof and formalization were developed with AI assistance. An independent agent reviewed the argument and enumerated all edge subsets through seven columns.
+\begin{thebibliography}{4}
+\bibitem{model} P. Alexandersson, Two-row ladders, \href{https://github.com/PerAlexandersson/RealRooted/issues/2646}{RealRooted issue 2646}.
+\bibitem{problem} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/issues/450}{Proposed edge-cap classification for strict ladder interlacing}, December 2026.
+\bibitem{six} ProgramComputer, \href{https://doi.org/10.5281/zenodo.24889257}{The proposed ladder cutoff fails at six}, verified Lean sources, 2026.
+\bibitem{files} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/ladder-four}{Cap-four proof, formal sources and computational checks}, 2026.
+\end{thebibliography}
+\end{document}
