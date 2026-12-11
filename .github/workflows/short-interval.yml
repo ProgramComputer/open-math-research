@@ -27,10 +27,12 @@ jobs:
           set -eo pipefail
           mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean | sort -u)
           lake exe cache get "${imports[@]}"
-          lake build ShortInterval
+          lake build ShortSolution
       - name: Check the closed exports and their axioms
         run: |
-          bash shared/lean/publication/replay-kernel.sh .short-interval "$RUNNER_TEMP/audit" short ShortInterval -- ShortInterval.necessary_all ShortInterval.density ShortInterval.best_threshold
+          bash shared/lean/publication/replay-kernel.sh .short-interval "$RUNNER_TEMP/audit" short ShortSolution -- ShortInterval.referenceNonempty ShortInterval.referenceDensity ShortInterval.referenceSharp ShortInterval.necessary_all ShortInterval.density ShortInterval.best_threshold
+          python3 -I topics/ecdlp-plain-box/nonresidues/lean/compare.py "$RUNNER_TEMP/audit/short/solution.ndjson" | tee "$RUNNER_TEMP/audit/short/statement.txt"
+          test "$(grep -c '^PASS:' "$RUNNER_TEMP/audit/short/statement.txt")" = 3
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: short-interval-verification

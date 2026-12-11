@@ -14,3 +14,7 @@ The [arithmetic review](arithmetic-review.md) independently reconstructs the cub
 ## Checked research build
 
 At [commit 7838d634](https://github.com/ProgramComputer/open-math-research/commit/7838d63410abe3f16bd919cb09ca43def3468ee9), Lean 4.36.0 and Rust Nanoda at `4c544ed4099c8227f07d5de77ad1e69fb0740a27` accepted the same export of 15,664 declarations. Its SHA-256 was `0100ac561764254bed0a6120547138606e2e556e04710ff869b3c71b8ee89684`. The audit of the nonemptiness and counting statements found only `propext`, `Classical.choice` and `Quot.sound`. The sharp placement bound used only `propext` and `Quot.sound`. [Hosted research replay](https://github.com/ProgramComputer/open-math-research/actions/runs/48785732755)
+
+## Independent specification
+
+A blind reviewer wrote [three propositions](lean/ShortReference.lean) directly from the affine equation, full discriminant, integer root placement and finite sets. The [original review](blind-review.md) identified an omitted formal endpoint for attainment. The [companion proof](lean/ShortSolution.lean) includes that endpoint and connects the independent definitions to the named statements. The workflow compares all three theorem types in the closed export. Rebuild with `lake build ShortSolution` in the prepared directory.

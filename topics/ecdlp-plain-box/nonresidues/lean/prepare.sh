@@ -3,7 +3,7 @@ set -euo pipefail
 out=.short-interval
 mkdir "$out"
 cp shared/lean/publication/{lean-toolchain,lake-manifest.json} "$out/"
-cp topics/ecdlp-plain-box/nonresidues/lean/ShortInterval.lean "$out/"
+cp topics/ecdlp-plain-box/nonresidues/lean/Short*.lean "$out/"
 cat > "$out/lakefile.toml" <<'TOML'
 name = "shortInterval"
 version = "0.1.0"
