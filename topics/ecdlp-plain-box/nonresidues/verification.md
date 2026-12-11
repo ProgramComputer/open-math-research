@@ -30,3 +30,7 @@ bash shared/lean/publication/replay-kernel.sh .short-interval "$out" short Short
   ShortInterval.necessary_all ShortInterval.density ShortInterval.best_threshold
 python3 -I topics/ecdlp-plain-box/nonresidues/lean/compare.py "$out/short/solution.ndjson"
 ```
+
+## Publication replay
+
+The [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/48790500902) at [commit 2073ce29](https://github.com/ProgramComputer/open-math-research/commit/2073ce29ebf34aaec4d495938f55a7298c94e38f) reproduced the six-root export byte for byte on the pinned stable release. The official kernel and Nanoda accepted 15,709 declarations, and all three theorem types matched the independently specified propositions. The reviewed source changes in this package resolve the attainment objection. The paper and formal endpoints establish a partial result for the prescribed-model coverage question.
