@@ -18,3 +18,15 @@ At [commit 7838d634](https://github.com/ProgramComputer/open-math-research/commi
 ## Independent specification
 
 A blind reviewer wrote [three propositions](lean/ShortReference.lean) directly from the affine equation, full discriminant, integer root placement and finite sets. The [original review](blind-review.md) identified an omitted formal endpoint for attainment. The [companion proof](lean/ShortSolution.lean) includes that endpoint and connects the independent definitions to the named statements. The workflow compares all three theorem types in the closed export. Rebuild with `lake build ShortSolution` in the prepared directory.
+
+The [stable replay of the companion proof](https://github.com/ProgramComputer/open-math-research/actions/runs/48789172978) at [commit 27ed065b](https://github.com/ProgramComputer/open-math-research/commit/27ed065b2e5a1466938d850877a933c4f93c5c44) accepted 15,709 declarations in both kernels. The export SHA-256 was `43b9f241f65ca6203c0f77df14be64c98564f12b0ef381bd2b45ed6bdd195204`. All three reference theorems used only `propext`, `Classical.choice` and `Quot.sound`. Their exported types matched the reviewer's nonemptiness, counting and attained-minimum specifications. The attained minimum is restricted to the integer root placements defined there. The original fixed-order coverage conjecture remains open.
+
+To reproduce the comparison, run the following from the repository root after building `ShortSolution` with the pinned toolchain.
+
+```sh
+out=$(mktemp -d)
+bash shared/lean/publication/replay-kernel.sh .short-interval "$out" short ShortSolution -- \
+  ShortInterval.referenceNonempty ShortInterval.referenceDensity ShortInterval.referenceSharp \
+  ShortInterval.necessary_all ShortInterval.density ShortInterval.best_threshold
+python3 -I topics/ecdlp-plain-box/nonresidues/lean/compare.py "$out/short/solution.ndjson"
+```
