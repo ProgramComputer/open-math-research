@@ -1,0 +1,50 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A small quadratic nonresidue condition for abscissas on prescribed elliptic curve models}
+\author{ProgramComputer}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For primes $p\equiv3\pmod4$, uniform nonemptiness of the interval of abscissas $[1,X]$ on nonsingular short Weierstrass models forces a quadratic nonresidue at most $\lfloor(3X+3)/2\rfloor$. We construct a split cubic on which each admissible abscissa can be charged to one of three small nonsquares. The endpoint is optimal for the specified placement of the three roots. This gives a necessary condition for the uniform prescribed-model coverage question.
+\end{abstract}
+
+Let $T_E(X)$ be the set of integers $x\in[1,X]$ for which the equation of a specified model $E$ has an affine point with abscissa $x\bmod p$. Let $N_p(M)$ be the set of integers $j\in[1,M]$ whose class in $\mathbb F_p$ is a nonsquare. We include zero among squares.
+
+\begin{theorem}
+Fix a prime $p\equiv3\pmod4$ and an integer $X\ge1$. Write $M=\lfloor(3X+3)/2\rfloor$.
+If $p>M+1$, there is a nonsingular $E:y^2=x^3+Ax+B$ such that
+\[
+ |T_E(X)|\le 3|N_p(M)|.
+\]
+For every such prime, uniform nonemptiness of $T_E(X)$ over nonsingular short models implies $N_p(M)\ne\varnothing$.
+\end{theorem}
+\begin{proof}
+Put $r=\lfloor X/2\rfloor$ and $s=X+1-r$. Then $0\le r<s$, $r+s=X+1$, and $X+s=M$. The cubic
+\[
+ f(x)=(x+r)(x+s)(x-r-s)
+\]
+is monic with quadratic coefficient zero. Its roots have span $M+1$, so they are distinct modulo $p$ when $p>M+1$. For each $x\in[1,X]$, the integers $x+r$, $x+s$, and $r+s-x$ belong to $[1,M]$. If they were all squares modulo $p$, then $f(x)$ would be the negative of a nonzero square. Because $-1$ is a nonsquare, this would preclude an affine point at $x$. Thus $T_E(X)$ lies in the union of the preimages of $N_p(M)$ under the three maps. Each map is injective on the interval. This proves the bound and the assertion about nonemptiness for $p>M+1$. For $p\le M+1$, the integer $p-1$ itself belongs to $N_p(M)$.
+\end{proof}
+
+\begin{theorem}
+Among placements of distinct integer roots $-s<-r\le0$ and $r+s\ge X+1$, the least integer bound on all three unsigned factors at all $x\in[1,X]$ is $M$.
+\end{theorem}
+\begin{proof}
+The two inequalities $r\le s-1$ and $r+s\ge X+1$ imply $2s\ge X+2$. At $x=X$ the factor $X+s$ is therefore at least $M$. The placement in the preceding proof attains this bound.
+\end{proof}
+
+\paragraph{Coverage.}
+Kaarelson's Problem 1 asks for uniform positive coverage by generic sums of a fixed number $m$ of points with prescribed small abscissas, with $X=\lfloor p^{1/m}\rfloor$ \cite{kaarelson}. An input set of size $F$ gives at most $F^m$ ordered sums, and each abscissa gives at most two points. Thus coverage of $c|E(\mathbb F_p)|$ targets on the model above would imply $6|N_p(M)|\ge(c|E(\mathbb F_p)|)^{1/m}$. The remaining question concerns the simultaneous signs and the sums of the admissible points.
+
+\paragraph{Verification and credits.}
+The formal development starts from the affine equation, discriminant and finite sets. The specification reviewer independently expressed sharpness as an attained minimum over admissible integer root placements. ProgramComputer directed the AI-assisted research. The repository records the proof sources, agent-assisted reviews, dependency pins and kernel replay \cite{record}.
+
+\begin{thebibliography}{9}
+\bibitem{kaarelson} K. Kaarelson, \emph{A Fast Algorithm for Elliptic-Curve Discrete Logarithms}, v2, 1 November 2026, \S11, Problem 1, p. 56. \href{https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/v2/paper.pdf}{Pinned source manuscript}.
+\bibitem{record} ProgramComputer, \emph{Open Problems in Mathematics}, issue 467. \url{https://github.com/ProgramComputer/open-math-research/issues/467}.
+\end{thebibliography}
+\end{document}
