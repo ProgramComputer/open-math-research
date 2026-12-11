@@ -119,14 +119,14 @@ Evaluate the eigenprojection $el/(le)$ between these factors at $u=r$. The root 
 $$
 \frac1{20}
 <
-\frac{(\widetilde A(r)e)(l\widetilde W)}{(le)\,r(r-1)\,(-f_u(r,23)/f_v(r,23))}
+\frac{(\widetilde A(r)e)(l\widetilde W)}{(le) r(r-1) (-f_u(r,23)/f_v(r,23))}
 <
 \frac{53}{1000}.
 $$
 
 Here $-f_u/f_v$ is the derivative of the simple eigenvalue through $23$. Thus $G(u)=K/(1-u/r)+J(u)$ for a function $J$ holomorphic on a neighborhood of $|u|\le5/2$, with $K/(r-1)>1/20$.
 
-On $|u|=5/2$ every entry of $23I-T$ has modulus at most $58$. Its determinant has modulus greater than $26000$, by the lower bounds on the two denominators and the residual. The row and column factors satisfy $\|\widetilde A\|_1<7$ and $\|\widetilde W\|_\infty<2$. Expanding the adjugate bounds each entry by $6\cdot58^3$, and the separated pole term has modulus at most $K/((5/2)/r-1)<1$. Together these estimates give $|J(u)|<10000$ on the circle. For $c>1$, Cauchy's coefficient bound on $|u|=c$ sums to a tail factor $c^{-s}/(c-1)$. It follows that
+On $|u|=5/2$ every entry of $23I-T$ has modulus at most $58$. Its determinant has modulus greater than $26000$, by the lower bounds on the two denominators and the residual. The row and column factors satisfy $\lVert \widetilde A\rVert_1<7$ and $\lVert \widetilde W\rVert_\infty<2$. Expanding the adjugate bounds each entry by $6\cdot58^3$, and the separated pole term has modulus at most $K/((5/2)/r-1)<1$. Together these estimates give $|J(u)|<10000$ on the circle. For $c>1$, Cauchy's coefficient bound on $|u|=c$ sums to a tail factor $c^{-s}/(c-1)$. It follows that
 
 $$
 \left|\sum_{k>s}[u^k]G(u)-\frac{K}{r-1}r^{-s}\right|
@@ -145,11 +145,11 @@ For a positive vector $q$, use $\max_i |w_i|/q_i$ as the column norm and $\sum_i
 | $M(1)$ | | $(1,1,1,1)$ | $8$ |
 | $T(u,1)$ | $5/4$ | $(337,337,1000,293)$ | $33/4$ |
 
-Write $m,q$ for the weights on the unmarked and marked spaces. Let $L_M<L$ be the respective norm bounds and $\|R\|_{m\to q}=\max_i(\sum_j |R_{ij}|q_j)/m_i$, with the other mixed norm defined in the same way. Summing the geometric prefix and suffix bounds in the marked interval formula gives $|H_n(u,t)|\le C L^n$, where
+Write $m,q$ for the weights on the unmarked and marked spaces. Let $L_M<L$ be the respective norm bounds and $\lVert R\rVert_{m\to q}=\max_i(\sum_j |R_{ij}|q_j)/m_i$, with the other mixed norm defined in the same way. Summing the geometric prefix and suffix bounds in the marked interval formula gives $|H_n(u,t)|\le C L^n$, where
 
 $$
-C=\frac1L\left(\|A_0\|_q+\frac{\|B\|_m\|R\|_{m\to q}}{L-L_M}\right)
-\left(\|W_0\|_q+\frac{\|X\|_{q\to m}\|V\|_m}{L-L_M}\right).
+C=\frac1L\left(\lVert A_0\rVert_q+\frac{\lVert B\rVert_m\lVert R\rVert_{m\to q}}{L-L_M}\right)
+\left(\lVert W_0\rVert_q+\frac{\lVert X\rVert_{q\to m}\lVert V\rVert_m}{L-L_M}\right).
 $$
 
 The two terms with denominators sum the positive prefix and suffix lengths. The minus-one cases give $C<36$ at $c=9/8$ and $C<.286$ at $c=4$. The plus-one case gives $C<200$.
