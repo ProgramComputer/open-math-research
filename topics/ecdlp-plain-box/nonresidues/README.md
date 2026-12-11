@@ -28,6 +28,8 @@ For the SEC 2 modulus $p=2^{256}-2^{32}-977$, the least positive nonresidue is t
 
 **🟩 Full · Lean 4.36.0** for the nonemptiness implication, counting bound, and attained minimum over the specified root placements.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25091910.svg)](https://doi.org/10.5281/zenodo.25091910)
+
 [Manuscript](paper.tex) · [Independent specification](lean/ShortReference.lean) · [Theorems matching that specification](lean/ShortSolution.lean) · [Blind review](blind-review.md) · [Review of the attainment proof](companion-review.md)
 
 [Lean statements and proof](lean/ShortInterval.lean) · [Build instructions and scope](verification.md) · [Independent arithmetic review of the nonemptiness condition](arithmetic-review.md)
