@@ -4,6 +4,8 @@ The proposed classification “exactly $1\le s\le6$” is **false**. This is a f
 
 For fixed $s$, let $P_n$ count unordered vertex-disjoint packings on the ordinary two-row ladder of length $n$, with a factor $t$ per connected piece of one through $s$ edges. Every edge set counts separately. The desired property is that $P_n$ has $n$ simple negative roots, one in each gap of $P_{n+1}$, for every $n\ge1$.
 
+[Nonreal zeros for every finite cap at least six](../../ladder-caps/README.md) extends these certificates to every larger finite cap.
+
 ## Cap six fails
 
 Take $P=P_{89}$ at cap six. Exact computation gives
