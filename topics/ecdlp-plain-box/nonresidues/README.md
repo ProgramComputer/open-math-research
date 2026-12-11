@@ -20,6 +20,10 @@ For any other root placement $-s<-r\le0$ and $r+s>X$ of this form, $X+s\ge M$. T
 
 At fixed $m$, positive coverage requires at least a constant times $p^{1/m}$ admissible points, since $F$ inputs give at most $F^m$ ordered sums. Each admissible abscissa lifts to at most two points. Consequently the proposed coverage bound would force a positive density of nonresidues in the indicated interval on this progression. The least-nonresidue condition by itself is compatible with the Dirichlet GRH bound and supplies no infinite family of exceptions at fixed $m$. [Lamzouri, Li and Soundararajan, Corollary 1.1](https://doi.org/10.1090/S0025-5718-2015-02925-1) · [Sutherland’s published verification record](https://math.mit.edu/~drew/shortgrh/)
 
+## The secp256k1 prime
+
+For the SEC 2 modulus $p=2^{256}-2^{32}-977$, the least positive nonresidue is three. Indeed $p$ is congruent to seven modulo both eight and twelve, so the supplementary law for two and quadratic reciprocity for three give the respective signs $+1$ and $-1$. Thus the nonemptiness condition above is already satisfied for this prime at every $X\ge1$. The counting theorem chooses the curve coefficients as functions of $X$. It gives no upper bound on the admissible abscissas for the prescribed curve $y^2=x^3+7$. [SEC 2, §2.4.1](https://www.secg.org/sec2-v2.pdf#page=13)
+
 ## Verification
 
 [Lean statements and proof](lean/ShortInterval.lean) · [Build instructions and scope](verification.md) · [Independent arithmetic review of the nonemptiness condition](arithmetic-review.md)
