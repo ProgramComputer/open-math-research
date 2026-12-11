@@ -4,6 +4,8 @@
 
 **Experiment · ⬜ None.** For fixed $m\ge2$, is a positive fraction of targets always representable by generic sums of $m$ points on the prescribed model for all sufficiently large primes? We tested $m=2$. The general question remains open here.
 
+[A necessary short-interval condition](nonresidues/README.md) gives an explicit nonsingular model whose number of admissible abscissas is bounded by three times the count of small quadratic nonresidues.
+
 ## Two counts
 
 Let $E:y^2=f(x)=x^3+Ax+B$ be nonsingular over $\mathbb F_p$, $p>3$. Take affine points with $1\le x\le\lfloor\sqrt p\rfloor$. The [first count](check.py) enumerates pairs with distinct abscissas and adds by the group law.
