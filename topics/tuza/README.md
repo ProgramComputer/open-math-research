@@ -2,6 +2,8 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. **Formal verification is ⬜ None** for all results here.
 
+At book number at most five, the common neighborhood of any triple in an edge-minimal counterexample satisfies a triangle boundary inequality at every maximum degree. A family of $t$ triangles omitting full tetrahedral boundaries has at least $6t/11$ singly covered edges. The clique complex of every subgraph of this neighborhood collapses to a graph. [Boundary theorem and six certificates](triple-neighborhoods/README.md)
+
 The five common neighbors of an edge in six four-cliques must induce $K_{2,3}$ in an edge-minimal counterexample at maximum degree eleven and book number five. In particular, every edge of a five-clique lies in at most five four-cliques. [House exclusion and certificates](high-codegree/missing-path/README.md) · [Earlier two-shape theorem](high-codegree/missing-fork/README.md)
 
 For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)

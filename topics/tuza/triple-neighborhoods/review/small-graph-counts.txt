@@ -1,0 +1,1 @@
+1293453 graphs; 1159959 with triangles; 33880 tetrahedra; 11944824 triangle families checked

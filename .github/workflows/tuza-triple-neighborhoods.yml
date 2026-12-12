@@ -1,0 +1,31 @@
+name: Tuza triple-neighborhood boundary inequalities
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/triple-neighborhoods/**'
+      - '.github/workflows/tuza-triple-neighborhoods.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: topics/tuza/triple-neighborhoods
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the packing and cover certificates and the restricted obstruction
+        run: |
+          python3 -B three-rim-pages/verify.py
+          python3 -B five-vertex-path/verify.py
+          python3 -B five-rim-pages/verify.py
+      - name: Independently reconstruct the graph witnesses
+        run: python3 -B review/verify.py three-rim-pages/certificates.json five-vertex-path/certificates.json --pentagon five-rim-pages/certificates.json
+      - name: Check the boundary inequalities and collapses through seven labelled vertices
+        run: |
+          c++ -std=c++20 -O3 review/small_graphs.cpp -o "$RUNNER_TEMP/tuza-triple-small-graphs"
+          "$RUNNER_TEMP/tuza-triple-small-graphs"

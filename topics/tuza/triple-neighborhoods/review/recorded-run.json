@@ -1,0 +1,118 @@
+{
+  "square": {
+    "witnesses": {
+      "aaa": [
+        8,
+        16,
+        8
+      ],
+      "aab": [
+        7,
+        14,
+        8
+      ],
+      "abc": [
+        9,
+        18,
+        10
+      ]
+    },
+    "labelled_tests": {
+      "3": {
+        "wheels": {
+          "certified": 208,
+          "impossible": 48
+        },
+        "path_tests": {
+          "aaa": 32,
+          "aab": 192,
+          "overbook": 96,
+          "abc": 192
+        }
+      },
+      "4": {
+        "wheels": {
+          "certified": 148,
+          "impossible": 108
+        },
+        "path_tests": {
+          "aaa": 32,
+          "overbook": 864,
+          "aab": 576,
+          "abc": 576
+        }
+      }
+    }
+  },
+  "path": {
+    "patterns": {
+      "without_endpoint_edge": {
+        "all_placements": {
+          "below_hypothesis": 109,
+          "certified": 408,
+          "impossible": 108
+        },
+        "four_pages": {
+          "certified": 172,
+          "impossible": 84
+        }
+      },
+      "with_endpoint_edge": {
+        "all_placements": {
+          "below_hypothesis": 109,
+          "certified": 408,
+          "impossible": 108
+        },
+        "four_pages": {
+          "certified": 172,
+          "impossible": 84
+        }
+      }
+    },
+    "transported_certificates": {
+      "end_distinct": 864,
+      "three_equal": 80,
+      "middle_distinct": 768
+    },
+    "witnesses": {
+      "end_distinct": [
+        9,
+        18,
+        9
+      ],
+      "three_equal": [
+        7,
+        14,
+        9
+      ],
+      "middle_distinct": [
+        8,
+        16,
+        8
+      ]
+    }
+  },
+  "additional_pentagon": {
+    "placements": {
+      "below_hypothesis": 301,
+      "certified": 4775,
+      "book_violation": 2700
+    },
+    "transported_certificates": {
+      "distinct_adjacent": 22800,
+      "constant_three": 1400
+    },
+    "witnesses": {
+      "distinct_adjacent": [
+        10,
+        20,
+        10
+      ],
+      "constant_three": [
+        9,
+        18,
+        9
+      ]
+    }
+  }
+}
