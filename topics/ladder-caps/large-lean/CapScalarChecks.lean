@@ -26,7 +26,12 @@ theorem minimum_1_real :
     show 1 + 9*(1994783/10000000 : ℝ)/16 = 177953047/160000000 by norm_num,
     show 1 + (1994781/10000000 : ℝ)/3 = 10664927/10000000 by norm_num]
   simp only [div_pow, div_mul_div_comm]
-  apply (div_lt_div_iff₀ (by positivity) (by positivity)).mpr
+  have hleft : 0 < (10000000:ℝ)^10 * 80000000^69016 * 160000000^18322 :=
+    mul_pos (mul_pos (pow_pos (by norm_num) 10) (pow_pos (by norm_num) 69016))
+      (pow_pos (by norm_num) 18322)
+  have hright : 0 < (50:ℝ)^20 * 10000000^56538 :=
+    mul_pos (pow_pos (by norm_num) 20) (pow_pos (by norm_num) 56538)
+  apply (div_lt_div_iff₀ hleft hright).mpr
   have h : (50^20 * 10000000^56538 * 8005219^10 * 81994783^69016 *
       177953047^18322 : ℝ) < (69^20 * 10664927^56538 *
         10000000^10 * 80000000^69016 * 160000000^18322 : ℝ) := by
@@ -43,7 +48,12 @@ theorem minimum_2_real :
     show 1 + 9*(8998933/10000000 : ℝ)/16 = 240990397/160000000 by norm_num,
     show 1 + (8998930/10000000 : ℝ)/3 = 3899893/3000000 by norm_num]
   simp only [div_pow, div_mul_div_comm]
-  apply (div_lt_div_iff₀ (by positivity) (by positivity)).mpr
+  have hleft : 0 < (1000000:ℝ)^10 * 80000000^69016 * 160000000^18322 :=
+    mul_pos (mul_pos (pow_pos (by norm_num) 10) (pow_pos (by norm_num) 69016))
+      (pow_pos (by norm_num) 18322)
+  have hright : 0 < (50:ℝ)^20 * 3000000^56538 :=
+    mul_pos (pow_pos (by norm_num) 20) (pow_pos (by norm_num) 56538)
+  apply (div_lt_div_iff₀ hleft hright).mpr
   have h : (50^20 * 3000000^56538 * 100107^10 * 88998933^69016 *
       240990397^18322 : ℝ) < (69^20 * 3899893^56538 *
         1000000^10 * 80000000^69016 * 160000000^18322 : ℝ) := by

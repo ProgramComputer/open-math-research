@@ -31,7 +31,12 @@ private theorem boundary_lt_nat : (711031^56538 * 173291^56538 * 2500000^69016 *
 
 theorem boundary_lt : boundary < 2^65 := by
   unfold boundary up down C_three C_third C_two C_half C_four C_quarter
-  apply (div_lt_iff₀ (by positivity)).mpr
+  have hden : 0 < (4:ℝ)^61600 *
+      ((798173/2500000 * (17771/100000))^69016 *
+        (237007/625000 * (11373/100000))^18322) :=
+    mul_pos (pow_pos (by norm_num) 61600)
+      (mul_pos (pow_pos (by norm_num) 69016) (pow_pos (by norm_num) 18322))
+  apply (div_lt_iff₀ hden).mpr
   simp only [mul_pow, div_pow]
   field_simp
   have hc : (711031^56538 * 173291^56538 * 2500000^69016 * 100000^87338 * 625000^18322 : ℝ) < 4^61600 * 798173^69016 * 17771^69016 * 237007^18322 * 11373^18322 * 2^65 * 2000000^56538 * 1250000^56538 := by
@@ -42,7 +47,12 @@ private theorem growth_lt_nat : (69^20 * 8^61620 * 63249109281^56538 * 616733214
 
 theorem growth_lt : growth < (979/1000 : ℝ)^20 := by
   unfold growth up down L_three L_third L_two L_half L_four L_quarter
-  apply (div_lt_iff₀ (by positivity)).mpr
+  have hden : 0 < (37/10:ℝ)^20 *
+      ((10420652581/1000000000 * (66531503511/10000000000))^69016 *
+        (147681060461/10000000000 * (5914252721/1000000000))^18322) :=
+    mul_pos (pow_pos (by norm_num) 20)
+      (mul_pos (pow_pos (by norm_num) 69016) (pow_pos (by norm_num) 18322))
+  apply (div_lt_iff₀ hden).mpr
   simp only [mul_pow, div_pow]
   field_simp
   have hc : (69^20 * 8^61620 * 63249109281^56538 * 61673321491^56538 * 10000000000^30800 * 10^20 * 1000000000^87338 * 1000^20 : ℝ) < 5000000000^56538 * 979^20 * 50^20 * 37^20 * 10420652581^69016 * 66531503511^69016 * 147681060461^18322 * 5914252721^18322 := by
