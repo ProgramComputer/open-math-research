@@ -12,15 +12,17 @@ noncomputable section
 
 namespace CapScalarMajorant
 
+open CapScalarChecks (middleExponent lastExponent rightExponent)
+
 def a1 (x : ℝ) : ℝ := 1+x/8
 
 def a2 (x : ℝ) : ℝ := 1+x/3
 
 def a3 (x : ℝ) : ℝ := 1+9*x/16
 
-def lhs (x : ℝ) : ℝ := (1-x)^10 * a1 x ^ 69016 * a3 x ^ 18322
+def lhs (x : ℝ) : ℝ := (1-x)^10 * a1 x ^ middleExponent.val * a3 x ^ lastExponent.val
 
-def rhs (x : ℝ) : ℝ := (69/50 : ℝ)^20 * a2 x ^ 56538
+def rhs (x : ℝ) : ℝ := (69/50 : ℝ)^20 * a2 x ^ rightExponent.val
 
 def ratio (x : ℝ) : ℝ := rhs x / lhs x
 
@@ -74,8 +76,8 @@ private theorem quotient_deriv {f g : ℝ → ℝ} {x a b : ℝ}
   field_simp
 
 private def rate (x : ℝ) : ℝ :=
-  (0+56538*(1/3)/a2 x) -
-    ((10*(-1)/(1-x)+69016*(1/8)/a1 x)+18322*(9/16)/a3 x)
+  (0+(rightExponent.val : ℝ)*(1/3)/a2 x) -
+    ((10*(-1)/(1-x)+(middleExponent.val : ℝ)*(1/8)/a1 x)+(lastExponent.val : ℝ)*(9/16)/a3 x)
 
 private theorem rate_eq {x : ℝ} (hx : 0 ≤ x) (hx1 : x < 1) :
     rate x = CapCubic.cubic x / denom x := by
@@ -84,6 +86,7 @@ private theorem rate_eq {x : ℝ} (hx : 0 ≤ x) (hx1 : x < 1) :
   have h2 := (a2_pos hx).ne'
   have h3 := (a3_pos hx).ne'
   unfold rate denom
+  rw [middleExponent.property, lastExponent.property, rightExponent.property]
   field_simp
   unfold a1 a2 a3 CapCubic.cubic
   ring
@@ -100,11 +103,11 @@ private theorem ratio_deriv {x : ℝ} (hx : 0 ≤ x) (hx1 : x < 1) :
     convert ((hasDerivAt_const x (1 : ℝ)).add (((hasDerivAt_id x).const_mul 9).div_const 16)) using 1 <;> first | rfl | norm_num
   have hn : HasDerivAt (fun _ : ℝ => (69/50 : ℝ)^20) ((69/50 : ℝ)^20*0) x := by
     simpa only [mul_zero] using hasDerivAt_const x ((69/50 : ℝ)^20)
-  have hu := product_deriv hn (power_deriv h2 (a2_pos hx).ne' 56538)
+  have hu := product_deriv hn (power_deriv h2 (a2_pos hx).ne' rightExponent.val)
   have hv := product_deriv
     (product_deriv (power_deriv h0 (sub_pos.mpr hx1).ne' 10)
-      (power_deriv h1 (a1_pos hx).ne' 69016))
-    (power_deriv h3 (a3_pos hx).ne' 18322)
+      (power_deriv h1 (a1_pos hx).ne' middleExponent.val))
+    (power_deriv h3 (a3_pos hx).ne' lastExponent.val)
   rw [← rate_eq hx hx1]
   exact quotient_deriv hu hv (lhs_pos hx hx1).ne'
 
@@ -142,7 +145,7 @@ private theorem monotone_ratio {s : Set ℝ} (hc : Convex ℝ s)
 
 private theorem minimum_bracket {a b x : ℝ} (ha : 0 ≤ a) (hb : b < 1)
     (hax : a ≤ x) (hxb : x ≤ b)
-    (hbound : (1-a)^10 * a1 b ^ 69016 * a3 b ^ 18322 < rhs a) :
+    (hbound : (1-a)^10 * a1 b ^ middleExponent.val * a3 b ^ lastExponent.val < rhs a) :
     1 ≤ ratio x := by
   have hx0 := ha.trans hax
   have hx1 := hxb.trans_lt hb
@@ -151,13 +154,13 @@ private theorem minimum_bracket {a b x : ℝ} (ha : 0 ≤ a) (hb : b < 1)
   rw [one_mul]
   have hp0 : (1-x)^10 ≤ (1-a)^10 :=
     pow_le_pow_left₀ (sub_nonneg.mpr hx1.le) (by linarith) _
-  have hp1 : a1 x ^ 69016 ≤ a1 b ^ 69016 :=
+  have hp1 : a1 x ^ middleExponent.val ≤ a1 b ^ middleExponent.val :=
     pow_le_pow_left₀ (a1_pos hx0).le (by unfold a1; linarith) _
-  have hp3 : a3 x ^ 18322 ≤ a3 b ^ 18322 :=
+  have hp3 : a3 x ^ lastExponent.val ≤ a3 b ^ lastExponent.val :=
     pow_le_pow_left₀ (a3_pos hx0).le (by unfold a3; linarith) _
   have hpb := ha.trans (hax.trans hxb)
   calc
-    lhs x ≤ (1-a)^10 * a1 b ^ 69016 * a3 b ^ 18322 := by
+    lhs x ≤ (1-a)^10 * a1 b ^ middleExponent.val * a3 b ^ lastExponent.val := by
       unfold lhs
       exact mul_le_mul
         (mul_le_mul hp0 hp1 (pow_nonneg (a1_pos hx0).le _) (pow_nonneg (by linarith) _))
@@ -172,6 +175,7 @@ private theorem minimum_bracket {a b x : ℝ} (ha : 0 ≤ a) (hb : b < 1)
 /-- The scalar rational majorant required by the evaluation obstruction. -/
 theorem scalar_majorant : CapRootProduct.ScalarMajorant := by
   intro x hx0 hx1
+  rw [← middleExponent.property, ← lastExponent.property, ← rightExponent.property]
   change lhs x ≤ rhs x
   by_cases hx : x = 1
   · subst x

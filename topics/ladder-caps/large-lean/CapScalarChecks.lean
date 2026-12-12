@@ -18,9 +18,9 @@ theorem minimum_2 : (50^20 * 3000000^56538 * 100107^10 * 88998933^69016 * 240990
 #print axioms minimum_2
 
 -- Retain the exact exponents while keeping real powers opaque to unification.
-private opaque middleExponent : {n : ℕ // n = 69016} := ⟨69016, rfl⟩
-private opaque lastExponent : {n : ℕ // n = 18322} := ⟨18322, rfl⟩
-private opaque rightExponent : {n : ℕ // n = 56538} := ⟨56538, rfl⟩
+opaque middleExponent : {n : ℕ // n = 69016} := ⟨69016, rfl⟩
+opaque lastExponent : {n : ℕ // n = 18322} := ⟨18322, rfl⟩
+opaque rightExponent : {n : ℕ // n = 56538} := ⟨56538, rfl⟩
 
 private theorem cross_pow_products (a b c d e f g h i j n1 n2 n3 n4 n5 : ℕ)
     (hb : 0 < b) (hd : 0 < d) (hf : 0 < f) (hh : 0 < h) (hj : 0 < j)
@@ -42,14 +42,13 @@ private theorem cross_pow_products (a b c d e f g h i j n1 n2 n3 n4 n5 : ℕ)
 
 theorem minimum_1_real :
     (1 - (1994781/10000000 : ℝ))^10 *
-      (1 + (1994783/10000000 : ℝ)/8)^69016 *
-      (1 + 9*(1994783/10000000 : ℝ)/16)^18322 <
-      (69/50 : ℝ)^20 * (1 + (1994781/10000000 : ℝ)/3)^56538 := by
+      (1 + (1994783/10000000 : ℝ)/8)^middleExponent.val *
+      (1 + 9*(1994783/10000000 : ℝ)/16)^lastExponent.val <
+      (69/50 : ℝ)^20 * (1 + (1994781/10000000 : ℝ)/3)^rightExponent.val := by
   rw [show 1 - (1994781/10000000 : ℝ) = 8005219/10000000 by norm_num,
     show 1 + (1994783/10000000 : ℝ)/8 = 81994783/80000000 by norm_num,
     show 1 + 9*(1994783/10000000 : ℝ)/16 = 177953047/160000000 by norm_num,
     show 1 + (1994781/10000000 : ℝ)/3 = 10664927/10000000 by norm_num]
-  rw [← middleExponent.property, ← lastExponent.property, ← rightExponent.property]
   simpa only [Nat.cast_ofNat] using cross_pow_products 8005219 10000000 81994783 80000000
     177953047 160000000 69 50 10664927 10000000 10 middleExponent.val lastExponent.val 20 rightExponent.val
     (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -57,14 +56,13 @@ theorem minimum_1_real :
 
 theorem minimum_2_real :
     (1 - (8998930/10000000 : ℝ))^10 *
-      (1 + (8998933/10000000 : ℝ)/8)^69016 *
-      (1 + 9*(8998933/10000000 : ℝ)/16)^18322 <
-      (69/50 : ℝ)^20 * (1 + (8998930/10000000 : ℝ)/3)^56538 := by
+      (1 + (8998933/10000000 : ℝ)/8)^middleExponent.val *
+      (1 + 9*(8998933/10000000 : ℝ)/16)^lastExponent.val <
+      (69/50 : ℝ)^20 * (1 + (8998930/10000000 : ℝ)/3)^rightExponent.val := by
   rw [show 1 - (8998930/10000000 : ℝ) = 100107/1000000 by norm_num,
     show 1 + (8998933/10000000 : ℝ)/8 = 88998933/80000000 by norm_num,
     show 1 + 9*(8998933/10000000 : ℝ)/16 = 240990397/160000000 by norm_num,
     show 1 + (8998930/10000000 : ℝ)/3 = 3899893/3000000 by norm_num]
-  rw [← middleExponent.property, ← lastExponent.property, ← rightExponent.property]
   simpa only [Nat.cast_ofNat] using cross_pow_products 100107 1000000 88998933 80000000
     240990397 160000000 69 50 3899893 3000000 10 middleExponent.val lastExponent.val 20 rightExponent.val
     (by decide) (by decide) (by decide) (by decide) (by decide)

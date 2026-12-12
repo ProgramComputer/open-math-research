@@ -11,10 +11,14 @@ build_module() {
     lake env lean -s 64000 -o "$output/$1.olean" "$1.lean"
 }
 
-build_module CapScalarChecks
+for module in CapScalarChecks CapCubic CapRootProduct CapScalarMajorant CapEndpointChecks CapEndpoint; do
+    build_module "$module"
+done
 for list in modules.list large.modules; do
     while IFS= read -r module; do
-        [[ "$module" == CapScalarChecks ]] && continue
+        case "$module" in
+            CapScalarChecks|CapCubic|CapRootProduct|CapScalarMajorant|CapEndpointChecks|CapEndpoint) continue ;;
+        esac
         build_module "$module"
     done <"$list"
 done
