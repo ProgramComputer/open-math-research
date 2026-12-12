@@ -1,0 +1,329 @@
+name: Finite ladder cap classification
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/ladder-caps/**'
+      - 'topics/ladder-six/lean/**'
+      - 'topics/covered-ladder/lean/FreeGraph.lean'
+      - 'shared/lean/publication/**'
+      - '.github/workflows/ladder-finite-caps.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  FINITE: topics/ladder-caps/finite-lean
+  STAGING: .ladder-caps
+  CLASSIFICATION: topics/ladder-caps/classification-lean
+  LARGE: topics/ladder-caps/large-lean
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: matrix
+        run: |
+          shards=$(bash "$FINITE/prepare.sh" "$PWD" "$STAGING" matrix)
+          printf 'shards=%s\n' "$shards" >> "$GITHUB_OUTPUT"
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" base
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - run: bash "$FINITE/build.sh" "$STAGING" base
+      - run: tar -C "$STAGING/.lake/build/lib/lean" -czf "$RUNNER_TEMP/base.tar.gz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}/base.tar.gz
+          if-no-files-found: error
+
+  compressed-witness-smoke:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      SHARD: FiniteAbs3Den2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" "$SHARD"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}
+      - name: Check the original finite witness with compact jets
+        run: |
+          mkdir -p "$STAGING/.lake/build/lib/lean"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$STAGING/.lake/build/lib/lean"
+          sed -n '1,6p' "$STAGING/$SHARD.modules" > "$STAGING/smoke.modules"
+          bash "$FINITE/build.sh" "$STAGING" smoke 2>&1 | tee "$RUNNER_TEMP/compact-witness-build.log"
+          grep -Fxq "'LadderMark.Finite.FiniteAbs3Den2.graph_witness_132' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/compact-witness-build.log"
+          cat > "$STAGING/CompressedWitnessSmoke.lean" <<'LEAN'
+          import FiniteAbs3Den2C05
+
+          namespace CompressedWitnessSmoke
+
+          def statement : Prop := ¬ (Six.poly 132 51).Splits
+
+          theorem checked : statement := LadderMark.Finite.FiniteAbs3Den2.graph_witness_132
+
+          end CompressedWitnessSmoke
+          LEAN
+          printf '%s\n' CompressedWitnessSmoke > "$STAGING/smoke-type.modules"
+          bash "$FINITE/build.sh" "$STAGING" smoke-type
+      - name: Replay the compact witness and its exact statement
+        run: |
+          bash "$CLASSIFICATION/allow-certificate-swap.sh"
+          bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/smoke-audit" compact-witness \
+            CompressedWitnessSmoke -- CompressedWitnessSmoke.checked
+          python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/smoke-audit/compact-witness/solution.ndjson" \
+            --theorem CompressedWitnessSmoke.checked --statement CompressedWitnessSmoke.statement \
+            | tee "$RUNNER_TEMP/smoke-audit/compact-witness/statement.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ladder-compact-witness-smoke
+          path: |
+            ${{ runner.temp }}/compact-witness-build.log
+            ${{ runner.temp }}/smoke-audit/compact-witness/
+
+  witnesses:
+    needs: [base, compressed-witness-smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.base.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" "$SHARD"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}
+      - run: |
+          mkdir -p "$STAGING/.lake/build/lib/lean"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$STAGING/.lake/build/lib/lean"
+      - run: |
+          bash "$FINITE/build.sh" "$STAGING" "$SHARD" 2>&1 | tee "$RUNNER_TEMP/$SHARD.log"
+          (cd "$STAGING/.lake/build/lib/lean" && tar -czf "$RUNNER_TEMP/$SHARD.tar.gz" "$SHARD"*.olean*)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-finite-witness-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/${{ matrix.shard }}.tar.gz
+            ${{ runner.temp }}/${{ matrix.shard }}.log
+          if-no-files-found: error
+
+  classification-objects:
+    needs: [base, compressed-witness-smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: cap-one
+            modules: OneRoots
+          - name: cap-two
+            modules: Cap2Observations CapTwoLadderPositive CapTwoLadderProps
+          - name: cap-three
+            modules: Cap3Observations LadderPositive LadderProps
+          - name: cap-four
+            modules: FourSolution
+          - name: cap-five
+            modules: FiveSolution
+          - name: large-caps
+            modules: CapActualWindow CapAggregateFinal
+    env:
+      GROUP: ${{ matrix.name }}
+      MODULES: ${{ matrix.modules }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          bash "$LARGE/prepare.sh" "$PWD" "$STAGING"
+          python3 -I "$CLASSIFICATION/stage-classification.py" "$PWD" "$STAGING"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}
+      - name: Allow swap for cap-five kernel certificates
+        if: matrix.name == 'cap-five'
+        run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
+      - name: Check and retain this group of Lean objects
+        run: |
+          output="$STAGING/.lake/build/lib/lean"
+          mkdir -p "$output"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$output"
+          marker=$(mktemp)
+          read -r -a modules <<< "$MODULES"
+          python3 -I "$CLASSIFICATION/build.py" "$STAGING" "${modules[@]}" 2>&1 | tee "$RUNNER_TEMP/$GROUP.log"
+          (cd "$output" && find . -type f -name '*.olean*' -newer "$marker" -print0 |
+            tar -czf "$RUNNER_TEMP/classification-$GROUP.tar.gz" --null -T -)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-classification-objects-${{ matrix.name }}
+          path: |
+            ${{ runner.temp }}/classification-${{ matrix.name }}.tar.gz
+            ${{ runner.temp }}/${{ matrix.name }}.log
+          if-no-files-found: error
+
+  endpoint:
+    needs: [base, witnesses, classification-objects]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" endpoint
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ladder-finite-*
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ladder-classification-objects-*
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - run: |
+          output="$STAGING/.lake/build/lib/lean"
+          mkdir -p "$output"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$output"
+          for archive in "$RUNNER_TEMP"/FiniteAbs*.tar.gz "$RUNNER_TEMP"/classification-*.tar.gz; do
+            tar -xzf "$archive" -C "$output"
+          done
+      - run: |
+          bash "$FINITE/build.sh" "$STAGING" endpoint 2>&1 | tee "$RUNNER_TEMP/finite-graph-endpoint.log"
+          grep -Fxq "'LadderMark.Finite.finite_graph_witness_range' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/finite-graph-endpoint.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-finite-endpoint
+          path: ${{ runner.temp }}/finite-graph-endpoint.log
+          if-no-files-found: error
+      - name: Assemble the full classification
+        run: |
+          bash "$LARGE/prepare.sh" "$PWD" "$STAGING"
+          python3 -I "$CLASSIFICATION/stage-classification.py" "$PWD" "$STAGING"
+          bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+          python3 -I "$CLASSIFICATION/build.py" "$STAGING" 2>&1 | tee "$RUNNER_TEMP/ladder-classification.log"
+          grep -Fxq "'FiniteLadderCap.intended' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/ladder-classification.log"
+      - name: Give the exporter extra swap
+        run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
+      - name: Export the exact theorem and check its statement
+        run: |
+          (
+            while sleep 120; do
+              date -u
+              stat -c 'Export bytes %s' "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" || true
+              ps -C leanexport -o pid,etime,time,rss,stat || true
+              free -h
+            done
+          ) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          bash "$CLASSIFICATION/split-kernel.sh" "$STAGING" "$RUNNER_TEMP/audit" export
+          python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" \
+            | tee "$RUNNER_TEMP/audit/ladder-caps/statement.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ladder-classification-export
+          compression-level: 1
+          path: |
+            ${{ runner.temp }}/ladder-classification.log
+            ${{ runner.temp }}/audit/ladder-caps/
+          if-no-files-found: error
+
+  kernel-replay:
+    needs: endpoint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [official, independent]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" endpoint
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-classification-export
+          path: ${{ runner.temp }}/audit-export
+      - name: Give the replay extra swap
+        run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
+      - name: Replay the saved export
+        env:
+          PHASE: ${{ matrix.phase }}
+        run: bash "$CLASSIFICATION/split-kernel.sh" "$STAGING" "$RUNNER_TEMP/audit-export/audit" "$PHASE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ladder-classification-replay-${{ matrix.phase }}
+          path: |
+            ${{ runner.temp }}/audit-export/audit/ladder-caps/leanchecker.log
+            ${{ runner.temp }}/audit-export/audit/ladder-caps/nanoda.log
+          if-no-files-found: warn
