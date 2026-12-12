@@ -16,8 +16,8 @@ def RawTailEquations (h : ℕ → ℝ) : Prop :=
 theorem normalized_eq (h : ℕ → ℝ) (H : RawTailEquations h) (n : ℕ) :
     (101 / 50 : ℝ)^n * h n = (a n : ℝ) := by
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,rec⟩ := H
-  induction n using Nat.strong_induction_on with
-  | h n ih =>
+  induction n using Nat.strong_induction_on
+  · rename_i n ih
     by_cases small : n < 7
     · interval_cases n <;> norm_num [a, states, initial, step] <;> linarith
     obtain ⟨k,rfl⟩ : ∃ k, n = k+7 := ⟨n-7, by omega⟩

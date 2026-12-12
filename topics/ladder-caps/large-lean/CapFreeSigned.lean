@@ -42,8 +42,8 @@ private theorem weights_plus_five (n : ℕ) :
 
 private theorem weights_abs (n : ℕ) (i : Fin 4) :
     |weights (Free.row n) (-1) i| ≤ 2*(18/5 : ℝ)^n := by
-  induction n using Nat.strong_induction_on generalizing i with
-  | h n ih =>
+  induction n using Nat.strong_induction_on generalizing i
+  · rename_i n ih
     by_cases h : n < 5
     · interval_cases n <;> fin_cases i <;>
         norm_num [Free.row, Free.advance, weights, vec0, vec1, vec2, vec3]

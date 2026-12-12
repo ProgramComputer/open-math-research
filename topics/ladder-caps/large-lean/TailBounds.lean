@@ -103,8 +103,8 @@ private theorem advance (n : ℕ) (base : 0 ≤ a n)
   positivity
 
 theorem lower (j : ℕ) : 1/20 ≤ a (6+j) ∧ a (6+j) ≤ a (6+j+5) := by
-  induction j using Nat.strong_induction_on with
-  | h j ih =>
+  induction j using Nat.strong_induction_on
+  · rename_i j ih
     by_cases hj : j < 35
     · exact seeds ⟨j,hj⟩
     obtain ⟨k,rfl⟩ : ∃ k, j = k+30 := ⟨j-30, by omega⟩
