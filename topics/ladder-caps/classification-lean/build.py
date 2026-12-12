@@ -8,6 +8,7 @@ from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("staging", type=Path)
+parser.add_argument("modules", nargs="*", default=["CapFinalClassification"])
 args = parser.parse_args()
 stage = args.staging.resolve()
 objects = stage / ".lake/build/lib/lean"
@@ -39,4 +40,7 @@ def build(module):
     )
 
 
-build("CapFinalClassification")
+for module in args.modules:
+    if not stage.joinpath(*module.split(".")).with_suffix(".lean").is_file():
+        parser.error(f"Missing staged source for {module}")
+    build(module)

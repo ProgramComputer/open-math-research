@@ -21,6 +21,8 @@ defaults:
 env:
   FINITE: topics/ladder-caps/finite-lean
   STAGING: .ladder-caps
+  CLASSIFICATION: topics/ladder-caps/classification-lean
+  LARGE: topics/ladder-caps/large-lean
 
 jobs:
   base:
@@ -92,8 +94,67 @@ jobs:
             ${{ runner.temp }}/${{ matrix.shard }}.log
           if-no-files-found: error
 
+  classification-objects:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: cap-one
+            modules: OneRoots
+          - name: cap-two
+            modules: Cap2Observations CapTwoLadderPositive CapTwoLadderProps
+          - name: cap-three
+            modules: Cap3Observations LadderPositive LadderProps
+          - name: cap-four
+            modules: FourSolution
+          - name: cap-five
+            modules: FiveSolution
+          - name: large-caps
+            modules: CapActualWindow CapAggregateFinal
+    env:
+      GROUP: ${{ matrix.name }}
+      MODULES: ${{ matrix.modules }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: |
+          bash "$LARGE/prepare.sh" "$PWD" "$STAGING"
+          python3 -I "$CLASSIFICATION/stage-classification.py" "$PWD" "$STAGING"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}
+      - name: Check and retain this group of Lean objects
+        run: |
+          output="$STAGING/.lake/build/lib/lean"
+          mkdir -p "$output"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$output"
+          marker=$(mktemp)
+          read -r -a modules <<< "$MODULES"
+          python3 -I "$CLASSIFICATION/build.py" "$STAGING" "${modules[@]}" 2>&1 | tee "$RUNNER_TEMP/$GROUP.log"
+          (cd "$output" && find . -type f -name '*.olean*' -newer "$marker" -print0 |
+            tar -czf "$RUNNER_TEMP/classification-$GROUP.tar.gz" --null -T -)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-classification-objects-${{ matrix.name }}
+          path: |
+            ${{ runner.temp }}/classification-${{ matrix.name }}.tar.gz
+            ${{ runner.temp }}/${{ matrix.name }}.log
+          if-no-files-found: error
+
   endpoint:
-    needs: [base, witnesses]
+    needs: [base, witnesses, classification-objects]
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
@@ -113,11 +174,16 @@ jobs:
           pattern: ladder-finite-*
           merge-multiple: true
           path: ${{ runner.temp }}
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ladder-classification-objects-*
+          merge-multiple: true
+          path: ${{ runner.temp }}
       - run: |
           output="$STAGING/.lake/build/lib/lean"
           mkdir -p "$output"
           tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$output"
-          for archive in "$RUNNER_TEMP"/FiniteAbs*.tar.gz; do
+          for archive in "$RUNNER_TEMP"/FiniteAbs*.tar.gz "$RUNNER_TEMP"/classification-*.tar.gz; do
             tar -xzf "$archive" -C "$output"
           done
       - run: |
@@ -128,16 +194,15 @@ jobs:
           name: ladder-finite-endpoint
           path: ${{ runner.temp }}/finite-graph-endpoint.log
           if-no-files-found: error
-      - name: Assemble and replay the full classification
-        env:
-          CLASSIFICATION: topics/ladder-caps/classification-lean
-          LARGE: topics/ladder-caps/large-lean
+      - name: Assemble the full classification
         run: |
           bash "$LARGE/prepare.sh" "$PWD" "$STAGING"
           python3 -I "$CLASSIFICATION/stage-classification.py" "$PWD" "$STAGING"
           bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
           python3 -I "$CLASSIFICATION/build.py" "$STAGING" 2>&1 | tee "$RUNNER_TEMP/ladder-classification.log"
           grep -Fxq "'FiniteLadderCap.intended' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/ladder-classification.log"
+      - name: Replay the exact export and compare the theorem type
+        run: |
           bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit" ladder-caps \
             CapFinalClassification -- FiniteLadderCap.intended
           python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" \
