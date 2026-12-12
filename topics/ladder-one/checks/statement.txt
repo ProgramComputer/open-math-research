@@ -1,0 +1,1 @@
+PASS: OneLadder.original has exact type CapOneStatement.claim.

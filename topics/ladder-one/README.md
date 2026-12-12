@@ -6,7 +6,9 @@ The graph and packing conventions are those of the ordinary two-row ladder. Alex
 
 ## Formal verification
 
-**Research verification.** Lean 4.33.1 checked the all-length theorem from the sum over edge subsets with disjoint endpoints. Its axiom report lists only the three standard axioms. The stable build, independent kernel replay and review are tracked in the [verification record](verification.md). [Formal specification](lean/OneStatement.lean) · [Theorem](lean/OneSolution.lean)
+**🟩 Full · Lean 4.36.0.** The theorem starts with matchings as subsets of the ordinary ladder’s edges. Both the Lean kernel and Nanoda accepted the exported proof. [Verification record](verification.md) · [Formal specification](lean/OneStatement.lean) · [Theorem](lean/OneSolution.lean)
+
+[Manuscript](paper.tex) · [Independent review](review.md) · [Prior work](LITERATURE.md)
 
 Run the finite enumeration and rational coefficient checks with Python 3.10 or later using the following command from this directory.
 
