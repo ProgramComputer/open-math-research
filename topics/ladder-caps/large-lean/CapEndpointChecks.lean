@@ -26,7 +26,7 @@ open CapScalarChecks (middleExponent lastExponent rightExponent)
 
 opaque boundaryExponent : {n : ℕ // n = 61600} := ⟨61600, rfl⟩
 opaque growthExponent : {n : ℕ // n = 61620} := ⟨61620, rfl⟩
-private opaque closingExponent : {n : ℕ // n = 2140} := ⟨2140, rfl⟩
+opaque closingExponent : {n : ℕ // n = 2140} := ⟨2140, rfl⟩
 
 def up (x y : ℝ) : ℝ := (x*y)^rightExponent.val
 def down (x y z w : ℝ) : ℝ := (x*y)^middleExponent.val * (z*w)^lastExponent.val
@@ -62,8 +62,7 @@ theorem growth_lt : growth < (979/1000 : ℝ)^20 := by
   push_cast at castChecked
   exact castChecked
 
-theorem closing_lt : (2 : ℝ)^65 * (979/1000 : ℝ)^2140 < 1 := by
-  rw [← closingExponent.property]
+theorem closing_lt : (2 : ℝ)^65 * (979/1000 : ℝ)^closingExponent.val < 1 := by
   have checked : (2 : ℚ)^65 * (979/1000 : ℚ)^closingExponent.val < 1 := by
     rw [closingExponent.property]
     decide +kernel

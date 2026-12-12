@@ -24,7 +24,9 @@ private theorem product_lt_one {n : ℕ} (hn : 107 ≤ n) : boundary * growth^n 
         (pow_nonneg growth_nonneg _) (by positivity)
     _ ≤ (2 : ℝ)^65 * ((979/1000 : ℝ)^20)^107 :=
       mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by positivity) h49 hn) (by positivity)
-    _ < 1 := by rw [← pow_mul]; exact closing_lt
+    _ < 1 := by
+      rw [← pow_mul, show 20 * 107 = closingExponent.val by rw [closingExponent.property]]
+      exact closing_lt
 
 private theorem organize_rhs (U V S T k : ℝ) (n : ℕ)
     (hS : S ≠ 0) (hT : T ≠ 0) (hk : k ≠ 0) :
@@ -32,9 +34,10 @@ private theorem organize_rhs (U V S T k : ℝ) (n : ℕ)
         ((U / (4^boundaryExponent.val * S)) * (V / (k^20 * T))^n) =
       U * (V^n / 4^growthExponent.val) := by
   rw [div_pow, div_pow]
-  have h4 : (4 : ℝ)^growthExponent.val = 4^20 * 4^boundaryExponent.val := by rw [← pow_add]
-    congr 1
+  have hexp : growthExponent.val = 20 + boundaryExponent.val := by
     rw [growthExponent.property, boundaryExponent.property]
+  have h4 : (4 : ℝ)^growthExponent.val = 4^20 * 4^boundaryExponent.val := by
+    rw [hexp, pow_add]
   rw [mul_pow, ← pow_mul k, ← pow_mul k, Nat.mul_comm 20 n, h4]
   field_simp
 
