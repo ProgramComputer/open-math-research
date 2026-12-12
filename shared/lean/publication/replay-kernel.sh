@@ -57,12 +57,7 @@ else
 fi
 
 artifact_dir="$artifact_root/$topic"
-phase="${LEAN_REPLAY_PHASE:-all}"
-case "$phase" in
-  all|export) mkdir -- "$artifact_dir" ;;
-  official|independent) [[ -d "$artifact_dir" ]] ;;
-  *) echo "Unknown kernel replay phase: $phase" >&2; exit 2 ;;
-esac
+mkdir -- "$artifact_dir"
 cd -- "$workspace"
 mathlib_expected=fc4f59e577feb1a4956671bc04ac18aaaf8cd842
 mathlib_actual="$(git -C .lake/packages/mathlib rev-parse HEAD)"
@@ -83,7 +78,6 @@ independent_checker="$lean_prefix/bin/nanoda_bin"
 for tool in "$exporter" "$official_checker" "$independent_checker"; do
   [[ -x "$tool" ]] || { echo "Missing release executable: $tool" >&2; exit 1; }
 done
-if [[ "$phase" == all || "$phase" == export ]]; then
 {
   echo "$lean_version"
   echo "Mathlib commit $mathlib_actual"
@@ -92,7 +86,6 @@ if [[ "$phase" == all || "$phase" == export ]]; then
 } > "$artifact_dir/toolchain.txt"
 
 export_file="$artifact_dir/solution.ndjson"
-echo 'Exporting theorem and all reachable declarations'
 lake env "$exporter" "${modules[@]}" -- "${theorems[@]}" \
   > "$export_file" 2> "$artifact_dir/export.stderr"
 if [[ -s "$artifact_dir/export.stderr" ]]; then
@@ -100,33 +93,10 @@ if [[ -s "$artifact_dir/export.stderr" ]]; then
 fi
 python3 -I "$script_dir/audit_export.py" "$export_file" "${theorems[@]}" \
   > "$artifact_dir/dependencies.json"
-fi
 
-export_file="$artifact_dir/solution.ndjson"
-if [[ "$phase" != all ]]; then
-  python3 -I - "$artifact_dir/dependencies.json" "$export_file" <<'PYTHON'
-import hashlib, json, sys
-with open(sys.argv[1]) as file:
-    report = json.load(file)
-sha256 = hashlib.sha256()
-with open(sys.argv[2], "rb") as file:
-    for chunk in iter(lambda: file.read(1024 * 1024), b""):
-        sha256.update(chunk)
-digest = sha256.hexdigest()
-if digest != report["export_sha256"]:
-    raise SystemExit("Export SHA-256 differs from the audited archive")
-print("Audited export SHA-256", digest)
-PYTHON
-fi
-
-if [[ "$phase" == all || "$phase" == official ]]; then
-echo 'Starting official Lean kernel replay'
 "$official_checker" --from-export "$export_file" 2>&1 | tee "$artifact_dir/leanchecker.log"
 grep -Fxq 'Lean default kernel accepts the solution' "$artifact_dir/leanchecker.log"
-fi
 
-if [[ "$phase" == all || "$phase" == independent ]]; then
-echo 'Starting independent Nanoda replay'
 cat > "$artifact_dir/nanoda.json" <<'EOF'
 {
   "use_stdin": true,
@@ -145,14 +115,8 @@ EOF
 declaration_count="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1]))["declaration_count"])' \
   "$artifact_dir/dependencies.json")"
 grep -Fxq "Checked $declaration_count declarations with no errors" "$artifact_dir/nanoda.log"
-fi
-
-if [[ "$phase" == all ]]; then
 printf '%s\n' 'PASS: exact export passed the official Lean kernel and independent Rust Nanoda.' \
   | tee "$artifact_dir/VERDICT.txt"
-fi
-
-if [[ "$phase" == all || "$phase" == export ]]; then
 python3 -I - "$artifact_dir/dependencies.json" <<'PYTHON' | tee "$artifact_dir/summary.json"
 import json, sys
 with open(sys.argv[1]) as source:
@@ -161,4 +125,3 @@ for root in report["roots"].values():
     root.pop("reachable_declarations")
 print(json.dumps(report, sort_keys=True))
 PYTHON
-fi

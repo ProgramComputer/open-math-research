@@ -54,8 +54,66 @@ jobs:
           path: ${{ runner.temp }}/base.tar.gz
           if-no-files-found: error
 
-  witnesses:
+  compressed-witness-smoke:
     needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      SHARD: FiniteAbs3Den2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" "$SHARD"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}
+      - name: Check the original finite witness with compact jets
+        run: |
+          mkdir -p "$STAGING/.lake/build/lib/lean"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$STAGING/.lake/build/lib/lean"
+          sed -n '1,6p' "$STAGING/$SHARD.modules" > "$STAGING/smoke.modules"
+          bash "$FINITE/build.sh" "$STAGING" smoke 2>&1 | tee "$RUNNER_TEMP/compact-witness-build.log"
+          grep -Fxq "'LadderMark.Finite.FiniteAbs3Den2.graph_witness_132' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/compact-witness-build.log"
+          cat > "$STAGING/CompressedWitnessSmoke.lean" <<'LEAN'
+          import FiniteAbs3Den2C05
+
+          namespace CompressedWitnessSmoke
+
+          def statement : Prop := ¬ (Six.poly 132 51).Splits
+
+          theorem checked : statement := LadderMark.Finite.FiniteAbs3Den2.graph_witness_132
+
+          end CompressedWitnessSmoke
+          LEAN
+          printf '%s\n' CompressedWitnessSmoke > "$STAGING/smoke-type.modules"
+          bash "$FINITE/build.sh" "$STAGING" smoke-type
+      - name: Replay the compact witness and its exact statement
+        run: |
+          bash "$CLASSIFICATION/allow-certificate-swap.sh"
+          bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/smoke-audit" compact-witness \
+            CompressedWitnessSmoke -- CompressedWitnessSmoke.checked
+          python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/smoke-audit/compact-witness/solution.ndjson" \
+            --theorem CompressedWitnessSmoke.checked --statement CompressedWitnessSmoke.statement \
+            | tee "$RUNNER_TEMP/smoke-audit/compact-witness/statement.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ladder-compact-witness-smoke
+          path: |
+            ${{ runner.temp }}/compact-witness-build.log
+            ${{ runner.temp }}/smoke-audit/compact-witness/
+
+  witnesses:
+    needs: [base, compressed-witness-smoke]
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -95,7 +153,7 @@ jobs:
           if-no-files-found: error
 
   classification-objects:
-    needs: base
+    needs: [base, compressed-witness-smoke]
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -207,8 +265,6 @@ jobs:
       - name: Give the exporter extra swap
         run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
       - name: Export the exact theorem and check its statement
-        env:
-          LEAN_REPLAY_PHASE: export
         run: |
           (
             while sleep 120; do
@@ -220,8 +276,7 @@ jobs:
           ) &
           monitor=$!
           trap 'kill "$monitor" 2>/dev/null || true' EXIT
-          bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit" ladder-caps \
-            CapFinalClassification -- FiniteLadderCap.intended
+          bash "$CLASSIFICATION/split-kernel.sh" "$STAGING" "$RUNNER_TEMP/audit" export
           python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" \
             | tee "$RUNNER_TEMP/audit/ladder-caps/statement.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -262,10 +317,8 @@ jobs:
         run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
       - name: Replay the saved export
         env:
-          LEAN_REPLAY_PHASE: ${{ matrix.phase }}
-        run: |
-          bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit-export/audit" ladder-caps \
-            CapFinalClassification -- FiniteLadderCap.intended
+          PHASE: ${{ matrix.phase }}
+        run: bash "$CLASSIFICATION/split-kernel.sh" "$STAGING" "$RUNNER_TEMP/audit-export/audit" "$PHASE"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
