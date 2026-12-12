@@ -135,6 +135,9 @@ jobs:
         with:
           name: ladder-finite-base
           path: ${{ runner.temp }}
+      - name: Allow swap for cap-five kernel certificates
+        if: matrix.name == 'cap-five'
+        run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
       - name: Check and retain this group of Lean objects
         run: |
           output="$STAGING/.lake/build/lib/lean"
@@ -201,6 +204,8 @@ jobs:
           bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
           python3 -I "$CLASSIFICATION/build.py" "$STAGING" 2>&1 | tee "$RUNNER_TEMP/ladder-classification.log"
           grep -Fxq "'FiniteLadderCap.intended' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/ladder-classification.log"
+      - name: Allow swap for the complete kernel replay
+        run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
       - name: Replay the exact export and compare the theorem type
         run: |
           bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit" ladder-caps \
