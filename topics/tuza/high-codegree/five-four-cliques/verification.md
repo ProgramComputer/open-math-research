@@ -26,6 +26,8 @@ To replay the second-stage review from this directory after generating the catal
 python3 -B review/verify.py --survivors /tmp/tuza-five-pairs.json --remaining first-stage/remaining.json
 ```
 
+Linux CI initially stopped at compilation because the core checker relied on an indirect declaration of `std::uint64_t`. The core and independent replay now include the standard `<cstdint>` header explicitly.
+
 ## Literature check
 
 On December 12, 2026, we searched the mathematical literature and public web index for “Tuza triangle packing covering minimal counterexample maximum degree eleven book five edge six copies of K4” and related common-neighborhood formulations. GitHub repository search for “Tuza triangle packing maximum degree” and code search for `"four-cliques" "Tuza"` returned no matches. An indexed X search for the degree, book and four-clique terms returned no relevant result. Direct X search was inaccessible. The same-day DOI request could not retrieve the original paper, whose statement had previously been checked in the project’s source screen. These searches did not locate an independent proof of the present structural claim. Vuong’s December 8 preprint proves a general factor of $8/3$. The full factor-two conjecture is still the target of issue 343. [Primary citation and original screen](../../eligibility.md) · [Vuong, arXiv v1](https://arxiv.org/abs/2612.12882v1) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)

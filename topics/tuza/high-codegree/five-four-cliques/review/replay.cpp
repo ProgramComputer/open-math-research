@@ -1,5 +1,6 @@
 // Replay all private-neighbor configurations, simultaneously across rooted cases.
 #include "costs.hpp"
+#include <cstdint>
 #include <iostream>
 #include <numeric>
 #include <vector>

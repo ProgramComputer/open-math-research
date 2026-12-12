@@ -1,6 +1,7 @@
 // For each ordered endpoint configuration, minimize the deficit at every
 // boundary of the third star. Only the packed noncentral rims are purchased.
 #include "wing.hpp"
+#include <cstdint>
 #include <fstream>
 #include <iostream>
 #include <map>
