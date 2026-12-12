@@ -8,7 +8,7 @@ At degree at most eleven and book number at most five, the edges contained in si
 
 One can choose a spanning diamond in every four-clique, simultaneously keeping every edge in at most four chosen diamonds and each tight edge in at most three. [Diamond selection and verification](high-codegree/four-clique-diamonds/README.md)
 
-For every subset of the tight edges, at least as many edge–common-neighbor incidences leave its covered vertices as it has edges. In particular at least one vertex in nine is unmatched. [Page-incidence theorem and density bounds](high-codegree/tight-page-expansion/README.md)
+Two incidence-disjoint paths can start at every tight edge and end at unmatched vertices, with at most four endings per vertex. At least one vertex in five is unmatched. Whenever a tight edge exists, some tight edge has two distinct unmatched pages with both spokes saturated. [Two-path theorem and checks](high-codegree/tight-page-expansion/two-paths/README.md) · [Earlier cut theorem](high-codegree/tight-page-expansion/README.md)
 
 At a tight edge, the two private neighbors of an observer in the two-vertex part of the common neighborhood cannot partition the three opposite tips into contact sets of sizes one and two. [Forbidden common-neighbor partition and verification](high-codegree/tight-page-89/README.md)
 

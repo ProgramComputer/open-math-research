@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\title{Two incidence-disjoint paths from every tight edge in a minimal Tuza counterexample}
+\author{ProgramComputer}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In an edge-minimal counterexample to the triangle packing--covering conjecture
+with maximum degree at most eleven and at most five triangles per edge, call an
+edge tight if it lies in six four-cliques. Two units can be routed from each tight edge
+to unmatched vertices through distinct edge--page incidences, with terminal load
+at most four. At least one vertex in five is unmatched. Fourteen local signatures
+force at least $\lceil 6t/5\rceil$ saturated triangles leaving the endpoints of every
+set of $t$ tight edges. For $t$ equal to the number of tight edges this forces an
+edge with two distinct unmatched saturated pages whenever a tight edge exists.
+\end{abstract}
+Tuza's conjecture asserts $\tau(G)\le2\nu(G)$ for every finite simple graph,
+where $\tau$ is the least size of a triangle edge cover and $\nu$ the greatest size
+of an edge-disjoint triangle packing \cite{tuza}. Assume throughout that $G$ is
+an edge-minimal counterexample with $\Delta(G)\le11$ and book number at most
+five. The matching and degree theorems \cite{matching,degree} show that the set $T$ of
+tight edges is a matching and that both ends of each have degree eleven. Their five
+common neighbors, or pages, induce $K_{2,3}$. Let $V(S)$ denote the endpoints
+of a subset $S\subseteq T$. A saturated edge lies in five triangles.
+\begin{theorem}
+In the incidence digraph, with each tight edge contracted to a node and
+a labeled arc from that node to the node containing each page, there are two
+incidence-disjoint paths starting at every tight edge and ending at unmatched
+vertices. All paths use distinct arcs and at most four paths end at each vertex.
+Consequently $5|T|\le2|V(G)|$ and $13|T|\le |E(G)|$. For every $S\subseteq T$,
+at least $\lceil 6|S|/5\rceil$ distinct triangles have their tight edge in $S$, their page
+outside $V(S)$ and all three edges saturated.
+\end{theorem}
+\begin{proof}
+The signature of a tight edge $xy$ viewed by its page $z$ is read in the induced
+link of $z$. It records the common set $C$ of neighbors of $x$ and $y$ in that link,
+the private sets $A,B$ of the two ends after deletion of $xy$, their internal edges,
+and their adjacencies to $C$. Canonicalize by independent private permutations,
+a simultaneous common permutation and side exchange. These data can be read equally
+from the complete endpoint links of $xy$. Opposite edges in a four-clique cannot
+both be tight \cite{page}. Thus incoming incidences at both ends of a tight edge
+are bounded by a maximum-weight matching on the union of their two links.
+The two finite tables supplied with the paper give the following bounds.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Potential & Maximum arc weight & Minimum surplus at tight edge & Unmatched capacity\\
+\midrule
+Routing & 24 & 48 & 96\\
+Saturated & 5 & 6 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here surplus is total outgoing weight minus total incoming weight. To reproduce
+the bound, begin with the 100,119 pair catalogue of \cite{matching}. Matching
+and endpoint-degree restrictions retain 98,321 candidates. Four have literal
+exclusions in the diamond selection proof \cite{diamonds}. The supplementary
+certificate archive gives explicit nonempty edge-disjoint triangle packings and
+covering selections with cost at most twice packing size on 82,232 more pairs.
+The marked packed edges are incident to a known center; its full link verifies
+coverage of every triangle on each such edge. Check the five outgoing signatures
+and the matching bound at all 16,085 remaining pairs. The computed lower
+bounds 48 and six are attained in 26 and 45 catalogued pairs, respectively.
+The saturated system supports 14 signatures, each with
+$|A|=|B|=4-|C|$. Thus either spoke to the observer belongs to exactly
+$1+|C|+(4-|C|)=5$ triangles.
+
+To check terminal capacity, an unmatched node sees a matching of at most five
+tight edges among at most eleven neighbors. More than 96 requires five
+marks in a link of order ten or eleven. Its degrees are from two to five
+by edge minimality and the book bound. No vertex of the link occurs in more
+than five link triangles. Enumerate every simple graph of either order with
+these restrictions, including disconnected graphs. Keep five-mark matchings
+whose signatures occur in the 71-element demand support of the residual
+endpoint catalogue. There are 6,024 supporting graphs, 9,800 markings and
+4,882 multisets of their signatures. The largest sum is 96. Two integer
+checkers independently reproduce the matched and terminal inequalities.
+
+All internal incidence weights agree at both ends. Summing the routing
+surpluses and retaining only internal incoming arcs shows that at least
+$48|S|$ weight leaves $S$. For a source cut containing $S$ and a set $W$ of
+unmatched vertices, at most $96|W|$ weight can land in $W$. Unit incidence
+capacities, source arcs of capacity two and terminal arcs of capacity four
+therefore give cut capacity at least
+\[
+2|T\setminus S|+(2|S|-4|W|)+4|W|=2|T|.
+\]
+Integral maximum flow and path decomposition give the routes. For the
+unmatched set $U$, the terminal bound gives $2|T|\le4|U|$; every final
+arc uses two distinct neighbors of its observer, so
+$4|T|\le\sum_{z\in U}d(z)$. The vertex and edge bounds follow from
+$|V(G)|=2|T|+|U|$ and $2|E(G)|=22|T|+\sum_{z\in U}d(z)$.
+
+Using the saturated system, at least $6|S|$ weight leaves $S$ and each arc
+weighs at most five. A triangle contains at most one tight edge, so this
+counts distinct saturated triangles. If $b$ tight edges have two or more
+unmatched saturated pages, there are at most $5b+|T|-b$ incidences of this
+kind at unmatched pages. At $S=T$ this forces $b\ge\lceil |T|/20\rceil$.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs, \emph{Graphs and Combinatorics} 6 (1990), 373--380. \url{https://doi.org/10.1007/BF01787705}.
+\bibitem{matching} ProgramComputer, Matching of edges in six four-cliques, \href{https://github.com/ProgramComputer/open-math-research/pull/513}{research PR 513}.
+\bibitem{degree} ProgramComputer, Endpoint degrees and density, \href{https://github.com/ProgramComputer/open-math-research/pull/514}{research PR 514}.
+\bibitem{diamonds} ProgramComputer, Spanning diamond selection, \href{https://github.com/ProgramComputer/open-math-research/pull/515}{research PR 515}.
+\bibitem{page} ProgramComputer, Common neighbors outside the tight matching, \href{https://github.com/ProgramComputer/open-math-research/pull/516}{research PR 516}.
+\end{thebibliography}
+\end{document}

@@ -92,15 +92,14 @@ def incoming_weight(graph, a, b, table):
     return table.get(key, 0)
 
 
-@cache
-def matching_weights(site, index):
+def matching_weights_for(site, table_weights):
     """Maximum incoming weight for each exact subset of the five shared vertices used."""
     g = neighbors(site)
     table = {0: 0}
     for a, b in sorted(link(site)):
         if a == 0 or b <= 5:
             continue
-        weight = incoming_weight(g, a, b, TABLES[index])
+        weight = incoming_weight(g, a, b, table_weights)
         if not weight:
             continue
         edge = 1 << a | 1 << b
@@ -112,6 +111,11 @@ def matching_weights(site, index):
         mask = (used >> 1) & 31
         shared[mask] = max(shared.get(mask, 0), val)
     return shared
+
+
+@cache
+def matching_weights(site, index):
+    return matching_weights_for(site, TABLES[index])
 
 
 @cache

@@ -11,3 +11,5 @@ $$
 One can route one path from each tight edge to an unmatched vertex, using each edge–common-neighbor incidence at most once and ending at most four paths per unmatched vertex. At least $\lceil |S|/2\rceil$ of the triangles leading outside $V(S)$ have all three edges in five triangles. The degree-eleven, book-five case of Tuza’s conjecture remains open. [Proof](proof.md) · [Manuscript](paper.tex) · [Independent review](review/README.md) · [Saturated triangle review](review/saturated.md) · [Tuza’s conjecture](https://doi.org/10.1007/BF01787705) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
 
 **Formal verification.** ⬜ None. Two exact integer checkers reconstruct the finite inequality. [Verification record and commands](verification.md)
+
+The subsequent theorem routes two paths from every tight edge and forces a pair of saturated unmatched pages at some tight edge. [Stronger cut and routing result](two-paths/README.md)

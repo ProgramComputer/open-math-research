@@ -1,0 +1,7 @@
+100119 input pairs, 712 matching exclusions, 98321 isolated full-degree pairs; 4 + 82232 literal reductions, 16085 remaining
+matched minimum 48 on 26 pairs
+matched minimum 6 on 45 pairs
+10 generated 754464 ordinary 701099 eligible 580 single-reduced 175 candidates 405
+11 generated 14667433 ordinary 14023977 eligible 30678 single-reduced 3723 candidates 26955
+before cone reductions: 6024 graphs, 9800 markings, 4882 multisets, max 96
+after cone reductions: 5642 graphs, 9406 markings, 4751 multisets, max 96

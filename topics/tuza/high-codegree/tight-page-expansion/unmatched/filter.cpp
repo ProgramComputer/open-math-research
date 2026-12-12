@@ -101,7 +101,8 @@ Graph possible_marks(const Graph& g, unsigned n) {
 } // namespace
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    const bool all_ordinary = argc == 3 && std::string(argv[2]) == "--all-ordinary";
+    if (argc != 2 && !all_ordinary) return 2;
     unsigned n = std::stoul(argv[1]);
     if (n != 10 && n != 11) return 2;
     Mask all = (1U << n)-1;
@@ -116,7 +117,7 @@ int main(int argc, char** argv) {
         ++ordinary;
         if (!has_matching(possible_marks(g,n),all,5)) continue;
         ++marked;
-        if (cone_reduces(g,n)) {
+        if (!all_ordinary && cone_reduces(g,n)) {
             ++reduced;
             continue;
         }
