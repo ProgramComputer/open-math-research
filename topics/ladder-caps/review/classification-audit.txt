@@ -1,0 +1,9 @@
+weighted tail resolvent identity at 12 distinct rational points
+scaled tail seeds and formal window closing inequality
+181 finite table rows checked via integer Laguerre arithmetic
+Independent marked transfer regenerates strict negative sign for all caps 9–265
+Independent capped transfer regenerates strict negative sign for caps 6, 7, 8
+determinant and weighted-tail identities by polynomial degree bound
+stride-five recurrence and all suffix-sum weights independently checked
+direct edge-subset enumeration matches every marked coefficient through width 4 at t = -1, 1, 2
+paper weighted norm inequalities, short and long rates, and analytic closing bound checked exactly

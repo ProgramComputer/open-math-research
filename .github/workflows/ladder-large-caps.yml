@@ -1,0 +1,47 @@
+name: Large finite ladder caps
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/ladder-caps/large-lean/**'
+      - 'topics/ladder-caps/graph/**'
+      - 'topics/ladder-caps/finite-lean/cache.sh'
+      - 'topics/ladder-six/lean/**'
+      - 'topics/covered-ladder/lean/FreeGraph.lean'
+      - 'shared/lean/publication/**'
+      - '.github/workflows/ladder-large-caps.yml'
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  LARGE: topics/ladder-caps/large-lean
+  STAGING: .ladder-caps-large
+
+jobs:
+  large-caps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$LARGE/prepare.sh" "$PWD" "$STAGING"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps-large
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash topics/ladder-caps/finite-lean/cache.sh "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - run: |
+          bash "$LARGE/build.sh" "$STAGING" 2>&1 | tee "$RUNNER_TEMP/large-cap-witness.log"
+          grep -Fxq "'CapSum.large_cap_witness' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/large-cap-witness.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-large-cap-witness
+          path: ${{ runner.temp }}/large-cap-witness.log

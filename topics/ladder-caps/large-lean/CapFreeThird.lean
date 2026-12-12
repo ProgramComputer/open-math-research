@@ -1,0 +1,188 @@
+import CapEndpointChecks
+import CapFreeGrowth
+noncomputable section
+open CapFreeGrowth
+namespace CapRationalEndpoint
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 10000
+
+private theorem vec0 (a b c d : ℝ) : ![a,b,c,d] (0 : Fin 4) = a := rfl
+private theorem vec1 (a b c d : ℝ) : ![a,b,c,d] (1 : Fin 4) = b := rfl
+private theorem vec2 (a b c d : ℝ) : ![a,b,c,d] (2 : Fin 4) = c := rfl
+private theorem vec3 (a b c d : ℝ) : ![a,b,c,d] (3 : Fin 4) = d := rfl
+private theorem row_0 : weights (Free.row 0) (1/3) = ![1, (1/3), (1/9), (1/3)] := by
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, weights, Free.row]
+private theorem row_1 : weights (Free.row 1) (1/3) = ![(28/9), (16/9), (28/27), (22/9)] := by
+  rw [weights_succ, row_0]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_2 : weights (Free.row 2) (1/3) = ![(472/27), (296/27), (560/81), (410/27)] := by
+  rw [weights_succ, row_1]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_3 : weights (Free.row 3) (1/3) = ![(8672/81), (1832/27), (3496/81), (842/9)] := by
+  rw [weights_succ, row_2]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_4 : weights (Free.row 4) (1/3) = ![(17824/27), (101768/243), (194360/729), (140162/243)] := by
+  rw [weights_succ, row_3]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_5 : weights (Free.row 5) (1/3) = ![(2968160/729), (1883144/729), (3596696/2187), (2593130/729)] := by
+  rw [weights_succ, row_4]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_6 : weights (Free.row 6) (1/3) = ![(54917600/2187), (34842472/2187), (66547192/6561), (47977714/2187)] := by
+  rw [weights_succ, row_5]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_7 : weights (Free.row 7) (1/3) = ![(1016087392/6561), (71628488/729), (410419144/6561), (295894238/2187)] := by
+  rw [weights_succ, row_6]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_8 : weights (Free.row 8) (1/3) = ![(6266550176/6561), (11927432104/19683), (22780721464/59049), (16423901026/19683)] := by
+  rw [weights_succ, row_7]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_9 : weights (Free.row 9) (1/3) = ![(347831077984/59049), (220681308616/59049), (421488823960/177147), (303874956490/59049)] := by
+  rw [weights_succ, row_8]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_10 : weights (Free.row 10) (1/3) = ![(6435569387488/177147), (4083044788328/177147), (7798384705400/531441), (5622293364050/177147)] := by
+  rw [weights_succ, row_9]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_11 : weights (Free.row 11) (1/3) = ![(119070881966432/531441), (25181493386200/177147), (16031742895384/177147), (34674550616702/177147)] := by
+  rw [weights_succ, row_10]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_12 : weights (Free.row 12) (1/3) = ![(734349678370208/531441), (1397723703460136/1594323), (2669573250695096/4782969), (1924645236969410/1594323)] := by
+  rw [weights_succ, row_11]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_13 : weights (Free.row 13) (1/3) = ![(40760805420420704/4782969), (25860678995401544/4782969), (49392434799467288/14348907), (35609779336473770/4782969)] := by
+  rw [weights_succ, row_12]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_14 : weights (Free.row 14) (1/3) = ![(754156277070823904/14348907), (478474190893284328/14348907), (913858653174812152/43046721), (658852010766988978/14348907)] := by
+  rw [weights_succ, row_13]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_15 : weights (Free.row 15) (1/3) = ![(13953396758950857568/43046721), (2950909259984895064/14348907), (5636069851408929992/43046721), (451484354163014318/1594323)] := by
+  rw [weights_succ, row_14]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_16 : weights (Free.row 16) (1/3) = ![(28685077473291568096/14348907), (163793137932207481000/129140163), (312835633099781524024/387420489), (225540771749896994338/129140163)] := by
+  rw [weights_succ, row_15]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_17 : weights (Free.row 17) (1/3) = ![(4776580813470662680672/387420489), (3030500056087411515592/387420489), (5788083772150565480344/1162261467), (4172954557601529925258/387420489)] := by
+  rw [weights_succ, row_16]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_18 : weights (Free.row 18) (1/3) = ![(88376281240305381719008/1162261467), (56070301270783113625448/1162261467), (107091105388071307019384/3486784401), (77207990398815020802578/1162261467)] := by
+  rw [weights_succ, row_17]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_19 : weights (Free.row 19) (1/3) = ![(1635137641519466383560032/3486784401), (38422685737112196654104/129140163), (660466417136752772457032/3486784401), (476167321349866444635070/1162261467)] := by
+  rw [weights_succ, row_18]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_20 : weights (Free.row 20) (1/3) = ![(10084436944658675110959520/3486784401), (19194202664934636610816040/10460353203), (36659841909956006536121528/31381059609), (26430138263576433582292610/10460353203)] := by
+  rw [weights_succ, row_19]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_21 : weights (Free.row 21) (1/3) = ![(559746649564409105187164768/31381059609), (355131069512282046970605128/31381059609), (678280264770674801922821144/94143178827), (489010324250077481567578730/31381059609)] := by
+  rw [weights_succ, row_20]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_22 : weights (Free.row 22) (1/3) = ![(10356430521538524178118890976/94143178827), (6570633786384831947533036264/94143178827), (12549539048951365497860518648/282429536481), (9047667281889108647389319026/94143178827)] := by
+  rw [weights_succ, row_21]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_23 : weights (Free.row 23) (1/3) = ![(191614640714545233486087237472/282429536481), (40523280990380695548408702296/94143178827), (25799058544103038968347529880/94143178827), (55799969301468642759792751966/94143178827)] := by
+  rw [weights_succ, row_22]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_24 : weights (Free.row 24) (1/3) = ![(1181751133906762236799095064480/282429536481), (2249284802731288357017145481128/847288609443), (4296006805702674657972879279928/2541865828329), (3097232501298674820989361205474/847288609443)] := by
+  rw [weights_succ, row_23]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_25 : weights (Free.row 25) (1/3) = ![(65594265842835362783139942212704/2541865828329), (41616259428737513364353636041672/2541865828329), (79484702655994837962248575207576/7625597484987), (57304984734990789525361853751370/2541865828329)] := by
+  rw [weights_succ, row_24]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_26 : weights (Free.row 26) (1/3) = ![(1213624873576815480802132463112160/7625597484987), (769983884093706570405697891597928/7625597484987), (1470625686143097589261797144107384/22876792454961), (1060256623970140706798965857230546/7625597484987)] := by
+  rw [weights_succ, row_25]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_27 : weights (Free.row 27) (1/3) = ![(22454483099077471935689972169797984/22876792454961), (4748746362618621668692816010485208/7625597484987), (9069837073363532993268388320236872/22876792454961), (2179651587750098232402541772966314/2541865828329)] := by
+  rw [weights_succ, row_26]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_28 : weights (Free.row 28) (1/3) = ![(15387139500795141256400751153303712/2541865828329), (263583864988598603672791936909905704/68630377364883), (503430279922498604377542170547812792/205891132094649), (362951153392974155163258047795590466/68630377364883)] := by
+  rw [weights_succ, row_27]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_29 : weights (Free.row 29) (1/3) = ![(7686705610134186530141851208971933280/205891132094649), (4876827733542155074297594581691359560/205891132094649), (9314465250508142731704327178971520280/617673396283947), (6715320950561724453081926523941310506/205891132094649)] := by
+  rw [weights_succ, row_28]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_30 : weights (Free.row 30) (1/3) = ![(142219399888904326204898566583331203552/617673396283947), (90231049399304745183691968906239375848/617673396283947), (172336202971899136420351224619095619576/1853020188851841), (124246844368689534865992463510357127218/617673396283947)] := by
+  rw [weights_succ, row_29]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_31 : weights (Free.row 31) (1/3) = ![(2631342831458715004529108299930811011936/1853020188851841), (61831650200279211936591013885564494232/68630377364883), (1062854605033154254807994490014589450952/1853020188851841), (766271557692565583521650801885136704158/617673396283947)] := by
+  rw [weights_succ, row_30]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_32 : weights (Free.row 32) (1/3) = ![(16228365239617733706172827162387523601312/1853020188851841), (30888242252809906662624540514858825641640/5559060566555523), (58994796378445483640568041450010125935672/16677181699666569), (42532660913914005095601233822912590539682/5559060566555523)] := by
+  rw [weights_succ, row_31]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_33 : weights (Free.row 33) (1/3) = ![(900771468018832588119085534875601878673504/16677181699666569), (571494148419850352174394555579908723623624/16677181699666569), (1091521512993673173545589590092947351095704/50031545098999707), (786939141116594707337081764274179201669642/16677181699666569)] := by
+  rw [weights_succ, row_32]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_34 : weights (Free.row 34) (1/3) = ![(16666070500968409538994194699489355748893664/50031545098999707), (10573782703624664829058907461481617737620840/50031545098999707), (20195327155384469539195529867020763500416632/150094635296999121), (14559945193053665896547515803919383842120594/50031545098999707)] := by
+  rw [weights_succ, row_33]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_35 : weights (Free.row 35) (1/3) = ![(308355577196681677889101748381411143278269792/150094635296999121), (65212030005093621855601826947930553645586136/50031545098999707), (4613010756515166191057956567063598693207384/5559060566555523), (89796018077471351722821781639777017374062142/50031545098999707)] := by
+  rw [weights_succ, row_34]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_36 : weights (Free.row 36) (1/3) = ![(1901731264582809116855138917057035838357131680/150094635296999121), (3619658242394846042979740913043377698152592936/450283905890997363), (6913342598840177138412463597949912425303197368/1350851717672992089), (4984216822309749588479984117395464786487243778/450283905890997363)] := by
+  rw [weights_succ, row_35]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_37 : weights (Free.row 37) (1/3) = ![(105557475302171530509746968738469078597279865440/1350851717672992089), (66970903940645985368736716940458249024882914376/1350851717672992089), (127910640201594028439360998901608547563692445208/4052555153018976267), (92217961938144248258683655755572415928321121770/1350851717672992089)] := by
+  rw [weights_succ, row_36]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_38 : weights (Free.row 38) (1/3) = ![(1953024033009715511285226075826634268644682989024/4052555153018976267), (1239095426771503486493524081446489949687072942312/4052555153018976267), (2366602210561137500179188759175202870290792635640/12157665459056928801), (1706216404141922670085054795203659979814751934706/4052555153018976267)] := by
+  rw [weights_succ, row_37]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_39 : weights (Free.row 39) (1/3) = ![(36134843719922376994016669017777965132124302473056/12157665459056928801), (7641913061264082772706316507472358925400594290520/4052555153018976267), (14595621897197637217381604521763247418225176501704/12157665459056928801), (3507601094164859015705786989128128189373210643786/1350851717672992089)] := by
+  rw [weights_succ, row_38]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_40 : weights (Free.row 40) (1/3) = ![(74285194458213145137681501397662660306729542631392/4052555153018976267), (424171944926554131049453943889961244126478129817000/36472996377170786403), (810144433457194300120798133282600111823103920922936/109418989131512359209), (584078606839964371740307443880271423946000645025378/36472996377170786403)] := by
+  rw [weights_succ, row_39]
+  ext i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step]
+private theorem row_order : step (1/3) (weights (Free.row 40) (1/3)) ≤ L_third • weights (Free.row 40) (1/3) := by
+  rw [row_40]
+  intro i
+  fin_cases i <;> norm_num [vec0, vec1, vec2, vec3, step, L_third, Pi.smul_apply, smul_eq_mul]
+
+private theorem prefactor : select (weights (Free.row 40) (1/3)) ≤ C_third * L_third^41 := by
+  rw [row_40]
+  norm_num [vec0, vec1, vec2, vec3, select, C_third, L_third]
+
+theorem free_third {n : ℕ} (hn : 41 ≤ n) : (Free.poly n).eval (1/3) ≤ C_third * L_third^n := by
+  exact free_upper (by norm_num) (by norm_num [vec0, vec1, vec2, vec3, L_third]) hn prefactor row_order
+#print axioms free_third
+end CapRationalEndpoint

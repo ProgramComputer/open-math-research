@@ -1,0 +1,28 @@
+name: Marked ladder graph correspondence
+on:
+  pull_request:
+    branches: [research, main]
+    paths: ['topics/ladder-caps/graph/**', 'topics/ladder-six/lean/**', 'topics/covered-ladder/lean/FreeGraph.lean', 'shared/lean/publication/**', '.github/workflows/ladder-marked-graph.yml']
+permissions:
+  contents: read
+jobs:
+  graph:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/ladder-caps/graph/prepare.sh "$PWD" "$PWD/.ladder-caps"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - working-directory: .ladder-caps
+        run: |
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+          lake build GapBridge
+          lake env lean GapBridge.lean
