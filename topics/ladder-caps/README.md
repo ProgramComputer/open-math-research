@@ -1,8 +1,14 @@
-# Nonreal zeros for every finite ladder cap at least six
+# Exact finite cap classification for ordinary two-row ladders
 
-For each integer $s\ge6$ there is a length $n$ at which the two-row ladder packing polynomial $P_{s,n}$ has a nonreal zero. A packing consists of vertex-disjoint connected sets of one to $s$ edges, with one factor of $t$ per piece. The statement answers the open follow-up asking whether any finite cap above 84 works at every length. Alexandersson originally asked about caps two and three. [Original questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) · [Repository question and prior work](https://github.com/ProgramComputer/open-math-research/issues/450)
+For a fixed positive integer cap $s$, the ordinary two-row ladder packing polynomials have simple negative zeros and strict consecutive interlacing at every positive width exactly when $s\le5$. Every cap $s\ge6$ admits a positive-width row with a nonreal zero.
 
-**Research result · 🟨 Partial Lean.** Agent-assisted mathematical reviewers checked the finite and unbounded cap ranges. Lean checks the [marked transfer correspondence with the graph](graph/README.md), and the [finite certificate package](finite-lean/README.md) stages the exact graph witnesses for caps six through 265. The [unbounded cap proof](large-lean/README.md) passes on the native research pin. The stable full-range build, theorem comparison and independent kernel replay are pending. The cap-six counterexample has a separate [Lean proof](../ladder-six/README.md).
+The graph is $P_2\square P_n$ without wraparound. The polynomial counts unordered packings of pairwise vertex-disjoint connected edge sets of size one through $s$, with weight $t$ per piece. Distinct edge sets count separately, and unused vertices are allowed. Per Alexandersson's original ladder conjectures ask separately for caps two and three. The finite-cap classification extends them. [Original problem statement](https://github.com/PerAlexandersson/RealRooted/issues/2646#two-row-ladders) · [Classification question](https://github.com/ProgramComputer/open-math-research/issues/450)
+
+**Formal verification · 🟩 Full Lean 4.36.0.** [Proof assembly](classification-lean/CapFinalClassification.lean) · [Verification record](verification.md) · [Blind review](https://github.com/ProgramComputer/open-math-research/blob/e809898961d9b6cc69e0f159899f0322c0a6fc92/topics/ladder-caps/review/classification-blind.md)
+
+[![Archived Lean proof sources](https://zenodo.org/badge/doi/10.5281%2Fzenodo.25124472.svg)](https://doi.org/10.5281/zenodo.25124472)
+
+[Cap one](../ladder-one/proof.md), [cap two](../ladder-two/proof.md), [cap three](../ladder-three/proof.md), [cap four](../ladder-four/proof.md) and [cap five](../ladder-five/proof.md) supply the positive proofs. The witnesses for larger caps combine exact finite checks with the [uniform proof](proof.md).
 
 | Cap | Reason a row has nonreal zeros |
 |---|---|
