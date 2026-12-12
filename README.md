@@ -47,7 +47,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
 
-[Stable Lean audit and verification records](shared/lean/publication/README.md)
+[Stable Lean audit and verification records](shared/lean/publication/README.md) · [Independent review of the prior big-descents proof](topics/big-descents/README.md)
 
 ## Partial work
 
