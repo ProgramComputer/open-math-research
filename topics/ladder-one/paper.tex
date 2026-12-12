@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem*{theorem}{Theorem}
+\title{Strict interlacing of ladder matching polynomials under terminal-column deletion}
+\author{ProgramComputer}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the ordinary unweighted two-row ladder we prove that deleting a terminal column places one zero of the matching enumerator in every gap of the original enumerator. We establish positivity of the adjacent determinant on a bounded interval containing the zeros. Its third-order recurrence and eight rational certificates suffice for every length.
+\end{abstract}
+\section{Introduction}
+Let $L_n=P_2\mathbin{\Box}P_n$ be the ordinary ladder with $n$ columns. We count matchings as edge sets and write $P_n(t)=\sum_M t^{|M|}$.
+\begin{theorem}For every $n\ge1$, $P_n$ has $n$ simple negative zeros. Exactly one lies in each gap between consecutive zeros of $P_{n+1}$.\end{theorem}
+Real-rootedness for matchings is classical \cite{HL}. Strict comparison with suitable one-vertex deletions follows from Hamilton paths \cite{FP}. Deletion of a column removes two adjacent vertices. Two successive single-vertex comparisons do not give the asserted strict ordering. For instance, give the rungs of a square activity one and the rails activity two. Its signed matching polynomial is $y^4-6y^2+5$, which shares a zero with the surviving rung polynomial $y^2-1$. The theorem addresses the unweighted case. It supplies the cap-one case of the finite-cap extension \cite{ext} of Alexandersson's ladder questions \cite{PA}.
+\section{Counting matchings}
+
+Scan the columns from left to right. The incoming rail edges occupy zero, one or two of the current vertices. A single occupied vertex can be on either side, with the same counts of continuations. Charge every chosen rung and every outgoing rail a factor $t$. From the empty state a rung or an unused column stays empty, two choices use one outgoing rail and one choice uses both. From the single state one can leave the free vertex unused or use its outgoing rail. From the double state only the empty outgoing choice is allowed. Therefore $P_n=(T^n)_{00}$ for
+
+\[
+T=\begin{pmatrix}1+t&2t&t^2\\1&t&0\\1&0&0\end{pmatrix}.
+\]
+
+Its characteristic polynomial gives $P_{n+3}=(1+2t)P_{n+2}+tP_{n+1}-t^3P_n$, starting with $1$, $1+t$ and $1+4t+2t^2$. This is the classical ladder matching recurrence; its signed form is recorded in \cite[eq. (6)]{MW}. Every edge covers two vertices and the rungs form a perfect matching, so $\deg P_n=n$. Also $P_n(0)=1$.
+
+\section{The consecutive determinant}
+
+Put $Q_n(x)=x^nP_n(-1/x)$ and $D_j(x)=Q_j(x)^2-Q_{j-1}(x)Q_{j+1}(x)$ for $j\ge1$. The $Q_n$ are monic, with initial rows $1$, $x-1$, $x^2-4x+2$. The determinant recurrence follows by eliminating three consecutive rows.
+
+\[
+\begin{aligned}
+Q_{n+3}&=(x-2)Q_{n+2}-xQ_{n+1}+Q_n,\\
+D_{j+3}&=xD_{j+2}+(2-x)D_{j+1}+D_j .
+\end{aligned}
+\]
+
+For the second identity one can substitute the first recurrence three times and expand. Alternatively, advance two consecutive triples by the companion matrix of the first recurrence. The three signed minors then advance by its second exterior power, whose characteristic polynomial is $z^3-xz^2-(2-x)z-1$. We will prove $D_j(x)>0$ on $x\ge1/B_j$, where the nondecreasing bounds are
+
+\[
+B_0=1,\quad B_1=3/2,\quad B_2=B_3=4,\quad B_4=B_5=8,\quad B_j=20\quad(j\ge6).
+\]
+
+For $x\ge1$, the first determinant is $2x-1>0$. The next two differences are $D_2-D_1=2(x-1)^2$ and $D_3-D_2=2(x-1)^3+2x$. The recurrence yields
+
+\[
+D_{j+3}-D_{j+2}=(x-1)(D_{j+2}-D_{j+1})+D_{j+1}+D_j.
+\]
+
+Induction gives positivity at every index. On $1/B_j\le x\le1$, the following finite calculation supplies the first eight certificates. For $a=1/B_j$, the table gives the minimum over $0\le k\le j$ of
+
+\[
+\frac{[z^k]\bigl((1+z)^jD_j((a+z)/(1+z))\bigr)}{\binom jk}.
+\]
+
+\begin{center}\begin{tabular}{ccc}\hline
+$j$ & $a$ & Minimum \\ \hline
+1 & $2/3$ & $1/3$ \\
+2 & $1/4$ & $1/4$ \\
+3 & $1/4$ & $9/32$ \\
+4 & $1/8$ & $409/1024$ \\
+5 & $1/8$ & $4705/16384$ \\
+6 & $1/20$ & $2493767/3200000$ \\
+7 & $1/20$ & $13000281/640000000$ \\
+8 & $1/20$ & $16512811061/12800000000$ \\
+\hline\end{tabular}\end{center}
+
+For $z\ge0$ the expression after division by $(1+z)^j$ is a weighted average of these coefficients. The coefficient at $z^j$ gives the same strict inequality at $x=1$. The table follows from the two displayed recurrences by integer arithmetic. On $1/20\le x\le1$ all three recurrence coefficients for $D$ are positive. Induction from $D_6,D_7,D_8$ now proves the stated bound for every $j$. The accompanying verifier computes these rational numbers using exact arithmetic.
+
+\section{Signs at the other ends of the intervals}
+
+We need $(-1)^jQ_j(1/B_j)>0$. For $j\le5$, substitute in the initial polynomials and the recurrence. For the remaining indices put $R_j=(-1)^jQ_j(1/20)$. Then
+
+\[
+R_{j+3}=\frac{39}{20}R_{j+2}-\frac1{20}R_{j+1}-R_j.
+\]
+
+Directly $R_1=19/20>0$, $R_2\ge5R_1/4$ and $R_3\ge5R_2/4$. If two consecutive ratios are at least $5/4$, the recurrence gives the next ratio at least $39/20-(1/20)(4/5)-(4/5)^2=127/100>5/4$. This proves the boundary signs in every row.
+
+\section{Interlacing}
+
+Let $\Delta_j(t)=P_j(t)^2-P_{j-1}(t)P_{j+1}(t)$. At $0<y\le B_j$ we have $\Delta_j(-y)=y^{2j}D_j(1/y)>0$. Also $(-1)^jP_j(-B_j)>0$ by the boundary signs.
+
+The zero of $P_1$ is $-1$. Inductively suppose that the positive magnitudes of the $j$ zeros of $P_j$ lie below $B_j$ and alternate strictly with those of $P_{j-1}$. At each zero of $P_j$, positivity of $\Delta_j$ gives $P_{j-1}P_{j+1}<0$. As the magnitudes increase from zero, $P_{j-1}$ has signs $+,-,+,\ldots$ at the $j$ test points, because it has constant term one and one simple zero in each intervening gap. The opposite signs for $P_{j+1}$ alternate with its positive value at zero and its sign $(-1)^{j+1}$ at $-B_{j+1}$. Since $B_{j+1}\ge B_j$, the intermediate value theorem gives $j+1$ disjoint open intervals containing zeros of $P_{j+1}$. Its degree is $j+1$, so each zero is simple and the list is complete. This proves the theorem from the matching definition.
+
+\paragraph{Verification and credits.} ProgramComputer directed this AI-assisted research. The repository supplies the exact graph-based Lean statement, proof sources, two agent-assisted mathematical reviews, and independent-kernel verification.
+\begin{thebibliography}{9}
+\bibitem{PA} P. Alexandersson, Two-row ladders, RealRooted issue 2646, November 24, 2026. \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
+\bibitem{ext} ProgramComputer, Finite edge-cap classification on ladders, issue 450, December 5, 2026. \url{https://github.com/ProgramComputer/open-math-research/issues/450}.
+\bibitem{HL} O. J. Heilmann and E. H. Lieb, Theory of monomer-dimer systems, Comm. Math. Phys. 25 (1972), 190--232. \url{https://doi.org/10.1007/BF01877590}.
+\bibitem{FP} S. Fallat and J. Parenteau, Strictly interlaced spectral data for the weighted matching polynomial of a graph, 2026, Corollary 3.10. \url{https://arxiv.org/abs/2607.02756}.
+\bibitem{MW} E. W. Weisstein, Ladder graph, MathWorld, equation (6). \url{https://mathworld.wolfram.com/LadderGraph.html}.
+\end{thebibliography}
+\end{document}

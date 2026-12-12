@@ -1,0 +1,48 @@
+name: Ladder matching interlacing
+on:
+  pull_request:
+    branches: [research, main]
+    paths: ['shared/lean/publication/**', 'shared/lean/Endpoint.lean', 'shared/lean/OpenMathResearch/AlternatingSignRoots.lean', 'shared/lean/OpenMathResearch/OrientedNegativeInterlace.lean', 'topics/ladder-three/lean/LadderRoots.lean', 'topics/ladder-six/lean/Six*.lean', 'topics/ladder-one/lean/**', '.github/workflows/ladder-one.yml']
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/ladder-one/lean/prepare.sh
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .one
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - working-directory: .one
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -eo pipefail
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean OpenMathResearch/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+      - name: Build the theorem from the matching definition
+        working-directory: .one
+        run: lake build OneSolution SixConnectivity
+      - name: Replay the closed export and compare the graph statement
+        run: |
+          bash shared/lean/publication/replay-kernel.sh .one "$RUNNER_TEMP/audit" one \
+            OneSolution -- OneLadder.original OneLadder.count_eq OneLadder.allRows OneLadder.recP OneLadder.drec OneLadder.delta_pos Six.poly_output
+          python3 -I topics/ladder-one/lean/compare.py "$RUNNER_TEMP/audit/one/solution.ndjson" | tee "$RUNNER_TEMP/audit/one/statement.txt"
+          grep -q '^PASS:' "$RUNNER_TEMP/audit/one/statement.txt"
+      - name: Save kernel and statement reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-one-verification
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/audit/one/*.txt
+            ${{ runner.temp }}/audit/one/*.log
+            ${{ runner.temp }}/audit/one/summary.json
