@@ -1,4 +1,4 @@
-name: Finite ladder cap witnesses
+name: Finite ladder cap classification
 
 on:
   workflow_dispatch:
@@ -95,7 +95,7 @@ jobs:
   endpoint:
     needs: [base, witnesses]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -128,3 +128,24 @@ jobs:
           name: ladder-finite-endpoint
           path: ${{ runner.temp }}/finite-graph-endpoint.log
           if-no-files-found: error
+      - name: Assemble and replay the full classification
+        env:
+          CLASSIFICATION: topics/ladder-caps/classification-lean
+          LARGE: topics/ladder-caps/large-lean
+        run: |
+          bash "$LARGE/prepare.sh" "$PWD" "$STAGING"
+          python3 -I "$CLASSIFICATION/stage-classification.py" "$PWD" "$STAGING"
+          bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+          python3 -I "$CLASSIFICATION/build.py" "$STAGING" 2>&1 | tee "$RUNNER_TEMP/ladder-classification.log"
+          grep -Fxq "'FiniteLadderCap.intended' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/ladder-classification.log"
+          bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit" ladder-caps \
+            CapFinalClassification -- FiniteLadderCap.intended
+          python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" \
+            | tee "$RUNNER_TEMP/audit/ladder-caps/statement.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ladder-classification-audit
+          path: |
+            ${{ runner.temp }}/ladder-classification.log
+            ${{ runner.temp }}/audit/ladder-caps/
