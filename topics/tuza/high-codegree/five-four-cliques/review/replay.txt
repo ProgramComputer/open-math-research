@@ -1,0 +1,2 @@
+186 pairs, 544 saturated page incidences; 2948 admissible crosses on one selected page per pair; 9431 checked literal cores
+Compact pivot graphs by outside order: 1 56 3192 205695; 208944 padded; 1201 wing orbits; zero gaps on all 2948 crosses

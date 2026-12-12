@@ -18,7 +18,13 @@ This regenerates the predecessor catalogue, checks its literal reductions, recon
 | Four optional edges at each page | 8,704 assignments, 28 book violations, 8,676 retained |
 | Cover and packing transfer | 8,116 distinct configurations of core and endpoint wings, 208,944 candidate pivot encodings before the anchor-degree filter |
 
-The first-stage reviewer independently reconstructed the input and all 31,341 decisions. Its results agree with the exploratory implementation in each family. The 544 labeled incidences were also compared directly between the two stages. The second-stage review is in progress. [First-stage review and sources](first-stage/README.md) · [Second-stage geometry](second-stage/geometry.py) · [Core minimization](second-stage/core.cpp) · [Third-neighborhood enumeration](second-stage/pivots.cpp)
+The first-stage reviewer independently reconstructed the input and all 31,341 decisions. Its results agree with the exploratory implementation in each family. The 544 labeled incidences were also compared directly between the two stages. For the second-stage review, a separate agent rebuilt the core in the original graph labels and chose one saturated page for each of the 186 pairs. For all 2,948 admissible crosses at those pages it checked 9,431 explicit core packings and selections. Its independent wing-cost recurrence and compact third-neighbor census verified the supplied literals in every case. Both reviews were agent-assisted. [Independent second-stage review](review/README.md) · [Literal-certificate replay](review/replay.txt). [First-stage review and sources](first-stage/README.md) · [Second-stage geometry](second-stage/geometry.py) · [Core minimization](second-stage/core.cpp) · [Third-neighborhood enumeration](second-stage/pivots.cpp)
+
+To replay the second-stage review from this directory after generating the catalogue, run
+
+```sh
+python3 -B review/verify.py --survivors /tmp/tuza-five-pairs.json --remaining first-stage/remaining.json
+```
 
 ## Literature check
 

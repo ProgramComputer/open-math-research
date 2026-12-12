@@ -4,7 +4,7 @@
 
 At book number at most five, the common neighborhood of any triple in an edge-minimal counterexample satisfies a triangle boundary inequality at every maximum degree. A family of $t$ triangles omitting full tetrahedral boundaries has at least $6t/11$ singly covered edges. The clique complex of every subgraph of this neighborhood collapses to a graph. [Boundary theorem and six certificates](triple-neighborhoods/README.md)
 
-At maximum degree eleven and book number five, a proposed partial theorem excludes every edge in six four-cliques from a minimal counterexample. Each edge would belong to at most five four-cliques. [Argument and verification](high-codegree/five-four-cliques/README.md)
+At maximum degree eleven and book number five, an exact reduction excludes every edge in six four-cliques from a minimal counterexample. Each edge belongs to at most five four-cliques. [Argument and verification](high-codegree/five-four-cliques/README.md)
 
 At degree at most eleven and book number at most five, the edges contained in six four-cliques form a matching in every edge-minimal counterexample. Both endpoints have degree eleven. For every subgraph $H$, five times its number of four-cliques plus its number of retained tight edges is at most $4|E(H)|$. [Endpoint degrees and density theorem](high-codegree/tight-edge-matching/endpoint-degrees/README.md) [Matching theorem and verification](high-codegree/tight-edge-matching/README.md)
 

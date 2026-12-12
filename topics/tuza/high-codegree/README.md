@@ -2,7 +2,7 @@
 
 A reduction consists of marked edges, a packing and selected edges that cover every triangle on those marked edges, contain all spent unmarked edges and cost at most two per packed triangle. These results identify configurations excluded from an edge-minimal counterexample to Tuza’s inequality. The degree-eleven case with unrestricted book number remains open in the sources searched. Formal verification for all results is **⬜ None**. [Tuza’s statement](https://doi.org/10.1007/BF01787705) · [Puleo’s framework](https://doi.org/10.1016/j.ejc.2015.03.006) · [Source screen](../eligibility.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
 
-At maximum degree eleven and book number five, a proposed partial theorem excludes every edge in six four-cliques from a minimal counterexample. Each edge would belong to at most five four-cliques. [Argument and verification](five-four-cliques/README.md)
+At maximum degree eleven and book number five, an exact reduction excludes every edge in six four-cliques from a minimal counterexample. Each edge belongs to at most five four-cliques. [Argument and verification](five-four-cliques/README.md)
 
 At degree at most eleven and book number at most five, the edges contained in six four-cliques form a matching in every edge-minimal counterexample. Both endpoints of every such edge have degree eleven. At least one vertex in five lies outside the matching. [Matching theorem](tight-edge-matching/README.md) · [Endpoint degrees](tight-edge-matching/endpoint-degrees/README.md) · [Two-path bound and saturated pages](tight-page-expansion/two-paths/README.md)
 

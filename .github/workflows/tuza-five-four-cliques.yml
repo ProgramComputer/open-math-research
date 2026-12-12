@@ -26,3 +26,5 @@ jobs:
           persist-credentials: false
       - name: Regenerate the endpoint catalogue and replay both reductions
         run: python3 -B check.py --save-catalogue "$RUNNER_TEMP/tuza-five-pairs.json"
+      - name: Rebuild the independent explicit packing and cover certificate
+        run: python3 -B review/verify.py --survivors "$RUNNER_TEMP/tuza-five-pairs.json" --remaining first-stage/remaining.json
