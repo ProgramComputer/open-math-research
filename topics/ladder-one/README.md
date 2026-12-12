@@ -8,6 +8,8 @@ The graph and packing conventions are those of the ordinary two-row ladder. Alex
 
 **🟩 Full · Lean 4.36.0.** The theorem starts with matchings as subsets of the ordinary ladder’s edges. Both the Lean kernel and Nanoda accepted the exported proof. [Verification record](verification.md) · [Formal specification](lean/OneStatement.lean) · [Theorem](lean/OneSolution.lean)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25113317.svg)](https://doi.org/10.5281/zenodo.25113317)
+
 [Manuscript](paper.tex) · [Independent review](review.md) · [Prior work](LITERATURE.md)
 
 Run the finite enumeration and rational coefficient checks with Python 3.10 or later using the following command from this directory.

@@ -20,3 +20,5 @@ python3 -I topics/ladder-one/lean/compare.py /tmp/one-audit/one/solution.ndjson
 ~~~
 
 The standard-library enumeration of ordinary matchings gives the same polynomial as the scalar recurrence at all lengths from zero to sixteen. The independent rational arithmetic gives strictly positive Bernstein coefficients at all eight initial determinant checks. [Verifier](verify.py) · [Exact results](checks.txt)
+
+Proof sources are archived on Zenodo from verified publication commit `ae65095889622b164990a8a46be25fd49ba8427b`. The ZIP has SHA-256 `60a2d4a8332c1e5bf14f81831461f92773440e70621fddf1efdae7447f5891bc`. [Version-specific DOI 10.5281/zenodo.25113317](https://doi.org/10.5281/zenodo.25113317)
