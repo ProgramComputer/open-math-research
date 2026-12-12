@@ -4,6 +4,8 @@
 
 **Experiment · ⬜ None.** For fixed $m\ge2$, is a positive fraction of targets always representable by generic sums of $m$ points on the prescribed model for all sufficiently large primes? We tested $m=2$. The general question remains open here.
 
+[Exact second moments in the cubic family](cubic-moments/README.md) evaluate the small-coordinate point counts over all nonzero constant coefficients and bound the lower tail in each sixth-power parameter orbit.
+
 [A necessary short-interval condition](nonresidues/README.md) gives an explicit nonsingular model whose number of admissible abscissas is bounded by three times the count of small quadratic nonresidues.
 
 ## Two counts

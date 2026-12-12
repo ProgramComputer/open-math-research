@@ -1,0 +1,8 @@
+Verified all primes 5 <= p <= 997.
+primes: 166
+nonzero coefficient classes: 652
+prefix moments: 3,389
+orbit-prefix checks: 13,318
+coefficient-abscissa incidences: 1,855,549
+positive orbit tail thresholds: 69,465
+elapsed seconds: 0.622

@@ -1,0 +1,42 @@
+name: Cubic interval moments
+on:
+  pull_request:
+    branches: [research, main]
+    paths: ['shared/lean/publication/**', 'shared/lean/finite-fiber-counts/**', 'topics/ecdlp-plain-box/cubic-moments/lean/**', '.github/workflows/cubic-interval-moments.yml']
+permissions:
+  contents: read
+jobs:
+  endpoint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash topics/ecdlp-plain-box/cubic-moments/lean/prepare.sh
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .cubic-moments
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Check the affine counts and all six theorem statements
+        working-directory: .cubic-moments
+        env:
+          LEAN_NUM_THREADS: 2
+        run: |
+          set -eo pipefail
+          mapfile -t imports < <(awk '/^import Mathlib/{print $2}' *.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+          lake build CubicLowerSolution
+      - name: Check the closed exports and their axioms
+        run: |
+          bash shared/lean/publication/replay-kernel.sh .cubic-moments "$RUNNER_TEMP/audit" cubic CubicLowerSolution -- CubicSolution.checkedRange CubicSolution.checkedCritical CubicSolution.checkedNorm CubicSolution.checkedCollisions CubicSolution.checkedTail CubicLowerSolution.checkedLower
+          python3 -I topics/ecdlp-plain-box/cubic-moments/lean/compare.py "$RUNNER_TEMP/audit/cubic/solution.ndjson" | tee "$RUNNER_TEMP/audit/cubic/statement.txt"
+          test "$(grep -c '^PASS:' "$RUNNER_TEMP/audit/cubic/statement.txt")" = 6
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cubic-moments-verification
+          path: |
+            ${{ runner.temp }}/audit/cubic/*.txt
+            ${{ runner.temp }}/audit/cubic/*.log
+            ${{ runner.temp }}/audit/cubic/summary.json

@@ -42,6 +42,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real zeros of balanced binary arrays](topics/balanced-arrays/README.md) | Real-rootedness and strict consecutive interlacing at every row count for $r=d-1$ | 🟨 Partial · Lean 4 (labeled-array coefficient formula) |
 | [Ordinary descents of permutations with long cycles](topics/long-cycle-descents/README.md) | Repository partial theorem for single cycles and large-cutoff cycle-type mixtures | ⬜ None |
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
+| [Exact interval point-count moments in the cubic family](topics/ecdlp-plain-box/cubic-moments/README.md) | Partial theorem for prescribed-model coverage, with a sharper lower-tail bound for cubic curves | 🟩 Full · Lean 4.33.1 |
 | [Small quadratic nonresidues forced by uniform elliptic-curve abscissas](topics/ecdlp-plain-box/nonresidues/README.md) | Partial theorem with a sharp factor bound for one split-cubic construction | 🟩 Full · Lean 4.36.0 |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)
