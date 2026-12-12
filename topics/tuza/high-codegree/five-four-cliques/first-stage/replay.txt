@@ -1,0 +1,31 @@
+100119 input pairs, 712 matching exclusions, 98321 isolated full-degree pairs; 4 + 82232 literal reductions, 16085 remaining
+input 16085 roots {83: 15574, 84: 13369, 85: 515, 86: 925, 87: 880, 88: 50, 89: 28}
+contact 1,3 cross 0 roles 50 compact 239781 padded 240438 universal 50 failed 0
+contact 1,3 cross 1 roles 50 compact 81327 padded 81836 universal 50 failed 0
+contact 1,2 cross 0 roles 720 compact 664785 padded 665628 universal 720 failed 0
+contact 1,2 cross 1 roles 720 compact 363987 padded 364830 universal 712 failed 8
+contact 1,1 cross 0 roles 828 compact 444820 padded 445477 universal 827 failed 1
+contact 1,1 cross 1 roles 828 compact 239781 padded 240438 universal 821 failed 7
+contact 0,1 cross 0 roles 10318 compact 869791 padded 870378 universal 10317 failed 1
+contact 0,1 cross 1 roles 10318 compact 664785 padded 665628 universal 10184 failed 134
+contact 0,0 cross 0 roles 11736 compact 1106671 padded 1107075 universal 11562 failed 174
+contact 0,0 cross 1 roles 11736 compact 1171801 padded 1172644 universal 11563 failed 173
+contact 1,6 cross 0 roles 28 compact 363987 padded 364830 universal 28 failed 0
+contact 1,6 cross 1 roles 28 compact 124228 padded 124885 universal 28 failed 0
+contact 0,3 cross 0 roles 484 compact 491441 padded 492028 universal 484 failed 0
+contact 0,3 cross 1 roles 484 compact 239781 padded 240438 universal 484 failed 0
+83 occurrences 15574 universal 15330 distinct reducible pairs 9884
+84 occurrences 13369 universal 13211 distinct reducible pairs 8802
+85 occurrences 515 universal 515 distinct reducible pairs 482
+86 occurrences 925 universal 917 distinct reducible pairs 818
+87 occurrences 880 universal 872 distinct reducible pairs 709
+88 occurrences 50 universal 50 distinct reducible pairs 50
+89 occurrences 28 universal 28 distinct reducible pairs 28
+excluded 15899 residual 186 saturated pages in the three-vertex part {2: 14, 3: 172}
+83 15330 rooting decisions agree
+84 13211 rooting decisions agree
+85 515 rooting decisions agree
+86 917 rooting decisions agree
+87 872 rooting decisions agree
+88 50 rooting decisions agree
+89 28 rooting decisions agree

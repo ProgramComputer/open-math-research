@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An edge in at most five four-cliques in a minimal counterexample to Tuza's inequality}
+\author{ProgramComputer}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be an edge-minimal counterexample to Tuza's triangle packing--covering conjecture with maximum degree at most eleven and book number at most five. We show by an exact finite reduction that every edge belongs to at most five four-cliques. The preceding bound was six, and equality forced the common graph of an edge to be $K_{2,3}$. Our reduction uses both endpoint neighborhoods together with the neighborhood of a vertex in each part of this common graph.
+\end{abstract}
+
+For a finite simple graph let $\nu$ be the maximum size of an edge-disjoint triangle packing and $\tau$ the minimum size of a set of edges meeting every triangle. Tuza conjectured $\tau\le2\nu$ \cite{tuza}. Write $b(G)$ for the maximum number of triangles containing any edge.
+
+\begin{theorem}
+If $G$ is an edge-minimal counterexample to Tuza's conjecture with $\Delta(G)\le11$ and $b(G)\le5$, then
+\[
+ |E(G[N(x)\cap N(y)])|\le5\qquad(xy\in E(G)).
+\]
+\end{theorem}
+
+A packing $P$ and selection $X$ of at most $2|P|$ edges give a reduction if $P$ is nonempty and every triangle touching an edge of $P$ meets $X$. Deleting the packed edges and applying minimality gives the contradiction. An edge in zero or one triangles is reducible. Hence each edge belongs to at least two triangles.
+
+The predecessor bound is six, and at equality the page graph induced on $N(x)\cap N(y)$ is $K_{2,3}$ and both endpoints have degree eleven \cite{previous}. To rule this out we work successively in the two parts of the page graph. The complete endpoint stars provide a finite ordered catalogue.
+
+\begin{lemma}
+Of 16,085 endpoint pairs remaining after the predecessor reductions, a reduction at a page in the two-vertex part excludes 15,899. In the remaining 186 pairs the three-vertex part contains at least two pages $z$ at which the edges $xz$ and $yz$ each belong to five triangles.
+\end{lemma}
+
+\begin{proof}
+At a page in the two-vertex part with one private neighbor in each endpoint star, the other three pages, the opposite page, the two private neighbors and the three centers give a core of nine vertices. Its endpoint stars leave only the edge between the private neighbors unspecified. The exterior of each center consists of at most four vertices with five anchor spokes. The matching computation below applies with these sizes. The first-stage verification handles all seven configurations of the two private neighbors' contacts that occur in its saturated families. It checks 31,341 rooted decisions and reports the residual set. Direct counts on these residual pairs give two qualifying pages in fourteen pairs and three in 172. The reproducible enumeration and its recurrence are supplied in the proof package \cite{package}.
+\end{proof}
+
+Take such a page $z$ in the three-vertex part. Besides the five pages and $x,y$, the new core contains the two neighbors private to each endpoint that are also adjacent to $z$. The only unspecified core edges are the four possible edges between these two pairs. Each of $x,y,z$ has six core neighbors other than the other centers and at most three additional neighbors. The additional sets are disjoint since all three pairwise common neighborhoods are known. Thus every noncore centered triangle uses one such set and a rim from it to the same set or to one of its six anchors.
+
+Fix a core packing of centered triangles, purchase its noncentral edges, and choose core spokes to cover all remaining centered core triangles. At a center write $B,F$ for the occupied and purchased anchor spokes. Additional triangles in its packing are a matching among its additional vertices and their anchors, avoiding $B$. Each packed rim is purchased. Buy an additional set $Q$ of spokes. Insist that all remaining rims with neither endpoint spoke purchased belong to the matching. If these mandatory edges are disjoint and available, extend them by a maximum matching; the deficit on this wing is the number of newly purchased spokes minus the number of matching edges. Also allow purchases among previously unselected anchor spokes. Minimizing these feasible costs gives a function $W(B,F)$. Each attained value gives actual choices.
+
+The endpoint costs are independent once the core choices are fixed. To minimize their sum, first choose whether to purchase $xy$. If purchased, triangles through $xz$ and $yz$ have independent remaining cover obligations. If omitted, assign the four shared pages other than $z$ at $xy$ to one of its two spokes, and purchase at least one of $xz,yz$. This produces a table $D(B,F)$ of achievable deficits before paying the third wing, allowing upper bounds obtained by freeing occupied spokes or already purchasing more spokes.
+
+\begin{lemma}
+For every eligible occurrence in the 186 residual pairs, every compatible third wing admits $B,F$ with $D(B,F)+W(B,F)\le0$.
+\end{lemma}
+
+\begin{proof}
+The 544 occurrences and sixteen cross-edge patterns give 8,704 core assignments. A visible book of at least six excludes 28. The remaining assignments yield 1,040 distinct cores and 8,116 core and endpoint-wing configurations. At the third center enumerate three sorted six-bit masks to specify contacts with anchors and the eight internal edge sets. An unused slot has no incidence. Discard any used private spoke of link degree one or greater than five. There are 208,944 encodings before imposing each core's anchor degrees; each real link occurs. Exact integer comparison of the two tables over all realizable boundaries covers all remaining rows. The package regenerates the catalogue, the core-to-wing maps and all price bounds.
+\end{proof}
+
+Combining the choices gives a packing and a cover of all centered triangles with nonpositive deficit. Each packed rim disjoint from the centers is purchased, so every triangle touching a packed edge meets the selection. The central triangle forces a nonempty selection and hence a nonempty packing. The reduction contradicts minimality and proves the theorem. Tuza's inequality for the full degree-eleven, book-five class remains open.
+
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs, \emph{Graphs Combin.} \textbf{6} (1990), 373--380. \href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+\bibitem{previous} ProgramComputer, \emph{Six four-cliques through an edge force a bipartite common graph}, \href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/tuza/high-codegree/missing-path}{proof and independent check}.
+\bibitem{package} ProgramComputer, \emph{Five four-cliques per edge}, \href{https://github.com/ProgramComputer/open-math-research/issues/343}{tracking issue and reproducible research package}.
+\end{thebibliography}
+\end{document}
