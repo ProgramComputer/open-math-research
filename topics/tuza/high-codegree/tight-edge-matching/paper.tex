@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{The edges in six four-cliques form a matching\\
+in a bounded-degree case of Tuza's problem}
+\author{ProgramComputer}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be an edge-minimal counterexample to Tuza's triangle
+packing--covering conjecture with maximum degree at most eleven and
+book number at most five. We prove that the edges in six four-cliques
+form a matching $T$, each joining a degree-eleven vertex to a vertex
+of degree at least nine. In particular $10|T|\le |E(G)|$. The
+proof enumerates compatible endpoint neighborhoods and reinterprets
+their common center at a second root edge. Of eight exceptional pairs,
+six are incompatible under this change of root and the other two admit
+four explicit packing--covering certificates on the combined stars.
+\end{abstract}
+
+Write $\nu(G)$ for the maximum size of an edge-disjoint triangle
+packing and $\tau(G)$ for the minimum number of edges meeting every
+triangle. Tuza asks whether $\tau(G)\le2\nu(G)$ for every finite
+simple graph~\cite{tuza}. The book number is the maximum number of
+triangles through an edge. In what follows, minimality is under edge
+deletion among counterexamples satisfying the two upper bounds.
+
+\begin{theorem}
+In a minimal counterexample of maximum degree at most eleven and book
+number at most five, the edges in six four-cliques form a matching.
+Each has endpoint degrees $(9,11)$, $(10,11)$ or $(11,11)$.
+\end{theorem}
+\begin{proof}
+A local certificate has a triangle packing $P$, selected edges $X$
+of size at most $2|P|$, and nonempty marks $M$. Every spent edge is
+in $M\cup X$, and every triangle on a mark meets $X$. Deletion of
+$M\cup X$ then allows a packing to extend by $P$ and a cover to
+extend by $X$, contradicting minimality~\cite{puleo}. In particular
+every edge is in at least two triangles.
+
+Call an edge in six four-cliques tight. Its common neighborhood
+induces $K_{2,3}$ by the house exclusion~\cite{house}. Label the
+endpoint pair $0,1$, the three-vertex part $B=\{2,3,4\}$ and the
+other part $A=\{5,6\}$. The private vertices at either center form
+disjoint sets of size at most five. Record the private graph and
+the parents of each tip; the five contact caps are $(2,2,2,1,1)$.
+The private spoke triangle counts are the corresponding private
+degrees plus numbers of contacts, each from two to five. These data
+specify the full induced closed neighborhood of either endpoint.
+
+Use the two-center packing and cover comparison of~\cite{house}
+with this core and the twelve permutations preserving $B$ and $A$.
+The finite replay~\cite{data} constructs 73,032 sites and finds
+37,640 one-center reductions. It reconstructs 20,451 core templates
+and 36,241,408 site costs; these are charges for a packing and
+selection on the stated boundary. The private sets are disjoint and
+the local packings use only free core spokes. Of $12(35392)^2$
+ordered comparisons, 623,858 have no compatible template. There are
+110,811 orbits, 10,692 already impossible by the previous
+classification of six-edge common graphs.
+
+Among the 100,119 remaining pairs, 99,407 have no further tight
+spoke at either endpoint. This is tested in the complete endpoint
+link by counting the edges among common neighbors, for every spoke
+including those going to private vertices. Of the 712 remaining
+pairs, 704 have explicit two-center certificates with every spent
+unselected edge on an endpoint star. Three of those pairs have
+their only further tight spoke at a private vertex.
+
+In each of the eight remaining pairs a single further tight spoke
+joins a center $c$ to a tip $a\in A$. Let $x$ be the other endpoint.
+A second reading rooted at $ca$ must itself belong to one of the
+eight rows because $cx$ is tight. The link at $c$ is fully recorded
+in both readings. Compare adjacency matrices up to isomorphism
+interchanging the roles of $x$ and $a$; the triple $B$ is determined
+as the common neighbors of the triangle $cxa$. Six of the eight
+rows have no possible second reading. Each of the last two can
+only be paired with itself.
+
+To amalgamate two readings, identify the two copies of the whole
+closed neighborhood of $c$. For each of these rows $x,a$ have five
+common neighbors including exactly one private vertex outside
+this neighborhood. These private vertices must coincide, and all
+other exclusive private vertices are distinct. Enumerate all link
+maps and these identifications, discarding a gluing if it alters
+an edge or a neighbor in a recorded star. For row 413 there are
+three distinct forced graphs, and for row 26625 there is one.
+Their respective $(|P|,|X|)$ are $(14,28),(16,32),(14,28),(15,30)$.
+Every mark touches one of the three centers. Thus all triangles
+through each mark have already been tested, independently of edges
+elsewhere in the ambient graph. This eliminates the last eight rows
+and proves the matching claim. The 99,407 isolated-root records
+have degrees $(9,11),(10,11),(11,11)$ with multiplicities 971, 115
+and 98,321 respectively.
+\end{proof}
+
+\begin{corollary}
+There are at most $|E(G)|/10$ tight edges. In the common neighborhood
+of any triple, each component of triangles adjacent along edges is
+a single triangle or a diamond.
+\end{corollary}
+\begin{proof}
+Each tight edge contributes at least twenty to its endpoint-degree
+sum; no two tight edges share an endpoint. For the second assertion
+fix the triple. An edge with two common-neighborhood pages has five
+ambient common neighbors and all six crossing edges between the
+triple and the two pages. By the six-edge bound~\cite{house} it is
+tight. Each triangle therefore has at most one edge shared with
+another triangle. The book bound permits at most one other face
+on that edge.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} 6 (1990), 373--380.
+\href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+\bibitem{puleo} G. J. Puleo, Tuza's conjecture for graphs with
+maximum average degree less than 7, \emph{European Journal of
+Combinatorics} 49 (2015), 134--152.
+\href{https://doi.org/10.1016/j.ejc.2015.03.006}{doi:10.1016/j.ejc.2015.03.006}.
+\bibitem{house} ProgramComputer, Six four-cliques through an edge
+in Tuza's triangle packing--covering problem (2026).
+\href{https://github.com/ProgramComputer/open-math-research/tree/94946e9f7a6274927bcea07003573b0f3fd12083/topics/tuza/high-codegree/missing-path}{Proof and certificates}.
+\bibitem{data} ProgramComputer, Tight-edge matching, full finite
+data and independent agent-assisted review (2026).
+\href{https://github.com/ProgramComputer/open-math-research/issues/343}{Research record and supplement}.
+\end{thebibliography}
+\end{document}

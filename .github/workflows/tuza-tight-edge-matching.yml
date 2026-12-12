@@ -1,0 +1,27 @@
+name: Tuza six-four-clique edge matching
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/tight-edge-matching/**'
+      - 'topics/tuza/high-codegree/missing-fork/**'
+      - 'topics/tuza/high-codegree/adaptive-missing-paw/review/**'
+      - 'topics/tuza/book-four-eleven/incidence/link.hpp'
+      - '.github/workflows/tuza-tight-edge-matching.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/tight-edge-matching
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Regenerate the catalogue and independently check the site and gluing witnesses
+        run: python3 -B review/run.py
+      - name: Recheck the 712 records and the four final three-center certificates
+        run: python3 -B check.py --residual-only

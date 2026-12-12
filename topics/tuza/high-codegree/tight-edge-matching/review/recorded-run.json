@@ -1,0 +1,143 @@
+{
+  "domain": {
+    "contact_multisets": 2049,
+    "contact_orbits": 341,
+    "site_types": 73032,
+    "labelled_admissible_sites": 71405479,
+    "tip_automorphisms": 12
+  },
+  "singletons": {
+    "canonical": 73032,
+    "retained": 35392,
+    "eliminated": 37640,
+    "link_packing_sizes": {
+      "0": 31250,
+      "1": 4345,
+      "2": 1803,
+      "3": 228,
+      "4": 14
+    }
+  },
+  "pairs": {
+    "sites": 35392,
+    "ordered": 623858,
+    "canonical": 110811,
+    "canonical_outcomes": {
+      "live": 100119,
+      "six_edge_degree": 10692
+    },
+    "ordered_outcomes": {
+      "live": 566470,
+      "six_edge_degree": 57388
+    },
+    "number_of_additional_tight_spokes": {
+      "2": 8,
+      "0": 99407,
+      "1": 704
+    },
+    "adjacent": 712,
+    "endpoint_degrees": {
+      "8-11": 2,
+      "9-11": 1083,
+      "11-11": 98919,
+      "10-11": 115
+    },
+    "isolated_endpoint_degrees": {
+      "9-11": 971,
+      "11-11": 98321,
+      "10-11": 115
+    }
+  },
+  "positives": 704,
+  "unresolved": 8,
+  "reroots": {
+    "413": {
+      "star_maps": {
+        "413": 6
+      },
+      "full_maps": {
+        "413": 6
+      },
+      "shared_private": [
+        1
+      ],
+      "graphs": 3,
+      "reductions": [
+        {
+          "packed": 14,
+          "selected": 28,
+          "marks": 16,
+          "saturated_offstar": []
+        },
+        {
+          "packed": 16,
+          "selected": 32,
+          "marks": 18,
+          "saturated_offstar": []
+        },
+        {
+          "packed": 14,
+          "selected": 28,
+          "marks": 17,
+          "saturated_offstar": []
+        }
+      ]
+    },
+    "4216": {
+      "star_maps": {},
+      "full_maps": {},
+      "shared_private": [],
+      "graphs": 0
+    },
+    "14078": {
+      "star_maps": {},
+      "full_maps": {},
+      "shared_private": [],
+      "graphs": 0
+    },
+    "14144": {
+      "star_maps": {},
+      "full_maps": {},
+      "shared_private": [],
+      "graphs": 0
+    },
+    "14256": {
+      "star_maps": {},
+      "full_maps": {},
+      "shared_private": [],
+      "graphs": 0
+    },
+    "26443": {
+      "star_maps": {},
+      "full_maps": {},
+      "shared_private": [],
+      "graphs": 0
+    },
+    "26625": {
+      "star_maps": {
+        "26625": 2
+      },
+      "full_maps": {
+        "26625": 2
+      },
+      "shared_private": [
+        1
+      ],
+      "graphs": 1,
+      "reductions": [
+        {
+          "packed": 15,
+          "selected": 30,
+          "marks": 18,
+          "saturated_offstar": []
+        }
+      ]
+    },
+    "28132": {
+      "star_maps": {},
+      "full_maps": {},
+      "shared_private": [],
+      "graphs": 0
+    }
+  }
+}
