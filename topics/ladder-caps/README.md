@@ -4,7 +4,7 @@ For a fixed positive integer cap $s$, the ordinary two-row ladder packing polyno
 
 The graph is $P_2\square P_n$ without wraparound. The polynomial counts unordered packings of pairwise vertex-disjoint connected edge sets of size one through $s$, with weight $t$ per piece. Distinct edge sets count separately, and unused vertices are allowed. Per Alexandersson's original ladder conjectures ask separately for caps two and three. The finite-cap classification extends them. [Original problem statement](https://github.com/PerAlexandersson/RealRooted/issues/2646#two-row-ladders) · [Classification question](https://github.com/ProgramComputer/open-math-research/issues/450)
 
-**Formal verification · 🟨 Partial Lean.** Lean 4.36.0 accepted the combined theorem with the standard axioms. The independent kernel replay and exported type comparison are in progress. [Proof assembly](classification-lean/CapFinalClassification.lean) · [Verification record](verification.md) · [Blind review](review/classification-blind.md)
+**Formal verification · 🟩 Full Lean 4.36.0.** [Proof assembly](classification-lean/CapFinalClassification.lean) · [Verification record](verification.md) · [Blind review](review/classification-blind.md)
 
 [Cap one](../ladder-one/proof.md), [cap two](../ladder-two/proof.md), [cap three](../ladder-three/proof.md), [cap four](../ladder-four/proof.md) and [cap five](../ladder-five/proof.md) supply the positive proofs. The witnesses for larger caps combine exact finite checks with the [uniform proof](proof.md).
 

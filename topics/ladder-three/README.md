@@ -16,4 +16,4 @@ The proof uses a second-order difference of adjacent determinants. The global ve
 
 ## Other caps
 
-The proposed cutoff $1\le s\le6$ fails at cap six. [Exact counterexamples and the remaining classification question](classification/README.md) are separate from the Lean theorem above.
+The proposed cutoff $1\le s\le6$ fails at cap six. See the [finite counterexamples](classification/README.md) and the [full finite-cap classification](../ladder-caps/README.md).

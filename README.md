@@ -9,6 +9,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
 | [Sharp first fall degree for binary summation polynomials](topics/binary-first-fall/README.md) | Proof of attainment of the Kousidis–Wiemers bound for every order at least three | 🟩 Full · Lean 4.36.0 |
 | [Optimal determinant threshold for Semaev box shifts](topics/semaev-box/README.md) | Sharp bound for arbitrary pruning, with a secp256k1 corollary | 🟩 Full · Lean 4.36.0 |
+| [Exact finite cap classification for ordinary two-row ladders](topics/ladder-caps/README.md) | Proof for every width at caps one through five and a nonreal zero at some width for every larger finite cap | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for three-edge packings on two-row ladders](topics/ladder-three/README.md) | Proof for every length at cap three | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for two-edge packings on two-row ladders](topics/ladder-two/README.md) | Proof for every length at cap two | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing for five-edge packings on two-row ladders](topics/ladder-five/README.md) | Proof for every length at cap five | 🟩 Full · Lean 4.36.0 |

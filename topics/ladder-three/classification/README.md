@@ -40,11 +40,11 @@ $$
 
 The Laguerre value at $-4$ is $-434928510089$, so the diagonal variant fails too.
 
-These examples exclude every cap from 6 through 84. They do not settle all larger caps, since increasing the cap changes the polynomial until all edge sets are allowed. The [cap-two](../../ladder-two/README.md), [cap-three](../README.md), [cap-four](../../ladder-four/README.md) and [cap-five](../../ladder-five/README.md) proofs hold for all lengths. The complete classification remains open. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/450)
+These examples exclude every cap from 6 through 84. They do not settle all larger caps, since increasing the cap changes the polynomial until all edge sets are allowed. The [cap-two](../../ladder-two/README.md), [cap-three](../README.md), [cap-four](../../ladder-four/README.md) and [cap-five](../../ladder-five/README.md) proofs hold for all lengths. The [full classification](../../ladder-caps/README.md) gives the exact cutoff. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/450)
 
 ## Unrestricted components
 
-The [all-length theorem without a cap](../../covered-ladder/README.md) rules out a single fixed ladder or adjacent pair as a counterexample for every sufficiently large cap. It leaves the finite-cap classification open.
+The [all-length theorem without a cap](../../covered-ladder/README.md) rules out a single fixed ladder or adjacent pair as a counterexample for every sufficiently large cap. The [full finite-cap proof](../../ladder-caps/README.md) supplies larger witnesses as the cap grows.
 
 ## Reproduction and independent review
 

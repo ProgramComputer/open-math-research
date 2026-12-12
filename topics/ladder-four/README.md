@@ -12,6 +12,6 @@ Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.25040344](https://ze
 
 ProgramComputer posed the [fixed-cap classification question](https://github.com/ProgramComputer/open-math-research/issues/450) and developed this proof with AI assistance. [Per Alexandersson’s original “Two-row ladders” questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) concern caps [two](../ladder-two/README.md) and [three](../ladder-three/README.md). Cap four allows an entire square as one piece for the first time. The proof derives a 15-term recurrence and uses four intervals to control the signs of its adjacent determinants.
 
-The [cap-six disproof](../ladder-six/README.md) and the [unrestricted theorem](../covered-ladder/README.md) show that varying the cap can change the answer in both directions. The [classification](../ladder-three/classification/README.md) remains open for larger caps. The [cap-five proof](../ladder-five/README.md) extends the positive result by one edge.
+The [cap-six disproof](../ladder-six/README.md) and the [unrestricted theorem](../covered-ladder/README.md) show that varying the cap can change the answer in both directions. The [full finite-cap classification](../ladder-caps/README.md) settles the larger caps. The [cap-five proof](../ladder-five/README.md) extends the positive result by one edge.
 
 The [four-interval checker](four_intervals.py) accompanies the proof. The [earlier 32-interval calculation](verify.py) is retained for comparison.
