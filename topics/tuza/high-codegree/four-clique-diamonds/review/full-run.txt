@@ -1,0 +1,21 @@
+Canonical site domain: {'contact_multisets': 2049, 'contact_orbits': 341, 'site_types': 73032, 'labelled_admissible_sites': 71405479, 'tip_automorphisms': 12}
+37,640 single-center reductions, 35,392 sites retained
+Verified core templates: 20451
+35392 0 36241408 36207482 33926 1387154 0 73414656
+ordered configurations 15031123968, without a template 623858
+ordered 623858 canonical 110811
+3798 0 (62, 12, 17, 18, 16, 16) 3 (12, 24, 15)
+13375 0 (63, 12, 17, 18, 16, 16) 3 (12, 24, 15)
+17522 1 (191, 17, 18, 12, 16, 16) 3 (11, 22, 14)
+17673 1 (191, 17, 18, 12, 16, 16) 3 (11, 22, 14)
+isolated degree pairs {(9, 11): 971, (10, 11): 115, (11, 11): 98321} full rows 98321 sites/deficits {0: 10479, 3: 3}
+single-center reductions {'baseline': 30, 8: 3, 9: 13, 10: 174, 11: 1337} vulnerable tight sites 1391
+ordinary-59.jsonl.gz axes 12 3944 book 0 literals 47328 deficits {0: 47328}
+tight-59.jsonl.gz axes 12 8 book 0 literals 96 deficits {0: 96}
+ordinary-62.jsonl.gz axes 160 107 book 471 literals 16649 deficits {0: 16649}
+tight-62.jsonl.gz axes 160 830 book 0 literals 132800 deficits {0: 132800}
+ordinary-185.jsonl.gz axes 18 487 book 2104 literals 6662 deficits {0: 6662}
+tight-185.jsonl.gz axes 18 5 book 0 literals 90 deficits {0: 90}
+ordinary-220.jsonl.gz axes 5 460 book 637 literals 1663 deficits {0: 1663}
+tight-220.jsonl.gz axes 5 10 book 24 literals 26 deficits {0: 26}
+totals {'book': 3236, 'literals': 205314}

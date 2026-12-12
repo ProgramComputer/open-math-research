@@ -1,0 +1,36 @@
+name: Tuza four-clique diamond selection
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/four-clique-diamonds/**'
+      - 'topics/tuza/high-codegree/tight-edge-matching/**'
+      - 'topics/tuza/high-codegree/missing-fork/**'
+      - 'topics/tuza/high-codegree/adaptive-missing-paw/review/**'
+      - 'topics/tuza/book-four-eleven/incidence/link.hpp'
+      - '.github/workflows/tuza-four-clique-diamonds.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  census-and-certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/four-clique-diamonds
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install the nauty graph generator
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends nauty
+      - name: Regenerate ordinary graphs and test every requesting subset
+        run: python3 -B census.py --geng nauty-geng --cxx c++
+      - name: Reconstruct endpoint pairs and check every reduction
+        run: python3 -B check.py
+      - name: Independently check the quarter transfer and weighted ordered pairs
+        run: |
+          python3 -B review/quarter-audit.py bad-pairs/input.jsonl
+          python3 -B review/weighted.py certificates --tight-root ../tight-edge-matching
