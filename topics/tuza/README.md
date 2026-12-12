@@ -6,6 +6,8 @@ At book number at most five, the common neighborhood of any triple in an edge-mi
 
 At maximum degree eleven and book number five, an exact reduction excludes every edge in six four-cliques from a minimal counterexample. Each edge belongs to at most five four-cliques. [Argument and verification](high-codegree/five-four-cliques/README.md)
 
+A triangle with four common neighbors in such a counterexample has no edge among those neighbors. Equivalently a five-page common graph with a universal vertex must be a star. [Proof and independent replays](high-codegree/independent-four-pages/README.md)
+
 At degree at most eleven and book number at most five, the edges contained in six four-cliques form a matching in every edge-minimal counterexample. Both endpoints have degree eleven. For every subgraph $H$, five times its number of four-cliques plus its number of retained tight edges is at most $4|E(H)|$. [Endpoint degrees and density theorem](high-codegree/tight-edge-matching/endpoint-degrees/README.md) [Matching theorem and verification](high-codegree/tight-edge-matching/README.md)
 
 One can choose a spanning diamond in every four-clique, simultaneously keeping every edge in at most four chosen diamonds and each tight edge in at most three. [Diamond selection and verification](high-codegree/four-clique-diamonds/README.md)

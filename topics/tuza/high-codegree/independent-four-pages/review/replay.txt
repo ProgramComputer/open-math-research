@@ -1,0 +1,2 @@
+encodings 1156247 local exclusions 23764 single-center reductions 776287 retained 356196 full profiles 227638 price orbits 33896
+35 verified rules; 43 coordinates; 83 profile groups; 65 boxes, 36 leaves; maximum depth 6

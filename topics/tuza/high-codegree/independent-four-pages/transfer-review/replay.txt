@@ -1,0 +1,1 @@
+28 ambient-safe packing and cover witnesses passed. Checked 1185 affected triangles. 2 examples use an outer triangle.

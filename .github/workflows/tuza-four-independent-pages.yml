@@ -1,0 +1,26 @@
+name: Tuza four independent common neighbors
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/independent-four-pages/**'
+      - 'topics/tuza/book-four-eleven/incidence/link.hpp'
+      - '.github/workflows/tuza-four-independent-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/independent-four-pages
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the universal product and the concrete reductions
+        run: |
+          python3 -B check.py
+          python3 -B review/verify.py
+          python3 -B transfer-review/check.py --decisions decisions.json

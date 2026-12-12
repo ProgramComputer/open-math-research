@@ -1,0 +1,29 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Four common neighbors of a triangle in the degree-eleven case of Tuza's conjecture}
+\author{ProgramComputer}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a finite simple edge-minimal counterexample to the triangle packing--covering inequality of maximum degree at most eleven and book number at most five, the common neighbors of a triangle achieving the maximum possible count of four are pairwise nonadjacent. The proof combines a prior four-clique incidence bound with a finite product certificate on three disjoint sets of private neighbors.
+\end{abstract}
+\begin{theorem}
+Suppose $G$ is an edge-minimal counterexample to $\tau(G)\le2\nu(G)$, where $\tau$ is the minimum cardinality of a triangle edge cover and $\nu$ is the maximum size of an edge-disjoint triangle packing. Assume $\Delta(G)\le11$ and each edge is in at most five triangles. The four common neighbors of any triangle attaining that number induce an edgeless graph.
+\end{theorem}
+\begin{proof}
+An earlier configuration exclusion bounds the number of edges on these four tips by one. Suppose the unique tip edge is $01$. Each of the three center pairs already has five common neighbors. Its further common-neighbor set is empty, so the private neighbors of the three centers are pairwise disjoint and there are at most five at each center. A triangle using a center either belongs to the seven-vertex core or has an opposite edge, called its rim, joining one of its private vertices to a tip or another of its private vertices.
+
+Each edge lies in at most five four-cliques by the preceding incidence theorem. Let $S_i$ be the private vertices of center $i$ joined to both ends of $01$. Three pairs of centers already complete $01$ to four-cliques. A private vertex of $S_i$ supplies another with its center, and each adjacent pair in $S_i$ supplies a distinct further one. Thus $\sum_i h_i\le2$, where $h_i=|S_i|+|E(G[S_i])|$.
+
+A useful reduction consists of a nonempty packing $P$ and a selection $X$ with $|X|\le2|P|$ meeting every triangle on a packed edge. Deleting the packed edges gives a smaller graph $H$. Then $\tau(G)\le\tau(H)+|X|\le2\nu(H)+2|P|\le2\nu(G)$.
+
+Enumerate the core choices by their actual packed and selected edges. A packed tip edge must be selected. A core triangle missed by the selection must be disjoint from the packing. At each center record its occupied tip spokes and those on a missed core triangle together as $B$, and its selected tip spokes as $F$. A wing extends the packing by a matching on rims avoiding $B$. Pack the cone on each matched rim and select the rim. One construction buys enough spokes to meet every unmatched rim triangle incident to a matched endpoint or protected tip spoke. A second optionally packs a triangle on at least two private vertices, selects its three edges, and covers all rim triangles still present using spokes and a centered matching. For any purchased spoke set, the uncovered rims in the latter construction must form a matching extendible while avoiding $B$. Take the lesser deficit of the two constructions.
+
+Only the local center spokes can remain unselected among the newly packed edges. Triangles affected at these spokes are precisely among those checked. The three extensions therefore compose, including in graphs with additional edges between private sets. A nonpositive sum of deficits gives a nonempty reduction provided the initial core selection or packing was nonempty.
+
+For completeness, encode a wing by the five sorted four-bit tip contact masks and the ten bits for private adjacencies. Padding has link degree zero. Actual private spoke triangle counts lie between two and five by edge-minimality and the book bound. A tip has at most two further contacts if it is on $01$ and at most three otherwise. Of the 1,156,247 encodings, single-wing four-clique tests exclude 23,764 and single-center matching reductions exclude a further 776,287. The joint certificate uses 34 explicit core choices and the inequality on $\sum h_i$. Starting with the full product, split each group by all values of the tested coordinate and recurse on each failing combination. Terminal rules pass at all three coordinate maxima. All 65 nodes close, covering every triple. The supplied independent checker reconstructs the full domain and verifies each rule, partition and terminal inequality. This contradicts minimality.
+\end{proof}
+The full certificate, executable replays, precise local costs and both review reports accompany the electronic proof in the repository topic folder. The degree-eleven, book-five conjecture remains open.
+\end{document}
