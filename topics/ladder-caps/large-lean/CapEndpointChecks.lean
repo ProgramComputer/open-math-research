@@ -43,7 +43,9 @@ theorem boundary_lt : boundary < 2^65 := by
     rw [rightExponent.property, boundaryExponent.property, middleExponent.property, lastExponent.property]
     decide +kernel
   unfold boundary up down C_three C_third C_two C_half C_four C_quarter
-  exact_mod_cast checked
+  have castChecked := Rat.cast_lt (K := ℝ).mpr checked
+  push_cast at castChecked
+  exact castChecked
 
 theorem growth_lt : growth < (979/1000 : ℝ)^20 := by
   have checked :
@@ -56,13 +58,17 @@ theorem growth_lt : growth < (979/1000 : ℝ)^20 := by
     rw [rightExponent.property, growthExponent.property, middleExponent.property, lastExponent.property]
     decide +kernel
   unfold growth up down L_three L_third L_two L_half L_four L_quarter
-  exact_mod_cast checked
+  have castChecked := Rat.cast_lt (K := ℝ).mpr checked
+  push_cast at castChecked
+  exact castChecked
 
 theorem closing_lt : (2 : ℝ)^65 * (979/1000 : ℝ)^2140 < 1 := by
   rw [← closingExponent.property]
   have checked : (2 : ℚ)^65 * (979/1000 : ℚ)^closingExponent.val < 1 := by
     rw [closingExponent.property]
     decide +kernel
-  exact_mod_cast checked
+  have castChecked := Rat.cast_lt (K := ℝ).mpr checked
+  push_cast at castChecked
+  exact castChecked
 
 end CapRationalEndpoint
