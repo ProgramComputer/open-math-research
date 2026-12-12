@@ -60,8 +60,7 @@ private theorem sum_square_sub [Fintype F] [DecidableEq F]
       quadraticChar F (x ^ 2 - d) + 1 := by
     have h := quadraticChar_card_sqrts hchar (x ^ 2 - d)
     rw [Set.toFinset_card] at h
-    convert h using 2
-    exact congrArg (@Fintype.card _) (Subsingleton.elim _ _)
+    convert h using 2 <;> exact congrArg (@Fintype.card _) (Subsingleton.elim _ _)
   simp_rw [hl, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul,
     mul_one] at hcardZ
   omega

@@ -24,3 +24,9 @@ python3 -I topics/ecdlp-plain-box/cubic-moments/lean/compare.py "$out/cubic/solu
 For the independent finite computation run `python3 topics/ecdlp-plain-box/cubic-moments/verify_prefixes.py --max-prime 997` from the repository root. The [enumeration log](finite-check.txt) gives the counts by kind of check.
 
 The [shared finite-counting modules](../../../shared/lean/finite-fiber-counts/) supply the character correlation, filtered pair counts, second-moment expansion and sixth-power fiber bound.
+
+## Independent review and development build
+
+A fresh agent wrote the first five statement definitions before inspecting either the argument or its implementation. The sixth was frozen separately before the reviewer received its proof. The reviewer rebuilt all six proof bridges on native Lean 4.33.1 and checked their axiom reports. Each used only `propext`, `Classical.choice` and `Quot.sound`. [Blind review and scope comparison](blind-review.md)
+
+The [first stable build](https://github.com/ProgramComputer/open-math-research/actions/runs/48931649687) found a porting error in the correlation lemma. Lean 4.36.0's conversion tactic completed the equality before an explicit follow-up tactic. The revised line applies that tactic to any remaining goals, supporting both versions. The independently specified propositions and the mathematical argument are unchanged by this edit.

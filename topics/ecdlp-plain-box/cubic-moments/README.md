@@ -15,7 +15,7 @@ Kaarelson's Lemma F already bounds the same lower tail by $56/X$ in its range an
 
 ## Formal verification
 
-Research build on Lean 4.33.1. The publication check uses Lean 4.36.0 and the independent Nanoda kernel. [Lean sources](lean/) · [Verification record](verification.md)
+Research build on Lean 4.33.1. The publication check uses Lean 4.36.0 and the independent Nanoda kernel. [Lean sources](lean/) · [Verification record](verification.md) · [Independent blind review](blind-review.md)
 
 ## Independent enumeration
 
