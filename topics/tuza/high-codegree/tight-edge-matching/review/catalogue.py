@@ -133,7 +133,7 @@ def split_pairs(live):
     return stats, out, degrees, isolated_degrees
 
 
-def check(sites, path, reference):
+def check(sites, path, reference, *, inspect_survivors=None):
     retained = [tuple(map(int, line.split())) for line in sites.open()]
     classes = {}
     by_site = {}
@@ -160,6 +160,8 @@ def check(sites, path, reference):
         if why == 'live':
             live.append(pair)
     live.sort()
+    if inspect_survivors is not None:
+        inspect_survivors(live)
     if reference:
         expected = [tuple(map(tuple, pair)) for pair in json.loads(reference.read_text())]
         assert live == expected

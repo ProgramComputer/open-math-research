@@ -4,6 +4,8 @@ on:
     paths:
       - 'topics/tuza/high-codegree/tight-edge-matching/**'
       - 'topics/tuza/high-codegree/missing-fork/**'
+      - 'topics/tuza/high-codegree/missing-path/**'
+      - 'topics/tuza/high-codegree/changing-centers/verify.py'
       - 'topics/tuza/high-codegree/adaptive-missing-paw/review/**'
       - 'topics/tuza/book-four-eleven/incidence/link.hpp'
       - '.github/workflows/tuza-tight-edge-matching.yml'
@@ -25,3 +27,11 @@ jobs:
         run: python3 -B review/run.py
       - name: Recheck the 712 records and the four final three-center certificates
         run: python3 -B check.py --residual-only
+      - name: Recheck the low-degree endpoint certificates and the independent domain reconstruction
+        run: |
+          python3 -B endpoint-degrees/check.py --residual-only
+          python3 -B endpoint-degrees/review/verify.py
+      - name: Recheck the exceptional link census and finite density bounds
+        run: |
+          python3 -B endpoint-degrees/review/single-deficit/check.py
+          python3 -B endpoint-degrees/review/tight-charge/charge-enumerate.py

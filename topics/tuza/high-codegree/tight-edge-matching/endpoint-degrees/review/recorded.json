@@ -1,0 +1,1578 @@
+{
+  "domain": 1086,
+  "direct": {
+    "two-center": {
+      "rows": 1038,
+      "packing_triangles": 10406,
+      "selections": 20812,
+      "offstar_marks": 0,
+      "using_offstar": 0
+    },
+    "saturated": {
+      "rows": 12,
+      "packing_triangles": 120,
+      "selections": 240,
+      "offstar_marks": 1,
+      "using_offstar": 1
+    }
+  },
+  "pivot_totals": {
+    "packing": 47440,
+    "boxes": 225448,
+    "assignments": 314648265,
+    "uncovered": 0,
+    "witnesses": 48597,
+    "six_edge_shape": 651,
+    "offstar_witnesses": 7490,
+    "offstar_marks": 7666,
+    "dense": 43,
+    "matching": 55,
+    "book": 408
+  },
+  "pivot": {
+    "18": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 6,
+          "boxes": 6,
+          "assignments": 7,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "packing": 59,
+          "boxes": 59,
+          "assignments": 575,
+          "uncovered": 0,
+          "witnesses": 59
+        },
+        {
+          "packing": 407,
+          "six_edge_shape": 3,
+          "boxes": 792,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 410
+        },
+        {
+          "packing": 4619,
+          "offstar_witnesses": 95,
+          "offstar_marks": 97,
+          "six_edge_shape": 137,
+          "dense": 11,
+          "matching": 26,
+          "boxes": 26181,
+          "assignments": 14355180,
+          "uncovered": 0,
+          "witnesses": 4793
+        }
+      ]
+    },
+    "19": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 3,
+          "boxes": 3,
+          "assignments": 5,
+          "uncovered": 0,
+          "witnesses": 3
+        },
+        {
+          "packing": 28,
+          "boxes": 28,
+          "assignments": 295,
+          "uncovered": 0,
+          "witnesses": 28
+        },
+        {
+          "packing": 123,
+          "boxes": 239,
+          "assignments": 23607,
+          "uncovered": 0,
+          "witnesses": 123
+        },
+        {
+          "packing": 391,
+          "offstar_witnesses": 5,
+          "offstar_marks": 5,
+          "dense": 1,
+          "six_edge_shape": 1,
+          "boxes": 2151,
+          "assignments": 2142729,
+          "uncovered": 0,
+          "witnesses": 393
+        }
+      ]
+    },
+    "28": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 3,
+          "boxes": 3,
+          "assignments": 5,
+          "uncovered": 0,
+          "witnesses": 3
+        },
+        {
+          "packing": 28,
+          "boxes": 28,
+          "assignments": 295,
+          "uncovered": 0,
+          "witnesses": 28
+        },
+        {
+          "packing": 123,
+          "boxes": 239,
+          "assignments": 23607,
+          "uncovered": 0,
+          "witnesses": 123
+        },
+        {
+          "packing": 391,
+          "offstar_witnesses": 5,
+          "offstar_marks": 5,
+          "dense": 1,
+          "six_edge_shape": 1,
+          "boxes": 2151,
+          "assignments": 2142729,
+          "uncovered": 0,
+          "witnesses": 393
+        }
+      ]
+    },
+    "101": {
+      "vertex": 3,
+      "groups": [
+        {
+          "packing": 1,
+          "boxes": 1,
+          "assignments": 7,
+          "uncovered": 0,
+          "witnesses": 1
+        },
+        {
+          "packing": 2,
+          "boxes": 2,
+          "assignments": 575,
+          "uncovered": 0,
+          "witnesses": 2
+        },
+        {
+          "packing": 54,
+          "offstar_witnesses": 10,
+          "offstar_marks": 10,
+          "boxes": 92,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 54
+        },
+        {
+          "packing": 237,
+          "offstar_witnesses": 58,
+          "offstar_marks": 58,
+          "boxes": 1109,
+          "assignments": 14355180,
+          "uncovered": 0,
+          "witnesses": 237
+        }
+      ]
+    },
+    "184": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "boxes": 7,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "packing": 77,
+          "book": 3,
+          "offstar_witnesses": 15,
+          "offstar_marks": 15,
+          "boxes": 80,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 80
+        },
+        {
+          "packing": 453,
+          "book": 4,
+          "offstar_witnesses": 96,
+          "offstar_marks": 104,
+          "boxes": 884,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 457
+        },
+        {
+          "book": 4,
+          "packing": 2666,
+          "offstar_witnesses": 518,
+          "offstar_marks": 544,
+          "six_edge_shape": 77,
+          "dense": 3,
+          "matching": 6,
+          "boxes": 15458,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 2756
+        }
+      ]
+    },
+    "185": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "boxes": 7,
+          "assignments": 12,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "packing": 44,
+          "book": 1,
+          "boxes": 45,
+          "assignments": 432,
+          "uncovered": 0,
+          "witnesses": 45
+        },
+        {
+          "packing": 184,
+          "book": 2,
+          "boxes": 352,
+          "assignments": 27688,
+          "uncovered": 0,
+          "witnesses": 186
+        },
+        {
+          "packing": 410,
+          "book": 2,
+          "boxes": 2238,
+          "assignments": 2013824,
+          "uncovered": 0,
+          "witnesses": 412
+        }
+      ]
+    },
+    "186": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 11,
+          "book": 1,
+          "offstar_witnesses": 1,
+          "offstar_marks": 1,
+          "boxes": 12,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 12
+        },
+        {
+          "packing": 82,
+          "offstar_witnesses": 14,
+          "offstar_marks": 16,
+          "six_edge_shape": 1,
+          "book": 5,
+          "boxes": 88,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 88
+        },
+        {
+          "six_edge_shape": 2,
+          "book": 7,
+          "packing": 402,
+          "offstar_witnesses": 69,
+          "offstar_marks": 74,
+          "boxes": 806,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 411
+        },
+        {
+          "packing": 1475,
+          "offstar_witnesses": 380,
+          "offstar_marks": 404,
+          "book": 7,
+          "six_edge_shape": 18,
+          "matching": 5,
+          "boxes": 8413,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1505
+        }
+      ]
+    },
+    "187": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 11,
+          "book": 1,
+          "offstar_witnesses": 1,
+          "offstar_marks": 1,
+          "boxes": 12,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 12
+        },
+        {
+          "packing": 104,
+          "offstar_witnesses": 38,
+          "offstar_marks": 38,
+          "six_edge_shape": 1,
+          "book": 5,
+          "boxes": 110,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 110
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 7,
+          "packing": 669,
+          "offstar_witnesses": 303,
+          "offstar_marks": 313,
+          "boxes": 1327,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 677
+        },
+        {
+          "packing": 2064,
+          "offstar_witnesses": 899,
+          "offstar_marks": 940,
+          "book": 7,
+          "six_edge_shape": 25,
+          "matching": 1,
+          "dense": 1,
+          "boxes": 11684,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 2098
+        }
+      ]
+    },
+    "205": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "boxes": 7,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "packing": 84,
+          "offstar_witnesses": 15,
+          "offstar_marks": 15,
+          "book": 1,
+          "boxes": 85,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 85
+        },
+        {
+          "packing": 323,
+          "book": 3,
+          "offstar_witnesses": 57,
+          "offstar_marks": 62,
+          "six_edge_shape": 2,
+          "boxes": 639,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 328
+        },
+        {
+          "packing": 1169,
+          "offstar_witnesses": 199,
+          "offstar_marks": 206,
+          "six_edge_shape": 17,
+          "book": 3,
+          "boxes": 6631,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 1189
+        }
+      ]
+    },
+    "208": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 6,
+          "boxes": 6,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "packing": 71,
+          "offstar_witnesses": 7,
+          "offstar_marks": 7,
+          "boxes": 71,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 71
+        },
+        {
+          "packing": 276,
+          "book": 3,
+          "offstar_witnesses": 51,
+          "offstar_marks": 55,
+          "six_edge_shape": 4,
+          "boxes": 556,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 283
+        },
+        {
+          "packing": 1154,
+          "offstar_witnesses": 194,
+          "offstar_marks": 197,
+          "six_edge_shape": 13,
+          "book": 4,
+          "dense": 3,
+          "matching": 2,
+          "boxes": 6551,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 1176
+        }
+      ]
+    },
+    "264": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 6,
+          "boxes": 6,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "packing": 80,
+          "offstar_witnesses": 10,
+          "offstar_marks": 10,
+          "boxes": 80,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 80
+        },
+        {
+          "packing": 409,
+          "book": 3,
+          "offstar_witnesses": 53,
+          "offstar_marks": 54,
+          "six_edge_shape": 4,
+          "boxes": 816,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 416
+        },
+        {
+          "packing": 1331,
+          "offstar_witnesses": 164,
+          "offstar_marks": 164,
+          "six_edge_shape": 18,
+          "book": 3,
+          "dense": 2,
+          "boxes": 7593,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 1354
+        }
+      ]
+    },
+    "265": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "boxes": 7,
+          "assignments": 12,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "packing": 46,
+          "offstar_witnesses": 2,
+          "offstar_marks": 2,
+          "boxes": 46,
+          "assignments": 432,
+          "uncovered": 0,
+          "witnesses": 46
+        },
+        {
+          "packing": 199,
+          "offstar_witnesses": 15,
+          "offstar_marks": 15,
+          "boxes": 378,
+          "assignments": 27688,
+          "uncovered": 0,
+          "witnesses": 199
+        },
+        {
+          "packing": 460,
+          "offstar_witnesses": 51,
+          "offstar_marks": 51,
+          "six_edge_shape": 5,
+          "book": 2,
+          "boxes": 2530,
+          "assignments": 2013824,
+          "uncovered": 0,
+          "witnesses": 467
+        }
+      ]
+    },
+    "341": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 4,
+          "book": 1,
+          "boxes": 5,
+          "assignments": 12,
+          "uncovered": 0,
+          "witnesses": 5
+        },
+        {
+          "book": 2,
+          "packing": 24,
+          "boxes": 26,
+          "assignments": 432,
+          "uncovered": 0,
+          "witnesses": 26
+        },
+        {
+          "book": 2,
+          "packing": 125,
+          "offstar_witnesses": 6,
+          "offstar_marks": 6,
+          "boxes": 239,
+          "assignments": 27688,
+          "uncovered": 0,
+          "witnesses": 127
+        },
+        {
+          "packing": 244,
+          "book": 2,
+          "offstar_witnesses": 4,
+          "offstar_marks": 4,
+          "boxes": 1277,
+          "assignments": 2013824,
+          "uncovered": 0,
+          "witnesses": 246
+        }
+      ]
+    },
+    "383": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 6,
+          "boxes": 6,
+          "assignments": 7,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "packing": 59,
+          "boxes": 59,
+          "assignments": 575,
+          "uncovered": 0,
+          "witnesses": 59
+        },
+        {
+          "packing": 295,
+          "six_edge_shape": 4,
+          "boxes": 579,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 299
+        },
+        {
+          "packing": 1005,
+          "offstar_witnesses": 7,
+          "offstar_marks": 7,
+          "six_edge_shape": 11,
+          "dense": 3,
+          "boxes": 5641,
+          "assignments": 14355180,
+          "uncovered": 0,
+          "witnesses": 1019
+        }
+      ]
+    },
+    "384": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 4,
+          "book": 2,
+          "offstar_witnesses": 2,
+          "offstar_marks": 2,
+          "boxes": 6,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "book": 3,
+          "packing": 31,
+          "offstar_witnesses": 8,
+          "offstar_marks": 8,
+          "boxes": 34,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 34
+        },
+        {
+          "packing": 167,
+          "book": 4,
+          "offstar_witnesses": 52,
+          "offstar_marks": 52,
+          "boxes": 332,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 171
+        },
+        {
+          "book": 3,
+          "packing": 678,
+          "offstar_witnesses": 206,
+          "offstar_marks": 206,
+          "six_edge_shape": 14,
+          "dense": 3,
+          "boxes": 3847,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 698
+        }
+      ]
+    },
+    "385": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 3,
+          "boxes": 3,
+          "assignments": 5,
+          "uncovered": 0,
+          "witnesses": 3
+        },
+        {
+          "packing": 27,
+          "boxes": 27,
+          "assignments": 295,
+          "uncovered": 0,
+          "witnesses": 27
+        },
+        {
+          "packing": 113,
+          "boxes": 218,
+          "assignments": 23607,
+          "uncovered": 0,
+          "witnesses": 113
+        },
+        {
+          "packing": 422,
+          "offstar_witnesses": 6,
+          "offstar_marks": 6,
+          "six_edge_shape": 5,
+          "dense": 1,
+          "boxes": 2292,
+          "assignments": 2142729,
+          "uncovered": 0,
+          "witnesses": 428
+        }
+      ]
+    },
+    "387": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 2,
+          "boxes": 2,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 2
+        },
+        {
+          "packing": 17,
+          "book": 2,
+          "boxes": 19,
+          "assignments": 579,
+          "uncovered": 0,
+          "witnesses": 19
+        },
+        {
+          "packing": 85,
+          "book": 2,
+          "boxes": 162,
+          "assignments": 54012,
+          "uncovered": 0,
+          "witnesses": 87
+        },
+        {
+          "packing": 352,
+          "book": 4,
+          "six_edge_shape": 3,
+          "boxes": 1865,
+          "assignments": 6283648,
+          "uncovered": 0,
+          "witnesses": 359
+        }
+      ]
+    },
+    "390": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 1,
+          "boxes": 8,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 8
+        },
+        {
+          "book": 3,
+          "packing": 58,
+          "offstar_witnesses": 18,
+          "offstar_marks": 18,
+          "boxes": 61,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 61
+        },
+        {
+          "packing": 311,
+          "book": 4,
+          "offstar_witnesses": 107,
+          "offstar_marks": 111,
+          "boxes": 612,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 315
+        },
+        {
+          "packing": 1066,
+          "offstar_witnesses": 400,
+          "offstar_marks": 419,
+          "book": 4,
+          "six_edge_shape": 6,
+          "boxes": 5985,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 1076
+        }
+      ]
+    },
+    "587": {
+      "vertex": 3,
+      "groups": [
+        {
+          "packing": 1,
+          "boxes": 1,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 1
+        },
+        {
+          "packing": 1,
+          "boxes": 1,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 1
+        },
+        {
+          "packing": 75,
+          "book": 4,
+          "offstar_witnesses": 18,
+          "offstar_marks": 18,
+          "boxes": 133,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 79
+        },
+        {
+          "book": 4,
+          "packing": 355,
+          "offstar_witnesses": 98,
+          "offstar_marks": 98,
+          "dense": 1,
+          "six_edge_shape": 1,
+          "boxes": 1738,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 361
+        }
+      ]
+    },
+    "833": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 5,
+          "book": 2,
+          "boxes": 7,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "book": 5,
+          "packing": 40,
+          "boxes": 45,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 45
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 248,
+          "boxes": 497,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 255
+        },
+        {
+          "packing": 893,
+          "book": 6,
+          "six_edge_shape": 12,
+          "offstar_witnesses": 36,
+          "offstar_marks": 36,
+          "matching": 2,
+          "boxes": 5072,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 913
+        }
+      ]
+    },
+    "834": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 5,
+          "book": 2,
+          "boxes": 7,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "book": 3,
+          "packing": 59,
+          "offstar_witnesses": 7,
+          "offstar_marks": 7,
+          "boxes": 62,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 62
+        },
+        {
+          "six_edge_shape": 5,
+          "book": 5,
+          "packing": 348,
+          "offstar_witnesses": 49,
+          "offstar_marks": 49,
+          "boxes": 689,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 358
+        },
+        {
+          "packing": 1229,
+          "book": 6,
+          "offstar_witnesses": 179,
+          "offstar_marks": 180,
+          "six_edge_shape": 23,
+          "dense": 1,
+          "boxes": 6978,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1259
+        }
+      ]
+    },
+    "835": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 4,
+          "book": 2,
+          "boxes": 6,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "packing": 41,
+          "book": 3,
+          "boxes": 44,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 44
+        },
+        {
+          "book": 3,
+          "packing": 173,
+          "boxes": 340,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 176
+        },
+        {
+          "book": 3,
+          "packing": 637,
+          "six_edge_shape": 10,
+          "offstar_witnesses": 11,
+          "offstar_marks": 11,
+          "dense": 1,
+          "boxes": 3610,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 651
+        }
+      ]
+    },
+    "836": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 5,
+          "book": 4,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 6,
+          "packing": 28,
+          "boxes": 34,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 34
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 166,
+          "offstar_witnesses": 45,
+          "offstar_marks": 45,
+          "boxes": 328,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 173
+        },
+        {
+          "packing": 642,
+          "book": 6,
+          "offstar_witnesses": 182,
+          "offstar_marks": 183,
+          "six_edge_shape": 8,
+          "dense": 1,
+          "boxes": 3552,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 657
+        }
+      ]
+    },
+    "837": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 5,
+          "book": 4,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 6,
+          "packing": 28,
+          "boxes": 34,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 34
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 163,
+          "offstar_witnesses": 43,
+          "offstar_marks": 43,
+          "boxes": 322,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 170
+        },
+        {
+          "packing": 631,
+          "book": 6,
+          "offstar_witnesses": 183,
+          "offstar_marks": 184,
+          "six_edge_shape": 8,
+          "dense": 1,
+          "boxes": 3483,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 646
+        }
+      ]
+    },
+    "838": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 3,
+          "packing": 51,
+          "boxes": 54,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 54
+        },
+        {
+          "six_edge_shape": 6,
+          "book": 5,
+          "packing": 301,
+          "offstar_witnesses": 21,
+          "offstar_marks": 21,
+          "boxes": 597,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 312
+        },
+        {
+          "packing": 1229,
+          "book": 6,
+          "offstar_witnesses": 152,
+          "offstar_marks": 152,
+          "six_edge_shape": 23,
+          "dense": 1,
+          "boxes": 7000,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1259
+        }
+      ]
+    },
+    "839": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 3,
+          "packing": 64,
+          "offstar_witnesses": 10,
+          "offstar_marks": 10,
+          "boxes": 67,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 67
+        },
+        {
+          "six_edge_shape": 5,
+          "book": 5,
+          "packing": 404,
+          "offstar_witnesses": 58,
+          "offstar_marks": 58,
+          "boxes": 803,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 414
+        },
+        {
+          "packing": 1501,
+          "book": 6,
+          "offstar_witnesses": 250,
+          "offstar_marks": 251,
+          "six_edge_shape": 18,
+          "dense": 2,
+          "matching": 2,
+          "boxes": 8596,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1529
+        }
+      ]
+    },
+    "840": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 5,
+          "book": 1,
+          "boxes": 6,
+          "assignments": 12,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "book": 2,
+          "packing": 29,
+          "boxes": 31,
+          "assignments": 432,
+          "uncovered": 0,
+          "witnesses": 31
+        },
+        {
+          "packing": 145,
+          "book": 2,
+          "boxes": 276,
+          "assignments": 27688,
+          "uncovered": 0,
+          "witnesses": 147
+        },
+        {
+          "book": 2,
+          "packing": 314,
+          "boxes": 1677,
+          "assignments": 2013824,
+          "uncovered": 0,
+          "witnesses": 316
+        }
+      ]
+    },
+    "841": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 3,
+          "packing": 46,
+          "offstar_witnesses": 5,
+          "offstar_marks": 5,
+          "boxes": 49,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 49
+        },
+        {
+          "six_edge_shape": 6,
+          "book": 5,
+          "packing": 299,
+          "offstar_witnesses": 41,
+          "offstar_marks": 41,
+          "boxes": 599,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 310
+        },
+        {
+          "packing": 1118,
+          "book": 6,
+          "offstar_witnesses": 164,
+          "offstar_marks": 165,
+          "six_edge_shape": 23,
+          "dense": 1,
+          "matching": 1,
+          "boxes": 6322,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1149
+        }
+      ]
+    },
+    "842": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 5,
+          "packing": 44,
+          "offstar_witnesses": 4,
+          "offstar_marks": 4,
+          "boxes": 49,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 49
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 254,
+          "offstar_witnesses": 20,
+          "offstar_marks": 20,
+          "boxes": 504,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 261
+        },
+        {
+          "packing": 1025,
+          "book": 6,
+          "offstar_witnesses": 186,
+          "offstar_marks": 186,
+          "six_edge_shape": 17,
+          "dense": 1,
+          "matching": 3,
+          "boxes": 5794,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1052
+        }
+      ]
+    },
+    "843": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 5,
+          "packing": 44,
+          "offstar_witnesses": 4,
+          "offstar_marks": 4,
+          "boxes": 49,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 49
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 254,
+          "offstar_witnesses": 18,
+          "offstar_marks": 18,
+          "boxes": 504,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 261
+        },
+        {
+          "packing": 992,
+          "book": 6,
+          "offstar_witnesses": 161,
+          "offstar_marks": 161,
+          "six_edge_shape": 18,
+          "dense": 1,
+          "matching": 3,
+          "boxes": 5611,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1020
+        }
+      ]
+    },
+    "848": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 3,
+          "packing": 47,
+          "offstar_witnesses": 5,
+          "offstar_marks": 5,
+          "boxes": 50,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 50
+        },
+        {
+          "six_edge_shape": 6,
+          "book": 5,
+          "packing": 296,
+          "offstar_witnesses": 43,
+          "offstar_marks": 43,
+          "boxes": 593,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 307
+        },
+        {
+          "packing": 1121,
+          "book": 6,
+          "offstar_witnesses": 171,
+          "offstar_marks": 172,
+          "six_edge_shape": 22,
+          "dense": 1,
+          "matching": 1,
+          "boxes": 6354,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1151
+        }
+      ]
+    },
+    "852": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 5,
+          "book": 2,
+          "boxes": 7,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 7
+        },
+        {
+          "book": 5,
+          "packing": 40,
+          "offstar_witnesses": 2,
+          "offstar_marks": 2,
+          "boxes": 45,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 45
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 227,
+          "offstar_witnesses": 8,
+          "offstar_marks": 8,
+          "boxes": 454,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 234
+        },
+        {
+          "packing": 841,
+          "book": 6,
+          "offstar_witnesses": 60,
+          "offstar_marks": 60,
+          "six_edge_shape": 14,
+          "matching": 2,
+          "boxes": 4747,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 863
+        }
+      ]
+    },
+    "854": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 5,
+          "packing": 73,
+          "offstar_witnesses": 22,
+          "offstar_marks": 22,
+          "boxes": 78,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 78
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 421,
+          "offstar_witnesses": 120,
+          "offstar_marks": 120,
+          "boxes": 837,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 428
+        },
+        {
+          "packing": 1380,
+          "book": 6,
+          "offstar_witnesses": 471,
+          "offstar_marks": 472,
+          "six_edge_shape": 16,
+          "dense": 1,
+          "boxes": 7831,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1403
+        }
+      ]
+    },
+    "861": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 3,
+          "book": 2,
+          "boxes": 5,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 5
+        },
+        {
+          "book": 2,
+          "packing": 20,
+          "boxes": 22,
+          "assignments": 776,
+          "uncovered": 0,
+          "witnesses": 22
+        },
+        {
+          "book": 6,
+          "packing": 103,
+          "boxes": 198,
+          "assignments": 58630,
+          "uncovered": 0,
+          "witnesses": 109
+        },
+        {
+          "book": 6,
+          "packing": 378,
+          "six_edge_shape": 1,
+          "offstar_witnesses": 1,
+          "offstar_marks": 1,
+          "boxes": 1957,
+          "assignments": 5538502,
+          "uncovered": 0,
+          "witnesses": 385
+        }
+      ]
+    },
+    "868": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 7,
+          "offstar_witnesses": 2,
+          "offstar_marks": 2,
+          "book": 2,
+          "boxes": 9,
+          "assignments": 16,
+          "uncovered": 0,
+          "witnesses": 9
+        },
+        {
+          "book": 5,
+          "packing": 51,
+          "offstar_witnesses": 10,
+          "offstar_marks": 10,
+          "boxes": 56,
+          "assignments": 896,
+          "uncovered": 0,
+          "witnesses": 56
+        },
+        {
+          "six_edge_shape": 1,
+          "book": 6,
+          "packing": 240,
+          "offstar_witnesses": 70,
+          "offstar_marks": 70,
+          "boxes": 483,
+          "assignments": 78346,
+          "uncovered": 0,
+          "witnesses": 247
+        },
+        {
+          "packing": 1028,
+          "book": 6,
+          "offstar_witnesses": 327,
+          "offstar_marks": 328,
+          "six_edge_shape": 14,
+          "dense": 1,
+          "matching": 1,
+          "boxes": 5820,
+          "assignments": 9454878,
+          "uncovered": 0,
+          "witnesses": 1050
+        }
+      ]
+    },
+    "973": {
+      "vertex": 2,
+      "groups": [
+        {
+          "packing": 6,
+          "boxes": 6,
+          "assignments": 9,
+          "uncovered": 0,
+          "witnesses": 6
+        },
+        {
+          "packing": 55,
+          "book": 3,
+          "boxes": 58,
+          "assignments": 699,
+          "uncovered": 0,
+          "witnesses": 58
+        },
+        {
+          "packing": 249,
+          "book": 4,
+          "offstar_witnesses": 8,
+          "offstar_marks": 8,
+          "boxes": 493,
+          "assignments": 75828,
+          "uncovered": 0,
+          "witnesses": 253
+        },
+        {
+          "book": 4,
+          "packing": 1025,
+          "offstar_witnesses": 84,
+          "offstar_marks": 91,
+          "six_edge_shape": 14,
+          "boxes": 5779,
+          "assignments": 11226797,
+          "uncovered": 0,
+          "witnesses": 1043
+        }
+      ]
+    }
+  }
+}

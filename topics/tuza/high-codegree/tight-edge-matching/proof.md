@@ -36,7 +36,7 @@ The degrees of both original centers are fixed in every pair. The 99,407 pairs i
 | $(10,11)$ | 115 |
 | $(11,11)$ | 98,321 |
 
-Consequently each edge in $T$ has endpoint-degree sum at least twenty. Since its endpoints are disjoint from those of every other edge of $T$, the sum over $T$ is at most the total degree $2|E(G)|$. This proves the numerical conclusion.
+The [endpoint-degree refinement](endpoint-degrees/README.md) eliminates the first two rows and gives a stronger counting bound. The catalogue alone gives endpoint-degree sum at least twenty. Since its endpoints are disjoint from those of every other edge of $T$, the sum over $T$ is at most the total degree $2|E(G)|$. This proves the numerical conclusion.
 
 ## Common neighborhoods of triples
 

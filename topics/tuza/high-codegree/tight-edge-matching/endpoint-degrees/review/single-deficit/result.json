@@ -1,0 +1,20 @@
+[
+  {
+    "shape": "cycle",
+    "counts": {
+      "labelled_incidence_matrices": 50625,
+      "sorted_incidence_matrices": 132,
+      "degree_compatible_extensions": 687
+    },
+    "witness": null
+  },
+  {
+    "shape": "paw",
+    "counts": {
+      "labelled_incidence_matrices": 27000,
+      "sorted_incidence_matrices": 78,
+      "degree_compatible_extensions": 483
+    },
+    "witness": null
+  }
+]

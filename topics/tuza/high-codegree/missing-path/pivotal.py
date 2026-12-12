@@ -38,9 +38,12 @@ def structural_reason(graph):
 
 
 class Pivot:
+    graph_from_sites = staticmethod(fixed_graph)
+    structural_obstruction = staticmethod(structural_reason)
+
     def __init__(self, sites, vertex, extra_count):
         self.vertex = vertex
-        self.fixed = fixed_graph(sites)
+        self.fixed = self.graph_from_sites(sites)
         old = sorted(b if a == vertex else a for a, b in self.fixed if vertex in (a, b))
         if len(old) != 8 or vertex not in range(2, 7) or extra_count not in range(4):
             raise ValueError('invalid pivot or number of extra neighbors')
@@ -66,7 +69,7 @@ class Pivot:
     def conditions(self, record):
         if record[0] == 'excluded':
             subgraph = set(map(tuple, record[1]))
-            if not subgraph <= self.upper or not structural_reason(subgraph):
+            if not subgraph <= self.upper or not self.structural_obstruction(subgraph):
                 raise ValueError('invalid structural witness')
             return subgraph - self.fixed, set()
         kind, packing, selection, claims = record
@@ -119,14 +122,14 @@ class Pivot:
         return {(sum(1 << p[j] for j in a), sum(1 << p[j] for j in b)) for p in self.images}
 
 
-def check_pair(index, sites, stream):
+def check_pair(index, sites, stream, pivot_type=Pivot):
     vertex = json.loads(next(stream))['pivot']
     total = conditions = witnesses = 0
     for k in range(4):
         count = int(next(stream))
         if count <= 0:
             raise ValueError('empty chamber')
-        pivot = Pivot(sites, vertex, k)
+        pivot = pivot_type(sites, vertex, k)
         boxes = set()
         for _ in range(count):
             boxes.update(pivot.boxes(json.loads(next(stream))))
