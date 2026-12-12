@@ -128,6 +128,7 @@ private theorem normalizedPair_eq (P : ℝ → ℝ) (t : ℝ) :
     normalizedPair P t = evaluationPair P t / (P 1)^2 := by
   rw [normalizedPair, evaluationPair, div_mul_div_comm, pow_two]
 
+set_option maxRecDepth 10000 in
 private theorem remove_denominators {A B a : ℝ} (ha : 0 < a)
     (h : A / a^174696 ≤ B / a^113076) :
     A ≤ a^61620 * B := by
@@ -139,6 +140,7 @@ private theorem remove_denominators {A B a : ℝ} (ha : 0 < a)
   rw [hre] at hab
   exact (div_le_div_iff_of_pos_right (pow_pos ha 113076)).mp hab
 
+set_option maxRecDepth 10000 in
 /-- The root bound with all denominators cleared, for direct use with upper and
 lower bounds on the positive evaluations of the polynomial. -/
 theorem polynomial_obstruction (h : ScalarMajorant) {p : ℝ[X]}
