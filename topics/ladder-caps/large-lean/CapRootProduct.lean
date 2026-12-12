@@ -128,17 +128,20 @@ private theorem normalizedPair_eq (P : ℝ → ℝ) (t : ℝ) :
     normalizedPair P t = evaluationPair P t / (P 1)^2 := by
   rw [normalizedPair, evaluationPair, div_mul_div_comm, pow_two]
 
-set_option maxRecDepth 10000 in
-private theorem remove_denominators {A B a : ℝ} (ha : 0 < a)
-    (h : A / a^174696 ≤ B / a^113076) :
-    A ≤ a^61620 * B := by
-  have heq : a^174696 = a^113076 * a^61620 := by rw [← pow_add]
-  rw [heq, ← div_div] at h
-  have hab := (div_le_iff₀ (pow_pos ha 61620)).mp h
-  have hre : B / a^113076 * a^61620 = (a^61620 * B) / a^113076 := by
+private theorem remove_denominators_add {A B a : ℝ} {m k : ℕ} (ha : 0 < a)
+    (h : A / a^(m+k) ≤ B / a^m) :
+    A ≤ a^k * B := by
+  rw [pow_add, ← div_div] at h
+  have hab := (div_le_iff₀ (pow_pos ha k)).mp h
+  have hre : B / a^m * a^k = (a^k * B) / a^m := by
     rw [mul_comm (B / _) _, mul_div_assoc]
   rw [hre] at hab
-  exact (div_le_div_iff_of_pos_right (pow_pos ha 113076)).mp hab
+  exact (div_le_div_iff_of_pos_right (pow_pos ha m)).mp hab
+
+private theorem remove_denominators {A B a : ℝ} (ha : 0 < a)
+    (h : A / a^174696 ≤ B / a^113076) :
+    A ≤ a^61620 * B :=
+  remove_denominators_add (m := 113076) (k := 61620) ha h
 
 set_option maxRecDepth 10000 in
 /-- The root bound with all denominators cleared, for direct use with upper and
