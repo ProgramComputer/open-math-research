@@ -90,6 +90,14 @@ def verify(extra_count):
         except ValueError as error:
             raise ValueError(f'{path.name}, line {n}: {error}') from error
 
+    total = covered_domain(fixed, optional, neighbors, boxes)
+    print(f'{extra_count} additional neighbors: {total:,} labelled assignments, '
+          f'{len(boxes):,} distinct certificates, all covered')
+    return total
+
+
+def covered_domain(fixed, optional, neighbors, boxes):
+    positions = {e: i for i, e in enumerate(optional)}
     # For each assignment of the high bits, a Python integer has one bit per
     # assignment of the low bits. The two dimensions index every labelled graph.
     nlow = min(12, len(optional))
@@ -131,8 +139,6 @@ def verify(extra_count):
             low = (missing & -missing).bit_length() - 1
             raise ValueError(f'uncovered graph with mask {(high << nlow) | low}')
         total += allowed.bit_count()
-    print(f'{extra_count} additional neighbors: {total:,} labelled assignments, '
-          f'{len(boxes):,} distinct certificates, all covered')
     return total
 
 

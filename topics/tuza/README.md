@@ -2,7 +2,7 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. **Formal verification is ⬜ None** for all results here.
 
-A 29-vertex graph defeats the rule that marks only edges at the two fixed centers or edges in five triangles, even when every triangle is known. A different pair of vertices gives an explicit reduction. [Method obstruction](high-codegree/fixed-center-obstruction/README.md) A proposed reduction at a third center covers every completion of those same two neighborhoods. [Three-center proof and exact certificates](high-codegree/changing-centers/README.md)
+If the five common neighbors of a five-triangle edge span six edges in an edge-minimal counterexample at degree eleven and book number five, their graph is a house or $K_{2,3}$. A third center excludes the missing-fork shape that obstructed two fixed centers. [Missing-fork proof and certificates](high-codegree/missing-fork/README.md) · [Fixed-center obstruction](high-codegree/fixed-center-obstruction/README.md) · [Direct reduction for every completion of the original pair](high-codegree/changing-centers/README.md)
 
 For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)
 

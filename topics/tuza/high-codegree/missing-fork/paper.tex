@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A missing-fork exclusion for Tuza's triangle packing--covering problem}
+\author{ProgramComputer}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a counterexample, minimal under edge deletion, to the triangle
+packing--covering inequality in graphs of maximum degree eleven and book
+number at most five. We exclude an induced seven-vertex clique with the
+four edges of a fork deleted. Consequently, if five common neighbors of an
+edge span six edges, their graph is a house or $K_{2,3}$. The computer-assisted
+argument uses a third exposed vertex at configurations that remain after
+two-center packing and transversal tests. Positive certificates specify each
+packing and the edges selected to cover triangles on its marks.
+\end{abstract}
+
+Write $\nu(G)$ for the largest number of edge-disjoint triangles in $G$
+and $\tau(G)$ for the least size of an edge set meeting every triangle.
+Tuza asks whether $\tau(G)\leq 2\nu(G)$ for every finite simple
+graph~\cite{tuza}. The book number is the maximum number of triangles
+through an edge. Throughout, minimality is with respect to edge deletion
+among counterexamples satisfying the two indicated upper bounds.
+
+\begin{theorem}
+A minimal counterexample of maximum degree at most eleven and book number
+at most five has no induced copy of $K_7$ with edges $23,24,25,56$
+removed from the vertex set $\{0,\ldots,6\}$.
+\end{theorem}
+
+\begin{proof}
+Use a triangle packing $S$, selected edges $X$ and a nonempty set $M$ of
+marked edges. Require that all packed edges are selected or marked, all
+triangles through marks meet $X$, and $|X|\leq 2|S|$. Put
+$G'=G-(M\cup X)$. A packing in $G'$ extends by $S$ and a transversal
+extends by $X$. Minimality therefore excludes such a certificate. It also
+implies that every edge lies in at least two triangles: an edge in zero
+triangles may be marked alone, and for an edge in one triangle we pack
+that triangle and select the other two edges.
+
+Suppose the indicated block occurs. Write $W_i$ for the set of neighbors of
+$i$ outside the block, $i=0,1$. Both sets have size at most five. They
+are disjoint since the edge $01$ already has five common neighbors.
+To describe one exterior site, specify the graph on $W_i$ and its five
+sets of contacts with tips $2,\ldots,6$. These have sizes at most
+$3,1,1,2,1$ by the book bound. A private vertex's degree in its site
+graph plus its number of tip contacts is the number of triangles through
+its spoke to the center, hence lies between two and five. Allow unused
+isolated positions when padding to five.
+
+First enumerate the contact multisets, then the private graphs up to
+their stabilizers, with the tips $3,4$ interchangeable. This gives
+231,601 sites. At one center pack triangles in its link and select their
+edges. For the remaining link choose a set $Q$ outside which the edges
+form a matching. Retain those edges in a matching $T$ and extend on the
+remaining vertices. Cone $T$ to the center and select its bases and the
+spokes to $Q$, marking all spokes. With $a$ link triangles the budget is
+sufficient if $|T|\geq |Q|+a$. This removes 149,359 sites.
+
+For each of 40,372 checked core templates specify a packing and a
+transversal of the core. Select every spent tip--tip edge and mark all
+core edges at either center. At a site the template distinguishes the
+free and unselected tips, according to their spokes. Optionally pack
+a tip with two adjacent parents, select its three edges and erase the
+spent contacts and private edge from the residual choices. Match free
+tips to distinct remaining parents and cone the matched edges to the center.
+Select the matched tip--parent edges. For every unselected core spoke,
+the remaining unmatched contacts require the corresponding private
+spokes to be selected.
+
+In the full-star extension mark all private spokes. Pack and select private
+triangles, cone a disjoint private matching away from the spent parent spokes
+to the center, and select its bases. Select private spokes meeting all
+outstanding requests and all remaining private edges. The partial-star
+extension leaves the private spokes unmarked. Select the spokes to matched
+and required parents, cone a matching on required parents outside the matched
+ones, and select its bases. In both constructions the verifier checks the
+actual edges spent, marked and selected. Every triangle through a marked
+spoke is present in the induced neighborhood of its center. The only
+interactions between the site packings and the core are the designated
+free spokes. Hence their deficits, selected edges beyond the common
+baseline less twice the number of extra packed triangles, add.
+
+The exact verifier in the accompanying package expands all
+$82{,}242\cdot 32^2=84{,}215{,}808$ local recipes. Testing each ordered
+pair of retained sites in each relative tip order leaves 1,057 of
+$13{,}527{,}493{,}128$ configurations without a compatible template.
+They form 269 orbits. In 178 orbits the book bound already fails.
+In 47 more a five-element common neighborhood of an edge spans at least
+seven edges. In a further 21 a four-element common neighborhood of a
+triangle spans at least two edges. These last two possibilities are excluded
+by prior packing and covering reductions~\cite{prior}.
+
+Each of the remaining 23 configurations has nine forced neighbors at tip
+$2$. Label its at most two additional neighbors. All edges of its link are
+now fixed except the private cross edges, the contacts of the new vertices
+with old neighbors other than the centers, and the possible edge between
+the new vertices. The certificate checker considers every binary assignment
+to these optional edges consistent with link degrees from two to five.
+A record either exhibits a previous structural exclusion or gives a packing
+and selected edges within budget. The unselected spent edges serve as marks.
+Every mark is incident to one of the three exposed centers. Every actual
+triangle through a mark is therefore represented. Required edges of a
+record must be present. Every possible unhit triangle on a mark has a
+unique optional edge that is required absent. The union of 69,968
+conditions covers all 42,525,080 degree-constrained assignments across
+the 23 pairs and the three possible numbers of new neighbors. Thus the alleged
+minimal counterexample has a reduction.
+\end{proof}
+
+\begin{corollary}
+If the five common neighbors of an edge span six edges in such a minimal
+counterexample, they induce $K_{2,3}$ or the complement of $P_5$.
+\end{corollary}
+\begin{proof}
+A connected four-edge complement on five vertices is a path, a fork or
+a star. The star yields a four-clique in the common neighborhood, hence
+a forbidden six-clique, and the theorem excludes the fork.
+A disconnected four-edge complement is a four-cycle with an isolate, a
+paw with an isolate, or a triangle with a disjoint edge.
+The first two cases were previously excluded~\cite{prior}.
+The two remaining complements give the claimed graphs.
+\end{proof}
+
+\paragraph{Verification.} The data, complete proof and replay commands
+are maintained in the
+\href{https://github.com/ProgramComputer/open-math-research/pull/509}{research package}.
+The checks use exact integer and set operations. The result has no claimed
+Lean or Rocq coverage.
+
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} 6 (1990), 373--380.
+\href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+\bibitem{prior} ProgramComputer, Local reductions beyond book number four,
+\href{https://github.com/ProgramComputer/open-math-research/tree/30789b91ec11bb25974caae7b51d750c0e7ec347/topics/tuza/high-codegree}{research archive}.
+\end{thebibliography}
+\end{document}

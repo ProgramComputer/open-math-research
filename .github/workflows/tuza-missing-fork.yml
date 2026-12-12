@@ -1,0 +1,25 @@
+name: Tuza missing-fork reduction
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/missing-fork/**'
+      - 'topics/tuza/high-codegree/changing-centers/**'
+      - 'topics/tuza/high-codegree/adaptive-missing-paw/review/geometry.py'
+      - 'topics/tuza/high-codegree/adaptive-missing-paw/review/local.cpp'
+      - 'topics/tuza/book-four-eleven/incidence/link.hpp'
+      - '.github/workflows/tuza-missing-fork.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Replay the fixed-neighborhood certificates
+        run: python3 -B topics/tuza/high-codegree/changing-centers/verify.py
+      - name: Regenerate the site catalogue and replay the entire missing-fork proof
+        run: python3 -B topics/tuza/high-codegree/missing-fork/review/audit.py --rebuild

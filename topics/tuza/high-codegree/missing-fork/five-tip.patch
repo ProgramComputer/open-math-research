@@ -1,0 +1,58 @@
+--- local.cpp
++++ local.cpp
+@@ -77,5 +77,5 @@
+ // Completely expand a selected recipe in a small graph: root, all tips,
+ // and five exterior slots. No numerical dynamic-programming claim is trusted.
+-void validate(int graph,const vector<int>&parents,Term term,Recipe w,const array<int,4>& pairs){
++void validate(int graph,const vector<int>&parents,Term term,Recipe w,const array<int,5>& pairs){
+   int n=parents.size(),order=1+n+5,bit[11][11]{},at=0;
+   uint64_t all=0,marked=0,selected=0,spent=0;
+@@ -203,10 +203,10 @@
+   for(auto&row:memo)row.fill(-1);
+   map<int,Oracle> oracles;
+-  struct Option{array<int,4> pairs{};int charge,rest;vector<int>parents;};
++  struct Option{array<int,5> pairs{};int charge,rest;vector<int>parents;};
+   string line;long sites=0,skipped=0,improved=0,special_winners=0;
+   while(getline(cin,line)){
+     istringstream input(line);int graph,removed;
+     if(!(input>>graph))continue;
+-    vector<int>parents(4);for(int&p:parents)need(bool(input>>p)&&0<=p&&p<32&&pc(p)<=3,"parent set");
++    vector<int>parents(5);for(int&p:parents)need(bool(input>>p)&&0<=p&&p<32&&pc(p)<=3,"parent set");
+     need(0<=graph&&graph<1024,"private graph range");
+     if(generate)removed=0;else need(bool(input>>removed),"missing removal flag");
+@@ -218,11 +218,11 @@
+       need(degree==0||(2<=degree&&degree<=5),"exterior spoke codegree");
+     }
+-    array<int,256> expected{},answers{};
++    array<int,1024> expected{},answers{};
+     if(!generate)for(int&v:expected)need(bool(input>>v),"missing producer bound");
+     vector<Option> options;
+-    // Each paw tip has at most three parents, hence at most one
++    // Each fork tip has at most three parents, hence at most one
+     // disjoint private base can be spent there. Keep every other contact.
+     vector<Option> frontier{{{},0,graph,parents}};
+-    for(int b=0;b<4;++b){
++    for(int b=0;b<5;++b){
+       auto next=frontier;
+       if(allow_special)for(const auto &o:frontier)for(int j=0;j<10;++j){
+@@ -240,6 +240,6 @@
+     options.swap(frontier);
+     for(const auto&o:options)oracles.try_emplace(o.rest,o.rest);
+-    for(int f=0;f<16;++f)for(int r=0;r<16;++r){
+-      Recipe best;array<int,4> pairs{};
++    for(int f=0;f<32;++f)for(int r=0;r<32;++r){
++      Recipe best;array<int,5> pairs{};
+       for(auto&option:options){
+         auto w=price(oracles.at(option.rest),option.parents,{f,r,1});
+@@ -249,8 +249,8 @@
+       validate(graph,parents,{f,r,1},best,pairs);
+       if(any_of(pairs.begin(),pairs.end(),[](int p){return p!=0;}))++special_winners;
+-      answers[16*f+r]=best.cost;
++      answers[32*f+r]=best.cost;
+       if(!generate){
+-        need(best.cost<=expected[16*f+r],"producer price below independent positive recipe");
+-        if(best.cost<expected[16*f+r])++improved;
++        need(best.cost<=expected[32*f+r],"producer price below independent positive recipe");
++        if(best.cost<expected[32*f+r])++improved;
+       }
+     }

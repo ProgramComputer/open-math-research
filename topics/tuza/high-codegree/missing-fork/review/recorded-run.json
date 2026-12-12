@@ -1,0 +1,836 @@
+{
+  "core_templates": 40372,
+  "checked_pairs": [
+    {
+      "index": 0,
+      "additional_neighbors": [
+        {
+          "packing": 26,
+          "saturated_offstar_marks": 0,
+          "boxes": 26,
+          "assignments": 400,
+          "saturated_star_edges": 14
+        },
+        {
+          "packing": 115,
+          "saturated_offstar_marks": 0,
+          "boxes": 115,
+          "assignments": 23792,
+          "saturated_star_edges": 14
+        },
+        {
+          "packing": 2383,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 2385,
+          "assignments": 1922465,
+          "saturated_star_edges": 14
+        }
+      ],
+      "packing": 2524,
+      "saturated_offstar_marks": 0,
+      "boxes": 2526,
+      "assignments": 1946657,
+      "saturated_star_edges": 42,
+      "impossible": 2
+    },
+    {
+      "index": 1,
+      "additional_neighbors": [
+        {
+          "packing": 42,
+          "saturated_offstar_marks": 0,
+          "boxes": 42,
+          "assignments": 400,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 217,
+          "saturated_offstar_marks": 0,
+          "boxes": 217,
+          "assignments": 23792,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 2476,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 2477,
+          "assignments": 1922465,
+          "saturated_star_edges": 13
+        }
+      ],
+      "packing": 2735,
+      "saturated_offstar_marks": 0,
+      "boxes": 2736,
+      "assignments": 1946657,
+      "saturated_star_edges": 39,
+      "impossible": 1
+    },
+    {
+      "index": 2,
+      "additional_neighbors": [
+        {
+          "packing": 1,
+          "saturated_offstar_marks": 0,
+          "boxes": 1,
+          "assignments": 356,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 1,
+          "saturated_offstar_marks": 0,
+          "boxes": 1,
+          "assignments": 18451,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 1,
+          "saturated_offstar_marks": 0,
+          "boxes": 1,
+          "assignments": 1321917,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 3,
+      "saturated_offstar_marks": 0,
+      "boxes": 3,
+      "assignments": 1340724,
+      "saturated_star_edges": 45
+    },
+    {
+      "index": 3,
+      "additional_neighbors": [
+        {
+          "packing": 39,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 40,
+          "assignments": 400,
+          "saturated_star_edges": 14
+        },
+        {
+          "packing": 254,
+          "saturated_offstar_marks": 0,
+          "impossible": 5,
+          "boxes": 259,
+          "assignments": 23792,
+          "saturated_star_edges": 14
+        },
+        {
+          "packing": 2584,
+          "saturated_offstar_marks": 0,
+          "impossible": 9,
+          "boxes": 2593,
+          "assignments": 1922465,
+          "saturated_star_edges": 14
+        }
+      ],
+      "packing": 2877,
+      "saturated_offstar_marks": 0,
+      "impossible": 15,
+      "boxes": 2892,
+      "assignments": 1946657,
+      "saturated_star_edges": 42
+    },
+    {
+      "index": 4,
+      "additional_neighbors": [
+        {
+          "packing": 26,
+          "saturated_offstar_marks": 0,
+          "boxes": 26,
+          "assignments": 400,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 191,
+          "saturated_offstar_marks": 0,
+          "boxes": 191,
+          "assignments": 23792,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 2131,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 2133,
+          "assignments": 1922465,
+          "saturated_star_edges": 13
+        }
+      ],
+      "packing": 2348,
+      "saturated_offstar_marks": 0,
+      "boxes": 2350,
+      "assignments": 1946657,
+      "saturated_star_edges": 39,
+      "impossible": 2
+    },
+    {
+      "index": 5,
+      "additional_neighbors": [
+        {
+          "packing": 35,
+          "saturated_offstar_marks": 0,
+          "boxes": 35,
+          "assignments": 400,
+          "saturated_star_edges": 14
+        },
+        {
+          "packing": 263,
+          "saturated_offstar_marks": 0,
+          "boxes": 263,
+          "assignments": 23792,
+          "saturated_star_edges": 14
+        },
+        {
+          "packing": 2677,
+          "saturated_offstar_marks": 0,
+          "boxes": 2677,
+          "assignments": 1922465,
+          "saturated_star_edges": 14
+        }
+      ],
+      "packing": 2975,
+      "saturated_offstar_marks": 0,
+      "boxes": 2975,
+      "assignments": 1946657,
+      "saturated_star_edges": 42
+    },
+    {
+      "index": 6,
+      "additional_neighbors": [
+        {
+          "packing": 41,
+          "saturated_offstar_marks": 0,
+          "boxes": 41,
+          "assignments": 400,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 245,
+          "saturated_offstar_marks": 0,
+          "boxes": 245,
+          "assignments": 23792,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 2836,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 2837,
+          "assignments": 1922465,
+          "saturated_star_edges": 13
+        }
+      ],
+      "packing": 3122,
+      "saturated_offstar_marks": 0,
+      "boxes": 3123,
+      "assignments": 1946657,
+      "saturated_star_edges": 39,
+      "impossible": 1
+    },
+    {
+      "index": 7,
+      "additional_neighbors": [
+        {
+          "packing": 37,
+          "saturated_offstar_marks": 0,
+          "impossible": 6,
+          "boxes": 43,
+          "assignments": 316,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 246,
+          "saturated_offstar_marks": 0,
+          "impossible": 13,
+          "boxes": 259,
+          "assignments": 14157,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2126,
+          "saturated_offstar_marks": 0,
+          "impossible": 34,
+          "boxes": 2160,
+          "assignments": 896019,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 2409,
+      "saturated_offstar_marks": 0,
+      "impossible": 53,
+      "boxes": 2462,
+      "assignments": 910492,
+      "saturated_star_edges": 45
+    },
+    {
+      "index": 8,
+      "additional_neighbors": [
+        {
+          "packing": 21,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 23,
+          "assignments": 400,
+          "saturated_star_edges": 16
+        },
+        {
+          "packing": 278,
+          "saturated_offstar_marks": 0,
+          "impossible": 6,
+          "boxes": 284,
+          "assignments": 23792,
+          "saturated_star_edges": 16
+        },
+        {
+          "packing": 3040,
+          "saturated_offstar_marks": 0,
+          "impossible": 10,
+          "boxes": 3050,
+          "assignments": 1922465,
+          "saturated_star_edges": 16
+        }
+      ],
+      "packing": 3339,
+      "saturated_offstar_marks": 0,
+      "impossible": 18,
+      "boxes": 3357,
+      "assignments": 1946657,
+      "saturated_star_edges": 48
+    },
+    {
+      "index": 9,
+      "additional_neighbors": [
+        {
+          "packing": 42,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 44,
+          "assignments": 400,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 225,
+          "saturated_offstar_marks": 0,
+          "impossible": 5,
+          "boxes": 230,
+          "assignments": 23792,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2707,
+          "saturated_offstar_marks": 0,
+          "impossible": 10,
+          "boxes": 2717,
+          "assignments": 1922465,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 2974,
+      "saturated_offstar_marks": 0,
+      "impossible": 17,
+      "boxes": 2991,
+      "assignments": 1946657,
+      "saturated_star_edges": 45
+    },
+    {
+      "index": 10,
+      "additional_neighbors": [
+        {
+          "packing": 35,
+          "saturated_offstar_marks": 0,
+          "impossible": 4,
+          "boxes": 39,
+          "assignments": 400,
+          "saturated_star_edges": 13
+        },
+        {
+          "impossible": 11,
+          "saturated_offstar_marks": 0,
+          "packing": 253,
+          "boxes": 264,
+          "assignments": 23792,
+          "saturated_star_edges": 13
+        },
+        {
+          "packing": 3010,
+          "saturated_offstar_marks": 0,
+          "impossible": 20,
+          "boxes": 3030,
+          "assignments": 1922465,
+          "saturated_star_edges": 13
+        }
+      ],
+      "packing": 3298,
+      "saturated_offstar_marks": 0,
+      "impossible": 35,
+      "boxes": 3333,
+      "assignments": 1946657,
+      "saturated_star_edges": 39
+    },
+    {
+      "index": 11,
+      "additional_neighbors": [
+        {
+          "packing": 27,
+          "saturated_offstar_marks": 0,
+          "impossible": 4,
+          "boxes": 31,
+          "assignments": 400,
+          "saturated_star_edges": 16
+        },
+        {
+          "impossible": 7,
+          "saturated_offstar_marks": 0,
+          "packing": 95,
+          "boxes": 102,
+          "assignments": 23792,
+          "saturated_star_edges": 16
+        },
+        {
+          "packing": 2909,
+          "saturated_offstar_marks": 0,
+          "impossible": 20,
+          "boxes": 2929,
+          "assignments": 1922465,
+          "saturated_star_edges": 16
+        }
+      ],
+      "packing": 3031,
+      "saturated_offstar_marks": 0,
+      "impossible": 31,
+      "boxes": 3062,
+      "assignments": 1946657,
+      "saturated_star_edges": 48
+    },
+    {
+      "index": 12,
+      "additional_neighbors": [
+        {
+          "packing": 40,
+          "saturated_offstar_marks": 0,
+          "impossible": 4,
+          "boxes": 44,
+          "assignments": 400,
+          "saturated_star_edges": 15
+        },
+        {
+          "impossible": 11,
+          "saturated_offstar_marks": 0,
+          "packing": 271,
+          "boxes": 282,
+          "assignments": 23792,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2909,
+          "saturated_offstar_marks": 0,
+          "impossible": 20,
+          "boxes": 2929,
+          "assignments": 1922465,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 3220,
+      "saturated_offstar_marks": 0,
+      "impossible": 35,
+      "boxes": 3255,
+      "assignments": 1946657,
+      "saturated_star_edges": 45
+    },
+    {
+      "index": 13,
+      "additional_neighbors": [
+        {
+          "packing": 35,
+          "saturated_offstar_marks": 0,
+          "impossible": 4,
+          "boxes": 39,
+          "assignments": 400,
+          "saturated_star_edges": 15
+        },
+        {
+          "impossible": 11,
+          "saturated_offstar_marks": 0,
+          "packing": 258,
+          "boxes": 269,
+          "assignments": 23792,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2872,
+          "saturated_offstar_marks": 0,
+          "impossible": 19,
+          "boxes": 2891,
+          "assignments": 1922465,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 3165,
+      "saturated_offstar_marks": 0,
+      "impossible": 34,
+      "boxes": 3199,
+      "assignments": 1946657,
+      "saturated_star_edges": 45
+    },
+    {
+      "index": 14,
+      "additional_neighbors": [
+        {
+          "packing": 1,
+          "saturated_offstar_marks": 0,
+          "boxes": 1,
+          "assignments": 356,
+          "saturated_star_edges": 17
+        },
+        {
+          "packing": 1,
+          "saturated_offstar_marks": 0,
+          "boxes": 1,
+          "assignments": 18451,
+          "saturated_star_edges": 17
+        },
+        {
+          "packing": 1,
+          "saturated_offstar_marks": 0,
+          "boxes": 1,
+          "assignments": 1321917,
+          "saturated_star_edges": 17
+        }
+      ],
+      "packing": 3,
+      "saturated_offstar_marks": 0,
+      "boxes": 3,
+      "assignments": 1340724,
+      "saturated_star_edges": 51
+    },
+    {
+      "index": 15,
+      "additional_neighbors": [
+        {
+          "packing": 44,
+          "saturated_offstar_marks": 0,
+          "boxes": 44,
+          "assignments": 400,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 292,
+          "saturated_offstar_marks": 0,
+          "boxes": 292,
+          "assignments": 23792,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2955,
+          "saturated_offstar_marks": 0,
+          "boxes": 2955,
+          "assignments": 1922465,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 3291,
+      "saturated_offstar_marks": 0,
+      "boxes": 3291,
+      "assignments": 1946657,
+      "saturated_star_edges": 45
+    },
+    {
+      "index": 16,
+      "additional_neighbors": [
+        {
+          "packing": 41,
+          "saturated_offstar_marks": 0,
+          "boxes": 41,
+          "assignments": 400,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 245,
+          "saturated_offstar_marks": 0,
+          "boxes": 245,
+          "assignments": 23792,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2855,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 2856,
+          "assignments": 1922465,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 3141,
+      "saturated_offstar_marks": 0,
+      "boxes": 3142,
+      "assignments": 1946657,
+      "saturated_star_edges": 45,
+      "impossible": 1
+    },
+    {
+      "index": 17,
+      "additional_neighbors": [
+        {
+          "packing": 34,
+          "saturated_offstar_marks": 0,
+          "boxes": 34,
+          "assignments": 400,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 274,
+          "saturated_offstar_marks": 0,
+          "boxes": 274,
+          "assignments": 23792,
+          "saturated_star_edges": 15
+        },
+        {
+          "packing": 2964,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 2965,
+          "assignments": 1922465,
+          "saturated_star_edges": 15
+        }
+      ],
+      "packing": 3272,
+      "saturated_offstar_marks": 0,
+      "boxes": 3273,
+      "assignments": 1946657,
+      "saturated_star_edges": 45,
+      "impossible": 1
+    },
+    {
+      "index": 18,
+      "additional_neighbors": [
+        {
+          "packing": 55,
+          "saturated_offstar_marks": 0,
+          "boxes": 55,
+          "assignments": 400,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 390,
+          "saturated_offstar_marks": 0,
+          "boxes": 390,
+          "assignments": 23792,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 4189,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 4190,
+          "assignments": 1922465,
+          "saturated_star_edges": 19
+        }
+      ],
+      "packing": 4634,
+      "saturated_offstar_marks": 0,
+      "boxes": 4635,
+      "assignments": 1946657,
+      "saturated_star_edges": 57,
+      "impossible": 1
+    },
+    {
+      "index": 19,
+      "additional_neighbors": [
+        {
+          "packing": 47,
+          "saturated_offstar_marks": 0,
+          "boxes": 47,
+          "assignments": 400,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 311,
+          "saturated_offstar_marks": 0,
+          "boxes": 311,
+          "assignments": 23792,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 4210,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 4212,
+          "assignments": 1922465,
+          "saturated_star_edges": 19
+        }
+      ],
+      "packing": 4568,
+      "saturated_offstar_marks": 0,
+      "boxes": 4570,
+      "assignments": 1946657,
+      "saturated_star_edges": 57,
+      "impossible": 2
+    },
+    {
+      "index": 20,
+      "additional_neighbors": [
+        {
+          "packing": 46,
+          "saturated_offstar_marks": 0,
+          "boxes": 46,
+          "assignments": 400,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 330,
+          "saturated_offstar_marks": 0,
+          "boxes": 330,
+          "assignments": 23792,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 3865,
+          "saturated_offstar_marks": 0,
+          "impossible": 1,
+          "boxes": 3866,
+          "assignments": 1922465,
+          "saturated_star_edges": 19
+        }
+      ],
+      "packing": 4241,
+      "saturated_offstar_marks": 0,
+      "boxes": 4242,
+      "assignments": 1946657,
+      "saturated_star_edges": 57,
+      "impossible": 1
+    },
+    {
+      "index": 21,
+      "additional_neighbors": [
+        {
+          "packing": 25,
+          "saturated_offstar_marks": 0,
+          "boxes": 25,
+          "assignments": 400,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 290,
+          "saturated_offstar_marks": 0,
+          "boxes": 290,
+          "assignments": 23792,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 3578,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 3580,
+          "assignments": 1922465,
+          "saturated_star_edges": 19
+        }
+      ],
+      "packing": 3893,
+      "saturated_offstar_marks": 0,
+      "boxes": 3895,
+      "assignments": 1946657,
+      "saturated_star_edges": 57,
+      "impossible": 2
+    },
+    {
+      "index": 22,
+      "additional_neighbors": [
+        {
+          "packing": 58,
+          "saturated_offstar_marks": 0,
+          "boxes": 58,
+          "assignments": 400,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 432,
+          "saturated_offstar_marks": 0,
+          "boxes": 432,
+          "assignments": 23792,
+          "saturated_star_edges": 19
+        },
+        {
+          "packing": 4161,
+          "saturated_offstar_marks": 0,
+          "impossible": 2,
+          "boxes": 4163,
+          "assignments": 1922465,
+          "saturated_star_edges": 19
+        }
+      ],
+      "packing": 4651,
+      "saturated_offstar_marks": 0,
+      "boxes": 4653,
+      "assignments": 1946657,
+      "saturated_star_edges": 57,
+      "impossible": 2
+    }
+  ],
+  "by_additional_neighbors": [
+    {
+      "packing": 798,
+      "saturated_offstar_marks": 0,
+      "boxes": 825,
+      "assignments": 9028,
+      "saturated_star_edges": 358,
+      "impossible": 27
+    },
+    {
+      "packing": 5477,
+      "saturated_offstar_marks": 0,
+      "boxes": 5546,
+      "assignments": 526899,
+      "saturated_star_edges": 358,
+      "impossible": 69
+    },
+    {
+      "packing": 63439,
+      "saturated_offstar_marks": 0,
+      "impossible": 158,
+      "boxes": 63597,
+      "assignments": 41989153,
+      "saturated_star_edges": 358
+    }
+  ],
+  "aggregate": {
+    "packing": 69714,
+    "saturated_offstar_marks": 0,
+    "boxes": 69968,
+    "assignments": 42525080,
+    "saturated_star_edges": 1074,
+    "impossible": 254
+  },
+  "fixed_star_orbits": {
+    "rows": 1057,
+    "orbits": 269,
+    "rows_by_reason": {
+      "book": 706,
+      "five": 184,
+      "triangle": 84,
+      "live": 83
+    },
+    "orbits_by_reason": {
+      "book": 178,
+      "five": 47,
+      "triangle": 21,
+      "live": 23
+    }
+  },
+  "domain": {
+    "contact_multisets": 1384,
+    "contact_orbits": 887,
+    "site_types": 231601,
+    "labelled_admissible_sites": 44487959,
+    "tip_automorphisms": 2,
+    "interior_triangle_counts": {
+      "0": 116090,
+      "1": 26377,
+      "2": 6066,
+      "3": 818,
+      "4": 8
+    }
+  }
+}

@@ -1,0 +1,114 @@
+// Determine which ordered site pairs have no compatible checked core template.
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cstdint>
+#include <fstream>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <vector>
+
+constexpr int boundaries = 1024;
+constexpr int radius = 8;
+constexpr int levels = 2 * radius + 1;
+using Row = std::array<std::int8_t, boundaries>;
+
+struct Core {
+    int cost, left, right;
+};
+
+int flip(int mask) {
+    const int b = ((mask >> 1) ^ (mask >> 2)) & 1;
+    return mask ^ (b << 1) ^ (b << 2);
+}
+
+int main(int argc, char **argv) {
+    if (argc != 4) return 1;
+    std::ifstream prices(argv[1], std::ios::binary);
+    std::ifstream cores(argv[2]);
+    std::ofstream exceptions(argv[3]);
+    if (!prices || !cores || !exceptions) return 2;
+    std::vector<Row> rows;
+    Row row;
+    while (prices.read(reinterpret_cast<char *>(row.data()), row.size())) {
+        for (auto v : row)
+            if (v < -radius || v > radius) throw std::runtime_error("price outside range");
+        rows.push_back(row);
+    }
+    if (prices.gcount() || !prices.eof() || rows.empty()) return 3;
+    std::vector<Core> options;
+    for (Core c; cores >> c.cost >> c.left >> c.right;) {
+        if (c.left < 0 || c.left >= boundaries || c.right < 0 || c.right >= boundaries)
+            throw std::runtime_error("invalid boundary");
+        options.push_back(c);
+    }
+    if (!cores.eof() || options.empty()) return 4;
+    std::vector<Row> best(rows.size());
+    for (size_t i = 0; i < rows.size(); ++i) {
+        best[i].fill(100);
+        for (const auto &c : options)
+            best[i][c.right] = std::min<int>(best[i][c.right], c.cost + rows[i][c.left]);
+    }
+    std::array<int, boundaries> reflected{};
+    for (int j = 0; j < boundaries; ++j) reflected[j] = 32 * flip(j / 32) + flip(j % 32);
+
+    std::uint64_t missed = 0;
+    constexpr int chunk = 4096;
+    for (size_t first = 0; first < rows.size(); first += chunk) {
+        const size_t count = std::min<size_t>(chunk, rows.size() - first);
+        const size_t width = 2 * count, words = (width + 63) / 64;
+        // Each bit designates a right site with one of the two allowed tip orders.
+        std::vector<std::uint64_t> affordable(boundaries * levels * words);
+        std::vector<int> cardinality(boundaries * levels);
+        auto offset = [&](int j, int cutoff) { return (j * levels + cutoff + radius) * words; };
+        for (int j = 0; j < boundaries; ++j) {
+            for (size_t bit = 0; bit < width; ++bit) {
+                auto cost = rows[first + bit / 2][bit % 2 ? reflected[j] : j];
+                affordable[offset(j, cost) + bit / 64] |= UINT64_C(1) << (bit % 64);
+            }
+            for (int c = -radius; c <= radius; ++c) {
+                size_t index = offset(j, c);
+                for (size_t w = 0; w < words; ++w) {
+                    if (c > -radius) affordable[index + w] |= affordable[index + w - words];
+                    cardinality[index / words] += std::popcount(affordable[index + w]);
+                }
+            }
+        }
+        std::vector<std::uint64_t> remaining(words);
+        std::vector<std::pair<int, size_t>> order;
+        for (size_t left = 0; left < rows.size(); ++left) {
+            order.clear();
+            bool full = false;
+            for (int j = 0; j < boundaries; ++j) {
+                const int limit = std::min(radius, -int(best[left][j]));
+                if (limit < -radius) continue;
+                const size_t index = offset(j, limit);
+                const int hits = cardinality[index / words];
+                if (size_t(hits) == width) { full = true; break; }
+                if (hits) order.emplace_back(-hits, index);
+            }
+            if (full) continue;
+            std::sort(order.begin(), order.end());
+            std::fill(remaining.begin(), remaining.end(), ~UINT64_C(0));
+            if (width % 64) remaining.back() = (UINT64_C(1) << (width % 64)) - 1;
+            for (auto [negative_hits, index] : order) {
+                std::uint64_t anyone = 0;
+                for (size_t w = 0; w < words; ++w) {
+                    remaining[w] &= ~affordable[index + w];
+                    anyone |= remaining[w];
+                }
+                if (!anyone) break;
+            }
+            for (size_t w = 0; w < words; ++w)
+                for (auto bits = remaining[w]; bits; bits &= bits - 1) {
+                    const size_t bit = 64 * w + std::countr_zero(bits);
+                    exceptions << left << ' ' << first + bit / 2 << ' ' << bit % 2 << '\n';
+                    ++missed;
+                }
+        }
+    }
+    if (!exceptions) return 5;
+    std::cout << "ordered configurations " << 2ULL * rows.size() * rows.size()
+              << ", without a template " << missed << '\n';
+}
