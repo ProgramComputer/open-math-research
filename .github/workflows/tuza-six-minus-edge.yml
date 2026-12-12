@@ -1,0 +1,36 @@
+name: Tuza five-clique intersections
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/six-minus-edge/**'
+      - '.github/workflows/tuza-six-minus-edge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - check: Empty spike graph
+            args: unspiked/run.py
+          - check: Mixed spike graphs
+            args: mixed/check.py
+          - check: Independent mixed replay
+            args: review-mixed/run.py review-mixed/literals
+          - check: Complete spike graph
+            args: six-spikes/check.py
+          - check: Independent complete replay
+            args: review-six-spikes/run.py six-spikes
+    name: ${{ matrix.check }}
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/six-minus-edge
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B ${{ matrix.args }}

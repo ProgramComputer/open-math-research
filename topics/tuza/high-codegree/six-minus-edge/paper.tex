@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Five-clique intersections in minimal counterexamples to Tuza's inequality}
+\author{ProgramComputer with Codex}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite simple graph, Tuza conjectured that the minimum size of a triangle transversal is at most twice the maximum size of an edge-disjoint triangle packing. In an edge-minimal counterexample of maximum degree at most eleven with at most five triangles per edge, we prove that distinct five-cliques share at most one vertex. The new configuration excluded is a six-clique missing one edge. Its possible exterior incidences on the four common vertices give eleven finite certificate problems. The certificates apply to every ambient completion.
+\end{abstract}
+
+Write $\nu(G)$ for the largest size of a family of edge-disjoint triangles of $G$, and $\tau(G)$ for the smallest number of edges meeting all of its triangles. We call a finite simple graph $G$ critical if $\tau(G)>2\nu(G)$ and every proper subgraph obtained by deleting one or more edges satisfies the reverse inequality. All minimality arguments below only delete edges.
+
+\begin{theorem}\label{main}
+If $G$ is critical, $\Delta(G)\le 11$ and each edge lies in at most five triangles, then each edge lies in at most one five-clique.
+\end{theorem}
+
+We use three previous results for this class: there is no six-clique, at most five four-cliques contain any edge, and at most three four-cliques contain any triangle~\cite{repo}. Consider two five-cliques sharing an edge. If they meet in exactly two vertices, that edge lies in at least six triangles. If they meet in exactly three, the common triangle has at least four distinct common neighbors. If they meet in exactly four, their union induces either a six-clique or a six-clique minus one edge. It remains to exclude the latter.
+
+\begin{lemma}\label{reduction}
+Suppose a graph has a nonempty packing $P$ and a set $X$ of at most $2|P|$ edges meeting every triangle that shares an edge with $P$. Then the graph is not critical.
+\end{lemma}
+
+\begin{proof}
+Deleting the edges of $P$ gives a proper subgraph $H$. Its maximum packing extends by $P$, and its minimum transversal extends by $X$. If $H$ satisfies Tuza's inequality, then
+$\tau(G)\le \tau(H)+|X|\le 2\nu(H)+2|P|\le 2\nu(G)$.
+\end{proof}
+
+\paragraph{Allowed neighborhoods.}
+Label the four common vertices of the two five-cliques $0,1,2,3$ and call the other two vertices the tips. The tips are nonadjacent. For any pair $i,j$ of common vertices the four other vertices induce a diamond and yield five four-cliques on $ij$. Any further common neighbor of $i,j$ is isolated from those four inside their common neighborhood. The triangle multiplicity bound permits just one such further vertex, called a spike. It belongs to this pair alone. The pairs supporting spikes form a graph $S$ on four vertices. All other exterior neighbors of any one center meet no other center.
+
+Each center has five neighbors in the original core. List the incident spikes first in six additional slots, distribute the private neighbors in the remaining slots, and mark the adjacencies of each private neighbor to the two tips. There are at most two private contacts at each center--tip pair. All pairs of exterior slots within each wing are considered. Unused slots are isolated. Every real spoke has between two and five common neighbors: a triangle-free edge can be deleted, and a unique triangle gives Lemma~\ref{reduction} by buying its other two edges. In the link $L$ of a center, the edges in $N_L(x)$ count four-cliques through its spoke to $x$. For $xy\in E(L)$ and $D=N_L(x)\cap N_L(y)$, the preceding bounds give $|D|\le3$ and $|D|+|E(L[D])|\le5$. These tests discard only impossible links.
+
+\paragraph{Composition.}
+Include the six original vertices and one triangle on each spike and its center pair in the core. A core choice packs edge-disjoint triangles and purchases edges that hit every core triangle meeting this packing. At each center let $O$ consist of its packed spokes to the tips or spikes, $B$ of these spokes together with all boundary spokes on unhit core triangles, and $F$ of its purchased boundary spokes. Its wing is the center with its tips, incident spikes, and private slots. Choose a wing packing avoiding the spokes of $B$. Buy every packed edge away from the center and hit all wing triangles meeting the wing packing or using a spoke in $O$. Purchases already made in $F$ incur no additional charge.
+
+Different wings share only the tips and possibly a spike. There are no edges among their shared vertices. Wing packings are consequently disjoint from one another and avoid the occupied core edges. An unpaid packed edge has a center endpoint. Every triangle on it is accounted for in the core or in the complete wing at that center. A missed core triangle cannot meet a wing packing by the definition of $B$. Hence the union of the local choices covers every triangle on a packed edge in every ambient completion.
+
+\paragraph{The finite check.}
+The price of a local choice is its number of new purchases less twice its number of packed triangles. For a fixed wing and boundary condition, the least price can be found by enumerating packings and solving the resulting finite cover problems. A second calculation uses a rim matching coned to the center and rim-only triangles, followed by a vertex cover on the unpaid spoke obligations. A coordinatewise upper bound on the attainable prices is valid for every wing it dominates. The certificate partitions the Cartesian product of possible wings until a particular core choice gives nonpositive total price on each part. Permutations used in a partition preserve $S$. Each terminal gives a nonempty reduction, including cases with nonempty core purchases where the budget forces a positive packing size.
+
+Number the bits on pairs $01,02,03,12,13,23$ from the least significant bit. Relabeling the four vertices yields the following complete list.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Masks for $S$ & Certificate \\
+\midrule
+0 & Two templates and two completion trees \\
+1,3,7,11,12,13,15,30,31 & 838 product nodes in nine certificates \\
+63 & 1,327 product nodes \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the empty graph the local calculations leave two exceptional assemblies with both tip neighborhoods saturated. Each explicit tree branches on adjacencies not fixed by the neighborhoods. At its 15, respectively 37, terminal cases the packing and purchases are checked against every possible third vertex of a triangle on each unpaid packed edge, including unnamed vertices. The nine intermediate certificates have 521 price splits, 167 binary partitions and 150 direct leaves. For the complete graph there are 605 price splits, 402 binary partitions and 320 direct leaves. All children required by the split are checked and have strictly smaller product cardinality. The attached data and independent replay programs supply the finite part of the proof~\cite{cert}. Lemma~\ref{reduction} excludes the induced six-clique missing one edge, completing Theorem~\ref{main}.
+
+In particular any exterior vertex meets at most three vertices of a fixed five-clique. The possibility of an individual five-clique and the degree-eleven book-five case of Tuza's inequality remain open in this investigation.
+
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs, \emph{Graphs Combin.} \textbf{6} (1990), 373--380. \url{https://doi.org/10.1007/BF01787705}.
+\bibitem{puleo} G. J. Puleo, Tuza's conjecture for graphs with maximum average degree less than 7, \emph{European J. Combin.} \textbf{49} (2015), 134--152. \url{https://doi.org/10.1016/j.ejc.2015.03.006}.
+\bibitem{repo} ProgramComputer, prior six-clique and four-clique incidence exclusions, research pull requests \href{https://github.com/ProgramComputer/open-math-research/pull/521}{521} and \href{https://github.com/ProgramComputer/open-math-research/pull/524}{524} and references therein.
+\bibitem{cert} ProgramComputer, five-clique intersection certificates and independent checks, \href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/tuza/high-codegree/six-minus-edge}{accompanying repository}.
+\end{thebibliography}
+\end{document}

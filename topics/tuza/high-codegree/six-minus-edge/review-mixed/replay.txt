@@ -1,0 +1,26 @@
+Full-star survivors with a<=b: 33059
+oriented words 327680 admissible 134372 full-star 101313 additional selective 0 remaining 33059 / 2056 orbits
+5 symmetric columns, 5 distinct oriented boundary conditions
+2056 rooted orbits, 206 groups
+Full-star survivors with a<=b: 28816
+oriented words 327680 admissible 148817 full-star 120001 additional selective 8828 remaining 19988 / 4441 orbits
+4 symmetric columns, 4 distinct oriented boundary conditions
+4441 rooted orbits, 413 groups
+Full-star survivors with a<=b: 39377
+oriented words 327680 admissible 165668 full-star 126291 additional selective 0 remaining 39377 / 8458 orbits
+58 symmetric columns, 105 distinct oriented boundary conditions
+8458 rooted orbits, 891 groups
+Full-star survivors with a<=b: 54596
+oriented words 294912 admissible 160897 full-star 106301 additional selective 0 remaining 54596 / 7317 orbits
+29 symmetric columns, 129 distinct oriented boundary conditions
+7317 rooted orbits, 991 groups
+Used columns [(1, 4), (0, 5), (2, 58), (3, 29)]
+1 automorphisms 4 nodes 1 raw literal choices 1 counts {'L': 1}
+3 automorphisms 2 nodes 2 raw literal choices 2 counts {'S': 1, 'budget boxes': 5, 'child boxes': 1, 'L': 1}
+7 automorphisms 6 nodes 1 raw literal choices 1 counts {'L': 1}
+11 automorphisms 6 nodes 30 raw literal choices 14 counts {'S': 25, 'child boxes': 25, 'H': 2, 'budget boxes': 47, 'L': 3}
+12 automorphisms 8 nodes 1 raw literal choices 1 counts {'L': 1}
+13 automorphisms 2 nodes 3 raw literal choices 2 counts {'S': 2, 'budget boxes': 10, 'child boxes': 2, 'L': 1}
+15 automorphisms 2 nodes 6 raw literal choices 5 counts {'S': 5, 'child boxes': 5, 'budget boxes': 17, 'L': 1}
+30 automorphisms 8 nodes 439 raw literal choices 30 counts {'H': 84, 'S': 290, 'budget boxes': 456, 'child boxes': 290, 'L': 65}
+31 automorphisms 4 nodes 355 raw literal choices 41 counts {'S': 198, 'child boxes': 198, 'H': 81, 'budget boxes': 264, 'L': 76}

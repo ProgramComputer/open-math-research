@@ -1,0 +1,9 @@
+Full-star survivors with a<=b: 33059
+oriented words 458752 admissible 190005 full-star 143703 additional selective 27960 remaining 18342 / 1874 orbits
+required boundary keys [0, 4, 7, 8, 11, 12, 15] maximal vectors [(0, 1, 0, 1, 0, 1, 0, -1, -1), (0, 1, 0, 0, 0, 1, 0, -1, 0), (0, 0, 0, 1, 0, 1, 0, 0, -1), (0, 1, 0, 1, 0, 2, 0, -2, -2), (0, 0, 0, 0, 0, 0, 0, 0, 0)]
+saturated envelope [(-1, -1), (-2, -2), (-2, -2), (-2, -2)] eligible price profiles [5, 1, 1, 1]
+root price profiles 35 maximal 5 two-template orientations 54
+maximal-product and refinement counts {'ordinary envelope': 68, 'saturated envelope': 1, 'ordinary refined': 4, 'residual profiles': 1, 'capacity': 1}
+remaining canonical tuples [((1, 1, 0, 7166), (2, 2, 0, 15390), (2, 2, 0, 15390), (2, 2, 0, 15390)), ((1, 1, 0, 23550), (2, 2, 0, 15390), (2, 2, 0, 15390), (2, 2, 0, 15390))]
+7166 {'branches': 8, 'literals': 15, 'packed triangles': 246, 'maximum depth': 5}
+23550 {'branches': 20, 'literals': 37, 'packed triangles': 561, 'maximum depth': 10}

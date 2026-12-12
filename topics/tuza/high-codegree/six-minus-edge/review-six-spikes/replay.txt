@@ -1,0 +1,6 @@
+Full-star survivors with a<=b: 54596
+oriented words 294912 admissible 160897 full-star 106301 additional selective 0 remaining 54596 / 7317 orbits
+45 symmetric columns, 140 distinct oriented boundary conditions
+7317 rooted orbits, 991 groups
+45 columns, 181 explicit core literals, 991 envelopes, 279 referenced witnesses, 256 groups
+1327 nodes; kinds={'S': 605, 'B': 402, 'L': 320}, decisions={'recurse': 605, 'cut': 804, 'paid combination': 755}

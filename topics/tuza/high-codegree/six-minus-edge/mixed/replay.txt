@@ -1,0 +1,14 @@
+0 spikes: 33059 raw wings, 206 classes, 5 ceiling vectors, 5 used states; 66118 dominated orientations, 0 orientations covered at 0 individual sites
+1 spikes: 28816 raw wings, 441 classes, 58 ceiling vectors, 4 used states; 57576 dominated orientations, 56 orientations covered at 28 individual sites
+2 spikes: 39377 raw wings, 891 classes, 245 ceiling vectors, 58 used states; 78754 dominated orientations, 0 orientations covered at 0 individual sites
+3 spikes: 54596 raw wings, 991 classes, 279 ceiling vectors, 29 used states; 109192 dominated orientations, 0 orientations covered at 0 individual sites
+mask 1: 1 nodes, 0 cost splits, 0 binary splits, 1 terminal bounds, 1 core witnesses
+mask 3: 2 nodes, 1 cost splits, 0 binary splits, 1 terminal bounds, 2 core witnesses
+mask 7: 1 nodes, 0 cost splits, 0 binary splits, 1 terminal bounds, 1 core witnesses
+mask 11: 30 nodes, 25 cost splits, 2 binary splits, 3 terminal bounds, 22 core witnesses
+mask 12: 1 nodes, 0 cost splits, 0 binary splits, 1 terminal bounds, 1 core witnesses
+mask 13: 3 nodes, 2 cost splits, 0 binary splits, 1 terminal bounds, 2 core witnesses
+mask 15: 6 nodes, 5 cost splits, 0 binary splits, 1 terminal bounds, 6 core witnesses
+mask 30: 439 nodes, 290 cost splits, 84 binary splits, 65 terminal bounds, 85 core witnesses
+mask 31: 355 nodes, 198 cost splits, 81 binary splits, 76 terminal bounds, 68 core witnesses
+All nine mixed spike graphs covered; no residual products.

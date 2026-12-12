@@ -8,6 +8,8 @@ At maximum degree eleven and book number five, an exact reduction excludes every
 
 Every triangle in an edge-minimal counterexample of maximum degree at most eleven and book number at most five has at most three common neighbors. Thus the common neighbors of each edge induce a graph of maximum degree at most three. The proof uses the earlier result that four common neighbors would be independent. [Theorem and verification](high-codegree/three-common-neighbors/README.md) · [Earlier independence theorem](high-codegree/independent-four-pages/README.md)
 
+Under the same bounds, distinct five-cliques share at most one vertex. The new case is two five-cliques sharing a four-clique, whose union can induce a six-clique missing one edge. [Five-clique intersections and certificates](high-codegree/six-minus-edge/README.md)
+
 Two nonadjacent degree-eleven vertices with the same neighborhood cannot have a triangle there which every other common neighbor meets at exactly one vertex, assuming at most five triangles and five four-cliques per edge. [False-twin theorem and independent matching checks](high-codegree/false-twin-triangle/README.md)
 
 At degree at most eleven and book number at most five, the edges contained in six four-cliques form a matching in every edge-minimal counterexample. Both endpoints have degree eleven. For every subgraph $H$, five times its number of four-cliques plus its number of retained tight edges is at most $4|E(H)|$. [Endpoint degrees and density theorem](high-codegree/tight-edge-matching/endpoint-degrees/README.md) [Matching theorem and verification](high-codegree/tight-edge-matching/README.md)
