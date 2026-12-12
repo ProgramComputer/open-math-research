@@ -159,7 +159,7 @@ jobs:
   endpoint:
     needs: [base, witnesses, classification-objects]
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 330
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -204,10 +204,22 @@ jobs:
           bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
           python3 -I "$CLASSIFICATION/build.py" "$STAGING" 2>&1 | tee "$RUNNER_TEMP/ladder-classification.log"
           grep -Fxq "'FiniteLadderCap.intended' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/ladder-classification.log"
-      - name: Allow swap for the complete kernel replay
+      - name: Give the exporter extra swap
         run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
-      - name: Replay the exact export and compare the theorem type
+      - name: Export the exact theorem and check its statement
+        env:
+          LEAN_REPLAY_PHASE: export
         run: |
+          (
+            while sleep 120; do
+              date -u
+              stat -c 'Export bytes %s' "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" || true
+              ps -C leanexport -o pid,etime,time,rss,stat || true
+              free -h
+            done
+          ) &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
           bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit" ladder-caps \
             CapFinalClassification -- FiniteLadderCap.intended
           python3 -I "$CLASSIFICATION/compare.py" "$RUNNER_TEMP/audit/ladder-caps/solution.ndjson" \
@@ -215,7 +227,50 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: ladder-classification-audit
+          name: ladder-classification-export
+          compression-level: 1
           path: |
             ${{ runner.temp }}/ladder-classification.log
             ${{ runner.temp }}/audit/ladder-caps/
+          if-no-files-found: error
+
+  kernel-replay:
+    needs: endpoint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [official, independent]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" endpoint
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-classification-export
+          path: ${{ runner.temp }}/audit-export
+      - name: Give the replay extra swap
+        run: bash "$CLASSIFICATION/allow-certificate-swap.sh"
+      - name: Replay the saved export
+        env:
+          LEAN_REPLAY_PHASE: ${{ matrix.phase }}
+        run: |
+          bash shared/lean/publication/replay-kernel.sh "$STAGING" "$RUNNER_TEMP/audit-export/audit" ladder-caps \
+            CapFinalClassification -- FiniteLadderCap.intended
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ladder-classification-replay-${{ matrix.phase }}
+          path: |
+            ${{ runner.temp }}/audit-export/audit/ladder-caps/leanchecker.log
+            ${{ runner.temp }}/audit-export/audit/ladder-caps/nanoda.log
+          if-no-files-found: warn
