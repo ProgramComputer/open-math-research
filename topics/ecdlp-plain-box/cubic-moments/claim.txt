@@ -1,0 +1,11 @@
+# Claim for independent review
+
+The motivating primary source is Kaarel Kaarelson, A Fast Algorithm for Elliptic-Curve Discrete Logarithms, v2, November 1, 2026, §11 problem 1, printed p. 56, with the small-abscissa interval from §5. See https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/v2/paper.pdf#page=56 . The result under review concerns input point counts at order two. It is an original related proposition and does not settle the source problem.
+
+Let p>3 be prime, X be an integer between 0 and floor(sqrt p), and b in F_p. Define W_b(X) to count ordered pairs (x,y) with x a positive integer at most X, y in F_p, and y²=x³+b in F_p. Let T(X)=sum_{x=1}^X chi(x), where chi is the quadratic character extended by chi(0)=0. Let e(p,X) be 1 if some integers 1<=u<v<=X satisfy u²+uv+v²=p, and 0 otherwise.
+
+1. Over nonzero b, the sum of (W_b(X)-X)², plus T(X)², is p(X+2e(p,X))-X². At X=floor(sqrt p), e(p,X)=1 exactly when p=1 mod 3, so the moment has the explicit residue-class formula there.
+2. For any nonzero b0 and natural D, let B be the number of nonzero u in F_p such that D² <= (W_(b0*u^6)(X)-X)². Then D² B <= 6 [p(X+2e(p,X))-X²-T(X)²]. Count scalars u with multiplicity as scalars, even if the resulting b's coincide. The interval is in the new model's coordinates.
+3. The integral norm threshold from (1) is attained by exactly one pair of distinct positive integers u<v at X=floor(sqrt p) if p=1 mod 3. For p=2 mod 3 no such pair exists. The two critical-interval cubing collisions are the two orderings of that pair. The manuscript will distinguish the classical arithmetic behind this claim.
+
+Use separate Lean definitions from the literal affine equation, character, and integer norm. You may separately specify these propositions or bundle logically. Do not accept open hypotheses standing in for equalities or bijections. A proof should apply in particular to the family containing b=7 at the secp256k1 prime. Finite assertions on a single b, group-element coverage, and cryptanalytic complexity lie outside its scope.
