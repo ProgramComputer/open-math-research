@@ -5,6 +5,7 @@ noncomputable section
 namespace CapRationalEndpoint
 
 open CapRootProduct
+open CapScalarChecks (middleExponent lastExponent rightExponent)
 
 private theorem boundary_nonneg : 0 ≤ boundary := by
   unfold boundary up down C_three C_third C_two C_half C_four C_quarter
@@ -28,10 +29,12 @@ private theorem product_lt_one {n : ℕ} (hn : 107 ≤ n) : boundary * growth^n 
 private theorem organize_rhs (U V S T k : ℝ) (n : ℕ)
     (hS : S ≠ 0) (hT : T ≠ 0) (hk : k ≠ 0) :
     (k^n / 4)^20 * (S * T^n) *
-        ((U / (4^61600 * S)) * (V / (k^20 * T))^n) =
-      U * (V^n / 4^61620) := by
+        ((U / (4^boundaryExponent.val * S)) * (V / (k^20 * T))^n) =
+      U * (V^n / 4^growthExponent.val) := by
   rw [div_pow, div_pow]
-  have h4 : (4 : ℝ)^61620 = 4^20 * 4^61600 := by rw [← pow_add]
+  have h4 : (4 : ℝ)^growthExponent.val = 4^20 * 4^boundaryExponent.val := by rw [← pow_add]
+    congr 1
+    rw [growthExponent.property, boundaryExponent.property]
   rw [mul_pow, ← pow_mul k, ← pow_mul k, Nat.mul_comm 20 n, h4]
   field_simp
 
@@ -39,7 +42,7 @@ private theorem up_rates (a b c d : ℝ) (n : ℕ) :
     up (a*c^n) (b*d^n) = up a b * (up c d)^n := by
   unfold up
   simp only [mul_pow, ← pow_mul]
-  rw [Nat.mul_comm n 56538]
+  rw [Nat.mul_comm n rightExponent.val]
   ac_rfl
 
 private theorem down_rates (a b c d l m r s : ℝ) (n : ℕ) :
@@ -47,7 +50,7 @@ private theorem down_rates (a b c d l m r s : ℝ) (n : ℕ) :
       down a b c d * (down l m r s)^n := by
   unfold down
   simp only [mul_pow, ← pow_mul]
-  rw [Nat.mul_comm n 69016, Nat.mul_comm n 18322]
+  rw [Nat.mul_comm n middleExponent.val, Nat.mul_comm n lastExponent.val]
   ac_rfl
 
 private theorem up_mono {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
@@ -101,15 +104,17 @@ theorem endpoint_of_evaluations {p : ℝ[X]} (hs : p.Splits)
   simp only [evaluationPair, show (2:ℝ)⁻¹ = 1/2 by norm_num,
     show (3:ℝ)⁻¹ = 1/3 by norm_num, show (4:ℝ)⁻¹ = 1/4 by norm_num,
     hdegree] at hroot
+  rw [← middleExponent.property, ← lastExponent.property, ← rightExponent.property,
+      ← growthExponent.property] at hroot
   have hp1 : 0 ≤ (p.eval (-1))^20 := by positivity
   have hraw :
       p.eval (-1)^20 * (cn * ln^n) ≤
-        (8^n/4)^61620 * ((69/50 : ℝ)^(20*n) *
+        (8^n/4)^growthExponent.val * ((69/50 : ℝ)^(20*n) *
           (up C_three C_third * (up L_three L_third)^n)) := by
     calc
       _ ≤ p.eval (-1)^20 * down (p.eval 2) (p.eval (1/2)) (p.eval 4) (p.eval (1/4)) :=
         mul_le_mul_of_nonneg_left hdown hp1
-      _ ≤ p.eval 1 ^ 61620 * ((69/50 : ℝ)^(20*n) * up (p.eval 3) (p.eval (1/3))) := by
+      _ ≤ p.eval 1 ^ growthExponent.val * ((69/50 : ℝ)^(20*n) * up (p.eval 3) (p.eval (1/3))) := by
         simpa only [up, down, mul_assoc] using hroot
       _ ≤ _ := mul_le_mul (pow_le_pow_left₀ (hv 1 (by norm_num)).le h_one _)
         (mul_le_mul_of_nonneg_left hup (by positivity))
@@ -117,13 +122,13 @@ theorem endpoint_of_evaluations {p : ℝ[X]} (hs : p.Splits)
           (pow_nonneg (mul_nonneg (hv 3 (by norm_num)).le (hv (1/3) (by norm_num)).le) _))
         (by positivity)
   have hcalc :
-      (8^n/4 : ℝ)^61620 * ((69/50 : ℝ)^(20*n) *
+      (8^n/4 : ℝ)^growthExponent.val * ((69/50 : ℝ)^(20*n) *
           (up C_three C_third * (up L_three L_third)^n)) =
       ((37/10 : ℝ)^n / 4)^20 * (cn * ln^n) * (boundary * growth^n) := by
     unfold boundary growth
     rw [organize_rhs _ _ cn ln (37/10) n hcn.ne' hln.ne' (by norm_num)]
     simp only [div_pow, mul_pow, ← pow_mul]
-    rw [Nat.mul_comm n 61620]
+    rw [Nat.mul_comm n growthExponent.val]
     rw [div_mul_eq_mul_div, ← mul_div_assoc (up C_three C_third)]
     congr 1
     have reorder (a b c d : ℝ) : a * (b * (c * d)) = c * (b * a * d) := by ring
