@@ -2,7 +2,7 @@
 
 For each integer $s\ge6$ there is a length $n$ at which the two-row ladder packing polynomial $P_{s,n}$ has a nonreal zero. A packing consists of vertex-disjoint connected sets of one to $s$ edges, with one factor of $t$ per piece. The statement answers the open follow-up asking whether any finite cap above 84 works at every length. Alexandersson originally asked about caps two and three. [Original questions](https://github.com/PerAlexandersson/RealRooted/issues/2646) · [Repository question and prior work](https://github.com/ProgramComputer/open-math-research/issues/450)
 
-**Research result · ⬜ None** for the all-cap theorem. Agent-assisted mathematical reviewers checked the new finite and infinite ranges. The weighted correspondence between the marked transfer and graph components has a native Lean proof. The all-cap theorem still requires a combined formal proof of the finite and unbounded cap ranges. [Graph correspondence](graph/README.md) The cap-six counterexample has a separate [Lean proof](../ladder-six/README.md).
+**Research result · 🟨 Partial Lean.** Agent-assisted mathematical reviewers checked the finite and unbounded cap ranges. Lean checks the [marked transfer correspondence with the graph](graph/README.md), and the [finite certificate package](finite-lean/README.md) stages the exact graph witnesses for caps six through 265. The full finite replay and the proof connecting the unbounded cap estimate to the original enumerator are pending. The cap-six counterexample has a separate [Lean proof](../ladder-six/README.md).
 
 | Cap | Reason a row has nonreal zeros |
 |---|---|

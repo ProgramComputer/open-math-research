@@ -14,6 +14,10 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    shell: bash
+
 env:
   FINITE: topics/ladder-caps/finite-lean
   STAGING: .ladder-caps
@@ -39,7 +43,7 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
-      - run: bash "$FINITE/cache.sh" "$STAGING"
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
       - run: bash "$FINITE/build.sh" "$STAGING" base
       - run: tar -C "$STAGING/.lake/build/lib/lean" -czf "$RUNNER_TEMP/base.tar.gz" .
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -69,7 +73,7 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
-      - run: bash "$FINITE/cache.sh" "$STAGING"
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: ladder-finite-base
@@ -78,7 +82,7 @@ jobs:
           mkdir -p "$STAGING/.lake/build/lib/lean"
           tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$STAGING/.lake/build/lib/lean"
       - run: |
-          bash "$FINITE/build.sh" "$STAGING" "$SHARD" | tee "$RUNNER_TEMP/$SHARD.log"
+          bash "$FINITE/build.sh" "$STAGING" "$SHARD" 2>&1 | tee "$RUNNER_TEMP/$SHARD.log"
           (cd "$STAGING/.lake/build/lib/lean" && tar -czf "$RUNNER_TEMP/$SHARD.tar.gz" "$SHARD"*.olean*)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -103,7 +107,7 @@ jobs:
           auto-config: false
           use-github-cache: false
           use-mathlib-cache: false
-      - run: bash "$FINITE/cache.sh" "$STAGING"
+      - run: bash "$FINITE/cache.sh" "$STAGING" "$PWD/shared/lean/publication/lake-manifest.json"
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: ladder-finite-*
@@ -117,7 +121,7 @@ jobs:
             tar -xzf "$archive" -C "$output"
           done
       - run: |
-          bash "$FINITE/build.sh" "$STAGING" endpoint | tee "$RUNNER_TEMP/finite-graph-endpoint.log"
+          bash "$FINITE/build.sh" "$STAGING" endpoint 2>&1 | tee "$RUNNER_TEMP/finite-graph-endpoint.log"
           grep -Fxq "'LadderMark.Finite.finite_graph_witness_range' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/finite-graph-endpoint.log"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
