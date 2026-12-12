@@ -10,6 +10,8 @@ One can choose a spanning diamond in every four-clique, simultaneously keeping e
 
 Two incidence-disjoint paths can start at every tight edge and end at unmatched vertices, with at most four endings per vertex. At least one vertex in five is unmatched. Whenever a tight edge exists, some tight edge has two distinct unmatched pages with both spokes saturated. [Two-path theorem and checks](high-codegree/tight-page-expansion/two-paths/README.md) · [Earlier cut theorem](high-codegree/tight-page-expansion/README.md)
 
+An asymmetric contact pattern between two private neighbors and the three opposite pages of a tight edge is impossible. This leaves thirteen signatures in the saturated-incidence bound. [Saturated-page exclusion](high-codegree/tight-page-85/README.md)
+
 At a tight edge, the two private neighbors of an observer in the two-vertex part of the common neighborhood cannot partition the three opposite tips into contact sets of sizes one and two. [Forbidden common-neighbor partition and verification](high-codegree/tight-page-89/README.md)
 
 The five common neighbors of an edge in six four-cliques must induce $K_{2,3}$ in an edge-minimal counterexample at maximum degree eleven and book number five. In particular, every edge of a five-clique lies in at most five four-cliques. [House exclusion and certificates](high-codegree/missing-path/README.md) · [Earlier two-shape theorem](high-codegree/missing-fork/README.md)

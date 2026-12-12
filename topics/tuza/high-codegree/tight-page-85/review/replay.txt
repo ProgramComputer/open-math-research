@@ -1,0 +1,12 @@
+Canonical site domain: {'contact_multisets': 2049, 'contact_orbits': 341, 'site_types': 73032, 'labelled_admissible_sites': 71405479, 'tip_automorphisms': 12}
+37,640 single-center reductions, 35,392 sites retained
+Verified core templates: 20451
+35392 0 36241408 36207482 33926 1387154 0 73414656
+ordered configurations 15031123968, without a template 623858
+ordered 623858 canonical 110811
+selection {'raw': 5316, 'other tight': 8, 'two-center literal': 4826} retained pairs 482 roots 515 other-page masks {0: 243, 1: 210, 2: 16, 3: 46}
+cross 0 core witnesses 515 assignments 10656
+cross 1 core witnesses 538 assignments 13280
+all literal core witnesses 1053
+0 515 148 491441 0 492028 0 15 630 17975 472821
+1 515 140 239781 0 240438 1 26 576 11581 227597

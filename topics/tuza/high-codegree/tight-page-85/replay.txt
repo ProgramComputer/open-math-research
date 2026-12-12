@@ -1,0 +1,4 @@
+82232 additional literal reductions, 16085 remaining pairs
+482 pairs, 515 rootings, 181 distinct endpoint wings
+492028 pivot completions for all 515 rootings, cross edge 0
+240438 pivot completions for all 515 rootings, cross edge 1
