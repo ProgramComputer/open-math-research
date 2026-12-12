@@ -1,0 +1,126 @@
+name: Finite ladder cap witnesses
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/ladder-caps/**'
+      - 'topics/ladder-six/lean/**'
+      - 'topics/covered-ladder/lean/FreeGraph.lean'
+      - 'shared/lean/publication/**'
+      - '.github/workflows/ladder-finite-caps.yml'
+
+permissions:
+  contents: read
+
+env:
+  FINITE: topics/ladder-caps/finite-lean
+  STAGING: .ladder-caps
+
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      matrix: ${{ steps.matrix.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - id: matrix
+        run: |
+          shards=$(bash "$FINITE/prepare.sh" "$PWD" "$STAGING" matrix)
+          printf 'shards=%s\n' "$shards" >> "$GITHUB_OUTPUT"
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" base
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING"
+      - run: bash "$FINITE/build.sh" "$STAGING" base
+      - run: tar -C "$STAGING/.lake/build/lib/lean" -czf "$RUNNER_TEMP/base.tar.gz" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}/base.tar.gz
+          if-no-files-found: error
+
+  witnesses:
+    needs: base
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.base.outputs.matrix) }}
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" "$SHARD"
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: ladder-finite-base
+          path: ${{ runner.temp }}
+      - run: |
+          mkdir -p "$STAGING/.lake/build/lib/lean"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$STAGING/.lake/build/lib/lean"
+      - run: |
+          bash "$FINITE/build.sh" "$STAGING" "$SHARD" | tee "$RUNNER_TEMP/$SHARD.log"
+          (cd "$STAGING/.lake/build/lib/lean" && tar -czf "$RUNNER_TEMP/$SHARD.tar.gz" "$SHARD"*.olean*)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-finite-witness-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/${{ matrix.shard }}.tar.gz
+            ${{ runner.temp }}/${{ matrix.shard }}.log
+          if-no-files-found: error
+
+  endpoint:
+    needs: [base, witnesses]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: bash "$FINITE/prepare.sh" "$PWD" "$STAGING" endpoint
+      - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: .ladder-caps
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: false
+      - run: bash "$FINITE/cache.sh" "$STAGING"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: ladder-finite-*
+          merge-multiple: true
+          path: ${{ runner.temp }}
+      - run: |
+          output="$STAGING/.lake/build/lib/lean"
+          mkdir -p "$output"
+          tar -xzf "$RUNNER_TEMP/base.tar.gz" -C "$output"
+          for archive in "$RUNNER_TEMP"/FiniteAbs*.tar.gz; do
+            tar -xzf "$archive" -C "$output"
+          done
+      - run: |
+          bash "$FINITE/build.sh" "$STAGING" endpoint | tee "$RUNNER_TEMP/finite-graph-endpoint.log"
+          grep -Fxq "'LadderMark.Finite.finite_graph_witness_range' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RUNNER_TEMP/finite-graph-endpoint.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-finite-endpoint
+          path: ${{ runner.temp }}/finite-graph-endpoint.log
+          if-no-files-found: error
