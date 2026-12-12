@@ -44,7 +44,7 @@ theorem minimum_1_real :
     show 1 + (1994783/10000000 : ℝ)/8 = 81994783/80000000 by norm_num,
     show 1 + 9*(1994783/10000000 : ℝ)/16 = 177953047/160000000 by norm_num,
     show 1 + (1994781/10000000 : ℝ)/3 = 10664927/10000000 by norm_num]
-  exact cross_pow_products 8005219 10000000 81994783 80000000
+  simpa only [Nat.cast_ofNat] using cross_pow_products 8005219 10000000 81994783 80000000
     177953047 160000000 69 50 10664927 10000000 10 69016 18322 20 56538
     (by decide) (by decide) (by decide) (by decide) (by decide) minimum_1
 
@@ -57,7 +57,7 @@ theorem minimum_2_real :
     show 1 + (8998933/10000000 : ℝ)/8 = 88998933/80000000 by norm_num,
     show 1 + 9*(8998933/10000000 : ℝ)/16 = 240990397/160000000 by norm_num,
     show 1 + (8998930/10000000 : ℝ)/3 = 3899893/3000000 by norm_num]
-  exact cross_pow_products 100107 1000000 88998933 80000000
+  simpa only [Nat.cast_ofNat] using cross_pow_products 100107 1000000 88998933 80000000
     240990397 160000000 69 50 3899893 3000000 10 69016 18322 20 56538
     (by decide) (by decide) (by decide) (by decide) (by decide) minimum_2
 
