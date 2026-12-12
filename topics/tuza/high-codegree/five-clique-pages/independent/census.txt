@@ -1,0 +1,3 @@
+triple multiplicity 1, measured labelled 543102, reduced 374142, obstructed 168960, measured orbits 5725, reduced 3901, obstructed 1824
+triple multiplicity 2, measured labelled 589417, reduced 401167, obstructed 188250, measured orbits 6261, reduced 4211, obstructed 2050
+5725 statuses and orbit sizes agree; 3901 literal reductions passed

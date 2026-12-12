@@ -58,6 +58,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Ribbon matroids have the Narayana polynomial](topics/ribbon-matroids/README.md) | Proof of the identity and simple negative roots for every nonempty connected ribbon | 🟩 Full · Lean 4 |
 | [Exact interval point-count moments in the cubic family](topics/ecdlp-plain-box/cubic-moments/README.md) | Partial theorem for prescribed-model coverage, with a sharper lower-tail bound for cubic curves | 🟩 Full · Lean 4.36.0 |
 | [Small quadratic nonresidues forced by uniform elliptic-curve abscissas](topics/ecdlp-plain-box/nonresidues/README.md) | Partial theorem with a sharp factor bound for one split-cubic construction | 🟩 Full · Lean 4.36.0 |
+| [Which five-clique and exterior-page packings give Tuza reductions?](topics/tuza/high-codegree/five-clique-pages/README.md) | Exact criterion for this local method. It gives a reduction for 3,901 of 5,725 contact patterns under the degree-eleven and book-five bounds. | ⬜ None |
 | [A fixed pair of centers can miss every Tuza reduction at book five](topics/tuza/high-codegree/fixed-center-obstruction/README.md) | Method obstruction on an explicit graph of degree eleven | ⬜ None |
 
 **Lean or Rocq key**　🟩 Full (entire statement) · 🟨 Partial (named components) · ⬜ None (no checked proof)

@@ -1,0 +1,4 @@
+Ambient vertices and edges 27 108 degrees 7 9 book counts 2 5
+Maximum four-cliques per edge 4 maximum common neighbors per triangle 3 number of five-cliques 9
+Global packing 26 global transversal 48
+Star triangles 27 nonempty packings 4952 charge frequencies [(1, 384), (2, 1849), (3, 2070), (4, 601), (5, 48)]

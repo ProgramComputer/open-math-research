@@ -1,0 +1,5 @@
+Bare five-clique True
+Every edge has its own page False
+All ten edges exposed, two triple contacts permit marks True
+Marking creates two further unpaid clique edges False
+No triple contacts: 26 obstructed and 998 reducible labelled pair-presence masks

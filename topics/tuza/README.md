@@ -10,6 +10,8 @@ Every triangle in an edge-minimal counterexample of maximum degree at most eleve
 
 Under the same bounds, distinct five-cliques share at most one vertex. The new case is two five-cliques sharing a four-clique, whose union can induce a six-clique missing one edge. [Five-clique intersections and certificates](high-codegree/six-minus-edge/README.md)
 
+For a single five-clique, a matching test characterizes the reductions obtained by packing clique triangles and exterior pages and buying both spokes of each packed page. It accepts 3,901 of the 5,725 possible contact patterns under the stated incidence bounds. [Criterion, obstructions and independent checks](high-codegree/five-clique-pages/README.md)
+
 Two nonadjacent degree-eleven vertices with the same neighborhood cannot have a triangle there which every other common neighbor meets at exactly one vertex, assuming at most five triangles and five four-cliques per edge. [False-twin theorem and independent matching checks](high-codegree/false-twin-triangle/README.md)
 
 At degree at most eleven and book number at most five, the edges contained in six four-cliques form a matching in every edge-minimal counterexample. Both endpoints have degree eleven. For every subgraph $H$, five times its number of four-cliques plus its number of retained tight edges is at most $4|E(H)|$. [Endpoint degrees and density theorem](high-codegree/tight-edge-matching/endpoint-degrees/README.md) [Matching theorem and verification](high-codegree/tight-edge-matching/README.md)

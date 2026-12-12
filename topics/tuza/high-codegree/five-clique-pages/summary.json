@@ -1,0 +1,44 @@
+{
+  "by_triple_contacts": {
+    "0": {
+      "covered": 598,
+      "uncovered": 128
+    },
+    "1": {
+      "covered": 1347,
+      "uncovered": 445
+    },
+    "2": {
+      "covered": 1290,
+      "uncovered": 645
+    },
+    "3": {
+      "covered": 560,
+      "uncovered": 432
+    },
+    "4": {
+      "covered": 101,
+      "uncovered": 150
+    },
+    "5": {
+      "covered": 5,
+      "uncovered": 21
+    },
+    "6": {
+      "uncovered": 3
+    }
+  },
+  "counts": {
+    "covered": 3901,
+    "covered labeled": 374142,
+    "uncovered": 1824,
+    "uncovered labeled": 168960
+  },
+  "displayed_pages": {
+    "0": 445,
+    "1": 810,
+    "2": 1239,
+    "3": 874,
+    "4": 533
+  }
+}

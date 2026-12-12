@@ -1,0 +1,19 @@
+name: Tuza five-clique contact criterion
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/five-clique-pages/**'
+      - '.github/workflows/tuza-five-clique-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Regenerate the contact census and independently verify the local obstructions
+        run: python3 -B topics/tuza/high-codegree/five-clique-pages/verify.py
