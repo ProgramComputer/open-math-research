@@ -30,3 +30,9 @@ The [shared finite-counting modules](../../../shared/lean/finite-fiber-counts/) 
 A fresh agent wrote the first five statement definitions before inspecting either the argument or its implementation. The sixth was frozen separately before the reviewer received its proof. The reviewer rebuilt all six proof bridges on native Lean 4.33.1 and checked their axiom reports. Each used only `propext`, `Classical.choice` and `Quot.sound`. [Blind review and scope comparison](blind-review.md)
 
 The [first stable build](https://github.com/ProgramComputer/open-math-research/actions/runs/48931649687) found a porting error in the correlation lemma. Lean 4.36.0's conversion tactic completed the equality before an explicit follow-up tactic. The revised line applies that tactic to any remaining goals, supporting both versions. The independently specified propositions and the mathematical argument are unchanged by this edit.
+
+## Stable replay
+
+At [research commit 2a9f682b](https://github.com/ProgramComputer/open-math-research/commit/2a9f682bab292dfc63bb4f30ff7f47aa6113213d), Lean 4.36.0 built the full development and both the official checker and Rust Nanoda accepted 16,989 declarations. The closed export SHA-256 is `79a7410830d40b9b15c2e27a66b418e195b6c6e0fe0474d9817fffd217b905ed`. All six theorem types exactly matched their independent statement constants. Each used only `propext`, `Classical.choice` and `Quot.sound`. [Hosted stable build and replay](https://github.com/ProgramComputer/open-math-research/actions/runs/48931856420)
+
+The checked roots are `CubicSolution.checkedRange`, `CubicSolution.checkedCritical`, `CubicSolution.checkedNorm`, `CubicSolution.checkedCollisions`, `CubicSolution.checkedTail` and `CubicLowerSolution.checkedLower`. The implementation counts solutions to the affine equation and proves the collision count for every allowed interval. [Independent recheck of the port](port-review.md)
