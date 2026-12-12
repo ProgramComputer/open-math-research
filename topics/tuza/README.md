@@ -2,9 +2,9 @@
 
 For a finite simple graph, Tuza asks whether the minimum number of edges
 meeting every triangle is at most twice the maximum number of edge-disjoint
-triangles. The reviewed result here proves this for maximum degree at most
-eleven and at most four triangles on each edge. It is a partial theorem toward
-the unrestricted conjecture.
+triangles. The reviewed book-four theorem proves the inequality when the maximum degree is at most eleven and each edge lies in at most four triangles.
+
+At book number at most five, every edge-minimal counterexample satisfies two lower bounds on the number of boundary edges in triangle families in a triple common neighborhood. The result allows arbitrary maximum degree. [Boundary theorem, six certificates and independent review](triple-neighborhoods/README.md)
 
 **Formal verification: ⬜ None.** Exact finite certificate checks and
 independent agent-assisted reviews are available; no Lean or Rocq proof is

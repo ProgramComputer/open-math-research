@@ -24,6 +24,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Strict ordered-partition interlacing through the first quintic row](topics/ordered-large-blocks/bounded-degree/README.md) | Reviewed partial theorem for every old size below five times the block threshold | ⬜ None |
 | [All-size coefficient inequalities for ordered large-block partitions](topics/ordered-large-blocks/likelihood-ratio/README.md) | Partial theorem on Newton inequalities and likelihood-ratio order for every threshold | ⬜ None |
 | [Sharp likelihood bounds for the size of a marked row](topics/balanced-arrays/marked-row-likelihood/README.md) | Sharp coefficientwise likelihood bound for weighted arrays and sharp binomial odds under row exchangeability | 🟨 Partial · Lean 4 (array pairings, refinements and overlap counts) |
+| [Triangle boundary inequalities in triple common neighborhoods for Tuza’s problem](topics/tuza/triple-neighborhoods/README.md) | Partial theorem for edge-minimal counterexamples of book number at most five, with arbitrary maximum degree | ⬜ None |
 | [Explicit dimension bounds for every balanced-array row cap](topics/balanced-arrays/effective-sublinear/README.md) | Simple negative zeros above explicit thresholds for $d\ge n^{99/100}$ or $d\ge100n/\log n$, with respective height cutoffs | ⬜ None |
 | [Effective high-cap sectors for balanced arrays](topics/balanced-arrays/effective-sectors/README.md) | Every height when $4d\ge n$ and $10r\ge9d$, plus near-full caps at explicit square-root dimension $`d^2\ge16384n\log(n+1)`$ | ⬜ None |
 | [Simple negative zeros for four balanced columns with row cap two](topics/balanced-arrays/four-columns/README.md) | Proof for every row count | ⬜ None |
@@ -46,7 +47,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 ## Partial work
 
-- [Tuza’s inequality](topics/tuza/book-four-eleven/README.md) holds for maximum degree at most eleven when every edge lies in at most four triangles; the general conjecture remains outside this partial theorem.
+- [Tuza’s inequality](topics/tuza/book-four-eleven/README.md) holds for maximum degree at most eleven when every edge lies in at most four triangles. At book number five, [triangle boundary inequalities](topics/tuza/triple-neighborhoods/README.md) constrain common neighborhoods of triples in any edge-minimal counterexample.
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
 - The [linear-row theorem for ordered partitions](topics/ordered-large-blocks/first-degree-increase/README.md) gives strict interlacing through the first quadratic row and all-size growth of marked-block factorial moments.
