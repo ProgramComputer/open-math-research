@@ -1,0 +1,24 @@
+name: Tuza false-twin triangle
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/false-twin-triangle/**'
+      - '.github/workflows/tuza-false-twin-triangle.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/false-twin-triangle
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Rebuild both orbit censuses and verify all residual packings
+        run: |
+          python3 -B check.py
+          python3 -B review/run.py
