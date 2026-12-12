@@ -1,0 +1,4 @@
+'LadderMark.independently_packed' depends on axioms: [propext]
+'LadderMark.zero_count' depends on axioms: [propext]
+Lean default kernel accepts the solution
+Checked 445 declarations with no errors

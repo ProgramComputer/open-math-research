@@ -1,0 +1,14 @@
+Invalid.lean:4:22: error: Invalid jet 1,2
+Invalid.lean:5:22: error: Invalid jet 1,2,3,4
+Invalid.lean:6:22: error: Invalid integer literal
+Invalid.lean:7:22: error: Invalid integer literal foo
+Invalid.lean:8:22: error: Invalid jet
+Invalid.lean:9:22: error: Invalid jet
+Invalid.lean:10:22: error: Invalid integer literal  1
+Invalid.lean:11:22: error: Invalid jet 1,2
+Invalid.lean:12:22: error: Invalid jet 1,2,3,4
+Invalid.lean:13:22: error: Invalid integer literal
+Invalid.lean:14:22: error: Invalid integer literal foo
+Invalid.lean:15:22: error: Invalid jet
+Invalid.lean:16:22: error: Invalid jet
+Invalid.lean:17:22: error: Invalid integer literal  1
