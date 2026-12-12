@@ -17,6 +17,11 @@ set_option exponentiation.threshold 100000 in
 theorem minimum_2 : (50^20 * 3000000^56538 * 100107^10 * 88998933^69016 * 240990397^18322 : ℕ) < (69^20 * 3899893^56538 * 1000000^10 * 80000000^69016 * 160000000^18322 : ℕ) := by decide
 #print axioms minimum_2
 
+-- Retain the exact exponents while keeping real powers opaque to unification.
+private opaque middleExponent : {n : ℕ // n = 69016} := ⟨69016, rfl⟩
+private opaque lastExponent : {n : ℕ // n = 18322} := ⟨18322, rfl⟩
+private opaque rightExponent : {n : ℕ // n = 56538} := ⟨56538, rfl⟩
+
 private theorem cross_pow_products (a b c d e f g h i j n1 n2 n3 n4 n5 : ℕ)
     (hb : 0 < b) (hd : 0 < d) (hf : 0 < f) (hh : 0 < h) (hj : 0 < j)
     (cross : h^n4 * j^n5 * a^n1 * c^n2 * e^n3 < g^n4 * i^n5 * b^n1 * d^n2 * f^n3) :
@@ -44,9 +49,11 @@ theorem minimum_1_real :
     show 1 + (1994783/10000000 : ℝ)/8 = 81994783/80000000 by norm_num,
     show 1 + 9*(1994783/10000000 : ℝ)/16 = 177953047/160000000 by norm_num,
     show 1 + (1994781/10000000 : ℝ)/3 = 10664927/10000000 by norm_num]
+  rw [← middleExponent.property, ← lastExponent.property, ← rightExponent.property]
   simpa only [Nat.cast_ofNat] using cross_pow_products 8005219 10000000 81994783 80000000
-    177953047 160000000 69 50 10664927 10000000 10 69016 18322 20 56538
-    (by decide) (by decide) (by decide) (by decide) (by decide) minimum_1
+    177953047 160000000 69 50 10664927 10000000 10 middleExponent.val lastExponent.val 20 rightExponent.val
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by simpa only [middleExponent.property, lastExponent.property, rightExponent.property] using minimum_1)
 
 theorem minimum_2_real :
     (1 - (8998930/10000000 : ℝ))^10 *
@@ -57,9 +64,11 @@ theorem minimum_2_real :
     show 1 + (8998933/10000000 : ℝ)/8 = 88998933/80000000 by norm_num,
     show 1 + 9*(8998933/10000000 : ℝ)/16 = 240990397/160000000 by norm_num,
     show 1 + (8998930/10000000 : ℝ)/3 = 3899893/3000000 by norm_num]
+  rw [← middleExponent.property, ← lastExponent.property, ← rightExponent.property]
   simpa only [Nat.cast_ofNat] using cross_pow_products 100107 1000000 88998933 80000000
-    240990397 160000000 69 50 3899893 3000000 10 69016 18322 20 56538
-    (by decide) (by decide) (by decide) (by decide) (by decide) minimum_2
+    240990397 160000000 69 50 3899893 3000000 10 middleExponent.val lastExponent.val 20 rightExponent.val
+    (by decide) (by decide) (by decide) (by decide) (by decide)
+    (by simpa only [middleExponent.property, lastExponent.property, rightExponent.property] using minimum_2)
 
 #print axioms minimum_1_real
 #print axioms minimum_2_real
