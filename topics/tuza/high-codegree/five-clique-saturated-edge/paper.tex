@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Every five-clique in a bounded-degree minimal Tuza counterexample has a five-triangle edge}
+\author{ProgramComputer with Codex}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $G$ be a finite simple edge-minimal counterexample to Tuza's triangle packing--covering inequality with maximum degree at most eleven and at most five triangles on an edge. We prove that each five-clique contains an edge in exactly five triangles. The five-cliques therefore inject into those edges. A finite matching criterion leaves five possible exterior contact patterns at a five-clique with no such edge. Twenty explicit packing and covering templates on five complete center neighborhoods exclude all five patterns. The conclusion localizes an earlier five-clique exclusion which assumed at most four triangles on every edge of the ambient graph.
+\end{abstract}
+Write $\nu(G)$ for the maximum number of pairwise edge-disjoint triangles and $\tau(G)$ for the least number of edges meeting all triangles. Tuza conjectured that $\tau(G)\le 2\nu(G)$ for every finite simple graph~\cite{tuza}. Suppose $G$ violates this inequality and every subgraph obtained by deleting a nonempty set of edges satisfies it. If $P$ is a nonempty triangle packing and $X$ meets every triangle sharing an edge with $P$, then $|X|\le2|P|$ is impossible. Indeed a packing of $G-E(P)$ extends by $P$, and its transversal extends by $X$.
+
+\begin{theorem}
+Suppose $\Delta(G)\le11$ and each edge of $G$ belongs to at most five triangles. Each five-clique in $G$ has an edge belonging to exactly five triangles.
+\end{theorem}
+
+\begin{proof}
+Suppose a five-clique $C$ has every edge in at most four triangles. Its ten edges then each have at most one exterior common neighbor. Previous incidence bounds in this class show that distinct five-cliques share at most one vertex, at most five four-cliques contain an edge, and at most three contain a triangle~\cite{incidence}. Consequently every exterior contact $N(x)\cap C$ of size at least two is a pair or triple. Distinct contacts share at most one vertex. After clique relabeling there are 66 contact patterns. The matching criterion of~\cite{pages} provides a packing and cover for 61 of them. The five remaining patterns have either distinct pair contacts on all clique edges except for a matching of size zero, one or two, or a triple contact on $012$ and pair contacts on the six pairs from $012$ to $34$, with the pair $34$ optional.
+
+The core consists of the clique triangles and the triangles on a clique edge and its exterior contact vertex. In a core template let $P_0$ be a packing, and let $X_0$ meet every core triangle. At center $i$ let $O_i$ record the occupied contact spokes and $F_i$ the purchased contact spokes. Let $D_i$ be the graph on its at most seven exterior neighbors. Choose there a matching $M$ avoiding occupied spokes, together with edge-disjoint rim triangles $K$ avoiding its edges. Pack $K$ and the cones on $M$. Purchase every spent rim, for a charge of $|K|-|M|$ after subtracting twice the local packing size. For the remaining purchases form the graph of unspent rims meeting an endpoint of $M$ or an occupied spoke, omitting rims already hit by $F_i$. A vertex cover gives the additional spoke purchases. An additional rim bought to cover such a triangle can be replaced by an endpoint spoke. Minimize over the local choices to obtain the wing charge $p_i$.
+
+Two wings meet in at most a single exterior vertex and have disjoint edge sets. The occupied-spoke condition gives disjointness from the core packing. Any ambient triangle meeting a packed edge is covered by a purchased rim, by the core cover, or by the spoke purchases in a complete wing. The combined packing and cover are therefore sufficient when
+\[
+ |X_0|-2|P_0|+\sum_{i\in C}p_i\le0 .
+\]
+In the two triple-contact cases one may use the empty local packing and buy $O_i\setminus F_i$ at each of the three centers meeting the triple contact.
+
+At the other centers, place the three or four pair-contact vertices first among seven exterior slots and pad unused private slots. Enumerate all $2^{21}$ edge sets among the slots. In the full center link each genuine vertex has degree two through five. For a link vertex $u$ the edges on its neighbors count four-cliques on its spoke. If $uv$ is a link edge and $A$ its common link neighbors, the clique-incidence bounds imply $|A|\le3$ and $|A|+|E(A)|\le5$. Two four-cliques in the link must be disjoint. Links admitting an explicit nonempty one-center reduction may be removed. Up to relabeling equivalent slots, 168 three-contact and 449 four-contact links remain. The verifier computes their local prices and includes all permitted slot orientations. Taking coordinatewise upper bounds, separately in the coordinates of the actual templates, preserves sufficiency.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Pattern & Templates & Products checked \\
+\midrule
+Ten distinct pairs & 6 & 36\\
+Nine distinct pairs & 5 & 8\\
+Eight distinct pairs & 2 & 2\\
+One triple and six pairs & 3 & 9\\
+One triple and seven pairs & 4 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each product at least one template has nonpositive total charge. The accompanying package supplies every literal packing and purchase, the complete site enumeration and independent checks~\cite{package}. Each core packing is nonempty. These reductions contradict edge-minimality and exhaust all five cases.
+\end{proof}
+
+Since the five-cliques are edge-disjoint, selecting one five-triangle edge in each gives an injection. Whether this class of minimal counterexamples can contain a five-clique that meets such an edge remains a separate question.
+
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs, \emph{Graphs Combin.} \textbf{6} (1990), 373--380. \url{https://doi.org/10.1007/BF01787705}.
+\bibitem{incidence} ProgramComputer, five-clique intersections under degree and book bounds; includes earlier incidence bounds. \href{https://github.com/ProgramComputer/open-math-research/pull/525}{Research PR 525}.
+\bibitem{pages} ProgramComputer, an exact criterion for clique and page reductions. \href{https://github.com/ProgramComputer/open-math-research/pull/526}{Research PR 526}.
+\bibitem{package} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/tuza/high-codegree/five-clique-saturated-edge}{certificate data and independent verification}.
+\end{thebibliography}
+\end{document}

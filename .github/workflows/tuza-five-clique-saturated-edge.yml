@@ -1,0 +1,26 @@
+name: Tuza saturated edge in every five-clique
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/five-clique-saturated-edge/**'
+      - 'topics/tuza/high-codegree/five-clique-pages/**'
+      - '.github/workflows/tuza-five-clique-saturated-edge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/five-clique-saturated-edge
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B ../five-clique-pages/verify.py
+      - run: python3 -B verify.py
+      - run: python3 -B review-pair/run.py
+      - run: sh triple-endpoints/run.sh
+      - run: python3 -B review-whole/run.py

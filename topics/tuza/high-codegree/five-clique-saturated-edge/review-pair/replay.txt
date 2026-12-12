@@ -1,0 +1,5 @@
+Total tables 2097152, orbits 20364, admissible 7412, reduced 7244, retained 168
+Total tables 2097152, orbits 20364, admissible 7556, reduced 7107, retained 449
+Page mask 1023 templates 6 labeled inputs 145307460762714341376 distinct/maximal/partial sums [(5, 2, 2), (4, 1, 2), (5, 2, 4), (7, 3, 12), (10, 3, 27)] worst 0
+Page mask 1022 templates 5 labeled inputs 1271433974957604864 distinct/maximal/partial sums [(2, 1, 1), (1, 1, 1), (7, 2, 2), (11, 2, 4), (13, 2, 8)] worst 0
+Page mask 894 templates 2 labeled inputs 11124992097386496 distinct/maximal/partial sums [(1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (3, 2, 2)] worst 0

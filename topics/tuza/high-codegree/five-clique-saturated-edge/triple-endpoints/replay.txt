@@ -1,0 +1,6 @@
+hole admissible 13029 orbits, 1385637 labelled; raw 20364 orbits, 2097152 labelled
+hole 13029 endpoint orbits, 1385637 labelled encodings
+hole charges [-4, -2, -2] vectors [29, 29] maximal [3, 3] worst 0 failures 0 first None
+full admissible 12636 orbits, 1326851 labelled; raw 20364 orbits, 2097152 labelled
+full 12636 endpoint orbits, 1326851 labelled encodings
+full charges [-6, -1, -2, -2] vectors [146, 86] maximal [2, 3] worst 0 failures 0 first None

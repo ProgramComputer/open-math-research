@@ -1,0 +1,8 @@
+20364 total, 7244 single, 168 remaining
+20364 total, 7107 single, 449 remaining
+66 classes with at most one exterior page per edge. The five residual classes match the displayed inputs.
+Case 1 templates 6 factor sizes [2, 1, 2, 3, 3] covered 36
+Case 2 templates 5 factor sizes [1, 1, 2, 2, 2] covered 8
+Case 3 templates 2 factor sizes [1, 1, 1, 1, 2] covered 2
+Case 4 templates 3 factor sizes [1, 1, 1, 3, 3] covered 9
+Case 5 templates 4 factor sizes [1, 1, 1, 2, 3] covered 6

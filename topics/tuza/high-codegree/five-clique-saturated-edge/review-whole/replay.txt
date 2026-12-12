@@ -1,0 +1,9 @@
+Total tables 2097152, orbits 20364, admissible 7412, reduced 7244, retained 168
+Total tables 2097152, orbits 20364, admissible 7556, reduced 7107, retained 449
+Labeled families 2544 orbits 66 direct old-method witnesses 61 residual orbits 5
+Orbit counts by number of triple blocks {0: 34, 1: 26, 2: 6}
+Roles [4, 4, 4, 4, 4] templates 6 maximal vectors per role [2, 1, 2, 3, 3] worst charge 0
+Roles [3, 3, 4, 4, 4] templates 5 maximal vectors per role [1, 1, 2, 2, 2] worst charge 0
+Roles [3, 3, 3, 3, 4] templates 2 maximal vectors per role [1, 1, 1, 1, 2] worst charge 0
+Roles [0, 0, 0, 3, 3] templates 3 maximal vectors per role [1, 1, 1, 3, 3] worst charge 0
+Roles [0, 0, 0, 4, 4] templates 4 maximal vectors per role [1, 1, 1, 2, 3] worst charge 0
