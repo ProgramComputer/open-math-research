@@ -1,0 +1,2 @@
+4170 isolated full-degree pairs, 6 adjacent pairs, 4142 two-center certificates
+56 strata: {'signatures': 1152, 'completions': 13712020, 'excessive_book': 12}

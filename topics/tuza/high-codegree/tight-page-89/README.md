@@ -1,0 +1,7 @@
+# A forbidden partition of three common neighbors at a tight edge
+
+**Partial theorem.** Let $G$ be an edge-minimal counterexample to Tuza’s triangle packing–covering conjecture with maximum degree at most eleven and at most five triangles per edge. If an edge $xy$ lies in six four-cliques, its five common neighbors induce $K_{2,3}$. Write $D$ for the independent part of size three and fix $z$ in the part of size two. Suppose $z$ has exactly one neighbor $p$ private to $x$ and one neighbor $q$ private to $y$. Then $N(p)\cap D$ and $N(q)\cap D$ cannot partition $D$ into sets of sizes one and two. A neighbor private to one endpoint is adjacent to that endpoint and is neither adjacent nor equal to the other endpoint. [Proof and certificates](proof.md) · [Common-neighborhood classification](../missing-path/README.md)
+
+The excluded pattern is number 89 in the zero-based signature list for common neighbors of tight edges. It rules out this pattern for every observer $z$, including observers that are themselves endpoints of a tight edge. The degree-eleven, book-five case of Tuza’s conjecture remains open. [Page-incidence theorem](../tight-page-expansion/README.md) · [Original conjecture](https://doi.org/10.1007/BF01787705) · [Research issue](https://github.com/ProgramComputer/open-math-research/issues/343)
+
+**Formal verification.** ⬜ None. Two exact computational replays and an independent agent-assisted review cover the stated exclusion. [Independent review](review/README.md) · [Commands and verification record](verification.md)
