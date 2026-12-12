@@ -15,14 +15,15 @@ private theorem growth_nonneg : 0 ≤ growth := by
   unfold growth up down L_three L_third L_two L_half L_four L_quarter
   positivity
 
+set_option maxRecDepth 10000 in
 private theorem product_lt_one {n : ℕ} (hn : 107 ≤ n) : boundary * growth^n < 1 := by
   have h49 : (979/1000 : ℝ) ^ 20 ≤ 1 :=
     pow_le_one₀ (by norm_num) (by norm_num)
   calc
-    boundary * growth^n ≤ (2 : ℝ)^65 * ((979/1000 : ℝ)^20)^n :=
+    boundary * growth^n ≤ (2 : ℝ)^boundaryCoefficientExponent.val * ((979/1000 : ℝ)^20)^n :=
       mul_le_mul boundary_lt.le (pow_le_pow_left₀ growth_nonneg growth_lt.le _)
         (pow_nonneg growth_nonneg _) (by positivity)
-    _ ≤ (2 : ℝ)^65 * ((979/1000 : ℝ)^20)^107 :=
+    _ ≤ (2 : ℝ)^boundaryCoefficientExponent.val * ((979/1000 : ℝ)^20)^107 :=
       mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one (by positivity) h49 hn) (by positivity)
     _ < 1 := by
       rw [← pow_mul, show 20 * 107 = closingExponent.val by rw [closingExponent.property]]

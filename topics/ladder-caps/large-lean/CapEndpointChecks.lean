@@ -24,6 +24,7 @@ def L_quarter : ℝ := 5914252721/1000000000
 
 open CapScalarChecks (middleExponent lastExponent rightExponent)
 
+opaque boundaryCoefficientExponent : {n : ℕ // n = 65} := ⟨65, rfl⟩
 opaque boundaryExponent : {n : ℕ // n = 61600} := ⟨61600, rfl⟩
 opaque growthExponent : {n : ℕ // n = 61620} := ⟨61620, rfl⟩
 opaque closingExponent : {n : ℕ // n = 2140} := ⟨2140, rfl⟩
@@ -34,13 +35,14 @@ def down (x y z w : ℝ) : ℝ := (x*y)^middleExponent.val * (z*w)^lastExponent.
 def boundary : ℝ := up C_three C_third / ((4 : ℝ)^boundaryExponent.val * down C_two C_half C_four C_quarter)
 def growth : ℝ := ((69/50 : ℝ)^20 * 8^growthExponent.val * up L_three L_third) / ((37/10 : ℝ)^20 * down L_two L_half L_four L_quarter)
 
-theorem boundary_lt : boundary < 2^65 := by
+theorem boundary_lt : boundary < 2^boundaryCoefficientExponent.val := by
   have checked :
       ((711031/2000000 : ℚ) * (173291/1250000))^rightExponent.val /
         (4^boundaryExponent.val *
           (((798173/2500000 : ℚ) * (17771/100000))^middleExponent.val *
-            ((237007/625000 : ℚ) * (11373/100000))^lastExponent.val)) < 2^65 := by
-    rw [rightExponent.property, boundaryExponent.property, middleExponent.property, lastExponent.property]
+            ((237007/625000 : ℚ) * (11373/100000))^lastExponent.val)) < 2^boundaryCoefficientExponent.val := by
+    rw [rightExponent.property, boundaryExponent.property, middleExponent.property, lastExponent.property,
+      boundaryCoefficientExponent.property]
     decide +kernel
   unfold boundary up down C_three C_third C_two C_half C_four C_quarter
   have castChecked := Rat.cast_lt (K := ℝ).mpr checked
@@ -62,9 +64,9 @@ theorem growth_lt : growth < (979/1000 : ℝ)^20 := by
   push_cast at castChecked
   exact castChecked
 
-theorem closing_lt : (2 : ℝ)^65 * (979/1000 : ℝ)^closingExponent.val < 1 := by
-  have checked : (2 : ℚ)^65 * (979/1000 : ℚ)^closingExponent.val < 1 := by
-    rw [closingExponent.property]
+theorem closing_lt : (2 : ℝ)^boundaryCoefficientExponent.val * (979/1000 : ℝ)^closingExponent.val < 1 := by
+  have checked : (2 : ℚ)^boundaryCoefficientExponent.val * (979/1000 : ℚ)^closingExponent.val < 1 := by
+    rw [closingExponent.property, boundaryCoefficientExponent.property]
     decide +kernel
   have castChecked := Rat.cast_lt (K := ℝ).mpr checked
   push_cast at castChecked
