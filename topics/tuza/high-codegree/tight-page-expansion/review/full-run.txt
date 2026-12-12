@@ -1,0 +1,13 @@
+Canonical site domain: {'contact_multisets': 2049, 'contact_orbits': 341, 'site_types': 73032, 'labelled_admissible_sites': 71405479, 'tip_automorphisms': 12}
+37,640 single-center reductions, 35,392 sites retained
+Verified core templates: 20451
+35392 0 36241408 36207482 33926 1387154 0 73414656
+ordered configurations 15031123968, without a template 623858
+ordered 623858 canonical 110811
+weights 0 preliminary.json
+weights 1 exact.json
+100119 initial, 712 adjacent, 98321 full, 4 tight Hall exclusions, 98317 final, 10479 sites, 92 demand signatures
+candidate edge counts 0=1021 1=2402 2=8120 3=10160 4=12157 5=13001 6=12790 7=10928 8=8971 9=6988 10=4890 11=2995 12=1933 13=1032 14=518 15=241 16=128 17=32 18=10
+minimum 9999 on 6 pairs, first 5117, max weight 10000
+minimum 36 on 122 pairs, first 3099, max weight 36
+public signature order agrees exactly

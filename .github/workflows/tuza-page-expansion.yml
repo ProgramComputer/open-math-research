@@ -1,0 +1,42 @@
+name: Tuza tight-edge page incidence
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/tight-page-expansion/**'
+      - 'topics/tuza/high-codegree/four-clique-diamonds/**'
+      - 'topics/tuza/high-codegree/tight-edge-matching/**'
+      - 'topics/tuza/high-codegree/missing-fork/**'
+      - 'topics/tuza/high-codegree/adaptive-missing-paw/review/**'
+      - 'topics/tuza/book-four-eleven/incidence/link.hpp'
+      - '.github/workflows/tuza-page-expansion.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/tight-page-expansion
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install nauty
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends nauty
+      - name: Regenerate the catalogue and check every endpoint pair
+        run: python3 -B check.py --save-catalogue "$RUNNER_TEMP/tuza-pages.json"
+      - name: Reconstruct signatures and matchings independently
+        run: |
+          python3 -B review/check.py --survivors "$RUNNER_TEMP/tuza-pages.json" \
+            --exclusions ../four-clique-diamonds/certificates/tight-exclusions.json \
+            --weights review/exact.json saturated-fifteen.json saturated-twenty-four.json \
+            --minimum 36 1 4 --signatures review/signatures.json
+      - name: Regenerate the unmatched links and check the five terminal reductions
+        run: |
+          python3 -B unmatched/verify.py --geng nauty-geng
+          python3 -B unmatched/review/replay.py nauty-geng
+          python3 -B unmatched/check-five-example.py

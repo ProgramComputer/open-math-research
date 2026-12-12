@@ -1,0 +1,3 @@
+10 generated 754464 ordinary 701099 eligible 580 single-reduced 175 candidates 405
+11 generated 14667433 ordinary 14023977 eligible 30678 single-reduced 3723 candidates 26955
+Overweight matchings by order: {10: 107, 11: 603} surviving partitions: 5 all reduced; unmatched weight at most 144/36.

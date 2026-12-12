@@ -8,6 +8,8 @@ At degree at most eleven and book number at most five, the edges contained in si
 
 One can choose a spanning diamond in every four-clique, simultaneously keeping every edge in at most four chosen diamonds and each tight edge in at most three. [Diamond selection and verification](high-codegree/four-clique-diamonds/README.md)
 
+For every subset of the tight edges, at least as many edge–common-neighbor incidences leave its covered vertices as it has edges. In particular at least one vertex in nine is unmatched. [Page-incidence theorem and density bounds](high-codegree/tight-page-expansion/README.md)
+
 The five common neighbors of an edge in six four-cliques must induce $K_{2,3}$ in an edge-minimal counterexample at maximum degree eleven and book number five. In particular, every edge of a five-clique lies in at most five four-cliques. [House exclusion and certificates](high-codegree/missing-path/README.md) · [Earlier two-shape theorem](high-codegree/missing-fork/README.md)
 
 For every finite simple graph $G$, Tuza asks whether the minimum number $\tau(G)$ of edges meeting all triangles is at most twice the maximum number $\nu(G)$ of edge-disjoint triangles. [Primary statement](https://doi.org/10.1007/BF01787705) · [Tracking issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) · [Eligibility and source checks](eligibility.md)

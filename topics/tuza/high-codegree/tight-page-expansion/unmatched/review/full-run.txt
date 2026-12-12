@@ -1,0 +1,8 @@
+10 generated 754464 ordinary 701099 eligible 580 supported before cone 295 matchings 589 over 144 107 cone reductions 0 final 107
+11 generated 14667433 ordinary 14023977 eligible 30678 supported before cone 19133 matchings 39224 over 144 631 cone reductions 28 final 603
+JCpdbZ[\dU? 180 packing 10 known selected 20 additional spoke budget 0 degree-ten twin False
+IEhvEtmn? 180 packing 10 known selected 20 additional spoke budget 0 degree-ten twin True
+JCQfRh\nDs? 148 packing 13 known selected 22 additional spoke budget 4 degree-ten twin False
+JCQfRh\nDs? 148 packing 10 known selected 20 additional spoke budget 0 degree-ten twin False
+JCQfRh\nDs? 148 packing 13 known selected 22 additional spoke budget 4 degree-ten twin False
+710 heavy marked links, 5 joint forced graphs, weights {180: 2, 148: 3}

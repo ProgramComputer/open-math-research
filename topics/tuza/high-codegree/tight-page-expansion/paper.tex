@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{Common neighbors outside the tight-edge matching in a minimal Tuza counterexample}
+\author{ProgramComputer}
+\date{December 12, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider an edge-minimal counterexample to Tuza's triangle packing--covering conjecture with maximum degree at most eleven and book number at most five. Call an edge tight if it belongs to six four-cliques. Every subset of the tight matching sends at least its cardinality in edge--common-neighbor incidences outside the vertices it covers. At least half its cardinality in distinct exiting triangles have all three edges in five triangles. Integral flow routes one incidence-disjoint path from each tight edge to an unmatched observer with terminal capacity four. At least one vertex in nine is unmatched. The proof uses explicit integer weights on 92 isomorphism types and two independent finite checks.
+\end{abstract}
+\section{Statement}
+Write $\nu(G)$ for the maximum size of a packing of edge-disjoint triangles and $\tau(G)$ for the minimum number of edges covering all triangles. Tuza conjectured $\tau(G)\le 2\nu(G)$ for finite simple graphs \cite{tuza}. Throughout, suppose $G$ is an edge-minimal counterexample, $\Delta(G)\le11$, and each edge lies in at most five triangles. By the matching and endpoint results \cite{matching,degree}, the edges $T$ contained in six four-cliques form a matching of degree-eleven endpoints. The five common neighbors, called pages, of any tight edge induce $K_{2,3}$. For $S\subseteq T$ let $V(S)$ be the union of its endpoints.
+\begin{theorem}
+At least $|S|$ incidences $(e,z)$ with $e\in S$ have page $z\notin V(S)$. At least $\lceil |S|/2\rceil$ such incidences yield triangles in which all three edges lie in exactly five triangles. In the directed incidence graph after contracting each tight edge, one can send an incidence-disjoint path from each tight edge to an unmatched vertex, with at most four paths ending at each vertex. Consequently
+\[
+9|T|\le4|V(G)|,\qquad 12|T|\le|E(G)|.
+\]
+\end{theorem}
+\section{Local inequalities}
+The link of $z$ is $G[N(z)]$. For an incidence $(xy,z)$ let $C$ be the common neighbors of $x,y$ in that link. Let $A$ and $B$ be the remaining neighbors of $x$ and $y$ in the link, omitting the edge $xy$ itself. The set $C$ is independent and has size two or three. The book bound gives $|A|,|B|\le4-|C|$. Keep the internal graphs of $A,B$ and all their adjacencies to $C$. Quotient by simultaneous relabeling of $C$, relabeling of the two private sets and interchange of the sides. The resulting signature is visible both from the observer link and from the pair of endpoint links. Every retained adjacency is visible in one of the two endpoint links.
+\begin{lemma}
+Opposite edges of a four-clique cannot both be tight.
+\end{lemma}
+\begin{proof}
+If $xy$ is tight and $a,b$ are adjacent pages, choose $a$ on the side of size two. The edge $xa$ already has four common neighbors among $y$ and the three pages adjacent to $a$. Only one further common neighbor is possible. No third page is adjacent to both $a,b$. Hence $x$ has degree at most two in $G[N(a)\cap N(b)]$, as does $y$. These two vertices are adjacent, whereas each edge of $K_{2,3}$ meets a vertex of degree three.
+\end{proof}
+For a potential on signatures, the outgoing weight of a tight edge is the sum over its five pages. The incoming weight sums the incidences observed at its two endpoints.
+\begin{lemma}
+There are three nonnegative integer potentials with the following bounds at every tight edge. The final two rows give weight only when both spokes to the observing page lie in five triangles. At any unmatched vertex the incoming weight for the first potential is at most 144.
+\end{lemma}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Potential & Maximum weight & Minimum surplus & Attaining rows\\
+\midrule
+Routing & 36 & 36 & 122\\
+Fifteen signatures & 6 & 1 & 35\\
+Twenty-four signatures & 8 & 4 & 69\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+The accompanying tables give all three potentials explicitly. Of the 100,119 remaining endpoint pairs in the matching catalogue, 98,321 have both ends of degree eleven and no other incident tight edge. Four more have explicit packing--cover reductions \cite{diamonds}. The remaining 98,317 yield 92 signatures. At a fixed endpoint an incoming tight edge avoids the opposite endpoint and cannot join two shared pages, by the preceding lemma. In each individual link maximize incoming weight over matchings using each specified subset of shared pages. Combine two matchings only when their shared-page subsets are disjoint. All actual incoming incidences occur in this relaxation. Subtracting its optimum from the outgoing weight gives the tabulated minima. A separate verifier reconstructs both links on a common vertex set and enumerates matchings directly on their union. In the two restricted potentials every positive signature satisfies $|A|=|B|=4-|C|$, so each spoke has exactly $1+|C|+(4-|C|)=5$ common neighbors.
+
+For the routing potential, exceeding 144 at an unmatched vertex requires five disjoint marked edges in its link. Thus the link has ten or eleven vertices. Each link vertex has degree two through five and belongs to at most five link triangles. The certificate package enumerates all such graphs, including disconnected ones, and tests marked matchings. After single-center reductions 107 overweight markings at order ten and 603 at order eleven remain. For each marked tight edge its page graph prescribes the remaining exterior common neighbors. Enumerating all identifications of those exterior vertices, subject to the degree, book and four-clique bounds, leaves five labeled partitions. In three, ten packed triangles pay for twenty selected edges. In the other two, thirteen pay for twenty-two selected edges and all additional spokes, at most four. Each witness applies to every ambient completion. The accompanying unmatched-observer proof supplies the gluing rules, transfer argument and literal witnesses. An independent enumeration starting from the generator reproduced the five cases.
+\end{proof}
+\section{Cuts and flow}
+Sum the outgoing-minus-incoming lower bound over $S$ and discard incoming terms whose origins are outside $S$. Internal weights cancel exactly. With the first potential this leaves at least $36|S|$ outgoing weight, hence at least $|S|$ exiting incidences. With the third it leaves at least $4|S|$ weight at capacity eight, and thus at least $\lceil |S|/2\rceil$ exiting saturated triangles. Each such triangle has a unique tight edge. The second potential yields at least $\lceil |S|/6\rceil$ incidences in just fifteen saturated signatures.
+
+Place one node at each tight edge and unmatched vertex. Each incidence gives a unit-capacity arc from its edge to the node containing its page. Add a unit source arc to each tight edge and a terminal arc of capacity four from each unmatched vertex to the sink. For a cut with source-side tight edges $S$ and unmatched vertices $W$, at most $144|W|$ of the outgoing weight from $S$ can land in $W$. The cut capacity is therefore at least
+\[
+|T\setminus S|+(|S|-4|W|)+4|W|=|T|.
+\]
+Integral maximum flow and path decomposition yield the claimed routing. Writing $U=V(G)\setminus V(T)$ gives $|T|\le4|U|$. Each of the final incidence arcs ending at $z\in U$ requires two disjoint neighbors there, so $2|T|\le\sum_{z\in U}d(z)$. The identities $|V(G)|=2|T|+|U|$ and $2|E(G)|=22|T|+\sum_{z\in U}d(z)$ finish the proof.
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs, \emph{Graphs and Combinatorics} 6 (1990), 373--380. \url{https://doi.org/10.1007/BF01787705}.
+\bibitem{matching} ProgramComputer, Tight edges form a matching, research PR 513. \url{https://github.com/ProgramComputer/open-math-research/pull/513}.
+\bibitem{degree} ProgramComputer, Endpoint degrees and four-clique density, research PR 514. \url{https://github.com/ProgramComputer/open-math-research/pull/514}.
+\bibitem{diamonds} ProgramComputer, Choosing a diamond in every four-clique, research PR 515. \url{https://github.com/ProgramComputer/open-math-research/pull/515}.
+\end{thebibliography}
+\end{document}
