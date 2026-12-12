@@ -36,3 +36,13 @@ The [first stable build](https://github.com/ProgramComputer/open-math-research/a
 At [research commit 2a9f682b](https://github.com/ProgramComputer/open-math-research/commit/2a9f682bab292dfc63bb4f30ff7f47aa6113213d), Lean 4.36.0 built the full development and both the official checker and Rust Nanoda accepted 16,989 declarations. The closed export SHA-256 is `79a7410830d40b9b15c2e27a66b418e195b6c6e0fe0474d9817fffd217b905ed`. All six theorem types exactly matched their independent statement constants. Each used only `propext`, `Classical.choice` and `Quot.sound`. [Hosted stable build and replay](https://github.com/ProgramComputer/open-math-research/actions/runs/48931856420)
 
 The checked roots are `CubicSolution.checkedRange`, `CubicSolution.checkedCritical`, `CubicSolution.checkedNorm`, `CubicSolution.checkedCollisions`, `CubicSolution.checkedTail` and `CubicLowerSolution.checkedLower`. The implementation counts solutions to the affine equation and proves the collision count for every allowed interval. [Independent recheck of the port](port-review.md)
+
+## Publication replay
+
+The [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/48932313949) at [commit 0fa1fdc8](https://github.com/ProgramComputer/open-math-research/commit/0fa1fdc8f64851052e78c1748ce72b8a5b254d32) rebuilt the reviewed sources and reproduced the complete research export byte for byte. Both kernels accepted all 16,989 declarations. All six axiom audits and exact statement comparisons passed.
+
+## Archived proof sources
+
+[Version DOI 10.5281/zenodo.25112612](https://doi.org/10.5281/zenodo.25112612) · [Verified main commit bd8cc37e](https://github.com/ProgramComputer/open-math-research/commit/bd8cc37ea3a6c527b05c5fa657c96085af097db4) · [Publication replay on that commit](https://github.com/ProgramComputer/open-math-research/actions/runs/48932561217)
+
+The public ZIP contains the eight topic Lean sources and four imported shared Lean modules, with their repository-relative paths. An unauthenticated download matched the verified commit byte for byte for all twelve files. Its SHA-256 is `6512e29555a7803e9ed7b878359b9d0c886c3e960f24cf6ba7b48ea21109c48a`.

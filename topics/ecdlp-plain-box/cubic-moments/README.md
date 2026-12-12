@@ -17,6 +17,8 @@ Kaarelson's Lemma F already bounds the same lower tail by $56/X$ in its range an
 
 **🟩 Full · Lean 4.36.0** for the exact prefix moments, the arithmetic threshold and both orbit tail estimates.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25112612.svg)](https://doi.org/10.5281/zenodo.25112612)
+
 The official kernel and Rust Nanoda replayed the six statements from the independent specification. [Lean sources](lean/) · [Verification record](verification.md) · [Independent blind review](blind-review.md)
 
 ## Independent enumeration
