@@ -1,0 +1,15 @@
+raw candidates 2732840, four-clique rejections 33602, cone reductions 1837178, retained 862060, orbits 31033
+checked up to 5000
+checked up to 10000
+checked up to 15000
+checked up to 20000
+checked up to 25000
+checked up to 30000
+independent representative prices 0..31033 regenerated
+Product 30060 nodes, 17209 leaves, 627 protected leaves, 23172 subsets, 0 gap boxes.
+Product 31767 nodes, 17554 leaves, 450 protected leaves, 24823 subsets, 266 gap boxes.
+All residual facet lists match, weighted products 44064.
+Direct simultaneous tip permutations and independent private/center relabelings: 36 canonical triples, weight 44064
+Product 44637 nodes, 22787 leaves, 9939 protected leaves, 40449 subsets, 54 gap boxes.
+All residual facet lists match, weighted products 1090.
+Direct simultaneous tip permutations and independent private/center relabelings: 45 canonical triples, weight 1090

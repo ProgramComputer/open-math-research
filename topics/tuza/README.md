@@ -6,7 +6,7 @@ At book number at most five, the common neighborhood of any triple in an edge-mi
 
 At maximum degree eleven and book number five, an exact reduction excludes every edge in six four-cliques from a minimal counterexample. Each edge belongs to at most five four-cliques. [Argument and verification](high-codegree/five-four-cliques/README.md)
 
-A triangle with four common neighbors in such a counterexample has no edge among those neighbors. Equivalently a five-page common graph with a universal vertex must be a star. [Proof and independent replays](high-codegree/independent-four-pages/README.md)
+Every triangle in an edge-minimal counterexample of maximum degree at most eleven and book number at most five has at most three common neighbors. Thus the common neighbors of each edge induce a graph of maximum degree at most three. The proof uses the earlier result that four common neighbors would be independent. [Theorem and verification](high-codegree/three-common-neighbors/README.md) · [Earlier independence theorem](high-codegree/independent-four-pages/README.md)
 
 Two nonadjacent degree-eleven vertices with the same neighborhood cannot have a triangle there which every other common neighbor meets at exactly one vertex, assuming at most five triangles and five four-cliques per edge. [False-twin theorem and independent matching checks](high-codegree/false-twin-triangle/README.md)
 

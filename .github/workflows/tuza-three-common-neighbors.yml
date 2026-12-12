@@ -1,0 +1,24 @@
+name: Tuza three common neighbors
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/three-common-neighbors/**'
+      - '.github/workflows/tuza-three-common-neighbors.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/three-common-neighbors
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Regenerate neighborhood prices and verify both product partitions
+        run: python3 -B product-review/compact.py .
+      - name: Verify residual packing and cover in each ambient completion
+        run: python3 -B literals/check.py

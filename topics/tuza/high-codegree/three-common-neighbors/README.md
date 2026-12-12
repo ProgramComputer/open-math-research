@@ -1,0 +1,7 @@
+# At most three four-cliques through a triangle
+
+**Partial theorem.** In a finite simple edge-minimal counterexample to Tuza’s triangle packing–covering inequality with maximum degree at most eleven and at most five triangles through each edge, every triangle has at most three common neighbors. Equivalently, it belongs to at most three four-cliques. For every edge, its common neighbors therefore induce a graph of maximum degree at most three. [Proof](proof.md) · [Tuza’s conjecture](https://doi.org/10.1007/BF01787705)
+
+**Lean or Rocq verification is ⬜ None.** Two independent agent-assisted reviews checked the packing and covering argument and its finite certificates. The first regenerated the full product of local neighborhoods up to its recorded residual cases. The second checked all 81 residual triples, including possible triangles using vertices outside the recorded neighborhoods. [Verification and build commands](verification.md) · [Product review](product-review/README.md) · [Residual review](literals/README.md)
+
+The previous theorem forced four common neighbors to be independent. Excluding that final case leaves only common-neighbor graphs of maximum degree at most three throughout the degree-eleven, book-five investigation. Tuza’s inequality for that graph class remains open. [Earlier independence theorem](../independent-four-pages/README.md) · [Research tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
