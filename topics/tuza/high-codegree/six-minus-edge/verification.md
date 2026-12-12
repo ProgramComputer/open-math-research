@@ -27,4 +27,6 @@ python3 -B mixed/check.py
 python3 -B six-spikes/check.py
 ```
 
+The initial Ubuntu replay exposed a missing standard header declaring the 64-bit mask type in the empty-case checker. The corrected source includes that header explicitly. The local replay produced the same transcript. [Initial compiler diagnostic](https://github.com/ProgramComputer/open-math-research/actions/runs/48971826482)
+
 The cap on triangle multiplicity rules out an intersection of exactly two vertices. The prior triangle bound rules out an intersection of exactly three. An intersection of four gives either a six-clique or the induced graph handled here. This exhausts intersections of distinct five-cliques that contain an edge. Whether a single five-clique can occur under these hypotheses remains open in this investigation. [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
