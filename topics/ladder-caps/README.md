@@ -6,6 +6,8 @@ The graph is $P_2\square P_n$ without wraparound. The polynomial counts unordere
 
 **Formal verification · 🟩 Full Lean 4.36.0.** [Proof assembly](classification-lean/CapFinalClassification.lean) · [Verification record](verification.md) · [Blind review](review/classification-blind.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/doi/10.5281%2Fzenodo.25124472.svg)](https://doi.org/10.5281/zenodo.25124472)
+
 [Cap one](../ladder-one/proof.md), [cap two](../ladder-two/proof.md), [cap three](../ladder-three/proof.md), [cap four](../ladder-four/proof.md) and [cap five](../ladder-five/proof.md) supply the positive proofs. The witnesses for larger caps combine exact finite checks with the [uniform proof](proof.md).
 
 | Cap | Reason a row has nonreal zeros |
