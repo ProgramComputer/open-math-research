@@ -2,6 +2,8 @@
 
 A reduction consists of marked edges, a packing and selected edges that cover every triangle on those marked edges, contain all spent unmarked edges and cost at most two per packed triangle. These results identify configurations excluded from an edge-minimal counterexample to Tuza’s inequality. The degree-eleven case with unrestricted book number remains open in the sources searched. Formal verification for all results is **⬜ None**. [Tuza’s statement](https://doi.org/10.1007/BF01787705) · [Puleo’s framework](https://doi.org/10.1016/j.ejc.2015.03.006) · [Source screen](../eligibility.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
 
+A 29-vertex graph defeats the rule that marks only edges at the two fixed centers or edges in five triangles, even when every triangle is known. A different pair of vertices gives an explicit reduction. [Method obstruction](fixed-center-obstruction/README.md)
+
 | Configuration | Reviewed conclusion |
 |---|---|
 | [Five common neighbors span at most six edges](three-missing/README.md) | Weighted packings exclude all three seven-edge common graphs left by the earlier clique and seven-vertex reductions. |

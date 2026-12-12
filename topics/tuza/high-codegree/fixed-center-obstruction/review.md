@@ -1,0 +1,20 @@
+# Review of the full-revelation marking obstruction
+
+**Verdict.** The restriction argument is valid for the fixed rule that permits marking only edges incident with the specified centers 0 and 1, or edges with five revealed triangles. Both completions work. The smaller one has 29 vertices, 88 edges and 86 triangles. This is an agent-assisted review of the new transfer argument by an agent who did not develop that argument. The reviewer wrote the earlier 17-vertex obstruction and did not perform an independent review of that underlying obstruction.
+
+I reconstructed the 17-vertex input from its two private masks and five contact masks per side, using a separate script and no imports from the producer. I enumerated triangles by vertex triples. The starting graph has 56 edges and 59 triangles. I also rebuilt the exact C++ obstruction checker and compared its packing counts with the earlier transcript.
+
+| Graph | Vertices | Edges | Triangles | Edge counts by number of triangles (2, 3, 4, 5) |
+|---|---:|---:|---:|---|
+| Shared-helper completion | 30 | 90 | 87 | 45, 23, 8, 14 |
+| Smaller completion | 29 | 88 | 86 | 41, 26, 7, 14 |
+
+In each graph the old graph is induced and the old centers' links are unchanged. The maximum degree is eleven. Every edge is in two to five triangles. Every edge in five triangles has at most six edges among its common neighbors. No triangle has four common neighbors, so the prior bound for four common neighbors holds. The full eligible edge set is the same set of 21 old edges in both completions and the starting graph. There is no eligible new edge. The 30-vertex completion can reveal all seven distinct first tips simultaneously while preserving their intended incidences. I independently checked that every new triangle in both completions uses at least two new edges.
+
+**Transfer.** For any packing and cover obeying the full graph's marking rule, every mark is an old permissible mark. An old triangle can only meet selected old edges. For each new packed triangle at least two new edges are spent and must be selected, since none can be marked. Distinct packed triangles spend distinct edges. When restricting to the old graph, dropping all new selected edges and all new packed triangles therefore preserves the budget inequality, and the old marks and selected old edges protect every old triangle they must protect. If the old packing is empty, the budget forces the old selection empty. This is impossible because the mark set is nonempty and every old edge is in an old triangle. The result would thus be a valid old reduction, which the earlier exact checker excludes.
+
+The same completion defeats adaptive partial revelations under the fixed rule. A center link specified by the initial data remains exact throughout. Any edge marked on the basis of five distinct revealed triangles has already saturated the book cap, so every triangle on that edge is already present. A valid partial certificate would consequently remain valid in the full completion, contrary to the transfer. This reasoning assumes the partial data retain the original known graph and that the rule uses the original centers. Enlarging the set of eligible marks, changing centers, or using other inference rules is outside the claim.
+
+**Explicit unrestricted reduction.** The smaller completion has a private four-clique on vertices 3, 8, 19 and 20. Mark its five edges other than the base (3,8). Select (3,8) and (19,20), and pack the triangle (3,19,20). Both private vertices have all their neighbors in this four-clique, so any triangle on a marked edge lies in the four-clique. Its four triangles meet one of the two selected edges. The spent edges are marked or selected and the budget is exactly two. I checked this certificate against every full triangle by exact edge sets. Thus the completion is not an edge-minimal counterexample. The result is an obstruction for the marking rule, not a counterexample to Tuza or the degree-eleven, book-five subclass.
+
+The [independent reconstruction](review_graph.py) takes [the site pair](site-pair.txt) as its argument.
