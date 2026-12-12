@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Six four-cliques through an edge in Tuza's triangle packing--covering problem}
+\author{ProgramComputer}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In an edge-minimal counterexample of maximum degree at most eleven and
+book number at most five, the common neighbors of an edge in six
+four-cliques must induce $K_{2,3}$. Consequently an edge of a five-clique
+is in at most five four-cliques. The new step excludes the house as the
+induced graph on five common neighbors. The computer-assisted proof
+treats the final two neighborhood pairs by extending small packing and
+cover certificates through a weighted matching on at most three new vertices.
+\end{abstract}
+
+Tuza asks whether $\tau(G)\le 2\nu(G)$ for every finite simple graph,
+where $\tau$ is the triangle edge transversal number and $\nu$ is the
+edge-disjoint triangle packing number~\cite{tuza}. The book number is
+the maximum number of triangles on a single edge.
+\begin{theorem}
+Let $G$ be minimal under edge deletion among counterexamples of maximum
+degree at most eleven and book number at most five. No edge of $G$ has
+five common neighbors inducing the complement of a path of length four.
+\end{theorem}
+
+\begin{proof}
+A local witness consists of marked edges $M\ne\varnothing$, a packing $S$
+and a set $X$ of edges with $|X|\le2|S|$. We check that $E(S)\subseteq
+M\cup X$ and that $X$ hits all triangles containing a mark. Deleting
+$M\cup X$ then decreases the packing number by at least $|S|$ while
+costing at most $|X|$ in the extension of a cover. Hence such a witness
+contradicts minimality. An edge in at most one triangle is already reducible.
+
+Assume the endpoints are $0,1$ and the five tips in path order are
+$2,3,4,5,6$. Each center has at most five private neighbors and the
+two sets are disjoint. Record the private graph at each center and
+the parents of each tip in it. The contact bounds are $(1,2,2,2,1)$.
+Every used private vertex has private degree plus number of contacts
+between two and five. These are necessary conditions on all ambient
+graphs. Relabel private slots independently and restore the relative
+path reversal when combining sites.
+
+The two-center packing and cover construction of~\cite{fork} uses
+only these contact lists, the core graph and the common tip
+permutations. With the present core, 211,943 of 320,534 site types
+reduce singly. There are 32,990 checked core templates.
+Every local extension is charged its selected edges minus twice the
+number of triangles added. The disjoint private sets and the core's
+free spokes allow the two local packings to extend the core packing.
+The local extension routine expands 111,197,184 costs. Among
+$2(108591)^2$ ordered pairs with relative orientations, 4,004 have no
+template within budget. Quotienting by simultaneous path reversal,
+private labels and center exchange leaves 1,858. The book bound
+removes eight. Earlier bounds on the size and, in the six-edge case,
+degree sequence of a five-element common graph remove a further 42
+and 221 respectively~\cite{fork}.
+
+Of the remaining 1,587 pairs, 1,460 admit reductions packing a
+selected but unspent rim $ab$ with a common parent $w$ and selecting
+$aw,bw$. Further packing or marking choices reduce 28 pairs.
+The checked certificates give $M,S,X$ explicitly; any off-center
+mark already lies in five distinct, covered triangles.
+For each of the last 99 pairs, a tip $v$ has eight fixed neighbors.
+It has at most three further neighbors, all outside the two old
+neighborhoods. The unknown link edges are cross edges between
+private sets, new-to-old edges excluding the old centers, and
+new-to-new edges. For 97 pairs, exact Boolean union verifies coverage
+of all 848,982,960 labelled assignments satisfying the spoke
+triangle bounds. A positive record has its packing present and its
+unhit triangles on marked stars absent. Other marks require five
+present, hit triangles. A structural record already contradicts a
+previous bound~\cite{fork}.
+
+For the other two pairs $v=4$. Enumerate the sixteen choices for
+four unknown cross edges. An old packing $P$ and selection $X_0$
+cover all old centered triangles, with spent unselected edges
+incident to a center. Of the six old neighbors of $v$ other than
+$0,1$, let $B$ have spent spokes and $F$ selected spokes. If $W$
+is the new neighbor set, select the spokes to $Q\subseteq W$.
+Let $U$ be the rims incident to $W$ avoiding $F\cup Q$. Choose
+a matching $L$ of rims incident to $W$ avoiding $B$, pack its cones
+at $v$ and select $U\cup L$. This covers each new centered triangle,
+and the new triangles use fresh rims and free spokes. The deficit is
+\[
+ |X_0|-2|P|+|Q|+|U|-|L|-|L\cap U|.
+\]
+An exhaustive matching recursion tests this expression for each
+assignment of old cross edges, sorted new incidence masks and internal
+edges of $W$. The 252 and 203 old certificates cover all 2,008,577
+tested representatives per pair with nonpositive deficit. All three
+stars can now be marked in the ambient graph. The finite data, exact
+replay and independent reconstruction accompany this proof~\cite{data}.
+\end{proof}
+
+\begin{theorem}
+Under the same hypotheses, six four-cliques through an edge force
+the common graph to be $K_{2,3}$. An edge in a five-clique lies in at
+most five four-cliques.
+\end{theorem}
+\begin{proof}
+Four-cliques through an edge correspond to edges between its common
+neighbors. Four common neighbors spanning six edges would give a
+forbidden six-clique~\cite{fork}. Fewer common neighbors cannot span
+six edges. For five common neighbors the preceding two-shape result
+gives at most six edges and, at equality, the house or $K_{2,3}$.
+The theorem excludes the house. An edge of a five-clique has a
+triangle among its common neighbors.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} 6 (1990), 373--380.
+\href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+\bibitem{fork} ProgramComputer, A missing-fork exclusion for Tuza's
+triangle packing--covering problem (2026).
+\href{https://github.com/ProgramComputer/open-math-research/tree/70d4ec919f2492bc3bf5b8246aeb465ca1f311f6/topics/tuza/high-codegree/missing-fork}{Proof and exact certificates}.
+\bibitem{data} ProgramComputer, House exclusion, finite data and
+agent-assisted independent review (2026).
+\href{https://github.com/ProgramComputer/open-math-research/issues/343}{Research record and software links}.
+\end{thebibliography}
+\end{document}

@@ -3,7 +3,9 @@
 #include <array>
 #include <iostream>
 
-int main() {
+int main(int argc, char **argv) {
+    if (argc > 2) return 3;
+    const unsigned missing = argc == 2 ? std::stoul(argv[1]) : 519;
     using incidence::Graph;
     int mask;
     while (std::cin >> mask) {
@@ -25,11 +27,10 @@ int main() {
             link.neighbors[b] |= 1U << a;
         };
         for (int a = 1; a <= 5; ++a) join(0, a);
+        index = 0;
         for (int a = 1; a <= 5; ++a) {
-            for (int b = a + 1; b <= 5; ++b) {
-                if (a == 1 && b <= 4) continue;
-                if (a == 4 && b == 5) continue;
-                join(a, b);
+            for (int b = a + 1; b <= 5; ++b, ++index) {
+                if (!(missing >> index & 1U)) join(a, b);
             }
         }
         std::array<int, 5> label{};

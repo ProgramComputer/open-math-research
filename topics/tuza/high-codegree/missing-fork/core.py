@@ -6,8 +6,8 @@ import gzip
 ABSENT = {(2, 3), (2, 4), (2, 5), (5, 6)}
 
 
-def check_templates(path, output):
-    ordered = [e for e in combinations(range(7), 2) if e not in ABSENT]
+def check_templates(path, output, absent=ABSENT):
+    ordered = [e for e in combinations(range(7), 2) if e not in absent]
     masks = {e: 1 << i for i, e in enumerate(ordered)}
     triangles = []
     for t in combinations(range(7), 3):

@@ -1,0 +1,99 @@
+{
+  "two_center": {
+    "positive": 1488,
+    "offstar_mark_uses": 15,
+    "families": {
+      "mixed": 1460,
+      "direct": 13,
+      "partial-core": 4,
+      "reserved-rim": 11
+    }
+  },
+  "totals": {
+    "packing": 47893,
+    "boxes": 205986,
+    "assignments": 848982960,
+    "uncovered": 0,
+    "offstar_witnesses": 9710,
+    "offstar_marks": 10751,
+    "book": 732,
+    "six_edge_degree": 220,
+    "seven_edges": 28
+  },
+  "six_anchors": {
+    "templates": {
+      "1481": 252,
+      "1586": 203
+    },
+    "by_pivot_count": {
+      "1481": [
+        {
+          "canonical": 7,
+          "labelled": 7
+        },
+        {
+          "canonical": 575,
+          "labelled": 575
+        },
+        {
+          "canonical": 39731,
+          "labelled": 78346
+        },
+        {
+          "canonical": 1968264,
+          "labelled": 11462506
+        }
+      ],
+      "1586": [
+        {
+          "canonical": 7,
+          "labelled": 7
+        },
+        {
+          "canonical": 575,
+          "labelled": 575
+        },
+        {
+          "canonical": 39731,
+          "labelled": 78346
+        },
+        {
+          "canonical": 1968264,
+          "labelled": 11462506
+        }
+      ]
+    }
+  },
+  "upstream": {
+    "domain": {
+      "sites": 320534,
+      "omitted": 211943,
+      "retained": 108591,
+      "interior_triangles": {
+        "0": 149720,
+        "1": 49508,
+        "2": 11657,
+        "3": 1051,
+        "4": 7
+      }
+    },
+    "core_templates": 32990,
+    "pair_catalogue": {
+      "rows": 4004,
+      "orbits": 1858,
+      "reason": {
+        "live": 1587,
+        "six_edge_degree": 221,
+        "seven_edges": 42,
+        "book": 8
+      },
+      "row_reason": {
+        "live": 3465,
+        "six_edge_degree": 443,
+        "seven_edges": 84,
+        "book": 12
+      }
+    }
+  },
+  "pivot_pair_count": 97
+}

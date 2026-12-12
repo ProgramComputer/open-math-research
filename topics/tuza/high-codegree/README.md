@@ -2,7 +2,7 @@
 
 A reduction consists of marked edges, a packing and selected edges that cover every triangle on those marked edges, contain all spent unmarked edges and cost at most two per packed triangle. These results identify configurations excluded from an edge-minimal counterexample to Tuza’s inequality. The degree-eleven case with unrestricted book number remains open in the sources searched. Formal verification for all results is **⬜ None**. [Tuza’s statement](https://doi.org/10.1007/BF01787705) · [Puleo’s framework](https://doi.org/10.1016/j.ejc.2015.03.006) · [Source screen](../eligibility.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
 
-If the five common neighbors of a five-triangle edge span six edges in an edge-minimal counterexample at degree eleven and book number five, their graph is a house or $K_{2,3}$. A third center excludes the missing-fork shape that obstructed two fixed centers. [Missing-fork proof and certificates](missing-fork/README.md) · [Fixed-center obstruction](fixed-center-obstruction/README.md) · [Direct reduction for every completion of the original pair](changing-centers/README.md)
+The five common neighbors of an edge in six four-cliques must induce $K_{2,3}$ in an edge-minimal counterexample at maximum degree eleven and book number five. In particular, every edge of a five-clique lies in at most five four-cliques. [House exclusion and certificates](missing-path/README.md) · [Earlier two-shape theorem](missing-fork/README.md)
 
 | Configuration | Reviewed conclusion |
 |---|---|

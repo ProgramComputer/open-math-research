@@ -18,14 +18,40 @@ struct Core {
     int cost, left, right;
 };
 
-int flip(int mask) {
-    const int b = ((mask >> 1) ^ (mask >> 2)) & 1;
-    return mask ^ (b << 1) ^ (b << 2);
+using TipOrder = std::array<int, 5>;
+using BoundaryOrder = std::array<int, boundaries>;
+
+BoundaryOrder relabel(const TipOrder &p) {
+    TipOrder sorted = p;
+    std::sort(sorted.begin(), sorted.end());
+    if (sorted != TipOrder{0, 1, 2, 3, 4}) throw std::runtime_error("invalid tip permutation");
+    std::array<int, 32> image{};
+    for (int mask = 0; mask < 32; ++mask)
+        for (int i = 0; i < 5; ++i)
+            if ((mask >> i) & 1) image[mask] |= 1 << p[i];
+    BoundaryOrder result{};
+    for (int j = 0; j < boundaries; ++j) result[j] = 32 * image[j / 32] + image[j % 32];
+    return result;
 }
 
 int main(int argc, char **argv) {
-    if (argc != 4) return 1;
-    std::ifstream prices(argv[1], std::ios::binary);
+    if (argc != 4 && argc != 5) return 1;
+    std::vector<BoundaryOrder> orders;
+    if (argc == 5) {
+        std::ifstream input(argv[4]);
+        TipOrder p{};
+        while (input >> p[0]) {
+            for (int j = 1; j < 5; ++j)
+                if (!(input >> p[j])) throw std::runtime_error("incomplete tip permutation");
+            orders.push_back(relabel(p));
+        }
+        if (!input.eof() || orders.empty()) return 2;
+    } else {
+        orders = {relabel({0,1,2,3,4}), relabel({0,2,1,3,4})};
+    }
+    std::ifstream file;
+    if (std::string(argv[1]) != "-") file.open(argv[1], std::ios::binary);
+    std::istream &prices = std::string(argv[1]) == "-" ? std::cin : file;
     std::ifstream cores(argv[2]);
     std::ofstream exceptions(argv[3]);
     if (!prices || !cores || !exceptions) return 2;
@@ -50,21 +76,18 @@ int main(int argc, char **argv) {
         for (const auto &c : options)
             best[i][c.right] = std::min<int>(best[i][c.right], c.cost + rows[i][c.left]);
     }
-    std::array<int, boundaries> reflected{};
-    for (int j = 0; j < boundaries; ++j) reflected[j] = 32 * flip(j / 32) + flip(j % 32);
-
     std::uint64_t missed = 0;
     constexpr int chunk = 4096;
     for (size_t first = 0; first < rows.size(); first += chunk) {
         const size_t count = std::min<size_t>(chunk, rows.size() - first);
-        const size_t width = 2 * count, words = (width + 63) / 64;
-        // Each bit designates a right site with one of the two allowed tip orders.
+        const size_t width = orders.size() * count, words = (width + 63) / 64;
+        // Each bit designates a right site with one of the allowed tip orders.
         std::vector<std::uint64_t> affordable(boundaries * levels * words);
         std::vector<int> cardinality(boundaries * levels);
         auto offset = [&](int j, int cutoff) { return (j * levels + cutoff + radius) * words; };
         for (int j = 0; j < boundaries; ++j) {
             for (size_t bit = 0; bit < width; ++bit) {
-                auto cost = rows[first + bit / 2][bit % 2 ? reflected[j] : j];
+                auto cost = rows[first + bit / orders.size()][orders[bit % orders.size()][j]];
                 affordable[offset(j, cost) + bit / 64] |= UINT64_C(1) << (bit % 64);
             }
             for (int c = -radius; c <= radius; ++c) {
@@ -103,12 +126,12 @@ int main(int argc, char **argv) {
             for (size_t w = 0; w < words; ++w)
                 for (auto bits = remaining[w]; bits; bits &= bits - 1) {
                     const size_t bit = 64 * w + std::countr_zero(bits);
-                    exceptions << left << ' ' << first + bit / 2 << ' ' << bit % 2 << '\n';
+                    exceptions << left << ' ' << first + bit / orders.size() << ' ' << bit % orders.size() << '\n';
                     ++missed;
                 }
         }
     }
     if (!exceptions) return 5;
-    std::cout << "ordered configurations " << 2ULL * rows.size() * rows.size()
+    std::cout << "ordered configurations " << orders.size() * std::uint64_t(rows.size()) * rows.size()
               << ", without a template " << missed << '\n';
 }
