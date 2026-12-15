@@ -54,6 +54,8 @@ The [local machine-readable summary](audit.json) gives export SHA-256 `950df5291
 
 The [Linux research run](https://github.com/ProgramComputer/open-math-research/actions/runs/49435466874) compiled the proof at `bdeac73371d78cef7f526602a356f0907e6c69d9` on Ubuntu 24.04 x86-64. The official kernel, Nanoda, axiom inventory and statement comparison all passed. The downloaded `summary.json` matched the macOS summary byte for byte, including the proof export digest. Later documentation and example files leave the checked sources and verifier unchanged.
 
+The [Linux publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/49436526168) at [7d28127](https://github.com/ProgramComputer/open-math-research/commit/7d28127ce0768c173a8ae0ff94f02c433a4ffeb9) also passed all four checks. Its downloaded summary was byte-identical to the local and research summaries. Only the verification record changed before integration. [Research PR #530](https://github.com/ProgramComputer/open-math-research/pull/530) · [Publication PR #531](https://github.com/ProgramComputer/open-math-research/pull/531)
+
 ## Additional local replay
 
 The same stable distribution includes [Lean4Lean](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f) from tag `lean4-bundle-4.35` and the paranoid build of the official checker. From the output directory, with the release binaries on `PATH`, both commands exited successfully.
@@ -66,6 +68,8 @@ lean4lean --import solution.ndjson
 The paranoid checker printed `Lean default kernel accepts the solution`. Lean4Lean printed `checked 15334 declarations`. Its [importer](https://github.com/Kha/lean4lean/blob/456abe5015fc8f54ea595561fc39523d7733c93f/Main.lean#L109-L116) installs the four quotient declarations as one, and its [replay](https://github.com/Kha/lean4lean/blob/456abe5015fc8f54ea595561fc39523d7733c93f/Lean4Lean/Replay.lean#L192-L210) counts an inductive block once. Counting the 559 constructors, 496 recursors and three extra quotient names separately gives $15334+559+496+3=16392$. These additional checks used the exported file. Direct import of 4.37 binary module files by this bundled Lean4Lean version encounters an incompatible header.
 
 ## Source-only ZIP
+
+The [version-specific Zenodo archive, 10.5281/zenodo.25218309](https://doi.org/10.5281/zenodo.25218309) contains the checked sources at [main commit 23cb0a342847b80db69aa1b258ba78b12d83db22](https://github.com/ProgramComputer/open-math-research/commit/23cb0a342847b80db69aa1b258ba78b12d83db22). The public download matched the rebuilt ZIP byte for byte on December 15, 2026 UTC.
 
 The ZIP contains the nine Lean files with their module names at the top level. Its SHA-256 is `a145daf874e861cfa69b29a8e7102af923be785c3265ff2f1bf29885d63f1a2b`. The ZIP comment carries the ISC license. The files were compared byte for byte with the reviewed and compiled sources. Rebuilding from the ZIP in a directory containing only the build scripts and shared checker code produced the same local export digest and both kernels accepted it.
 

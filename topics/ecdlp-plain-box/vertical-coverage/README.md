@@ -17,6 +17,8 @@ Thus the fraction of all shifts giving at most $m^2/(5120\kappa)$ targets is at 
 
 **🟩 Full · Lean 4.37.0** for the displayed integer inequality, starting from the affine coordinate equations.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25218309.svg)](https://doi.org/10.5281/zenodo.25218309)
+
 [Independent statement](lean/VerticalStatement.lean) · [Lean proof](lean/VerticalSolution.lean) · [Build, axiom audit and both kernel replays](verification.md) · [Blind review](blind-review.md)
 
 ## What remains open
