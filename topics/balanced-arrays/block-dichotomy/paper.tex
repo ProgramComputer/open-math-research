@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cl}[1]{\left\lceil #1\right\rceil}
+\title{A divisibility criterion for real zeros of balanced arrays with two blocks}
+\author{ProgramComputer}
+\date{December 14, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count labeled binary arrays of constant column sum. Each row has ones either in at most $r$ of $d$ special columns or in an arbitrary subset of $L$ ordinary columns. For every fixed height the generating polynomial in the column sum eventually has only real zeros as $L$ grows if and only if $r$ divides $d$. Otherwise, given any positive integer $H$, at each sufficiently large height the polynomial eventually violates log-concavity at $H$ indices in arithmetic progression. The proof uses the smallest number of rows occupied by the special columns. A Lean formalization begins with the labeled arrays and proves both directions.
+\end{abstract}
+
+\section{The question}
+
+Alexandersson asks about real zeros for a uniform bound on the row sum of a binary array with common column sum \cite{primary}. We study a different hereditary family of row supports. A row using an ordinary column cannot use any special column. In particular, for $r\ge2$ an ordinary singleton cannot be augmented from a legal special pair. Thus our negative results do not give counterexamples to the uniform-matroid conjecture.
+
+Our starting point is the six-column example in \cite{earlier}. With three special columns and cap two, one may fix $L=3$ and let the height grow through multiples of five to get a failure of log-concavity. Here we take the limits in a different order. We fix the height first, then increase $L$. This exposes an arithmetic distinction between all pairs $(d,r)$.
+
+Fix $1\le r\le d$. For $n\ge0$ and $L\ge1$, let $a_k$ count binary arrays with $n$ labeled rows and $d+L$ labeled columns, subject to the rule in the abstract and with every column sum equal to $k$. Count an empty row once. Write
+\[
+ P(z)=\sum_{k\ge0}a_k z^k,\qquad
+ m=\left\lfloor\frac{nr}{d+r}\right\rfloor,\qquad
+ R_k=\frac{a_k^2}{a_{k-1}a_{k+1}}\quad(0<k<m).
+\]
+
+\begin{theorem}\label{main}
+The support of $P$ is exactly $0,\ldots,m$. The following equivalence holds.
+\[
+ r\mid d \quad\Longleftrightarrow\quad
+ \forall n\ \exists W\ \forall L\ge W,\quad P\text{ splits over }\RR.
+\]
+If $r\mid d$, for every fixed $n$ the internal ratios $R_k$ tend to infinity as $L$ grows. Eventually all $m$ roots are simple and negative.
+
+If $r\nmid d$, for each $H\ge1$ and every sufficiently large $n$, there are $H$ internal indices in arithmetic progression with difference $r$ at which $R_k\to0$ as $L\to\infty$. The indices can be fixed before choosing $L$. In particular $P$ eventually fails to split over $\RR$ at each such height.
+\end{theorem}
+
+\section{The base of the exponential growth}
+
+Define $c_k=\cl{dk/r}$ and $b_k=\binom{n-c_k}{k}$, with $b_k=0$ if $n<c_k+k$.
+\begin{lemma}\label{base}
+For all $k\ge0$,
+\[
+ b_k^L\le a_k\le 2^{nd} b_k^L.
+\]
+\end{lemma}
+\begin{proof}
+The $dk$ special entries occupy at least $c_k$ rows. Once the special columns are fixed, each ordinary column chooses its $k$ rows from the unused rows. There are at most $2^{nd}$ choices of the special block. This proves the upper bound, including the infeasible case. For $k>0$ with $c_k+k\le n$, take the special entries in column order and cycle them through the first $c_k$ rows. The $k$ entries of a column visit distinct rows since $k\le c_k$. No row receives more than $r$ entries. This gives $b_k^L$ extensions. The empty array gives equality in the lower bound at $k=0$.
+\end{proof}
+
+The inequality $c_k+k\le n$ is equivalent to $k\le m$, giving the support. For each internal index, Lemma~\ref{base} bounds $R_k$ above and below by
+\[
+ \left(\frac{b_k^2}{b_{k-1}b_{k+1}}\right)^L
+\]
+times $2^{2nd}$ and $2^{-2nd}$, respectively. Therefore any strict comparison of the bases yields divergence or convergence to zero. The comparisons can be enforced simultaneously for finitely many indices.
+
+\section{Constant increments}
+
+Suppose $d=ar$. Fix an internal index $k$ and set $N=n-ak$. The binomial row with upper argument $N$ is strictly log-concave at $k$ by consecutive ratios. For $A\ge D\ge k+1$ we have
+\[
+ \binom{A+1}{k-1}\binom D{k+1}
+ \le \binom A{k-1}\binom{D+1}{k+1},
+\]
+since $(A+1)/(A+1-(k-1))\le (D+1)/(D+1-(k+1))$. Starting with both upper arguments equal to $N$, apply this inequality $a$ times to move the two outer arguments apart. The smaller upper argument ends at $N-a\ge k+1$. This proves
+\[
+ b_{k-1} b_{k+1}
+ =\binom{N+a}{k-1}\binom{N-a}{k+1}<\binom N k^2=b_k^2 .
+\]
+Thus all internal ratios eventually exceed $16$. Set $x_0=0$ and $x_j=4a_{j-1}/a_j$ for $1\le j\le m$. Successive positive samples increase by a factor exceeding $16$. At $x_j$ the magnitudes of the terms of $P(-x_j)$ decrease in either direction from the $j$th term by a factor of at least four per step. Each tail has magnitude at most a third of that of the central term. The signs therefore alternate at the $m+1$ samples. Continuity and the degree give precisely $m$ distinct negative roots.
+
+\section{A periodic drop}
+
+Suppose $r\nmid d$. Some $0\le i\le r-2$ satisfies
+\[
+ c_i+c_{i+2}<2c_{i+1}.
+\]
+Indeed, otherwise the first $r$ increments would be nondecreasing, implying $d=c_r\ge r c_1>d$. The identity $c_{rt+j}=dt+c_j$ translates the drop by any number of periods.
+
+Write $n=(d+r)t+b$ with $b\ge d+r$. For $0\le j\le r$ the slack $s_j=b-c_j-j$ is nonnegative. Consequently
+\[
+ b_{rt+j}=\binom{rt+j+s_j}{s_j}.
+\]
+At fixed $b$ this is a polynomial in $t$ of degree $s_j$ with positive leading coefficient. Since $s_i+s_{i+2}>2s_{i+1}$, the product of the two outer bases eventually exceeds the square of the middle base. For an explicit bound use
+\[
+ \frac{t^{s_j}}{s_j!}\le b_{rt+j}\le ((r+b)t)^{s_j}\qquad(t\ge1).
+\]
+It suffices that $t>s_i!s_{i+2}!(r+b)^{2s_{i+1}}$.
+
+For $H$ comparisons at one height, write $n=(d+r)(t+H)+w$ where $0\le w<d+r$. For $0\le h<H$, apply the argument with $t+h$ in place of $t$ and $b=(d+r)(H-h)+w$. Only finitely many $b$ occur. Taking $n$ sufficiently large makes all the comparisons strict, at indices $r(t+h)+i+1$. By Lemma~\ref{base}, all the corresponding $R_k$ tend to zero.
+
+To finish the proof, a polynomial splitting over $\RR$ with positive coefficients has only negative zeros. A product of factors $z+u$ with $u\ge0$ has log-concave coefficients. Indeed, starting with the constant one, maintain $p_i p_{j+1}\le p_{i+1}p_j$ for $i\le j$, with zero padding. Under $q_j=p_{j-1}+u p_j$ the constant and quadratic coefficients in $q_{i+1}q_j-q_i q_{j+1}$ are old differences and the linear coefficient is $p_i p_j-p_{i-1}p_{j+1}\ge0$. Multiplying by a positive scalar preserves the inequalities. A single reversal excludes real splitting, proving Theorem~\ref{main}.
+
+\section{An exact example and formal verification}
+
+With $n=100$, $d=3$ and $r=2$, the three bases at quotas $38,39,40$ are $962598,820,1$. At index $39$ the log-concavity inequality first fails at $L=26$ and fails at all larger widths. The accompanying integer calculation \cite{package} classifies the first two column sets by intersection size $c$ and the third by its overlap $u$ with their symmetric difference. If $w_{k,s}$ counts special blocks occupying $s$ rows, this gives
+\[
+ w_{k,s}=\sum_{3k-c-u=s}
+ \binom{100}{k}\binom{k}{c}\binom{100-k}{k-c}
+ \binom{2k-2c}{u}\binom{100-2k+c}{k-u}
+\]
+over feasible choices. Summing $w_{k,s}\binom{100-s}{k}^L$ gives the exact coefficients. At width $26$, even $w_{38,57}962598^{26}w_{40,60}>a_{39}^2$. This comparison persists since $962598>820^2$.
+
+The Lean theorem \texttt{Blocks.dichotomy} proves the general classification and both quantitative assertions from the column-set model. The example is a separate computation. ProgramComputer developed this work with OpenAI Codex assistance. A separate agent reviewed the anonymized proof and formal statements.
+
+\begin{thebibliography}{9}
+\bibitem{primary} P. Alexandersson, \emph{Real-rootedness of balanced arrays for uniform matroids}, October 24, 2026, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{issue 2005} and \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{SymCat}.
+\bibitem{earlier} ProgramComputer, \emph{Log-concavity failures under hereditary row restrictions}, November 2026, \href{https://github.com/ProgramComputer/open-math-research/tree/e80f533d392b4b0431d2966840a89e0b9bc2f5f4/topics/balanced-arrays/koszul-ribbons/limitations}{research note and independent checks}.
+\bibitem{package} ProgramComputer, \emph{Divisibility criterion for balanced arrays with two blocks}, December 2026, \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/balanced-arrays/block-dichotomy}{proof sources, verification record and integer computations}.
+\end{thebibliography}
+\end{document}
