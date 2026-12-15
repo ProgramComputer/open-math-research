@@ -1,0 +1,316 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{24,75,113}
+\usepackage[colorlinks,allcolors=linkblue,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={A quadratic gossip lower bound for DECO-II/KT on a fixed two-node network},
+  pdfauthor={ProgramComputer},pdfsubject={Decentralized online convex optimization}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\reg}{R^{\mathrm{net}}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\KT}{DECO-II/KT}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt plus 0.3pt}
+\setlength{\emergencystretch}{1.3em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A quadratic gossip lower bound for \\
+  DECO-II/KT on a fixed two-node network\par}
+\medskip
+{\large ProgramComputer}\par
+{\small With assistance from OpenAI Codex \quad $\cdot$ \quad
+  Research preprint \quad $\cdot$ \quad 14 December 2026}
+\end{center}
+
+\begin{abstract}
+Can a constant number of gossip steps per round guarantee sublinear
+network regret if the mixing matrix is known in advance? We give a
+negative answer for the potential-based Krichevsky--Trofimov variant of
+DECO-II in the plane. On one two-node matrix with second eigenvalue
+$1/2$, a prescribed schedule with uniformly sublinear regret at the origin
+must use at least $t/2-O(\log t)$ gossip steps after each sufficiently
+late round $t$. The key is a single perturbation perpendicular to a common
+state. A convex loss converts the surviving disagreement into a cost at
+the other node. Reversing the common direction then cancels almost all
+the earlier gains. The construction fixes the losses in advance and
+restricts the gossip count at just one round.
+\end{abstract}
+
+\section{The order of the choices}
+Ortega and Jafarkhani conjectured that $q(t)=O(1)$ gossip steps per round
+suffice for sublinear network regret in decentralized coin betting
+\cite[\S VII, pp.~12--13]{deco}. Their KT upper bound uses a linear
+schedule \cite[Theorem~4, p.~8]{deco}. Their revised analysis gives
+a topology-dependent sufficient coefficient and leaves the bounded
+schedule question open \cite[lines 802--855]{revision}.
+
+For the potential-based Krichevsky--Trofimov variant (\KT), the same
+authors subsequently reported exponential regret in one dimension
+with one gossip step \cite[Theorem VI.1, p.~6]{blackbox}. Their extension
+to each fixed count $s\ge1$ chooses a matrix with second eigenvalue
+$(9/10)^{1/s}$, so its $s$th power reproduces their one-step example
+\cite[Appendix A, p.~11]{blackbox}. Can the designer first inspect
+the matrix and then prescribe a bounded schedule that works for it?
+
+We fix the matrix and test one gossip count at a time. The main
+difficulty is that large predictions can generate large gains. A
+lower bound on cumulative regret must account for those gains even
+if subsequent averaging is arbitrarily accurate.
+
+\paragraph{Protocol.}
+We use Algorithm~1(ii) of \cite[p.~3]{deco} with unit endowment and the
+radial betting map of \cite[lines 371--389]{revision}. The nodes are
+indexed by $\sigma\in\{-1,1\}$. Their states $G_{\sigma,0}$ start at
+zero in the Euclidean plane. For $j\ge0$ an integer and $|x|<j+1$,
+write the KT potential \cite[Eq.~(13)]{op} as
+\begin{equation}\label{eq:kt}
+ F_j(x)=\frac{2^j}{\pi\, j!}
+   \Gamma\!\left(\frac{j+1+x}{2}\right)
+   \Gamma\!\left(\frac{j+1-x}{2}\right),
+ \qquad H_j=F_j(j).
+\end{equation}
+At round $t\ge1$ each node predicts $z_{\sigma,t}$, receives a local
+subgradient $g_{\sigma,t}\in\partial\ell_{\sigma,t}(z_{\sigma,t})$
+of a convex $1$-Lipschitz loss on $\R^2$, then mixes the updated states.
+With $G_t$ and $g_t$ stacked by node, the equations are
+\begin{equation}\label{eq:update}
+ z_{\sigma,t}=\frac{F_{t-1}(\norm{G_{\sigma,t-1}})}{t}G_{\sigma,t-1},
+ \quad G_t=W^{q(t)}(G_{t-1}-g_t),
+ \quad W=\frac14\begin{pmatrix}3&1\\1&3\end{pmatrix}.
+\end{equation}
+Here $q(t)$ is a nonnegative integer. The symmetric doubly stochastic
+matrix $W$ fixes the mean and halves the difference, so it is admissible
+on a single undirected edge.
+
+Convex averaging and $\norm{g_{\sigma,t}}\le1$ give
+$\norm{G_{\sigma,t}}\le t$ by induction. Following \cite[Eq.~(2)]{deco},
+we evaluate each prediction on \emph{both} losses to obtain network regret
+\begin{equation}\label{eq:regret}
+ \reg_T(u)=\sum_{t=1}^T c_t(u),\qquad
+ c_t(u)=\frac14\sum_{\sigma,\tau\in\{-1,1\}}
+ \bigl(\ell_{\sigma,t}(z_{\tau,t})-\ell_{\sigma,t}(u)\bigr).
+\end{equation}
+
+\begin{theorem}[One restricted round]\label{thm:main}
+For every pair of nonnegative integers $n,B$, put $M=n+2$. There is a
+sequence of convex $1$-Lipschitz losses fixed before play, all vanishing
+at zero, such that every run of \eqref{eq:update} with $q(n+1)\le B$
+satisfies
+\begin{equation}\label{eq:lower}
+ \reg_{2M}(0)\ \ge\ \frac{2^{-2B}H_M}{1024 M^3}
+ \ \ge\ \frac{2^{M-2B}}{1024 M^3(2M+1)}.
+\end{equation}
+The other gossip counts are unrestricted. Each loss is differentiable
+at the prediction of its own node.
+\end{theorem}
+
+\section{Estimates for real KT arguments}
+The gamma recurrence gives the two identities
+\begin{equation}\label{eq:step}
+ F_{j+1}(x\pm1)=\left(1\pm\frac{x}{j+1}\right)F_j(x),
+ \qquad |x|<j+1.
+\end{equation}
+Since $\Gamma(1/2)=\sqrt\pi$, we have $H_0=1$ and
+$H_{j+1}/H_j=(2j+1)/(j+1)$. Induction gives
+\begin{equation}\label{eq:size}
+ H_j\ge\frac{2^j}{2j+1},\qquad H_{j+1}\le 2H_j,\qquad
+ F_{2j}(0)\le 1.
+\end{equation}
+Indeed, $H_j\ge 2^j/(2j+1)$ implies $H_{j+1}\ge 2^{j+1}/(2j+2)$.
+For the last bound, two steps of \eqref{eq:step} multiply $F_{2j}(0)$
+by $(2j+1)/(2j+2)$.
+
+\begin{lemma}\label{lem:shift}
+Each $F_j$ is nondecreasing on $[0,j+1)$. For integers $m,k\ge0$ and
+$0\le e\le 1/2$,
+\begin{equation}\label{eq:shift}
+ F_{m+k}(m-k-e)\ge (1-me)F_{m+k}(m-k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By log-convexity of $\Gamma$ on the positive axis, $\log F_j$ is even
+and convex, hence nondecreasing on the nonnegative half of its domain.
+At $m=0$, this gives $F_k(-k-e)\ge F_k(-k)$. Each increment of $m$
+from $i$ to $i+1$ multiplies the ratio of shifted to unshifted values
+by $1-e/(2i+1)$, by the plus sign in \eqref{eq:step}.
+Thus the ratio is at least $(1-e)^m\ge1-me$.
+\end{proof}
+
+\section{A sequence of losses fixed in advance}\label{sec:construction}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Set
+\[
+ r=2^{-B},\qquad d=\frac{r}{32M^2},\qquad e=d^2,\qquad
+ A=\frac{M-1}{M}H_{M-1}.
+\]
+For coordinates $(x,y)\in\R^2$, prescribe the losses
+\begin{equation}\label{eq:losses}
+ \ell_{\sigma,t}(x,y)=
+ \begin{cases}
+  -x, & 1\le t\le n,\\
+  -(1-e)x-\sigma d y, & t=n+1=M-1,\\
+  \max\{-x,-A-\sigma y\}, & t=M,\\
+  x, & M+1\le t\le 2M .
+ \end{cases}
+\end{equation}
+All vanish at zero since $A>0$. The gradient at $M-1$ has squared
+norm $(1-e)^2+d^2=1-e+e^2\le1$. The maximum of two affine functions
+with unit slopes is convex and $1$-Lipschitz. Write $c_t=c_t(0)$.
+
+\smallskip\noindent
+\emph{The common direction.}
+For $1\le t\le M-1$ both states before prediction are $(t-1,0)$.
+The horizontal prediction is $(t-1)H_{t-1}/t=H_t-H_{t-1}$.
+Even at $M-1$, when the horizontal coefficient has magnitude $1-e$,
+we have $c_t\ge H_{t-1}-H_t$. Thus $\reg_{M-1}(0)\ge1-H_{M-1}$.
+
+\smallskip\noindent
+\emph{The perpendicular perturbation.}
+Let $a=2^{-q(n+1)}$. The states just before round $M$ are
+$(M-1-e,\sigma ad)$, since only the second coordinate differs.
+Write $D$ for their common norm and $(X,\sigma Y)$ for the predictions.
+Then $M-1-e\le D\le M-1$. Monotonicity and Lemma~\ref{lem:shift}
+give
+\[
+ X=\frac{M-1-e}{M}F_{M-1}(D)< A,\qquad
+ \frac Y2=\frac{ad}{2M}F_{M-1}(D)
+ \ge\frac{ad}{4M}H_{M-1}\ge\frac{ad}{8M}H_M,
+\]
+where $(M-1)e\le1/2$. At its own node, $-X>-A-Y$ makes $(-1,0)$
+the unique gradient of the maximum. At the other node the same loss
+is at least $-A+Y$. Averaging all four terms gives $c_M\ge-A+Y/2$.
+Since $A=H_M-H_{M-1}$, we obtain
+\begin{equation}\label{eq:forward}
+ \reg_M(0)\ge 1-H_M+\frac{ad}{8M}H_M.
+\end{equation}
+
+\smallskip\noindent
+\emph{Reversing direction.}
+After round $M+k$, for $0\le k<M$, the states are
+$(M-k-e,\sigma y_k)$ with $|y_k|\le d$. At $M$ the nodes subtract
+$(-1,0)$, adding one to the first coordinate. Later updates subtract
+one, and mixing never increases $|y_k|$.
+Put $P_k=F_{M+k}(M-k)$ for $0\le k\le M$. The minus sign in
+\eqref{eq:step} gives
+\[
+ P_k-P_{k+1}=\frac{M-k}{M+k+1}P_k.
+\]
+With $s=M-k\ge1$, the next payment obeys
+\begin{align*}
+ c_{M+k+1}
+ &\ge \frac{s-e}{M+k+1} F_{M+k}(s-e)\\
+ &\ge (1-e)(1-Me)(P_k-P_{k+1})
+ \ge \bigl(1-(M+1)e\bigr)(P_k-P_{k+1}).
+\end{align*}
+Here we used $s-e\ge (1-e)s$, monotonicity, and \eqref{eq:shift}
+with $m=M$. Summing from $P_0=H_M$ to $P_M=F_{2M}(0)\le1$ and
+adding \eqref{eq:forward} yields the estimate valid for every $a$,
+\begin{equation}\label{eq:path}
+ \reg_{2M}(0)\ge H_M\left(\frac{ad}{8M}-(M+1)d^2\right).
+\end{equation}
+The sole restriction $q(n+1)\le B$ gives $a\ge r$. Thus the quantity
+in parentheses is at least
+\[
+ \frac{r^2}{1024 M^3}\left(4-\frac{M+1}{M}\right)
+ \ge \frac{r^2}{1024 M^3}.
+\]
+Together with \eqref{eq:size}, this proves \eqref{eq:lower}.
+\end{proof}
+
+\paragraph{A comparator minimizing cumulative loss.}
+The theorem tests the fixed comparator $0$. To make it a minimizer
+in hindsight, append one common loss $-ex$ at round $2M+1$.
+The horizontal state is then $-e$ before prediction, so this extra
+payment is nonnegative. The cumulative mean loss now has gradient
+zero at the origin, where the branch $-x$ of both maxima is strictly
+active. Convexity proves the assertion.
+
+\section{Necessary communication}
+For a prescribed infinite schedule $q$, let $\mathcal R_T(q)$ denote
+the supremum of $\reg_T(0)$ over all admissible loss sequences and
+valid local feedback through $T$. The schedule may depend on $W$.
+
+\begin{corollary}\label{cor:schedule}
+If $\mathcal R_T(q)=o(T)$, then for all sufficiently large $n$ and $T$,
+\begin{equation}\label{eq:coarse}
+ n<8q(n+1),\qquad T^2\le64\sum_{t=1}^T q(t).
+\end{equation}
+More precisely,
+\begin{equation}\label{eq:sharp}
+ q(t)\ge\frac t2-\frac52\log_2 t-O(1),\qquad
+ \liminf_{T\to\infty}\frac1{T^2}\sum_{t=1}^T q(t)\ge\frac14.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Use $B=q(n+1)$ in Theorem~\ref{thm:main}.
+The ratios $H_{j+1}/H_j$ are at least $3/2$ for $j\ge1$, so
+$H_M\ge(3/2)^n$. Whenever $8B\le n$, the first bound in
+\eqref{eq:lower} is at least
+$((3/2)2^{-1/4})^n/(1024 M^3)$, which eventually exceeds $2M$.
+This contradicts $\mathcal R_{2M}(q)<2M$ for large $n$. Summing
+$q(t)>(t-1)/8$ over the last $\lfloor T/2\rfloor$ rounds gives
+\eqref{eq:coarse}.
+
+For the sharper estimate write $t=n+1$, so $M=t+1$. Comparing the
+second bound in \eqref{eq:lower} with $2M$ gives
+$M-2q(t)<\log_2(2048 M^4(2M+1))$.
+This proves the first inequality in \eqref{eq:sharp}. Summation gives
+$\sum_{t\le T}q(t)\ge T^2/4-O(T\log T)$, as claimed.
+\end{proof}
+
+\paragraph{Scope.}
+On this matrix the revised KT upper bound in \cite[lines 802--816]{revision}
+uses $q(t)=4t$. Thus the necessary and sufficient orders of total
+communication agree for prescribed schedules. The optimal coefficient
+remains undetermined. The lower bound concerns a fixed mixing rule,
+the radial KT predictor and network regret. It leaves open the scalar
+case with a matrix fixed first. It imposes no bound on other algorithms,
+including the modified feedback protocol of \cite{blackbox}.
+
+Theorem~\ref{thm:main} applies to every realization of an adaptive
+or randomized schedule meeting the stated cap. A bound on the mean
+count alone does not imply this cap. The summation in
+Corollary~\ref{cor:schedule} uses the same schedule across different
+inputs, so the argument does not bound total communication along
+a single adaptive run.
+
+\smallskip
+\noindent{\small\textit{Verification.} Lean checks the finite bound for legal feedback,
+the bounded-schedule disproof and \eqref{eq:coarse}. The gradient uniqueness,
+hindsight extension and \eqref{eq:sharp} are paper deductions.
+See \texttt{verification.md} alongside this paper.}
+
+\begingroup\small
+\begin{thebibliography}{4}
+\setlength{\itemsep}{2pt}
+\bibitem{deco}
+T.~Ortega and H.~Jafarkhani.
+\href{https://arxiv.org/pdf/2510.15644v1\#page=12}{Decentralized parameter-free online learning}.
+\href{https://doi.org/10.48550/arXiv.2510.15644}{arXiv:2510.15644v1},
+17 October 2025.
+\bibitem{revision}
+T.~Ortega and H.~Jafarkhani.
+\href{https://github.com/TomasOrtega/DECO/blob/a49283923d11af5d0ae377f7584ec940b52c649e/tex/main.tex\#L802-L855}{Decentralized parameter-free online learning}.
+Authors' revised source, \texttt{TomasOrtega/DECO}, commit
+\texttt{a4928392}, 17 July 2026.
+\bibitem{blackbox}
+T.~Ortega and H.~Jafarkhani.
+\href{https://arxiv.org/pdf/2611.31032v1\#page=11}{Black-box comparator-adaptive network regret}.
+\href{https://doi.org/10.48550/arXiv.2611.31032}{arXiv:2611.31032v1},
+23 November 2026.
+\bibitem{op}
+F.~Orabona and D.~P\'al.
+\href{https://proceedings.neurips.cc/paper_files/paper/2016/file/320722549d1751cf3f247855f937b982-Paper.pdf\#page=6}{Coin betting and parameter-free online learning}.
+\textit{Advances in Neural Information Processing Systems}~29, 2016.
+\end{thebibliography}
+\endgroup
+\end{document}
