@@ -18,6 +18,8 @@ For example, take $F=(x+y)(x+2y)$ with $y$ free. As $x$ goes from low to free to
 
 **🟩 Full · Lean 4.37.0** for the coefficient theorem, including simultaneous state changes, arbitrary additional factors, the one-factor upper bound and absence of internal zeros.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25219386.svg)](https://doi.org/10.5281/zenodo.25219386)
+
 [Standalone statement](lean/TransferStatement.lean) · [Final theorem](lean/TransferSolution.lean) · [Build and kernel checks](verification.md) · [Blind review](blind-review.md)
 
 ## Application
