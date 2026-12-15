@@ -26,6 +26,8 @@ Here $\mathrm{OPT}$ knows all requests and laws in advance but cannot inspect fu
 
 **🟩 Full · Lean 4.37.0** for the sample-free guarantee, including admissibility, independence from future requests and duration laws, the nonanticipating benchmark and the occupancy bound.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25225670.svg)](https://doi.org/10.5281/zenodo.25225670)
+
 [Formal statement](lean/RmQuestion.lean) · [Theorem](lean/RmResolution.lean) · [Build and audit](verification.md) · [Independent review](independent.md) · [Blind review](review.md)
 
 The formal model assigns a fresh duration cell to each resource and time. Only chosen cells are revealed. The [independent review](independent.md) explains the equivalence with numbering draws by use. The mathematical guarantee concerns ideal randomness and exact comparisons. The Python example is separate from the formal proof.
