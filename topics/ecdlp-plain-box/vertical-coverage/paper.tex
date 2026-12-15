@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_p}
+\title{Distinct chord sums with prescribed abscissas\\in a one-parameter family of cubics}
+\author{ProgramComputer}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a prime $p>3$, $A\in\F$ and a set $S\subseteq\F$ of $m$ abscissas,
+where $24\le m\le\sqrt p$. On $y^2=x^3+Ax+b$, count distinct affine
+sums of two points with different abscissas in $S$. The fraction of
+parameters $b$ giving at most $T$ targets is at most
+$12/m+5120T/m^2$. After removing pairs with equal cubic values, two
+different unordered input pairs can give the same output abscissa at
+at most three common shifts. An example attains three. The proof of
+the integer inequality has an accompanying Lean formalization.
+\end{abstract}
+
+\section{The family and the question}
+
+Kaarelson asks whether a short interval of abscissas on a prescribed
+nonsingular Weierstrass model gives generic decompositions of a
+positive fraction of the group, for each fixed number of summands
+\cite[Problem 1, p.~56]{K}. His Theorem~3 proves coverage with high
+probability under a random change of model
+$(A,b)\mapsto(u^4 A,u^6 b)$. Sulmone \cite{Su} studies intervals on
+a fixed integral model as the reduction prime varies.
+
+We fix the field, the linear coefficient and any set of abscissas,
+and vary the constant coefficient. This distinction matters already
+for two summands. When $A\ne0$, fixing the linear coefficient leaves
+at most four choices of scaling parameter from any given model.
+For $A=0$, averaging Kaarelson's interval bound over the sixth-power
+orbits already yields an interval estimate over nonzero coefficients.
+The result below uses no structure of the chosen set of abscissas.
+
+Write $f(x)=x^3+Ax$. For $b\in\F$, let $R_b$ consist of the distinct
+affine points $(z,w)$ on $w^2=f(z)+b$ obtained from
+$x,u\in S$, $x\ne u$, $y^2=f(x)+b$ and $v^2=f(u)+b$ by
+\[
+ \lambda=\frac{v-y}{u-x},\qquad z=\lambda^2-x-u,\qquad
+ w=\lambda(x-z)-y .
+\]
+This is ordinary addition on a nonsingular model, with the
+distinct-abscissa restriction of \cite[Definition 3.1]{K}.
+The coordinate definition also counts outputs at singular parameters.
+
+\begin{theorem}\label{thm}
+For every prime $p>3$, $A\in\F$, $S\subseteq\F$ of size
+$24\le m\le\sqrt p$, and integer $T\ge0$,
+\[
+ m^2\,\#\{b\in\F:|R_b|\le T\}\le(12m+5120T)p .
+\]
+\end{theorem}
+
+\begin{corollary}
+For $\kappa>1$, outside a fraction at most $12/m+1/\kappa$ of all
+parameters, $|R_b|>m^2/(5120\kappa)$. Thus for
+$m=\lfloor\sqrt p\rfloor$ in the theorem's range, every nonsingular
+member outside that set covers more than $1/(61440\kappa)$ of its group.
+\end{corollary}
+\begin{proof}
+Take $T=\lfloor m^2/(5120\kappa)\rfloor$. Use $m^2\ge p/4$ and
+the elementary upper bound $2p+1\le3p$ for the group order.
+\end{proof}
+
+\section{A collision determines a root}
+
+For each $b$ write $U_b$ for the abscissas in $S$ admitting a point.
+Choose one ordinate for each of them. The pairs we retain are
+\[
+ P_b=\{(x,u)\in U_b^2:f(x)\ne f(u)\}.
+\]
+Write $z_b(t)$ for the output abscissa of $t=(x,u)\in P_b$.
+It witnesses an actual target. Indeed
+$f(X)+b-(y+\lambda(X-x))^2$ is monic with quadratic coefficient
+$-\lambda^2$ and distinct roots $x,u$, hence its remaining root
+with multiplicity is $z_b(t)$. Reflection gives the claimed ordinate.
+
+\begin{lemma}\label{collision}
+Let $t,t'$ be ordered pairs from $S$ with unequal cubic values
+within each pair and different underlying unordered pairs.
+There are at most three $b$ with $t,t'\in P_b$ and
+$z_b(t)=z_b(t')$, even when the ordinates can be chosen afresh for
+each $b$.
+\end{lemma}
+\begin{proof}
+For $t=(x,u)$ put
+\[
+ s=x+u,\quad D=(x-u)^2,\quad K=x^2+xu+u^2+A,\quad F=f(x)+f(u),
+\]
+and set $L_t(Z)=Z+s$, $Q_t(Z)=K^2-2F L_t(Z)+D L_t(Z)^2$.
+At $z=z_b(t)$ we have $L_t(z)=\lambda^2$ and $K=\lambda(y+v)\ne0$
+by factoring the difference of the cubic values. Using
+$(y+v)^2=2F+4b-D\lambda^2$ gives
+\[
+ Q_t(z)=4b L_t(z).
+\]
+This is the third summation polynomial identity of Semaev \cite{Se}
+in shifted coordinates. Since $L_t(z)\ne0$, this abscissa determines
+the shift once $t$ is fixed.
+
+A collision at the same shift gives a root of the polynomial
+$H=Q_t L_{t'}-Q_{t'}L_t$ of degree at most three. If $H$ vanished
+identically, evaluating at $-s$ would give $K^2(s'-s)=0$.
+Thus $s'=s$, and cancellation of the common linear factor gives
+$Q_t=Q_{t'}$. Comparing quadratic coefficients gives $D=D'$.
+In odd characteristic the sum and squared difference determine the
+unordered pair, a contradiction. Each of at most three roots
+determines at most one shift.
+\end{proof}
+
+The constant in Lemma~\ref{collision} is attained. Over
+$\mathbb F_{577}$ take $A=0$, $S=\{1,\ldots,24\}$ and the pairs
+$(8,17),(10,23)$. Direct substitution gives the following ordinates
+and common output abscissas on three nonsingular members.
+\[
+\begin{array}{r|r|rr|rr}
+ b&z&y_8&y_{17}&y_{10}&y_{23}\\ \hline
+ 1&74&192&426&247&233\\
+ 451&399&92&177&126&524\\
+ 528&575&283&367&124&576
+\end{array}
+\]
+
+\section{Two second moments}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Let $N_b$ count all points over $S$, and put $h_b=|U_b|$.
+For the quadratic character extended by zero,
+$N_b-m=\sum_{x\in S}\chi(f(x)+b)$. The correlation of the translates
+by $a$ and $c$ is $p-1$ for $a=c$ and $-1$ otherwise.
+Indeed, for $a\ne c$ count $y^2-v^2=a-c$ by choosing $y-v\ne0$
+and recovering $y+v$. The resulting $p-1$ solutions also equal
+$\sum_b(1+\chi(b+a))(1+\chi(b+c))$, and the linear character sums
+vanish. Expanding the square and bounding cubic fibers by three gives
+\[
+ \sum_b(N_b-m)^2=p\,\#\{(x,u)\in S^2:f(x)=f(u)\}-m^2\le3pm.
+\]
+Because $N_b\le2h_b$, at most $12p/m$ shifts have $4h_b<m$.
+All other shifts have $h_b\ge6$, so
+$|P_b|\ge h_b^2-3h_b\ge h_b^2/2\ge m^2/32$.
+
+Let $E_b$ count $(t,t')\in P_b^2$ with $z_b(t)=z_b(t')$.
+For each of at most $m^2$ first pairs, either ordering of that
+pair as second pair costs at most $p$ shifts. All other second
+pairs cost at most three each by Lemma~\ref{collision}. Hence
+\[
+ \sum_b E_b\le m^2(2p+3m^2)\le 5pm^2 .
+\]
+The fibers of $z_b$ have total size $|P_b|$ and sum of squared
+sizes $E_b$. The number of nonempty fibers is at most $|R_b|$.
+Cauchy--Schwarz gives $|P_b|^2\le |R_b|E_b$. When $4h_b\ge m$
+and $|R_b|\le T$ this implies $m^4\le1024T E_b$. Consequently
+\[
+ \#\{b:|R_b|\le T\}\le\frac{12p}{m}
+       +\frac{1024T}{m^4}\sum_b E_b
+ \le \frac{12p}{m}+\frac{5120Tp}{m^2}.
+\]
+\end{proof}
+
+\paragraph{Scope and verification.}
+The Lean theorem \texttt{Vertical.coverage} proves the integer
+inequality in Theorem~\ref{thm} directly from the two affine input
+equations and the output coordinates. The group interpretation,
+real-threshold corollary and numerical illustration are separate
+deductions. Exceptional shifts remain possible even at order two.
+The prescribed-model question remains open. The
+\href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/ecdlp-plain-box/vertical-coverage}{project files}
+give the build, review and exact checks. ProgramComputer developed
+the result with assistance from OpenAI Codex. A separate agent
+reviewed the anonymized argument.
+
+\begin{thebibliography}{9}
+\bibitem{K} K. Kaarelson,
+\emph{A Fast Algorithm for Elliptic-Curve Discrete Logarithms},
+\href{https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/v2/paper.pdf}{version 2}, November 1, 2026.
+\bibitem{Se} I. Semaev, \emph{Summation polynomials and the discrete
+logarithm problem on elliptic curves},
+\href{https://eprint.iacr.org/2004/031}{Cryptology ePrint Archive 2004/031}, 2004.
+\bibitem{Su} D. Sulmone, \emph{Factorial coverage and additive energy of
+short elliptic-curve intervals across primes of reduction},
+\href{https://hexagonmath.org/2612.00647v1}{Hexagon 2612.00647v1},
+December 7, 2026.
+\end{thebibliography}
+\end{document}
