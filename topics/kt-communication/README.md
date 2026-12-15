@@ -29,6 +29,8 @@ The two nodes first build a large common prediction. A small perpendicular pertu
 
 **🟩 Full · Lean 4.37.0** for the finite lower bound with a common legal loss and feedback sequence, the disproof for bounded schedules and the two explicit necessary bounds with constants $8$ and $64$.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25224390.svg)](https://doi.org/10.5281/zenodo.25224390)
+
 [Formal claim](lean/KtQuestion.lean) · [Final theorem](lean/KtResolution.lean) · [Rebuild and axiom audit](verification.md) · [Blind review](review.md)
 
 The proof uses the actual Gamma-function potential and every ordered pair of nodes in the loss. The manuscript separately proves uniqueness of the local gradients, the sharper asymptotic constants and an extra-round construction making zero a hindsight minimizer.

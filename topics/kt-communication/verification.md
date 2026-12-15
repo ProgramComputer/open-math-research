@@ -58,6 +58,41 @@ The export audit found exactly these axioms. There are no proof placeholders or 
 
 An [independent agent reconstruction](replication.md) checked the protocol and used Gamma reflection to verify the estimates. Seven capped instances and one uncapped control passed the exact interval regression. A [fresh blind agent reviewer](review.md) saw the anonymized argument, primary sources and all fifteen modules without earlier verdicts. Both reviews accepted the disproof and identified the paper-only conclusions above. No human peer review is claimed.
 
+## Isolated statement comparison
+
+A separate local build used only the four modules needed to state the question. The exported statement, including its definitions and dependencies, was an exact prefix of the verified theorem export through line 3,327,916. Its 179,582,069 bytes had SHA-256 `4a9caaeb067a9ea279ff763607aef5d32052fc537a5cd5fe317c562e44c9cdb4`. The type check above separately links the final theorem to this proposition.
+
+To reproduce on the pinned release, run the main build first. Start the following in Bash at the repository root. Use a fresh output directory and set `MATHLIB_SRC` to the same checkout used for that build.
+
+~~~sh
+set -euo pipefail
+export MATHLIB_SRC=/tmp/kt-check/mathlib
+stage=/tmp/kt-statement
+mkdir "$stage"
+cp topics/kt-communication/lean/Kt{Network,Losses,Potential,Question}.lean "$stage/"
+source shared/lean/release-4.37.0/environment.sh "$stage"
+cd "$stage"
+for m in KtNetwork KtLosses KtPotential KtQuestion
+do
+  "$tools/lean" -s 64000 -o "$m.olean" "$m.lean"
+done
+"$tools/leanexport" KtQuestion -- Split.CommunicationQuestion > statement.ndjson
+python3 -I - <<'PY'
+from pathlib import Path
+import hashlib
+s = Path("statement.ndjson").read_bytes()
+assert hashlib.sha256(s).hexdigest() == "4a9caaeb067a9ea279ff763607aef5d32052fc537a5cd5fe317c562e44c9cdb4"
+with open("/tmp/kt-check/solution.ndjson", "rb") as proof:
+    assert proof.read(len(s)) == s
+PY
+~~~
+
+## Hosted runs
+
+The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49468798117) on [research PR #551](https://github.com/ProgramComputer/open-math-research/pull/551) and the [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49468872247) on [publication PR #552](https://github.com/ProgramComputer/open-math-research/pull/552) each built the proof with stable Lean 4.37.0 and replayed the export with the three checkers. The downloaded audit files matched the local and ZIP rebuild summaries byte for byte. Lean 4.37.0 was the latest stable release at publication.
+
 ## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25224390](https://doi.org/10.5281/zenodo.25224390) archives the Lean sources at [verified commit 161e8ad](https://github.com/ProgramComputer/open-math-research/commit/161e8ad27afde9120b09929a22f4aaedb9e5a19c). The ZIP downloaded from the public record matched the rebuilt archive byte for byte. An independent agent checked the public files against the import closure and repository sources at that commit.
 
 The proof-only ZIP contains exactly the 15 Lean source files reached from `KtResolution`. All project imports are local to the topic. The build configuration and review materials stay in the repository. A separate local rebuild from the extracted sources produced the identical export and passed all three kernel checks. The ZIP SHA-256 is `437e2a31d54377db61d1d1a858ead6d586c4ba79602eef154687e38162ecf2fb`. To check it, compare the extracted files with `topics/kt-communication/lean/*.lean` at the verified commit and rerun the driver with those files.
