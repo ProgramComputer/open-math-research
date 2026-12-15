@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "version": "4.37.0"
+    }
+  },
+  "sha256": "6bd9c2b57c05c8b37b84bee77405dfb78135f5aa78ab80e632b44bee8a185082",
+  "declaration_count": 49128,
+  "reachable_declarations": 49128,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Split.resolution : Split.CommunicationQuestion"
+}
