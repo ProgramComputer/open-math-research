@@ -76,7 +76,13 @@ All reviews were agent-assisted. No human peer review or refereed publication is
 * The [mathematical review](mathematical-review.md) and [scope review](statement-review.md) independently examined the anonymous [twenty-module draft](https://github.com/ProgramComputer/open-math-research/commit/7bf572056e1bbb85ab4a48092f2d1bd715d25746). The extra fixed-horizon estimate in the mathematical review is a paper check only.
 * The scope review highlighted missing explicit continuity and comparison steps. The [revision](https://github.com/ProgramComputer/open-math-research/commit/149760469e65423878b1e0cc20347bb0dfe64bb6) checks 30 fields of `ValidData` including the comparison functions, root characterization and continuity. It adds the weighted comparisons and derives the bound from (35). A [fresh blind review](review.md) examined the revised formalization against the primary source.
 
+## Hosted runs
+
+The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49462855010) on [research PR #543](https://github.com/ProgramComputer/open-math-research/pull/543) and the [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49463043252) on [publication PR #547](https://github.com/ProgramComputer/open-math-research/pull/547) each built the proof with stable Lean 4.37.0 and replayed the export with the three checkers. The downloaded audit files matched the local and ZIP rebuild summaries byte for byte. Lean 4.37.0 was the latest stable release at publication.
+
 ## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25222020](https://doi.org/10.5281/zenodo.25222020) archives the Lean sources at [verified commit 123239c](https://github.com/ProgramComputer/open-math-research/commit/123239c86e8d1e04a9c62bdccc2920dae75a6b3c). The ZIP downloaded from the public record matched the rebuilt archive byte for byte. An independent agent checked the public files against the import closure and repository sources at that commit.
 
 A clean second build from the source ZIP gave the same export and audit summary. The ZIP SHA-256 is `d5e051ddc4ee948374930612d939d8668f5620e6b3ce01de5a0f79a3a364bd11`.
 
