@@ -12,9 +12,9 @@
       "version": "4.37.0"
     }
   },
-  "sha256": "103e955853238ec34b699708022657fd949b5f992053102fa9c995248ad446a8",
-  "declaration_count": 15234,
-  "reachable_declarations": 15234,
+  "sha256": "544ff55601356c141b71cf2ebf13deb41308ed1b42828c70ddfb2f45e4442566",
+  "declaration_count": 15275,
+  "reachable_declarations": 15275,
   "axioms": [
     "Classical.choice",
     "Quot.sound",

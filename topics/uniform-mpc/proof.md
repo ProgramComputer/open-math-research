@@ -97,10 +97,32 @@ $$
 
 See [`Gain.accumulate`](lean/GainSum.lean). The constants can be conservative. They establish uniformity, with no assertion that the best gain decreases with horizon.
 
-## Instantiation on the paper's domain
+## Apply the comparison directly to the control system
 
-Use $X=\mathbb R^{n_p}\times\mathbb W$ and $\Delta(x,y)=\Vert x-y\Vert ^2$. For the optimizer at $\hat x_t\in X$, use $e_t=\Vert x_t-\hat x_t\Vert ^2$, $v_t=\Vert \eta_t\Vert ^2$. The [domain and constants audit](source-review.md) derives the storage, value, stage and residual bounds and records the observer conditions. In its notation take $S=\gamma_s$, $B=\gamma_o$, $a=\epsilon_o$, $F=2c_\sigma$ and $A_b=1+(1+b)c_\ell/b$. Any zero upper constant can be enlarged. The compact input set, invariant state domain, continuity and absence of plant state constraints give the Bellman recursion with $V_0=0$. The comparison uses only a single step of (39).
+In the notation of [the extended paper](https://arxiv.org/pdf/2005.12413v3#page=20), take $X=P\times\mathbb W$, where $P$ is plant space and $\mathbb W$ is the compact invariant domain. The input space $U$ is nonempty and compact. In each space write $d$ for its distance. Use the sum of squared component distances for $\Delta$ on $X$. Take $x=(p,w)$,
 
-Indeed, (3) at a common exosystem state gives a plant Lipschitz factor $\sqrt{\rho_s c_{s,u}/c_{s,l}}$ in the plant state under the same input. Add $L_w\Vert w-v\Vert$ for changing the exosystem argument of the plant, using Assumption 17. By (35), $s$ has Lipschitz factor $c_{u,w}/c_{l,w}$ on $\mathbb W$. Squaring yields a valid $D=2\rho_s c_{s,u}/c_{s,l}+2L_w^2+(c_{u,w}/c_{l,w})^2$. This argument even allows a larger invariant prediction domain with a merely Lipschitz exosystem if the other required bounds, including the regulator equations and admissibility, hold throughout it.
+$$
+f(x,u)=(f^p(p,u,w),s(w)),\qquad
+\sigma(x)=d(p,\pi_x(w))^2,\qquad
+\ell(x,u)=d(h(p,u,w),0)^2+d(u,\pi_u(w))^2 .
+$$
 
-The deduction in this last section is on paper. The Lean proof begins at the abstract hypotheses. Equation (36) alone does not keep estimates in $X$. The [examples](source-review.md#test-of-arbitrary-ambient-continuation) explain why one must specify what happens at the boundary.
+For (4) use the distances induced by $Q$ on outputs and $R$ on inputs. Positive definiteness gives equivalent Euclidean metrics. In (12) one may replace $c_{o,1}$ by $c_{o,1}/\lambda_{\min}(R)$ and $c_{o,2}$ by $c_{o,2}/\lambda_{\min}(Q)$ to use those distances. The plant and exosystem metrics, measurement noise norm and raw observer error retain the paper's weights. The [weight comparisons and derivation from (35)](lean/GainBounds.lean) are formalized. In Lean [the model](lean/GainPlant.lean) works directly with the distances and the resulting comparison constants.
+
+Write $L\gt 0$ for a common upper bound on the **squared** Lipschitz constants of $f^p$ in $w$, of $s$, of both regulator maps and of $h$ in $(p,w)$ at fixed $u$. Assumption 17 and (35) suffice since the latter gives $d(s(w),s(v))\le(c_{u,w}/c_{l,w})d(w,v)$. Only one step is required.
+
+1. **Optimizer.** With no plant constraints, every sequence in $U$ is admissible. The [cost](lean/GainControl.lean) is the $j$-stage sum, defined recursively with zero empty cost. Plans are infinite sequences whose entries after stage $j-1$ are ignored. Every finite plan extends by any fixed control. Compactness of the product and continuity give attainment. Splitting off the first action or prepending a trial action to an optimal tail proves both Bellman identities. [Formal derivation](lean/GainBellman.lean)
+2. **Uniform upper bound.** Test the controller at $\pi_u(w)$ and compare the plant to the regulator trajectory using (2), (3) with identity feedback. The stage loss is at most $L\sigma$, hence at most $(L/c_{s,l})V_s(p,\pi_x(w),w)$. This storage contracts by $\rho_s$ under the test. Thus $S=Lc_{s,u}/(c_{s,l}(1-\rho_s))$ works.
+3. **Dissipation.** Write $d_o=c_{o,1}+c_{o,2}$ using the weighted-distance constants. In (12) choose the second state and control on the regulator, so the reference output is zero. Dividing by $d_o$ gives the required inequality for $W=V_o(p,\pi_x(w),w)/d_o$, with $B=c_{o,u}/d_o$ and $a=(1-\rho_o)c_{o,l}/d_o$. [Both storage proofs](lean/GainStorage.lean)
+4. **Propagation and costs.** By (3) at a common signal and input, the squared plant distance grows by at most $c_{s,u}/c_{s,l}$. Changing the signal adds the Lipschitz contribution. The squared triangle inequality gives $D=2c_{s,u}/c_{s,l}+3L$ for the joint update. In the residual comparison use the triangle inequality through the other plant and its target to get $F=4+4L$. Applying $(r+s)^2\le(1+b)r^2+(1+b)s^2/b$ to each loss term gives $A_b=2L(1+b)/b$. [Formal inequalities](lean/GainGeometry.lean)
+5. **Observer.** For the original solve at $\hat x_t\in X$ use $e_t=\Delta(x_t,\hat x_t)$, $v_t=\Vert\eta_t\Vert^2$. The comparisons and decay for $O_t$ are exactly (37a,b). The proof works for all such estimates, including the update (36). It does not need (37c).
+
+This proves the source bound whenever the optimization starts in the stated prediction domain. Both constants are uniform. No controller changes occur in this assertion. [Explicit unprojected conclusion](lean/GainQuestion.lean)
+
+## Estimates outside the domain
+
+One can change only the input to the optimization. Retain the plant estimate and replace the signal estimate by any nearest point in the compact nonempty signal set. Keep the raw observer unchanged. Assume (37a,b) still hold for the actual closed loop. Distance from the true signal to the chosen point is at most twice the raw error, by the minimizing property and the triangle inequality. No convexity is needed.
+
+Use $e_t$ equal to **four times** the raw squared error and replace $l$ by $l/4$. Then $e_t$ dominates the squared discrepancy at the solve, and $h$ is still an upper comparison constant. The accumulated estimate for the original error follows with initial coefficient $4C$ and unchanged $G$. Lean proves existence of the projection and the estimate for every choice of nearest point. The identity embedding gives the original unprojected case. [Projection theorem](lean/GainTracking.lean)
+
+Unrestricted ambient prediction without projection has a different answer. See the [scalar counterexample](boundary.md).

@@ -4,6 +4,8 @@ Agent-assisted source check, December 14, 2026. These derivations and examples a
 
 Johannes Köhler, Matthias A. Müller and Frank Allgöwer, [*Constrained nonlinear output regulation using model predictive control*, extended version v3, June 1, 2021](https://arxiv.org/abs/2005.12413v3), [Theorem 3, printed p. 21](https://arxiv.org/pdf/2005.12413v3#page=21) and [Remark 12, p. 22](https://arxiv.org/pdf/2005.12413v3#page=22). The [journal article](https://doi.org/10.1109/TAC.2021.3081080) is related. The [extended version, p. 1](https://arxiv.org/pdf/2005.12413v3#page=1) identifies Appendix B as additional material. Theorem 3 allows both the initial coefficient and the squared noise gain to depend on the horizon. The conjecture asks for a uniform gain as the horizon grows.
 
+These earlier examples and the averaging proof are supplementary. The formal disproof uses the [scalar system](boundary.md) with signal set $[-1,0]$.
+
 ## Domain
 
 [Section II-A, p. 2](https://arxiv.org/pdf/2005.12413v3#page=2) assumes a compact positively invariant exosystem set $\mathbb W$ and defines the regulator maps there. [Section II-B, p. 3](https://arxiv.org/pdf/2005.12413v3#page=3) sets $X=\mathbb R^{n_p}\times\mathbb W$, assumes compact $U$, and uses positive definite $Q,R$ in (4). [Appendix B, p. 20](https://arxiv.org/pdf/2005.12413v3#page=20) allows $\hat x_t\in\mathbb R^n$ in (36) and sets the initial condition in (38) to that estimate. Assumption 13 eliminates plant constraints. Assumption 15 gives (35) only on $\mathbb W^2$. No projection or invariance of $\hat w_t$ is specified.

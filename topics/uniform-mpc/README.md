@@ -1,22 +1,32 @@
-# Can one noise bound cover every long prediction horizon?
+# When does a long prediction horizon admit a uniform noise gain?
 
-Köhler, Müller and Allgöwer ask whether the noisy error-feedback controller in [Theorem 3](https://arxiv.org/pdf/2005.12413v3#page=21) admits a gain independent of the prediction horizon. See [v3, Appendix B, Remark 12, printed p. 22](https://arxiv.org/pdf/2005.12413v3#page=22) and the earlier [v1, Remark 16](https://arxiv.org/pdf/2005.12413v1#page=22). Appendix B is additional material accompanying the [journal article](https://doi.org/10.1109/TAC.2021.3081080).
+Köhler, Müller and Allgöwer ask whether the gain in [Theorem 3, p. 21](https://arxiv.org/pdf/2005.12413v3#page=21) can be bounded independently of the prediction horizon. See [Appendix B, Remark 12, p. 22](https://arxiv.org/pdf/2005.12413v3#page=22) in the June 2021 extended version of *Constrained nonlinear output regulation using model predictive control*. The question first appears in [v1, Remark 16](https://arxiv.org/pdf/2005.12413v1#page=22). The authors identify Appendix B as additional to the [journal article](https://doi.org/10.1109/TAC.2021.3081080).
 
-**Conditional result.** Under the paper's hypotheses, on trajectories where each estimated initial state belongs to the prediction domain $X=\mathbb R^{n_p}\times\mathbb W$, one pair of constants $C,G$ works for all sufficiently large horizons, even if they change at every step. For every finite $K$,
+**The answer depends on where the optimizer starts.** The regulator equations and signal stability are required on a compact invariant set $\mathbb W$. The observer in (36) produces ambient estimates, which (38) uses directly. Even a small amount of noise can push an estimate out of the set.
+
+* **On the stated domain**, one pair of constants $C,G$ works for the unchanged controller. This holds even when the prediction horizon changes at every step, provided it stays above a fixed threshold. The proof copies only a fixed number of controls and optimizes the remaining tail afresh.
+* **For unrestricted ambient estimates**, the printed assumptions alone give no uniform guarantee. In a scalar system with globally Lipschitz data every minimizing plan forces $G\ge(N-1)^2/4$ at every horizon $N\ge2$. A single noise impulse of size $2/(N-1)$ causes unit tracking error two steps from the start. This concerns uniformity across horizons. It leaves the fixed-horizon statement intact.
+* **One modification** restores the bound. Use a nearest admissible signal estimate only when initializing the optimization, leaving the raw observer unchanged. Its error inequalities must hold for the applied controls.
+
+The estimate at issue, with $\hat e_t=x_t-\hat x_t$, is
 
 $$
-\sum_{t=0}^K(\sigma(x_t)+\Vert x_t-\hat x_t\Vert ^2)
-\le C(\sigma(x_0)+\Vert x_0-\hat x_0\Vert ^2)+G\sum_{t=0}^K\Vert \eta_t\Vert ^2.
+\sum_{t=0}^K(\sigma(x_t)+\Vert\hat e_t\Vert^2)
+\le C(\sigma(x_0)+\Vert\hat e_0\Vert^2)+G\sum_{t=0}^K\Vert\eta_t\Vert^2 .
 $$
 
-Copy a fixed number of controls, then choose the rest anew. The cost of the copied controls stops growing with the horizon. Exponential decay of a storage along the original prediction makes the new tail affordable.
-
-**Why the domain matters.** The observer can leave $\mathbb W$. The regulator equations and (35) are imposed there. A scalar-output example with globally Lipschitz continuations outside the set forces $G\ge (N-1)^2/4$ for each horizon $N\ge2$. This conclusion concerns arbitrary continuations. It does not apply to solves in $X$. Projecting only the exosystem estimate passed to the optimizer gives another sufficient condition, with a change to the controller.
+[Scalar counterexample](boundary.md) · [Uniform bound and projection](proof.md) · [Manuscript](paper.tex) · [Original source and literature](search.md) · [Follow-up search and engineering scope](renewed.md)
 
 ## Formal verification
 
-**🟨 Partial · Lean 4.37.0** for the application to Remark 12. Lean checks the entire abstract implication from Bellman, storage, perturbation and observer inequalities. Deriving those hypotheses from the paper and the out-of-domain examples remain on paper. The original question is tracked openly with this distinction.
+**🟩 Full · Lean 4.37.0** for the metric tracking theorem, the projection variant and the scalar disproof of a uniform guarantee under unrestricted continuation.
 
-[Proof](proof.md) · [Source comparison and examples](source-review.md) · [Blind review](review.md) · [Literature](search.md) · [Formal statement](lean/GainStatement.lean) · [Theorem](lean/GainSolution.lean) · [Build and audit](verification.md) · [Issue #540](https://github.com/ProgramComputer/open-math-research/issues/540)
+[Separate formal statement](lean/GainQuestion.lean) · [Final theorem](lean/GainResolution.lean) · [Build, axiom audit and kernel replay](verification.md) · [Blind review](review.md)
 
-ProgramComputer with OpenAI Codex assistance. This is a model guarantee. No operational performance or flight-safety claim is made.
+The positive theorem uses distances for the input and output weights and quantifies over all observer trajectories satisfying (37a,b). The counterexample checks (36), all three inequalities (37), the original finite optimization, and infinite closed-loop runs. [Verification scope](verification.md#scope) explains the identification with the paper's notation.
+
+## Why this matters
+
+A designer comparing long prediction horizons can check domain coverage and use one error bound across the admissible choices. The result also identifies a failure mode that a bound for each fixed horizon can miss. The assumptions allow input constraints and exclude plant state constraints. The bound can be conservative. There is no claim of measured energy savings, improved flight performance or a safety certificate for a physical system.
+
+ProgramComputer developed this work with OpenAI Codex assistance. The independent reviews were agent-assisted. [Tracking issue #540](https://github.com/ProgramComputer/open-math-research/issues/540)

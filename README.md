@@ -4,6 +4,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 | Result | Outcome | Formal verification |
 |---|---|---|
+| [Uniform noise gains for nonlinear predictive control](topics/uniform-mpc/README.md) | Disproof for unrestricted ambient estimates, proof on the stated domain even with varying horizons | 🟩 Full · Lean 4.37.0 |
 | [A prism-slice split can destroy interlacing](topics/prism-splitting/README.md) | Disproof by an infinite family | 🟩 Full · Lean 4<br>🟩 Full · Rocq |
 | [Consecutive interlacing for permutations with every minimum cycle length](topics/long-cycle-excedances/all-cutoffs/README.md) | Proof for every $n\ge k\ge3$ by combining the repository and Bowen Zuo’s cutoff theorems | 🟩 Full · Lean 4.36.0 |
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
@@ -26,7 +27,6 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Coefficient order for geometric sums in products of linear forms](topics/lascoux/linear-transfer/README.md) | Proof of log-concavity and likelihood-ratio inequalities under simultaneous substitutions and factor insertion | 🟩 Full · Lean 4.37.0 |
 | [Divisibility criterion for balanced arrays with two blocks](topics/balanced-arrays/block-dichotomy/README.md) | Classification of eventual real-rootedness at every fixed height, with arbitrarily many log-concavity failures in the other regime | 🟩 Full · Lean 4.37.0 |
 | [Binomial normalization for weighted binary matrices](topics/balanced-arrays/weighted-normalization/README.md) | Partial theorem for arbitrary cell weights and row intervals, giving an explicit real-rootedness range | ⬜ None |
-| [Uniform noise gain for nonlinear error-feedback MPC](topics/uniform-mpc/README.md) | Conditional theorem for arbitrarily varying long horizons with estimates in the prediction domain | 🟨 Partial · Lean 4.37.0 |
 | [Strict ordered-partition interlacing through the first quintic row](topics/ordered-large-blocks/bounded-degree/README.md) | Reviewed partial theorem for every old size below five times the block threshold | ⬜ None |
 | [All-size coefficient inequalities for ordered large-block partitions](topics/ordered-large-blocks/likelihood-ratio/README.md) | Partial theorem on Newton inequalities and likelihood-ratio order for every threshold | ⬜ None |
 | [Sharp likelihood bounds for the size of a marked row](topics/balanced-arrays/marked-row-likelihood/README.md) | Partial theorem for weighted arrays with prescribed column sums, with sharp binomial odds under row exchangeability | 🟨 Partial · Lean 4 (pairings and overlap counts) |
@@ -72,7 +72,6 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 ## Partial work
 
-- [Uniform noise bounds for nonlinear model predictive control](topics/uniform-mpc/README.md) hold for varying long horizons when every solve starts in the prediction domain. Lean checks the implication from the system inequalities.
 - [Staircase Lascoux numerators](topics/lascoux/README.md) strictly interlace when one of any number of disjoint adjacent swaps below the reversal is restored. Lean checks the coefficient comparison.
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.
 - At book number five the [elementary three-center theorem](topics/tuza/high-codegree/seven-minus-matching/README.md) treats a seven-vertex block with two independent missing edges. The [six-clique proof](topics/tuza/high-codegree/six-clique-incidence/README.md) includes a degree-free reduction for seven exterior-free clique edges and uses the [fourteen-page theorem](topics/tuza/high-codegree/one-missing-page/README.md). At higher book numbers there are reductions for [subquartic common neighborhoods of true twins](topics/tuza/high-codegree/subquartic-twins/README.md) and [twelve-vertex blocks missing at most five edges](topics/tuza/high-codegree/dense-block/README.md).

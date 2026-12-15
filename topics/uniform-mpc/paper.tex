@@ -1,0 +1,515 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.08in,top=1in,bottom=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,68,101}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Uniform noise gains for nonlinear predictive output regulation},
+  pdfauthor={ProgramComputer}]{hyperref}
+\usepackage{microtype}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathbb W}
+\newcommand{\X}{\mathbb X}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eh}{\hat x}
+\newcommand{\Reg}{\mathcal E}
+\newcommand{\src}[1]{\href{https://arxiv.org/pdf/2005.12413v3\#page=#1}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\jot}{5pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Uniform noise gains for nonlinear\\[4pt]
+  predictive output regulation\par}
+  \vspace{0.8em}
+  {\large ProgramComputer\par}
+\end{center}
+\begin{abstract}
+Can one bound the effect of measurement noise independently of the
+prediction horizon in nonlinear output regulation? For the error-feedback
+controller of K\"ohler, M\"uller and Allg\"ower, we prove such a bound
+whenever prediction starts in the invariant signal domain. The same
+constants work under arbitrary changes among sufficiently long horizons.
+The proof compares optimal costs by copying a fixed number of inputs
+and optimizing the remaining tail. For estimates outside the domain,
+a nearest-point modification also gives a uniform bound. With unrestricted
+continuations of the model, a fixed scalar example forces the coefficient
+of the noise energy to be at least $(N-1)^2/4$ at every horizon $N\ge2$.
+\end{abstract}
+
+\section{The horizon question}
+
+K\"ohler, M\"uller and Allg\"ower~\cite{journal,extended} study model
+predictive control (MPC) for a plant driven by an autonomous signal.
+In the extended version~\cite{extended}, Appendix~B,
+\src{21}{Theorem~3, p.~21}, they bound the cumulative regulation and
+estimation errors in terms of the initial errors and the energy of the
+measurement noise. In \src{22}{Remark~12, p.~22}, they ask whether a
+single noise coefficient works for all sufficiently large prediction
+horizons. The question also appears in the
+\href{https://arxiv.org/pdf/2005.12413v1\#page=22}{first version,
+Remark~16, p.~22}. We use the equation and assumption numbers of the
+extended version dated 1~June 2021, which identifies the noisy feedback
+analysis as an addition to the journal article.
+
+Write $x=(p,w)$ for the plant state and exogenous signal. The state space
+is $\X=\R^{n_p}\times\W$, with $\W\subset\R^q$ nonempty, compact and
+invariant. The input set $U$ is nonempty and compact. The dynamics and
+output in \src{2}{(1)} are
+\[
+ x^+=f(x,u)=\bigl(f^p(p,u,w),s(w)\bigr),\qquad y=h(p,u,w).
+\]
+We use $h(x,u)$ as shorthand. There are no plant state constraints.
+For the regulator maps $\pi_x,\pi_u$ and symmetric positive definite
+weights $Q,R$, the stage cost and residual in \src{3}{(4) and (7)} are
+\[
+ \ell(x,u)=\norm{h(x,u)}_Q^2+\norm{u-\pi_u(w)}_R^2,
+ \qquad \sigma(x)=\norm{p-\pi_x(w)}^2.
+\]
+Here $\norm{a}_Q^2=a^\top Q a$ and unweighted norms are Euclidean.
+Given a starting state $z$, define
+\begin{equation}\label{eq:solve}
+ V_N(z)=\min_{(v_0,\ldots,v_{N-1})\in U^N}
+  \sum_{k=0}^{N-1}\ell(\xi_k,v_k),\qquad
+  \xi_0=z,\quad \xi_{k+1}=f(\xi_k,v_k).
+\end{equation}
+At time $t$, \src{20}{problem (38)} uses $z=\eh_t=(\hat p_t,\hat w_t)$
+and applies the first input $u_t$ of any minimizing plan. With noise
+$\eta_t$, the observer \src{20}{(36)} updates by
+\[
+ \eh_{t+1}= f(\eh_t,u_t)+L_t\bigl(h(x_t,u_t)+\eta_t-h(\eh_t,u_t)\bigr).
+\]
+
+Put $E_t=\norm{x_t-\eh_t}^2$ and $\Reg_t=\sigma(x_t)+E_t$.
+Do there exist $N_*$ and $G>0$ such that each fixed $N\ge N_*$
+admits a $C_N>0$ for which every run satisfies
+\begin{equation}\label{eq:bound}
+ \sum_{t=0}^{K}\Reg_t
+ \le C_N\Reg_0 + G\sum_{t=0}^{K}\norm{\eta_t}^2
+ \qquad(K\ge0)\,?
+\end{equation}
+
+Here $G$ denotes the coefficient $\gamma_{\mathcal L_2,N}$
+of the \emph{squared} norm in Theorem~3. A domain issue arises because
+the observer takes values in the ambient Euclidean space. If
+$\hat w_t\notin\W$, evaluating \eqref{eq:solve} at the raw estimate
+requires data beyond the domains specified in \cite[Sec.~II]{extended}.
+
+\section{Hypotheses and main result}
+
+We spell out Assumptions~1, 5 and 13--17 of~\cite{extended}. The system and
+regulator maps and $V_s,V_o,V_w$ are continuous. Comparison constants
+are positive and $0<\rho_s,\rho_o,\rho<1$.
+
+\paragraph{Regulation and plant dynamics.}
+For each $w\in\W$, the reference input $\pi_u(w)$ is interior to $U$
+and the regulator equations \src{2}{(2)} hold,
+\[
+ f^p(\pi_x(w),\pi_u(w),w)=\pi_x(s(w)),\qquad
+ h(\pi_x(w),\pi_u(w),w)=0.
+\]
+For $i\in\{s,o\}$ the incremental functions $V_i$ satisfy
+\[
+ c_{i,l}\norm{p-r}^2\le V_i(p,r,w)\le c_{i,u}\norm{p-r}^2 .
+\]
+For any plant states $p,r$, inputs $u,v\in U$ and common $w\in\W$,
+write $p_u=f^p(p,u,w)$ and $r_v=f^p(r,v,w)$. Under Assumptions~13--14,
+\src{3}{(3)} uses a common input globally. Together with \src{5}{(12)}
+this gives
+\begin{align*}
+ V_s(p_u,r_u,s(w)) &\le \rho_s V_s(p,r,w),\\
+ V_o(p_u,r_v,s(w)) &\le \rho_o V_o(p,r,w)+c_{o,1}\norm{u-v}^2\\
+ &\qquad +c_{o,2}\norm{h(p,u,w)-h(r,v,w)}^2 .
+\end{align*}
+
+\paragraph{Signal and regularity.}
+For $w,v\in\W$, the comparison in \src{20}{(35)} is
+\[
+ c_{l,w}\norm{w-v}\le V_w(w,v)\le c_{u,w}\norm{w-v},
+ \qquad V_w(s(w),s(v))\le V_w(w,v).
+\]
+The plant map $f^p$ is Lipschitz in $w$, the maps $h,\pi_x,\pi_u$
+are Lipschitz, and $\sqrt{V_s}$ is Lipschitz in its first plant
+argument. These bounds are global on the indicated domains.
+
+\paragraph{Observer.}
+Along each trajectory an observer storage $O_t$ satisfies
+\src{20}{(37)} with common constants,
+\begin{align}
+ \gamma_1 E_t\le O_t\le \gamma_2 E_t,\qquad
+ O_{t+1}&\le \rho O_t+\gamma_3\norm{\eta_t}^2, \label{eq:observer}\\
+ \norm{\eh_{t+1}-f(\eh_t,u_t)}^2
+ &\le \gamma_4 O_t+\gamma_5\norm{\eta_t}^2. \label{eq:correction}
+\end{align}
+For the upper bounds only \eqref{eq:observer} is needed.
+
+\begin{theorem}[Dependence on the prediction domain]\label{thm:main}
+Consider the unmodified controller \src{20}{(38)} with \src{3}{cost (4)}
+under the preceding hypotheses.
+\begin{enumerate}
+\item\label{it:pos}
+There exist $N_*$ and $C,G>0$ such that \eqref{eq:bound} holds
+with $C_N=C$ for all runs with $\hat w_t\in\W$ and $N_t\ge N_*$
+at every solve. The horizon may vary arbitrarily above this threshold.
+\item\label{it:neg}
+Allow the prediction and observer maps to be defined throughout the
+ambient space, retaining the signal and regulator hypotheses on $\W$.
+There is a single system and observer with globally Lipschitz dynamics,
+output and regulator maps for which every valid noise coefficient at
+fixed horizon $N\ge2$ satisfies
+\[
+ G\ge (N-1)^2/4 .
+\]
+This holds for every choice of minimizers, even with a separate $C_N$
+at each horizon.
+\end{enumerate}
+\end{theorem}
+
+\section{Comparing two optimal costs}
+
+The comparison in \cite[Lemma~3, (40c), p.~21]{extended} uses the same
+input sequence for all $N$ stages. An error in the exogenous signal can
+persist throughout that comparison. Following the suggestion in
+Remark~12, we change the candidate plan used in the proof. We copy only
+$m$ inputs and then use an optimal tail for the new state and horizon.
+Beyond a multiple of the original cost, the bound has two terms. One is a
+small multiple of the original residual. The other charges the initial
+discrepancy at a rate that may grow with $m$. We fix $m$ before
+choosing either horizon.
+
+\paragraph{Bounds on the prediction domain.}
+All states in this section lie in $\X$. Compactness of $U^j$ and
+continuity give a minimizer in \eqref{eq:solve}. Every input can precede
+any tail, so splitting off the first stage gives
+\begin{equation}\label{eq:dp}
+ V_0=0,\qquad
+ V_j(x)=\min_{u\in U}\bigl\{\ell(x,u)+V_{j-1}(f(x,u))\bigr\},
+ \qquad j\ge1 .
+\end{equation}
+Every optimal plan achieves equality at its first input.
+
+Take $L>0$ bounding the \emph{squared} Lipschitz constants of
+$f^p$ in $w$, of $s,\pi_x,\pi_u$, and of $h$ in $x$ for fixed $u$.
+Use the $Q$-norm for outputs and the $R$-norm for reference inputs.
+Such an $L$ exists by norm equivalence and the one-step bound
+$\norm{s(w)-s(v)}\le(c_{u,w}/c_{l,w})\norm{w-v}$ from (35).
+Set
+\[
+ d_o=\frac{c_{o,1}}{\lambda_{\min}(R)}
+       +\frac{c_{o,2}}{\lambda_{\min}(Q)},\qquad
+ W(x)=\frac{V_o(p,\pi_x(w),w)}{d_o}.
+\]
+We use the value and storage bounds of the type in
+\cite[Propositions~2--3, p.~5]{extended},
+\begin{equation}\label{eq:store}
+ V_j(x)\le S\sigma(x),\quad 0\le W(x)\le B\sigma(x),\quad
+ W(f(x,u))-W(x)\le\ell(x,u)-a\sigma(x),
+\end{equation}
+where one can take
+\[
+ S=\frac{L c_{s,u}}{c_{s,l}(1-\rho_s)},\qquad
+ B=\frac{c_{o,u}}{d_o},\qquad
+ a=\frac{(1-\rho_o)c_{o,l}}{d_o}.
+\]
+Indeed, test the plan that uses $\pi_u(w)$ at each predicted signal.
+Its stage cost is at most $L\sigma(x)\le L V_s(p,\pi_x(w),w)/c_{s,l}$.
+By the regulator equations and common-input contraction, this last
+upper bound decays geometrically with ratio $\rho_s$. Summing proves
+the value bound. In the inequality for $V_o$, take $r=\pi_x(w)$ and
+$v=\pi_u(w)$. The reference output vanishes and $r_v=\pi_x(s(w))$.
+Dividing by $d_o$ bounds the two discrepancy terms together by
+$\ell(x,u)$, giving \eqref{eq:store}.
+
+Put $\Delta(x,y)=\norm{x-y}^2$. For every $b>0$ we have
+\begin{align}
+ \Delta(f(x,u),f(y,u))&\le D\Delta(x,y), \label{eq:growth}\\
+ \sigma(x)&\le 2\sigma(y)+F\Delta(x,y), \label{eq:resid}\\
+ \ell(x,u)&\le (1+b)\ell(y,u)+A_b\Delta(x,y), \label{eq:loss}
+\end{align}
+with $D=2c_{s,u}/c_{s,l}+3L$, $F=4+4L$ and $A_b=2L(1+b)/b$.
+For \eqref{eq:growth}, first vary the plant state at a common signal.
+By the bounds for $V_s$, the squared plant gap grows by at most
+$c_{s,u}/c_{s,l}$. Next vary the signal, use the squared triangle
+inequality for the plant, and add the signal gap. For \eqref{eq:resid},
+bound the change in $p-\pi_x(w)$ by the sum of the plant and target gaps.
+For \eqref{eq:loss}, apply
+$(r+s)^2\le(1+b)r^2+(1+b)s^2/b$ to both cost terms.
+
+\paragraph{Contraction along the old plan.}
+Set $H=S+B+a$, $q=1-a/H\in(0,1)$ and $Y_j=W+V_j$.
+For an optimal first input $u$ at $x$ with $j\ge1$,
+\begin{equation}\label{eq:drop}
+ 0\le Y_{j-1}(f(x,u))\le Y_j(x)-a\sigma(x)\le qY_j(x).
+\end{equation}
+The middle bound follows from \eqref{eq:dp} and \eqref{eq:store},
+and the last from $Y_j(x)\le H\sigma(x)$. In particular
+$a\sigma(x)\le Y_j(x)$ for every $j\ge1$.
+
+\begin{lemma}[Copying finitely many inputs]\label{lem:copy}
+Fix $b>0$. Put $K_0=SF$, $K_{m+1}=A_b+DK_m$ and
+$\varepsilon_m=(2S/a)q^m$. For integers $m\ge0$ and $i,j\ge m+1$,
+\begin{equation}\label{eq:copy}
+ V_i(y)\le (1+b)V_j(x)+\varepsilon_mY_j(x)+K_m\Delta(y,x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+At $m=0$, use $V_i(y)\le S\sigma(y)$, \eqref{eq:resid} and
+$a\sigma(x)\le Y_j(x)$. Suppose the claim holds for $m$ and let
+$i,j\ge m+2$. Test at $y$ the optimal first input $u$ for $j$ at $x$.
+With $x'=f(x,u)$ and $y'=f(y,u)$, the induction hypothesis gives
+\begin{align*}
+ V_i(y)
+ &\le \ell(y,u)+(1+b)V_{j-1}(x')+\varepsilon_m Y_{j-1}(x')
+       +K_m\Delta(y',x')\\
+ &\le (1+b)\bigl(\ell(x,u)+V_{j-1}(x')\bigr)
+       +q\varepsilon_mY_j(x)+(A_b+DK_m)\Delta(y,x).
+\end{align*}
+Here we used \eqref{eq:loss}, \eqref{eq:drop} and \eqref{eq:growth}.
+The bracket equals $V_j(x)$, proving the claim.
+\end{proof}
+
+\section{The uniform bound and a projection variant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(\ref{it:pos})}]
+Allow the starting point $z_t\in\X$ of the solve to satisfy
+$\Delta(x_t,z_t)\le\lambda E_t$ for a fixed $\lambda\ge1$.
+The original controller uses $z_t=\eh_t$ and $\lambda=1$.
+Choose
+\[
+ b=\frac{a}{8S},\qquad
+ m\ge0\ \text{such that}\ \varepsilon_m H<a/8,\qquad
+ N_*=m+2.
+\]
+Thus $K_m$ is now fixed, however large $D$ may be.
+
+Consider $Z_t=W(x_t)+V_{N_t}(z_t)$. Write $j=N_t$, $i=N_{t+1}$,
+$x=x_t$, $z=z_t$, $y=z_{t+1}$, $u=u_t$ and $z'=f(z,u)$.
+Apply \eqref{eq:copy} to $V_i(y)$ and $V_{j-1}(z')$.
+Both horizons are at least $m+1$. Using \eqref{eq:store} at the
+true state gives
+\begin{align*}
+ Z_{t+1}-Z_t
+ &\le -a\sigma(x)+\ell(x,u)+(1+b)V_{j-1}(z')-V_j(z)\\
+ &\qquad +\varepsilon_m Y_{j-1}(z')+K_m\Delta(y,z')\\
+ &\le -a\sigma(x)+bV_j(z)+A_b\Delta(x,z)
+       +\varepsilon_m Y_{j-1}(z')+K_m\Delta(y,z').
+\end{align*}
+The last line uses \eqref{eq:loss} and optimality at $z$.
+Both $bV_j(z)$ and $\varepsilon_m Y_{j-1}(z')$ are at most
+$(a/8)\sigma(z)$ by \eqref{eq:store} and \eqref{eq:drop}.
+Applying \eqref{eq:resid} to $\sigma(z)$ yields
+\[
+ Z_{t+1}-Z_t\le -\tfrac a2\sigma(x)
+     +(A_b+aF/4)\Delta(x,z)+K_m\Delta(y,z').
+\]
+Split the last gap at $x_{t+1}=f(x,u)$. By \eqref{eq:growth}
+and \eqref{eq:observer},
+\[
+ \Delta(y,z')\le2\lambda(E_{t+1}+D E_t)
+ \le2\lambda\left[\left(D+\frac{\rho\gamma_2}{\gamma_1}\right)E_t+
+                  \frac{\gamma_3}{\gamma_1}\norm{\eta_t}^2\right].
+\]
+Consequently $Z_{t+1}-Z_t\le-(a/2)\sigma(x_t)+P E_t+T\norm{\eta_t}^2$
+with
+\[
+ P=\lambda\left[A_b+\frac{aF}{4}
+       +2K_m\left(D+\frac{\rho\gamma_2}{\gamma_1}\right)\right],
+ \qquad T=\frac{2\lambda K_m\gamma_3}{\gamma_1}.
+\]
+Take $\beta=(P+a/2)/((1-\rho)\gamma_1)$. The augmented storage
+$J_t=Z_t+\beta O_t$ now satisfies
+\[
+ J_{t+1}-J_t\le-\tfrac a2\Reg_t+(T+\beta\gamma_3)\norm{\eta_t}^2 .
+\]
+Indeed, \eqref{eq:observer} contributes at most
+$-\beta(1-\rho)\gamma_1 E_t+\beta\gamma_3\norm{\eta_t}^2$.
+By \eqref{eq:store} and \eqref{eq:resid},
+$J_0\le(B+2S)\sigma(x_0)+(\lambda SF+\beta\gamma_2)E_0$.
+Sum through $K$ and use $J_{K+1}\ge0$ to obtain \eqref{eq:bound} with
+\[
+ C=\frac{2}{a}(B+2S+\lambda SF+\beta\gamma_2),\qquad
+ G=\frac{2}{a}(T+\beta\gamma_3).\qedhere
+\]
+\end{proof}
+
+\begin{corollary}[Projecting only the signal at the solve]\label{cor:project}
+Keep the raw observer and use $z_t=(\hat p_t,\bar w_t)$ in
+\eqref{eq:solve}, where $\bar w_t$ is any nearest point of $\W$ to
+$\hat w_t$. If \eqref{eq:observer} holds along the resulting runs,
+the same uniform conclusion holds for the raw estimation error.
+\end{corollary}
+\begin{proof}
+Compactness gives a nearest point. Since $w_t\in\W$,
+\[
+ \norm{w_t-\bar w_t}\le\norm{w_t-\hat w_t}+\norm{\hat w_t-\bar w_t}
+ \le 2\norm{w_t-\hat w_t}.
+\]
+Hence $\Delta(x_t,z_t)\le4E_t$. Apply the preceding proof with
+$\lambda=4$. Neither convexity nor uniqueness of the nearest point is
+required.
+\end{proof}
+
+\section{A scalar system with a growing noise coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(\ref{it:neg})}]
+Let $\W=[-1,0]$, $U=[-1,1]$ and $Q=R=1$. Define the model on the
+whole real line by
+\begin{align*}
+ f^p(p,u,w)&=p/2+u, & s(w)&=\max\{w,2w\}, & h(p,u,w)&=p-w,\\
+ c(w)&=\max\{-1,\min\{w,0\}\}, & \pi_x(w)&=c(w), & \pi_u(w)&=c(w)/2 .
+\end{align*}
+Thus $\ell((p,w),u)=(p-w)^2+(u-c(w)/2)^2$.
+The function $c$ defines the reference maps. Both $h$ and $s$ use the
+raw signal in every prediction. In \src{20}{(36)} use the constant
+gain $L_t=(0,-3/2)^\top$, so
+\[
+ \hat p^+=\hat p/2+u,\qquad
+ \hat w^+=s(\hat w)-\tfrac32\bigl(p-w+\eta-(\hat p-\hat w)\bigr).
+\]
+
+\smallskip
+\noindent\emph{Verification of the hypotheses.}
+On $\W$ both $s$ and $c$ are the identity. The input $w/2$ is interior,
+the regulator equations hold, and $V_w(w,v)=|w-v|$ satisfies (35).
+Take $V_s(p,r,w)=V_o(p,r,w)=(p-r)^2$. Under a common input the
+squared gap contracts by $1/4$. For distinct inputs,
+\[
+ \bigl((p-r)/2+u-v\bigr)^2\le (p-r)^2/2+2(u-v)^2,
+\]
+which suffices for (12) with $c_{o,2}=1$. The slopes of $s$ and $c$
+are bounded by two and one respectively. The remaining Lipschitz bounds
+follow from the affine maps and $\sqrt{V_s(p,r,w)}=|p-r|$.
+
+Write $\alpha=p-\hat p$, $\delta=w-\hat w$, and set
+$O=36\alpha^2+\delta^2$. Then $E\le O\le36E$ for
+$E=\alpha^2+\delta^2$. Since $s(w)=(3w+|w|)/2$, the errors obey
+\[
+ \alpha^+=\alpha/2,\qquad
+ \delta^+=\tfrac12(|w|-|\hat w|)+\tfrac32(\alpha+\eta).
+\]
+The squared triangle inequality gives
+$(\delta^+)^2\le\delta^2/2+9\alpha^2+9\eta^2$, hence
+$O^+\le O/2+9\eta^2$. The squared correction is
+$9(\alpha-\delta+\eta)^2/4\le 27(O+\eta^2)/4$.
+This proves all of (37) for arbitrary estimates. At every estimate
+the finite objective is continuous on $U^N$. Choosing minimizers and
+iterating the updates gives infinite runs for any noise sequence.
+
+\smallskip
+\noindent\emph{A forced response to a single measurement error.}
+Fix $n=N-1\ge1$, start with $x_0=\eh_0=(0,0)$ and take
+$\eta_0=-2/n$ and $\eta_t=0$ for $t\ge1$. At time zero the zero plan
+has zero cost, so the first input penalty forces $u_0=0$. Thus
+\[
+ x_1=(0,0),\qquad \eh_1=(0,d),\qquad d=3/n>0 .
+\]
+At time one consider any plan with first input $v$. Replace $v$ by one
+and leave the tail unchanged. With $b=1-v\ge0$, the immediate cost
+change is $1-v^2\le2b$ since $c(d)=0$.
+
+Number the $n$ tail stages by $k=0,\ldots,n-1$. The original and
+modified plant predictions $p_k,r_k$ start at $v,1$ and stay at most
+two because $u\le1$. Their gap is $r_k-p_k=2^{-k}b$, while the
+common signal is $w_k=2^{k+1}d$. The input penalties cancel, and the
+change in the output penalty at stage $k$ is
+\[
+ (r_k-w_k)^2-(p_k-w_k)^2
+ =2^{-k}b(r_k+p_k-2w_k)\le b(4\cdot 2^{-k}-4d).
+\]
+The total change on the tail is at most $b(8-4nd)=-4b$.
+Thus every $v<1$ admits a strict improvement, so every minimizing
+plan forces $u_1=1$.
+
+It follows that $x_2=(1,0)$ and $\sigma(x_2)=1$. With $\Reg_0=0$
+and noise energy $4/n^2$, inequality \eqref{eq:bound} at $K=2$ gives
+$1\le4G/n^2$. This proves the lower bound. The system and observer
+remain fixed as $N$ varies.
+\end{proof}
+
+The growth occurs in prediction. Starting at signals $0$ and $d>0$
+under identical inputs yields a signal gap $2^j d$ after $j$ steps.
+The comparison in \src{20}{(35)} applies only to pairs in $\W$.
+Imposing \src{20}{(39)} on ambient predictions as an additional
+hypothesis would exclude this example.
+
+\paragraph{Each fixed horizon in the example admits a finite gain.}
+For $N\ge2$ and any common plan, let $J_N$ be its total stage cost.
+Its square root is the Euclidean norm of the stacked output and input
+residuals. From true and estimated states the plant and signal gaps at
+stage $k$ are bounded by $2^{-k}|\alpha|$ and $2^k|\delta|$.
+The input reference gap is at most $2^{k-1}|\delta|$. Thus the squared
+difference of the two residual vectors at that stage is at most
+$(4^{-k}+4^k+4^{k-1})E\le(9/4)4^k E$. Consequently the change in
+$\sqrt{J_N}$ is at most $M_N\sqrt E$, where
+$M_N^2=(9/4)\sum_{k=0}^{N-1}4^k$.
+
+At the true state the constant plan $w/2$ costs at most $4\sigma(x)/3$.
+Transfer this plan to the estimate, use optimality there, and transfer
+the minimizing plan back to the truth. Its true cost bounds the first
+two output penalties, so
+\[
+ \sigma(x)+\sigma(x^+)
+ \le\bigl(\sqrt{4\sigma(x)/3}+2M_N\sqrt E\bigr)^2
+ \le\tfrac32\sigma(x)+36M_N^2 E.
+\]
+Summing the observer decay gives $\sum_{t=0}^K E_t\le
+2O_0+18\sum_{t=0}^K\eta_t^2$. Summing the last display gives
+$\sum_{t=0}^K\sigma(x_t)\le2\sigma(x_0)+72M_N^2\sum_{t=0}^K E_t$.
+These two bounds imply \eqref{eq:bound} with finite coefficients
+depending on $N$.
+
+\clearpage
+\section{Scope}
+
+The upper bound is uniform over long horizons and allows switching
+between them. Its constants can be conservative. It gives no monotonicity
+claim for the best gain. The unconstrained linear case is discussed in
+\cite[Remark~17, p.~23]{extended}. K\"ohler~\cite[Appendix~G.1, p.~26]{adaptive}
+also studies bounds independent of prediction and rollout horizons in
+adaptive MPC. That controller optimizes a steady target and uses a
+rollout term. Here the exogenous signal evolves along each prediction,
+and the optimizer uses the given regulator input map.
+
+\paragraph{Formal proof and assistance.}
+The accompanying Lean~4 theorem \texttt{Gain.resolution} proves
+\texttt{Gain.Remark12}, comprising the two domain conclusions and the
+nearest-point variant. The upper bounds use metric spaces with explicit
+weight comparisons and the observer storage inequalities. The Euclidean
+interpretation uses the eigenvalue bounds for $Q,R$ and the noise norm
+as scalar input. The scalar lower bound includes the observer update
+and optimization over all plans. The additional fixed-horizon estimate
+above is a separate calculation on paper. OpenAI Codex assisted with
+the mathematical arguments, Lean formalization and preparation of
+this manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{journal}
+J.~K\"ohler, M.~A.~M\"uller and F.~Allg\"ower.
+Constrained nonlinear output regulation using model predictive control.
+\emph{IEEE Transactions on Automatic Control} \textbf{67}(5),
+2419--2434, 2022.
+\href{https://doi.org/10.1109/TAC.2021.3081080}{doi:10.1109/TAC.2021.3081080}.
+
+\bibitem{extended}
+J.~K\"ohler, M.~A.~M\"uller and F.~Allg\"ower.
+Constrained nonlinear output regulation using model predictive control,
+extended version. \href{https://arxiv.org/abs/2005.12413v3}{arXiv:2005.12413v3},
+1~June 2021. Appendix~B, pp.~20--23, especially
+\src{22}{Remark~12, p.~22}.
+
+\bibitem{adaptive}
+J.~K\"ohler. Certainty-equivalent adaptive MPC for uncertain nonlinear systems.
+\href{https://arxiv.org/abs/2603.17843v2}{arXiv:2603.17843v2}, 25~July 2026.
+Problem~(17), pp.~5--6, and
+\href{https://arxiv.org/pdf/2603.17843v2\#page=26}{Appendix~G.1, p.~26}.
+\end{thebibliography}
+\end{document}
