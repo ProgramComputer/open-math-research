@@ -88,6 +88,12 @@ with open("/tmp/matching-check/solution.ndjson", "rb") as proof:
 PY
 ~~~
 
+## Hosted runs
+
+The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49478539860) on [research PR #555](https://github.com/ProgramComputer/open-math-research/pull/555) and the [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49478608542) on [publication PR #556](https://github.com/ProgramComputer/open-math-research/pull/556) each built the proof with stable Lean 4.37.0 and replayed the export with the three checkers. The downloaded audit files matched the local and ZIP rebuild summaries byte for byte. Lean 4.37.0 was the latest stable release at publication. The [first publication attempt](https://github.com/ProgramComputer/open-math-research/actions/runs/49478608542/attempts/1) stopped when the toolchain download connection reset. The rerun used the same commit and pins.
+
 ## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25225670](https://doi.org/10.5281/zenodo.25225670) archives the Lean sources at [verified commit b621a38](https://github.com/ProgramComputer/open-math-research/commit/b621a384e575b07adbcb274d0883fa8ee7ba3ead). The ZIP downloaded from the public record matched the rebuilt archive byte for byte. An independent agent checked the public files against the import closure and repository sources at that commit.
 
 All 28 repository proof modules imported transitively from `RmResolution`, including the root itself, are under `topics/reusable-matching/lean/`. The ZIP contains only those Lean sources with the ISC license in the ZIP comment. Its SHA-256 is `2461c77ad7b87c31e0dfe0264f2a377410a02ec7cd6325078b9d49d45f46666d`. Compare the extracted files with that directory at the checked commit and use the repository driver to rebuild.
