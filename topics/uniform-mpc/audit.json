@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "version": "4.37.0"
+    }
+  },
+  "sha256": "3ebfe4b0832c53320b8365ee5da18679503b8f903a35b5f4554dc0dea1b4842b",
+  "declaration_count": 9010,
+  "reachable_declarations": 9010,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Gain.uniform : Gain.UniformGain"
+}
