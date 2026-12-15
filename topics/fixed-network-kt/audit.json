@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "version": "4.37.0"
+    }
+  },
+  "sha256": "572f667645028b9632ee7d54ffe0b9b35b06325e6dc862d2a9b87156e8e7071d",
+  "declaration_count": 52510,
+  "reachable_declarations": 52510,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Gossip.resolution : Gossip.FixedNetworkQuestion"
+}
