@@ -42,9 +42,23 @@ private theorem correction_bound (x z : State) (u : Input) (η : ℝ) :
   linarith only [sq_nonneg (x.1 - z.1 + (x.2 - z.2)), sq_nonneg (x.1 - z.1 - η),
     sq_nonneg (x.2 - z.2 + η), sq_nonneg (x.1 - z.1)]
 
+private theorem ref_cont : Continuous ref :=
+  continuous_const.max (continuous_id.min continuous_const)
+
 theorem valid : ValidData where
   compactW := isCompact_Icc
   compactU := isCompact_Icc
+  signalCont := continuous_id.max (continuous_id.const_mul 2)
+  fpCont := (continuous_fst.div_const 2).add continuous_snd
+  outputCont := continuous_fst.sub continuous_snd
+  refCont := ref_cont
+  feedCont := ref_cont.div_const 2
+  feedbackCont := continuous_id
+  VCont := (continuous_fst.sub continuous_snd).pow 2
+  VwCont := (continuous_fst.sub continuous_snd).abs
+  storeCont :=
+    (((continuous_fst.fst.sub continuous_snd.fst).pow 2).const_mul 36).add
+      ((continuous_fst.snd.sub continuous_snd.snd).pow 2)
   invariant w hw := by rw [signal_on_domain hw]; exact hw
   interior w hw := by
     rw [feed, ref_on_domain hw]
@@ -53,6 +67,7 @@ theorem valid : ValidData where
     rw [signal_on_domain hw, feed, ref_on_domain hw]
     simp only [fp, output, sub_self, and_true]
     ring
+  signalBounds w v := by simp [Vw]
   stable w hw v hv := by rw [signal_on_domain hw, signal_on_domain hv]
   quadratic p z := (sq_abs (p-z)).symm
   increment p z u := by
@@ -77,6 +92,13 @@ theorem valid : ValidData where
   outputLip x z := by
     unfold output err
     linarith only [sq_nonneg (x.1 - z.1 + (x.2 - z.2))]
+  rootSpec p z r := by
+    constructor
+    · rintro ⟨hr, hs⟩
+      exact (sq_eq_sq₀ hr (abs_nonneg _)).mp (hs.trans (sq_abs (p-z)).symm)
+    · rintro rfl
+      exact ⟨abs_nonneg _, sq_abs _⟩
+  rootCont := (continuous_fst.sub continuous_snd).abs
   rootLip p z q := by
     apply (abs_abs_sub_abs_le_abs_sub (p-q) (z-q)).trans
     rw [sub_sub_sub_cancel_right]

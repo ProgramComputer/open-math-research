@@ -7,7 +7,7 @@ release="$PWD/shared/lean/release-4.37.0"
 cp topics/uniform-mpc/lean/*.lean "$out/"
 source "$release/environment.sh" "$out"
 cd "$out"
-for mod in GainStatement GainControl GainPlant GainClaim GainExample GainRequirements GainQuestion GainSum GainTail GainDrift GainSolution GainGeometry GainBellman GainStorage GainTracking GainValid GainRun GainOptimizer GainFailure GainResolution; do
+for mod in GainStatement GainControl GainPlant GainBounds GainClaim GainExample GainRequirements GainQuestion GainSum GainTail GainDrift GainSolution GainGeometry GainBellman GainStorage GainTracking GainValid GainRun GainOptimizer GainFailure GainResolution; do
   "$tools/lean" -s 64000 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a build.log
 done
 grep -Fxq "'Gain.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log

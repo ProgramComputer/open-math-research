@@ -1,4 +1,4 @@
-import GainPlant
+import GainBounds
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
