@@ -52,9 +52,11 @@ The December 14, 2026 local run on Apple Silicon used `MATHLIB_SRC=/private/tmp/
 
 The [Lean4Lean importer](https://github.com/Kha/lean4lean/blob/456abe5015fc8f54ea595561fc39523d7733c93f/Main.lean#L109-L116) bundles four quotient names into one declaration. Its [replay](https://github.com/Kha/lean4lean/blob/456abe5015fc8f54ea595561fc39523d7733c93f/Lean4Lean/Replay.lean#L192-L210) also counts an inductive block once. This export has 212 constructors and 190 recursors. Thus $2601+3+212+190=3006$. The export SHA-256 is `a0875dfad050b9e893884cb725cd04276fbe4ba35ef39f164a901f403ff80fab`.
 
-### Hosted run
+### Hosted runs
 
 The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49445917898) on Ubuntu 24.04 x86-64 passed at [934ca7d](https://github.com/ProgramComputer/open-math-research/commit/934ca7d601e07b8bbe21f2da2c804fb03618f59b). All three replay logs reported success. The downloaded summary matched the macOS summary byte for byte, including the export digest. [Research PR #534](https://github.com/ProgramComputer/open-math-research/pull/534)
+
+The [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49446908406) passed at [4939274](https://github.com/ProgramComputer/open-math-research/commit/493927403026506d4bea4045f629da214ae51a24). The downloaded summary matched the research and macOS summaries byte for byte, including the proof export digest. [Publication PR #535](https://github.com/ProgramComputer/open-math-research/pull/535)
 
 ## Finite checks
 
@@ -72,5 +74,7 @@ cmp application-checks.json /tmp/application-checks.json
 [Direct isobaric evaluation](check_application.py) matched the finite-difference formula on all 309 interpolation values through size six. Integer signed remainders certified all 146 strict comparisons in sizes three through eight. Size two gave two constants. [Results](application-checks.json)
 
 ## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25219386](https://doi.org/10.5281/zenodo.25219386) archives the seven Lean modules at [verified commit 4939274](https://github.com/ProgramComputer/open-math-research/commit/493927403026506d4bea4045f629da214ae51a24). The ZIP downloaded from the public record matched the rebuilt archive byte for byte.
 
 The ZIP contains the seven topic Lean modules, with no additional local Lean dependencies. The ISC license is in its ZIP comment. The archive SHA-256 is `1466aa612cd1eb34d00b1dbb125c0dc6b1434c0fe2cbd159ce560fe9cbb8472c`. The sources matched the reviewed copies byte for byte. In a fresh directory containing just the verification scripts and shared checker code, the extracted proof files rebuilt successfully and reproduced the exact exported file. The same verifier can be run by unpacking the seven files into `topics/lascoux/linear-transfer/lean/` alongside `verify.sh` in a fresh checkout of the verified commit.
