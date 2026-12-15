@@ -21,6 +21,8 @@ $$
 
 **🟩 Full · Lean 4.37.0** for the metric tracking theorem, the projection variant and the scalar disproof of a uniform guarantee under unrestricted continuation.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25222020.svg)](https://doi.org/10.5281/zenodo.25222020)
+
 [Separate formal statement](lean/GainQuestion.lean) · [Final theorem](lean/GainResolution.lean) · [Build, axiom audit and kernel replay](verification.md) · [Blind review](review.md)
 
 The positive theorem uses distances for the input and output weights and quantifies over all observer trajectories satisfying (37a,b). The counterexample checks (36), all three inequalities (37), the original finite optimization, and infinite closed-loop runs. [Verification scope](verification.md#scope) explains the identification with the paper's notation.
