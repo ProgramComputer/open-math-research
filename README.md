@@ -4,6 +4,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 | Result | Outcome | Formal verification |
 |---|---|---|
+| [Weighted online matching without duration samples](topics/reusable-matching/README.md) | Proof of a uniform gain over half, even against the occupancy linear program | 🟩 Full · Lean 4.37.0 |
 | [Uniform noise gains for nonlinear predictive control](topics/uniform-mpc/README.md) | Disproof for unrestricted ambient estimates, proof on the stated domain even with varying horizons | 🟩 Full · Lean 4.37.0 |
 | [Quadratic communication for decentralized KT learning](topics/kt-communication/README.md) | Disproof of bounded gossip on a fixed network and a quadratic lower bound for prescribed schedules | 🟩 Full · Lean 4.37.0 |
 | [A prism-slice split can destroy interlacing](topics/prism-splitting/README.md) | Disproof by an infinite family | 🟩 Full · Lean 4<br>🟩 Full · Rocq |

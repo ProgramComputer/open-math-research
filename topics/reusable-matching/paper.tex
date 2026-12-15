@@ -1,0 +1,595 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[width=6.22in,height=9.0in,footskip=27pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{15,68,113}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Sample-free weighted online matching with reusable resources}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\load}{\mathcal L}
+\newcommand{\pay}{\mathcal W}
+\newcommand{\capw}{\mathcal C}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ALG}{\mathrm{ALG}}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\,#1}}
+\newcommand{\byline}{ProgramComputer\quad\textit{with assistance from OpenAI Codex}}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.1em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sample-free weighted online matching\\[3pt]
+with reusable resources\par}
+\vspace{10pt}
+{\large\byline\par}
+\vspace{4pt}
+15 December 2026
+\end{center}
+
+\begin{abstract}
+In online matching with reusable resources, each assignment earns the
+resource's weight and occupies it for an independent duration drawn
+from an unknown resource-specific law. We give a single randomized
+priority order with a competitive ratio strictly above one half against
+the time-indexed occupancy LP.
+This answers the sample-free question of Bei, Tang and Wu for weighted
+resources. The policy draws one private discount per resource and observes
+only the durations of its own assignments. For our finite rank law, the mean is large even though the product of
+any positive threshold and its tail probability is at most one. A residual
+scan comparison applied twice turns this separation into a uniform gain.
+\end{abstract}
+
+\section{The question and the model}
+
+Bei, Tang and Wu ask whether a competitive ratio strictly above $1/2$
+is possible for weighted reusable resources without sampling access to
+the duration distributions
+\cite[\href{https://arxiv.org/pdf/2610.01993v1\#page=23}{\S6, p.~23}]{BTW}.
+Their Theorem~1.1 gives a sample-free guarantee above half for equal
+weights. For general weights, their Theorem~1.2 and Corollary~1.3 give
+a reduction and a ratio of $0.500034$ with sampling access. In that
+reduction the online policy simulates a separate weighted greedy
+execution. Some simulated assignments may need fresh durations even
+when the policy makes no such assignment. We avoid this simulation.
+Our improvement over half is much smaller and is of theoretical interest.
+
+We use the model of \cite[\S2, pp.~5--6]{BTW}. A finite set $V$ of
+resources has known weights $c_v\ge0$ and one initially free unit per
+resource. An oblivious adversary fixes the compatible sets
+$N_1,\ldots,N_T\subseteq V$. At slot $t$ the policy sees $N_t$ and either
+rejects the request or immediately chooses one free $v\in N_t$. It earns
+$c_v$ and then observes a positive integer duration $d$. The unit next
+becomes free at $t+d$. Durations are independent across uses and resources,
+with a common law $D_v$ for all uses of $v$. The laws may differ between
+resources and may have unbounded support.
+
+The benchmark knows the whole sequence, weights and laws. It acts in
+chronological order and may use the exact durations of its past choices.
+It learns each new duration only after committing to the assignment.
+Write $\E[\OPT]$ for the optimal expected reward under this information
+constraint.
+
+\paragraph{Related work.}
+Aggarwal et al.~\cite{AGKM} use multiplicative perturbations
+of vertex weights for nonreusable matching. For reusable resources,
+Delong et al.~\cite{DFNSU} obtained improvements over half for a common
+deterministic duration. Baek and Wang~\cite{BW} give weighted greedy a
+guarantee of $1/(2-p)$, where $p$ is the minimum probability of return
+in one step. Here $p$ may be zero.
+
+\newpage
+\section{The guarantee and the priority rule}
+
+For a row $x=(x_t)_{t=1}^T$, define the load on $v$ at time $t$ by
+\[
+ \load_{v,t}(x)= x_t+\sum_{s<t} x_s\,\Prb_{d\sim D_v}(d>t-s).
+\]
+Use the time-indexed relaxation below, the unit-capacity integer-time
+case of \cite[Appendix H.3, (44), pp.~82--83 in the preprint]{GIU}.
+\begin{equation}\label{lp}
+\begin{aligned}
+ \LP=\max_z\quad & M(z)=\sum_{v,t}c_v z_{vt}\\
+ \text{subject to}\quad
+   & z_{vt}\ge0,\qquad z_{vt}=0\ \text{if }v\notin N_t,\\
+   & \sum_v z_{vt}\le1 \quad(t=1,\ldots,T),\\
+   & \load_{v,t}(z_v)\le1 \quad(v\in V,\ t=1,\ldots,T).
+\end{aligned}
+\end{equation}
+The feasible set is nonempty and compact. We will compare the algorithm
+to \emph{every} feasible $z$, without assuming that a policy can realize it.
+
+\begin{theorem}\label{main}
+Put $J=1\,999\,999$, $K=100+2^J$ and $\eps=K^{-2}$.
+The priority rule below uses neither the laws $D_v$ nor external samples
+from them. On every instance it satisfies
+\[
+ \E[\ALG]\ \ge\ \left(\frac12+\frac{\eps}{100}\right)\LP
+ \ \ge\ \left(\frac12+\frac{\eps}{100}\right)\E[\OPT].
+\]
+\end{theorem}
+
+\paragraph{Algorithm.}
+Draw an independent rank $g_v$ for each resource before the first request,
+independently of all durations. Use the following finite distribution
+for each draw $g$.
+\begin{equation}\label{law}
+\begin{aligned}
+ \Prb(g=0)&=\frac1{20}, & \Prb(g=1)&=\frac{189}{200},\\
+ \Prb(g=2^j)&=\frac{1}{200\cdot2^j}\quad(1\le j<J),
+   & \Prb(g=2^J)&=\frac{1}{100\cdot2^J}.
+\end{aligned}
+\end{equation}
+Set $\pi_v=c_v(1-\eps g_v)$. In each slot choose the free compatible
+resource of largest $\pi_v$, breaking ties by a fixed total order on $V$.
+Reject if none is available. Keep these priorities after every return.
+The prices $\pi_v$ determine only the order. Each use still earns $c_v$.
+For fixed ranks, two executions with the same weights, menus through
+slot $t$ and durations observed on the earlier assignments of the first
+execution make the same choice at $t$. Indeed, induction gives identical
+earlier assignments, hence identical current availability.
+
+\paragraph{Rank estimates.}
+Summing the geometric tail in \eqref{law} gives
+$\Prb(g\ge 2^j)=1/(100\cdot2^j)$ for $1\le j\le J$. In particular the
+tail mass is $1/200$, so the law is normalized. Each level $1\le j<J$
+contributes $1/200$ to the mean and the last contributes $1/100$. Thus
+\begin{equation}\label{tails}
+ G:=\E g=\frac{189}{200}+\frac{J+1}{200}\ge10\,000,\qquad
+ \begin{aligned}
+ x\Prb(g\ge x)&\le 1 &&(x\ge0),\\
+ x\Prb(g\ge x)&\le 1/100 &&(x>2).
+ \end{aligned}
+\end{equation}
+For $0\le x\le1$ the tail bound is immediate. For $1<x\le2^J$ use the
+smallest power $2^j\ge x$, and beyond $2^J$ the tail vanishes.
+Also $\eps K=1/K\le1/100$, so
+\begin{equation}\label{prices}
+ \tfrac12 c_v\le\pi_v\le c_v.
+\end{equation}
+
+\newpage
+\noindent\textbf{Proof idea.}
+We build on the priority scans, ownership accounting and auxiliary
+comparisons of Bei, Tang and Wu~\cite[\S\S3.1, 4]{BTW}. We extend their
+residual schedule comparison \cite[Lemma 4.1]{BTW} to feasible fractional
+rows and use it twice. The first use controls the value of LP
+assignments left to their owners. The second tests the algorithm against
+fractions of its own average assignments. The two tests put conflicting
+requirements on the total rank-weighted reward if the algorithm earns
+too little. The law \eqref{law} makes this possible by separating a
+single threshold cost from the full mean $G$.
+
+\section{Occupancy and the residual scan}
+
+\paragraph{Fresh durations.}
+For analysis, place an independent draw $d_{vt}\sim D_v$ in each cell
+$(v,t)$ and expose it only upon assignment. This gives the same
+history law as drawing on successive uses. Given any history of positive
+probability and a fixed private seed, the next chosen cell is determined
+before its entry is exposed and has the required fresh law. Induction on
+time proves the assertion. Randomized policies are handled by averaging
+over independent seeds.
+
+For any feasible nonanticipatory policy, let $z_{vt}$ be the probability
+of assigning $v$ at $t$. The event of assignment at $s$ is independent of
+$d_{vs}$. The events that $v$ starts at $t$ or is still occupied from
+one of the earlier starts are pairwise disjoint. Their total probability
+is precisely $\load_{v,t}(z_v)$, which is at most one. The other
+constraints in \eqref{lp} follow from compatibility and the single
+choice in each slot. The policy's expected reward is $M(z)$. In
+particular $\E[\OPT]\le\LP$.
+
+This argument allows the benchmark to use even the part of a past
+duration beyond the horizon. For the priority rule alone we may replace
+$d_{vt}$ by $\min(d_{vt},T+1)$, since every within-horizon availability
+test is unchanged. These capped entries have the product law of their
+individual projections, by independence. All subsequent computations
+for the algorithm can therefore use finite probability spaces.
+
+\paragraph{Fixed priorities.}
+Write $r=(g_v)_{v\in V}$ for the rank vector, and $v\prec_r u$ when
+$v$ precedes $u$ in decreasing price order with the stated tie rule.
+Let $A_{vt}(r)$ be the probability over durations that the algorithm
+uses $v$ at $t$, with $r$ fixed. From now on $\E$ denotes expectation
+over ranks unless specified otherwise. Both $A(r)$ and
+$\bar A=\E A(r)$ are feasible in \eqref{lp}, the latter by linearity.
+Define
+\begin{equation}\label{hit}
+ H_{utv}(r)=\ind_{\{v\prec_r u\}}A_{vt}(r),\qquad
+ F_{ut}(r)=\sum_v H_{utv}(r),\qquad
+ S_{ut}(r)=1-F_{ut}(r).
+\end{equation}
+Thus $S_{ut}$ is the probability that slot $t$ survives all predecessors
+of $u$, without any requirement that $u$ itself be free or compatible.
+
+For fixed ranks and durations, process the resources in priority order. Each takes
+the earliest compatible remaining request whenever free, retaining the
+original slot numbers. As in \cite[Lemma 3.1]{BTW}, the schedules agree
+with chronological greedy. Induct on priority, since earlier resources
+remove exactly the same slots, and each successive choice for the current
+resource then uses the same duration cell. Two consequences will be
+used repeatedly.
+\begin{itemize}
+\item The slots taken by predecessors of $u$ are independent of the duration row of $u$.
+\item If only the rank of $u$ changes and $v$ precedes $u$ in both orders,
+then $A_{vt}$ stays fixed. In fact the whole prefix ending with $v$ is
+unchanged, even if the duration row of $u$ changes as well.
+\end{itemize}
+We call the second property \emph{prefix stability}.
+
+\begin{lemma}[Fractional residual scan]\label{scan}
+Fix $r,v$. For any $h\ge0$ supported on compatible slots with
+$\load_{v,t}(h)\le1$ for every $t$,
+\begin{equation}\label{scanineq}
+ \sum_t h_t S_{vt}(r)\le\sum_t A_{vt}(r).
+\end{equation}
+In particular the inequality holds for any $0\le h\le z_v$ with $z$
+feasible, and for any $0\le h\le\bar A_v$. The choice of $h$ may depend on $r$.
+\end{lemma}
+\begin{proof}
+First observe a deterministic comparison for two nonnegative rows $x,y$.
+Write $U_t(x)=\sum_{s\le t}x_s$ with $U_t(x)=0$ for $t\le0$. Splitting
+earlier starts into those still busy and those already returned gives
+\[
+ U_t(x)=\load_{v,t}(x)+\E_{d\sim D_v}U_{t-d}(x).
+\]
+If $y$ satisfies the load inequalities and $\load_{v,t}(x)=1$ whenever
+$y_t>0$, then $U_t(y)\le U_t(x)$ by induction. When $y_t=0$ use
+$x_t\ge0$. Otherwise use the identity for both rows and $d\ge1$.
+
+Fix all duration rows except that of $v$. Let $m_t$ indicate that no
+predecessor takes slot $t$, a condition now fixed. Take $y_t=h_t m_t$
+and let $x_t$ be the assignment probability at $v,t$ over the remaining
+row. Since the load coefficients are nonnegative, $y$ is feasible.
+On its support, $v$ is either busy or assigned in every realization.
+The fresh-cell argument still applies with the other rows fixed, so
+$\load_{v,t}(x)=1$ there. The comparison at $T$ gives the result after
+averaging over the other rows, since $\E_{\rm durations} m_t=S_{vt}(r)$.
+The last assertions follow from the same monotonicity of load.
+\end{proof}
+
+\section{Two estimates from priority thresholds}
+
+Fix an arbitrary feasible $z$ and write $M=M(z)$. Regard $z_{ut}$ as
+the fraction of slot $t$ owned by $u$. For a vector of weights $w_v(r)$
+that may depend on all ranks, put
+\[
+ \pay(w)=\E\sum_{v,t} A_{vt}w_v,\qquad
+ \capw(w)=\sum_{u,t} z_{ut}\,\E\sum_v H_{utv}w_v .
+\]
+We usually suppress $r$ in the summands. The functionals measure
+total assignment weight and the share charged to
+predecessors of owners, respectively. For every $w\ge0$,
+\begin{equation}\label{capacity}
+ \capw(w)\le\pay(w),
+\end{equation}
+since $H_{utv}\le A_{vt}$ and $\sum_u z_{ut}\le1$. Use the notation
+\[
+ W=\pay(c),\quad C=\capw(c),\quad B=W-C,\quad
+ L=\sum_{u,t}z_{ut}c_u\,\E F_{ut}.
+\]
+Thus $W=\E[\ALG]$ averages both sources of randomness. A predecessor
+taking $t$ contributes at the owner's weight to $L$ and at its own
+weight to $C$. There is no assumed ordering between $L$ and $C$.
+
+Apply Lemma~\ref{scan} with $h=z_u$ and multiply by $w_u(r)$.
+For $0\le w\le c$, replacing $w_u F_{ut}$ in the loss by $c_u F_{ut}$
+and summing yields
+\begin{equation}\label{survival}
+ \pay(w)\ge \sum_{u,t}z_{ut}\E w_u-L,\qquad W\ge M-L.
+\end{equation}
+The second inequality uses $w=c$. We will need a bound on the cost of
+a predecessor whose price or reward falls below the owner's weight.
+
+\begin{lemma}[One rank threshold]\label{threshold}
+Fix $u,t$ and $a,b\ge0$ such that $x\Prb(g\ge x)\le b$ for all $x>a$.
+Set $k=\eps c_u$. Suppose for each $v\ne u$ a gap $q_v$ is fixed once
+the ranks other than $g_u$ are fixed. Let $f_v(r)$ be charges such that
+$f_v>0$ implies
+\[
+ v\prec_r u,\qquad ak<q_v\le k g_u,\qquad f_v\le q_v A_{vt}(r).
+\]
+Take $f_u=0$. Then $\E\sum_v f_v\le kb$.
+\end{lemma}
+\begin{proof}
+Fix all ranks except $g_u$. If $k=0$, no positive charge is possible.
+For $k>0$, let $r^*$ use the largest allowed $g_u$, simultaneously for
+all $v$. Every predecessor remains a predecessor in $r^*$, since the
+price of $u$ can only decrease and tie-breaking is fixed. Wherever
+$f_v>0$, prefix stability gives $A_{vt}(r)=A_{vt}(r^*)$.
+For each $v$ capable of a positive charge, $x=q_v/k>a$ and
+\[
+ \E_{g_u} f_v\le q_v\Prb(g_u\ge x) A_{vt}(r^*)\le kb A_{vt}(r^*).
+\]
+The same upper bound holds when all charges for $v$ are nonpositive.
+Sum using $\sum_v A_{vt}(r^*)\le1$, then average over the fixed ranks.
+\end{proof}
+
+\subsection{The price estimate}
+
+Set $\beta_v=c_v g_v$, $X=\pay(\beta)$ and
+\[
+ Y=X+2K B .
+\]
+Thus $\eps X$ is the expected total discount on assignments.
+The second term will account for slots taken between two resources
+in priority order. For each $v\prec_r u$,
+\begin{equation}\label{early}
+ c_u-c_v\le c_u-\pi_v\le c_u-\pi_u=\eps c_u g_u.
+\end{equation}
+Apply Lemma~\ref{threshold} with $a=0$, $b=1$, $q_v=c_u-\pi_v$
+and $f_v=H_{utv}q_v$. The hypotheses follow from \eqref{tails}
+and \eqref{early}. Multiplying by $z_{ut}$ and summing gives
+$L-\capw(\pi)\le\eps M$.
+
+To keep track of the uncharged reward $B$, put $\lambda=2\eps K$.
+Since $\lambda\le1/50$, \eqref{prices} gives $\pi-\lambda c\ge0$.
+Applying \eqref{capacity} at these weights yields
+\[
+ L-\eps M-\lambda C
+ \le \capw(\pi)-\lambda C
+ \le \pay(\pi)-\lambda W
+ =W-\eps X-\lambda W.
+\]
+Consequently
+\begin{equation}\label{expenditure}
+ \eps Y\le W-L+\eps M.
+\end{equation}
+
+\subsection{Which predecessors can be displaced?}
+
+We select part of the predecessor mass at each $u,t$. Let
+\begin{equation}\label{selection}
+ I_{uv}=\ind_{\{\pi_v<c_u,\ (1-\eps)c_v<c_u\}},\quad
+ p_{utv}=\E[H_{utv} I_{uv}],\quad
+ m_{ut}=\sum_v p_{utv},\quad P=\sum_{u,t} z_{ut}c_u m_{ut}.
+\end{equation}
+Both tests in $I_{uv}$ are strict. The first ensures that giving
+$u$ zero discount places it ahead of the selected resource. The second
+ensures that $v$ stays behind this promoted $u$ for \emph{every} positive
+rank of $v$. The numbers $p_{utv}$ are unconditional averages, and
+$0\le m_{ut}\le1$ follows from $H_{utv}I_{uv}\le A_{vt}$.
+Write $Z_v=\ind_{\{g_v=0\}}$ and $\ell_v=c_v Z_v$.
+
+\begin{lemma}[Large gaps]\label{rare}
+The selected mass satisfies
+\begin{equation}\label{selected}
+ \eps\left(\frac{94}{100}M-W-3P\right)\le W-L.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $u,t$ and use the charges
+\[
+ f_v=H_{utv}\big[c_u-c_v+\eps(c_u-\ell_v-3c_u I_{uv})\big].
+\]
+For $I_{uv}=0$ these are nonpositive. Indeed, at $g_v=0$, failure of
+the joint test implies $c_v\ge c_u$ and $\ell_v=c_v$.
+At $g_v>0$ we have $g_v\ge1$, so $\pi_v\le(1-\eps)c_v$.
+Failure of the tests then gives $c_u\le(1-\eps)c_v$, whence
+$c_u-c_v+\eps c_u\le0$.
+
+For $I_{uv}=1$ the bracket equals
+$c_u-c_v-2\eps c_u-\eps\ell_v$. A positive charge therefore requires
+$v\prec_r u$ with $q_v=c_u-c_v>2\eps c_u$ and is at most
+$q_v A_{vt}$. By \eqref{early} this gap is at most $\eps c_u g_u$.
+Lemma~\ref{threshold} now applies with $a=2$, $b=1/100$.
+Weighting by $z_{ut}$ and summing gives
+\begin{equation}\label{rareineq}
+ \eps\big(L-\capw(\ell)-3P\big)\le C-L+\eps M/100.
+\end{equation}
+On the other hand, \eqref{survival} with $w=c-\ell$ gives
+$W-\pay(\ell)\ge(19/20)M-L$, since $\Prb(g=0)=1/20$.
+Hence $\capw(\ell)\le\pay(\ell)\le W+L-(19/20)M$.
+Substitute this upper bound in \eqref{rareineq} and use $C\le W$.
+\end{proof}
+
+\section{Charging the selected mass}
+
+The price estimate bounds $Y$ from above. We next prove a lower bound
+that increases with $P$. The challenge is that changing one rank can
+change the entire later schedule. Our comparison uses only the prefix
+that remains fixed, and accounts explicitly for assignments between the
+two priorities being compared.
+
+\subsection{Promoting an owner}
+
+For $u,t$ set $Q_{ut}=Z_u S_{ut}$. To see how much of $t$ can reach
+$u$ at zero discount, fix the other ranks and let $r^0$ set $g_u=0$.
+Any predecessor of $u$ in $r^0$ was already a predecessor in $r$,
+has price at least $c_u$, and retains its assignment probability.
+Every such resource fails the test $\pi_v<c_u$. Thus the assignments
+counted by $F_{ut}(r^0)$ and the selected assignments at $r$ are
+disjoint portions of the slot mass at $r$. This gives
+\[
+ \sum_v H_{utv}(r) I_{uv}(r)\le S_{ut}(r^0).
+\]
+Averaging over $r$ and using the probability of the zero atom gives
+\begin{equation}\label{promote}
+ \E Q_{ut}\ge m_{ut}/20 .
+\end{equation}
+
+\begin{lemma}[Rank moment on a surviving slot]\label{moment}
+If $p_{utv}>0$, then $u\ne v$, $c_v\ge c_u/2$, and
+\begin{equation}\label{momentineq}
+ \E[g_v Q_{ut}]\ \ge\ \frac G{20}\left(m_{ut}-\frac1{20}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+A positive contribution to $p_{utv}$ witnesses $v\prec_r u$, so
+$c_v\ge\pi_v\ge\pi_u\ge c_u/2$ and $u\ne v$. It also witnesses
+$(1-\eps)c_v<c_u$, a condition independent of $r$.
+
+Fix every rank except $g_v$. The function $Q_{ut}$ is constant over all
+positive values of $g_v$. If $Z_u=0$ it vanishes. Otherwise
+$\pi_u=c_u$ and $\pi_v\le(1-\eps)c_v<c_u$ for all those values, so
+the prefix through $u$ is unchanged. Denote the common value by $q\ge0$.
+The zero atom contributes nothing to $\E_{g_v}[g_v Q_{ut}]$, hence
+\[
+ \E_{g_v}[g_v Q_{ut}]=Gq
+ \ge G\,\E_{g_v}[(1-Z_v)Q_{ut}].
+\]
+After averaging, use $0\le Q_{ut}\le Z_u$ and independence of the two
+distinct ranks to get
+$\E[Z_v Q_{ut}]\le\E[Z_v Z_u]=1/400$. Now apply \eqref{promote}.
+\end{proof}
+
+\subsection{Intervening assignments}
+
+For each $u,t$ let
+\[
+ R_{ut}=\sum_w c_w(A_{wt}-H_{utw})\ge0 .
+\]
+This is the reward in the slot from $u$ or its successors, with ranks
+fixed. The slot constraint on $z$ gives
+\begin{equation}\label{rest}
+ \sum_{u,t}z_{ut}\E R_{ut}
+ =\sum_t\left(\sum_u z_{ut}\right)\E\sum_w c_w A_{wt}-C
+ \le B.
+\end{equation}
+For every $u,v,t,r$, we have
+\begin{equation}\label{between}
+ c_v(S_{ut}-S_{vt})\le2R_{ut}.
+\end{equation}
+Indeed, $S_{ut}-S_{vt}=F_{vt}-F_{ut}$. Only a resource $w$ before
+$v$ but not before $u$ contributes positively to this difference.
+Then $c_w\ge\pi_w\ge\pi_v\ge c_v/2$, and its reward is included in $R_{ut}$.
+
+\begin{lemma}[Pair charge]\label{pair}
+For every $u,t,v$,
+\begin{equation}\label{pairineq}
+ \frac G{40}c_u\left(m_{ut}-\frac1{20}\right)p_{utv}
+ \le \E[Z_u p_{utv}\beta_v S_{vt}]
+       +2K p_{utv}\E R_{ut}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $p_{utv}=0$, both sides vanish. Otherwise Lemma~\ref{moment} gives
+$c_u/2\le c_v$. Multiply \eqref{between} by $Z_u g_v\in[0,K]$ to get
+\[
+ \tfrac12 c_u g_v Q_{ut}
+ \le c_v g_v Z_u S_{ut}
+ \le Z_u\beta_v S_{vt}+2K R_{ut}.
+\]
+Take expectations, apply \eqref{momentineq}, and multiply by the fixed
+nonnegative number $p_{utv}$.
+\end{proof}
+
+\subsection{A second weighted scan}
+
+\begin{proposition}\label{aux}
+The rank-weighted reward and the uncharged reward satisfy
+\begin{equation}\label{auxineq}
+ \frac G{40}\left(\frac{15}{100}P-\frac M{100}\right)
+ \le X+2K B=Y.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Summing \eqref{pairineq} over $v$ gives the factor
+$m_{ut}(m_{ut}-1/20)$ on the left and at most $2K\E R_{ut}$ for the
+last term on the right, since $m_{ut}\le1$. For every $m$,
+\[
+ m(m-1/20)=\frac{15}{100}m-\frac1{100}+(m-1/10)^2.
+\]
+This single inequality covers slots on either side of $m=1/10$,
+including those for which the moment bound is negative.
+Multiply the summed inequalities by $z_{ut}$ and sum over $u,t$.
+Using \eqref{rest}, we obtain
+\begin{equation}\label{auxbefore}
+ \frac G{40}\left(\frac{15}{100}P-\frac M{100}\right)
+ \le \E\sum_{v,t} h_{vt}(r)\,\beta_v S_{vt}+2KB,
+ \qquad h_{vt}(r)=\sum_u z_{ut} Z_u p_{utv}.
+\end{equation}
+The important point is that $p_{utv}$ was averaged \emph{before}
+forming this row. Since $p_{utv}\le\bar A_{vt}$ for every $u$,
+\[
+ 0\le h_{vt}(r)\le\bar A_{vt}\sum_u z_{ut}\le\bar A_{vt}.
+\]
+For each fixed $r,v$, apply Lemma~\ref{scan} to this row, and multiply
+by $\beta_v\ge0$, constant across slots. This gives
+\[
+ \sum_t h_{vt}(r)\,\beta_v S_{vt}(r)
+ \le\sum_t A_{vt}(r)\,\beta_v .
+\]
+Sum over resources and average over ranks to bound the first term
+on the right of \eqref{auxbefore} by $X$. The comparison uses
+unconditional probabilities only as coefficients in the proof.
+It requires no auxiliary samples in the online policy.
+\end{proof}
+
+\section{Separation from one half}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+It remains to show $W\ge(1/2+\eps/100)M$. The case $M=0$ follows
+from $W\ge0$. Suppose for a contradiction that $M>0$ and
+$W<(1/2+\eps/100)M$. By \eqref{survival} and $\eps\le1$,
+\[
+ W-L\le2W-M<\eps M/50,\qquad W\le(51/100)M .
+\]
+The price bound \eqref{expenditure} gives $Y<(51/50)M$. Meanwhile
+\eqref{selected} yields
+\[
+ \frac{94}{100}M-W-3P<\frac M{50},\qquad
+ 3P>\frac{41}{100}M.
+\]
+In particular $P>M/10$, so $(15/100)P-M/100>M/200$.
+Proposition~\ref{aux} now implies
+\[
+ Y>\frac{G}{40}\frac M{200}\ge\frac54 M ,
+\]
+a contradiction. This argument covers every feasible $z$ and requires
+no positive lower bound on individual resource weights. Maximizing over $z$ and using
+the occupancy bound on the nonanticipatory benchmark proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+The guarantee is uniform in the horizon, weights and duration laws.
+Its very small additive constant establishes existence. The optimal
+sample-free competitive ratio and the performance of less extreme
+perturbations remain separate questions. The proof relies on a fixed
+request sequence and a common duration law across the uses of each
+resource. It does not cover adversarial requests chosen in response to the
+private ranks or a benchmark that sees future durations.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{AGKM}
+Gagan Aggarwal, Gagan Goel, Chinmay Karande and Aranyak Mehta.
+Online vertex-weighted bipartite matching and single-bid budgeted
+allocations. \emph{Proceedings of SODA}, 1253--1264, 2011.
+\doi{10.1137/1.9781611973082.95}.
+
+\bibitem{BW}
+Jackie Baek and Shixin Wang.
+Leveraging reusability: Improved competitive ratio of greedy for reusable
+resources. \emph{Operations Research Letters} \textbf{68}, 107480, 2026.
+\doi{10.1016/j.orl.2026.107480}.
+
+\bibitem{BTW}
+Xiaohui Bei, Zhihao Gavin Tang and Wenhao Wu.
+Beating one half for online bipartite matching with reusable resources.
+\href{https://arxiv.org/abs/2610.01993v1}{arXiv:2610.01993v1}, 1 October 2026.
+\doi{10.48550/arXiv.2610.01993}.
+
+\bibitem{DFNSU}
+Steven Delong, Alireza Farhadi, Rad Niazadeh, Balasubramanian Sivan and
+Rajan Udwani. Online bipartite matching with reusable resources.
+\emph{Mathematics of Operations Research} \textbf{49}(3), 1825--1854,
+2024. \doi{10.1287/moor.2022.0242}.
+
+\bibitem{GIU}
+Vineet Goyal, Garud N. Iyengar and Rajan Udwani.
+Asymptotically optimal competitive ratio for online allocation of
+reusable resources. \emph{Operations Research} \textbf{73}(4),
+1897--1915, 2025. \doi{10.1287/opre.2021.0695}.
+Preprint \href{https://arxiv.org/pdf/2002.02430v7\#page=82}{arXiv:2002.02430v7, Appendix H.3}.
+\end{thebibliography}
+\end{document}
