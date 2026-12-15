@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "version": "4.37.0"
+    }
+  },
+  "sha256": "13a05ba73462617e18b260cbc136991869f84ad2395ef7a52e0125cab6cc2e25",
+  "declaration_count": 11077,
+  "reachable_declarations": 11077,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Reuse.resolution : Reuse.SampleFree"
+}

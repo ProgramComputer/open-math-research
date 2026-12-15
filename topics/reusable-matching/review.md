@@ -1,0 +1,45 @@
+# Blind review of the weighted reusable matching proof
+
+**Verdict — pass.** The proposed argument answers the last question of [Bei, Tang and Wu, arXiv:2610.01993v1, §6, printed p. 23](https://arxiv.org/pdf/2610.01993v1#page=23) affirmatively. A single randomized priority rule achieves a uniform ratio strictly greater than $1/2$ without access to duration samples or laws. The occupancy comparison is stronger than the required comparison against the optimal nonanticipatory benchmark. I found no mathematical gap or vacuous premise.
+
+This was an independent agent-assisted review in fresh context. I read the anonymous proof, the Lean sources, the supplied audit summary and the verification scripts before recording this verdict. I did not participate in developing the argument and was given no prior verdict. I did not rebuild Lean or replay an export.
+
+## Source and information model
+
+I checked [§2, printed pp. 5–6](https://arxiv.org/pdf/2610.01993v1#page=5). Requests and compatibility are fixed in advance, with current neighbors revealed on arrival. Each use of $v$ earns $c_v\ge0$. A use at $s$ returns at $s+d$. Successive durations are positive integers, i.i.d. within each resource and independent across resources. The benchmark knows future requests and laws and can use the full values of previously revealed durations. It must commit before learning the duration of the current use.
+
+Independent potential draws indexed by resource and time implement these dynamics. On any history of assigned cells and their values, the next chosen cell is still fresh. Induction gives the same distribution of observable histories as indexing draws by successive uses. A benchmark may use even the part of a revealed duration beyond the horizon. Its decision at $s$ is independent of that cell, so the probability of continuing occupancy at $t\gt s$ is $z_{vs}\Pr(D_v\gt t-s)$. These events for different starts and the assignment at $t$ are disjoint. This proves LP feasibility for every such policy. One can fix an independent private random seed and average the resulting bounds. The two expected rewards can be evaluated on independent copies of the duration experiment.
+
+## Checks on the proof
+
+* For $J=1{,}999{,}999$, $K=100+2^J$ and $\varepsilon=K^{-2}$, the dyadic part has mass $1/200$ and moment $(J+1)/200=10000$, giving total mean $G=10000+189/200$. The upper tail at $2^j$ is $1/(100\cdot 2^j)$ for $1\le j\le J$. Rounding a threshold up to the next support point gives the claimed tail bounds. Since $\varepsilon K=1/K\le 1/100$, each score is at least $c_v/2$ and at least $2\varepsilon Kc_v$.
+* Conditional on other rows, earlier resources leave a fixed set of slots with their original times. The conditional greedy row has load one on the compatible residual slots. Masking a feasible comparator preserves feasibility. For each earlier start $s$, the complement of being busy at $t$ is $s\le t-D_v$. This gives the stated cumulative identity, including the return slot, and proves the induction for (1).
+* In both tail arguments, the same largest discount for $u$ works for every earlier resource $v$. Its marginal is unchanged whenever it precedes $u$ in both orders. Fixed tie breaking preserves this property. Thus the comparison marginals sum to at most one, avoiding a factor equal to the number of resources. A positive deficit implies $c_u\gt 0$. The uncharged fraction of each assignment is nonnegative by the request constraint, so its score pays at least $2\varepsilon K B$ in aggregate.
+* For the rare deficit, an unselected positive-discount winner satisfies $c_u\le (1-\varepsilon)c_v$. A selected winner with positive deficit requires $c_u-c_v\gt 2\varepsilon c_u$. Writing $C_0$ for the early payment at zero discount, I get $\varepsilon(L-3P-C_0)\le C-L+\varepsilon M/100$. The scan with positive-discount weights implies $C_0\le W+L-0.95M$. Substitution and $C\le W$ give the last inequality of (2).
+* For (3), promotion of $u$ to discount zero moves it strictly ahead of every selected $v$. All predecessors remaining ahead of $u$ keep their marginals, so $\mathbb E H_{ut}\ge p_{ut}/20$. When $p_{utv}\gt 0$, $u\ne v$ and the second strict selection inequality ensures $v$ stays behind the zero-discount owner for every positive $g_v$. Conditional on all other ranks, let $h^+$ be the common signal at those positive ranks. The conditional expectation of $g_vH_{ut}$ is $G h^+$, while that of $(1-I_v)H_{ut}$ is $0.95 h^+$. The loss at joint zero is at most $1/400$ by independence. This justifies the moment estimate without assuming independence of the signal and the rank.
+* Every additional predecessor of $v$ outside the predecessors of $u$ has reward at least $c_v/2$. This gives $c_v(F_{ut}-F_{vt})\le2B_{ut}$. The second scan uses unconditional $p_{utv}\le\mathbb E A_{vt}$, so its comparator is dominated pointwise by the averaged row for every fixed rank realization. Summing the residual term uses $p_{ut}\le1$ and $\sum_{ut}z_{ut}\mathbb E B_{ut}\le W-C$. The final quadratic slack is exactly $(p-1/10)^2$.
+* Under failure, (2) implies $W-L\lt \varepsilon M/50$, $W\le 51M/100$ and $P\gt 41M/300$. Even the weaker $P\gt M/10$ yields $X+2KB\gt 5M/4$ from (3), against $X+2KB\lt 51M/50$. Zero comparator reward is immediate from nonnegativity.
+
+## Lean scope
+
+I judge `Reuse.resolution : Reuse.SampleFree` to cover the full existence question in the independent potential-draw formulation. The statement in `RmQuestion.lean` quantifies one rank law and positive improvement before the resource set, horizon, weights, compatibility and duration laws. The order on resources only fixes ties. The online clause permits different laws and future neighborhoods in indistinguishable executions. The recursive rule and its feasibility and prefix lemmas are supplied, and the proof derives the scan and stability conditions of `Profile` from the dynamics.
+
+The raw cell records $d-1$, so the blocked test $t\le s+(d-1)$ has the correct endpoint. `Admissible` permits a benchmark specialized to the whole instance and all earlier revealed raw values. `RawLaw` requires finite additivity and freshness of each clipped cell against events determined by other raw cells. Ordinary independent draws satisfy these conditions, including for unbounded integer durations. The finite product law is constructed explicitly. For example, using its cell values directly as natural numbers gives a raw law for every finite instance. The raw comparison derives LP feasibility and proves projection of the policy to the finite law. The finite benchmark and LP conclusions also hold independently of any raw-law witness. The rank construction in `RmRanks.lean` instantiates $n=1999998$, giving $J=n+1$ and the stated $K$.
+
+The precise formal claim is existential with $\delta=1/(100K^2)$ for the witnessed rank law. It does not expose a separate numerical equality fixing $K$ in the theorem type. The semantic identification of i.i.d. successive uses with fresh table draws is explained above. Lean directly uses table laws, without a separate coupling theorem or a construction of a countably additive product measure from an arbitrary input PMF. The comparison is pointwise in a deterministic benchmark, which suffices by fixing a seed. These choices do not weaken the answer to §6.
+
+The supplied audit reports Lean 4.37.0, 11,077 reachable declarations and only `propext`, `Classical.choice` and `Quot.sound`. The type check references the separately defined proposition. The scripts also request independent replay. This review assesses the statement and sources. The build and replay outcomes require their own verification record.
+
+Signed by **review_finite**, independent agent-assisted blind referee, 2026-12-15.
+
+## Addendum on the extended manuscript
+
+After recording the first verdict, I checked the anonymous TeX and all eight rendered pages. **Pass.** Theorem 1 states the stronger LP comparison with the same constants. Its LP is the integer-time, unit-capacity specialization of [Goyal, Iyengar and Udwani, Appendix H.3, (44), pp. 82–83](https://arxiv.org/pdf/2002.02430v7#page=82), since positive durations give a unit coefficient at the starting slot. The manuscript uses $F$ for predecessor mass, $S$ for survival, $Q$ for the zero-discount signal and $m$ for selected mass. Those changes are consistent through equations (5)–(20) and the final contradiction.
+
+One minor wording suggestion concerns the end of the proof of Theorem 1. Lemma 3 first treats $k=0$ and then takes $q_v/k$ with $k=\varepsilon c_u$. The precise point is that the argument requires no positive lower bound on individual weights. This handles zero weights correctly. I found no substantive objection or overclaim about the original question.
+
+Signed by **review_finite**, independent agent-assisted blind referee, 2026-12-15.
+
+## Editorial response
+
+The proof of Theorem 1 now states that it requires no positive lower bound on individual resource weights. The argument and formal sources are unchanged.
