@@ -1,6 +1,6 @@
 # Distinct chord sums in a fixed linear-coefficient family
 
-Let $p>3$ be prime. Fix $A\in\mathbb F_p$ and a subset $S\subseteq\mathbb F_p$ of size $m$. Write $f(x)=x^3+Ax$. For $b\in\mathbb F_p$ let $R_b$ consist of the affine points $(z,w)$ on $w^2=f(z)+b$ obtained as follows. Take $x,u\in S$ with $x\ne u$ and choose any $y,v$ satisfying $y^2=f(x)+b$ and $v^2=f(u)+b$. Put
+Let $p\gt 3$ be prime. Fix $A\in\mathbb F_p$ and a subset $S\subseteq\mathbb F_p$ of size $m$. Write $f(x)=x^3+Ax$. For $b\in\mathbb F_p$ let $R_b$ consist of the affine points $(z,w)$ on $w^2=f(z)+b$ obtained as follows. Take $x,u\in S$ with $x\ne u$ and choose any $y,v$ satisfying $y^2=f(x)+b$ and $v^2=f(u)+b$. Put
 
 $$
 \lambda=\frac{v-y}{u-x},\qquad z=\lambda^2-x-u,\qquad w=\lambda(x-z)-y.
@@ -11,11 +11,11 @@ These formulas make sense even for singular members. On a nonsingular curve they
 **Theorem.** If $24\le m$ and $m^2\le p$, then for every nonnegative integer $T$,
 
 $$
-m^2\,\bigl|\{b\in\mathbb F_p:|R_b|\le T\}\bigr|
+m^2 \bigl|\lbrace b\in\mathbb F_p:|R_b|\le T\rbrace\bigr|
 \le (12m+5120T)p.
 $$
 
-**Consequence.** For any real $\kappa>1$, the fraction of all $b$ for which $|R_b|\le m^2/(5120\kappa)$ is at most $12/m+1/\kappa$. Apply the theorem with the integer part of this threshold. For $m=\lfloor\sqrt p\rfloor$, this gives a positive proportion of the group for most nonsingular members. Indeed $m^2\ge p/4$ and the group has at most $2p+1\le 3p$ points by counting the two possible ordinates and infinity. Thus the proportion exceeds $1/(61440\kappa)$ outside the exceptional set, on nonsingular members. At most two values of $b$ give singular members by the discriminant. The set $S$ must be fixed before varying $b$. This leaves the question for an individual prescribed model open.
+**Consequence.** For any real $\kappa\gt 1$, the fraction of all $b$ for which $|R_b|\le m^2/(5120\kappa)$ is at most $12/m+1/\kappa$. Apply the theorem with the integer part of this threshold. For $m=\lfloor\sqrt p\rfloor$, this gives a positive proportion of the group for most nonsingular members. Indeed $m^2\ge p/4$ and the group has at most $2p+1\le 3p$ points by counting the two possible ordinates and infinity. Thus the proportion exceeds $1/(61440\kappa)$ outside the exceptional set, on nonsingular members. At most two values of $b$ give singular members by the discriminant. The set $S$ must be fixed before varying $b$. This leaves the question for an individual prescribed model open.
 
 ## 1. Available inputs
 
@@ -25,10 +25,10 @@ Each fiber of $f$ has size at most three. Expanding the square gives
 
 $$
 \sum_b(N_b-m)^2
-=p\,|\{(x,u)\in S^2:f(x)=f(u)\}|-m^2\le 3pm.
+=p |\lbrace (x,u)\in S^2:f(x)=f(u)\rbrace|-m^2\le 3pm.
 $$
 
-Since $N_b\le2h_b$, at most $12p/m$ shifts have $4h_b<m$. For every other shift $h_b\ge6$. The ordered pairs $P_b=\{(x,u)\in U_b^2:f(x)\ne f(u)\}$ then satisfy
+Since $N_b\le2h_b$, at most $12p/m$ shifts have $4h_b\lt m$. For every other shift $h_b\ge6$. The ordered pairs $P_b=\lbrace (x,u)\in U_b^2:f(x)\ne f(u)\rbrace$ then satisfy
 
 $$
 |P_b|\ge h_b^2-3h_b\ge h_b^2/2\ge m^2/32.
@@ -54,7 +54,7 @@ Thus for this fixed pair the output abscissa determines $b$.
 
 ## 3. Different unordered pairs
 
-Take eligible pairs $t,t'$ from $S^2$, with different underlying unordered pairs. A common output abscissa is a root of
+Take eligible pairs $t,t'$ from $S^2$, with different underlying unordered pairs. An output abscissa common to both pairs **at the same shift** is a root of
 
 $$
 H(Z)=Q_t(Z)L_{t'}(Z)-Q_{t'}(Z)L_t(Z).
@@ -62,7 +62,7 @@ $$
 
 This polynomial has degree at most three and is nonzero. Indeed, if it vanished identically, evaluation at $-s$ would give $K^2(s'-s)=0$. Hence $s'=s$. Cancel the common linear polynomial to obtain $Q_t=Q_{t'}$. The quadratic coefficients give $D=D'$. In odd characteristic the sum and squared difference recover the unordered pair, a contradiction.
 
-There are at most three common output abscissas across all shifts, each determining a unique shift. This argument allows every choice of ordinates, even choices varying with the shift.
+There are at most three abscissas of such same-shift collisions, each determining a unique shift. This argument allows every choice of ordinates, even choices varying with the shift.
 
 ## 4. Counting repeats and distinct targets
 
@@ -77,7 +77,7 @@ The fibers of $z_b$ have total size $|P_b|$ and sum of squared sizes $E_b$. Thei
 For each shift with $4h_b\ge m$ and $|R_b|\le T$ it follows that $m^4\le1024TE_b$. Sum this inequality, adding at most $12p/m$ sparse shifts separately, to get
 
 $$
-|\{b:|R_b|\le T\}|\le\frac{12p}{m}+\frac{1024T}{m^4}\sum_b E_b
+|\lbrace b:|R_b|\le T\rbrace|\le\frac{12p}{m}+\frac{1024T}{m^4}\sum_b E_b
 \le\frac{12p}{m}+\frac{5120Tp}{m^2}.
 $$
 

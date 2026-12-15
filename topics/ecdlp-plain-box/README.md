@@ -1,5 +1,7 @@
 # Plain-box coverage on elliptic curves
 
+[Distinct two-point chord sums with one coefficient fixed](vertical-coverage/README.md) bounds the exceptional constant coefficients for any prescribed set of abscissas. Lean 4.37.0 checks the entire integer inequality. Uniform coverage for each individual model remains open.
+
 [Issue #467, scope and literature](https://github.com/ProgramComputer/open-math-research/issues/467) · [Kaarelson v2, §11, problem 1, p. 56](https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/v2/paper.pdf#page=56)
 
 **Experiment · ⬜ None.** For fixed $m\ge2$, is a positive fraction of targets always representable by generic sums of $m$ points on the prescribed model for all sufficiently large primes? We tested $m=2$. The general question remains open here.
