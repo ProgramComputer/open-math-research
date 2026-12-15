@@ -2,6 +2,8 @@
 
 One absolute threshold $N$ gives $\lfloor nr/d\rfloor$ simple negative zeros for every $n\ge N$, $d\ge2$, and $1\le r\le d$. The threshold is ineffective, and the original all-row-count conjecture remains open. **🟨 Partial · Lean 4** on research. Lean checks support, degree, the one-column identity, the conditional sign-to-roots reduction, ordered first-hit radii for the actual occupied-cell phase, and its unconditional quantitative tilt bound for proper caps. The analytic signs and the joins between geometric and phase radii remain outside Lean. [Proof and independent reviews](eventual-all/README.md) · [Checked components and replay](eventual-all/lean/README.md)
 
+For a [two-block extension](block-dichotomy/README.md), divisibility of the special block size by its cap is equivalent to eventual real-rootedness at every fixed height. The extension forbids mixing blocks within a row. **🟩 Full · Lean 4.37.0** for this classification.
+
 Binomial normalization makes column-extension ratios decrease even with arbitrary cell weights, forbidden cells and row-specific intervals. This gives a weighted real-rootedness criterion and identifies the limitation of a proof based on coefficient separation. [Theorem, example and review](weighted-normalization/README.md)
 
 A sharp likelihood bound for one marked row gives a finite real-rootedness criterion for every proper cap greater than one. In the million-row example, two reviewed sign certificates now account for all 508,000 roots. Lean checks the array-pair bijections and overlap counts. [Marked-row theorem and reviews](marked-row-likelihood/README.md)

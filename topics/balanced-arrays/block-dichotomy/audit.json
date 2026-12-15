@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "version": "4.37.0"
+    }
+  },
+  "sha256": "af84e949c8512fa4dcf5d5577b99176abd44a7cd3464489e89873a9575db3c76",
+  "declaration_count": 17267,
+  "reachable_declarations": 17267,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Blocks.dichotomy : Blocks.FullStatement"
+}

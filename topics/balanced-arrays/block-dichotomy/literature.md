@@ -1,0 +1,19 @@
+# Sources and scope
+
+## Original question
+
+Per Alexandersson, [*Real-rootedness of balanced arrays for uniform matroids*, issue #2005](https://github.com/PerAlexandersson/RealRooted/issues/2005), opened October 24, 2026, and [SymCat, “Balanced arrays of uniform matroids”](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays). The question asks whether the common-quota polynomial has only real zeros for every $n\ge0$ and $1\le r\le d$ with all row supports of size at most $r$ allowed. These are web statements with no printed page. The discussion and eligibility assessment are in [issue #2](https://github.com/ProgramComputer/open-math-research/issues/2).
+
+The theorem here concerns a separate question suggested by the [hereditary-family results](../koszul-ribbons/README.md). They give ribbon Schur positivity for arbitrary families closed under deleting entries. Does that permit ordinary log-concavity or real-rootedness across the whole two-block model? When $r\ge2$, one ordinary singleton cannot be enlarged by either member of a legal special pair, so matroid augmentation fails. The disjointness rule excludes exactly the kind of mixed supports that would permit this exchange.
+
+## Closest earlier work
+
+The repository's [six-column proof](https://github.com/ProgramComputer/open-math-research/blob/e80f533d392b4b0431d2966840a89e0b9bc2f5f4/topics/balanced-arrays/koszul-ribbons/limitations/identical-review.md) of November 26, 2026, allows three special columns with cap two and three ordinary columns. Its estimates also treat any fixed number of ordinary columns above two as the height runs through sufficiently large multiples of five. It counts according to the number of special rows. The [nine-column flag example](https://github.com/ProgramComputer/open-math-research/blob/e80f533d392b4b0431d2966840a89e0b9bc2f5f4/topics/balanced-arrays/koszul-ribbons/limitations/flag-review.md) has a different support constraint.
+
+Here the width varies after the height has been fixed. The minimum occupied row count determines an exponential base. Comparing these bases settles both directions for every $d,r$. In particular nondivisibility gives failures at every sufficiently large height and at arbitrarily many quota indices. The theorem does not give a width bound uniform in height. The [earlier fixed-width obstruction](https://github.com/ProgramComputer/open-math-research/tree/e80f533d392b4b0431d2966840a89e0b9bc2f5f4/topics/balanced-arrays/koszul-ribbons/limitations) and this theorem have different orders of quantifiers.
+
+## Search record
+
+On December 14, 2026, US Central time, I checked the primary sources, repository issues and earlier arguments before pursuing the extension. I repeated the search before publication. Queries included “Alexandersson balanced arrays uniform matroids”, “balanced arrays hereditary log concavity counterexample”, “balanced arrays divisibility”, “column quota binomial diagonals real rootedness” and “disjoint union simplicial complexes hereditary powers”. I checked [GitHub issues](https://github.com/search?q=%22balanced+arrays%22+%22uniform+matroids%22&type=issues), [indexed X posts](https://x.com/search?q=%22balanced%20arrays%22%20Alexandersson), the [Solved Conjectures catalogue](https://itsdavis.com/solved-conjectures/catalogue/), web results, and site-restricted queries for arXiv and Google Scholar. I found no matching classification and no complete resolution of the uniform-cap question. Search indexing is incomplete, particularly for X and Scholar. This does not establish priority.
+
+The decision point was whether the minimum occupied row counts distinguish the two regimes. Their first differences give an exact criterion and explain why positivity of ribbons alone cannot control these adjacent minors. This removes a proposed generalization of the original conjecture and preserves the uniform-cap problem as a distinct target.
