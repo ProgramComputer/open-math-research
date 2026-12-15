@@ -4,6 +4,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 | Result | Outcome | Formal verification |
 |---|---|---|
+| [Uniform noise gains for nonlinear predictive control](topics/uniform-mpc/README.md) | Disproof for unrestricted ambient estimates, proof on the stated domain even with varying horizons | 🟩 Full · Lean 4.37.0 |
 | [Consecutive interlacing for permutations with every minimum cycle length](topics/long-cycle-excedances/all-cutoffs/README.md) | Proof for every $n\ge k\ge3$ combining ProgramComputer’s and Bowen Zuo’s theorems | 🟩 Full · Lean 4 |
 | [A prism-slice split can destroy interlacing](topics/prism-splitting/README.md) | Disproof by an infinite family | 🟩 Full · Lean 4<br>🟩 Full · Rocq |
 | [Real-rootedness and interlacing for strict peaks in Catalan words](topics/catalan-word-peaks/README.md) | Proof for every word length | 🟩 Full · Lean 4 |
