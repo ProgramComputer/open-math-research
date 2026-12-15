@@ -18,6 +18,8 @@ $$
 
 **🟩 Full · Lean 4.37.0** for the two-block theorem, from the labeled arrays through the degree, the coefficient inequalities, the root witnesses and the splitting criterion.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25221209.svg)](https://doi.org/10.5281/zenodo.25221209)
+
 [Array definitions](lean/BlockStatement.lean) · [Standalone specification](lean/BlockClaim.lean) · [Final theorem](lean/BlockSolution.lean) · [Build, axiom audit and kernel replay](verification.md)
 
 ## Why divisibility matters

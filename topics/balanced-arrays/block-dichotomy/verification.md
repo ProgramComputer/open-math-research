@@ -63,6 +63,10 @@ On December 14, 2026, US Central time, the Apple Silicon build used `MATHLIB_SRC
 
 The [Ubuntu research build](https://github.com/ProgramComputer/open-math-research/actions/runs/49455206690) passed on [cd2e0a6](https://github.com/ProgramComputer/open-math-research/commit/cd2e0a61e960097fcd1204aa75df02c48c67f4b0). Its three checker logs reported success. The downloaded audit summary matched both local runs byte for byte, including the export digest. [Research PR #538](https://github.com/ProgramComputer/open-math-research/pull/538)
 
+The [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49457160800) on [the published proof commit](https://github.com/ProgramComputer/open-math-research/commit/0bfb8730cbc31ee7d3ac3fc4963c3558e2377e6f) passed. The downloaded summary matched both previous runs byte for byte, including the export digest. [Publication PR #539](https://github.com/ProgramComputer/open-math-research/pull/539)
+
 ## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25221209](https://doi.org/10.5281/zenodo.25221209) archives the nine Lean modules at [verified commit 0bfb873](https://github.com/ProgramComputer/open-math-research/commit/0bfb8730cbc31ee7d3ac3fc4963c3558e2377e6f). The ZIP downloaded from the public record matched the rebuilt archive byte for byte.
 
 The ZIP contains the nine imported project Lean source files. All other imports are from mathlib. The ISC license is in the ZIP comment. The archive SHA-256 is `387f894725de73928871e70e93f8c1bb278efd8fbbc63dbb1e1b7c4c3765757e`. Each source matched its blind-review copy byte for byte. Rebuilding the extracted files in a directory with just the driver and shared checker scripts reproduced the exported proof byte for byte and passed all three replays. To repeat this, extract the sources into `topics/balanced-arrays/block-dichotomy/lean/` alongside the driver in the verified checkout and run the commands above.
