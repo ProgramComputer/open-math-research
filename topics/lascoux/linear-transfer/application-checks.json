@@ -1,0 +1,44 @@
+[
+  {
+    "n": 2,
+    "permutations": 2,
+    "covers": 1,
+    "direct_values": 3
+  },
+  {
+    "n": 3,
+    "permutations": 3,
+    "covers": 2,
+    "direct_values": 10
+  },
+  {
+    "n": 4,
+    "permutations": 5,
+    "covers": 5,
+    "direct_values": 30
+  },
+  {
+    "n": 5,
+    "permutations": 8,
+    "covers": 10,
+    "direct_values": 78
+  },
+  {
+    "n": 6,
+    "permutations": 13,
+    "covers": 20,
+    "direct_values": 188
+  },
+  {
+    "n": 7,
+    "permutations": 21,
+    "covers": 38,
+    "direct_values": 0
+  },
+  {
+    "n": 8,
+    "permutations": 34,
+    "covers": 71,
+    "direct_values": 0
+  }
+]

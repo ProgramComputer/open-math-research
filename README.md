@@ -22,6 +22,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Tuza’s inequality at maximum degree eleven and book number four](topics/tuza/book-four-eleven/README.md) | Partial theorem for all finite simple graphs under these two bounds | ⬜ None |
 | [Distinct two-point chord sums with one coefficient fixed](topics/ecdlp-plain-box/vertical-coverage/README.md) | Partial theorem bounding exceptional curves for any fixed set of abscissas | 🟩 Full · Lean 4.37.0 |
 | [Sharp coefficient thresholds for counting polynomial zeros in disks](topics/balanced-arrays/root-distributions/single-sign/README.md) | Sharp angular thresholds and disk-count bounds independent of degree, with optimal order at weak curvature | ⬜ None |
+| [Coefficient order for geometric sums in products of linear forms](topics/lascoux/linear-transfer/README.md) | Proof of log-concavity and likelihood-ratio inequalities under simultaneous substitutions and factor insertion | 🟩 Full · Lean 4.37.0 |
 | [Binomial normalization for weighted binary matrices](topics/balanced-arrays/weighted-normalization/README.md) | Partial theorem for arbitrary cell weights and row intervals, giving an explicit real-rootedness range | ⬜ None |
 | [Strict ordered-partition interlacing through the first quintic row](topics/ordered-large-blocks/bounded-degree/README.md) | Reviewed partial theorem for every old size below five times the block threshold | ⬜ None |
 | [All-size coefficient inequalities for ordered large-block partitions](topics/ordered-large-blocks/likelihood-ratio/README.md) | Partial theorem on Newton inequalities and likelihood-ratio order for every threshold | ⬜ None |
@@ -49,6 +50,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 ## Partial work
 
+- [Staircase Lascoux numerators](topics/lascoux/README.md) strictly interlace when one of any number of disjoint adjacent swaps below the reversal is restored. Lean checks the coefficient comparison.
 - [Tuza’s inequality](topics/tuza/book-four-eleven/README.md) holds for maximum degree at most eleven when every edge lies in at most four triangles. At book number five, [triangle boundary inequalities](topics/tuza/triple-neighborhoods/README.md) constrain common neighborhoods of triples in any edge-minimal counterexample.
 
 - An [explicit growing-degree bound for ordered partitions](topics/ordered-large-blocks/effective-degree/README.md) gives consecutive strict interlacing at every old degree when the block threshold reaches the stated degree-dependent cutoff.

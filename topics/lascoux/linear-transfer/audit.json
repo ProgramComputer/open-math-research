@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "8ace68f13a4e75a6379035dc8cb6366221ca8c1d",
+      "version": "4.37.0"
+    }
+  },
+  "sha256": "a0875dfad050b9e893884cb725cd04276fbe4ba35ef39f164a901f403ff80fab",
+  "declaration_count": 3006,
+  "reachable_declarations": 3006,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Transfer.simultaneous : Transfer.FullStatement"
+}

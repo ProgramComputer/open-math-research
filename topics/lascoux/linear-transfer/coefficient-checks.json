@@ -1,0 +1,118 @@
+[
+  {
+    "labels": 3,
+    "max_weight": 1,
+    "counts": [
+      {
+        "factors": 0,
+        "products": 1,
+        "rows": 27,
+        "state_comparisons": 189,
+        "deletion_sandwiches": 0
+      },
+      {
+        "factors": 1,
+        "products": 8,
+        "rows": 216,
+        "state_comparisons": 1512,
+        "deletion_sandwiches": 216
+      },
+      {
+        "factors": 2,
+        "products": 36,
+        "rows": 972,
+        "state_comparisons": 6804,
+        "deletion_sandwiches": 1728
+      },
+      {
+        "factors": 3,
+        "products": 120,
+        "rows": 3240,
+        "state_comparisons": 22680,
+        "deletion_sandwiches": 7776
+      },
+      {
+        "factors": 4,
+        "products": 330,
+        "rows": 8910,
+        "state_comparisons": 62370,
+        "deletion_sandwiches": 25920
+      },
+      {
+        "factors": 5,
+        "products": 792,
+        "rows": 21384,
+        "state_comparisons": 149688,
+        "deletion_sandwiches": 71280
+      }
+    ]
+  },
+  {
+    "labels": 3,
+    "max_weight": 2,
+    "counts": [
+      {
+        "factors": 0,
+        "products": 1,
+        "rows": 27,
+        "state_comparisons": 189,
+        "deletion_sandwiches": 0
+      },
+      {
+        "factors": 1,
+        "products": 27,
+        "rows": 729,
+        "state_comparisons": 5103,
+        "deletion_sandwiches": 729
+      },
+      {
+        "factors": 2,
+        "products": 378,
+        "rows": 10206,
+        "state_comparisons": 71442,
+        "deletion_sandwiches": 19683
+      },
+      {
+        "factors": 3,
+        "products": 3654,
+        "rows": 98658,
+        "state_comparisons": 690606,
+        "deletion_sandwiches": 275562
+      }
+    ]
+  },
+  {
+    "labels": 4,
+    "max_weight": 1,
+    "counts": [
+      {
+        "factors": 0,
+        "products": 1,
+        "rows": 81,
+        "state_comparisons": 1215,
+        "deletion_sandwiches": 0
+      },
+      {
+        "factors": 1,
+        "products": 16,
+        "rows": 1296,
+        "state_comparisons": 19440,
+        "deletion_sandwiches": 1296
+      },
+      {
+        "factors": 2,
+        "products": 136,
+        "rows": 11016,
+        "state_comparisons": 165240,
+        "deletion_sandwiches": 20736
+      },
+      {
+        "factors": 3,
+        "products": 816,
+        "rows": 66096,
+        "state_comparisons": 991440,
+        "deletion_sandwiches": 176256
+      }
+    ]
+  }
+]
