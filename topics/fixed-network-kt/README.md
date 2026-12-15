@@ -4,6 +4,8 @@ For a fixed averaging matrix, **one fixed number of gossip steps per round suffi
 
 **🟩 Full · Lean 4.37.0.** [Specification](lean/ScalarQuestion.lean) · [Theorem](lean/ScalarResolution.lean) · [Build and verification](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25237508.svg)](https://doi.org/10.5281/zenodo.25237508)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Independent review](independent.md) · [Blind review](blind.md) · [Sources and scope](literature.md) · [Issue #542](https://github.com/ProgramComputer/open-math-research/issues/542)
 
 ## The guarantee
