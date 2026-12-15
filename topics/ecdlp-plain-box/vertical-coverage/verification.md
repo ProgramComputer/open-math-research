@@ -69,6 +69,8 @@ The paranoid checker printed `Lean default kernel accepts the solution`. Lean4Le
 
 ## Source-only ZIP
 
+The [version-specific Zenodo archive, 10.5281/zenodo.25218309](https://doi.org/10.5281/zenodo.25218309) contains the checked sources at [main commit 23cb0a342847b80db69aa1b258ba78b12d83db22](https://github.com/ProgramComputer/open-math-research/commit/23cb0a342847b80db69aa1b258ba78b12d83db22). The public download matched the rebuilt ZIP byte for byte on December 15, 2026 UTC.
+
 The ZIP contains the nine Lean files with their module names at the top level. Its SHA-256 is `a145daf874e861cfa69b29a8e7102af923be785c3265ff2f1bf29885d63f1a2b`. The ZIP comment carries the ISC license. The files were compared byte for byte with the reviewed and compiled sources. Rebuilding from the ZIP in a directory containing only the build scripts and shared checker code produced the same local export digest and both kernels accepted it.
 
 To check the ZIP against the files at the verified commit, set `archive` to the downloaded ZIP’s absolute path. Run at that commit from the repository root before following the build instructions above.
