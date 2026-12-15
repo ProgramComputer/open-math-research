@@ -83,6 +83,12 @@ with open("/tmp/gossip-check/solution.ndjson", "rb") as proof:
 PY
 ~~~
 
+## Hosted runs
+
+The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49530982645) on [research PR #559](https://github.com/ProgramComputer/open-math-research/pull/559) and the [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/49531434888) on [publication PR #560](https://github.com/ProgramComputer/open-math-research/pull/560) each built the proof with stable Lean 4.37.0 and replayed the export with the three checkers. The downloaded audit files matched the local and ZIP rebuild summaries byte for byte. Lean 4.37.0 was the latest stable release at publication.
+
 ## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25237508](https://doi.org/10.5281/zenodo.25237508) archives the Lean sources at [verified commit ed339a7](https://github.com/ProgramComputer/open-math-research/commit/ed339a744f73395a279b5bd673a7cbb434ad097f). The ZIP downloaded from the public record matched the rebuilt archive byte for byte. An independent agent checked the public files against the import closure and repository sources at that commit.
 
 The proof-only source package consists of the 15 Lean files in [lean](lean/). All other dependencies are from the pinned Lean and mathlib distributions. The shared build driver and review records stay in this repository.
