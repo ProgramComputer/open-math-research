@@ -62,6 +62,27 @@ Lean's default kernel accepted the export. The independent Rust checker Nanoda r
 
 The first [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/49797985848) passed all three kernel replays but failed the final file comparison. The Linux export had SHA-256 `c7db967cdc8989256072773619cce084a57290e633529ed6fc8fe926efebb0c5`. The [Linux audit](audit-linux.json) differs from the [macOS audit](audit.json) only in this field. The workflow checks the Linux digest exactly and preserves the export for comparison. The same driver on both platforms now exports the statement before compiling any proof module and verifies its full byte prefix. The proof sources and the three kernel checks are unchanged.
 
+**Pass.** The two exports of `Economic.resolution` agree up to bound-variable names. Their raw SHA-256 digests differ. An independent agent-assisted streaming comparison found only three differing lines out of 2,979,052. Each changes the last numeric component of a generated `_hygCtx._hyg` name in `Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno`.
+
+| Export line | Name ID | macOS → Linux | Expressions referencing the name |
+|---|---|---|---|
+| 2685536 | 155617 | 157 → 155 | `forallE` 2503403, 2503419 and `lam` 2503448, 2507980 |
+| 2685579 | 155623 | 181 → 179 | `lam` 2503440 |
+| 2688720 | 155637 | 132 → 130 | `lam` 2508156 |
+
+All six references are binder labels. They occur in the type and value of the private helper `faaDiBruno_aux2.match_1_1` and the proof of `faaDiBruno_aux2`. No other name uses them as a prefix. No declaration name, constant reference, universe parameter or de Bruijn index changes. Lean binds variables by index, so the renamings preserve the expressions up to alpha-equivalence.
+
+The isolated export of `Economic.Claim` is the exact 74,318,449-byte prefix of both solutions through line 1,392,449. Both export `Economic.resolution : Economic.Claim` with the uninstantiated constant as its exact type (expression 2780870) and proof expression 2785824. All 28,125 declarations and 2,785,825 expressions are reachable, including the six binders. The only axioms are `Classical.choice`, `Quot.sound` and `propext`. The comparison establishes exactly what differs and leaves the underlying cause of the different suffix numbers unspecified.
+
+Both replacement jobs passed. See the [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/49802880480) on [#564](https://github.com/ProgramComputer/open-math-research/pull/564) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/49803065043) on [#565](https://github.com/ProgramComputer/open-math-research/pull/565). Their Linux exports agreed byte for byte. The downloaded Linux export also passed Lean, Nanoda and Lean4Lean replay on macOS.
+
+Use the [comparison script](binder-check.py) with independent builds on macOS arm64 and Linux x86-64 as above and the isolated statement below. To use a hosted build while GitHub retains the artifact, download it into an unused directory instead of building on Linux. The commands assume the macOS output at /tmp/plant-check.
+
+~~~sh
+gh run download 49802880480 --repo ProgramComputer/open-math-research -n plant-optimality-audit -D /tmp/plant-linux
+python3 -I topics/plant-optimality/binder-check.py /tmp/plant-check/solution.ndjson /tmp/plant-linux/solution.ndjson /tmp/plant-statement/statement.ndjson
+~~~
+
 ## Independent statement comparison
 
 On macOS an isolated build used just the three modules needed for the statement. Its export was an exact prefix of the solution export through line 1,392,449, including the definition of the proposition. To repeat this macOS comparison after the build above, use a fresh Bash shell at the repository root, with `MATHLIB_SRC` set to the same checkout used above.
