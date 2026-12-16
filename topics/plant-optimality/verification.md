@@ -1,0 +1,90 @@
+# Verification of the plant optimality counterexamples
+
+**🟩 Full · Lean 4.37.0.** The theorem [`Economic.resolution`](lean/PlantResolution.lean) proves [`Economic.Claim`](lean/PlantStatement.lean). The claim is an explicit scalar witness against the optimality conclusion (25) of [Conjecture 2](literature.md). It includes the prescribed updates and converged runs. A single failed plant equality suffices for the disproof. Here each alternative violates both.
+
+## Scope comparison
+
+* [Data and objectives](lean/PlantBase.lean) and the [problem statement](lean/PlantQuestion.lean) fix the dynamics, eliminate outputs by equality and keep the true constrained equilibrium minimization. The inequality is strictly inactive. The plant and model maps and actual Jacobians are part of the statement. [The observer identity](lean/PlantStatement.lean) gives exact nominal estimation after two steps.
+* [Controls and adjoints](lean/PlantFormula.lean), [global minimization](lean/PlantSolve.lean) and the [uniform turnpike](lean/PlantTurnpike.lean) cover arbitrary estimates, all horizons and every associated optimal trajectory. The derivatives use the modified output in (23d) and the positive terminal cost.
+* [Plant derivatives](lean/PlantJets.lean) and [cost inequalities](lean/PlantShape.lean) prove the global and local comparisons. The [common trajectory](lean/PlantRun.lean) covers the measurement, observer, global solve, first input, midpoint input and adjoint, exact gradient, filtered modifier and next plant state. The [resolution](lean/PlantResolution.lean) combines these facts with the [geometric bound](lean/PlantAttract.lean) for the two feedback coordinates of any valid perturbed trajectory. Existence from the prescribed zero initialization is explicit. There is no additional general existence claim for perturbed trajectories.
+* The [fresh blind review](blind.md) and [independent reconstruction](independent.md) were agent-assisted. Both check the journal interpretation. We use the gradient sampling convention in Algorithm 2 for the neighborhood estimate. The two conventions in (18) and the algorithm agree on all three counterexample runs. The conclusion concerns the starred minimizers in (1). It leaves a narrower stationarity claim untouched.
+* [Exact rational regressions](check.py) give 44 evaluations of the cost identities and 2,187 comparisons of horizon objectives. These checks are separate from the formal proof.
+
+## Build and replay
+
+Use Bash, Git, Python 3.10 or newer, `sha256sum` and a full stable Lean distribution. Start at the repository root with an unused output directory.
+
+~~~sh
+elan toolchain install leanprover/lean4:v4.37.0
+export LEAN_NUM_THREADS=4
+bash topics/plant-optimality/lean/verify.sh /tmp/plant-check
+cmp topics/plant-optimality/audit.json /tmp/plant-check/summary.json
+python3 -I topics/plant-optimality/check.py
+python3 -I topics/plant-optimality/replication.py /tmp/plant-check/solution.ndjson
+~~~
+
+The [driver](lean/verify.sh) uses the [shared environment](../../shared/lean/release-4.37.0/environment.sh) to build the required mathlib modules with the pinned compiler and check the exact revisions of its dependencies. Set `MATHLIB_SRC` to reuse a clean checkout at that revision. The [Linux workflow](../../.github/workflows/plant-optimality.yml) starts without such a checkout.
+
+| Tool | Pin |
+|---|---|
+| [Lean 4.37.0](https://github.com/leanprover/lean4/releases/tag/v4.37.0) | `8ace68f13a4e75a6379035dc8cb6366221ca8c1d` |
+| [mathlib](https://github.com/leanprover-community/mathlib4/tree/0c200c9b54fe785fbaeea52be8f47c60245788bc) | `0c200c9b54fe785fbaeea52be8f47c60245788bc` at tag `v4.37.0-rc2`, [lockfile](https://github.com/leanprover-community/mathlib4/blob/0c200c9b54fe785fbaeea52be8f47c60245788bc/lake-manifest.json), rebuilt with stable Lean |
+| Exporter and default checker | Bundled with Lean 4.37.0, export format 3.1.0 |
+| [Nanoda](https://github.com/ammkrn/nanoda_lib/tree/8de7e0c4ed3052745a7f8725164efd9e76d84c56) | `8de7e0c4ed3052745a7f8725164efd9e76d84c56` |
+| [Lean4Lean](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f) | `456abe5015fc8f54ea595561fc39523d7733c93f`, [bundled checker revisions](https://github.com/leanprover/lean4/blob/v4.37.0/src/CMakeLists.txt) |
+
+The driver compiles the statement before the solution and runs the following commands in the build directory with its environment set.
+
+~~~sh
+leanexport PlantResolution -- Economic.resolution > solution.ndjson
+python3 -I "$release/check.py" solution.ndjson Economic.resolution Economic.Claim
+leanchecker --from-export solution.ndjson
+nanoda_bin "$release/nanoda.json" < solution.ndjson
+lean4lean --import solution.ndjson
+~~~
+
+## Outcomes
+
+On 16 December 2026 the clean macOS arm64 build compiled all 11 Lean modules with warnings treated as errors. The [audit](audit.json) found 28,125 declarations, all reachable. The [checker](../../shared/lean/release-4.37.0/check.py) required the exact named type and the corresponding definition in the closure. Export SHA-256 was `59366277c0e6ba95bb00c411d2b7eb813ae95364bcdbf43f552302f1bb06d9b1`. The axiom report was
+
+~~~text
+'Economic.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+~~~
+
+Lean's default kernel accepted the export. The independent Rust checker Nanoda reported 28,125 declarations with no errors, matching the audited closure. Lean4Lean also accepted the export and reported its own count of 26,651 checked declarations. The source and export audits found no proof placeholder or unproved custom axiom.
+
+## Independent statement comparison
+
+An isolated build used just the three modules needed for the statement. Its export was an exact prefix of the solution export through line 1,392,449, including the definition of the proposition. To repeat after the build above, use a fresh Bash shell at the repository root, with `MATHLIB_SRC` set to the same checkout used above.
+
+~~~sh
+set -euo pipefail
+export MATHLIB_SRC=/tmp/plant-check/mathlib
+stage=/tmp/plant-statement
+mkdir "$stage"
+mods="PlantBase PlantQuestion PlantStatement"
+for m in $mods
+do
+  cp "topics/plant-optimality/lean/$m.lean" "$stage/"
+done
+source shared/lean/release-4.37.0/environment.sh "$stage"
+cd "$stage"
+for m in $mods
+do
+  "$tools/lean" -DwarningAsError=true -s 64000 -o "$m.olean" "$m.lean"
+done
+"$tools/leanexport" PlantStatement -- Economic.Claim > statement.ndjson
+python3 -I - <<'PY'
+import hashlib
+from pathlib import Path
+s = Path("statement.ndjson").read_bytes()
+assert len(s) == 74318449
+assert hashlib.sha256(s).hexdigest() == "ed876cd8c064b739f63fcb75eede72362260db639fa280ffeddf6355c36b85bb"
+with open("/tmp/plant-check/solution.ndjson", "rb") as proof:
+    assert proof.read(len(s)) == s
+PY
+~~~
+
+## Proof archive
+
+The proof-only package consists of the 11 Lean files in [lean](lean/). They import no additional repository proof modules. The shared build configuration, manuscript and reviews remain here. The candidate source ZIP was unpacked in a fresh directory and rebuilt with the same driver and pinned mathlib checkout. Its summary and complete proof export matched the original byte for byte.
