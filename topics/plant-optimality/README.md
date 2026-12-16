@@ -4,6 +4,8 @@
 
 **🟩 Full · Lean 4.37.0** checks the scalar counterexamples from the original steady optimization through the observation, optimization and feedback steps. [Separate statement](lean/PlantStatement.lean) · [Algorithm and hypotheses](lean/PlantQuestion.lean) · [Theorem](lean/PlantResolution.lean) · [Build, audit and replay](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25293418.svg)](https://doi.org/10.5281/zenodo.25293418)
+
 Timm Faulwasser and Gabriele Pannocchia, [Toward a Unifying Framework Blending Real-Time Optimization and Economic Model Predictive Control](https://doi.org/10.1021/acs.iecr.9b00782), 2019. See [Algorithm 2 and Conjecture 2, printed p. 13591](https://github.com/oldyoungcoders/milestone-1/blob/5b8f477c08afec389b7c8fc300cab7635d0138fc/papers/empc/toward-a-unifying-framework-blending-real-time-optimization-and-economic-model-predictive-control.pdf#page=9) and the [manuscript, p. 25](https://scispace.com/pdf/toward-a-unifying-framework-blending-real-time-optimization-4onclk65fx.pdf#page=25). Problem (1) on printed p. 13584 defines the starred optimum by minimization.
 
 ## One run, three economic outcomes

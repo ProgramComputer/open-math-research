@@ -117,4 +117,6 @@ PY
 
 ## Proof archive
 
+[Zenodo DOI 10.5281/zenodo.25293418](https://doi.org/10.5281/zenodo.25293418) archives the Lean sources at [verified commit 0ed40cc](https://github.com/ProgramComputer/open-math-research/commit/0ed40cceb69662b62acc71e423d8f1fa15533c28). The ZIP downloaded from the public record matched the rebuilt archive byte for byte. An independent agent checked the public files against the import closure and repository sources at that commit.
+
 The proof-only package consists of the 11 Lean files in [lean](lean/). They import no additional repository proof modules. The shared build configuration, manuscript and reviews remain here. The candidate source ZIP was unpacked in a fresh directory and rebuilt with the same driver and pinned mathlib checkout. Its summary and complete proof export matched the original byte for byte.
