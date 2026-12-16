@@ -18,7 +18,12 @@ Use Bash, Git, Python 3.10 or newer, `sha256sum` and a full stable Lean distribu
 elan toolchain install leanprover/lean4:v4.37.0
 export LEAN_NUM_THREADS=4
 bash topics/plant-optimality/lean/verify.sh /tmp/plant-check
-cmp topics/plant-optimality/audit.json /tmp/plant-check/summary.json
+case "$(uname -sm)" in
+  "Linux x86_64") ref=audit-linux.json ;;
+  "Darwin arm64") ref=audit.json ;;
+  *) echo "No pinned raw digest for this architecture" >&2; exit 1 ;;
+esac
+cmp "topics/plant-optimality/$ref" /tmp/plant-check/summary.json
 python3 -I topics/plant-optimality/check.py
 python3 -I topics/plant-optimality/replication.py /tmp/plant-check/solution.ndjson
 ~~~
@@ -53,9 +58,13 @@ On 16 December 2026 the clean macOS arm64 build compiled all 11 Lean modules wit
 
 Lean's default kernel accepted the export. The independent Rust checker Nanoda reported 28,125 declarations with no errors, matching the audited closure. Lean4Lean also accepted the export and reported its own count of 26,651 checked declarations. The source and export audits found no proof placeholder or unproved custom axiom.
 
+## Cross-platform check
+
+The first [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/49797985848) passed all three kernel replays but failed the final file comparison. The Linux export had SHA-256 `c7db967cdc8989256072773619cce084a57290e633529ed6fc8fe926efebb0c5`. The [Linux audit](audit-linux.json) differs from the [macOS audit](audit.json) only in this field. The workflow checks the Linux digest exactly and preserves the export for comparison. The same driver on both platforms now exports the statement before compiling any proof module and verifies its full byte prefix. The proof sources and the three kernel checks are unchanged.
+
 ## Independent statement comparison
 
-An isolated build used just the three modules needed for the statement. Its export was an exact prefix of the solution export through line 1,392,449, including the definition of the proposition. To repeat after the build above, use a fresh Bash shell at the repository root, with `MATHLIB_SRC` set to the same checkout used above.
+On macOS an isolated build used just the three modules needed for the statement. Its export was an exact prefix of the solution export through line 1,392,449, including the definition of the proposition. To repeat this macOS comparison after the build above, use a fresh Bash shell at the repository root, with `MATHLIB_SRC` set to the same checkout used above.
 
 ~~~sh
 set -euo pipefail

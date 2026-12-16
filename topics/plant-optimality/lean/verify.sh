@@ -9,9 +9,21 @@ source "$release/environment.sh" "$out"
 cd "$out"
 for mod in PlantBase PlantQuestion PlantStatement PlantFormula PlantSolve PlantTurnpike PlantShape PlantJets PlantAttract PlantRun PlantResolution; do
   "$tools/lean" -DwarningAsError=true -s 64000 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a build.log
+  if [[ "$mod" == PlantStatement ]]; then
+    "$tools/leanexport" PlantStatement -- Economic.Claim > statement.ndjson
+  fi
 done
 grep -Fxq "'Economic.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]" build.log
 "$tools/leanexport" PlantResolution -- Economic.resolution > solution.ndjson
+python3 -I - <<'PY' | tee statement.log
+from pathlib import Path
+import hashlib
+data = Path("statement.ndjson").read_bytes()
+with open("solution.ndjson", "rb") as proof:
+    if not data or proof.read(len(data)) != data:
+        raise ValueError("Statement export differs from proof prefix")
+print("Exact statement prefix", len(data), hashlib.sha256(data).hexdigest())
+PY
 python3 -I "$release/check.py" solution.ndjson Economic.resolution Economic.Claim | tee summary.json
 "$tools/leanchecker" --from-export solution.ndjson 2>&1 | tee leanchecker.log
 grep -Fxq 'Lean default kernel accepts the solution' leanchecker.log

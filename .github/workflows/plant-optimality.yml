@@ -7,6 +7,7 @@ on:
       - 'shared/lean/publication/audit_export.py'
       - 'topics/plant-optimality/lean/**'
       - 'topics/plant-optimality/audit.json'
+      - 'topics/plant-optimality/audit-linux.json'
       - 'topics/plant-optimality/check.py'
       - 'topics/plant-optimality/replication.py'
       - '.github/workflows/plant-optimality.yml'
@@ -35,7 +36,6 @@ jobs:
           LEAN_NUM_THREADS: 4
         run: |
           bash topics/plant-optimality/lean/verify.sh "$RUNNER_TEMP/plant-check"
-          cmp topics/plant-optimality/audit.json "$RUNNER_TEMP/plant-check/summary.json"
           python3 -I topics/plant-optimality/replication.py "$RUNNER_TEMP/plant-check/solution.ndjson"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -44,3 +44,7 @@ jobs:
             ${{ runner.temp }}/plant-check/*.txt
             ${{ runner.temp }}/plant-check/*.log
             ${{ runner.temp }}/plant-check/summary.json
+            ${{ runner.temp }}/plant-check/solution.ndjson
+
+      - name: Require the exact pinned Linux export digest, theorem and audit
+        run: cmp topics/plant-optimality/audit-linux.json "$RUNNER_TEMP/plant-check/summary.json"
