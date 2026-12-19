@@ -1,0 +1,55 @@
+# Verification of the planar Kakeya class theorem
+
+**🟩 Full · Lean 4.37.1.** [`ExactGauge.resolution`](lean/ExactResolution.lean) has type [`ExactGauge.Claim`](lean/ExactQuestion.lean). It applies the stronger `ExactGauge.classification` in the same file, which proves both alternatives for the [series weights](lean/ExactProfile.lean).
+
+## Statement and mathematical review
+
+A separate agent wrote `ExactQuestion.lean` from [Molter and Rela's statement](https://arxiv.org/pdf/0904.2710v2#page=2). It imports only mathlib. It is independent of the scales, digit sequences, incidence bound and proof. The comparison concerns the original existence question. The stronger series criterion is our theorem.
+
+- `Gauge` specifies right continuity at every nonnegative argument, monotonicity there and value zero at zero. This forces nonnegativity. Functions on the half-line extend arbitrarily to negative inputs.
+- `Kakeya` requires compactness and a translated closed segment for every real unit vector. The product topology is the Euclidean topology. Pairwise distance bounds use the sum of squared coordinate differences. No assumption about area appears.
+- `CoverCost` uses arbitrary countable families, including zero-diameter sets. Monotonicity lets one replace any diameter bound by the actual diameter. For nonnegative terms the sum is bounded by a constant exactly when all finite subsums are so bounded.
+- `FiniteCost` requires a single budget at all positive scales. If the supremum of the infima is finite, a budget one larger suffices. The reverse follows by taking infima and then the supremum. `NullCost` requires covers at every positive scale and budget, exactly zero by the same definition. These predicates express the two measure properties directly. The comparison with the infimum terminology is a reading of the definitions. There is no dependency on a library theorem about Hausdorff measures.
+- [Transfer](lean/ExactTransfer.lean) proves both cover reductions, including enlargement using right continuity. [Sampling](lean/ExactSample.lean), [incidence](lean/ExactIncidence.lean), [pixel density](lean/ExactDensity.lean) and [the lower bound](lean/ExactLower.lean) prove universal infinity for convergent series. [Packing](lean/ExactPacking.lean), [windows](lean/ExactWindows.lean), [subdivision](lean/ExactCell.lean), [window covers](lean/ExactWindowCover.lean) and [the construction](lean/ExactUpper.lean) give one compact null example for divergent series.
+- The 17 files here import [GaugeDefs](../kakeya-gauge/lean/GaugeDefs.lean), [GaugeGrowth](../kakeya-gauge/lean/GaugeGrowth.lean) and [GaugeTracks](../kakeya-gauge/lean/GaugeTracks.lean) from the earlier construction. Only these reusable modules are needed from that topic.
+- An [independent reviewer](independent.md) reconstructed the argument from the sources. A [fresh blind reviewer](blind.md) received the original question, anonymized argument and Lean sources. Both were agent-assisted and found no gap. Neither report constitutes human peer review.
+
+## Build and replay
+
+Start at the repository root with an unused destination, Bash, Git, Python 3.10 or newer, `sha256sum` and a complete stable Lean distribution. With elan installed, run
+
+~~~sh
+elan toolchain install leanprover/lean4:v4.37.1
+export LEAN_NUM_THREADS=4
+bash topics/kakeya-exact/lean/verify.sh /tmp/gauge-check
+~~~
+
+The [driver](lean/verify.sh) uses the [shared environment](../../shared/lean/release-4.37.1/environment.sh) to check the compiler revision, clone the pinned mathlib tag and build the imported modules. It checks dependency revisions and tracked source cleanliness against the manifest. `MATHLIB_SRC` may point to a matching checkout. The [Linux workflow](../../.github/workflows/kakeya-exact.yml) sets `USE_MATHLIB_CACHE=1` to fetch available compiled imports before the build. The script defaults to a source build on a fresh checkout.
+
+| Component | Exact revision |
+|---|---|
+| [Lean 4.37.1](https://github.com/leanprover/lean4/releases/tag/v4.37.1) | `6be762c4573d467cf3159beda61a8e74cc269a36` |
+| [mathlib v4.37.1 and lockfile](https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/lake-manifest.json) | `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` |
+| Exporter and official checker | Lean release binaries, `lean4export` format 3.1.0 |
+| [Nanoda](https://github.com/ammkrn/nanoda_lib/tree/8de7e0c4ed3052745a7f8725164efd9e76d84c56) | `8de7e0c4ed3052745a7f8725164efd9e76d84c56` |
+| [Lean4Lean](https://github.com/Kha/lean4lean/tree/456abe5015fc8f54ea595561fc39523d7733c93f) | `456abe5015fc8f54ea595561fc39523d7733c93f`, [bundled revisions](https://github.com/leanprover/lean4/blob/v4.37.1/src/CMakeLists.txt) |
+
+The driver compiles `ExactQuestion` first and exports `ExactGauge.Claim` before compiling any proof module. It then exports `ExactGauge.resolution` and requires the entire statement export to be a byte-for-byte prefix. The [closure audit](../../shared/lean/release-4.37.1/check.py) requires the theorem type to be the standalone constant itself, including its definition in the dependency graph. The exact exports are replayed with `leanchecker --from-export`, the independent Rust kernel `nanoda_bin` with [restricted axioms](../../shared/lean/release-4.37.1/nanoda.json), and `lean4lean --import`.
+
+## Outcomes
+
+On 19 December 2026 we checked the [latest stable release](https://github.com/leanprover/lean4/releases/latest) and rebuilt the 20 proof modules with warnings treated as errors on macOS arm64 using mathlib compiled from source. SHA-256 for `ExactQuestion.lean` was `848feda1d21cfd7b64c61b09d7ebea7ee2dc1fcbf50c0ece3c51405d7df41e1c`. The [statement export digest](statement-linux.txt) matches the first 36,253,602 bytes of the proof export. The [export audit](audit-linux.json) records SHA-256 `9b097bdd531361c93b7872b5cf8d1db15a0c1b59776466b6a698ad9b46cf4dbd`. All 19,369 declarations are reachable from the resolution, including the classification theorem. The allowed axioms are exactly those shown below.
+
+~~~text
+'ExactGauge.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactGauge.resolution' depends on axioms: [propext, Classical.choice, Quot.sound]
+~~~
+
+The default kernel accepted the proof. Nanoda checked 19,369 declarations without errors and Lean4Lean accepted the export with its own count of 18,129. No extra axioms or placeholders occur. The Linux workflow requires the same reference records.
+
+~~~sh
+cmp topics/kakeya-exact/audit-linux.json /tmp/gauge-check/summary.json
+cmp topics/kakeya-exact/statement-linux.txt /tmp/gauge-check/statement.log
+~~~
+
+For a replay from archived sources, use the indicated Git commit for the build infrastructure. Extract the ZIP into an empty directory. Replace the 17 `Exact*.lean` files under `topics/kakeya-exact/lean/` and the three `Gauge*.lean` files of the same names under `topics/kakeya-gauge/lean/` with the extracted files. Run the driver above with a new output directory.
