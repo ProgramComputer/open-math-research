@@ -53,3 +53,11 @@ cmp topics/kakeya-exact/statement-linux.txt /tmp/gauge-check/statement.log
 ~~~
 
 For a replay from archived sources, use the indicated Git commit for the build infrastructure. Extract the ZIP into an empty directory. Replace the 17 `Exact*.lean` files under `topics/kakeya-exact/lean/` and the three `Gauge*.lean` files of the same names under `topics/kakeya-gauge/lean/` with the extracted files. Run the driver above with a new output directory.
+
+## Independent builds
+
+The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/50552177882) and [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/50552226583) repeated the checks on Linux x86-64. We downloaded both artifacts and compared their full `solution.ndjson` files with each other and with the macOS arm64 build using `cmp`. All three exports, axiom reports, statement digests and audit summaries matched byte for byte. All three kernels accepted each export.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25432421](https://doi.org/10.5281/zenodo.25432421) archives the twenty Lean proof files from [verified commit 4060f75](https://github.com/ProgramComputer/open-math-research/commit/4060f753533e15c9fdde9b208992436ead432585). The downloaded ZIP matched the checked archive byte for byte, with SHA-256 `a4729117f02e2375bac5ed8e0a826e1e07a478b0b5437de408dbd590f31e36b9`. The extracted sources passed a fresh build and replay. An independent agent compared the public files with the import closure and repository sources at that commit.
