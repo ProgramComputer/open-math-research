@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "9b097bdd531361c93b7872b5cf8d1db15a0c1b59776466b6a698ad9b46cf4dbd",
+  "declaration_count": 19369,
+  "reachable_declarations": 19369,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "ExactGauge.resolution : ExactGauge.Claim"
+}

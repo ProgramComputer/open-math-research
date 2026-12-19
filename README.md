@@ -4,6 +4,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 
 | Result | Outcome | Formal verification |
 |---|---|---|
+| [No exact Hausdorff gauge for the class of planar Kakeya sets](topics/kakeya-exact/README.md) | Proof of nonexistence and a criterion for all gauges | 🟩 Full · Lean 4.37.1 |
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Weighted online matching without duration samples](topics/reusable-matching/README.md) | Proof of a uniform gain over half, even against the occupancy linear program | 🟩 Full · Lean 4.37.0 |
 | [Plant optimality in offset-free economic MPC](topics/plant-optimality/README.md) | Disproof of Conjecture 2 of Faulwasser and Pannocchia by identical runs with arbitrarily large losses | 🟩 Full · Lean 4.37.0 |
