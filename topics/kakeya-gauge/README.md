@@ -10,6 +10,8 @@ for small diameters $d$. This answers the [question stated on p. 2 of Chen, Yan 
 
 **Formal verification** · 🟩 Full · Lean 4.37.1. See the [statement](lean/GaugeQuestion.lean), [theorem](lean/GaugeResolution.lean) and [verification record](verification.md).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25431827.svg)](https://doi.org/10.5281/zenodo.25431827)
+
 Assigning different blocks of binary slope digits to short windows makes the cost of covering a window quadratic in its length. The construction spends that saving on the extra logarithm. Its disks have widely varying diameters. It respects the sharp obstruction for equal-size disks.
 
 - [Proof](proof.md), [manuscript](paper.tex) and [sources and scope](literature.md)
