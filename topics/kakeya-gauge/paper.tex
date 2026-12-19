@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[width=6.15in,height=8.95in,footskip=28pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{16,68,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A planar Besicovitch set of zero measure at the iterated logarithm},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A planar Besicovitch set of zero measure\\[3pt] at the iterated logarithm\par}
+\medskip
+ProgramComputer\quad\textit{with assistance from OpenAI Codex}\\
+19 December 2026
+\end{center}
+
+\begin{abstract}
+We construct a compact planar set containing a unit segment in every direction
+that is null for the Hausdorff gauge
+$d^2\log(1/d)\log\log(1/d)$.
+This answers a question left by Keich and stated explicitly by Chen, Yan
+and Zhong. The construction assigns disjoint blocks of binary slope digits to
+short horizontal windows. Within each window a moving truncation point makes
+the cost for the single-logarithm gauge quadratic in the window length.
+A second partition pays for the iterated logarithm.
+\end{abstract}
+
+\section{The question}
+
+A planar Besicovitch set is a compact Lebesgue-null set containing a unit
+line segment in every direction. Keich~\cite{Keich} distinguished the
+sharp logarithmic correction for equal-scale coverings from the less
+understood behavior of coverings by sets of varying sizes. Write, for all
+sufficiently small $d>0$,
+\[
+ h(d)=d^2\log(1/d),\qquad
+ g_\gamma(d)=h(d)\bigl(\log\log(1/d)\bigr)^\gamma .
+\]
+Here and below, logarithms are natural. Write $\hh^g$ for the Hausdorff
+measure obtained by summing $g$ of the diameters, taking the infimum over
+countable covers at a fixed maximum diameter, and then letting the maximum
+diameter tend to zero.
+
+Chen, Yan and Zhong~\cite[p.~2]{CYZ} ask whether a Besicovitch set can have
+$\hh^h$-measure zero. Their Theorem~A gives a set of finite $\hh^h$-measure
+with infinite $\hh^{g_\gamma}$-measure for every $\gamma>0$.
+
+\begin{theorem}\label{main}
+There is a planar Besicovitch set $E$ with
+$\hh^h(E)=\hh^{g_1}(E)=0$.
+\end{theorem}
+
+The exponent one has significance beyond the original question.
+The planar covering argument in~\cite{Wave}, using the classical
+maximal inequality of C\'ordoba~\cite{Cordoba}, gives infinite
+$\hh^{g_\gamma}$-measure for every such set when $\gamma>1$.
+We use no maximal inequality in the construction.
+
+\section{A block for one window}
+
+The finite binary line formula following (3.4) in
+\cite[p.~11]{CYZ} has coefficients $2^{-k}(x-(k-1)/M)$,
+with $1\le k\le M$. This is the evenly spaced compression used there
+in the Besicovitch--Perron construction. Here a block of such
+coefficients is localized to a prescribed window. The scheduling of
+these windows and their unequal covering scales is essential.
+
+Fix a sequence $(t_i)_{i\ge0}$ with $0\le t_i\le2$. Consider the set
+\[
+ F=\left\{\left(x,\sum_{i=0}^\infty \sigma_i2^{-i-1}(x-t_i)\right)
+ :0\le x\le1,\quad \sigma\in\{-1,1\}^{\mathbb N_0}\right\}.
+\]
+Uniform convergence on the compact product gives compactness of $F$.
+Each choice of signs gives a line on the whole interval. To obtain
+slope $m\in[-1,1]$, use the bits $(1+\sigma_i)/2$ of a binary expansion
+of $(1+m)/2$, allowing the all-ones expansion of one.
+
+For $0<d\le 1$ set
+\[
+ W(d)=d^2(1+\log(1/d))\bigl(1+\log(1+\log(1/d))\bigr).
+\]
+This positive weight dominates $d^2$ and, for small $d$, both gauges
+in Theorem~\ref{main}.
+
+\begin{lemma}\label{window}
+Let $[u,u+L]\subset[0,1]$ with $L>0$, and let $D,M$ be positive integers.
+Put $a=L/D$ and assume
+\[
+ D^{-2}\le a\le 1/256,\qquad D\le 3^{2M},\qquad
+ t_{D+i}=u+ia\quad (0\le i<2D).
+\]
+The part of $F$ over the window admits a finite cover by open disks of
+diameters at most $256a$ and total $W$-cost at most $10^8 L^2M$,
+uniformly in all digits outside this block.
+\end{lemma}
+
+\begin{proof}
+On the cell $u+\ell a\le x\le u+(\ell+1)a$ with $0\le\ell<D$, retain
+the first $k=D+\ell$ signs. Put $\rho=a2^{-k}$. We claim that
+\[
+ |x-t_{k+i}|\le16a(3/2)^i\qquad(i\ge0).
+\]
+Indeed, $i^2\le4(3/2)^i$ by checking $0\le i\le5$ and comparing
+successive ratios thereafter. For $\ell+i<2D$ use
+$|x-t_{k+i}|\le(i+1)a$. Otherwise $i\ge D$, so $ai^2\ge1$ and the
+uniform bound $3$ suffices. Therefore the discarded tail is bounded by
+\[
+ 16a2^{-k-1}\sum_{i=0}^\infty(3/4)^i=32\rho.
+\]
+The $2^k$ possible prefixes give lines of absolute slope at most one.
+Split the cell into $2^k$ equal intervals of width $\rho$. For each
+interval and prefix take the center on its line at the left endpoint.
+The errors in the two coordinates are at most $\rho$ and $33\rho$.
+Hence $4^k$ open disks of diameter $d=256\rho$ suffice.
+
+By $k\le2D$ and $a\ge D^{-2}$ we have
+\[
+ 1+\log(1/d)\le 1+2D\log 2+2\log D\le5D.
+\]
+Consequently the other factor is at most $1+\log(5D)\le9M$.
+The cost per cell is bounded by
+$4^kW(d)\le256^2\cdot45\,a^2DM$.
+Summing over all $D$ cells proves the lemma.
+\end{proof}
+
+\section{One sequence for all stages}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For every integer $n\ge1$ partition $[0,1]$ into $n$ groups of length $1/n$.
+In group $r$, with $0\le r<n$, use $M=2^{n^2+r}$ equal windows. For
+window $j$, with $0\le j<M$, choose
+\[
+ u=\frac rn+\frac j{nM},\quad L=\frac1{nM},\quad
+ D=3^{M+j},\quad a=\frac LD.
+\]
+Prescribe the block of Lemma~\ref{window} for each such window. All
+assigned entries lie in $[0,2]$ since $u+2L\le2$. The exponents
+$n^2+r$ are distinct across groups and stages. The numbers $M+j$ lie
+in their respective disjoint ranges $[M,2M)$ and are distinct.
+Thus the digit intervals $[D,3D)$ are pairwise disjoint. Set unused
+entries equal to zero. This fixes $F$ once and for all.
+
+For $n\ge256$, we have $a\le1/256$ and $D\le 3^{2M}$. Also
+$nM\le M^2\le 3^M\le D$ by elementary induction, so $a\ge D^{-2}$.
+Apply the lemma. A window costs at most $10^8/(n^2M)$.
+The dependence on $M$ cancels on summing the $M$ windows of a group,
+despite the change in $M$ from group to group. The $n$ groups give a
+cover of $F$ of cost at most $10^8/n$ and maximum diameter at most $256/n$.
+
+Let $E$ be the union of $F$ and its coordinate swap. For a unit vector
+$(v,w)$ with $|v|\ge|w|$ take the line of slope $w/v$ starting at $x=0$
+if $v>0$ and $x=1$ otherwise. A unit step in this direction stays on
+the graph. The swapped copy treats $|v|<|w|$. The set $E$ is compact,
+and the cost of its cover is at most twice the bound for $F$. Each disk
+lies in a square of area $d^2$. Letting $n$ tend to infinity yields
+Lebesgue nullity and both Hausdorff nullities.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The theorem concerns arbitrary scales. The covering disks within even one
+window can have very different radii. No assertion about continuous rotation
+or uniqueness of the segments is needed. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/570}{project record}
+links the independent reviews and the Lean development. Its proposition
+\texttt{Needle.Claim} uses explicit Euclidean open disks and requires the
+two costs to be small for the same finite cover. The comparison with
+the universal bound for $\gamma>1$ is external to that proposition.
+
+\begin{thebibliography}{9}
+\bibitem{CYZ}
+X. Chen, L. Yan and Y. Zhong,
+\emph{On the generalized Hausdorff dimension of Besicovitch sets},
+\href{https://arxiv.org/abs/2304.03633v2}{arXiv:2304.03633v2}, 7 April 2024.
+
+\bibitem{Cordoba}
+A. C\'ordoba, \emph{The Kakeya maximal function and the spherical
+summation multipliers}, Amer. J. Math. \textbf{99} (1977), 1--22.
+\href{https://doi.org/10.2307/2374006}{doi:10.2307/2374006}.
+
+\bibitem{Keich}
+U. Keich, \emph{On $L^p$ bounds for Kakeya maximal functions and the
+Minkowski dimension in $\mathbb R^2$}, Bull. London Math. Soc.
+\textbf{31} (1999), 213--221.
+\href{https://doi.org/10.1112/S0024609398005372}{doi:10.1112/S0024609398005372}.
+
+\bibitem{Wave}
+OpenAI, \emph{Local smoothing for the Euclidean wave equation},
+25 October 2026, \href{https://github.com/openai/math/blob/42907c9e999cc00d6abe7a50bfc1023250edd1b9/preprints/Local-smoothing-for-the-Euclidean-wave-equation-October-25-2026/build/sections/kakeya.tex\#L210-L247}{Kakeya section}, lines 210--247.
+\end{thebibliography}
+\end{document}
