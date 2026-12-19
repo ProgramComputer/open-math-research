@@ -46,3 +46,13 @@ Lean's checker accepted the export. Nanoda checked 35,072 declarations without e
 cmp topics/kakeya-gauge/audit-linux.json /tmp/gauge-check/summary.json
 cmp topics/kakeya-gauge/statement-linux.txt /tmp/gauge-check/statement.log
 ~~~
+
+## Independent builds
+
+The [final research build](https://github.com/ProgramComputer/open-math-research/actions/runs/50549171453) and [publication build](https://github.com/ProgramComputer/open-math-research/actions/runs/50549215432) each repeated the Linux check above. Both downloaded exports and the macOS arm64 build from mathlib source were byte-identical to the first Linux export. All three checkers accepted the macOS export. The same two `cmp` commands apply on both tested platforms.
+
+For an archive replay, use the verification scripts at the linked commit, replace the ten `.lean` files under `topics/kakeya-gauge/lean/` with the extracted files and rerun the driver in a fresh output directory. The archive contains no dependencies beyond the proof sources themselves. The pinned checkout supplies the build scripts and fetches mathlib.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25431827](https://doi.org/10.5281/zenodo.25431827) archives the ten Lean proof files from [verified commit 3f104ff](https://github.com/ProgramComputer/open-math-research/commit/3f104ffc19e3a4921991d3b73ce42c8731c3330d). The downloaded ZIP matched the checked archive byte for byte, with SHA-256 `7e5852f6ca65b524ccc82a9f0ce82a170eed528b405355ef3a833ab17ea53110`. The extracted sources passed a fresh build and replay. An independent agent compared the public files with the import closure and repository sources at that commit.
