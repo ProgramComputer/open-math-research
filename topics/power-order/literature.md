@@ -1,0 +1,29 @@
+# Statement, history and scope
+
+## Primary sources
+
+N. Bansal, C. Dürr, N. K. Thang and Ó. C. Vásquez, [*The local–global conjecture for scheduling with non-linear cost*](https://doi.org/10.1007/s10951-015-0466-5), Journal of Scheduling 20 (2017), 239–254, published online 16 January 2016. The publisher supplied a preview. The page and equation numbers below refer to the [authors' arXiv:1304.6188v5 of 21 December 2015](https://arxiv.org/abs/1304.6188v5). An earlier paper by Dürr and Vásquez, [*Order constraints for single machine scheduling with non-linear cost*](https://doi.org/10.1137/1.9781611973198.10), ALENEX 2014, pp. 98–111, studies related order constraints.
+
+- [Section 2, p. 2](https://arxiv.org/pdf/1304.6188v5#page=2) describes a pairwise condition independent of other jobs. [Section 3, Conjecture 1, p. 4](https://arxiv.org/pdf/1304.6188v5#page=4) asks for equivalence between local and global order for all $\beta\gt0$.
+- [Section 5, equation (2), p. 8](https://arxiv.org/pdf/1304.6188v5#page=8) compares the two possible consecutive orders strictly at **every** finite start time, including zero. For positive weights this is the ratio test obtained by dividing the cost difference by positive factors. Direct cost comparison extends it to the zero-weight example allowed in section 6.1.
+- [Theorems 1–2, pp. 9–10](https://arxiv.org/pdf/1304.6188v5#page=9) cover the preferred job being shorter and the convex case. [Theorem 3, p. 13](https://arxiv.org/pdf/1304.6188v5#page=13) requires an additional weight ratio of at least $(p_i/p_j)^{2-\beta}$ in the longer-first concave case. The summary following the conjecture interchanges the duration cases. The theorem statements and [conclusion, pp. 19–20](https://arxiv.org/pdf/1304.6188v5#page=19) identify the unresolved range. The present proof removes the extra requirement. The other cases are included as supporting arguments in a single verification of the conjecture.
+
+### Why strictness matters
+
+The weak endpoint printed in Lemma 7 can include ties excluded by equation (2). For $\beta=1/2$ and jobs with processing time and weight $(16,2)$ and $(9,1)$, both orders cost $13$ at zero. This fails strict local and strict global precedence even though the two durations, weights and Smith ratios are distinct. We follow equation (2). There is no imposed tie-break.
+
+The theorem allows arbitrary surrounding jobs. Section 5 uses distinct parameters as a simplifying convention. The sufficiency implication applies also to those inputs. If auxiliary jobs in the converse must have distinct times, weights and Smith ratios, split a desired positive prefix time into two distinct lengths avoiding the given durations. Choose the second weight large enough to force its position ahead of the pair and then the first weight large enough to force it ahead of all three jobs. At each step avoid the finitely many weight and ratio ties. This optional variant follows on paper. The formal theorem quantifies over arbitrary lists.
+
+## What the result changes
+
+[Dürr, Jeż and Vásquez, Discrete Applied Mathematics, DOI 10.1016/j.dam.2014.08.001](https://doi.org/10.1016/j.dam.2014.08.001), [author text, Theorem 1, p. 3](https://arxiv.org/pdf/1805.11297#page=3), relate an energy-plus-weighted-completion model to the reverse order of an instance with power $(\alpha-1)/\alpha$. That exponent is concave. The new test applies to the reduced scheduling instance. We make no assertion about measured performance of a processor.
+
+[Sections 8–9 of the conjecture paper](https://arxiv.org/pdf/1304.6188v5#page=15) measure pruning in exact search. [Jorquera-Bravo and Vásquez (2024)](https://doi.org/10.1007/s10479-023-05801-9) study three-job restrictions and specific convex settings, with an [earlier conference version](https://www.scitepress.org/Papers/2022/108716/108716.pdf). We compare the earlier sufficient tests and the completed criterion on [synthetic instances](measurement.md). Counts of subsets differ from counts of expanded nodes under A*.
+
+[ORdős 136](https://ordos-problems.github.io/problems/local-global-nonlinear-completion-time-scheduling.html) also asks about computational complexity. We resolve the cited pairwise conjecture. A schedule can obey all universally forced pair orders without being optimal. Our result does not classify the complexity or show that local optimality of an entire permutation implies global optimality.
+
+## Priority check
+
+On 20 December 2026 we screened arXiv, alphaXiv, the publisher, [OpenAlex citations](https://api.openalex.org/works?filter=cites:W2257558496&per_page=100), Semantic Scholar, web search, [GitHub issues](https://github.com/search?q=%22local-global+conjecture%22+scheduling&type=issues), repository and code indexes and indexed X posts. The initial screen and decision are recorded in [issue 580](https://github.com/ProgramComputer/open-math-research/issues/580). Search terms included the four authors, “local-global conjecture scheduling non-linear cost”, “power weighted completion time”, “local precedence global precedence”, “concave dominance”, “1304.6188” and “ORDOS-136”. Airplane refueling has a different reciprocal objective.
+
+After obtaining the proof we repeated the searches for solutions, including “local-global conjecture scheduling”, “1304.6188 Bansal”, “ORDOS-136 scheduling”, “power completion local precedence”, “dominancia funciones cóncavas” and author variants, with GitHub, Zenodo, arXiv and X filters. GitHub's issue search for the title fragment and scheduling returned the current investigation. [Direct X search](https://x.com/search?q=%22local-global%20conjecture%22%20scheduling) required JavaScript. The citation and web indexes may omit recent or differently titled work. We found no prior resolution of the missing case. This is a search assessment. The reviews establish neither priority nor human peer acceptance.
