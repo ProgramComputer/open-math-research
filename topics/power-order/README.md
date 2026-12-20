@@ -9,6 +9,8 @@ This proves [Bansal, Dürr, Thang and Vásquez, Conjecture 1](https://arxiv.org/
 
 **Formal verification** · 🟩 Full · Lean 4.37.1. [Original definitions](lean/PowerQuestion.lean) · [Theorem](lean/PowerResolution.lean) · [Build, statement comparison and kernel replays](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25447854.svg)](https://doi.org/10.5281/zenodo.25447854)
+
 The missing case was $0\lt\beta\lt1$ with the longer job preferred. In that case a comparison at the actual start of a reversed block $jBi$ already certifies a cheaper permutation of that block. The proof averages the costs of $Bij$ and $iBj$ with a weight that controls every intervening job simultaneously.
 
 Exact search can use this rule to discard orders. In a [synthetic square-root benchmark](measurement.md), subset search visited 11,466 states with the new rule and 23,901 with the earlier rules, over 75 instances of 20 jobs. Unrestricted dynamic programming verified every optimum. These are state counts. Computational complexity and operational energy savings remain separate questions.

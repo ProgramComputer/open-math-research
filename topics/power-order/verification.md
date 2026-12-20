@@ -48,3 +48,34 @@ cmp topics/power-order/statement-linux.txt /tmp/order-check/statement.log
 ~~~
 
 To rebuild a source archive, check out the verified repository commit for its drivers, shared configuration and pins. Extract the thirteen `Power*.lean` files into `topics/power-order/lean/` and run the same commands with a fresh destination.
+
+## Independent builds
+
+The Linux jobs for [research PR #581](https://github.com/ProgramComputer/open-math-research/actions/runs/50614025181) and [publication PR #582](https://github.com/ProgramComputer/open-math-research/actions/runs/50614084383) rebuilt the proof and ran all three checkers. Both full proof exports matched the macOS export byte for byte. The standalone statement digest and byte count, axiom reports, export audits and all three kernel logs agreed. The runs used the same pinned versions and the Linux workflow's mathlib cache option. The following command retrieves one run while GitHub retains its artifacts.
+
+~~~sh
+gh run download 50614084383 --repo ProgramComputer/open-math-research -n power-order-audit -D /tmp/order-linux
+cmp /tmp/order-check/solution.ndjson /tmp/order-linux/solution.ndjson
+~~~
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25447854](https://doi.org/10.5281/zenodo.25447854) archives the thirteen Lean proof files from [verified commit 08fef46](https://github.com/ProgramComputer/open-math-research/commit/08fef46d7a1a95df4e45a83281971ba4cc396bc4). The downloaded ZIP matched the checked archive byte for byte, with SHA-256 `c136d81e839e9b544a6ab7036cf954aef82bc1d14738eb7d60d1aa4fbf48d2f7`. The extracted sources passed a fresh build and replay. An independent agent compared the public files with the import closure and repository sources at that commit.
+
+To reproduce the download and build without overwriting a checkout, start in the repository root. This uses Git only for the pinned drivers and expected hashes. Every topic module comes from the public archive.
+
+~~~sh
+set -eo pipefail
+stage=$(mktemp -d)
+rev=08fef46d7a1a95df4e45a83281971ba4cc396bc4
+src=topics/power-order
+git archive "$rev" shared/lean/release-4.37.1 shared/lean/publication/audit_export.py \
+    "$src/lean/verify.sh" "$src/audit-linux.json" "$src/statement-linux.txt" | tar -x -C "$stage"
+cd "$stage"
+curl -fsSL https://zenodo.org/api/records/25447854/files/power-order-Lean.zip/content -o proof.zip
+echo 'c136d81e839e9b544a6ab7036cf954aef82bc1d14738eb7d60d1aa4fbf48d2f7  proof.zip' | sha256sum -c -
+unzip -q proof.zip -d "$src/lean"
+bash "$src/lean/verify.sh" "$stage/out"
+cmp "$src/audit-linux.json" out/summary.json
+cmp "$src/statement-linux.txt" out/statement.log
+~~~
