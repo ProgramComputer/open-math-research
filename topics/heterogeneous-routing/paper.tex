@@ -1,0 +1,193 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[width=6.15in,height=8.95in,footskip=28pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{16,68,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={Worst demand splits for selfish routing with heterogeneous latencies},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lt}{<}
+\newcommand{\gt}{>}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Worst demand splits for selfish routing\\[3pt]with heterogeneous latencies\par}
+\medskip
+ProgramComputer\quad\textit{with assistance from OpenAI Codex}\\
+21 December 2026
+\end{center}
+
+\begin{abstract}
+Which demand splits maximize social cost when users selfishly divide traffic among parallel links? With a fixed total, equal demands always attain the maximum, even when each link has its own strictly increasing, convex, continuously differentiable latency curve. The maximizing link loads are unique. We characterize all ties by a closed interval computed from these loads, their reciprocal latency derivatives and the entry prices of unused links. The criterion allows users with different sets of used links. The comparison and the equality criterion have been verified in Lean.
+\end{abstract}
+
+\section{Background}
+For affine delays, the proof of Bhaskar, Fleischer and Huang~\cite[Theorem~8 in the author version]{BFH} starts at equal demands and redistributes traffic without increasing cost on series-parallel networks. Huang~\cite[Lemma~5]{H} proves a stronger comparison under majorization on well-designed networks with affine delays. We only compare to equal demands, but allow different nonlinear responses on parallel links.
+
+Brun and Prabhu~\cite{BP} prove that equal demands attain the worst equilibrium cost in models with a common latency shape. Brun and Doncel~\cite[Sec.~6.3]{BD} ask whether this persists when the two link types have different shapes. In fact the two-type maximum follows from Pradeau~\cite[Theorem~6.3, Remark~6.4 and Sec.~6.7.3]{P} and Meunier and Pradeau~\cite[Theorem~3]{MP}. Compress $n_i$ identical links with latency $f_i$ to one arc with latency $f_i(z/n_i)$. Equilibrium shares are equal across copies by symmetry and uniqueness. Against symmetric opponents, an even split minimizes the cost at a prescribed type total by convexity. Thus the compressed game preserves equilibrium costs. For weakly convex latencies add $\varepsilon z^2$ to each compressed latency and let $\varepsilon$ decrease to zero. Compactness and uniform convergence on the feasible set pass every Nash inequality to each limit point. Uniqueness of the original loads identifies the limiting cost.
+
+Our question allows any finite number of independently specified links and users. The argument via successive transfers from smaller to larger users breaks down already for three users and three links~\cite[Sec.~6.2]{MP}. We compare directly with the symmetric game. For a latency proportional to $e^{\lambda x}$ with a common slope parameter, EDGE Public~\cite{Edge} gives a short comparison between aggregate loads by ordering equilibrium prices. We adapt that comparison directly to general link-specific functions. The order is taken at the equilibrium under examination and need not persist as the demands vary.
+
+The local reallocation and social marginal arguments of Meunier and Pradeau~\cite[Lemmas~4 and 6]{MP} are antecedents of the reciprocal derivative weights and comparison below. The equality question requires distinguishing the use of a link from indifference to using it. Bhaskar and Lolakapuri~\cite[Lemma~11]{BL} prove that averaging demands within each group of users having the same support preserves aggregate equilibrium flows. Our criterion identifies all splits that give the same loads as full averaging. It applies even if the user supports differ.
+
+\section{The result}
+
+Fix $K\ge1$ users, $N\ge1$ parallel links and total demand $T\gt0$. Each link $j$ has its own strictly increasing convex $C^1$ latency $f_j$ on $[0,\infty)$, with a right derivative at zero. Include all link coefficients in the latencies. A profile $X$ has nonnegative flows $X_{uj}$, demands $d_u=\sum_j X_{uj}$ and loads $x_j=\sum_u X_{uj}$. Each user may reallocate its own demand among all links to minimize $\sum_j X_{uj}f_j(x_j)$. A Nash equilibrium permits no strictly improving unilateral reallocation. Social cost is the sum of user costs,
+
+\[
+C(x)=\sum_j x_j f_j(x_j).
+\]
+
+\begin{theorem}
+Among all Nash equilibria of total demand $T$, the greatest social cost is attained with equal demands $T/K$. Every equal-demand equilibrium attains it. The maximizing aggregate load vector is unique.
+
+\end{theorem}
+
+The criterion for all maximizing demands is proved in the final part of the argument.
+
+\section{Individual incentives}
+
+Write $p_j=f_j(x_j)$, $g_j=f'_j(x_j)$ and $m_{uj}=p_j+X_{uj}g_j$. The slopes are nonnegative by monotonicity and nondecreasing as functions of load by convexity. At a positive load the slope is strictly positive by comparison with the secant from zero.
+
+The equilibrium condition is equivalent to
+
+\[
+X_{ui}\gt0\quad\Longrightarrow\quad m_{ui}\le m_{uj}\quad\text{for every }j.
+\tag{1}
+\]
+
+Necessity follows by transferring an infinitesimal positive amount from $i$ to $j$ and taking the right derivative. For sufficiency let $z_j$ be a feasible new amount on link $j$ and $h=z_j-X_{uj}$. By the supporting line of $f_j$,
+
+\[
+z_j f_j(x_j+h)-X_{uj}p_j\ge m_{uj}h+g_j h^2.
+\]
+
+Summing gives a nonnegative change since the original row is supported on links of minimum marginal cost.
+
+At identical row sums, any two equilibria have identical loads. Otherwise, after exchanging their roles if necessary, let $S$ be the nonempty set of links carrying more total flow at $X$ than at another equilibrium $Z$. Some user sends more in total to $S$ at $X$. This user sends more to some $i$ in $S$ and less to some $j$ outside $S$. Its marginal on $i$ strictly increases from $Z$ to $X$, whereas its marginal on $j$ weakly decreases. This contradicts (1) at $X$ on $i$ and at $Z$ on $j$.
+
+\section{Balancing the loads}
+
+Define the average individual marginal and the social marginal on a link at load $s$ by
+
+\[
+A_j(s)=f_j(s)+(s/K)f'_j(s),\qquad
+B_j(s)=f_j(s)+s f'_j(s).
+\]
+
+Each $A_j$ is continuous and strictly increasing. Choose nonnegative $y_j$ summing to $T$ and a level $a$ such that
+
+\[
+A_i(y_i)=a\quad (y_i\gt0),\qquad A_j(0)\ge a\quad(y_j=0).
+\tag{2}
+\]
+
+Indeed, clip the level to $[A_j(0),A_j(T)]$ before applying the inverse of each $A_j$ on $[0,T]$. As the level runs from $\min_j A_j(0)$ to $\min_j A_j(T)$, the continuous sum runs from zero to at least $T$. At a level giving total $T$, no upper clipping is needed. Giving every user $y_j/K$ on link $j$ satisfies (1). This proves existence for the symmetric split and fixes its aggregate loads by uniqueness.
+
+\section{The price comparison}
+
+Consider any equilibrium $X$ of total demand $T$. If $p_i\le p_j$, then $m_{ui}\le m_{uj}$ for every user. This follows from (1) if the user sends flow to $i$, and from $p_i\le p_j$ otherwise. Taking averages,
+
+\[
+p_i\le p_j\quad\Longrightarrow\quad A_i(x_i)\le A_j(x_j).
+\tag{3}
+\]
+
+There is a reverse inequality for the social marginals when $x_j\gt0$. Take a user sending positive flow to $j$. By (1) this user's marginal on $j$ is at most its marginal on $i$. For every other user $v$, we have $X_{vj}g_j\le X_{vi}g_i$, trivially if $X_{vj}=0$, and otherwise by (1) and $p_i\le p_j$. Adding gives
+
+\[
+p_i\le p_j,\quad x_j\gt0
+\quad\Longrightarrow\quad B_j(x_j)\le B_i(x_i).
+\tag{4}
+\]
+
+Suppose $x\ne y$. There must be both gains and losses in going from $x$ to $y$. For any $i$ gaining flow and $j$ losing flow, (2) gives
+
+\[
+A_i(x_i)\lt A_i(y_i)\le A_j(y_j)\lt A_j(x_j).
+\]
+
+Thus $p_i\lt p_j$ by (3), and $B_j(x_j)\le B_i(x_i)$ by (4). Subtracting the largest social marginal among losing links from every marginal preserves the sum below by conservation and makes every summand nonnegative. Therefore
+
+\[
+\sum_j B_j(x_j)(y_j-x_j)\ge0.
+\]
+
+For $s,t\ge0$ the excess of $t f_j(t)$ over its tangent at $s$ is
+
+\[
+s[f_j(t)-f_j(s)-f'_j(s)(t-s)]+(t-s)[f_j(t)-f_j(s)].
+\]
+
+This is nonnegative and is strictly positive for $t\ne s$. Summing at $s=x_j,t=y_j$ proves $C(y)\gt C(x)$ whenever the loads differ. This proves the theorem. \hfill$\square$
+
+\section{All maximizing demand vectors}
+
+Let $S=\{j:y_j\gt0\}$ and define
+
+\[
+b_j=\begin{cases}
+1/f'_j(y_j)&j\in S,\\
+0&j\notin S,
+\end{cases}
+\qquad H=\sum_j b_j,\qquad r(d)=\frac{d-T/K}{H}.
+\]
+
+Here $H\gt0$. A vector of nonnegative demands summing to $T$ attains the maximum at equilibrium \emph{if and only if} every one of its demands $d$ satisfies
+
+\[
+y_j/K+r(d)b_j\ge0\quad(j\in S),\qquad
+a+r(d)\le f_j(0)\quad(j\notin S).
+\tag{5}
+\]
+
+These are linear inequalities in a single demand. Equivalently every user must lie in the same closed interval, intersected with the feasible demand range. Its endpoints before intersection are
+
+\[
+T/K+H\left(\max_{j\in S}f_j(y_j)-a\right),\qquad
+T/K+H\left(\min_{j\notin S} f_j(0)-a\right).
+\]
+
+Omit the upper bound if all links are active.
+
+For necessity the maximizing loads must be $y$. Every two links have their individual marginal costs ordered in the same direction for all users, by the argument for (3). Thus when their averages agree they agree user by user. Even a weak order between the averages holds user by user, since the reverse order with one strict comparison would reverse the averages strictly. On active links each user's marginal is therefore a common value $a+r_u$, no greater than any inactive entry price. Subtracting (2) gives $X_{uj}=y_j/K+r_u b_j$ on active links, and both sides vanish on inactive links. The row sum forces $r_u=r(d_u)$. This proves (5), including for users with zero demand.
+
+Conversely define $X_{uj}=y_j/K+r(d_u)b_j$. The first condition in (5) gives nonnegativity. The row sums are $d_u$, and the column sums are $y_j$ since the shifts sum to zero. Each user's marginal on active links is $a+r(d_u)$, which by the second condition is at most every inactive entry price. Hence (1) holds. The construction attains the maximum, and uniqueness of the loads at fixed demands gives the same cost at any equilibrium for those demands. \hfill$\square$
+
+\section{An endpoint example}
+Take three users and total demand six. Let $f_1(t)=1+t$, $f_2(t)=2+t^2/5$ and $f_3(t)=6+t$. The loads $(3,3,0)$ give average marginals $(5,5,6)$. Thus $a=5$, $H=11/6$, and the worst equilibrium cost is $117/5$. Equation~(5) gives the demand interval $[1/6,23/6]$. For example, the rows
+\[
+(0,1/6,0),\qquad (1,1,0),\qquad (2,11/6,0)
+\]
+give a maximizing equilibrium. The smallest user omits the first link and is indifferent at its entry price. The largest user is indifferent at the third link's entry price. The maximum therefore includes both boundary cases.
+
+\paragraph{Scope and verification.}
+For the positive latencies of~\cite{BD}, the minimum coordinated cost depends only on the total, so the same splits maximize the equilibrium-to-optimum ratio at that total. The result does not optimize over totals. The Lean declarations \texttt{Mixed.resolution} and \texttt{Mixed.classification} prove the fixed-total cost comparison and criterion~(5) starting from unilateral deviations. The \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/heterogeneous-routing}{repository} contains the independent specification, the proof, agent-assisted reviews and kernel replay instructions.
+
+\begin{thebibliography}{9}
+\bibitem{BFH}
+U. Bhaskar, L. Fleischer and C.-C. Huang, \emph{The price of collusion in series-parallel networks}, IPCO 2010.
+\href{https://doi.org/10.1007/978-3-642-13036-6_24}{doi:10.1007/978-3-642-13036-6\_24}. \href{https://www.di.ens.fr/~cchuang/work/sepa_poc.pdf}{Author version}.
+\bibitem{BL}
+U. Bhaskar and P. R. Lolakapuri, \emph{Equilibrium computation in atomic splittable routing games}, ESA 2018, LIPIcs \textbf{112}, Article 58.
+\href{https://doi.org/10.4230/LIPIcs.ESA.2018.58}{doi:10.4230/LIPIcs.ESA.2018.58}.
+\bibitem{BD}
+O. Brun and J. Doncel, \emph{On the inefficiency of atomic splittable routing games over parallel links}, Ann. Oper. Res. \textbf{356} (2026), 203--226.
+\href{https://doi.org/10.1007/s10479-025-06648-y}{doi:10.1007/s10479-025-06648-y}. See also \href{https://laas.hal.science/hal-03863930v2}{HAL 03863930v2} (2023).
+\bibitem{BP}
+O. Brun and B. J. Prabhu, \emph{Worst-case analysis of non-cooperative load balancing}, Ann. Oper. Res. \textbf{239} (2016), 471--495.
+\href{https://doi.org/10.1007/s10479-014-1747-7}{doi:10.1007/s10479-014-1747-7}.
+\bibitem{Edge}
+EDGE Public, \emph{Sharp finite-size inefficiency on common-slope exponential parallel links}, \href{https://github.com/LUOLINGc325/EDGE-Public/blob/c5ff843e2bada8e2fb495157d7e08e58a0304734/papers/log-convex-routing-efficiency/paper.md}{manuscript 393}, 26 November 2026. Section on the equal-demand reduction.
+\bibitem{H}
+C.-C. Huang, \emph{Collusion in atomic splittable routing games}, Theory Comput. Syst. (2013).
+\href{https://doi.org/10.1007/s00224-012-9421-4}{doi:10.1007/s00224-012-9421-4}. \href{https://www.di.ens.fr/~cchuang/work/collusion_good_and_bad.pdf}{Author version}.
+\bibitem{MP}
+F. Meunier and T. Pradeau, \emph{Sensitivity of equilibrium in atomic congestion games with player-specific cost functions}, \href{https://hal.science/hal-01154909v1}{HAL 01154909v1} (2015).
+\bibitem{P}
+T. Pradeau, \emph{Congestion games with player-specific cost functions}, PhD thesis, Universit\'e Paris-Est (2014), pp.~98 and 116--117.
+\href{https://pastel.hal.science/tel-01130025v1}{HAL tel-01130025v1}.
+\end{thebibliography}
+\end{document}

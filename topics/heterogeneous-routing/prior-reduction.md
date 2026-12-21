@@ -1,0 +1,23 @@
+# Priority check for the two-type maximum in #586
+
+Independent agent-assisted mathematical review, 21 December 2026.
+
+**Verdict.** The fixed-total question in [Brun and Doncel, §6.3, p. 223](https://link.springer.com/content/pdf/10.1007/s10479-025-06648-y.pdf#page=21) has an affirmative answer as a consequence of [Frédéric Meunier and Thomas Pradeau, HAL v1, 25 May 2015, Theorem 3, pp. 3–4](https://hal.science/hal-01154909v1/document#page=4). They explicitly deduce the equal-demand maximum on p. 4. Applying it to repeated links takes a reduction and, for weak convexity, a limit. Credit the earlier theorem for this case.
+
+## Models and reduction
+
+[Brun and Doncel, §§2.1–2.3, pp. 207–211](https://doi.org/10.1007/s10479-025-06648-y) consider two types with $n_i\ge 1$ copies each. Section 6.3 allows distinct shapes $\ell_i=c_i\phi_i$ and gives no separate list of regularity assumptions. Take Assumption 1 for each shape, with positive multipliers. Section 2.1 uses positive demands and (2) permits zero entries. Zero-demand users have only the zero strategy and can be deleted for the uniqueness check. Meunier and Pradeau allow nonnegative demands and require increasing differentiable strictly convex nonnegative latencies common to users on each arc. The two arcs can have different functions. Their twice continuously differentiable condition concerns the separate two-player alternative.
+
+At equilibrium every user splits its flow of type $i$ $s_{ui}$ equally across the copies by permutation symmetry and uniqueness. Put $z_i=\sum_u s_{ui}$ and replace the copies by one arc with $C_i(z)=\ell_i(z/n_i)$. User $u$ pays $s_{ui} C_i(z_i)$ on this type. Its marginal on any copy equals $C_i(z_i)+s_{ui} C_i'(z_i)$, including when $s_{ui}=0$. Thus the equilibrium conditions in Proposition 2 agree both ways, with weak inequalities off support. Equivalently, against equally split opponents Jensen's inequality makes the equal split optimal for each fixed type total. Social cost is exactly $\sum_i z_i C_i(z_i)$.
+
+For strictly increasing convex $C_i$ that need not be strictly convex, apply the theorem to $C_i(z)+\varepsilon z^2$ for $\varepsilon\gt0$. At each fixed demand vector, payoffs converge uniformly on the compact feasible set as $\varepsilon\downarrow0$. Every limit point satisfies all unilateral Nash inequalities. Uniqueness in the original game, via the equal-split lift, identifies the limit, so social costs converge too. This works separately for the proposed split and the equal split. For $K=1$ the split is forced. For $K\ge2$ one can reach any target from equal demands by transferring from users destined below the mean to users destined above it, always from a weakly smaller current demand to a weakly larger one. The planner's denominator depends only on the fixed positive total.
+
+## Check of the two-arc argument
+
+I checked §§4–5, pp. 6–11. Lemma 2 uses strict positivity of the derivative only at positive load. Proposition 4 and Corollary 1 then make the donor's support shrink and the recipient's grow, allowing only finitely many changes. On each interval of constant supports, Lemma 3 orders them by inclusion.
+
+- With equal supports, Lemma 4 redistributes the transfer in proportion to reciprocal derivatives on the common support, preserving aggregate flows. Read the marginal as $C_a+x_{ua} C_a'$ as in Proposition 2. Define the adjustment as zero off support to avoid division by a possible zero derivative at zero. Omit the outside minimum when every arc is used. Otherwise Corollary 2's recipient assertion gives the required strict slack while support stays fixed.
+- With different supports the donor uses only $a$ and the recipient uses both arcs. By Lemma 5 the load on $b$ cannot decrease. Lemma 6 sums the marginal inequalities of the users of $b$, with a strict contribution from the donor's omitted positive flow on $a$. Hence social cost decreases as that load increases. Weak monotonicity suffices.
+- Continuity of the equilibrium flows (Proposition 3) fills in the finitely many endpoints, including a donor reaching zero. The finite partition matters here. A derivative sign almost everywhere alone would be insufficient.
+
+**Scope.** Theorem 3 supplies no comparison for three or more distinct arc types with three or more users. Their §6.2 example from Huang concerns a transfer between asymmetric vectors and does not refute an equal-demand maximum. Lemma 4 gives local constancy, without a full characterization of all maximizing demand vectors. The arbitrary-link comparison and complete equality criterion in #586 require separate priority assessment. The worst total traffic level remains a separate question.
