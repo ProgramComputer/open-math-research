@@ -57,3 +57,57 @@ cmp topics/heterogeneous-routing/statement-linux.txt /tmp/mixed-check/statement.
 ~~~
 
 For a source archive use the exact verified commit for the shared configuration and verification driver. Extract the eleven `Mixed*.lean` files into `topics/heterogeneous-routing/lean/` and run the same build in a fresh destination.
+
+## Independent builds
+
+The Linux jobs for [research PR #587](https://github.com/ProgramComputer/open-math-research/actions/runs/50804326189) and [publication PR #588](https://github.com/ProgramComputer/open-math-research/actions/runs/50804436163) rebuilt the proof and ran all three checkers. Both full proof exports matched the macOS export byte for byte. The standalone statement digest and byte count, axiom reports, export audits and all three kernel logs agreed. The runs used the same pinned versions and the Linux workflow's mathlib cache option. The following command retrieves one run while GitHub retains its artifacts.
+
+~~~sh
+gh run download 50804436163 --repo ProgramComputer/open-math-research -n heterogeneous-routing-audit -D /tmp/mixed-linux
+cmp /tmp/mixed-check/solution.ndjson /tmp/mixed-linux/solution.ndjson
+~~~
+
+The replayed dependency graph includes `Mixed.classification`, the theorem for all ties. Of the 19,220 reachable declarations, 19,139 are reachable from this theorem itself, including `Mixed.Nash`, `Mixed.deviation` and `Mixed.Band`. Its axiom set agrees with the full export. To check this from the repository root after the build, run
+
+~~~sh
+python3 -I -B - <<'PY'
+import json, sys
+sys.path.insert(0, "shared/lean/publication")
+from audit_export import Export, ALLOWED_AXIOMS, unique_object
+graph = Export()
+with open("/tmp/mixed-check/solution.ndjson", "rb") as rows:
+    next(rows)
+    for line in rows:
+        graph.read(json.loads(line, object_pairs_hook=unique_object))
+graph.finish()
+def names(t):
+    return {n for g in graph.closure(("Mixed", t)) for n in graph.groups[g][0]}
+main, ties = names("resolution"), names("classification")
+assert ("Mixed", "classification") in main and ties <= main
+assert all(("Mixed", n) in ties for n in ["Nash", "deviation", "Band"])
+assert ties & graph.axioms == main & graph.axioms == ALLOWED_AXIOMS
+print(len(main), len(ties))
+PY
+~~~
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25489505](https://doi.org/10.5281/zenodo.25489505) archives the eleven Lean proof files from [verified commit cfbbea5](https://github.com/ProgramComputer/open-math-research/commit/cfbbea5655c1c82f0f6a45357dd073452362a369). The downloaded ZIP matched the checked archive byte for byte, with SHA-256 `36f9d367be817ce030909bba78e0d23c2d82d3c47da2a970b6f06fe3bbd13368`. The extracted sources passed a fresh build and replay. An independent agent compared the public files with the import closure and repository sources at that commit.
+
+To reproduce the download and build without overwriting a checkout, start in the repository root. This uses Git only for the pinned drivers and expected hashes. Every topic module comes from the public archive.
+
+~~~sh
+set -eo pipefail
+stage=$(mktemp -d)
+rev=cfbbea5655c1c82f0f6a45357dd073452362a369
+src=topics/heterogeneous-routing
+git archive "$rev" shared/lean/release-4.37.1 shared/lean/publication/audit_export.py \
+    "$src/lean/verify.sh" "$src/audit-linux.json" "$src/statement-linux.txt" | tar -x -C "$stage"
+cd "$stage"
+curl -fsSL https://zenodo.org/api/records/25489505/files/heterogeneous-routing-Lean.zip/content -o proof.zip
+echo '36f9d367be817ce030909bba78e0d23c2d82d3c47da2a970b6f06fe3bbd13368  proof.zip' | sha256sum -c -
+unzip -q proof.zip -d "$src/lean"
+bash "$src/lean/verify.sh" "$stage/out"
+cmp "$src/audit-linux.json" out/summary.json
+cmp "$src/statement-linux.txt" out/statement.log
+~~~

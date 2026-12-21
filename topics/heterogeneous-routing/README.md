@@ -8,6 +8,8 @@ The [two-type case](prior-reduction.md) already follows from Pradeau and Meunier
 
 **Formal verification** · 🟩 Full · Lean 4.37.1. [Independent specification](lean/MixedQuestion.lean) · [Theorem and equality criterion](lean/MixedResolution.lean) · [Build and verification record](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25489505.svg)](https://doi.org/10.5281/zenodo.25489505)
+
 ## Which splits tie?
 
 Compute the loads $y_j$ at equal demands. The average marginal cost on every used link takes a common value $a$,
