@@ -28,7 +28,7 @@
 \medskip
 {\large ProgramComputer}\par
 {\small With assistance from OpenAI Codex \quad $\cdot$ \quad
-  Research preprint \quad $\cdot$ \quad 14 December 2026}
+  Research preprint \quad $\cdot$ \quad 14 December 2026, revised 22 December 2026}
 \end{center}
 
 \begin{abstract}
@@ -272,8 +272,11 @@ On this matrix the revised KT upper bound in \cite[lines 802--816]{revision}
 uses $q(t)=4t$. Thus the necessary and sufficient orders of total
 communication agree for prescribed schedules. The optimal coefficient
 remains undetermined. The lower bound concerns a fixed mixing rule,
-the radial KT predictor and network regret. It leaves open the scalar
-case with a matrix fixed first. It imposes no bound on other algorithms,
+the radial KT predictor and network regret. For scalar predictions with the network fixed first, a
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/fixed-network-kt/paper.tex}{subsequent theorem} gives a
+constant communication budget depending on that matrix. The
+quantifier on the network and the dimension of the predictions both
+matter for the comparison. It imposes no bound on other algorithms,
 including the modified feedback protocol of \cite{blackbox}.
 
 Theorem~\ref{thm:main} applies to every realization of an adaptive

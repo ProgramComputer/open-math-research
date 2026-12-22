@@ -17,3 +17,15 @@ Assigning different blocks of binary slope digits to short windows makes the cos
 - [Proof](proof.md), [manuscript](paper.tex) and [sources and scope](literature.md)
 - [Independent reconstruction](independent.md) and [fresh blind review](blind.md)
 - [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/570)
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/kakeya-gauge/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

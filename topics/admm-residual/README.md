@@ -21,3 +21,15 @@ Theorem 4 in the paper gives denominator $Nt$. We keep a weighted sum of changes
 For a known upper bound of one on the numerator, $t=1$ and $c_1=c_2=8$, the new estimate guarantees constraint violation at most $0.1$ after six iterations. The earlier estimate requires ten to certify the same tolerance. Both estimates are worst-case guarantees. Run time, the cost of the two solves and observed performance on applications have not been measured.
 
 ProgramComputer developed this proof with OpenAI Codex assistance. Both mathematical reviews were agent-assisted.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/admm-residual/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

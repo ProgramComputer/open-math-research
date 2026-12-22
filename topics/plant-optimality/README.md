@@ -23,3 +23,15 @@ The second alternative and the nominal plant also match in curvature at both sam
 [Proof](proof.md) · [Manuscript source](paper.tex) · [Source and prior work](literature.md) · [Independent reconstruction](independent.md) · [Blind review](blind.md) · [Tracking issue #563](https://github.com/ProgramComputer/open-math-research/issues/563)
 
 ProgramComputer with assistance from OpenAI Codex. Both reviews were agent-assisted.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/plant-optimality/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

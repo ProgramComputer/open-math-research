@@ -1,0 +1,21 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "73046ef4680f4635f5bd906e670b612992568dd458cb15e2bc8aac1050f68dbd",
+    "manuscript-review.md": "133842d7c733c3157ccf799b656cf7cd8d16bb9f49aba6cc8cfd0002d31bc464"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "fixed-network-kt"
+  ],
+  "excluded": [
+    "It leaves open the scalar"
+  ],
+  "files": {
+    "paper.tex": "b925cc3ae679e17e9e3cc83663368b608024bcd64bff0f843f85268e02be39f8",
+    "paper.pdf": "1404e790e9ac62e3f8db5a657d87faf26ac86e3dc523bb99d43d2b19432a9b2f"
+  }
+}

@@ -35,3 +35,15 @@ An analyst can therefore compute one symmetric equilibrium and test candidate de
 - [Independent reconstruction](independent.md) and [blind review](blind.md), both agent-assisted
 
 ProgramComputer with OpenAI Codex assistance. The proof extends the price comparison in [EDGE Public manuscript 393](https://github.com/LUOLINGc325/EDGE-Public/blob/c5ff843e2bada8e2fb495157d7e08e58a0304734/papers/log-convex-routing-efficiency/paper.md) and gives an exact test for all ties.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/heterogeneous-routing/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

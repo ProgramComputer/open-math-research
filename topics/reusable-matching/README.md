@@ -33,3 +33,15 @@ Here $\mathrm{OPT}$ knows all requests and laws in advance but cannot inspect fu
 The formal model assigns a fresh duration cell to each resource and time. Only chosen cells are revealed. The [independent review](independent.md) explains the equivalence with numbering draws by use. The mathematical guarantee concerns ideal randomness and exact comparisons. The Python example is separate from the formal proof.
 
 ProgramComputer with OpenAI Codex assistance. Mathematical reconstruction and blind review were agent-assisted.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/reusable-matching/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

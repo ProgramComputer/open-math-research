@@ -37,6 +37,18 @@ The proof uses the actual Gamma-function potential and every ordered pair of nod
 
 ## Scope
 
-A designer with a fixed communication budget cannot rely on the worst-case KT guarantee simply by tuning the number of exchanges to this network. The result concerns the unchanged radial predictor with adversarial convex losses. It gives no universal communication limit on decentralized learning, no claim about the scalar specialization [#542](https://github.com/ProgramComputer/open-math-research/issues/542), and no estimate of performance on deployed systems.
+A designer with a fixed communication budget cannot rely on the worst-case KT guarantee simply by tuning the number of exchanges to this network. The result concerns the unchanged radial predictor with adversarial convex losses. It gives no universal communication limit on decentralized learning, no obstruction to the [scalar fixed-network guarantee](../fixed-network-kt/README.md), and no estimate of performance on deployed systems.
 
 ProgramComputer with OpenAI Codex assistance. Independent checks and blind review were agent-assisted.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/kt-communication/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

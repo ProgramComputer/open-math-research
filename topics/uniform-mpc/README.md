@@ -32,3 +32,15 @@ The positive theorem uses distances for the input and output weights and quantif
 A designer comparing long prediction horizons can check domain coverage and use one error bound across the admissible choices. The result also identifies a failure mode that a bound for each fixed horizon can miss. The assumptions allow input constraints and exclude plant state constraints. The bound can be conservative. There is no claim of measured energy savings, improved flight performance or a safety certificate for a physical system.
 
 ProgramComputer developed this work with OpenAI Codex assistance. The independent reviews were agent-assisted. [Tracking issue #540](https://github.com/ProgramComputer/open-math-research/issues/540)
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/uniform-mpc/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
