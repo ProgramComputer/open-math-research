@@ -2,18 +2,52 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,mathtools}
 \usepackage[unicode,colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
-\usepackage{microtype}
+\usepackage{microtype,booktabs,longtable,array,calc,fvextra}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\providecommand{\pandocbounded}[1]{#1}
+\providecommand{\passthrough}[1]{#1}
+\hypersetup{pdftitle={Consecutive excedance zeros of permutations with a minimum cycle length},pdfauthor={ProgramComputer}}
+\allowdisplaybreaks[2]
+\raggedbottom
 \providecommand{\tightlist}{}
 \setlength{\emergencystretch}{2em}
 \title{Consecutive excedance zeros of permutations with a minimum cycle length}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026. Revised December 22, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $E_{n,k}(t)$ count permutations of $n$ letters by excedances subject to a minimum cycle length $k$. We prove that, for every $n\ge k\ge7$, the polynomials $E_{n,k}/t$ and $E_{n+1,k}/t$ have strictly interlacing simple negative zeros. For large sizes the proof uses estimates of principal poles and a common Fourier contour. A decreasing-run model controls the exterior roots. Grouped pole estimates and two finite sign verifiers join the exterior to the middle in the remaining parameter range. The finite join comprises 541,199 intervening gaps. We also prove the all-length statement for $k=3$. Bowen Zuo proves the three intervening cutoffs $k=4,5,6$. Together the results establish the conjecture for every cutoff and every admissible pair of sizes.
 \end{abstract}
-\textbf{Theorem 1.} Let $E_{n,k}(t)$ count permutations of $[n]$ with all cycles of length at least $k$, by their number of excedances. For $k=3$ and every $n\ge3$, the $n-2$ nonzero zeros of $E_{n,3}$ are simple and negative. They strictly interlace the nonzero zeros of $E_{n+1,3}$, with the next row supplying both outer roots. More generally, for every fixed $k\ge3$ the same assertions hold for all sufficiently large $n$. Theorem 2 gives these conclusions for all $n\ge Bk^2$ with one absolute constant $B$. In all these rows zero itself is simple. This treats the first conjectured threshold in Alexandersson’s statement and reduces every other fixed threshold to finitely many rows. The proof gives an explicit analytic cutoff of 400 at $k=3$. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjLongCycleExcedances}{Original conjecture} · \href{https://github.com/PerAlexandersson/RealRooted/issues/2590\#issuecomment-7059794955}{Author’s derivation and computations}
+
+\section*{Question and proof outline}
+For a permutation $\pi$ of $[n]=\{1,\ldots,n\}$, an excedance is an
+index $i$ with $\pi(i)>i$. Restricting cycle lengths preserves inversion
+symmetry but makes the usual insertion of one new label incomplete.
+A new minimum-length cycle can also appear. The question of
+Alexandersson~\cite{alex} is whether the resulting polynomials have
+only real roots and interlace consecutively for each $k\ge3$, starting
+at $n=k$. The enumerators also occur in the work of Rakotoson and
+Rakotondrajao~\cite{assoc}.
+
+We prove a strict version after dividing out $t$. The key comparison
+is the sign of the \emph{actual next row} at each old zero.
+The proof separates the roots close to zero from the middle roots,
+where one contour controls two consecutive coefficients. Reciprocity
+supplies the other end. For small aspect $n/k$, insertion gives a
+different comparison. Section~\ref{sec:all-cutoffs} joins these arguments
+for $k\ge7$, including the finite gaps. Section~\ref{sec:conclusion}
+assembles all cutoffs. The appendices contain the estimates and
+certificate reductions used at the joins. Their variables are local to
+each calculation. A lower size $n$ always refers to the pair $n,n+1$.
+
+The paper proof and the formal proof use different inputs for two
+overlapping cases. The written argument below supplies $k=3$ and
+$k\ge7$ and invokes Bowen Zuo for $4,5,6$. The formal assembly uses
+Zuo's proofs for $3$ through $7$ and our proof from $8$ on.
+
+\textbf{Theorem 1.} Let $E_{n,k}(t)$ count permutations of $[n]$ with all cycles of length at least $k$, by their number of excedances. For $k=3$ and every $n\ge3$, the $n-2$ nonzero zeros of $E_{n,3}$ are simple and negative. They strictly interlace the nonzero zeros of $E_{n+1,3}$, with the next row supplying both outer roots. More generally, for every fixed $k\ge3$ the same assertions hold for all sufficiently large $n$. Theorem 2 gives these conclusions for all $n\ge Bk^2$ with one absolute constant $B$. In all these rows zero itself is simple. This treats the first conjectured threshold in Alexandersson’s statement and reduces every other fixed threshold to finitely many rows. The proof gives an explicit analytic cutoff of 400 at $k=3$. \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/0561796d967ec01ab739a53449a759a18103a3f9/tex-source/realRootedOpenProblems.tex\#L37-L51}{Original conjecture} · \href{https://github.com/PerAlexandersson/RealRooted/issues/2590\#issuecomment-7059794955}{Author’s derivation and computations}
 
 \section{Poles and the two adjacent coefficients}
 
@@ -214,9 +248,9 @@ For $0\le s\le10k$ choose a radius $R$ in $[r(1+1/k),r(1+2/k)]$ at radial distan
 By the phase derivative bound $\Psi_n$ increases for $n\ge Bk^2$ with the same endpoints. At $s=10k$ its phase is at least $(n+1)\arctan(\pi/(10k))-O(1)$, greater than $(H+1)\pi$ for $H=\lfloor3\sqrt n/8\rfloor$ by choosing $B$ large. Thus the first checkpoint occurs where $s>10k$. At that checkpoint $\theta=\Theta(n^{-1/2})$ because $\gamma$ is bounded there, and consequently $s=\Theta(\sqrt n)$. Its phase correction is then $O(e^{-c\sqrt n})$ uniformly. The lower sine bound, the overlap with the $H$ innermost roots, the exact rank count and the consecutive sign comparison follow from the fixed-threshold proof, with the constant gap between $3\pi/8$ and one. The extreme-rank lemma already holds for every $n\ge\max(400,25k^2)$. This proves uniformity in $k$. The proof establishes existence of $B$; the explicit cutoff 400 at $k=3$ is obtained separately.
 \section{Uniformity over all minimum cycle lengths}
 
-\textbf{Theorem.} There is an absolute $N$ such that whenever $n\ge N$ and $3\le k\le n$, the $n-2$ nonzero roots of $E_{n,k}$ are simple and negative and they strictly interlace the nonzero roots of $E_{n+1,k}$. Zero is simple. The same $N$ applies to all thresholds. The proof leaves the finite set of smaller row sizes unresolved; it gives no numerical upper bound suitable for enumerating that set.
+\textbf{Theorem.} There is an absolute $N$ such that whenever $n\ge N$ and $3\le k\le n$, the $n-2$ nonzero roots of $E_{n,k}$ are simple and negative and they strictly interlace the nonzero roots of $E_{n+1,k}$. Zero is simple. The same $N$ applies to all thresholds. This first argument is qualitative. The later sections make the bound effective and complete the smaller sizes.
 
-Use $a_{n,p}=[t^p]E_{n,k}(t)$, $\alpha_{n,p}=a_{n,p}/p^n$, and $P_n(t)=E_{n,k}(t)/t$. The consecutive comparison always holds $k$ fixed across the two sizes. The uniformity assertions allow $k$ to vary with the old size. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjLongCycleExcedances}{Original conjecture} · \href{https://github.com/ProgramComputer/open-math-research/pull/7}{Reviewed extreme-rank argument} · \href{https://github.com/ProgramComputer/open-math-research/issues/4}{Project issue}
+Use $a_{n,p}=[t^p]E_{n,k}(t)$, $\alpha_{n,p}=a_{n,p}/p^n$, and $P_n(t)=E_{n,k}(t)/t$. The consecutive comparison always holds $k$ fixed across the two sizes. The uniformity assertions allow $k$ to vary with the old size. \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/0561796d967ec01ab739a53449a759a18103a3f9/tex-source/realRootedOpenProblems.tex\#L37-L51}{Original conjecture} · \href{https://github.com/ProgramComputer/open-math-research/pull/7}{Reviewed extreme-rank argument} · \href{https://github.com/ProgramComputer/open-math-research/issues/4}{Project issue}
 
 \subsection{Cycle-size acceptance in the run encoding}
 
@@ -420,7 +454,7 @@ For the exact coefficient comparison, normalize the row by the positive principa
 \sum_{p=3,5,\ldots}p\,|r/w_p|^{n+1}<1/10
 \]
 
-for $n\ge100$, since $nS^2\ge1$ for $n\ge100$ in this range, by the rational estimate in the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/fixed-threshold.md}{fixed-threshold comparison}. The envelope is dominated by a summable sequence independent of $n$. In the low-$s$ regime the chosen circle encloses no distant pole, and for $s\ge10k$ the short-cycle factors are uniformly $1+o(1)$. In the remaining regime the amplitude ratios are uniformly bounded and converge to one at each fixed included pole by (U.14). Split the weighted sum at a sufficiently large fixed pole index to conclude that its version including the amplitude ratios is below $11/100$ uniformly for all sufficiently large $n$.
+for $n\ge100$, since $nS^2\ge1$ for $n\ge100$ in this range, by the rational estimate in the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/fixed-threshold.md}{fixed-threshold comparison}. The envelope is dominated by a summable sequence independent of $n$. In the low-$s$ regime the chosen circle encloses no distant pole, and for $s\ge10k$ the short-cycle factors are uniformly $1+o(1)$. In the remaining regime the amplitude ratios are uniformly bounded and converge to one at each fixed included pole by (U.14). Split the weighted sum at a sufficiently large fixed pole index to conclude that its version including the amplitude ratios is below $11/100$ uniformly for all sufficiently large $n$.
 
 The exact next-row subtraction has leading part $-S\sin\Psi_n$ and a distant pole multiplier satisfying
 
@@ -466,7 +500,7 @@ Let $F_{n,k}(\theta)=r^n E_{n,k}(t)/(n!(1-t)^n)$, $t=-e^{-s}$, $r=(s^2+\pi^2)^{1
 
 Throughout $0<\theta\le\pi/2$. The derivative is in $\theta$. Moreover, at each zero of $F_{n,k}$ in this range the new row has the sign of $-\sin(n\theta)$.
 
-The cycle expansion in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/linear-cutoffs.md}{the cycle expansion} splits $F_{n,k}=d_n\sum_p z_p^n+M$, where $M$ sums all assignments with at least two different pole indices. Put $P=\sum_p|z_p|^{k-1}$ and $P_1=\sum_p(1+|p|)|z_p|^{k-1}$. For $k\ge12$, Bernoulli's inequality with a fourth-power tail gives $P=O(1+1/(S\sqrt k))$ and $P_1=O(1+1/(k S^2))$ whenever $nS^2\ge1$. Indeed for $p\ge3$ we can use $(1+c k p^2 S^2)^{-2}$ as a majorant and split the sum at $p=1/(S\sqrt k)$, handling the two principal poles separately. Put $D=n/k\le(\log n)/100$. Thus $P=O(1+\sqrt D)$, $P_1=O(1+D)$, and $\exp(2\sqrt{PD})=\exp(O((\log n)^{3/4}))=n^{o(1)}$. The absolute mixed sum bound from \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/linear-cutoffs.md}{the cycle expansion} is $O(P^2\exp(2\sqrt{PD})/(k^2 S))=n^{-3/2+o(1)}=o(d_n)$.
+The cycle expansion in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/linear-cutoffs.md}{the cycle expansion} splits $F_{n,k}=d_n\sum_p z_p^n+M$, where $M$ sums all assignments with at least two different pole indices. Put $P=\sum_p|z_p|^{k-1}$ and $P_1=\sum_p(1+|p|)|z_p|^{k-1}$. For $k\ge12$, Bernoulli's inequality with a fourth-power tail gives $P=O(1+1/(S\sqrt k))$ and $P_1=O(1+1/(k S^2))$ whenever $nS^2\ge1$. Indeed for $p\ge3$ we can use $(1+c k p^2 S^2)^{-2}$ as a majorant and split the sum at $p=1/(S\sqrt k)$, handling the two principal poles separately. Put $D=n/k\le(\log n)/100$. Thus $P=O(1+\sqrt D)$, $P_1=O(1+D)$, and $\exp(2\sqrt{PD})=\exp(O((\log n)^{3/4}))=n^{o(1)}$. The absolute mixed sum bound from \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/linear-cutoffs.md}{the cycle expansion} is $O(P^2\exp(2\sqrt{PD})/(k^2 S))=n^{-3/2+o(1)}=o(d_n)$.
 
 For the differentiated mixed sum we claim $|M'|\le n^{-1/2+o(1)}=o(n d_n)$. Use the same first pair of distinct pole indices $p,r$ and the same summation by parts over their admissible lengths $a,b-a$. If the derivative hits either of the distinguished slots, the factor is $a z'_p/z_p$ or $(b-a)z'_r/z_r$. The resulting weight after stripping off the derivative ratio is $1/(b-a)$ or $1/a$, so its supremum plus total variation is at most $2/k\le2n/k^2$. The derivative ratio costs $|z'_p/z_p|\le(1+|p|)$, since $|\sin\theta-ip\cos\theta|\le1+|p|$ and $|z_p|\le1$. The telescoping denominator and the factors $|z_p z_r|^{k-1}$ are unchanged. A differentiated outside slot of length $c_i$ instead costs at most $c_i(1+|p_i|)\le n(1+|p_i|)$, leaving the original variation estimate on the distinguished pair. There are at most $D$ slots. Summing over poles with one weight $1+|p|$ bounds each term sum by $P_1 P^{\ell-1}$ in place of $P^\ell$. The same length and factorial bounds as in the original argument then give
 
@@ -474,7 +508,7 @@ For the differentiated mixed sum we claim $|M'|\le n^{-1/2+o(1)}=o(n d_n)$. Use 
  |M'|\ll\frac{n D P_1 P}{k^2 S}\exp(2\sqrt{PD})=n^{-1/2+o(1)}.
 \]
 
-Differentiation is justified at each fixed $\theta>0$ by summable majorants of these differentiated pole series (and finitely many cycle types). For the common-pole sum the conjugate pair $\pm1$ gives $2\cos(n\theta)$, with derivative $-2n\sin(n\theta)$. Each remaining positive odd $p$ costs at most $|z_p|^n$ in the half sum, or $p|z_p|^{n+1}$ after differentiation and division by $n$, since $|z'_p|\le p|z_p|^2$. Here $p|z_p|\ge1$ for $p\ge1$, since $|z_p|^{-2}=1+(p^2-1)S^2\le p^2$. Both sums are below $1/10$ by the weighted bound in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/fixed-threshold.md}{the fixed-threshold proof} ($nS^2\ge1$). This proves the two bulk bounds.
+Differentiation is justified at each fixed $\theta>0$ by summable majorants of these differentiated pole series (and finitely many cycle types). For the common-pole sum the conjugate pair $\pm1$ gives $2\cos(n\theta)$, with derivative $-2n\sin(n\theta)$. Each remaining positive odd $p$ costs at most $|z_p|^n$ in the half sum, or $p|z_p|^{n+1}$ after differentiation and division by $n$, since $|z'_p|\le p|z_p|^2$. Here $p|z_p|\ge1$ for $p\ge1$, since $|z_p|^{-2}=1+(p^2-1)S^2\le p^2$. Both sums are below $1/10$ by the weighted bound in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/fixed-threshold.md}{the fixed-threshold proof} ($nS^2\ge1$). This proves the two bulk bounds.
 
 At an old root the maximum-insertion recurrence gives the exact identity
 
@@ -489,13 +523,14 @@ This uses $t\,d\theta/dt=\pi/r^2$; differentiating the normalization produces on
 
 Set $C_0=100$. The intermediate range was proved above. For $100n/\log n\le k\le11n/20$, let $h_*=\lfloor7\sqrt n/20\rfloor$ as in the front proof. In this range the principal phase is $n\theta$. Its difference from $(n+1)\theta$ at the front interface is $O(n^{-1/2})$. Hence the sample $n\theta=(h_*+1)\pi$ separates ranks $h_*$ and $h_*+1$ with their known absolute counts. It satisfies $nS^2\ge1$ since $7\pi/20>1$. Every subsequent lower-half sample does as well. The bulk signs and reciprocity therefore exhaust the degree. At each old bulk root of rank $h$ the old phase is between $h\pi$ and $(h+1)\pi$, including the central root at odd size. The derivative comparison gives sign $(-1)^{h+1}$ for the new row, and the front and reciprocal signs complete the strict consecutive comparison. Finally, when $k>11n/20$ and $n$ is sufficiently large, both $n$ and $n+1$ are less than $2k$. Only single cycles occur, and the nonzero-root polynomials are $A_{n-1}$ and $A_n$. The Eulerian recurrence gives their strict interlacing by the alternating signs of the derivative at the simple negative old roots.
 
-Consequently there is one absolute $N$ such that the assertion holds for all $n\ge N$ and every $3\le k\le n$. This leaves only finitely many pairs in the original two-parameter conjecture. The argument does not identify a numerical $N$ or certify the remaining finite set.
+Consequently there is one absolute $N$ such that the assertion holds for all $n\ge N$ and every $3\le k\le n$. At this stage there are only finitely many pairs in the original two-parameter conjecture. The argument does not identify a numerical $N$ or certify the remaining finite set.
 
 \subsection{Scope and priority}
 
-This argument uses the established exact run encoding, the labelled-cycle Eulerian expansion, and the previously reviewed growing-extreme theorem. Its new uniform steps are the acceptance estimates, the truncated-Poisson representation of pole amplitudes, and their use in the near-pole contour. Literature checks on November 25, 2026 used the original statement and indexed GitHub and X queries by Alexandersson, “excedance polynomials”, “minimum cycle length”, “cycles of length at least”, “no 2-cycles”, “real-rooted” and “interlacing”. The independent public investigation records a lagged recurrence obstruction and finite evidence. No competing uniform eventual theorem was found in the sources checked. Indexed X coverage was limited. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjLongCycleExcedances}{Primary statement} · \href{https://github.com/1337isnot1337/solved-conjectures/issues/81}{Independent public issue} · \href{https://github.com/ProgramComputer/open-math-research/issues/4}{Project issue}
+This argument uses the established exact run encoding, the labelled-cycle Eulerian expansion, and the previously reviewed growing-extreme theorem. Its new uniform steps are the acceptance estimates, the truncated-Poisson representation of pole amplitudes, and their use in the near-pole contour. Literature checks on November 25, 2026 used the original statement and indexed GitHub and X queries by Alexandersson, “excedance polynomials”, “minimum cycle length”, “cycles of length at least”, “no 2-cycles”, “real-rooted” and “interlacing”. The independent public investigation records a lagged recurrence obstruction and finite evidence. No competing uniform eventual theorem was found in the sources checked. Indexed X coverage was limited. \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/0561796d967ec01ab739a53449a759a18103a3f9/tex-source/realRootedOpenProblems.tex\#L37-L51}{Primary statement} · \href{https://github.com/1337isnot1337/solved-conjectures/issues/81}{Independent public issue} · \href{https://github.com/ProgramComputer/open-math-research/issues/4}{Project issue}
 
 
+\setcounter{equation}{4}
 \input{two-cycle-insertion}
 \input{effective-interlacing}
 \input{three-cycle-insertion}
@@ -505,7 +540,7 @@ This argument uses the established exact run encoding, the labelled-cycle Euleri
 \input{paired-fourier-cutoff}
 \input{all-large-cutoffs}
 
-\section{All cutoffs and the original conjecture}
+\section{All cutoffs and the original conjecture}\label{sec:conclusion}
 
 \textbf{Theorem.} Fix integers $n\ge k\ge3$. Both $E_{n,k}/t$ and
 $E_{n+1,k}/t$ have simple negative zeros. The zeros interlace strictly,
@@ -530,14 +565,71 @@ The \href{https://github.com/ProgramComputer/open-math-research/pull/216}{indepe
 compare Zuo's three released theorems with the original permutation
 enumerator, including the first adjacent pair at each cutoff.
 The general proof uses the analytic estimates and finite computations
-above. Its end-to-end formal verification remains open.
+above. This completes the written proof. The formal assembly described
+below proves the same statement independently of this case split.
 
 \section*{Reproducibility and scope}
-The cutoff at size $10{,}000$ uses rational scalar replays and written proofs with independent agent-assisted reviews. \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/long-cycle-excedances/paired-residues}{Paired residues} and \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/long-cycle-excedances/fourier-circle}{Fourier contrast}.
+The cutoff at size $10{,}000$ uses rational scalar replays and written proofs with independent agent-assisted reviews. \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/paired-residues}{Paired residues} and \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/fourier-circle}{Fourier contrast}.
 
 For the fixed-threshold result at $k=3$, the dyadic certificate and three independently usable checkers are in the
-\href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/long-cycle-excedances}{topic archive}.
-A second implementation recovered the coefficients of those $399$ rows by inclusion--exclusion. An independent agent-assisted referee
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances}{topic archive}.
+Run \texttt{python3 -I -B verify\_threshold\_three.py} there. A second implementation recovered the coefficients of those $399$ rows by inclusion--exclusion. An independent agent-assisted referee
 recomputed all 79,600 endpoint signs by clearing denominators and checked the analytic argument.
-The proof presented here is on paper. No end-to-end Lean or Rocq verification is asserted.
+
+\clearpage
+\section*{Formal coverage and credits}
+The full result was subsequently verified in Lean 4.36.0.
+In the archived proof~\cite{archive}, the declaration
+\texttt{RepositoryQuotientAudit.}\newline\texttt{original\_long\_cycle\_excedance\_conjecture}
+starts with sums over actual permutations. Zuo's v1.2.0 supplies
+cutoffs $3$ through $6$ and v1.3.0 supplies $7$~\cite{zuo}.
+ProgramComputer supplied the case $k\ge8$, the common toolchain port
+and the assembly. The
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/lean/publication/verification.md}{verification record}
+describes the separate statement, axiom audit, independent kernel
+replay and its checker modifications. The formal proof covers the
+mathematical conclusion. Its intermediate certificates need not
+coincide with those below. This account supersedes the November
+statement on formal coverage.
+
+The conclusion concerns ordinary unweighted excedances. It asserts
+nothing about additional cycle weights or ordinary descents.
+ProgramComputer prepared the proof and this manuscript with OpenAI
+Codex assistance. Independent mathematical and exposition reviews
+were agent-assisted. We credit Zuo also for independent proofs of
+the overlapping cases three and seven.
+
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \emph{Permutations with long cycles},
+SymCat, 2026. \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/0561796d967ec01ab739a53449a759a18103a3f9/tex-source/realRootedOpenProblems.tex\#L37-L51}{Conjecture in the November 27 snapshot,
+lines 37--51}. See the
+\href{https://www.symmetricfunctions.com/realRootedWords.htm\#conjLongCycleExcedances}{current theorem and attribution}.
+\bibitem{assoc} I.-N. M. Rakotoson and F. Rakotondrajao,
+\href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Rakotoson/rakoto12.html}{Associated Stirling Eulerian numbers and their $q$-analogues},
+J. Integer Seq. \textbf{28} (2025), Article 25.5.7, Section 5,
+Theorems 30--32, pp. 16--17. Their cycle threshold parameter here is $k-1$.
+\bibitem{zuo} B. Zuo, \emph{Long-cycle excedance interlacing},
+Lean sources, 2026. Fixed-cutoff series,
+\href{https://github.com/AlexZander-666/long-cycle-excedance-interlacing/tree/46dc6e9cc3d768ae8b1ed41617d4b1eef9b1b554}{v1.2.0}
+and \href{https://github.com/AlexZander-666/long-cycle-excedance-interlacing/tree/84418bbac7f071f49394c9dc297501671e1a2052}{v1.3.0}.
+\bibitem{archive} ProgramComputer, \emph{Lean proof of interlacing of long-cycle
+excedance polynomials for every cutoff}, 2026.
+\href{https://doi.org/10.5281/zenodo.24817517}{doi:10.5281/zenodo.24817517}.
+\end{thebibliography}
+\clearpage
+\appendix
+\section*{Details of the estimates and certificate checks}
+The following calculations collect the proofs previously distributed
+with the separate range checkers. In each appendix, run commands from
+the linked directory at the cited revision. The prefix calculation
+uses $n\le250$. In the range $251\le n<10000$, first split at
+$n/k=20$. For the smaller ratios the estimates at $n=1000$ overlap
+the finite calculation. At the larger ratios the split between the
+two exterior estimates is after $n=1000$. Thus no comparison is
+needed between two independently normalized polynomials of
+different sizes.
+\begingroup
+\small
+\input{range-details}
+\endgroup
 \end{document}

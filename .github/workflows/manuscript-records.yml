@@ -1,0 +1,22 @@
+name: Reviewed manuscripts
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/**/*.tex'
+      - 'topics/**/*.pdf'
+      - 'topics/**/*.md'
+      - 'topics/**/*.review.json'
+      - 'shared/manuscripts/**'
+      - '.github/workflows/manuscript-records.yml'
+permissions:
+  contents: read
+jobs:
+  records:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check reviewed sources, PDF hashes, topic links and scope
+        run: python3 -B shared/manuscripts/check.py

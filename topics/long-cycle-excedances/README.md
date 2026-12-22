@@ -1,5 +1,7 @@
 # Excedance zeros for permutations with long cycles
 
+[All cutoffs, Section 18](paper.pdf#page=37) · [TeX](paper.tex) · [Build and attribution](all-cutoffs/README.md#manuscript)
+
 The [all-cutoff theorem](all-cutoffs/README.md) proves Alexandersson’s conjecture for every admissible pair of consecutive sizes. The nonzero roots are simple, negative and strictly interlace. The original rows share a simple zero at the origin. 🟩 Full · Lean 4.36.0. [Proof](paper.pdf) · [Verification](lean/publication/verification.md)
 
 ## Earlier component results
@@ -25,7 +27,7 @@ At $k=3$, the polynomial $E_{n,k}(t)/t$ has $n-2$ simple negative zeros at every
 
 The [proof at minimum length three](fixed-threshold.md) compares consecutive rows through their generating function. A [decreasing-run count](small-ranks.md) determines the signs at roots near zero. The [uniform estimate](quadratic-cutoff.md) bounds the dependence on $k$. At $k=3$ the estimates apply from row 400. The proof of existence of the general constant $B$ gives no numerical value. [Manuscript, including the uniform theorem](paper.tex)
 
-**Formal verification · ⬜ None.** An independent research agent reviewed the proof and recorded the finite and uniform checks in two reports. The exact finite certificate covers rows 3 through 401, 398 consecutive pairs and 39,800 dyadic brackets. Inclusion-exclusion reproduces every coefficient vector. Direct enumeration reproduces rows 3 through 8, and clearing denominators verifies all 79,600 endpoint signs. [Certificate](threshold-three-prefix.jsonl.gz) · [Analytic and computational review](review-fixed-threshold.md) · [Review of the uniform bound](review-quadratic-cutoff.md)
+**Historical component review.** The all-cutoff conclusion now has full Lean coverage. An independent research agent reviewed the proof and recorded the finite and uniform checks in two reports. The exact finite certificate covers rows 3 through 401, 398 consecutive pairs and 39,800 dyadic brackets. Inclusion-exclusion reproduces every coefficient vector. Direct enumeration reproduces rows 3 through 8, and clearing denominators verifies all 79,600 endpoint signs. [Certificate](threshold-three-prefix.jsonl.gz) · [Analytic and computational review](review-fixed-threshold.md) · [Review of the uniform bound](review-quadratic-cutoff.md)
 
 For every $k\ge3$, strict interlacing holds for every consecutive pair up to and including the transition from size $3k-2$ to $3k-1$. This covers all pairs for which the new permutation can have at most two cycles. The finite part of the proof checks 3,007 transitions at 379,502 old roots. [Two-cycle theorem](two-cycle-band.md) · [Independent review](review-two-cycle-band.md) · [Finite certificate](two-cycle-finite.md)
 

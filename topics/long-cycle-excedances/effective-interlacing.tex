@@ -6,12 +6,12 @@
 \]
 In order of increasing absolute value, the new rank-$h$ root is strictly closer to zero than the old rank-$h$ root. All higher-rank new roots are farther from zero than that old root. All $H$ old roots precede the phase sample $t=-\exp(-\pi\cot((H+1)\pi/n))$. The reciprocal conclusions hold at the other end. There is no restriction on the number of cycles. The proof compares the run-color probabilities for consecutive rows and bounds the remaining terms on three circles.
 
-Use the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/proof.md}{run encoding and insertion recurrence}. For each $p\ge1$ write $\alpha_{N,p}=[t^p]E_{N,k}/p^N$, which is the probability that an independent uniform word of length $N$ on $p$ run colors and a uniform permutation of the colors satisfy all upward boundaries and minimum lengths. Write $f(N,p,k)$ for the acceptance probability for the minimum lengths alone. It bounds $\alpha_{N,p}$ above. Put $f(N,p,k)=0$ for $0<N<k$ when $p\ge1$. The good event that every color appears in both label halves guarantees the upward boundaries and all nonempty colors, so
+Use the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/proof.md}{run encoding and insertion recurrence}. For each $p\ge1$ write $\alpha_{N,p}=[t^p]E_{N,k}/p^N$, which is the probability that an independent uniform word of length $N$ on $p$ run colors and a uniform permutation of the colors satisfy all upward boundaries and minimum lengths. Write $f(N,p,k)$ for the acceptance probability for the minimum lengths alone. It bounds $\alpha_{N,p}$ above. Put $f(N,p,k)=0$ for $0<N<k$ when $p\ge1$. The good event that every color appears in both label halves guarantees the upward boundaries and all nonempty colors, so
 \[
 0\le f(N,p,k)-\alpha_{N,p}\le 2p e^{-\lfloor N/2\rfloor/p}.
 \tag{F1}
 \]
-This argument uses the probability form of the coefficients from the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/uniform-interlacing.md}{uniform proof} and the adaptive root scaling from the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/two-cycle-front.md}{two-cycle front estimate}.
+This argument uses the probability form of the coefficients from the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/uniform-interlacing.md}{uniform proof} and the adaptive root scaling from the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/two-cycle-front.md}{two-cycle front estimate}.
 
 \subsection{Effective run-color acceptance envelopes}
 
@@ -146,7 +146,7 @@ We prove that the integer-phase signs and both insertion signs at old roots hold
 
 \subsection{Expanding by occupied pole subsets}
 
-Use $z_p=(\cos\theta+ipS)^{-1}$, $\rho_p=|z_p|$, and $F_j,D,d_j$ as in the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/central-interval.md}{central interval proof}. Put $g_j=d_j$ for $j\ge k$ and zero elsewhere. Let $b_j=g_j-g_{j-1}$, so $\sum|b_j|<2/k$ and $b_j=0$ below $k$. The exact generating series is
+Use $z_p=(\cos\theta+ipS)^{-1}$, $\rho_p=|z_p|$, and $F_j,D,d_j$ as in the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/central-interval.md}{central interval proof}. Put $g_j=d_j$ for $j\ge k$ and zero elsewhere. Let $b_j=g_j-g_{j-1}$, so $\sum|b_j|<2/k$ and $b_j=0$ below $k$. The exact generating series is
 \[
 \sum_m F_m u^m=\prod_{p\,\mathrm{odd}}D(z_pu),\qquad
 D(z)-1=\frac{\sum_{j\ge k} b_j z^j}{1-z}.
@@ -194,7 +194,7 @@ All remaining poles and every number of cycles are included.
 
 \subsection{Applying the old-root insertion comparison}
 
-For $n\ge100$, $nS^2\ge1$ the ordinary single-pole tail obeys $\sum_{p=3,5,\ldots}p\rho_p^n<1/10$, by equation (6) of the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/first-lag.md}{first two-cycle boundary argument}. Thus $|B_n-2\cos(n\theta)|<1/15$ and $|B'_n/n+2\sin(n\theta)|<1/5$. With $1/(2k-1)\le d_n\le1/k$ and (PC), the total value error is below $(1/15+1/20)/k$ and the derivative error below $(1/5+1/4)/k$. This gives the integer samples and, at every old zero, $|\cos(n\theta)|<7/60$, $|\sin(n\theta)|>19/20$, and $|F'_n|>n/(2k)$.
+For $n\ge100$, $nS^2\ge1$ the ordinary single-pole tail obeys $\sum_{p=3,5,\ldots}p\rho_p^n<1/10$, by equation (6) of the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/first-lag.md}{first two-cycle boundary argument}. Thus $|B_n-2\cos(n\theta)|<1/15$ and $|B'_n/n+2\sin(n\theta)|<1/5$. With $1/(2k-1)\le d_n\le1/k$ and (PC), the total value error is below $(1/15+1/20)/k$ and the derivative error below $(1/5+1/4)/k$. This gives the integer samples and, at every old zero, $|\cos(n\theta)|<7/60$, $|\sin(n\theta)|>19/20$, and $|F'_n|>n/(2k)$.
 
 At a zero of $F_n$ the normalized insertion contributions are $S F'_n$ and $B_k F_m$ where $m=n+1-k$. If $mS^2\ge2/3$ and $m\ge k$, the absolute sum bound above at $\lambda=m$ yields $|B_m|\le2+3\pi\sqrt3/8< 4.1$. Thus $|F_m|<5/k$. Also
 \[
@@ -203,11 +203,11 @@ At a zero of $F_n$ the normalized insertion contributions are $S F'_n$ and $B_k 
 \]
 using $n\ge k$, $kS\ge2000$ and $nS^2\ge1$. Consequently $|B_kF_m|<nS/(2k)<S|F'_n|$.
 
-Taking $k\ge2000\sqrt n\,[3+\log(3\sqrt{n/k})]$ suffices for (PA) throughout $nS^2\ge1$. This is an explicit effective but conservative condition. It leaves the intermediate threshold regime open.
+Taking $k\ge2000\sqrt n\,[3+\log(3\sqrt{n/k})]$ suffices for (PA) throughout $nS^2\ge1$. This is an explicit effective but conservative condition. Sections 16--18 cover the intermediate thresholds left by this estimate.
 
 \section{An explicit strict-interlacing range with unbounded cycle count}
 
-For fixed $3\le k\le n$, let $E_{n,k}(t)$ count permutations of $[n]$ by excedances subject to every cycle having at least $k$ letters. Write $P_n=E_{n,k}/t$. Inversion of a permutation exchanges excedances and deficiencies. A single cycle can attain either extreme, so $P_n$ is reciprocal of degree $n-2$ with constant and leading coefficients one. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjLongCycleExcedances}{Original conjecture} $\cdot$ \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/two-cycle-band.md}{Cycle weights and recurrence}
+For fixed $3\le k\le n$, let $E_{n,k}(t)$ count permutations of $[n]$ by excedances subject to every cycle having at least $k$ letters. Write $P_n=E_{n,k}/t$. Inversion of a permutation exchanges excedances and deficiencies. A single cycle can attain either extreme, so $P_n$ is reciprocal of degree $n-2$ with constant and leading coefficients one. \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/0561796d967ec01ab739a53449a759a18103a3f9/tex-source/realRootedOpenProblems.tex\#L37-L51}{Original conjecture} $\cdot$ \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/two-cycle-band.md}{Cycle weights and recurrence}
 
 \textbf{Partial theorem.} The zeros of $P_n$ and $P_{n+1}$ are simple, negative and strictly interlace whenever $n\ge10{,}000$ and
 \[
@@ -217,9 +217,9 @@ The bound is effective and permits unboundedly many cycles. For example, take $n
 
 \subsection{Counting every root}
 
-If $n\le3k-2$ this is the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/two-cycle-band.md}{one- and two-cycle theorem}. In the remaining range $n\ge3k-1$, the residual index $m=n+1-k$ is at least $2n/3$ and $m\ge k$. Put $H=\lfloor7\sqrt n/20\rfloor$. The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/effective-front.md}{coefficient argument} locates the $H$ smallest roots in modulus, all negative and simple, and verifies both insertion signs there. The last of these roots in modulus precedes the sample of index $H+1$.
+If $n\le3k-2$ this is the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/two-cycle-band.md}{one- and two-cycle theorem}. In the remaining range $n\ge3k-1$, the residual index $m=n+1-k$ is at least $2n/3$ and $m\ge k$. Put $H=\lfloor7\sqrt n/20\rfloor$. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/effective-front.md}{coefficient argument} locates the $H$ smallest roots in modulus, all negative and simple, and verifies both insertion signs there. The last of these roots in modulus precedes the sample of index $H+1$.
 
-Parameterize the negative axis by $t=-\exp(-\pi\cot\theta)$ with $0<\theta<\pi$. Then $|t|$ increases with $\theta$. On the first half of the interval take samples $\theta_j=j\pi/n$, starting with $j=H+1$. At this first sample $n\sin^2\theta_j>6/5$. All angles through $\pi/2$ consequently have $n\sin^2\theta\ge1$, $m\sin^2\theta\ge2/3$ and $k\sin\theta\ge2000(3+\log(3\sqrt{n/k}))$. The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/separated-poles.md}{separated-pole estimate} gives the sample sign $(-1)^j$ for $E_{n,k}$ and controls the insertion term at every old zero in the interval. Reciprocity extends the sample signs, the old-root comparison, and the exterior-root count to the other half. For odd $n$ the central sample gap straddles $\pi/2$ and contains the reciprocal root $-1$.
+Parameterize the negative axis by $t=-\exp(-\pi\cot\theta)$ with $0<\theta<\pi$. Then $|t|$ increases with $\theta$. On the first half of the interval take samples $\theta_j=j\pi/n$, starting with $j=H+1$. At this first sample $n\sin^2\theta_j>6/5$. All angles through $\pi/2$ consequently have $n\sin^2\theta\ge1$, $m\sin^2\theta\ge2/3$ and $k\sin\theta\ge2000(3+\log(3\sqrt{n/k}))$. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/separated-poles.md}{separated-pole estimate} gives the sample sign $(-1)^j$ for $E_{n,k}$ and controls the insertion term at every old zero in the interval. Reciprocity extends the sample signs, the old-root comparison, and the exterior-root count to the other half. For odd $n$ the central sample gap straddles $\pi/2$ and contains the reciprocal root $-1$.
 
 The consecutive samples with indices $H+1,\dots,n-H-1$ give $n-2H-2$ sign changes. The $2H$ distinct exterior roots exhaust the remaining degree. Thus every gap contains precisely one root and every root is simple. At every old root $x$ we have
 \[
@@ -232,7 +232,7 @@ The signs of $P_{n+1}$ there are successively $-1,+1,\dots$ in order of increasi
 
 \textbf{Partial theorem.} For $n\ge10^{20}$ and every $3\le k\le n$, the nonzero zeros of the two consecutive minimum-cycle-length excedance polynomials are simple, negative and strictly interlace. This makes the earlier existential cutoff explicit. Checking the entire finite complement by enumeration is computationally impractical. The sign comparison below is for the actual next row.
 
-Use the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/effective-threshold.md}{effective large-threshold theorem} if $k\ge2000\sqrt n(3+\log(3\sqrt{n/k}))$. In the remaining range the short-cycle estimate applies. More generally, it proves strict interlacing for every $n\ge10^6$ satisfying
+Use the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/effective-threshold.md}{effective large-threshold theorem} if $k\ge2000\sqrt n(3+\log(3\sqrt{n/k}))$. In the remaining range the short-cycle estimate applies. More generally, it proves strict interlacing for every $n\ge10^6$ satisfying
 \[
 \frac n{200k}>30\log n+20. \tag{U1}
 \]
@@ -240,7 +240,7 @@ To check that the two sufficient conditions cover every threshold when $n\ge10^{
 
 \subsection{A common coefficient contour}
 
-Use $t=-e^{-s}$, $s\ge0$, $w_p=s+ip\pi$ for odd $p$, $r=|w_1|$, $S=\sin\theta=\pi/r$ and $z_p=r/w_p$. Define $T_s$ by the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/fixed-threshold.md}{fixed-threshold coefficient identity}
+Use $t=-e^{-s}$, $s\ge0$, $w_p=s+ip\pi$ for odd $p$, $r=|w_1|$, $S=\sin\theta=\pi/r$ and $z_p=r/w_p$. Define $T_s$ by the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/fixed-threshold.md}{fixed-threshold coefficient identity}
 \[
 \frac{E_{j,k}(t)}{j!(1-t)^{j+1}}=[w^j]\frac{T_s(w)}{1+e^{w-s}}.
 \]
@@ -254,7 +254,7 @@ On $|w|\le R_*=r(1+1/(50k))$ we claim
 \]
 For $s\le10$, $\sum_p|z_p|^2\le2+1/(2S^2)<8$, by telescoping $\sum_{p=3,5,\dots}1/(p^2-1)=1/4$. The linear term costs less than six, and $8e^{1/50}<10$ bounds the coefficient of the harmonic sum in the rest.
 
-For $s>10$ put $L=\min(k-1,\lfloor s^2/16\rfloor)$ and $\delta=R_*-s\le5/s+s/(40k)$. For terms of degree at most $L$, use the exponential sum. The absolute truncated exponential, including the factor $e^{-as}$, is bounded by $e^{a\delta}\Pr(\operatorname{Pois}(aR_*)\le L)$. If $a\le2L/s$, then $a\delta\le5/8+1/20<1$, so this range contributes at most $3(1+\log k)$. For $a>2L/s$ the truncated exponential series times $e^{-aR_*}$ is bounded by the lower-tail probability $\Pr(\operatorname{Pois}(aR_*)\le aR_*/2)\le e^{-aR_*/8}$. Since $\delta/s<3/50$, the resulting sum is at most $\sum_{a\ge1}e^{-as/16}/a<2$. Any remaining degrees have $\ell\ge7$ and $\ell S^2>1/2$. By the lattice integral estimate in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/separated-poles.md}{the pole argument},
+For $s>10$ put $L=\min(k-1,\lfloor s^2/16\rfloor)$ and $\delta=R_*-s\le5/s+s/(40k)$. For terms of degree at most $L$, use the exponential sum. The absolute truncated exponential, including the factor $e^{-as}$, is bounded by $e^{a\delta}\Pr(\operatorname{Pois}(aR_*)\le L)$. If $a\le2L/s$, then $a\delta\le5/8+1/20<1$, so this range contributes at most $3(1+\log k)$. For $a>2L/s$ the truncated exponential series times $e^{-aR_*}$ is bounded by the lower-tail probability $\Pr(\operatorname{Pois}(aR_*)\le aR_*/2)\le e^{-aR_*/8}$. Since $\delta/s<3/50$, the resulting sum is at most $\sum_{a\ge1}e^{-as/16}/a<2$. Any remaining degrees have $\ell\ge7$ and $\ell S^2>1/2$. By the lattice integral estimate in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/separated-poles.md}{the pole argument},
 \[
 \sum_p|z_p|^\ell\le2+\frac{3\pi}{4\sqrt2 S\sqrt\ell}<5 .
 \]
@@ -298,7 +298,7 @@ These hold throughout $nS^2\ge1$. The correction $\gamma$ need only be bounded o
 
 \subsection{A phase-crossing argument}
 
-Let $H_0=\lfloor7\sqrt n/20\rfloor$ and $\theta_*=(H_0+5/6)\pi/n$. Then $n\sin^2\theta_*>1$, $\theta_*<1/100$ and $s_*=\pi\cot\theta_*>2\sqrt n>10\sqrt k$. These follow from $H_0+1\le(9/25)\sqrt n$, the sine and cosine Taylor bounds, and (U1). Thus $\Psi(\theta_*)<(H_0+1)\pi$ by $12/25+1/100<\pi/6$. All $H_0$ exterior roots from the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/long-cycle-excedances/effective-front.md}{effective front proof} lie below $|t(\theta_*)|$. Indeed their moduli are bounded by $(9/8)(51/5)(H_0/(H_0+1))^n$ and
+Let $H_0=\lfloor7\sqrt n/20\rfloor$ and $\theta_*=(H_0+5/6)\pi/n$. Then $n\sin^2\theta_*>1$, $\theta_*<1/100$ and $s_*=\pi\cot\theta_*>2\sqrt n>10\sqrt k$. These follow from $H_0+1\le(9/25)\sqrt n$, the sine and cosine Taylor bounds, and (U1). Thus $\Psi(\theta_*)<(H_0+1)\pi$ by $12/25+1/100<\pi/6$. All $H_0$ exterior roots from the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/effective-front.md}{effective front proof} lie below $|t(\theta_*)|$. Indeed their moduli are bounded by $(9/8)(51/5)(H_0/(H_0+1))^n$ and
 \[
 n\log(1+1/H_0)-\frac n{H_0+5/6}
 \ge \frac n{(H_0+1)^2}\left(\frac12-\frac{H_0+1}{6(H_0+5/6)}\right)
