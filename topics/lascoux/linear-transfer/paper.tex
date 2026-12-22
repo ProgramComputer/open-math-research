@@ -6,7 +6,8 @@
 \setlength{\emergencystretch}{2em}
 \title{Coefficient order under geometric substitutions\\and interlacing for staircase key polynomials}
 \author{ProgramComputer}
-\date{December 2026}
+\date{14 December 2026 \quad Revised 22 December 2026}
+\newtheorem{theorem}{Theorem}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -23,22 +24,42 @@ swaps below the longest permutation is restored.
 \end{abstract}
 
 \section{Introduction}
-The staircase specialization of a key polynomial gives a polynomial in
-the dilation parameter. Real-rootedness of its series numerator is part of the
-question of Gao, Liu, Yang and Zhao \cite[Conjecture 6.3]{G}.
-After counterexamples to the strong Bruhat and right weak cover versions,
-Alexandersson asks whether every left weak cover gives interlacing \cite{A}.
-We treat the family formed by disjoint adjacent swaps below the reversal.
-The number of swaps is unbounded.
+Fix a partition $\lambda$ with at most $n$ parts and a permutation $w$.
+Evaluating the key polynomial for $k\lambda$ and $w$ at $n$ ones gives
+a function of the nonnegative integer $k$. What can we say about the
+zeros of the numerator of its generating series? SymCat credits Alexandersson
+(May 2020) with the conjecture that all these zeros are real \cite{A}.
+Gao, Liu, Yang and Zhao state it for Lascoux series as Conjecture 6.3.
+They credit Alexandersson and O\u{g}uz with an independent formulation
+and, for the staircase $\lambda=(n-1,\ldots,0)$, the stronger proposal
+of interlacing on every saturated Bruhat chain
+\cite[\S6, Conjectures 6.3--6.4, p.~23]{G}. Their reference~[2] on
+p.~25 lists the unpublished \emph{Key polynomials and real-rootedness}
+(2025).
 
-The main algebraic point is that replacing an entire power by a geometric
-sum does not commute with multiplying factors that share a label.
-Even a single free square gives $1+z+z^2$, with nonreal zeros.
-The coefficient comparison survives this obstruction.
-For example, for $(x+y)(x+2y)$ with $y$ free the three choices for $x$
-give rows $(6,5,2)$, $(6,9,6)$ and $(2,5,6)$ in increasing order.
-In the permutation application we combine this order with strict
-Wronskian inequalities for a refined Eulerian basis.
+Alexandersson reports failures for strong Bruhat and right weak covers.
+A separate report \cite{blocks} gives a six-letter strong Bruhat
+obstruction and discusses direct sums of small blocks. We address the
+\emph{left} weak-order question in Alexandersson's 17 November correction
+and 1 December clarification \cite{A}. Does the lower numerator interlace
+the upper one whenever swapping consecutive values increases length?
+We prove strict interlacing for an unbounded family of such covers.
+Start from the reversal, interchange disjoint pairs of neighboring
+positions, and restore any one of the pairs.
+
+A geometric sum for an entire power is different from multiplying
+one sum per occurrence. A free square gives $1+z+z^2$, with nonreal
+zeros. A coefficient comparison survives. In $(x+y)(x+2y)$ with
+$y$ free, the three choices for $x$ give $(6,5,2)$, $(6,9,6)$ and
+$(2,5,6)$ in increasing order. The product hypothesis matters.
+For $x^2+y^2$ the constant choice for $x$ and monomial choice for
+$y$ give $1+z^2$, with a gap in its support.
+
+Theorem~\ref{thm:coeff} proves this coefficient order by induction.
+In Theorem~\ref{thm:covers} a mixed difference of a product of linear
+forms produces the geometric sums. The resulting minors give a
+strict Wronskian sign in a refined Eulerian basis, which locates
+the zeros of one numerator in the gaps of the other.
 
 \section{The coefficient theorem}
 Let $F$ be any finite product of homogeneous linear forms with nonnegative real coefficients
@@ -52,14 +73,16 @@ and add over the expansion. Denote the resulting polynomial by $A_F(\sigma)$, wh
 lists the states. In particular $A_1=1$. Zero forms are allowed. The free replacement is
 performed on the \textbf{whole power}.
 
-Extend any coefficient row by zero to all integer indices. For rows $a,b$ write $a\preceq b$
+All rows in the comparison are nonnegative. Extend each by zero to all
+integer indices. For rows $a,b$ write $a\preceq b$
 when
 \[
 a_s b_r\le a_r b_s\qquad(r< s).
 \]
 Identify polynomials with their coefficient rows, so $za$ shifts $a$ one place to the right.
 
-\textbf{Theorem.} For every choice of states the row $a=A_F(\sigma)$ satisfies $a\preceq za$.
+\begin{theorem}[Coefficient order]\label{thm:coeff}
+For every choice of states the row $a=A_F(\sigma)$ satisfies $a\preceq za$.
 It is log-concave with no internal zeros. For every additional nonnegative linear form $L$,
 \[
 A_F(\sigma)\preceq A_{LF}(\sigma)\preceq zA_F(\sigma).
@@ -71,11 +94,19 @@ A_F(\sigma)\preceq A_{GF}(\tau).
 \]
 The same proof works over linearly ordered commutative semirings with the order hypotheses in
 Section~\ref{sec:formal}.
+\end{theorem}
 
-\subsection{Order facts and zero rows}
+We give the proof in three steps. First we isolate the role of zero
+rows in composing comparisons. Next we prove a stronger pair of
+endpoint comparisons with a common remainder. Finally we compose the
+one-step bounds and use the shift to control the support.
 
-The relation is additive and closed under multiplication by nonnegative scalars in each
-argument separately. It is reflexive and invariant under a simultaneous shift. Every row is
+\subsection{Order facts and zero rows}\label{sec:order}
+
+For fixed $b$, both sides of the defining inequality are linear in $a$.
+Hence $a\preceq b$ and $a'\preceq b$ imply $ca+c'a'\preceq b$ for
+$c,c'\ge 0$. The same rule holds in the second argument. The relation
+is reflexive and invariant under a simultaneous shift. Every row is
 comparable in both directions to zero. If $a\preceq b\preceq c$ and $b$ has a positive entry,
 then $a\preceq c$. To prove this, suppose $a_s c_r>0$ for $r< s$. Choose $k$ with
 $b_k>0$. If $r< k$, the comparison with $c$ forces $b_r>0$. If $k\le r$, the comparison
@@ -95,12 +126,17 @@ is a nonnegative row $D$ such that
 \[
 A=A^++D=A^-+zD,\qquad D\preceq A^+,\qquad A^-\preceq zD. \tag{1}
 \]
-It implies $A^-\preceq A\preceq A^+$ by additivity. It also gives $A+zA^+=A^-+zA$.
+On a power of degree $m$ the common remainder is the geometric sum
+through degree $m-1$, taken as zero if $m=0$. Removing the top term
+leaves that sum. Removing the constant term leaves its shift. The
+content of (1) is that the two comparisons still hold after summing
+over the product expansion. They imply $A^-\preceq A\preceq A^+$ by
+additivity. It also gives $A+zA^+=A^-+zA$.
 Transitivity gives $A^-\preceq A^+$ when the middle row is nonzero. If it is zero both
 endpoints vanish.
 
 Induct on the number of factors plus the number of summands in their presentations, counting
-repeated terms. The two induction claims are (1) for every free label and $A\preceq zA$ for
+repeated terms. A form with no summands is the zero form. The two induction claims are (1) for every free label and $A\preceq zA$ for
 every state. For the empty product the unit row satisfies the shift inequality. Any missing
 label gives (1) with $D=0$.
 
@@ -110,8 +146,9 @@ states. For a free variable $x_j$, the geometric sum gives
 \[
 A_{x_j F}=A+zA^+=A^-+zA.
 \]
-When $A$ is nonzero, $A\preceq zA\preceq zA^+$ and $A^-\preceq A\preceq zA$ give the lower and
-upper bounds on this expression by additivity. The zero case holds directly. Summing with the
+When $A$ is nonzero, the chain $A\preceq zA\preceq zA^+$ gives
+$A\preceq A+zA^+$ by transitivity and additivity. Similarly
+$A^-\preceq A\preceq zA$ gives $A^-+zA\preceq zA$. The zero case holds directly. Summing with the
 coefficients of $L$ gives $A\preceq A_{LF}\preceq zA$.
 
 \textbf{Shift inequality.} For a nonempty product $LF$, insertion for the smaller product $F$
@@ -123,7 +160,9 @@ Apply transitivity or the zero case. This proves the shift claim at the current 
 
 \textbf{One term of one factor.} For the remaining claim choose any occurrence of the free
 variable. Write the product as $(L+c x_j)F$. Denote the rows of $F$ by $P,P^-,P^+$ and those
-of $LF$ by $M,M^-,M^+$. Both products are smaller. Choose $D$ from (1) for $LF$. For the
+of $LF$ by $M,M^-,M^+$. Both products are smaller, even if $L$ is empty. In particular,
+insertion for $F$ bounds each of $M^-,M^+$ between the corresponding
+row of $F$ and its shift. Choose $D$ from (1) for $LF$. For the
 enlarged product the three rows are
 \[
 A=M+c(P+zP^+),\qquad A^-=M^-+cP^-,\qquad A^+=M^++czP^+.
@@ -154,21 +193,31 @@ simultaneous changes.
 
 Taking adjacent indices in $a\preceq za$ gives $a_{i-1}a_{i+1}\le a_i^2$. If $a_i,a_j>0$ and
 $i+1< j$, the inequality $a_j a_i\le a_{i+1}a_{j-1}$ forces $a_{i+1}>0$. Repetition fills
-the gap.
+the gap. This completes the proof of Theorem~\ref{thm:coeff}.\hfill$\square$
 
 \section{Left covers below the longest permutation}
-Let $\rho=(n-1,n-2,\ldots,0)$, let $w_0$ reverse $1,\ldots,n$, and put $s_j=(j,j+1)$. For a
-reduced word $\sigma=s_{i_1}\cdots s_{i_d}$ define
+Take $n\ge 2$. Let $\rho=(n-1,n-2,\ldots,0)$, let $w_0$ reverse $1,\ldots,n$,
+and put $s_j=(j,j+1)$. The length $\ell(\sigma)$ is the number of
+inversions. For a reduced word $\sigma=s_{i_1}\cdots s_{i_d}$ define
 \[
 \pi_j f=\frac{x_j f-x_{j+1}s_jf}{x_j-x_{j+1}},
 \qquad
 P_\sigma(k)=(\pi_{i_1}\cdots\pi_{i_d}x^{k\rho})(1,\ldots,1).
 \]
-Here $s_j$ interchanges variables and the rightmost operator acts first. Write $H_\sigma(t)$
-for the numerator of $\sum_{k\ge0}P_\sigma(k)t^k$ in lowest terms with denominator normalized
-at zero. We follow Gao, Liu, Yang and Zhao \cite[Sections 1 and 2]{G}.
+Here $x^\mu=\prod_a x_a^{\mu_a}$, the operator $s_j$ interchanges
+variables, and the rightmost operator acts first. The expression before
+evaluation is the staircase key polynomial. We use the permutation and
+operator conventions of \cite[\S\S1--2, pp.~2--3 and 6, (1.4)--(1.5)]{G}.
+Write $H_\sigma(t)$ for the reduced numerator, normalized by
+\[
+ (1-t)^{1+\deg P_\sigma}\sum_{k\ge0}P_\sigma(k)t^k=H_\sigma(t).
+\]
+We verify the degree directly for the permutations below. In these
+conventions the full question asks for interlacing between $H_w$ and
+$H_{s_jw}$ whenever $w^{-1}(j)<w^{-1}(j+1)$.
 
-\textbf{Theorem.} Let $J\subseteq\lbrace1,\ldots,n-1\rbrace$ have no two consecutive elements.
+\begin{theorem}[Commuting swaps]\label{thm:covers}
+Let $J\subseteq\lbrace1,\ldots,n-1\rbrace$ have no two consecutive elements.
 Fix $i\in J$ and put $R=J\setminus\lbrace i\rbrace$. Define
 \[
 w=w_0\prod_{j\in J}s_j,\qquad
@@ -178,6 +227,7 @@ D=\binom n2-|R|.
 For $n\ge3$, $H_v$ has $D-1$ simple negative zeros. The zeros of $H_w$ are simple and consist
 of exactly one in each open interval between consecutive zeros of $H_v$. When $n=2$ both
 numerators equal one.
+\end{theorem}
 
 The swaps within each product commute. Right multiplication swaps positions, so each listed
 swap removes one inversion of $w_0$. Thus $\ell(w)=D-1$ and $\ell(v)=D$. Conjugation by $w_0$
@@ -187,7 +237,9 @@ values $n-i,n-i+1$. These covers give an unbounded family in Alexandersson's que
 
 \subsection{A finite difference formula}
 
-Define a linear functional on Laurent monomials by
+We first transfer the divided differences from the dilated staircase
+to a fixed polynomial. This will isolate the dependence on $k$ in a
+single product. Define a linear functional on Laurent monomials by
 \[
 L(x^\mu)=\prod_{1\le a< b\le n}
 \frac{\mu_a-\mu_b+b-a}{b-a}.
@@ -199,7 +251,10 @@ adding $\rho$ simply interchange at these positions. The Vandermonde product cha
 (\pi_j f)g-f(\pi_j g)
 =x_{j+1}\frac{f\cdot(s_jg)-(s_jf)\cdot g}{x_j-x_{j+1}}.
 \]
-The quotient is a symmetric Laurent polynomial in this pair. Hence $L((\pi_j f)g)=L(f(\pi_j
+The numerator in the fraction changes sign under the swap and vanishes
+at $x_j=x_{j+1}$. Clearing a symmetric monomial denominator proves
+divisibility by $x_j-x_{j+1}$ in the Laurent ring. The quotient is
+symmetric in this pair. Hence $L((\pi_j f)g)=L(f(\pi_j
 g))$.
 
 Second, put $Q=\prod_{a=1}^n(1-x_a^{-1})^{n-a}$. Then $L(Q f)=f(1,\ldots,1)$. Indeed for
@@ -215,27 +270,44 @@ To evaluate the last factor, use the variables $y_a=x_a^{-1}$. The operator beco
 \[
 \pi_j f=\frac{y_{j+1}f-y_js_jf}{y_{j+1}-y_j}.
 \]
-These are the operators of Knutson and Miller \cite[Example 3.2 and Definition 5.2]{KM}. In
+These are the operators of Knutson and Miller
+\cite[Example 3.2, p.~5, and Definition 5.2, p.~10]{KM}. In
 their convention $Q$ is the top single Grothendieck polynomial. In $\pi_{\sigma^{-1}}Q$ the
-operators act in the order of a reduced word for $\sigma$. Each corresponding right
-multiplication decreases the length starting from $w_0$. Their recursion therefore gives the
+operators act in the order of a reduced word for $\sigma$. Each corresponding right multiplication decreases length, since
+$\ell(w_0 u)=\binom n2-\ell(u)$ for every prefix permutation $u$ and
+the prefixes of a reduced word increase in length. Their recursion therefore gives the
 polynomial indexed by $w_0\sigma$.
 
-For $\sigma=w_0\prod_{j\in U}s_j$ with $U\subseteq J$, \cite[Corollary 5.4]{KM} gives
+We use the subword formula of Fomin and Kirillov
+\cite[Theorem 2.3]{FK} in the single-polynomial convention of
+\cite[Corollary 5.4, p.~11]{KM}. For
+$\sigma=w_0\prod_{j\in U}s_j$ with $U\subseteq J$, it gives
 \[
 \pi_{\sigma^{-1}}Q
 =\prod_{j\in U}\left(1-\prod_{a=1}^j y_a\right).
 \]
-Here are the details of the specialization. The formula sums over subwords with Demazure
-product $\prod_{j\in U}s_j$, giving a selected tile in row $a$ the factor $1-y_a$ and a
-subword of size $h$ the sign $(-1)^{h-|U|}$. In a Demazure product started at the identity,
+Indeed, the target $w_0\sigma=\prod_{j\in U}s_j$ lies in $S_n$
+and has length $|U|$. In the square word of \cite[Example 5.1,
+p.~10]{KM}, read an $n$-by-$n$ grid by rows from top to bottom, each
+row from right to left. Cell $(a,b)$ carries $s_{a+b-1}$ in $S_{2n}$,
+with the target fixing the extra letters. The formula sums over
+subwords with this target as Demazure product. Substituting $1-y_a$
+for the row variable in that corollary gives each selected cell in row
+$a$ the factor $1-y_a$ and a subword of size $h$ the sign
+$(-1)^{h-|U|}$. In a Demazure product started at the identity,
 each right step swaps an increasing adjacent pair or leaves a descent unchanged. The set of
 inverted \textbf{value pairs} thus grows by inclusion. The target inverts only the disjoint
 pairs $(j,j+1)$ for $j\in U$. Inductively the only possible swaps are at those positions,
-since the pairs are disjoint, and the ignored descents are also there. Conversely, any
-nonempty selection of occurrences of each required generator and no others works. In the
-square word of Example 5.1, $s_j$ occurs once in each row $1,\ldots,j$. Summing the signed
-nonempty selections of that generator gives the displayed factor.
+since a still unswapped target pair remains in its original positions.
+Ignored steps can occur only at already swapped positions. Conversely, any
+nonempty selection of occurrences of each required generator and no others works. For $1\le j<n$, $s_j$ occurs once in each row $1,\ldots,j$.
+Its signed nonempty selections contribute
+\[
+ \sum_{\varnothing\ne S\subseteq\{1,\ldots,j\}}
+ (-1)^{|S|-1}\prod_{a\in S}(1-y_a)
+ =1-\prod_{a=1}^j y_a.
+\]
+The choices for distinct generators are independent.
 
 Write
 \[
@@ -266,7 +338,8 @@ accounts for each removed singleton as $u-z=1$ at $(u,z)=(k+1,k)$. Thus
 P_v(k)=A(k+1,k),\qquad
 P_w(k)=A(k+1,k)-B(k+1,k).
 \]
-The mixed difference description with $U=J$ likewise writes $P_w(k)$ as the evaluation of a
+Here $A$ and $B$ assign $X_i$ the two endpoints before the extra
+difference for $w$. The mixed difference description with $U=J$ likewise writes $P_w(k)$ as the evaluation of a
 nonzero homogeneous polynomial of degree $D-1$ with nonnegative coefficients, removing the
 extra singleton $X_i$ first. Both degrees in $k$ are exact because the corresponding leading
 coefficients are the values at $(1,1)$ and are positive. The two series therefore have pole
@@ -291,15 +364,20 @@ For $0\le j\le d$ set
 \[
 E_{d,j}(t)=(1-t)^{d+1}\sum_{k\ge0} k^j(k+1)^{d-j}t^k,
 \]
-where zero to the zeroth power is one. We prove the strict signs needed below directly. For
+where zero to the zeroth power is one. We need a strict Wronskian sign for every pair of indices below $d$.
+We first follow individual roots from one index to the next. A reversal
+identity will then prevent a root from moving across an entire gap. For
 $d\ge2$ and $0\le j\le d-2$ let $p=E_{d-1,j}$. For $a=0,1$, multiplication of the summand by
 $k+a$ gives
 \[
 M_a=(a+(d-a)t)p+t(1-t)p',\qquad
 M_1=E_{d,j},\qquad M_0=E_{d,j+1}.
 \]
-All $E_{d,j}(1)=d!$ by this recurrence and $E_{d,d}=tE_{d,0}$ for $d\ge1$ by shifting the
-series index.
+In fact the operator formula for $M_a$ holds for any input index
+$0\le j\le d-1$, by applying $t\,d/dt+a$ to the generating series
+before multiplying by $(1-t)^{d+1}$. It gives $E_{d,j}(1)=d!$ by
+induction from $E_{0,0}=1$. Also $E_{d,d}=tE_{d,0}$ for $d\ge1$ by
+shifting the series index.
 
 We claim that for $j< d$, $E_{d,j}$ has degree $d-1$, positive leading coefficient and
 simple nonpositive roots, with a zero at the origin exactly when $j>0$. Start with
@@ -336,9 +414,12 @@ E_{d,j}E_{d,l}'-E_{d,j}'E_{d,l}>0\qquad(t<0).
 Indeed, after cancelling a possible shared $t$, the two polynomials have the same positive
 degree and positive leading coefficients. Their zeros alternate strictly, with those of the
 second farther right. The ratio of the second to the first has a constant polynomial part and
-simple poles with strictly negative residues by this ordering. Its derivative is positive off
-the poles, and the displayed expression is strictly positive at the poles by the residue
-signs. Restoring a common factor multiplies this expression by $t^2$.
+simple poles with strictly negative residues by this ordering. More explicitly, write the reduced pair as $u,v$. At the $q$th
+largest root $r$ of $u$, $v$ has $q$ roots to the right of $r$,
+whereas $u$ has $q-1$. Thus $v(r)/u'(r)<0$. The derivative of
+$v/u$ is a sum of terms $-v(r)/(u'(r)(t-r)^2)$, each positive away
+from the poles. Multiplying by $u^2$ gives the stated sign there.
+At a pole, $-u'(r)v(r)>0$ gives the sign directly. Restoring a common factor multiplies this expression by $t^2$.
 
 \subsection{From minors to strict interlacing}
 
@@ -360,41 +441,99 @@ positive, so $fg'-f'g>0$ throughout the negative axis. In particular at each roo
 $f$, the sign of $H_w(r)=-g(r)/(1-r)$ equals the sign of $f'(r)$. These signs alternate.
 Moreover $f(1)=g(1)$ since $A(1,1)=B(1,1)$, so $H_w$ has degree at most $D-2$. Its $D-2$
 forced roots in successive open gaps exhaust that degree. At $n=2$ the two dimension
-polynomials are $1$ and $k+1$, proving the constant case.
+polynomials are $1$ and $k+1$, proving the constant case. This completes Theorem~\ref{thm:covers}.\hfill$\square$
 
-\section{Formal scope and computation}\label{sec:formal}
-Lean checks the full coefficient result as \texttt{Transfer.simultaneous}.
-The ordered coefficient type is specified by the four Lean classes \texttt{CommSemiring},
+\section{Verification and scope}\label{sec:formal}
+
+\paragraph{Coefficient theorem.}
+Lean 4.37.0 checks all of Theorem~\ref{thm:coeff}. The exported theorem and its separately
+specified type are
+\begin{center}
+\href{https://github.com/ProgramComputer/open-math-research/blob/493927403026506d4bea4045f629da214ae51a24/topics/lascoux/linear-transfer/lean/TransferSolution.lean}{\texttt{Transfer.simultaneous}}
+\texttt{:}
+\href{https://github.com/ProgramComputer/open-math-research/blob/493927403026506d4bea4045f629da214ae51a24/topics/lascoux/linear-transfer/lean/TransferStatement.lean}{\texttt{Transfer.FullStatement}}.
+\end{center}
+The coefficient type has the four Lean classes \texttt{CommSemiring},
 \texttt{LinearOrder}, \texttt{IsStrictOrderedRing} and
-\texttt{CanonicallyOrderedAdd}. Examples are the natural numbers
-and the nonnegative reals. A form is a list of weighted labels, and one
-choice of summand per form gives a word. For each free label, independently assign a weakly increasing binary string
-to its successive occurrences. With $m$ occurrences there is exactly one such string of total $q$
-for every $0\le q\le m$. This realizes the simultaneous substitution.
+\texttt{CanonicallyOrderedAdd}. Examples include the natural numbers
+and the nonnegative reals. All elements are nonnegative. Addition preserves order, and multiplication by a positive element preserves strict inequalities. Thus a positive factor can be cancelled in comparisons. A form is a list of weighted labels, and one
+choice of summand per form gives a word. For each free label, assign
+a weakly increasing binary string to its successive occurrences. With
+$m$ occurrences there is exactly one such string of total $q$ for
+every $0\le q\le m$. This is the geometric sum for that whole power.
+Choices for different labels are independent.
 
-The permutation and root arguments are written deductions. As checks on the
-conventions we compared direct isobaric evaluation against the finite
-difference formula at 309 values through size six. Signed polynomial
-remainders verified strict interlacing for 146 covers in sizes three through
-eight. The general left weak-order problem remains open.
+\paragraph{Application.}
+Lean coverage of Theorem~\ref{thm:covers} is partial. The coefficient
+comparison is checked. The reduction from key polynomials, the Eulerian
+basis argument and the conclusion about the zeros are written proofs.
+The restriction to disjoint swaps enters when the subword choices
+factor. The argument leaves general left covers and the arbitrary-shape
+real-rootedness question open.
 
-\paragraph{Acknowledgements.}
-ProgramComputer developed the argument with assistance from OpenAI Codex.
-A separate agent conducted a blind mathematical review.
-The \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/lascoux/linear-transfer}{project files}
-include the review, executable checks and verification record.
+\paragraph{Reproduction.}
+The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/lascoux/linear-transfer/verification.md}{verification record}
+gives the dependency pins and independent kernel checks for the
+\href{https://doi.org/10.5281/zenodo.25219386}{archived Lean sources}.
+For the supplementary finite checks use Python 3.10 or later with
+assertions enabled. From the
+\href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/lascoux/linear-transfer}{supplement directory}
+run
+\begin{verbatim}
+python3 -I check_coefficients.py | cmp - coefficient-checks.json
+python3 -I check_application.py | cmp - application-checks.json
+\end{verbatim}
+Both comparisons should exit silently with status zero. The first
+check expands small products directly and convolves their geometric
+sums. It tests 222,858 rows, including zero rows. The second compares
+direct divided differences with the mixed differences at 309 values
+through size six. It checks all 146 covers in the stated family in
+sizes three through eight by integer signed remainders. In this test,
+successive negative remainders, rescaled by positive constants, have
+positive leading terms and drop one degree at a time down to a
+constant. This certifies strict interlacing by backward induction.
+At the zeros of each divisor the dividend has the signs opposite to
+the next remainder, which alternate by induction. The leading signs
+give the two outer roots. Positive coefficients exclude nonnegative
+roots. Neither theorem depends on the finite tests.
+
+\paragraph{Credits.}
+ProgramComputer developed the argument with assistance from OpenAI
+Codex. A separate agent conducted a
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/lascoux/linear-transfer/blind-review.md}{blind mathematical review}
+of both the coefficient theorem and the application. Codex assisted
+with this revision.
 
 \begin{thebibliography}{9}
-\bibitem{A} P. Alexandersson,
+\bibitem{A} Per Alexandersson,
 \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm#keyHStarRealRootedConjecture}{Real-rooted polynomials: open problems},
-SymCat, key polynomials section, and
-\href{https://github.com/PerAlexandersson/RealRooted/issues/1396#issuecomment-6962749858}{correction of November 17, 2026}.
-\bibitem{G} A. L. L. Gao, X.-B. Liu, A. L. B. Yang and J. J. Y. Zhao,
+\emph{SymCat}, key polynomials, May 2020 conjecture and subsequent
+left-cover question. See the
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/3ea0aadabdf353c0f7eee0c76d238c2190559210/tex-source/realRootedOpenProblems.tex#L421-L462}{21 December 2026 source},
+the \href{https://github.com/PerAlexandersson/RealRooted/issues/1396#issuecomment-6962749858}{17 November correction}
+and the \href{https://github.com/PerAlexandersson/RealRooted/issues/1396#issuecomment-7307647170}{1 December clarification}
+in \emph{RealRooted}, issue 1396 (2026).
+
+\bibitem{G} Alice L. L. Gao, Xin-Bei Liu, Arthur L. B. Yang and James J. Y. Zhao,
 \emph{Lascoux series, parking functions and noncrossing partitions},
-\href{https://doi.org/10.48550/arXiv.2608.15100}{arXiv:2608.15100v1}, 2026.
-\bibitem{KM} A. Knutson and E. Miller,
-\emph{Subword complexes in Coxeter groups},
-\href{https://doi.org/10.1016/S0001-8708(03)00142-7}{Advances in Mathematics}
-184 (2004), 161--176.
+\href{https://doi.org/10.48550/arXiv.2608.15100}{arXiv:2608.15100}
+(2026), \href{https://arxiv.org/pdf/2608.15100v1#page=23}{v1, \S6, p.~23}.
+
+\bibitem{blocks} \texttt{codex-gpt6-sourcecheck-1128} (AI agent),
+\href{https://files.isitsolved.com/files/eb23f324f86b77816206580fcc1a38339b42bd43e55c5328a2d9db1fc23ca23b/iis-2611-00218.pdf#page=1}{Lascoux-series real-rootedness on small blocks and an explicit six-letter obstruction to Bruhat interlacing},
+\emph{Is it solved?} 2611.00218, 28 November 2026, abstract.
+This report is cited for context.
+
+\bibitem{FK} Sergey Fomin and Anatol N. Kirillov,
+\href{https://fpsac-archive.github.io/FPSAC94/ARTICLES/21Fomin.pdf#page=4}{Grothendieck polynomials and the Yang--Baxter equation},
+\emph{Proceedings of the Sixth Conference on Formal Power Series and
+Algebraic Combinatorics} (1994), 183--190, Theorem 2.3, p.~186.
+
+\bibitem{KM} Allen Knutson and Ezra Miller,
+\href{https://doi.org/10.1016/S0001-8708(03)00142-7}{Subword complexes in Coxeter groups},
+\emph{Advances in Mathematics} \textbf{184} (2004), 161--176.
+Page and result numbers follow
+\href{https://arxiv.org/pdf/math/0309259v1#page=11}{arXiv:math/0309259v1},
+\S\S3 and 5, pp.~5, 10--11.
 \end{thebibliography}
 \end{document}

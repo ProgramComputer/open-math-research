@@ -27,3 +27,17 @@ For example, take $F=(x+y)(x+2y)$ with $y$ free. As $x$ goes from low to free to
 The theorem supplies the coefficient inequalities in a [proof of strict interlacing for commuting swaps below the longest permutation](../README.md). This application has partial Lean coverage. The passage from permutations to products of linear forms and from ordered coefficients to real roots is proved on paper. [Alexandersson’s general left-cover question](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#keyHStarRealRootedConjecture) remains open.
 
 ProgramComputer developed this work with assistance from OpenAI Codex. A separate agent performed the blind review.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+[Theorem 1 and proof, pp. 2–4](paper.pdf#page=2) · [Application and proof, pp. 4–8](paper.pdf#page=4) · [Verification scope, §4](paper.pdf#page=8)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/lascoux/linear-transfer/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

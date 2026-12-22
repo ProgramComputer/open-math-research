@@ -15,3 +15,5 @@ $H_w$ and $H_v$ have simple negative zeros for $n\ge3$, with exactly one zero of
 **🟨 Partial · Lean 4.37.0** for this application. Lean verifies the complete [coefficient order theorem](linear-transfer/README.md) used to sign the minors. The specialization of key polynomials, the Eulerian basis argument and the conclusion about zeros are written proofs.
 
 [Proof of the application](linear-transfer/application.md) · [Independent blind review](linear-transfer/blind-review.md) · [Exact computations](linear-transfer/check_application.py) · [Verification record](linear-transfer/verification.md) · [Manuscript](linear-transfer/paper.tex)
+
+[Theorem 2 and proof, pp. 4–8](linear-transfer/paper.pdf#page=4) · [LaTeX source](linear-transfer/paper.tex) · [Scope of the formalization, Section 4](linear-transfer/paper.pdf#page=8) · [Manuscript review](linear-transfer/manuscript-review.md)
