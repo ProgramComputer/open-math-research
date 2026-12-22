@@ -5,9 +5,10 @@
 \usepackage[T1]{fontenc}
 \usepackage[hidelinks,hypertexnames=false]{hyperref}
 \allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
 \title{Balanced arrays at fixed row cap and arbitrary dimension}
 \author{ProgramComputer}
-\date{}
+\date{26 November 2026 \quad Revised 22 December 2026}
 \newtheorem{theorem}{Theorem}
 
 \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
@@ -25,28 +26,49 @@ at the two ends with an integral estimate through the intervening
 range of quotas.
 \end{abstract}
 
-\section{Statement and context}
-The \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{balanced-array conjecture of Per Alexandersson}
-asks for real-rootedness throughout the parameter range.
-Write $a_k$ for the number of the arrays in the abstract, and set
+\section{The question and the result}
+Per Alexandersson~\cite{alex} asks whether the following polynomial has
+only real zeros for all integers $n\ge0$ and $1\le r\le d$.
+Let $a_k$ count labeled binary $n\times d$ arrays in which every row has
+at most $r$ ones and each column has exactly $k$ ones. We call $k$ the
+\emph{quota} and $r$ the \emph{row cap}. The total number $dk$ of ones
+cannot exceed $nr$, so we write
 \[
-  P_n^{(r,d)}(q)=\sum_{k=0}^{\lfloor nr/d\rfloor}a_kq^k.
+ D=\lfloor nr/d\rfloor,\qquad P(q)=P_n^{(r,d)}(q)=\sum_{k=0}^D a_kq^k .
 \]
-The following partial theorem gives a threshold uniform in dimension.
-\begin{theorem}
+At $d=1$ we have $P(q)=(1+q)^n$. For $d\ge2$ we prove simplicity as
+well as real-rootedness in the following range.
+\begin{theorem}\label{thm:main}
 For every integer $r\ge1$ there exists $N_r$ such that, for all integers
 $n\ge N_r$ and $d\ge\max(2,r)$, the polynomial $P_n^{(r,d)}$ has exactly
 $\lfloor nr/d\rfloor$ simple, strictly negative zeros.
 \end{theorem}
 
-The assertion is vacuous when $d>nr$. Thus each fixed cap has only
-finitely many pairs $(n,d)$ left outside this assertion. The proof
-gives an existential threshold and concerns real-rootedness and simplicity.
-At the excluded one-column case $r=d=1$, the polynomial is $(1+q)^n$.
-In particular the caps of any infinite sequence of distinct
-counterexamples to real-rootedness must tend to infinity.
+For $d>nr$ the polynomial is constant. Thus for a given cap only
+finitely many nonconstant cases lie outside the theorem.
+The proof gives an existential threshold.
 
 At every integer quota $0\le k\le D$, choose any row-size profile $(s_1,\dots,s_n)$ with $0\le s_j\le r$ and total $dk$, which is possible since $dk\le nr$. Assign successive blocks of lengths $s_j$ in the cyclic list of the $d$ column labels to the corresponding rows. No block repeats a label since $s_j\le d$, and each label occurs exactly $k$ times in the whole list of $dk$ positions. This realizes every such profile and gives $a_k>0$ throughout the degree range.
+
+The fixed-pair theorem~\cite{pair} allows its threshold to depend on $d$.
+Here the threshold is uniform in $d$. In the original proof of 26 November
+2026 this implied that the caps in any infinite sequence of distinct
+counterexamples would have to tend to infinity.
+
+The later uniform theorem~\cite{eventual} gives one absolute row threshold
+for all $d\ge2$ and all admissible caps. Together with coefficient
+separation~\cite{orient} for $d\ge n$ and the one-column formula, it leaves
+only finitely many possible exceptions. The threshold is ineffective.
+Real-rootedness for every row count remains open.
+
+\paragraph{Proof outline.}
+To find all $D$ roots we test $P(-x)$ at increasing positive radii and
+show that the signs alternate. Near either end of the coefficient sequence,
+$x=\sqrt{a_{k-1}/a_{k+1}}$ balances the two neighbors of the central term.
+Far from both ends, many terms can cancel. A second radius, chosen from
+the phase of an integral for $P(-x)$, makes the dominant conjugate terms
+reinforce each other. We compare the two radii where these arguments
+overlap to keep the tests in order.
 
 \input{main-proof.tex}
 
@@ -57,4 +79,50 @@ At every integer quota $0\le k\le D$, choose any row-size profile $(s_1,\dots,s_
 \input{fixed-cap-upper-quota.tex}
 \input{tall-sparse-transverse-saddle.tex}
 \input{fixed-cap-moving-u-localization.tex}
+
+\clearpage
+\section*{Credits and verification}
+ProgramComputer developed the argument with AI assistance.
+OpenAI Codex assisted with the revision and independent agents reviewed
+the written proof. No Lean or Rocq verification is claimed.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.3ex}
+\raggedright
+\bibitem{alex} Per Alexandersson,
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted, issue 2005},
+24 October 2026, opening conjecture and formula.
+See also \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids},
+\emph{SymCat}.
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex\#L301-L312}{Source revision 23b83c84, lines 301--312}.
+Accessed 22 December 2026.
+
+\bibitem{orient} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, 2026, theorem and real-rootedness consequence.
+
+\bibitem{full} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-linear-reduction.md}{Balanced arrays with at most 24 rows}, 2026, opening binomial multiplier argument for all $n$.
+
+\bibitem{pair} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/fixed-rank-eventual.pdf}{Eventual real-rootedness of balanced array polynomials with fixed column count}, 2026, Theorem 1.
+
+\bibitem{rank} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/rank-dependent/README.md}{Simple negative zeros at a rank-dependent dimension bound}, 2026, main theorem.
+
+\bibitem{gmw} Catherine Greenhill, Brendan D. McKay and Xiaoji Wang,
+\href{https://doi.org/10.1016/j.jcta.2005.03.005}{Asymptotic enumeration of sparse 0--1 matrices with irregular row and column sums},
+\emph{J. Combin. Theory Ser. A} \textbf{113} (2006), 291--324.
+Theorem 1.3 and \href{https://web.maths.unsw.edu.au/~csg/papers/irregular-final.pdf\#page=33}{Corollary 5.2, p.~33 of the authors' manuscript}.
+
+\bibitem{eventual} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/proof.md}{Uniform eventual real-rootedness for balanced arrays}, 2026, main theorem.
+
+\bibitem{convolution} Oliver Johnson and Christina Goldschmidt,
+\href{https://numdam.org/item/10.1051/ps\%3A2006008.pdf\#page=2}{Preservation of log-concavity on summation},
+\emph{ESAIM Probab. Stat.} \textbf{10} (2006), 206--215.
+Theorem 1.4 (Hoggar's convolution theorem).
+DOI \texttt{10.1051/ps:2006008}.
+
+\bibitem{poisson} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/1.8.E16}{Section 1.8(iv), Poisson's summation formula, equation (1.8.16)}.
+Use the shift $x=1/2$ for the alternating Gaussian sum.
+Accessed 22 December 2026.
+
+\end{thebibliography}
 \end{document}

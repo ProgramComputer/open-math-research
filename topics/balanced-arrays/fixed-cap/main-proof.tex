@@ -1,6 +1,6 @@
 \section{The dimension range that remains}
 
-A failure of the theorem would give a sequence with $n\to\infty$ at one fixed $r$. A bounded-dimensional subsequence is excluded by the fixed-pair eventual theorem when $r<d$ and by the unrestricted binomial multiplier theorem when $r=d\ge2$. We can therefore take $d\to\infty$. The rank-dependent dimension bound excludes $d\ge C_r\sqrt{n/\log n}$. On the remaining sequence $b=d^2/n\to0$. Write $T=nr/d$, $D=\lfloor T\rfloor$, so that $D/d\to\infty$. We prove the required signs for every sequence $d\to\infty$, $b\to0$ at fixed $r$. \href{https://github.com/ProgramComputer/open-math-research/blob/ba7ddfd7efb37cac33769f4fdfed749e1b5bf58a/topics/balanced-arrays/fixed-rank-eventual.pdf}{Fixed-pair theorem} \enspace \href{https://github.com/ProgramComputer/open-math-research/blob/ba7ddfd7efb37cac33769f4fdfed749e1b5bf58a/topics/balanced-arrays/finite-linear-reduction.md}{Unrestricted case} \enspace \href{https://github.com/ProgramComputer/open-math-research/tree/ba7ddfd7efb37cac33769f4fdfed749e1b5bf58a/topics/balanced-arrays/dense-regime/rank-dependent}{Rank-dependent theorem}
+A failure of the theorem would give a sequence with $n\to\infty$ at one fixed $r$. A bounded-dimensional subsequence is excluded by the fixed-pair eventual theorem~\cite{pair} when $r<d$ and by the unrestricted binomial multiplier theorem~\cite{full} when $r=d\ge2$. We can therefore take $d\to\infty$. Take $\varepsilon=1/10$ in the rank-dependent bound~\cite{rank}. Since $r$ is fixed, eventually $r\le n^{1/10}$, so the bound excludes $d\ge C_r\sqrt{n/\log n}$. On the remaining sequence $b=d^2/n\to0$. Write $T=nr/d$, $D=\lfloor T\rfloor$, so that $D/d\to\infty$. We prove the required signs for every sequence $d\to\infty$, $b\to0$ at fixed $r$.
 
 \section{Where the phases are attained}
 
@@ -20,7 +20,7 @@ For the centered characteristic function, the imaginary part differs from zero b
 \tag{M1}
 \end{equation}
 
-At a crossing, (M1) implies $y=k+O(1)$ if $k=O(d)$ or $T-k=O(d)$: in the lower case bound the minimum by $y$, solve for $y$ and substitute, and at the upper end apply the same argument to $T-y$. If both $k/d$ and $(D-k)/d$ tend to infinity, so do $y/d$ and $(T-y)/d$, since a bounded subsequence on either side would contradict (M1).
+At a crossing, (M1) implies $y=k+O(1)$ if $k=O(d)$ or $T-k=O(d)$. In the lower case bound the minimum by $y$, solve for $y$ and substitute, and at the upper end apply the same argument to $T-y$. If both $k/d$ and $(D-k)/d$ tend to infinity, so do $y/d$ and $(T-y)/d$, since a bounded subsequence on either side would contradict (M1).
 
 At $k/d\to c\in(0,\infty)$, we have $\mu=O(b)$ at $v_k$. The law of $S$ concentrates at zero, and the law with weights multiplied by $G(S)$ concentrates at one. Indeed their respective exceptional probabilities are $O(\mu)$ from the expansion in $dw=O(\mu)$ and $G(s)/G(1)\le r$. For a bounded integer-valued law with probability $1-O(\mu)$ at $s_0$, its characteristic argument at $\phi$ is $s_0\phi+O_r(\mu\phi)$ by centering at $s_0$. Hence $\arg\lambda_\phi=\phi+O_r(\mu\phi)$. Also $nV\phi^3=O(k/d^2)=o(1)$ at the crossing. Therefore $y(v_k)=k+1/2+o(1)$. At $(D-k)/d\to c\in(0,\infty)$ we have $r-\mu=O(b)$, and both laws concentrate at $r$ with exceptional probability $O_r(r-\mu)$, since $G(s)/G(r)$ is bounded. This gives $\arg\lambda_\phi=O_r((r-\mu)\phi)$ and $nV\phi^3=O((T-k)/d^2)=o(1)$. Thus $y(v_k)=k+o(1)$ there. The tilt satisfies
 
@@ -50,7 +50,7 @@ At $k/d\to c\in(0,\infty)$ or $(D-k)/d\to c\in(0,\infty)$, the endpoint coeffici
 =\sqrt{2\pi c}\sum_{m\in\mathbb Z}e^{-2\pi^2c(m+1/2)^2}>0 .
 \end{equation*}
 
-The equality is Gaussian Poisson summation. This proves the sign at both $x=t_k$ and $x=v_k^d$. \hyperref[sec:lower]{Lower-end coefficients} \enspace \hyperref[sec:upper]{Upper-end coefficients}
+The equality is Gaussian Poisson summation~\cite{poisson}. This proves the sign at both $x=t_k$ and $x=v_k^d$. \hyperref[sec:lower]{Lower-end coefficients} \enspace \hyperref[sec:upper]{Upper-end coefficients}
 
 \section{Alternation between the two ends}
 

@@ -1,7 +1,5 @@
 \section{All roots at small corank in the below-cap comparison range}\label{sec:small-corank-subquadratic}
 
-2026-11-26 \enspace Private research note
-
 There is an absolute constant $C_*>0$ such that the following holds. Let $n\ge2$, $d\ge2$, and $1\le r\le d$. If $d\le n$ and
 
 \begin{equation}
@@ -39,7 +37,7 @@ The root-circle bound gives
 \tag{T3}
 \end{equation}
 
-Here and below we use the full-rank root-circle and variance estimates in the below-cap proof. To apply the local variance near the right endpoint, reflect its argument. The law of $L$ has weights proportional to $\binom n\ell^d t^{-\ell}$, so if $m$ is a mode the same mode estimate gives $\mathbb E(L-m)^2\le C_2(1+m/d)$. The law of $K$ is a sum of independent Bernoulli variables with success parameters $t/(t+\rho_j)$, and the law of $L$ is the reflected sum. On the disk boundary the number of full-rank moduli below $t$ is $i$ or $i-1$. The discrepancy of each Bernoulli parameter from its corresponding threshold indicator is at most twice its variance term. Thus $|\mathbb E L-j|\le1+2\mathrm{Var}(L)$. Combining these bounds gives $m\le j+C_3(1+m/d)$. For large enough $d$, absorb $C_3m/d$ and conclude
+The spacing and circle bounds~\cite{circles} apply because $n,d\ge2$. We also use the local variance estimate from the comparison below the row cap~\cite{transfer}. To apply the local variance near the right endpoint, reflect its argument. The law of $L$ has weights proportional to $\binom n\ell^d t^{-\ell}$, so if $m$ is a mode the same mode estimate gives $\mathbb E(L-m)^2\le C_2(1+m/d)$. The law of $K$ is a sum of independent Bernoulli variables with success parameters $t/(t+\rho_j)$, and the law of $L$ is the reflected sum. On the disk boundary the number of full-rank moduli below $t$ is $i$ or $i-1$. The discrepancy of each Bernoulli parameter from its corresponding threshold indicator is at most twice its variance term. Thus $|\mathbb E L-j|\le1+2\mathrm{Var}(L)$. Combining these bounds gives $m\le j+C_3(1+m/d)$. For large enough $d$, absorb $C_3m/d$ and conclude
 
 \begin{equation*}
 m=O(j+1),\qquad
@@ -97,14 +95,14 @@ The coefficient ratios are strictly decreasing throughout the support. At each g
 \item For a fixed sufficiently large $A$, take $d=\lceil A\sqrt{n\log(n+1)}\rceil$. This covers $1\le c\le\lfloor A^2\log(n+1)/1000\rfloor$ eventually.
 \end{itemize}
 
-Both examples have $n/d^2\to0$. The argument leaves larger corank outside condition (T1) open.
+Both examples have $n/d^2\to0$. The transfer proved here requires the corank restriction in (T1). The later uniform theorem~\cite{eventual} covers all coranks for sufficiently large $n$.
 
 \subsection{Transfer to a corank bound in the row count}
 
-Suppose the separate universal height theorem is available in the form $n\ge C_Hd^{5/3}$ for some absolute $C_H\ge1$. Combining it with (T1) gives an absolute constant $\kappa>0$ for which every cap with $d-r\le\kappa n^{1/5}$ has all roots real, and simple negative for $d\ge2$. In fact, if $d\le(n/C_H)^{3/5}$, apply the height theorem. If $(n/C_H)^{3/5}<d\le n$, then
+Let $C_H\ge1$ be a valid constant in Theorem~\ref{thm:main}, increasing it if necessary. Combining that theorem with (T1) gives an absolute constant $\kappa>0$ for which every cap with $d-r\le\kappa n^{1/5}$ has all roots real, and simple negative for $d\ge2$. In fact, if $d\le(n/C_H)^{3/5}$, apply the height theorem. If $(n/C_H)^{3/5}<d\le n$, then
 
 \begin{equation*}
 b=\frac{d^2}{n}>C_H^{-6/5}n^{1/5}.
 \end{equation*}
 
-For sufficiently large $n$ this is at least $C_*\log(n+1)$. Choose $\kappa\le C_H^{-6/5}/1000$ to get $d-r\le b/1000$. The theorem above then applies with its same integer join: the cap condition gives $\lceil n(d-r)/d\rceil\le d/1000+1<\lfloor d/10\rfloor$ for large $d$, leaving the join index internal. The disk transfer and the capped-center comparison use only this cap condition and the logarithmic lower bound on $b$. For $d>n$, use normalized coefficient separation. Full rank handles the remaining finitely many row counts after decreasing $\kappa$ so that $\kappa n^{1/5}<1$ at those counts. For $d=1$, the polynomial is $(1+q)^n$.
+For sufficiently large $n$ this is at least $C_*\log(n+1)$. Choose $\kappa\le C_H^{-6/5}/1000$ to get $d-r\le b/1000$. The same choice of joining index works here. The cap condition gives $\lceil n(d-r)/d\rceil\le d/1000+1<\lfloor d/10\rfloor$ for large $d$, leaving the join index internal. The disk transfer and the capped-center comparison use only this cap condition and the logarithmic lower bound on $b$. For $d>n$, use normalized coefficient separation. Full rank handles the remaining finitely many row counts after decreasing $\kappa$ so that $\kappa n^{1/5}<1$ at those counts. For $d=1$, the polynomial is $(1+q)^n$.

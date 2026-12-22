@@ -75,7 +75,7 @@ A_i=[w^{di}]H(w)^n,\qquad K_i=\frac{\binom ni^d}{\binom{nd}{di}},
 \end{equation*}
 For a row profile $\mathbf s$ with sum $M=di$ and $s_j\le r$,
 the maximum row and column degrees are at most $r$ and $i$.
-The Greenhill--McKay--Wang hypothesis
+The Greenhill--McKay--Wang hypothesis~\cite{gmw}
 $ri/M^{2/3}=O(d^{-1/3})$ holds, and $M\to\infty$.
 The normalized row variance is
 $R/[n\mu_i(1-p_i)]$ for $R=\sum_j(s_j-\mu_i)^2$.
@@ -91,7 +91,7 @@ K_i\prod_j\binom d{s_j}
 \end{equation}
 Every profile of total $di$ under the cap is feasible. Assign successive blocks of lengths $s_j$ in the cyclic list of column labels to the rows. Since $s_j\le d$, the labels within each row are distinct, and each label is used exactly $i$ times across all $di$ positions.
 
-No near-regularity or aspect ratio assumption is needed. \href{https://doi.org/10.1016/j.jcta.2005.03.005}{Greenhill--McKay--Wang, Theorem 1.3 and Corollary 5.2} / \href{https://web.maths.unsw.edu.au/~csg/papers/irregular-final.pdf#page=33}{Authors' text, Corollary 5.2}
+No near-regularity or aspect ratio assumption is needed.
 
 The weights $\prod_j\binom d{s_j}/A_i$ at total $M$ are the
 law of the $n$ tilted sizes conditioned on $T_n=M$.
@@ -101,7 +101,7 @@ R=M(1-\mu_i)+U,\qquad 0\le U\le(r-1)M.
 \end{equation*}
 Here the seemingly constant exponent $-1/2$ in (L4) cancels
 the linear contribution of the squares. To control $U$ after
-conditioning, use (L3):
+conditioning, use (L3) to obtain
 \begin{equation*}
 \begin{aligned}
 \frac{\mathbb E[U\mid T_n=M]}M

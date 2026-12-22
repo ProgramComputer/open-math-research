@@ -1,0 +1,24 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "ea3d7a22fc3c032958f32e2b1620f3e4b57eeadf99435fa30e5c05fbcf017ee9",
+    "manuscript-review.md": "f8c14739d1ffd939b1186f8cc0deace91b502b3285dd5b5904861749f37efcbc"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "dccc25170a67fc4f96c55b6d2ffddff60fd5701c35a3220a3229869684cdb3e1",
+    "main-proof.tex": "d21facad5016139d6f91a45c0fefe23915b109d2d9a470aaff653ac1e87750f9",
+    "fixed-profile-balance-llclt.tex": "4394b3b78f3f1cdec18da36c5ba1f785e561cd95d62551b392dfac9e7ae99ee0",
+    "balanced-fixed-rank-lower-edge.tex": "9107bf1d74c4d452e75973ae6d7ff0fd82a83576add97262fb18a96a470c1228",
+    "fixed-cap-upper-quota.tex": "be5b963f34451057d61de4ac4ee4c81c1f3068016ed4633c9bc9297e073a0d8f",
+    "tall-sparse-transverse-saddle.tex": "ef9686f098fdebdb60effa82189d73aa698d6d6e6b985edf1493c295d28c621d",
+    "fixed-cap-moving-u-localization.tex": "41f6faf5a2f69b6d550fa4644175ee7ce956258b3de0705a8c562e1fbe474c78",
+    "paper.pdf": "347d0c18b57b0d1d4828ba4c42d6b6ec1ef3d9bec25e6faeac0984bf2a4a87cf"
+  }
+}

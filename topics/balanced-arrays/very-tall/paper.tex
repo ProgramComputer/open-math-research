@@ -8,7 +8,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Simple negative zeros for very tall balanced arrays}
 \author{ProgramComputer}
-\date{}
+\date{26 November 2026 \quad Revised 22 December 2026}
 \newtheorem{theorem}{Theorem}
 \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
 \begin{document}
@@ -23,21 +23,44 @@ The proof combines adjacent coefficient estimates near the two ends
 with an evaluation of the balance integral at a pair of dominant phases.
 \end{abstract}
 
-\section{Statement}
-The \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{balanced-array conjecture of Per Alexandersson}
-asks for real-rootedness throughout the parameter range.
-For the labeled arrays in the abstract let $a_k$ count those with
-each column sum equal to $k$, and write
+\section{The question and the result}
+Per Alexandersson~\cite{alex} asks whether the following polynomial has
+only real zeros for all integers $n\ge0$ and $1\le r\le d$.
+Let $a_k$ count labeled binary $n\times d$ arrays in which every row has
+at most $r$ ones and each column has exactly $k$ ones. We call $k$ the
+\emph{quota} and $r$ the \emph{row cap}. The total number $dk$ of ones
+cannot exceed $nr$, so we write
 \[
-P_n^{(r,d)}(q)=\sum_{k=0}^{\lfloor nr/d\rfloor}a_kq^k.
+ D=\lfloor nr/d\rfloor,\qquad P(q)=P_n^{(r,d)}(q)=\sum_{k=0}^D a_kq^k .
 \]
-\begin{theorem}
+At $d=1$ we have $P(q)=(1+q)^n$. For $d\ge2$ we prove simplicity as
+well as real-rootedness in the following range.
+\begin{theorem}\label{thm:main}
 There exists $C>0$ such that for every integer $d\ge2$, every $1\le r\le d$,
 and every integer $n\ge Cd^4\log(d+1)$, the polynomial $P_n^{(r,d)}$
 has $\lfloor nr/d\rfloor$ simple, strictly negative zeros.
 \end{theorem}
 
-Thus a counterexample to the all-parameter real-rootedness conjecture must have $n<Cd^4\log(d+1)$ for the existential absolute constant $C$ in the theorem. The original conjecture remains open.
+The constant is existential.
+
+The threshold in the fixed-cap theorem~\cite{fixed} depends on the cap. The quartic-logarithmic bound here allows all caps to vary
+with $d$. It was an intermediate step towards a threshold independent of $d$.
+
+The later uniform theorem~\cite{eventual} gives one absolute row threshold
+for all $d\ge2$ and all admissible caps. Together with coefficient
+separation~\cite{orient} for $d\ge n$ and the one-column formula, it leaves
+only finitely many possible exceptions. The threshold is ineffective.
+Real-rootedness for every row count remains open.
+
+\paragraph{Proof outline.}
+We seek increasing radii $x$ at which $P(-x)$ alternates in sign.
+Ratios of adjacent coefficients supply the tests near the two ends of
+the quota range. Between them we choose a positive row weight so that the
+two main contributions to a Fourier integral have the prescribed sign.
+The estimates depend on the mean tilted row size. Near zero, empty rows
+and singletons localize the integral. Near the cap, the deficit from a full
+row plays the same role. Between these ranges the row variance stays
+bounded below, which separates the dominant phases from the others.
 
 \input{main-proof.tex}
 
@@ -47,4 +70,42 @@ Thus a counterexample to the all-parameter real-rootedness conjecture must have 
 \input{very-tall-nearly-empty.tex}
 \input{very-tall-interior-saddle.tex}
 \input{growing-cap-upper-saddle.tex}
+
+\section*{Credits and verification}
+ProgramComputer developed the argument with AI assistance.
+OpenAI Codex assisted with the revision and independent agents reviewed
+the written proof. No Lean or Rocq verification is claimed.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.3ex}
+\raggedright
+\bibitem{alex} Per Alexandersson,
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted, issue 2005},
+24 October 2026, opening conjecture and formula.
+See also \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids},
+\emph{SymCat}.
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex\#L301-L312}{Source revision 23b83c84, lines 301--312}.
+Accessed 22 December 2026.
+
+\bibitem{orient} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, 2026, theorem and real-rootedness consequence.
+
+\bibitem{full} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-linear-reduction.md}{Balanced arrays with at most 24 rows}, 2026, opening binomial multiplier argument for all $n$.
+
+\bibitem{fixed} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/fixed-cap/paper.tex}{Balanced arrays at fixed row cap and arbitrary dimension}, 2026, Theorem 1 and Appendices D and E.
+
+\bibitem{eventual} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/proof.md}{Uniform eventual real-rootedness for balanced arrays}, 2026, main theorem.
+
+\bibitem{convolution} Oliver Johnson and Christina Goldschmidt,
+\href{https://numdam.org/item/10.1051/ps\%3A2006008.pdf\#page=2}{Preservation of log-concavity on summation},
+\emph{ESAIM Probab. Stat.} \textbf{10} (2006), 206--215.
+Theorem 1.4 (Hoggar's convolution theorem).
+DOI \texttt{10.1051/ps:2006008}.
+
+\bibitem{poisson} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/1.8.E16}{Section 1.8(iv), Poisson's summation formula, equation (1.8.16)}.
+Use the shift $x=1/2$ for the alternating Gaussian sum.
+Accessed 22 December 2026.
+
+\end{thebibliography}
 \end{document}
