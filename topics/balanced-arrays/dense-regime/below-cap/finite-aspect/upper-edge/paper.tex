@@ -8,14 +8,17 @@
 \newcommand{\Var}{\mathrm{Var}}
 \title{Row deficits and the outer roots of balanced binary arrays}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026\\{\small Revised December 22, 2026}}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
-We estimate adjacent quota ratios for capped binary matrices by counting rows that still admit a new entry. Transferring deficit between two rows controls this count even after imposing all column margins. A dummy row reduces the needed comparisons to regular column margins. If $d\le n$, $d\to\infty$ and the relative cap stays away from zero and one, the method isolates at least a constant times $\min(d,(n^2/d)^{1/3})$ of the largest roots as simple and negative. The criterion is finite and explicit. For one million rows, 250,000 columns and cap 127,000, it certifies 95 outer roots. Together with an interior test, 5,518 of the 508,000 roots remain unclassified.
+We estimate adjacent quota ratios for capped binary matrices by counting rows that still admit a new entry. Transferring deficit between two rows controls this count even after imposing all column margins. A dummy row reduces the needed comparisons to regular column margins. If $d\le n$, $d\to\infty$ and the relative cap stays away from zero and one, the method isolates at least a constant times $\min(d,(n^2/d)^{1/3})$ of the largest roots as simple and negative. The criterion is finite and explicit. For one million rows, 250,000 columns and cap 127,000, it certifies 95 outer roots. This test and an interior estimate leave 5,518 of the 508,000 roots in an intervening annulus. A later proof classifies all 508,000.
 \end{abstract}
 
-Fix $n,d\ge2$ and a proper cap $1\le r<d$. Let $a_k$ be the number of labeled $n\times d$ binary matrices with each column sum $k$ and all row sums at most $r$. Set $P(z)=\sum_{k=0}^D a_kz^k$, where $D=\lfloor nr/d\rfloor$. Every quota through $D$ is feasible by allocating consecutive cyclic row positions to the ones in successive columns. Alexandersson asks whether all zeros of $P$ are real~\cite{original}.
+\section*{Introduction}
+
+Fix $n,d\ge2$ and a proper cap $1\le r<d$. Let $a_k$ be the number of labeled $n\times d$ binary matrices with each column sum $k$ and all row sums at most $r$. Set $P(z)=\sum_{k=0}^D a_kz^k$, where $D=\lfloor nr/d\rfloor$. Every quota through $D$ is feasible by allocating consecutive cyclic row positions to the ones in successive columns. Per Alexandersson~\cite{original} asks for real-rootedness at every $n\ge0$ and $1\le r\le d$. The uniform eventual theorem~\cite{eventual} gives a single threshold $N$ for all $d\ge2$ and $1\le r\le d$. All zeros are simple and negative for $n\ge N$, but the value of $N$ is unknown. Here we seek an explicit test near the largest feasible quota, where new entries compete for the last units of unused row capacity. We first estimate the number of rows that can accept a one. We then compare those estimates along two paths of column insertions to obtain a bound on adjacent coefficients.
 
 Put $c=d-r$, $R=rc/d$. For nonnegative integers $s$, define
 \begin{equation}\label{delta}
@@ -48,7 +51,7 @@ For the lower bound, the occupied indicators of two distinct rows in a single ma
 \[
  [\mathbf z^{\mathbf t}]\,e_K(\mathbf z)^{d-1}\prod_i(x_i+z_i).
 \]
-The total degree constraint fixes the marked column size. Elementary symmetric polynomials are stable, and products, coefficient extraction and real specialization preserve stability or give zero. The multiaffine Rayleigh inequality gives the stated covariance bound, also after taking complements~\cite{bbl}. Column symmetry now implies $\E Y\ge m$.
+The total degree constraint fixes the marked column size. Elementary symmetric polynomials are stable, and products, coefficient extraction and real specialization preserve stability or give zero. The resulting polynomial is multiaffine in the hole markers $x_i$ and nonzero by feasibility. At $\mathbf x=\mathbf1$, the Rayleigh inequality of Borcea, Br\"and\'en and Liggett~\cite[Theorem~4.1]{bbl} bounds each mixed second derivative times the polynomial by the product of the two first derivatives. Dividing by the square of the normalizing constant gives nonpositive covariance for two holes. Complementing both indicators leaves their covariance unchanged. Column symmetry now implies $\E Y\ge m$.
 
 Condition on the set $I$ of columns occupied by the larger row. Writing $a_0,b_0$ for the two row labels, mark the holes of the smaller row using the stable polynomial
 \[
@@ -56,7 +59,7 @@ Condition on the set $I$ of columns occupied by the larger row. Writing $a_0,b_0
  \prod_{i\notin\{a_0,b_0\}} e_{t_i}(\mathbf z)
  \prod_{h=1}^d(x_h+z_h).
 \]
-Specialize $x_h$ to one on $I$ and a common variable off $I$. The resulting generating polynomial has nonnegative coefficients and real nonpositive roots, so the number of marked holes is distributed as a sum of independent Bernoulli variables, including deterministic ones. Taking its complement off $I$ gives the same representation for $Y$. By symmetry its law is independent of the choice of $I$, and $\Var Y\le\E Y$. Cauchy--Schwarz gives $\E[Y/(Y+b-a+1)]\ge(\E Y)^2/\E[Y(Y+b-a+1)]$ when $\E Y>0$, proving \eqref{switch}. The zero-mean case is immediate.
+Specialize $x_h$ to one on $I$ and a common variable off $I$. The resulting generating polynomial has nonnegative coefficients and real nonpositive roots, so the number of marked holes is distributed as a sum of independent Bernoulli variables, including deterministic ones. Taking its complement off $I$ gives the same representation for $Y$. Any two supports $I$ of size $b$ are related by a column permutation. All column margins are equal, so the permutation bijects the corresponding conditional ensembles and preserves the count $Y$. Thus its law is independent of $I$ and $\Var Y\le\E Y$. Cauchy--Schwarz gives $\E[Y/(Y+b-a+1)]\ge(\E Y)^2/\E[Y(Y+b-a+1)]$ when $\E Y>0$, proving \eqref{switch}. The zero-mean case is immediate.
 
 The comparison also applies to the row-profile counts when exactly $\ell$ columns have sum $q+1$ and the rest have sum $q$. Allow the set of higher columns to range over its $\binom d\ell$ possible choices. Add one distinguished row with ones in precisely the lower columns. All augmented columns now have sum $q+1$. Fixing its row degree $d-\ell$ preserves the count bijectively. The new row-profile count is $\binom d\ell$ times the count for any specified higher set, by relabeling columns. This factor cancels when transferring a unit between two original rows.
 
@@ -68,7 +71,7 @@ Under any feasible fixed margins of this nearly equal form, use the uniform meas
 \end{equation}
 To prove this, fix all row degrees except those of two labeled rows. Denote these other degrees by $T$. Write the two slacks as $u,v$ with fixed total $t=u+v$. The conditional masses of $(j,t-j)$ are proportional to symmetric weights $W_j$ for $0\le j\le t$, with zero outside the feasible range. By balancing the row sizes, these weights increase toward the middle. The same monotonicity follows directly on each fiber of fixed entries outside the two rows. Hence $\gamma=1-(t+1)\Pr(u=0\mid T)\ge0$.
 
-Suppose $t<r$. All splits are feasible: in the augmented regular matrix any row degrees within $[0,d]$ of the prescribed total can be realized by putting their ones in successive cyclic blocks of columns. For $j\le t/2$ compare $W_j$ to the most unequal split $W_0$. Each step $i\to i-1$ for $1\le i\le j$ is a move as in \eqref{switch}, with degree difference $t-2i$ and $m\ge(r-t)(1-r/d)=R(1-t/r)$. Thus
+Suppose $t<r$. All splits are feasible. In the augmented regular matrix any row degrees within $[0,d]$ of the prescribed total can be realized by putting their ones in successive cyclic blocks of columns. For $j\le t/2$ compare $W_j$ to the most unequal split $W_0$. Each step $i\to i-1$ for $1\le i\le j$ is a move as in \eqref{switch}, with degree difference $t-2i$ and $m\ge(r-t)(1-r/d)=R(1-t/r)$. Thus
 \[
  \log(W_j/W_0)\le\frac{j(t+1-j)}{R(1-t/r)}.
 \]
@@ -76,7 +79,7 @@ For a realized split use $j=\min(u,v)$, so $j(t+1-j)=uv+\min(u,v)$. The inequali
 \[
  1-W_0/W_j\le (uv+\min(u,v))/R+t/r .
 \]
-For $t\ge r$ the right-hand side is at least one, so the same bound holds on every realized split. Conditional expectation of the left-hand side gives $\gamma$: when $W_0>0$ all splits have positive weight by balancing, and when $W_0=0$ this expectation equals one. Row exchangeability gives $\E\min(u,v)\le s/n$, $\E t=2s/n$, and $\E uv\le s(s-1)/(n(n-1))$, the last bound by expanding $s(s-1)$. When $uv=0$ the realized split is an endpoint, and its loss is zero. On $uv>0$ we have $u+v\le2uv$ and $\min(u,v)\le uv$. This gives the second alternative in \eqref{delta} and proves $0\le\E\gamma\le\delta(s)$.
+For $t\ge r$ the right-hand side is at least one, so the same bound holds on every realized split. Conditional expectation of the left-hand side gives $\gamma$ because when $W_0>0$ all splits have positive weight by balancing, and when $W_0=0$ this expectation equals one. Row exchangeability gives $\E\min(u,v)\le s/n$, $\E t=2s/n$, and $\E uv\le s(s-1)/(n(n-1))$, the last bound by expanding $s(s-1)$. When $uv=0$ the realized split is an endpoint, and its loss is zero. On $uv>0$ we have $u+v\le2uv$ and $\min(u,v)\le uv$. This gives the second alternative in \eqref{delta} and proves $0\le\E\gamma\le\delta(s)$.
 
 Finally for a fixed row $i$ sum $1-(u_i+u_j+1)\mathbf1_{u_i=0}$ over all $j\ne i$. Its expectation is $(n-1)\E\gamma$, while the sum itself is $(n-1)-(s+n-1)\mathbf1_{u_i=0}$. The identity $\E M/n=1-\Pr(u_i=0)$ proves \eqref{active}.
 
@@ -87,20 +90,20 @@ Let $L(s)=(cns/(n+s-1)+s)/d$. By \eqref{active} the expected availability in a l
 \[
  L(s)+\frac{c n(n-1)}{d(n+s-1)}\delta(s)+\frac\ell d.
 \]
-Adding one to that column multiplies the matrix count by $\E A_h/(q+1)$: insertion counts all available positions and the reverse deletion has $q+1$ choices. Compare the two paths which increment all columns from $k-1$ to $k$ and from $k$ to $k+1$ in the same order. At step $\ell$ the second path has slack $s=e-\ell$ and the first has slack $s+d$. Both paths are feasible, for example by the cyclic row construction with variable column sizes. The telescoped ratio has a factor $(k+1)/k$ per step. For the two expected availabilities subtract the upper bound at $s$ from the lower bound at $s+d$. Using
+Adding one to that column multiplies the matrix count by $\E A_h/(q+1)$. Insertion counts all available positions and the reverse deletion has $q+1$ choices. Compare the two paths which increment all columns from $k-1$ to $k$ and from $k$ to $k+1$ in the same order. At step $\ell$ the second path has slack $s=e-\ell$ and the first has slack $s+d$. Both paths are feasible, for example by the cyclic row construction with variable column sizes. The telescoped ratio has a factor $(k+1)/k$ per step. For the two expected availabilities subtract the upper bound at $s$ from the lower bound at $s+d$. Using
 \[
  L(s+d)-L(s)=1+\frac{c n(n-1)}{(n+s-1)(n+s+d-1)}
 \]
-and $\ell/d\le1$, the difference is at least $H$: indeed the relative error term $\delta(s)(n+s+d-1)/d$ is at most $X$, and $s\le e$. The second availability is positive and at most $n-k$. As $M\le s$, it is also at most $(c+1)s/d+\ell/d\le(c+1)e/d+1$. Taking the product proves Theorem~\ref{edge}'s curvature inequality.
+and $\ell/d\le1$, the difference is at least $H$ because the relative error term $\delta(s)(n+s+d-1)/d$ is at most $X$, and $s\le e$. The second availability is positive and at most $n-k$. As $M\le s$, it is also at most $(c+1)s/d+\ell/d\le(c+1)e/d+1$. Taking the product proves Theorem~\ref{edge}'s curvature inequality.
 
-For its root conclusion, the stated test gives $d\log(1+H/B)\ge dH/(B+H)>\log9$. It persists as $k$ increases, since $e$ decreases while $H$ increases and $B$ decreases on $X<1$. At each certified geometric radius $v_i=\sqrt{a_{i-1}/a_{i+1}}$, the immediate neighboring terms have relative magnitude $\tau<1/3$. All further outward ratios are at most $\tau$ by ordinary log-concavity of the array coefficients~\cite{orient}. Their total relative magnitude is at most $2\tau/(1-\tau)<1$. The central monomial therefore gives exactly $i$ roots inside, no boundary root and sign $(-1)^i$ at $-v_i$. The counts order the radii strictly. Adjacent signs and the leading sign isolate the largest $D-k$ roots, one per interval on the negative ray; the counts imply simplicity.
+For its root conclusion, the stated test gives $d\log(1+H/B)\ge dH/(B+H)>\log9$. It persists as $k$ increases, since $e$ decreases while $H$ increases and $B$ decreases on $X<1$. At each certified geometric radius $v_i=\sqrt{a_{i-1}/a_{i+1}}$, the immediate neighboring terms have relative magnitude $\tau<1/3$. All further outward ratios are at most $\tau$ by ordinary log-concavity of the array coefficients~\cite{orient}. Their total relative magnitude is at most $2\tau/(1-\tau)<1$. The central monomial therefore gives exactly $i$ roots inside, no boundary root and sign $(-1)^i$ at $-v_i$. The counts order the radii strictly. Adjacent signs and the leading sign isolate the largest $D-k$ roots, one per interval on the negative ray. The counts imply simplicity.
 
 \section{Scope and a finite example}
 For a simple dimension-uniform consequence, suppose $n\ge d\ge4$, put $\beta=\min(r,c)/d$, $t=e/n$, and $A=d^2/n$. If
 \begin{equation}\label{uniform}
  256e(1+e/n)^2\le d\min(r,c),
 \end{equation}
-the $D-k$ largest roots are simple and negative. Indeed $R\ge\beta d/2$ and $\delta(e)\le4t(1+t)/(\beta d)$, so $X\le8t(1+t)^2/(\beta A)\le1/32$. This gives $H\ge\beta d/[8(1+t)^2]$; here $n-1\ge n/2$ and $d\le n$. Since $B\le 2e+1\le3nt$, we have $B/(dH)+1/d\le24/256+1/d<1/\log9$. Theorem~\ref{edge} applies.
+the $D-k$ largest roots are simple and negative. Indeed $R\ge\beta d/2$ and $\delta(e)\le4t(1+t)/(\beta d)$, so $X\le8t(1+t)^2/(\beta A)\le1/32$. This gives $H\ge\beta d/[8(1+t)^2]$ since $n-1\ge n/2$ and $d\le n$. Since $B\le 2e+1\le3nt$, we have $B/(dH)+1/d\le24/256+1/d<1/\log9$. Theorem~\ref{edge} applies.
 
 If $\beta$ is bounded below and $d\to\infty$ with $d\le n$, this isolates at least a constant times
 \[
@@ -114,13 +117,18 @@ There is a sharper finite guarantee when $n\ge d^2$, $d\ge16$, and $d/4\le r\le3
 \]
 As $c\ge4$ and $B\le(c+1)d/16+1$, we have $B/(dH)+1/d<2(1+1/c)/16+2/(dc)+1/d\le1/4<1/\log 9$. When $n=d^2$ this gives at least $\lfloor d/16\rfloor$ simple outer roots.
 
-At $n=10^6,d=250000,r=127000$, $D=508000$. At $k=D-95$ the exact rational test gives $X<1$ and $dH/(n-k+H)>11/5>\log9$. Thus the 95 largest roots are simple and negative. In the other direction, the interior theorem~\cite{finite} and its lower-quota geometric tests give consecutive certified radii through $k=502387$. Indeed $n\Pr\{\mathrm{Bin}(d,(k+3)/n)>r\}$ is at most $1/100$ there and increases in $k$. The included integer interval computation sums binomial masses relative to their mode in both directions with outward rounding; omitted masses are bounded by the last upper weight times $d$ because subsequent ratios are at most one. It also certifies that the next quota fails this particular binomial-tail test. The two root counts delimit disjoint simple-root intervals. The intervening annulus has exactly $507905-502387=5518$ roots counted with multiplicity. The argument leaves their types open.
+At $n=10^6,d=250000,r=127000$, $D=508000$. At $k=D-95$ the exact rational test gives $X<1$ and $dH/(n-k+H)>11/5>\log9$. Thus the 95 largest roots are simple and negative. In the other direction, the interior theorem~\cite{finite} and its lower-quota geometric tests give consecutive certified radii through $k=502387$. Indeed $n\Pr\{\mathrm{Bin}(d,(k+3)/n)>r\}$ is at most $1/100$ there and increases in $k$. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/finite-aspect/upper-edge/verify.py}{integer interval computation} sums binomial masses relative to their mode in both directions with outward rounding. Omitted masses are bounded by the last upper weight times $d$ because subsequent ratios are at most one. It also certifies that the next quota fails this particular binomial-tail test. The two root counts delimit disjoint simple-root intervals. The intervening annulus has exactly $507905-502387=5518$ roots counted with multiplicity. This remainder measures the limits of this pair of tests. Later estimates~\cite{complete} classify all 508,000 roots as simple and negative. A separate \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/finite-aspect/upper-edge/verify-profiles.py}{small-profile enumeration} checks the extension identities and availability bounds on 84 feasible cases. The general all-height conjecture remains open.
+
+\paragraph{Credits and verification.} An independent AI-assisted argument also gave the middle-cap estimate for $n\ge d^2$. OpenAI Codex assisted ProgramComputer with this revision. Independent AI agents reviewed the written argument. No Lean or Rocq proof of this result is claimed.
 
 \begin{thebibliography}{9}
-\bibitem{original} P. Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. The symmetric functions catalog, accessed November 26, 2026.
+\raggedright
+\bibitem{original} Per Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. Unnumbered conjecture under \emph{Graphs, matroids and arrays} in \emph{The symmetric functions catalog}, consulted December 22, 2026.
 \bibitem{regular} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/14a7c082563830be7b42e5353c2269944a4260b5/topics/balanced-arrays/effective-upper-curvature/proof.md}{An effective upper-edge coefficient inequality for actual balanced arrays}, section on regular rows and two column margins, 2026.
-\bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett. \href{https://doi.org/10.1090/S0894-0347-08-00618-8}{Negative dependence and the geometry of polynomials}. J. Amer. Math. Soc. 22 (2009), 521--567.
-\bibitem{orient} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/14a7c082563830be7b42e5353c2269944a4260b5/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, 2026.
-\bibitem{finite} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/tree/17e640e165d419c3e628cb0141a5db1523d7f6be/topics/balanced-arrays/dense-regime/below-cap/finite-aspect}{A finite bound for the number of unlocated balanced-array roots}, 2026.
+\bibitem{bbl} J. Borcea, P. Br\"and\'en and T. M. Liggett. \href{https://doi.org/10.1090/S0894-0347-08-00618-8}{Negative dependence and the geometry of polynomials}. J. Amer. Math. Soc. 22 (2009), 521--567. See \href{https://arxiv.org/pdf/0707.2340v2}{arXiv:0707.2340v2}, Theorem~4.1, p.~21.
+\bibitem{orient} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}. Extension-ratio theorem and coefficient separation, 2026.
+\bibitem{finite} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/finite-aspect/paper.tex}{A finite bound for the number of unlocated balanced-array roots}. Theorem~2 and edge estimates, 2026.
+\bibitem{eventual} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Eventual negative zeros for balanced arrays}. Uniform theorem and proof, 2026.
+\bibitem{complete} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/finite-aspect/marked-row/complete-instance/README.md}{Simple negative roots at one million rows}. Finite theorem and sign intervals, 2026.
 \end{thebibliography}
 \end{document}
