@@ -9,14 +9,17 @@
 \newcommand{\Var}{\mathrm{Var}}
 \title{Simple negative roots of balanced-array polynomials\\at square-root dimension near full row capacity}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026\\{\small Revised December 22, 2026}}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
 Consider labeled binary arrays with a common column sum and a common upper bound on row sums. We give an explicit condition under which the generating polynomial in the column sum has only simple negative zeros. At a geometric midpoint between consecutive unrestricted root moduli, the variance of the tilted column sum is controlled by the number of root moduli beyond that midpoint. This local bound makes a perturbation argument effective at dimension of order $\sqrt{n\log n}$. The resulting bound is $d^2\ge16384n\log(n+1)$ and $50n(d-r)\le29d^2$, where $d$ is the dimension and $r$ the row cap.
 \end{abstract}
 
-For positive integers $n,d$ and $1\le r\le d$, let $a_k$ count the $n\times d$ binary matrices with labeled rows and columns, column sums all $k$, and every row sum at most $r$. Put $P(z)=\sum_k a_k z^k$ and $D=\lfloor nr/d\rfloor$. Every $0\le k\le D$ occurs: fill column $j$, starting with $j=0$, in the $k$ consecutive row positions numbered $jk,\ldots,jk+k-1$ modulo $n$. The maximum row sum is $\lceil dk/n\rceil$. Above $D$ the total row capacity is insufficient. Alexandersson asks whether $P$ is always real-rooted~\cite{symcat}.
+\section*{Introduction}
+
+For positive integers $n,d$ and $1\le r\le d$, let $a_k$ count the $n\times d$ binary matrices with labeled rows and columns, column sums all $k$, and every row sum at most $r$. Put $P(z)=\sum_k a_k z^k$ and $D=\lfloor nr/d\rfloor$. Every $0\le k\le D$ occurs. Fill column $j$, starting with $j=0$, in the $k$ consecutive row positions numbered $jk,\ldots,jk+k-1$ modulo $n$. The maximum row sum is $\lceil dk/n\rceil$. Above $D$ the total row capacity is insufficient. Per Alexandersson~\cite{symcat} asks for real-rootedness at all $n\ge0$ and $1\le r\le d$. The uniform eventual theorem~\cite{eventual} gives a single threshold $N$ for all $d\ge2$ and $1\le r\le d$. All zeros are simple and negative for $n\ge N$, but the value of $N$ is unknown. Theorem~\ref{wide} gives the explicit corank bound $50n(d-r)\le29d^2$ under the dimension hypothesis below. We first prove a narrower result. In both proofs, a comparison with the unrestricted polynomial works until the cap becomes influential. At that point, the separation of consecutive coefficients takes over.
 
 \begin{theorem}\label{thm}
 Let $d\ge2$. If
@@ -26,7 +29,7 @@ Let $d\ge2$. If
 then $P$ has exactly $D$ distinct negative zeros.
 \end{theorem}
 
-The logarithm is natural. Theorem~\ref{wide} below enlarges the permitted corank by the factor $58/25$. For example, if $m\ge10^6$, $n=m^3$, $d=m^2$ and $4(d-r)\le m$, the theorem applies. Indeed $m/\log(m^3+1)$ is increasing there by differentiation, and $\log(10^{18}+1)<44$. At $m=10^6$ and $d-r=250000$, the degree is $999999750000000000$. These are consequences of the inequalities. The unrestricted original conjecture remains open.
+The logarithm is natural. Theorem~\ref{wide} increases the allowed corank $d-r$ by a factor of $58/25$. For example, if $m\ge10^6$, $n=m^3$, $d=m^2$ and $4(d-r)\le m$, Theorem~\ref{thm} applies. Theorem~\ref{wide} permits $d-r\le29m/50$. Indeed $m/\log(m^3+1)$ is increasing there by differentiation, and $\log(10^{18}+1)<44$. At $m=10^6$ and $d-r=250000$, the degree is $999999750000000000$. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sectors/square-root/verify-constants.py}{rational checker} verifies the constants for both theorems and the degree at this chosen corank. The unrestricted original conjecture remains open.
 
 \section{Two inputs and the comparison circles}
 Normalized log-concavity of the validity probability $a_k/\binom nk^d$ gives, at every internal quota~\cite{orientation},
@@ -37,7 +40,7 @@ For $F(z)=\sum_{k=0}^n\binom nk^d z^k$, write its roots as $-\rho_j$, with $0<\r
 \begin{equation}\label{mesh}
  \log(\rho_{j+1}/\rho_j)\ge 2\pi/\sqrt{n(n+1)} .
 \end{equation}
-For $d=2$ this follows by the Legendre change of variable and the Dirichlet inequality between consecutive zeros. The Schur--Szeg\H{o} logarithmic mesh theorem~\cite{ksv} extends it to every $d\ge2$ by composing with $F_{n,2}$. We will use \eqref{mesh} at $t=T_i=\sqrt{\rho_i\rho_{i+1}}$.
+For $d=2$ this follows by the Legendre change of variable and the Dirichlet inequality between consecutive zeros. The Schur--Szeg\H{o} logarithmic mesh theorem~\cite[Theorems~4 and~6]{ksv} extends it inductively to every $d\ge2$ by composing with $F_{n,2}$. At each step both factors have degree $n$ and all their roots are negative. We will use \eqref{mesh} at $t=T_i=\sqrt{\rho_i\rho_{i+1}}$.
 
 At any $t>0$, let $K$ have probabilities $\binom nk^d t^k/F(t)$, and write $H=n-K$. Factoring $F(tz)/F(t)$ shows that $K$ is distributed as a sum of independent Bernoulli variables with probabilities $p_j=t/(t+\rho_j)$. Put $V=\Var(H)=\sum_j p_j(1-p_j)$. At $t=T_i$, let $N=n-i$. Since $|p_j-\mathbf1_{\rho_j<t}|\le2p_j(1-p_j)$,
 \begin{equation}\label{mean}
@@ -87,11 +90,11 @@ Thus $m\le(N+43)/(1-43/d)<6N/5$ since $N>2d/5$ and $d>16384$. Substitution gives
 \section{Comparing the capped and unrestricted polynomials}
 With the tilt at $T_i$, first draw $K$, then independently choose a uniform $K$-subset of the $n$ rows for each column. The probability of any row exceeding the cap equals $1-P(t)/F(t)$. Since every coefficient of $F-P$ is nonnegative, this bounds $|P(z)-F(z)|/F(t)$ throughout $|z|=t$.
 
-As $H$ is a sum of independent Bernoulli variables, the lower-tail Bernstein inequality bounds $\Prob(H<.9N)$ by $\exp(-N/10)$. Indeed the deficit from the mean is at least $.09N$ and the exponent is at least
+As $H$ is a sum of independent Bernoulli variables, the Bernstein inequality for the centered summands of $\E H-H$, each bounded by one~\cite[\S2, (2.13)]{hoeffding}, bounds $\Prob(H<.9N)$ by $\exp(-N/10)$. Indeed the deficit from the mean is at least $.09N$ and the exponent is at least
 \[
  \frac{(.09)^2N}{2(1/192+.09/3)}>N/10 .
 \]
-Condition on $H\ge .9N$. The number of omissions in any specified row is binomial with parameters $d,H/n$. Set $M=dN/n$ and $c=d-r$. The mean $\mu$ satisfies $\mu\ge.9M$, and $c\le d^2/(4n)<5M/8$. A row overflows only if it has fewer than $c$ omissions. Chernoff's lower-tail exponent $(\mu-c)^2/(2\mu)$ increases in $\mu\ge c$ and decreases in $c\le\mu$. Therefore the exponent is at least $(121/2880)M>M/24$. Taking a union over rows and adding the Bernstein bound gives at most $(n+1)e^{-M/24}$, since $d<n$.
+Fix any value $H=h\ge .9N$. Conditional on this value the $d$ columns are independent, and the omission count in a specified row is binomial with parameters $d,h/n$. Set $M=dN/n$ and $c=d-r$. The mean $\mu$ satisfies $\mu\ge.9M$, and $c\le d^2/(4n)<5M/8$. A row overflows only if it has fewer than $c$ omissions. For the binomial count $X$, the bound $\E e^{-uX}\le\exp(\mu(e^{-u}-1))$ follows by independence and $1+x\le e^x$. Apply Markov's inequality with $u=(\mu-c)/\mu$ and use $e^{-u}\le1-u+u^2/2$. The resulting lower-tail exponent $(\mu-c)^2/(2\mu)$ increases in $\mu\ge c$ and decreases in $c\le\mu$. Therefore the exponent is at least $(121/2880)M>M/24$. The estimate holds for every $h\ge .9N$. Taking a union over rows, averaging over those values of $H$ and adding the Bernstein bound gives at most $(n+1)e^{-M/24}$, since $d<n$.
 
 This error is strictly smaller than the lower bound in Lemma~\ref{circle}. To see this, use $8V\le576N/d$ and
 \[
@@ -103,7 +106,7 @@ Rouch\'e's theorem now counts exactly $i$ zeros of $P$ inside $|z|=T_i$ and excl
 \section{Recovering the remaining roots}
 At an internal quota $k$ with $G_k>9$ use the radius $x_k=\sqrt{a_{k-1}/a_{k+1}}$. At $x_k$ the ratios of each neighboring term to the central one are equal to $\tau=G_k^{-1/2}<1/3$. Log-concavity makes the successive outward ratios on either side at most $\tau$. Hence the absolute sum of the off-center terms on the circle is at most $2\tau/(1-\tau)<1$ times the central magnitude. Rouch\'e comparison with the central monomial counts $k$ zeros inside the circle and excludes boundary zeros. Also $P(-x_k)$ has sign $(-1)^k$.
 
-For $d\ge n\ge2$, \eqref{curv} gives $G_k\ge(1+2/n)^{2d}>9$ throughout: expand the product and use $k(n-k)\le n^2/4$, then strict Bernoulli at exponent $n$. Cases of degree at most one are immediate. Otherwise, with $d<n$, for $k_0\le k<D$ we have $n-k\le 2d/5$. Hence
+For $d\ge n\ge2$, \eqref{curv} gives $G_k\ge(1+2/n)^{2d}>9$ throughout. Expand the product and use $k(n-k)\le n^2/4$, then strict Bernoulli at exponent $n$. Cases of degree at most one are immediate. Otherwise, with $d<n$, for $k_0\le k<D$ we have $n-k\le 2d/5$. Hence
 \[
  \log G_k\ge d\log(1+1/(n-k))\ge d/(2d/5+1)>12/5>\log 9 .
 \]
@@ -123,7 +126,7 @@ If $N\le7d/10$, the bound $m\le(N+43)/(1-43/d)$ gives $m+2<5d/7$. If $N\le9d/10$
 \]
 We may take $s=1/4$ or $s=2/5$ in the two respective bands, giving $V\le20/9$ or $V\le35/9$.
 
-In the table, $a$ bounds $c/M$ above. We condition on $H\ge pN$. The bound $V\le vN$ and \eqref{mean} give $\E H-pN\ge \ell N$. The two right columns give lower bounds $N/A$ and $M/B$ for the Bernstein exponent of the exceptional tilt and the Chernoff exponent of the exceptional row, respectively.
+In the table, $a$ bounds $c/M$ above. We again bound the row probability for each fixed $H=h\ge pN$ and then average. The bound $V\le vN$ and \eqref{mean} give $\E H-pN\ge \ell N$. The two right columns give lower bounds $N/A$ and $M/B$ for the Bernstein exponent of the exceptional tilt and the Chernoff exponent of the exceptional row, respectively.
 \[
 \begin{array}{c|cccc|cc}
  N/d & p & a & v & \ell & A & B\\\hline
@@ -132,7 +135,7 @@ In the table, $a$ bounds $c/M$ above. We condition on $H\ge pN$. The bound $V\le
  (9/10,\infty) & .9 &29/45 &1/192 &9/100 &10&28
 \end{array}
 \]
-Indeed $c/M\le(29/50)/(N/d)$, $\ell^2/[2(v+\ell/3)]>1/A$, and $(p-a)^2/(2p)>1/B$. In the last line use $2V/N\le144/d<.01$ for the mean estimate. In each row $M\le N$ and $A\le B$, so the total failure probability is at most $(n+1)e^{-M/B}$. This is strictly smaller than the bound in Lemma~\ref{circle}: the needed comparisons in the three rows are
+Indeed $c/M\le(29/50)/(N/d)$, $\ell^2/[2(v+\ell/3)]>1/A$, and $(p-a)^2/(2p)>1/B$. In the last line use $2V/N\le144/d<.01$ for the mean estimate. In each row $M\le N$ and $A\le B$, so the total failure probability is at most $(n+1)e^{-M/B}$. This is strictly smaller than the bound in Lemma~\ref{circle}, as the following three comparisons show.
 \[
  \frac{16384}{520}\frac58>8\frac{20}9+1,\quad
  \frac{16384}{100}\frac7{10}>8\frac{35}9+1,\quad
@@ -147,10 +150,15 @@ For $k_0\le k<D$, every internal $j$ among $k,k-1,k+1$ satisfies $\log G_j>d/(5d
 This strict estimate gives the monomial root count and sign even when one side ends at the first neighboring term. Since $D-k_0\ge(5/8-29/50)d-2>1$, the two families join as before and exhaust the degree.
 \end{proof}
 
+\paragraph{Credits and verification.} OpenAI Codex assisted ProgramComputer with this revision. Independent AI agents reviewed the written argument. No Lean or Rocq proof of this result is claimed.
+
 \begin{thebibliography}{9}
-\bibitem{symcat} P. Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. In \emph{The symmetric functions catalog}, accessed November 26, 2026.
-\bibitem{orientation} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2cadc6002bda2bec41c982f5899cad820033074e/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}. Open Problems in Mathematics, 2026.
-\bibitem{meshproof} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2cadc6002bda2bec41c982f5899cad820033074e/topics/balanced-arrays/dense-regime/below-cap/full-rank-root-stability.md}{Uniform root-circle bounds for the full-rank polynomial}. Open Problems in Mathematics, 2026.
-\bibitem{ksv} O. Katkova, B. Shapiro, and A. Vishnyakova. \href{https://doi.org/10.1016/j.crma.2010.11.031}{Multiplier sequences and logarithmic mesh}. \emph{C. R. Math. Acad. Sci. Paris} 349 (2011), 35--38.
+\raggedright
+\bibitem{symcat} Per Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. Unnumbered conjecture under \emph{Graphs, matroids and arrays} in \emph{The symmetric functions catalog}, consulted December 22, 2026.
+\bibitem{orientation} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}. Extension-ratio theorem and coefficient separation, 2026.
+\bibitem{meshproof} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/full-rank-root-stability.md}{Uniform root-circle bounds for the full-rank polynomial}. Logarithmic root spacing, 2026.
+\bibitem{ksv} O. Katkova, B. Shapiro and A. Vishnyakova. \href{https://doi.org/10.1016/j.crma.2010.11.031}{Multiplier sequences and logarithmic mesh}. \emph{C. R. Math. Acad. Sci. Paris} 349 (2011), 35--38, Theorems~4 and~6.
+\bibitem{eventual} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Eventual negative zeros for balanced arrays}. Uniform theorem and proof, 2026.
+\bibitem{hoeffding} W. Hoeffding. \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}. \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30, \S2.
 \end{thebibliography}
 \end{document}

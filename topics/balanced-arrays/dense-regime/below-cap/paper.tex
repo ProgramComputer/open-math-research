@@ -6,7 +6,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Simple negative zeros below the row cap in balanced arrays}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026\\{\small Revised December 22, 2026}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -21,9 +21,11 @@ disjoint circles around selected roots. A separate finite example
 uses exact rational sign brackets.
 \end{abstract}
 
-This theorem addresses a range of Per Alexandersson's balanced-array conjecture for uniform matroids. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Original conjecture}
+\section*{Introduction}
 
-Let $P(q)=\sum_{k=0}^D a_kq^k$ be the labeled balanced-array polynomial with $n$ rows, $d$ columns, row cap $r$, and $D=\lfloor nr/d\rfloor$. Let $S(P)$ count its simple strictly negative zeros.
+Let $a_k$ count labeled $n\times d$ binary arrays with exactly $k$ ones in each column and at most $r$ in each row. Per Alexandersson~\cite{alex} asks whether the generating polynomial is real-rooted for all $n\ge0$ and $1\le r\le d$. We ask how far the zeros move when the row cap is imposed. An unrestricted zero is a useful reference point when the corresponding quota rarely forces a row to exceed the cap.
+
+Let $P(q)=\sum_{k=0}^D a_kq^k$ have degree $D=\lfloor nr/d\rfloor$. The total capacity gives the upper bound, and consecutive cyclic blocks of $k$ rows for successive columns realize each quota $k\le D$. Let $S(P)$ count its simple strictly negative zeros.
 
 \textbf{Theorem.} There is an absolute constant $C$ such that, for $2\le d\le n$ and every $1\le r\le d$,
 
@@ -31,7 +33,7 @@ Let $P(q)=\sum_{k=0}^D a_kq^k$ be the labeled balanced-array polynomial with $n$
 0\le D-S(P)\le C D\,\frac{\sqrt{n\log(n+1)}}{d}.
 \]
 
-In particular, along any sequence where $d/\sqrt{n\log(n+1)}\to\infty$, the fraction of simple negative roots tends to one uniformly over caps whenever $D>0$. Dimensions $d>n$ already have all roots by coefficient separation. The estimate leaves open whether any of the remaining roots are nonreal or repeated.
+In particular, along any sequence where $d/\sqrt{n\log(n+1)}\to\infty$, the fraction of simple negative roots tends to one uniformly over caps whenever $D>0$. Dimensions $d>n$ already have all roots by coefficient separation. The subsequent uniform eventual theorem~\cite{eventual} gives a single threshold $N$ for all $d\ge2$ and $1\le r\le d$. All zeros are simple and negative for $n\ge N$, but the value of $N$ is unknown. The comparison below also locates individual roots. Neither result settles consecutive interlacing or real-rootedness at every height.
 
 The proof identifies individual zeros in the range where the estimate is informative. Write $F(q)=\sum_{k=0}^n\binom nk^d q^k$ for the unrestricted polynomial and $-\rho_1,\ldots,-\rho_n$ for its zeros in increasing order of absolute value. For $D>d/2$, every index
 
@@ -71,7 +73,7 @@ Here are details keeping the root count uniform when $r$ is small. If $m$ is a m
 \mathbb E(K-m)^2\le C_2(1+m/d).
 \]
 
-Indeed the weights are $b_j=\binom nj^d t^j$. At distance $j$ to the right of $m$, their next outward ratio is at most $((m+1)/(m+j+1))^d$, by comparison with the right-hand ratio at the mode. The left-hand counterpart is at most $((m-j)/m)^d$ if $j<m$ and $m>0$. Omit unavailable sides. Put $L=1+\lceil\sqrt{(m+1)/d}\rceil$. For $j\ge L$ these bounds are at most $\exp(-c/L)$: on the right use $\log(1+L/(m+1))\ge L/(m+1+L)$ and $dL^2\ge m+1$, and on the left use $\log(1-L/m)\le-L/m$ when applicable. Shifting a tail index outward by $hL$ steps therefore reduces its mass by at least a factor $e^{-ch}$ for indices already at distance $L$ or more. Summing gives $\mathbb P(|K-m|\ge(h+1)L)\le2e^{-ch}$ and hence the moment bound.
+Indeed the weights are $b_j=\binom nj^d t^j$. At distance $j$ to the right of $m$, their next outward ratio is at most $((m+1)/(m+j+1))^d$, by comparison with the right-hand ratio at the mode. The left-hand counterpart is at most $((m-j)/m)^d$ if $j<m$ and $m>0$. Omit unavailable sides. Put $L=1+\lceil\sqrt{(m+1)/d}\rceil$. For $j\ge L$ these bounds are at most $\exp(-c/L)$. On the right use $\log(1+L/(m+1))\ge L/(m+1+L)$ and $dL^2\ge m+1$, and on the left use $\log(1-L/m)\le-L/m$ when applicable. Shifting a tail index outward by $hL$ steps therefore reduces its mass by at least a factor $e^{-ch}$ for indices already at distance $L$ or more. Summing gives $\mathbb P(|K-m|\ge(h+1)L)\le2e^{-ch}$ and hence the moment bound.
 
 Consequently $|m-i|\le C_3(1+m/d)$, by the preceding mean-index estimate and Cauchy--Schwarz. We may take $d\ge2C_3$ in the nontrivial range by enlarging $A$. Then $m\le C_4(i+1)$. Since $i\le D$ and $D>d/2$, we have
 
@@ -80,7 +82,7 @@ Consequently $|m-i|\le C_3(1+m/d)$, by the preceding mean-index estimate and Cau
 |\mathbb E K-i|\le C_6D/d.
 \]
 
-Let $s=\alpha D$. For $A$ sufficiently large, $\mathbb E K\le D-3s/4$, since $i\le D-s$ and $\alpha d=A\sqrt{n\log(n+1)}$. Bernstein's inequality for the Bernoulli sum therefore gives $\mathbb P(K>D-s/2)\le\exp(-c_1s^2/D)$. Indeed the variance is $O(D)$ and the threshold above the mean is at least $s/4$, with $s\le D$. On the complementary event the expected sum in a specified row is at most $d(D-s/2)/n$, whereas $r\ge dD/n$. A binomial upper-tail bound at the gap $ds/(2n)$ gives probability at most $\exp(-c_2ds^2/(nD))$: both the mean and the chosen gap are bounded by $dD/n$. The union bound over rows and $d\le n$ give
+Let $s=\alpha D$. For $A$ sufficiently large, $\mathbb E K\le D-3s/4$, since $i\le D-s$ and $\alpha d=A\sqrt{n\log(n+1)}$. Bernstein's inequality for the independent Bernoulli sum~\cite[\S2, (2.13)]{hoeffding} therefore gives $\mathbb P(K>D-s/2)\le\exp(-c_1s^2/D)$. Indeed the variance is $O(D)$ and the threshold above the mean is at least $s/4$, with $s\le D$. On the complementary event the expected sum in a specified row is at most $d(D-s/2)/n$, whereas $r\ge dD/n$. For each such fixed quota, the same inequality for the binomial load at gap $ds/(2n)$ gives probability at most $\exp(-c_2ds^2/(nD))$ since both the mean and the chosen gap are bounded by $dD/n$. The union bound over rows and $d\le n$ give
 
 \[
 \frac{|P(z)-F(z)|}{F(t)}
@@ -107,21 +109,17 @@ This proves the ordering assertion.
 
 \section{Completing the uniform estimate}
 
-If $D\le d/2$, all internal coefficient ratios $a_k^2/(a_{k-1}a_{k+1})$ exceed four by the normalized log-concavity bound $(1+1/k)^d(1+1/(n-k))^d$. Indeed $(1+2/d)^d\ge4$ for $d\ge2$. The geometric-center sign argument gives all $D$ simple negative roots, including the immediate cases of degrees zero and one. For $d>n$ the same conclusion follows from $(1+2/n)^{2d}>4$ at every internal index. Both inequalities follow from the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/orientation-normalization.md}{published orientation comparison}.
+If $D\le d/2$, all internal coefficient ratios $a_k^2/(a_{k-1}a_{k+1})$ exceed four by the normalized log-concavity bound $(1+1/k)^d(1+1/(n-k))^d$. Indeed $(1+2/d)^d\ge4$ for $d\ge2$. The geometric-center sign argument gives all $D$ simple negative roots, including the immediate cases of degrees zero and one. For $d>n$ the same conclusion follows from $(1+2/n)^{2d}>4$ at every internal index. These coefficient estimates use the orientation comparison~\cite{orientation}.
 
-In the remaining case, if $\alpha>1/2$, the trivial bound $D-S(P)\le D$ is sufficient after increasing $C$. Otherwise the disks supply at least $\lfloor(1-\alpha)D\rfloor$ simple negative roots, so the loss is at most $\alpha D+1$. Here $\alpha D>A\sqrt{n\log(n+1)}/2$, which absorbs the integer rounding. This proves the theorem.
+In the remaining case, if $\alpha>1/2$, the bound $D-S(P)\le D$ is sufficient after increasing $C$. Otherwise the disks supply at least $\lfloor(1-\alpha)D\rfloor$ simple negative roots, so the loss is at most $\alpha D+1$. Here $\alpha D>A\sqrt{n\log(n+1)}/2$, which absorbs the integer rounding. This proves the theorem.
 
 \section{Exact finite illustration}
-Take $n=7$, $d=14$ and $r=12$. The separately verified example in
-\path{example/README.md} in the
-\href{https://github.com/ProgramComputer/open-math-research}{project repository}
+Take $n=7$, $d=14$ and $r=12$. Since $d>n$, this example lies outside the disk theorem. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/example/example.json}{certificate}
 accounts for all six capped and seven unrestricted roots by exact
 rational sign brackets. Exactly the first three same-index capped
 and unrestricted magnitudes satisfy the relative tolerance $1/49$.
 That tolerance is chosen for the finite illustration and differs
-from the analytic disk radius in the theorem. The script performs
-an exact recount and also accepts an option to compare the result
-against the earlier seven-row coefficient archive.
+from the analytic disk radius in the theorem. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/example/verify.py}{checker} appends one column at a time. It records the number of zeros in each row, clipped at $d-r=2$. Sorting these counts preserves transition multiplicities because relabeling rows bijects the choices of the next column. Accepting states have two recorded zeros in every row. Exact evaluation at the negative endpoints gives opposite signs for each of the disjoint brackets. Their number equals the degree in each case, so these brackets exhaust the roots.
 
 \appendix
 \section{Uniform root-circle bounds for the unrestricted polynomial}
@@ -185,7 +183,7 @@ On an interval between consecutive zeros of $f$, of length $\ell$, multiply by $
 \le\frac{n(n+1)}4\int f^2.
 \]
 
-This proves (1) for $d=2$. In degree $n$ the Schur--Szeg\H{o} product is coefficientwise multiplication on the coordinates relative to $\binom nk q^k$, so $F_{n,d+1}=F_{n,d}*F_{n,2}$. The same-sign real-rootedness and logarithmic mesh theorem applies to the two degree-$n$ factors and preserves the lower bound on the minimum successive root ratio. The resulting positive coefficients and nonzero constant term force all real zeros to be negative. Induction gives (1), including simplicity. \href{https://doi.org/10.1016/j.crma.2010.11.031}{Katkova, Shapiro and Vishnyakova, Theorems 4 and 6}
+This proves (1) for $d=2$. In degree $n$ the Schur--Szeg\H{o} product is coefficientwise multiplication on the coordinates relative to $\binom nk q^k$, so $F_{n,d+1}=F_{n,d}*F_{n,2}$. Both degree-$n$ factors have negative real roots. Theorems~4 and~6 of Katkova, Shapiro and Vishnyakova~\cite{ksv} preserve real-rootedness and the lower bound on the minimum successive root ratio. The resulting positive coefficients and nonzero constant term force all real zeros to be negative. Induction gives (1), including simplicity.
 
 \subsection{Tilted variance}
 
@@ -238,4 +236,14 @@ For $|y_j|\le1$ this bound is at least $c_1/n$, and its negative logarithm is $O
 For $|y_j|>1$ put $a=e^{-|y_j|}\le e^{-1}$. The negative logarithm of the bound is $\log((1+a)/(1-a))\le 2a/(1-a)=O(a)$. Since $p_j(1-p_j)=a/(1+a)^2\ge a/4$, the sum of these negative logarithms is $O(\mathrm{Var}(K))$. Thus the product of all factors except the centered one has negative logarithm $O(\mathrm{Var}(K)\log(n+1))$. Including the centered factor adds at most $h+\log3$, proving the first bound in (3). Applying (2) gives the second bound.
 
 The circles bound pairwise disjoint disks by (1), since for adjacent radii the relative separation $(\rho_{j+1}-\rho_j)/(\rho_{j+1}+\rho_j)$ equals the hyperbolic tangent of half the log-gap and exceeds $\epsilon$. Each disk is invariant under conjugation and lies in the open left half-plane. Consequently a real-coefficient perturbation satisfying the corresponding strict Rouch\'e inequality on any selected circles has one simple negative root in each selected disk. This conclusion is local to those circles. A capped polynomial can have degree smaller than $n$, so a separate argument must identify which disks admit that perturbation estimate.
+\paragraph{Credits and verification.} OpenAI Codex assisted ProgramComputer with this revision. Independent AI agents reviewed the written argument. No Lean or Rocq proof of this result is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{alex} Per Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. Unnumbered conjecture under \emph{Graphs, matroids and arrays} in \emph{The symmetric functions catalog}, consulted December 22, 2026.
+\bibitem{orientation} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}. Extension-ratio theorem and coefficient separation, 2026.
+\bibitem{ksv} O. Katkova, B. Shapiro and A. Vishnyakova. \href{https://doi.org/10.1016/j.crma.2010.11.031}{Multiplier sequences and logarithmic mesh}. \emph{C. R. Math. Acad. Sci. Paris} 349 (2011), 35--38, Theorems~4 and~6.
+\bibitem{hoeffding} W. Hoeffding. \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}. \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30, \S2.
+\bibitem{eventual} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Eventual negative zeros for balanced arrays}. Uniform theorem and proof, 2026.
+\end{thebibliography}
 \end{document}
