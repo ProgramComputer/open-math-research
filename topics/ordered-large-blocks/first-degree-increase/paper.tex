@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[left=.92in,right=.92in,top=.96in,bottom=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\title{Strict growth of marked block moments and the first degree increase in ordered partitions}
+\author{ProgramComputer}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a uniform ordered partition, mark any nonempty set of allowed block sizes. Every positive-order binomial moment of the marked count increases strictly from the step at which it first becomes positive. For a threshold mark this comparison orders consecutive linear roots. A separate bound controls the quadratic term at the first increase in degree.
+\end{abstract}
+
+\section{Question and result}
+An ordered partition of $[n]=\{1,\ldots,n\}$ is a sequence of nonempty disjoint sets covering $[n]$. For $j\ge2$, the polynomial $O_{n,j}(t)$ assigns each such sequence the weight $t^k$ when exactly $k$ blocks have at least $j$ elements. Alexandersson~\cite{oldcat} asks for real zeros and consecutive interlacing at every size. In increasing modulus, the new row starts the alternation. If its degree increases, it ends the alternation too. Constants have empty root lists.
+The first nonconstant rows pose a special difficulty at the transition to degree two. Growth of the expected block count orders the linear roots but does not by itself control the new quadratic term. We first compare the unrestricted generating function with its square. Marking one block splits a sequence into two unrestricted parts, so this comparison detects strict growth even for a single prescribed block size.
+
+\textbf{Theorem.} For every threshold \(j\ge2\), each consecutive pair \(O_{n,j},O_{n+1,j}\) with a linear old row has simple negative roots and strict oriented interlacing, including the transition from \(n=2j-1\) to \(2j\). At equal degrees the new root lies between the old root and zero. At the degree increase the new roots bracket the old root.
+
+For a uniform ordered set partition of \([n]\), choose any fixed nonempty set of marked block sizes. Write $X_n$ for the number of marked blocks. Every positive-order binomial moment of $X_n$ increases strictly with \(n\) from the first transition at which that moment can be positive. This includes individual block sizes and yields the signed comparison in the linear band. The endpoint correction for the quadratic row has a separate quantitative bound.
+
+\section{Two unrestricted coefficient growth rates}
+
+Define \(A(z)=(2-e^z)^{-1}\), \(a_n=[z^n]A(z)\), and \(c_r=[z^r]A(z)^2\). Then for every \(n\ge r+1\) and \(r\ge0\),
+
+\[
+\frac{c_{r+1}}{c_r}>\frac{a_{n+1}}{a_n}.
+\]
+
+Let \(\lambda=\log2\) and \(\mu=7/20\). The normalized expansions are
+
+\[
+A_n^{\ast}=2\lambda^{n+1}a_n=1+\epsilon_n,
+\qquad C_r^{\ast}=4\lambda^{r+2}c_r=r+1+\lambda+\eta_r,
+\qquad |\epsilon_n|\le 14\mu^n,\quad |\eta_r|\le196\mu^r.
+\]
+
+Indeed, at \(w=z-\lambda=0\), \(A=-1/(2w)+1/4+O(w)\) and \(A^2=1/(4w^2)-1/(4w)+O(1)\). To bound the analytic remainders on \(|z|=2\), note that \(\Re w>-3\), \(|\Im w|\le2\) and \(|w|>13/10\). For \(w=a+ib\), the identity \(|1-e^w|^2=(1-e^a)^2+2e^a(1-\cos b)\) gives \(|1-e^w|\ge e^{-3}|w|\). Use \(|1-e^a|\ge e^{-3}|a|\), \(1-\cos b\ge2b^2/\pi^2\) and \(4e^3\ge\pi^2\). Therefore \(|A|<9\) on the circle since \(e^3<21\). The pole-subtracted remainders are holomorphic on a disk containing this circle since the poles \(\lambda+2\pi i k\) with \(k\ne0\) all have modulus greater than \(2\). Their suprema are below \(10\) and \(100\), respectively. Cauchy bounds the errors after subtracting the pole coefficients, and \(693/1000<\lambda<7/10\) gives the displayed normalized bounds.
+
+For \(r\ge8\) the normalized difference \(C_{r+1}^{\ast} A_n^{\ast} - C_r^{\ast} A_{n+1}^{\ast}\) is \(1\) plus an error. With \(n\ge r+1\) its absolute error is at most
+
+\[
+14(r+3)\mu^{r+1}+14(r+2)\mu^{r+2}
++196\mu^r(1+14\mu^{r+2})+196\mu^{r+1}(1+14\mu^{r+1}).
+\]
+
+All terms decrease for \(r\ge8\), and their sum at \(r=8\) is less than \(1/10\). In particular the normalized difference is larger than \(9/10\) in this range. For \(r\le7\), the finitely many \(c_{r+1}/c_r\) are all above \(3/2\), computed using \(A'=2A^2-A\). Every \(a_{n+1}/a_n\) is at most \(3/2\). For \(n\le5\) this follows directly from the coefficient recurrence, and for \(n\ge6\) the normalized error bound gives
+
+\[
+\frac{a_{n+1}}{a_n}\le\frac{1+14\mu^7}{(693/1000)(1-14\mu^6)}<\frac32.
+\]
+
+The checker verifies the finite coefficient comparisons and the rational estimates used here. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/first-degree-increase/check.py}{Exact check} · \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/first-degree-increase/check-output.txt}{Recorded output}
+
+\section{Strict growth of factorial moments}
+
+Let \(B(z)=\sum_{s\in S}z^s/s!\) for the marked sizes \(S\subseteq\{1,2,\ldots\}\), with least element \(d\). The ordered sequence of blocks gives the bivariate exponential generating function at mark \(1+u\) as \((2-e^z-uB(z))^{-1}\). Thus
+
+\[
+\mathbb E\binom{X_n}{k}=\frac{[z^n]B(z)^k A(z)^{k+1}}{a_n}\qquad (k\ge1).
+\]
+
+For \(d_{r,k}=[z^r]A^{k+1}\), convolve the coefficients of \(A^2\) with those of \(A^{k-1}\). For a fixed \(n\ge r+1\) each \(c_{r-s}\) in the convolution grows to \(c_{r+1-s}\) by a strictly larger factor than \(a_n\) grows to \(a_{n+1}\), by the preceding bound. The other factor has nonnegative coefficients and constant coefficient one. Therefore \(d_{r+1,k}/d_{r,k}>a_{n+1}/a_n\). Now convolve once more, with \(B^k\). Each lag \(\ell\) in that series is at least \(kd\ge1\), so \(r=n-\ell\) always satisfies \(n\ge r+1\). The same strict comparison proves monotonicity when \(n\ge kd\) because at least one old term is strictly positive. At \(n=kd-1\) the moment goes from zero to a positive value. This proves the claimed all-size strict growth, including the case of a single marked size. Multiplying by \(k!\) gives the corresponding strict growth of the falling factorial moments.
+
+\section{Actual signs through the first degree increase}
+
+Return to the threshold \(j\ge2\), and write \(q_n=O_{n,j}/n!\) and \(b_n=\sum_{s=j}^n c_{n-s}/s!\). For \(j\le n<2j\), \(q_n(t)=a_n+(t-1)b_n\), from the mark expansion about \(t=1\). The unique root \(\xi_n=1-a_n/b_n\) is strictly negative because the unmarked coefficient is positive. The \(k=1\) growth theorem says \(b_{n+1}/a_{n+1}>b_n/a_n\). For \(j\le n\le2j-2\) this yields \(q_{n+1}(\xi_n)<0\) and puts its root strictly between \(\xi_n\) and zero.
+
+For \(N=2j-1\) and \(X=a_N/b_N\) the exact new value is
+
+\[
+q_{N+1}(1-X)=a_{N+1}-Xb_{N+1}+\frac{X^2}{(j!)^2}.
+\]
+
+The quadratic term comes from the two marked blocks of size exactly \(j\) filling the row. Put \(T=a_{N+1}/a_N\). The desired sign is equivalent to
+
+\[
+b_{N+1}-T b_N>\frac{a_N}{(j!)^2 b_N}.
+\]
+
+Each common summand of \(b_{N+1}-Tb_N\) is positive by the coefficient growth comparison. For \(j\ge9\), retain just \(s=j\), with \(r=j-1\) and \(n=N\) in that comparison. The margin \(9/10\) gives
+
+\[
+c_j-Tc_{j-1}>\frac{9/10}{4 A_N^{\ast}\lambda^{j+2}}>\frac{1}{5\lambda^{j+2}},
+\]
+
+since \(A_N^{\ast}<101/100\). On the other side \(b_N\ge c_{j-1}/j!\) and \(C_{j-1}^{\ast}\ge j\) since \(196\mu^8<693/1000\). Consequently
+
+\[
+\frac{a_N}{j! b_N}\le\frac{a_N}{c_{j-1}}<\frac{202}{100j}\lambda^{1-j}<\frac{1}{5\lambda^{j+2}}.
+\]
+
+The last inequality follows from \(5(202/100)(7/10)^3<9\le j\). Dividing the comparison by \(j!\) verifies the desired sign. For \(2\le j\le8\), the checker compares the exact value from this formula with the direct original recurrence at the exact rational old zero. All seven signs are negative. The direct recurrence also certifies the 28 equal-degree pairs at the same thresholds. The quadratic has positive constant and leading coefficients, so the old negative value forces a simple negative new root on each side of the old one. This proves oriented strict consecutive interlacing through the first degree increase at every threshold.
+
+
+\section{Checks and scope}
+The finite computations in~\cite{data} use $O_{0,j}=1$ and
+\[
+ O_{n,j}(t)=\sum_{i=1}^n\binom ni t^{\mathbf 1_{\{i\ge j\}}}O_{n-i,j}(t)
+\]
+by choosing the first block. Run \texttt{python3 -B check.py} in the cited folder with Python 3.10 or later. The output gives seven negative carry values and 28 equal-degree comparisons. The moment argument does not require a threshold, whereas the root argument here stops at the first quadratic row.
+
+\paragraph{Subsequent work and attribution, 22 December 2026.}
+For the ordered problem in Alexandersson's original formulation~\cite{oldcat},
+Schubr~\cite{schubr} reports strict windows at fixed thresholds for large sizes
+and all sizes at thresholds two through four. See also the threshold papers
+of Zuo~\cite{zuo} and the revised results of Abdelli~\cite{abdrev}.
+Fang~\cite{gammaDec} reports all sizes and thresholds. At shape $a=1$,
+the rising factorial $(1)_b=b!$ counts all orders of the $b$ blocks.
+Shift one gives consecutive rows, with the same large-block statistic.
+This is a statement comparison. The external proof and its calculations
+await independent verification. None of these reports is an input to the proof above.
+
+\paragraph{Credits and verification.} ProgramComputer prepared this manuscript from the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/first-degree-increase/README.md}{published proof and checks}. OpenAI Codex assisted the research and the preparation of this paper. The result has no Lean or Rocq verification.
+
+\begin{thebibliography}{99}
+\bibitem{oldcat} P. Alexandersson, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{Ordered set partitions counted by large blocks}, Symmetric Functions Catalog, 24 November 2026.
+\bibitem{schubr} S. Schubr,
+\href{https://doi.org/10.5281/zenodo.24575152}{Interlacing windows for ordered set partitions counted by large blocks},
+v1, 26 November 2026, Theorems 1.2--1.4, p.~2 and Section 1.2.
+\bibitem{zuo} B. Zuo, ordered partition windows for thresholds
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-two/releases/tag/v1.0.0}{two},
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-three/releases/tag/v1.0.0}{three} and
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-four/releases/tag/v1.0.0}{four}, respective releases v1.0.0, 2026.
+\bibitem{abdrev} K. Abdelli, \href{https://doi.org/10.5281/zenodo.25153586}{Real-rootedness and interlacing for ordered set partitions with big blocks}, v1.2.0, 13 December 2026, Sections 2--3. The general asymptotic discussion is an outline.
+\bibitem{gammaDec} C. Fang, \href{https://doi.org/10.5281/zenodo.25117011}{Zeros of set partitions counted by large blocks}, v1.0.0, 12 December 2026, Chapter 2, Theorem 1, p.~5.
+
+\bibitem{data} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/first-degree-increase}{Proof, executable checks and supporting data}, repository snapshot \texttt{2148c7e6}, 22 December 2026.
+\end{thebibliography}
+\end{document}

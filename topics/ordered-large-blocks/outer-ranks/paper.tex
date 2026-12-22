@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[left=.92in,right=.92in,top=.96in,bottom=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\title{Uniform eventual interlacing at the outer ranks of ordered partitions}
+\author{ProgramComputer}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each prescribed number of outer ranks there is one size cutoff valid for every block threshold. Beyond it the roots of largest modulus are simple, negative and strictly interlace with their counterparts at the next size. Two estimates of the leading coefficients control the change of scale between the degree and the threshold.
+\end{abstract}
+
+\section{Question and result}
+An ordered partition of $[n]=\{1,\ldots,n\}$ is a sequence of nonempty disjoint sets covering $[n]$. For $j\ge2$, the polynomial $O_{n,j}(t)$ assigns each such sequence the weight $t^k$ when exactly $k$ blocks have at least $j$ elements. Alexandersson~\cite{oldcat} asks for real zeros and consecutive interlacing at every size. In increasing modulus, the new row starts the alternation. If its degree increases, it ends the alternation too. Constants have empty root lists.
+Taking reciprocals brings the largest roots to the origin. A two-term balance there locates a zero, but the error in that location can exceed the distance it moves in the next row. The second part of the proof estimates the signed change instead. Write $n=mj+s$ with $0\le s<j$. The degree is $m$ because $m$ blocks of size $j$ and $s$ singletons realize the largest possible count. All singletons give a positive constant term.
+
+\textbf{Theorem.} For each integer \(H\ge1\), there is a single old-size cutoff \(N_H\) that works for every \(j\ge2\). If \(n\ge N_H\), the first \(H\) available roots of each row \(O_{n,j}\) and \(O_{n+1,j}\) in decreasing modulus among all complex roots are simple and negative. Write \(a_r\) and \(b_r\) for the old and new moduli in that order. The following comparisons hold for \(1\le r\le H\), with each comparison made when its indicated indices exist.
+
+\begin{itemize}
+\tightlist
+\item
+  At unchanged degree, \(a_r>b_r\) and \(b_r>a_{r+1}\).
+\item
+  At the carry \(s=j-1\), \(b_r>a_r>b_{r+1}\).
+\end{itemize}
+
+The cutoff is existential. This result is about fixed outer ranks.
+
+\section{Reduction to two joint limits}
+
+The two bounded cases use the fixed-threshold and proportional-window results in~\cite{windows}. When \(j,m\to\infty\) and \(j/m\) is bounded by a fixed constant, the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/outer-ranks/comparable.md}{comparable-threshold proof} estimates the top coefficients at their positive saddles. The two neighboring terms at each fixed reciprocal balance give a Rouché count and the consecutive motion of the actual root. When \(j/m\to\infty\), the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/outer-ranks/renewal.md}{renewal proof} instead uses the positive short-block pole. Its coefficient-increment estimate preserves the direction of motion even when the matching roots are closer than the individual root errors. At the carry, the new reciprocal row has an extra leading constant and the old reciprocal coefficients shift by one index. The signed comparison controls the added constant and places the old root between the two specified new roots. Reciprocal moduli in these two proofs increase from the smallest upward, so taking reciprocals yields the inequalities above in decreasing original modulus.
+
+To obtain a single \(N_H\), suppose there are failures with old sizes tending to infinity. Pass to a subsequence on which \(j\) is constant or tends to infinity. In the constant case the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/all-fixed-thresholds.md}{eventual fixed-threshold theorem} gives full strict interlacing, with the new root first in increasing modulus. Reversing the order gives the stated direction for each degree change. In the other case pass further so that \(m\) stays bounded or tends to infinity. If \(m\) is bounded, choose one fixed proportional window containing both \(n\) and \(n+1\). The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/proportional-window.md}{bounded-window theorem} gives the full strict order for sufficiently large \(j\), including degree zero or one and the last available index. When \(m\to\infty\), pass to a subsequence with \(j/m\) bounded by a fixed constant or tending to infinity. Apply the corresponding joint-growth theorem with \(H+1\) ranks, so the adjacent comparator is available wherever required. Every subsequence case contradicts the failures.
+
+\section{When the threshold grows at most linearly in the degree}
+
+Fix a positive constant \(C\) and integer \(H\ge1\). Consider \(n=mj+s\) with \(0\le s<j\), \(m,j\to\infty\), and \(j\le Cm\). The enumerator \(O_{n,j}(t)\) sums over all ordered set partitions of \([n]\) and marks each block of size at least \(j\). For each fixed number of exterior ranks, the roots of largest modulus are simple and negative, and their moduli satisfy the strict consecutive inequalities below. The estimates hold uniformly in \(s\) once \(m\) and \(j\) are sufficiently large in terms of \(C\) and the number of ranks. This argument controls only a fixed number of ranks.
+
+Write \(A_j=T_jU_j\), where \(T_j(z)=1/(1-\sum_{1\le i<j}z^i/i!)\) and \(U_j(z)=\sum_{i\ge0}j!z^i/(j+i)!\). The reversed enumerator \(Q_{n,j}(y)=y^mO_{n,j}(1/y)/n!\) has coefficients
+
+\[
+b_h=(j!)^{-(m-h)}[z^{e_h}]F_{p_h}(z),\qquad
+ p_h=m-h,\quad e_h=s+hj,\quad F_p=T_j A_j^p.
+\]
+
+Indeed the \(p\) long blocks have \(p+1\) ordered sequences of short blocks as gaps. Put \(y_h=b_h/b_{h+1}\).
+
+\section{The tilted coefficient estimate}
+
+For a series \(G\) with nonnegative coefficients and constant term one, give \(X_{G,r}\) probability \([z^a]G\,r^a/G(r)\) at \(a\), and let \(X_{p,r}\) be the independent sum of \(p+1\) copies for \(T_j\) and \(p\) copies for \(U_j\). Write \(L_p(a;r)=\Pr(X_{p,r}=a)\) and \(\mu_p(r)=\mathbb E X_{p,r}\). Then
+
+\[
+[z^a]F_p=F_p(r)r^{-a}L_p(a;r).
+\]
+
+For \(0\le h\le H+1\) and \(e_h>0\), let \(r_h\) be the unique radius with \(\mu_{p_h}(r_h)=e_h\). It lies in \(0<r_h<R<\log 2\) with a fixed \(R\) depending only on \(C,H\). In fact, on compact subsets of \(r<\log2\), \(T_j\to (2-e^r)^{-1}\) together with its derivatives. Choose \(R<\log2\) where the limiting log derivative \(R e^R/(2-e^R)\) exceeds \(2(H+2)C+1\), then use \(p_h\sim m\). Positivity of variance ensures strict increase of the mean. When \(e_h=0\) adopt \(r_h=0\).
+
+For bounds uniform near zero, fix \(R<R_1<R_2<\log 2\). For each summand the exponential moments are uniformly bounded at \(r\le R_1\) for changes of log-radius of magnitude at most \(\epsilon>0\), choosing \(R_1e^\epsilon\le R_2\). Each raw moment of fixed positive integer order \(d\) is \(O(r)\). Coefficientwise, \(T_j(z)\) is bounded by \((2-e^z)^{-1}\) and \(U_j(z)\) by \(e^z\). For either comparison series \(G\), the sum \(\sum_{a\ge1}a^d[z^a]G(z)R_2^{a-1}\) is finite. Factor out \(r\) from the corresponding tilted moment numerator and use this finite sum. The denominator is at least one. For the \(T_j\) summands the masses at 0 and 1 are at least \(c\) and \(cr\) respectively, since their coefficients are both one and \(T_j(r)\) is bounded. These give the mean lower bound. For the variance lower bound, use \(\mathrm{Var}(X)=\mathbb E(X-X')^2/2\) with \(X'\) an independent copy and retain the events \((X,X')=(0,1),(1,0)\). Consequently the mean and variance of \(X_{p_h,r}\) are both of order \(mr\), uniformly on \(0<r\le R_1\), and \(r_h\asymp e_h/m\). The third absolute centered moments of the summands sum to \(O(mr)\).
+
+For \(e_h\to\infty\), locally at \(a=e_h+O(1)\) one has, uniformly in the prescribed parameters,
+
+\[
+L_{p_h}(a;r_h)=\frac{1+o(1)}{\sqrt{2\pi\mathrm{Var}(X_{p_h,r_h})}}.
+\]
+
+The characteristic function of each \(T_j\) summand has modulus at most \(\exp(-c r_h(1-\cos\theta))\), by retaining the pair of masses at 0 and 1 in the squared modulus identity. Thus the full characteristic function is bounded by \(\exp(-c' e_h\theta^2)\) for \(|\theta|\le\pi\). For \(\theta=v/\sigma\) and \(\sigma^2=\mathrm{Var}(X_{p_h,r_h})\), expand the logarithm of each centered characteristic function near one. The summed quadratic term is \(-v^2/2\) and the error is \(O(e_h|\theta|^3+e_h\theta^4)\) for bounded \(v\). Indeed the third absolute centered moments sum to \(O(e_h)\), each variance and third absolute centered moment is \(O(r_h)\), and the error from taking logarithms is bounded by a constant times the sum of squared deviations of the individual centered characteristic functions from one. This gives the Gaussian limit uniformly on fixed compact \(v\)-intervals. Under that scaling the phase from \(a-e_h=O(1)\) converges to one. Fourier inversion and the integrable Gaussian domination establish the display, also when \(e_h/m\to0\).
+
+For bounded \(e_h\), expand \(\exp(p_h\log A_j)T_j\) through this fixed degree. The coefficient is a polynomial in \(p_h\) with leading contribution from \(e_h\) linear factors of \(\log A_j\), giving
+
+\[
+[z^{e_h}]F_{p_h}\sim \frac{p_h^{e_h}}{e_h!}\left(1+\frac1{j+1}\right)^{e_h}.
+\]
+
+The lower-order coefficients are uniformly bounded in \(j\) at each fixed degree by the coefficient bounds and the formal logarithm formula. The same applies at \(e_h+1\). When \(e_h>0\) is bounded, \(mr_h\asymp e_h\) and \(F_{p_h}(r_h)\le \exp(O(mr_h))\) by integrating its log derivative. The coefficient formula then gives \(L_{p_h}(e_h;r_h)\gg1\). At \(r_h=0\) the law is a point mass. These facts together give a uniform lower bound on saddle masses by a constant times \((e_h+1)^{-1/2}\).
+
+\section{Exponential separation, including the full coefficient tail}
+
+Set \(D(r)=j!/(r^j A_j(r))\). The exact coefficient identity gives, at any positive radius $r$ below the first pole of $T_j$,
+
+\[
+y_hD(r)=\frac{L_{p_h}(e_h;r)}{L_{p_{h+1}}(e_{h+1};r)} .
+\]
+
+At \(r_{h+1}\), the law in the denominator is centered while the mean in the numerator is at least \(e_{h+1}=e_h+j\) because \(F_{p_h}=F_{p_{h+1}}A_j\). A fixed small negative log-radius change proves \(L_{p_h}(e_h;r_{h+1})\le e^{-c j}\) for \(c=c(C,H)>0\). To see the uniform bound, the second log-radius derivative of the log moment generating function is the variance evaluated at the changed radius, \(O(mr_{h+1})=O(j)\), so Taylor's bound in the Chernoff exponent is \(-\epsilon j+O(\epsilon^2j)\). Thus \(y_hD(r_{h+1})\le O(\sqrt j)e^{-cj}\). The factor \(D(r)\) for advancing one place in the reversed row is exact, and positivity bounds each tilted mass by one. Hence for every \(l\ge1\) such that a coefficient exists,
+
+\[
+\frac{b_{h+1+l}y_h^{h+1+l}}{b_{h+1}y_h^{h+1}}
+ \le O(\sqrt j)(y_hD(r_{h+1}))^l .
+\]
+
+For the other direction, if \(h\ge1\), use \(r_h\). At that radius \(X_{p_{h+1},r_h}\) has mean at most \(e_h\), so \(L_{p_{h+1}}(e_{h+1};r_h)\le e^{-cj}\) by the same argument with a positive log-radius change. It yields
+
+\[
+\frac{b_{h-l}y_h^{h-l}}{b_hy_h^h}
+ \le O(\sqrt j)(y_hD(r_h))^{-l},
+ \qquad (y_hD(r_h))^{-1}\le O(\sqrt j)e^{-cj}.
+\]
+
+This tail is empty for \(h=0\). These bounds use a single tilt per side and include all remaining degrees. In particular \(y_h/y_{h+1}\le e^{-c'j}\) for some \(c'>0\) by taking \(l=1\) on the first side and absorbing polynomial factors.
+
+Rescale \(y=y_h z\) and divide \(Q_{n,j}(y_hz)\) by \(b_hy_h^h\). The central terms are \(z^h(1+z)\). The two bounds imply that, uniformly on \(1/2\le |z|\le2\), the other terms divided by \(|z|^h\) are \(O(e^{-c''j})\). Rouché on \(|z+1|=e^{-c''j/2}\) gives a unique simple negative zero there, using conjugation. On \(|z|=1/2\) and \(|z|=2\) it gives respectively \(h\) and \(h+1\) roots inside the contour. Thus this is the root of rank \(h+1\) in increasing reciprocal modulus, or decreasing original modulus. The relative error between the modulus and \(y_h\) is exponential. The same applies to any fixed finite number of the stated ranks and works without assuming real-rootedness elsewhere.
+
+\section{Consecutive motion and degree rollover}
+
+At fixed \(m\) an increment of \(n\) increments both residuals in \(y_h\) by one, with \(p_h,p_{h+1}\) fixed. If \(e_h\to\infty\), the local estimate gives
+
+\[
+\frac{y_h(n+1)}{y_h(n)}=(1+o(1))\frac{r_{h+1}}{r_h}.
+\]
+
+The ratio \(r_{h+1}/r_h\) is bounded uniformly away from one. Indeed \(\mu_{p_h}(r_{h+1})\ge e_h+j\), while \(\mu_{p_h}'\le C_1m\) throughout the compact radius interval from the variance upper bound divided by \(r\). Thus \(r_{h+1}-r_h\ge j/(C_1m)\), while \(r_{h+1}\le C_2 j/m\). If \(e_h\) is bounded, the elementary adjacent coefficient ratio for the numerator is asymptotic to \(m/(e_h+1)\) and the denominator ratio is \((1+o(1))/r_{h+1}\), so \(y_h(n+1)/y_h(n)\to\infty\). Uniformity over all residuals follows by applying these complementary cases to subsequences.
+
+The factor \(y_h(n+1)/y_h(n)\) is \(O(j)\). For \(e_h\to\infty\), compare the two radii with \(e_h/m\) and \((e_h+j)/m\). For bounded \(e_h\), use the adjacent coefficient asymptotics. Thus the fixed-rank negative roots move strictly toward zero in the original variable and their motions preserve order relative to the next old rank, by the exponential separation. This applies in both directions because all root errors are exponentially small.
+
+Let \(\rho_h(n)\) denote the modulus of the reciprocal root at rank \(h+1\). For every \(0\le h<H\), the equal-degree estimates give
+
+\[
+\rho_h(n)<\rho_h(n+1)<\rho_{h+1}(n).
+\]
+
+The first inequality uses the uniform strict factor in the motion. The second follows from \(y_h(n+1)/y_h(n)=O(j)\) and \(y_h(n)/y_{h+1}(n)\le e^{-c'j}\). At the degree increase the inequalities for the same range of \(h\) are
+
+\[
+\rho_0(n+1)<\rho_0(n),\qquad
+ \rho_h(n)<\rho_{h+1}(n+1)<\rho_{h+1}(n).
+\]
+
+At \(s=j-1\), the balance \(y_{h+1}(n+1)\) uses exactly the same two values \(p_h,p_{h+1}\) as \(y_h(n)\) and increments both residuals by one. The same comparisons therefore give \(y_{h+1}(n+1)>y_h(n)\) by a fixed factor bounded away from one, with ratio at most polynomial in \(j\). The extra new balance \(y_0(n+1)\) is exponentially smaller than \(y_1(n+1)\), and hence than \(y_0(n)\). For the second displayed rollover inequality use \(y_{h+1}(n+1)=O(j)y_h(n)\) and the old-row exponential separation. Returning to the negative original roots preserves the order shown because \(-\rho^{-1}\) is increasing in \(\rho\). In the original variable the extra new extreme root lies beyond the old extreme, and the other old and new roots alternate through each fixed number of the outer ranks. When the degree is unchanged, the analogous alternating order begins with the old extreme root.
+
+The proof covers fixed exterior ranks and diverging \(m,j\) in the regime \(j\le Cm\).
+
+\section{Outer roots when the threshold grows faster than the degree}
+
+Write \(n=mj+s\), \(0\le s<j\). For any fixed number of exterior ranks, along every sequence \(m,j\to\infty\) with \(j/m\to\infty\), the largest-modulus roots of \(O_{n,j}\) are simple and negative and alternate strictly with those of \(O_{n+1,j}\) in the direction appropriate to the change of degree. The statement concerns the roots ordered among all complex zeros.
+
+Let \(a_r,b_r\) be the old and new moduli in descending order, indexed from one. If the degree stays fixed, \(a_r>b_r>a_{r+1}\). At a degree carry, \(b_r>a_r>b_{r+1}\). For any prescribed finite range of \(r\) the proof includes the adjacent comparator ranks.
+
+\section{Positive coefficient estimates}
+
+Let \(S_j(x)=\sum_{a=1}^{j-1}x^a/a!\) and choose the positive \(\rho_j\) with \(S_j(\rho_j)=1\). Define
+
+\[
+T(z)=\frac1{1-S_j(\rho_j z)},\qquad U(z)=\sum_{a\ge0}\frac{j!(\rho_j z)^a}{(j+a)!},
+\qquad C_p(e)=[z^e]T(z)^{p+1}U(z)^p .
+\]
+
+Here and below all implicit constants in the coefficient estimates are absolute for sufficiently large \(j\). The normalized old reversed coefficients are
+
+\[
+d_h=(j!)^{-(m-h)}\rho_j^{-(s+hj)} C_{m-h}(s+hj),\qquad 0\le h\le m.
+\]
+
+They are the coefficients of \(t^m O_{n,j}(1/t)/n!\) by the ordered sequence decomposition into small blocks and single large blocks. In particular a root \(-y\) of the reversed polynomial corresponds to the root \(-1/y\) of the original.
+
+The function \(A(z)=(1-z)T(z)\) is analytic and nonzero on a fixed disk \(|z|\le R>1\), and so is \(U\). Their derivatives and inverses are bounded there uniformly in \(j\), after reducing \(R\) slightly. Indeed \(\rho_j\to\rho=\log2\), the divided differences \((1-S_j(\rho_j z))/(1-z)\) converge locally uniformly to \((2-e^{\rho z})/(1-z)\), whose only possible zeros on \(|z|\le2\) are removable at \(1\), and \(U\to1\) locally uniformly. Put \(a=A(1)\), \(b=aU(1)\), both bounded above and below away from zero. The coefficient sequences of \(T/a\) and \(TU/b\) equal \(1+O(R^{-e})\) at index \(e\), by subtraction of their simple poles. Every entry is positive and uniformly bounded below, by convergence at the finitely many small indices.
+
+For \(p\ge0\) and \(e\ge0\) one has
+
+\[
+\log \frac{C_p(e)}{a b^p\binom{e+p}{p}}
+   =O\left(1+\frac{p^2}{e+p+1}\right).
+\tag{1}
+\]
+
+Divide by \(a b^p\) and average the product of the \(p+1\) coefficient factors over all weak compositions of \(e\) into \(p+1\) parts. For any specified \(h\le p\) parts \(v_i\), the mass of a specified vector is at most \(\binom{e+p-h}{p-h}/\binom{e+p}{p}\le(p/(p+e))^h\). Hence the expectation of \(R^{-\sum v_i}\) on these parts is at most \((p/((1-R^{-1})(e+p)))^h\). For \(h=p+1\) the product equals \(R^{-e}\). Expanding an upper majorant \(\prod (1+C R^{-v_i})\) proves (1) when \(e\) exceeds a sufficiently large constant times \(p+1\), including the last term \(C^{p+1}R^{-e}\). At smaller \(e\) the bounded factors give \(O(p+1)\), sufficient in that range. For the lower bound, each logarithm is at least \(-C R^{-v_i}\), and Jensen's inequality gives (1). The case \(p=0\) follows directly from \([z^e]T/a=1+O(R^{-e})\).
+
+For all sufficiently large \(j\), every coefficient of \((1-z)T^2\) is positive. After subtracting \(a^2/(1-z)\) the remainder is uniformly bounded in a disk of radius greater than one. Thus all sufficiently high coefficients are uniformly positive. For the finite set of low indices use convergence to \((1-z)/(2-e^{\rho z})^2\), whose strictly positive coefficients are proved in the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/proportional-window.md}{bounded proportional window}. Put \(q=\lfloor(p+1)/2\rfloor\). For \(p\ge1\), \((1-z)^qT^{p+1}U^p\) has nonnegative coefficients. It follows by convolution with \((1-z)^{-q}\) that \(C_p\) is nondecreasing and that
+
+\[
+\delta_p(e):=C_p(e+1)/C_p(e)-1\ \ge\ (q-1)/(e+1).
+\tag{2}
+\]
+
+Convolution indeed uses the binomial ratio \(1+(q-1)/(v+1)\) at indices \(v\le e\), with one additional nonnegative term. At \(p=0\) one has \(|\delta_0(e)|=O(R^{-e})\).
+
+The logarithmic derivative yields sharper uniform bounds. Set \(L=(p+1)A'/A+p U'/U\), with coefficients \(|L_i|\le C p R^{-i}\) when \(p\ge1\). At \(F=T^{p+1}U^p\) we have \((1-z)F'=(p+1)F+L(1-z)F\). Equating coefficients, with \(C_p(-1)=0\), gives
+
+\[
+(e+1)\delta_p(e)=p+
+   \frac{\sum_{i=0}^{e}L_i(C_p(e-i)-C_p(e-i-1))}{C_p(e)}.
+\]
+
+Monotonicity first gives \(0\le\delta_p(e)\le C p/(e+1)\). For \(i\le e/2\), \(e\ge2\), substitute this upper bound at \(e-i-1\) in the difference. For the remaining indices sum the geometric tail. We obtain
+
+\[
+\delta_p(e)=\frac{p}{e+1}
+  \left(1+O\left(\frac{p}{e}+R^{-e/2}\right)\right)\qquad(e\ge2).
+\tag{3}
+\]
+
+\section{Pure powers at a balance}
+
+Fix any nonnegative integer \(L\). Write \(u=s/j\), \(y_L=d_L/d_{L+1}\), and \(B_t=d_t y_L^{t-L}/d_L\). We show that the contribution of \(t\ne L,L+1\) at this balance is exponentially small, uniformly for \(1/2\le |y/y_L|\le2\). It is enough to pass to any subsequence on which \(u\to u_0\in[0,1]\).
+
+For \(t\ge1\), or also \(t=0\) if \(u_0>0\), the logarithm of \(d_t\) equals a function linear in \(t\) plus
+
+\[
+f(t)=(m-t)\log(j(u+t))-\log((m-t)!)+O(1+m^2/j).
+\]
+
+The error follows from (1) and the comparison of \(\binom{e+p}{p}\) with \(e^p/p!\). It is uniform for all indicated \(0\le t\le m\), and is \(o(m)\). For clarity use \(f\) without the error term below. Its successive increments, for \(t<m\) and \(u+t>0\), are
+
+\[
+f(t+1)-f(t)=\log(m-t)-\log(j(u+t+1))+(m-t)\log(1+1/(u+t)).
+\]
+
+They decrease. At any fixed pair of adjacent increments with \(u+t\) bounded below, the decrease is bounded below by a positive multiple of \(m\): the difference of the two logarithms multiplying \(m\) tends to a strictly positive constant. The extension of the chord from \(L\) to \(L+1\) therefore exceeds \(f(t)\), for all other \(t\), by at least \(c_Lm\) times the distance to the nearer of \(L,L+1\). The logarithmic coefficient errors in this chord comparison are \(o(m)(1+|t-L|)\). Consequently the sum of \(2^{|t-L|} B_t\) off the central pair is exponentially small in \(m\).
+
+If \(u_0=0\), the exceptional entry \(t=0\) has the upper bound obtained from (1) by replacing \(u\) in the comparison for its power by \(C(s+m)/j\), including the exponential error in \(C^m\). Relative to the chord based at any fixed \(L\ge1\), this gives
+
+\[
+B_0\le (C_L(s+m)/j)^m.
+\tag{4}
+\]
+
+To see this explicitly, the terms involving \(j^{m-t}\) and the linear normalization cancel on extrapolating the chord. For fixed \(L\), the factorial quotient \((m-L)!^{L+1}/(m!(m-L-1)!^L)\) is at most one and the factors \((u+t)\) in the two anchor terms supply at most \(C_L^m\). The coefficient errors are absorbed in that same constant. At \(L=0\) the slope \(\log(d_1/d_0)\) therefore exceeds the slope \(\log(d_2/d_1)\) by \(\omega(m)\) (apply (4) at \(L=1\)). From \(t=1\) onward the previous decreasing-increment argument gives a geometric upper bound at the actual first balance as well.
+
+In all cases consecutive fixed balances have \(y_{L+1}/y_L\ge e^{c_Lm}\) eventually. On \(|y|=y_L/2\) and \(|y|=2y_L\) the dominant terms of the reversed polynomial have indices \(L\) and \(L+1\), respectively. Rouché's theorem gives exactly those disk counts with multiplicity. The opposite real signs give one simple negative root of modulus \(y_L(1+o(1))\): the normalized function after dividing by the \(L\)th monomial differs from \(1+y/y_L\) by an exponentially small amount throughout the indicated annulus. These are the consecutive innermost ranks in the reversed polynomial.
+
+\section{The signed change in a row}
+
+Set \(\gamma_t=1+\delta_{m-t}(s+tj)\) and \(D(y)=\sum_t d_t y^t\). Ignoring a common positive factor for the moment, the new coefficients at the same original degree are \(d_t\gamma_t\). For any fixed \(L\) with \(u_0+L>0\), (3) gives
+
+\[
+(\gamma_L-\gamma_{L+1})j/m\ \longrightarrow    (u_0+L)^{-1}-(u_0+L+1)^{-1}>0.
+\]
+
+For \(u_0=0,L=0\), (2) gives a difference much larger than \(m/j\). For every \(t\ge1\), \(|\gamma_t-1|\le C m/j\), including \(t=m\) by the analytic bound for \(p=0\). This estimate also holds at \(t=0\) if \(u_0>0\). At an old root \(-y\) in the \(L\)th annulus subtract \(\gamma_{L+1}D(-y)=0\). The surviving central contribution has sign \((-1)^L\) and magnitude \(d_L y^L(\gamma_L-\gamma_{L+1})\). The other terms are \(o((m/j)d_L y^L)\) by the exponentially small tails. When \(L\ge1,u_0=0\), use (4) for the exceptional term \(t=0\), since
+
+\[
+(1+j/(s+1))(C_L(s+m)/j)^m\longrightarrow0.
+\]
+
+Indeed \(j/(s+1)\le m j/(s+m)\). Thus the sign of the sum with the new coefficients at this old zero is \((-1)^L\). Separating the change in coefficients before estimating its remainder matters even if \(j\) grows exponentially in \(m\).
+
+At equal degrees the new balances differ from the corresponding old balances by the factors \(\gamma_L/\gamma_{L+1}\), bounded above and below by polynomial factors in \(m\) from (2), (3) and the case \(p=0\). They are much closer than distinct old balances. Thus all comparisons except the matching rank follow from the exponentially separated scales. The sign just proved places the old reversed zero before the matching new zero in modulus, since the new polynomial is positive at zero. This gives the required strict alternation.
+
+At a carry \(s=j-1\) the normalized new reversed row is \(d^\ast+\rho_j^{-1}y\sum d_t\gamma_t y^t\) with \(d^\ast=(j!)^{-m-1}\). The extra constant satisfies
+
+\[
+\frac{\rho_j d^\ast}{y_0d_0}
+=\frac{C_{m-1}(2j-1)}{C_m(j-1)^2}
+\le \frac{m}{j}(C m/j)^m=o(m/j).
+\]
+
+This follows from (1) at \(j-1,2j-1\) and the binomial estimates above. At every fixed \(L\) the dominant-term bound \(d_L y_L^L\ge (1-o(1)) d_0\) follows from the same tail estimate (it is equality at \(L=0\)). Since \(y_L\ge y_0\) eventually, the added constant cannot change the sign comparison at any old root. The sign at that root therefore becomes \((-1)^{L+1}\), owing to the extra negative factor. The new row has an additional smallest reversed balance \(\rho_j d^\ast/(\gamma_0 d_0)=o(y_0)\). All its other balances match the old balances up to the factors \(\gamma_L/\gamma_{L+1}\). The one-row disk counts apply also to the new row, whose residue is zero. These signs and ranks place the old reversed root strictly between the new roots of ranks \(L\) and \(L+1\) (using rank zero for the smallest). Taking reciprocals recovers both asserted exterior orderings.
+
+
+\section{Exact checks}
+
+From this folder run \texttt{python3\ -I\ -B\ check-enumerator.py} and then \texttt{python3\ -I\ -B\ check.py} with Python 3.10 or later.
+
+The first compares the first-block recursion against an independent integer gap-product reconstruction for all 671 rows with \(2\le j\le12\) and \(0\le n\le60\). The second uses integer monomial dominance at rational radii to certify outer ranks on 24 sample pairs and bisects the certified brackets by exact signs. It certifies the first-rank comparisons for 18 pairs and the first two for four pairs. A reported \textbf{inconclusive} means that a dominance test failed or that the brackets did not establish the requested strict order. These finite tests are separate from the asymptotic proof. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/outer-ranks/enumerator-output.txt}{Enumerator output} · \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/outer-ranks/check-output.txt}{Rank-check output}
+
+These checks~\cite{data} illustrate the distinction between root counts and motion. The subsequent uniform theorem~\cite{allr} gives the same conclusion at all ranks. It uses the exterior estimates and separate arguments for interior ranks.
+
+\paragraph{Subsequent work and attribution, 22 December 2026.}
+For the ordered problem in Alexandersson's original formulation~\cite{oldcat},
+Schubr~\cite{schubr} reports strict windows at fixed thresholds for large sizes
+and all sizes at thresholds two through four. See also the threshold papers
+of Zuo~\cite{zuo} and the revised results of Abdelli~\cite{abdrev}.
+Fang~\cite{gammaDec} reports all sizes and thresholds. At shape $a=1$,
+the rising factorial $(1)_b=b!$ counts all orders of the $b$ blocks.
+Shift one gives consecutive rows, with the same large-block statistic.
+This is a statement comparison. The external proof and its calculations
+await independent verification. None of these reports is an input to the proof above.
+
+\paragraph{Credits and verification.} ProgramComputer prepared this manuscript from the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/outer-ranks/README.md}{published proof and checks}. OpenAI Codex assisted the research and the preparation of this paper. The result has no Lean or Rocq verification.
+
+\begin{thebibliography}{99}
+\bibitem{oldcat} P. Alexandersson, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{Ordered set partitions counted by large blocks}, Symmetric Functions Catalog, 24 November 2026.
+\bibitem{schubr} S. Schubr,
+\href{https://doi.org/10.5281/zenodo.24575152}{Interlacing windows for ordered set partitions counted by large blocks},
+v1, 26 November 2026, Theorems 1.2--1.4, p.~2 and Section 1.2.
+\bibitem{zuo} B. Zuo, ordered partition windows for thresholds
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-two/releases/tag/v1.0.0}{two},
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-three/releases/tag/v1.0.0}{three} and
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-four/releases/tag/v1.0.0}{four}, respective releases v1.0.0, 2026.
+\bibitem{abdrev} K. Abdelli, \href{https://doi.org/10.5281/zenodo.25153586}{Real-rootedness and interlacing for ordered set partitions with big blocks}, v1.2.0, 13 December 2026, Sections 2--3. The general asymptotic discussion is an outline.
+\bibitem{gammaDec} C. Fang, \href{https://doi.org/10.5281/zenodo.25117011}{Zeros of set partitions counted by large blocks}, v1.0.0, 12 December 2026, Chapter 2, Theorem 1, p.~5.
+\bibitem{allr} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/uniform-eventual/paper.tex}{Uniform eventual interlacing}, main theorem and assembly, snapshot \texttt{2148c7e6}.
+\bibitem{windows} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/all-fixed-thresholds.tex}{Fixed-threshold theorem} and \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/proportional-window.md}{Bounded proportional window}, first statements in the cited texts, snapshot \texttt{2148c7e6}.
+\bibitem{data} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/outer-ranks}{Proof, executable checks and supporting data}, repository snapshot \texttt{2148c7e6}, 22 December 2026.
+\end{thebibliography}
+\end{document}
