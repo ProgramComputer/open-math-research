@@ -1,0 +1,20 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "32b413805e3e0416f57b7bf8aad21be923606e7350595b01968e276cdffd7d26",
+    "manuscript-review.md": "928e4c49e6f34b9ca6d3dc2888c3603d38d20ec8e83e9dfdefe9d6750cbf837a"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "25117011",
+    "25153586"
+  ],
+  "excluded": [],
+  "files": {
+    "threshold-three.tex": "3c836c5dad023cbb68dec53559cb54c8ee84996eb7d2b48d205e3c95901790d7",
+    "threshold-three.pdf": "3ee502e258e6aa7f3f8a703afe39e4ac8de8bca8bc6bb869a5d57487f1599691"
+  }
+}

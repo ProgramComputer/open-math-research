@@ -1,0 +1,362 @@
+% SPDX-License-Identifier: ISC
+% Copyright 2026 ProgramComputer
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Interlacing of ordered partition polynomials through the first quintic row},pdfauthor={ProgramComputer}}
+\title{Interlacing of ordered partition polynomials\\ through the first quintic row}
+\author{ProgramComputer}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In an ordered partition of a labeled set, give each block of size at least $j$ a factor $t$. We prove strict consecutive interlacing for every threshold $j\ge2$ and every initial size $n<5j$. All zeros of the two rows are simple and negative. For cubic and quartic initial rows we enclose coefficients and their forward differences on rectangles in $(n/j,1/j)$. Rational sign tests on 1,688 rectangles cover the large thresholds. Exact integer calculations cover the remaining 10,142 pairs in these two degrees. We include the complementary proofs for linear and quadratic initial rows.
+\end{abstract}
+
+\section{A consecutive root problem}
+An ordered partition of $[n]=\{1,\ldots,n\}$ is a sequence of nonempty disjoint subsets with union $[n]$. Within a block we disregard order. For an integer $j\ge2$, let
+\[
+ O_{n,j}(t)=\sum_\pi t^{k_j(\pi)},\qquad
+ k_j(\pi)=\#\{C\in\pi: |C|\ge j\},
+\]
+where the sum runs over all ordered partitions, with $O_{0,j}=1$. The maximum possible count is $d=\lfloor n/j\rfloor$. Every count $0\le k\le d$ occurs, by taking $k$ blocks of size $j$ and making all remaining elements singletons.
+
+Alexandersson asked whether these polynomials are real-rooted and interlace consecutively for every threshold~\cite{alex}. The degree changes precisely when $n+1$ is a multiple of $j$. We call $O_{n,j}$ the old row and $O_{n+1,j}$ the new row.
+\begin{theorem}\label{thm:main}
+For every $j\ge2$ and $0\le n<5j$, all zeros of both rows are simple and negative. In increasing order of modulus, the old moduli $\alpha_i$ and the new moduli $\beta_i$ satisfy
+\[
+ 0<\beta_1<\alpha_1<\cdots<\beta_d<\alpha_d.
+\]
+When the degree increases, the additional modulus $\beta_{d+1}$ comes last. For $d=0$ the old list is empty.
+\end{theorem}
+Thus the result includes the pair ending at $n+1=5j$. It gives no comparison of that quintic with its successor.
+
+\paragraph{Context.}
+The revised catalog credits Abdelli~\cite{abd} with $j=2$. His Theorem 3.5 for $j=3$ excludes blocks of size two. The general asymptotic discussion was revised to an outline in v1.2.0~\cite{abdrev}. Separate repository arguments~\cite{scope} give all sizes at $j=2,3,4$ with unrestricted block sizes and one existential old-size cutoff uniform in $j$. A further explicit threshold depends on the old degree~\cite{effective}. These arguments alone leave a finite range of sizes undetermined. In the range of Theorem~\ref{thm:main} we give explicit checks for every threshold.
+
+\paragraph{Plan of proof.}
+For $n<j$ both rows are constant or the new row is linear with positive coefficients. Sections~\ref{sec:linear} and~\ref{sec:quadratic} give the earlier arguments~\cite{linear,quadratic} for $j\le n<3j$, including both changes of degree. We first treat $3j\le n<5j$~\cite{cert}. Here two consecutive polynomials can be very close. We locate the old roots, then enclose the \emph{difference} of the normalized rows at those roots. Multiplying the difference by $j$ compensates for the step $1/j$ in the scaled size $n/j$. This permits a finite computation even when $j$ is unbounded.
+
+\section{Cubic and quartic old rows}\label{sec:large}
+For degree $d=3$ use $J=64$, and for $d=4$ use $J=128$. We treat $j\ge J$ by rational intervals and $2\le j<J$ by exact integer arithmetic. The variables used here are local to this section.
+
+\subsection{Normalization}\label{normalization}
+
+Fix old degree \(d\in\{3,4\}\). Write \(c=n/j\), \(h=1/j\), and \(\lambda=\log 2\). Let \(G(z)=(2-e^z)^{-1}\) and \(B(z)=\sum_{r\ge j}z^r/r!\). Expanding about mark one gives
+\[
+O_{n,j}(t)/n!=\sum_{k\ge0}(t-1)^k[z^n]B(z)^kG(z)^{k+1}.
+\]
+Indeed, assigning disjoint label sets to blocks of sizes $m_i$ gives $n!/\prod_i m_i!$ choices. Summing the powers of the single-block series $e^z-1+(t-1)B(z)$ gives the exponential generating function \(1/(2-e^z-(t-1)B(z))\). Define
+\[
+H(z)=2\lambda G(\lambda z),\qquad u_b=\frac{j!\lambda^b}{(j+b)!},\qquad
+U=\sum_{b\ge0}u_b,\qquad V(z)=U^{-1}\sum_{b\ge0}u_bz^b.
+\]
+Using $B(\lambda z)=(\lambda^j/j!)z^j U V(z)$, take the common coordinate \(x=(1-t)jU\lambda^j/(2\lambda j!)\). Multiplication of the row by \(2\lambda^{n+1}/n!\) gives \(P_n(x)=\sum_k(-1)^k A_k x^k\), where
+\[
+A_k=h^k[z^s]V^kH^{k+1},\qquad s=n-kj .
+\]
+Coefficients at negative indices are zero. This coordinate and the positive factor \(2\lambda^{n+1}/n!\) apply at every size independently. Write \(B_k=j(A_k(n+1)-A_k(n))\) so the scaled difference is
+\[
+ j(P_{n+1}(x)-P_n(x))=\sum_{k=0}^{d+1}(-1)^k B_k x^k .
+\]
+The scalar $B_k$ is distinct from the block series $B(z)$. Only the change in the coefficient index distinguishes the two sizes.
+
+\subsection{Analytic bounds behind the interval calculation}\label{analytic-bounds-behind-the-interval-calculation}
+
+Write \(L_{p,r}=[w^r](w/(1-e^{-w}))^p\), and put
+\[
+T_p(s)=\sum_{r=0}^{p-1} L_{p,r}\lambda^r\binom{s+p-1-r}{p-1-r}.
+\]
+The binomial on the right is its polynomial extension, including negative integer top arguments. For every integer \(s\) and \(1\le p\le5\),
+\[
+\left|[z^s]H(z)^p-T_p(s)\right|\le2^{-s}.
+\]
+For \(s\ge0\) this subtracts the principal part at \(z=1\), since \((1-z)H(z)=w/(1-e^{-w})\) with \(w=\lambda(1-z)\). Its other poles have modulus greater than four. On \(|z|=4\) put \(a+ib=\lambda(z-1)\). We have \(e^a\ge1/32\), \(|b|<\pi\) and \(|a+ib|\ge3\lambda\). From \(|1-e^{a+ib}|^2=(1-e^a)^2+2e^a(1-\cos b)\) and \(1-\cos b\ge2b^2/\pi^2\), using $|1-e^a|\ge |a|/32$ by the mean value theorem, we get \(|1-e^{a+ib}|\ge|a+ib|/32\). Thus \(|H|\le32/3<11\). The principal part on this circle is bounded by \(\sum_r |L_{p,r}|\lambda^r\), since \(|1-z|\ge3\). Cauchy's bound on the analytic remainder is consequently at most \(2^{32}4^{-s}\), sufficient for \(s\ge32\).
+
+For \(s=-b\) with \(b\ge32\), each binomial has absolute value at most \(b^{p-1-r}/(p-1-r)!\). The sum of these bounds with its factors is below \(2^{32}\) at \(b=32\) and grows by a factor at most \((33/32)^{p-1}<2\) per step. For \(-32\le s\le32\) the program bounds all quantities by exact rationals. It computes the unrestricted coefficients from the defining series of \(G\) and obtains a rational interval of width \(10^{-30}\) for \(\lambda\) from the positive series for \(2\,\mathrm{arctanh}(1/3)\). In detail, it sums $2\sum_{i=0}^{39}3^{-2i-1}/(2i+1)$ and bounds the remaining tail by $2\cdot3^{-81}/(81(1-1/9))$. It computes $[z^s]H^p=2^p\lambda^{s+p}[z^s]G^p$ for $s\ge0$, starting from $g_0=1$, $g_s=\sum_{i=1}^s g_{s-i}/i!$ for $g_s=[z^s]G$. All \(L_{p,r}\) used in the proof are positive as the finite series check verifies.
+
+\subsection{Growth of the leading coefficient}
+When $n$ is close to $dj$, a small leading coefficient can send one root far from the others. To compare signs there we need a lower bound relative to the coefficient itself. The normalized sequence \(H_2(s)=[z^s]H^2\) also satisfies
+\[
+H_2(s+1)-H_2(s)\ge \frac{H_2(s)}{4(s+1)},\qquad s\ge0 .
+\]
+For \(s\ge10\) this follows from \(T_2(s)=s+1+\lambda\) and the preceding error bound. Indeed, the difference is at least $1-3\cdot 2^{-s}/2$ while $H_2(s)/(4(s+1))<1/2$. For smaller \(s\) the checker uses the exact coefficients of \(G^2\) and a rational lower bound for \(\lambda\). Convolving with any nonnegative sequence preserves this difference bound. At a contributing index \(s-i\) its denominator is at most \(s+1\), and the term newly entering at \(i=s+1\) is nonnegative. In particular for \(k\ge1\) the coefficient sequence \(V^kH^{k+1}\) satisfies it. For the top index this gives \(B_d\ge A_d/(4(c-d+h))\).
+
+\subsection{Bounds on a rectangle}
+Assume $j\ge J$, and denote the rational endpoints of the enclosure for $\lambda$ by $\lambda_{\mathrm{lower}},\lambda_{\mathrm{upper}}$. To bound \([z^s]V^kH^{k+1}\), let \(Y\) have generating function \(V^k\). For the claimed cutoff \(J\), put \(q=\lambda_{\mathrm{upper}}/(J+1)\). The coefficients $[z^b]V$ are bounded by \(q^b\), since \(U\ge1\). Consequently
+\[
+\mathbb E [2^Y]\le(1-2q)^{-k},\qquad
+ 0\le \mathbb E\binom Y\ell\le
+ \binom{k+\ell-1}{\ell}q^\ell(1-q)^{-k-\ell}\qquad (\ell\ge1).
+\]
+Indeed $V^k$ is bounded coefficientwise by $(1-qz)^{-k}$. Evaluate at $2$ for the first inequality and differentiate $\ell$ times at $1$ and divide by $\ell!$ for the second.
+
+The pointwise error in replacing the coefficient by \(\mathbb E[T_{k+1}(s-Y)]\) is at most \(2^{-s}\mathbb E[2^Y]\), including the terms with \(Y>s\). Its forward difference has error at most \(3\,2^{-s}\mathbb E[2^Y]/2\). For \(0\le r\le k\) define
+\[
+E_r=\sum_{\ell=0}^r L_{k+1,r-\ell}\lambda^{r-\ell}(-1)^\ell\mathbb E\binom Y\ell .
+\]
+Vandermonde's identity with a negative shift in the coefficient index, or the Taylor polynomial of \(z^Y\) in \(1-z\), gives \(\mathbb E[T_{k+1}(s-Y)]=\sum_r E_r\binom{s+k-r}{k-r}\). For an integer \(Y\) the identity for each binomial follows by comparing degree-\(m\) coefficients in \((1+w)^{s+m}(1-w/(1+w))^Y=(1+w)^{s+m-Y}\). The same identity applies when \(s-Y<0\).
+
+After multiplication by \(h^k\), the term indexed by \(r\) is
+\[
+E_r h^r \frac{\prod_{i=1}^{k-r}(c-k+ih)}{(k-r)!}.
+\]
+Pascal's identity gives the corresponding term of the scaled difference as \(E_r h^r\prod_{i=2}^{k-r}(c-k+ih)/(k-r-1)!\), with \(r<k\). The checker bounds \(E_r\) using the factorial-moment inequalities and the rational bounds for \(\lambda\). It verifies that these coefficient bounds are nonnegative, so products can be bounded at the rectangle endpoints. Specifically, start with $L_{k+1,r}\lambda^r$, use zero and the moment upper bound as endpoints for each $\ell>0$, and subtract odd terms and add even terms. On $[c_-,c_+]\times[h_-,h_+]$ all factors $c-k+ih$ are nonnegative and increase in both variables. The bound for $2^{-s}$ uses the exponent $\min(80,\lfloor(c_{-}-k)/h_{+}\rfloor)$ in place of $s$. By the growth bound in the previous subsection we may replace negative lower bounds for $B_k$ by zero when $1\le k\le d$. Likewise $A_k$ is always nonnegative. The errors in the coefficient and its difference are multiplied by \(h^k\) and \(h^{k-1}\) respectively. At \(k=0\) the forward difference is bounded separately by \(2J\,2^{-dJ}\), with the exponent allowed to be clipped to 80. This follows from the error at \(s=n\) and the decrease of \(j2^{-dj}\). At the possible degree increase the additional \(B_{d+1}\) belongs to \([0,(2\lambda)^{d+2}h^d]\), since its only new term has \(s=0\) and \(V(0)\le1\). Away from \(c= d+1-h\) it is zero. The checker includes this upper bound whenever $c_+\ge d+1-h_+$, so it covers every possible increase.
+
+\subsection{Rational root brackets and the unbounded root}\label{rational-root-brackets-and-the-unbounded-root}
+
+For a coefficient vector \(C\) of order \(D\), evaluate the projective polynomial \(\sum_{k=0}^D(-1)^k C_k v^k(1-v)^{D-k}\) with \(v=x/(1+x)\). Use order \(d\) for the old row and \(d+1\) for the normalized difference, padding with zeros. Their signs for \(0\le v<1\) give the signs before this positive change of scale.
+
+The certificate is a partition of \([d,d+1]\times[0,1/J]\) into closed rational rectangles with disjoint interiors. To verify coverage, sort the vertical sides by their $c$-coordinates. Between consecutive coordinates the active $h$-intervals must have multiplicity one and concatenate from $0$ to $1/J$ without gaps. Closedness covers the boundaries. Every admissible $(n/j,1/j)$ lies in this rectangle union.
+
+For an ordinary bracket \([a,b]\) at root index \(i\in\{1,\dots,d\}\), the checker verifies old endpoint signs \((-1)^{i-1}\) and \((-1)^i\) and a strict difference sign \((-1)^i\) throughout the bracket. For each term the checker uses
+\[
+ a^k(1-b)^{D-k}\le v^k(1-v)^{D-k}\le b^k(1-a)^{D-k}
+\]
+and takes the minimum and maximum products with the coefficient endpoints. The \(d\) brackets are pairwise disjoint and ordered.
+
+A final bracket may end at \(v=1\) on a rectangle that cannot contain a degree increase. This case requires $a>0$. At $v=1$ the old polynomial has sign \((-1)^d\) because \(A_d>0\). At the root inside this bracket let \(w=(1-v)/v\) and \(w_0=(1-a)/a\). The reversed old equation gives \(A_d\ge w H_0\) with
+\[
+H_0=A_{d-1}^{\mathrm{lower}}-\sum_{k<d-1} A_k^{\mathrm{upper}}w_0^{d-1-k}.
+\]
+All lower-index terms of the reversed difference polynomial have total modulus at most \(wK\), where \(K=\sum_{k<d}|B_k|^{\mathrm{upper}}w_0^{d-1-k}\). The checker verifies \(H_0>4(c_{\mathrm{upper}}-d+h_{\mathrm{upper}})K\). Since $0<w\le w_0$, the growth estimate gives $B_d\ge A_d/(4(c-d+h))\ge wH_0/(4(c-d+h))$. Thus \(B_d>wK\), which supplies sign \((-1)^d\) at that root.
+
+There are exactly \(d\) distinct positive old \(x\)-roots by the degree and the endpoint signs. At those roots the later row has signs \((-1)^i\). Its value at zero in the \(x\)-coordinate is positive. The intermediate value theorem supplies the new roots successively before and between the old ones, with the remaining root after the last one when the later degree is \(d+1\). These brackets exhaust the degree. Every real root in the original coordinate is strictly negative by the positive constant and nonnegative coefficients. The common affine coordinate \(x\) increases with the modulus of each negative original root, giving the claimed orientation.
+
+\subsection{Exact finite range}\label{exact-finite-range}
+
+For small thresholds we return to the original variable $t$. Choose the first block of any labeled partition. A first block of size \(s\) contributes \(\binom ns t^{[s\ge j]}O_{n-s,j}\). The verifier computes the exact polynomials by this recurrence with \(O_{0,j}=1\). For old row \(P\) and new row \(Q\), replace \(Q\) by its remainder \(R\) modulo \(P\), up to a positive scalar. Form the negative of the symmetric Bézout matrix with kernel
+\[
+\frac{P(x)R(y)-P(y)R(x)}{x-y}.
+\]
+In the monomial basis $1,x,\ldots,x^{d-1}$ the negative matrix is positive definite. To certify this, the checker eliminates its leading entry $p$ at each stage using integer updates $(p M_{ab}-M_{a1}M_{1b})/p_{\mathrm{prev}}$ on the trailing submatrix, with initial divisor one and subsequent divisor the previous pivot. Every pivot is checked to be positive and every division exact. Each trailing matrix is therefore a positive multiple of the Schur complement, proving the assertion by backward substitution. If a nonreal \(z\) were a zero of \(P\), the corresponding Hermitian quadratic form at \((1,z,\ldots,z^{d-1})\) would vanish by evaluating at \((\bar z,z)\). A repeated real root would likewise give zero by taking \(x=y=z\). At every simple real root \(\rho\) the value is \(-P'(\rho)R(\rho)>0\). Thus \(Q/P\) has strictly negative residues there. All real zeros are negative by coefficient positivity. Thus $Q/P$ tends to $-\infty$ immediately right of each pole and $+\infty$ immediately left. The ratio is positive at zero. When the degree increases, positive leading coefficients make the ratio negative for sufficiently large negative arguments. This gives a root between the last pole and zero, one in every intervening gap, and a further root to the left when the degree increases. They exhaust the degree of $Q$, so all are simple.
+
+For each $2\le j<J$ the checker runs through $dj\le n<(d+1)j$, giving $j-1$ equal-degree pairs and one increase. The cubic finite check covers 1,953 equal-degree pairs and 62 degree increases. The quartic finite check covers 8,001 equal-degree pairs and 126 increases at thresholds \(2\le j<128\).
+
+\section{Linear old rows}\label{sec:linear}
+We now prove the remaining cases, starting with $j\le n<2j$~\cite{linear}. A linear row is determined by its value and derivative at $1$. The ratio of the derivative to the value is the mean number of marked blocks. Controlling its growth will also show how to handle the additional term when the next row is quadratic.
+\subsection{Two unrestricted coefficient growth rates}\label{two-unrestricted-coefficient-growth-rates}
+
+Define \(A(z)=(2-e^z)^{-1}\), \(a_n=[z^n]A(z)\), and \(c_r=[z^r]A(z)^2\). Then for every \(n\ge r+1\) and \(r\ge0\),
+\[
+\frac{c_{r+1}}{c_r}>\frac{a_{n+1}}{a_n}.
+\]
+Let \(\lambda=\log2\) and \(\mu=7/20\). The normalized expansions are
+\[
+A_n^{\ast}=2\lambda^{n+1}a_n=1+\epsilon_n,
+\qquad C_r^{\ast}=4\lambda^{r+2}c_r=r+1+\lambda+\eta_r,
+\qquad |\epsilon_n|\le 14\mu^n,\quad |\eta_r|\le196\mu^r.
+\]
+Indeed, at \(w=z-\lambda=0\), \(A=-1/(2w)+1/4+O(w)\) and \(A^2=1/(4w^2)-1/(4w)+O(1)\). To bound the analytic remainders on \(|z|=2\), note that \(\Re w>-3\), \(|\Im w|\le2\) and \(|w|>13/10\). For \(w=a+ib\), the identity \(|1-e^w|^2=(1-e^a)^2+2e^a(1-\cos b)\) gives \(|1-e^w|\ge e^{-3}|w|\). Use \(|1-e^a|\ge e^{-3}|a|\), \(1-\cos b\ge2b^2/\pi^2\) and \(4e^3\ge\pi^2\). Therefore \(|A|<9\) on the circle since \(e^3<21\). The pole-subtracted remainders are holomorphic on a disk containing this circle since the poles \(\lambda+2\pi i k\) with \(k\ne0\) all have modulus greater than \(2\). Their suprema are below \(10\) and \(100\), respectively. Cauchy bounds the errors after subtracting the pole coefficients, and \(693/1000<\lambda<7/10\) gives the displayed normalized bounds.
+
+For \(r\ge8\) the normalized difference \(C_{r+1}^{\ast} A_n^{\ast} - C_r^{\ast} A_{n+1}^{\ast}\) is \(1\) plus an error. With \(n\ge r+1\) its absolute error is at most
+\[
+14(r+3)\mu^{r+1}+14(r+2)\mu^{r+2}
++196\mu^r(1+14\mu^{r+2})+196\mu^{r+1}(1+14\mu^{r+1}).
+\]
+All terms decrease for \(r\ge8\), and their sum at \(r=8\) is less than \(1/10\). In particular the normalized difference is larger than \(9/10\) in this range. For \(r\le7\), the finitely many \(c_{r+1}/c_r\) are all above \(3/2\), computed using \(A'=2A^2-A\). Every \(a_{n+1}/a_n\) is at most \(3/2\). For \(n\le5\) this follows directly from the coefficient recurrence, and for \(n\ge6\) the normalized error bound gives
+\[
+\frac{a_{n+1}}{a_n}\le\frac{1+14\mu^7}{(693/1000)(1-14\mu^6)}<\frac32.
+\]
+The checker verifies the finite coefficient comparisons and the rational estimates used here.
+
+\subsection{Strict growth of factorial moments}\label{strict-growth-of-factorial-moments}
+
+Under the uniform law on ordered partitions of $[n]$, let $X_n$ count blocks with sizes in a nonempty set $S$. Let \(B(z)=\sum_{s\in S}z^s/s!\) for the marked sizes \(S\subseteq\{1,2,\ldots\}\), with least element \(d\). The ordered sequence of blocks gives the bivariate exponential generating function at mark \(1+u\) as \((2-e^z-uB(z))^{-1}\). Thus
+\[
+\mathbb E\binom{X_n}{k}=\frac{[z^n]B(z)^k A(z)^{k+1}}{a_n}\qquad (k\ge1).
+\]
+For \(d_{r,k}=[z^r]A^{k+1}\), convolve the coefficients of \(A^2\) with those of \(A^{k-1}\). For a fixed \(n\ge r+1\) each \(c_{r-s}\) in the convolution grows to \(c_{r+1-s}\) by a strictly larger factor than \(a_n\) grows to \(a_{n+1}\), by the preceding bound. The other factor has nonnegative coefficients and constant coefficient one. Therefore \(d_{r+1,k}/d_{r,k}>a_{n+1}/a_n\). Now convolve once more, with \(B^k\). Each lag \(\ell\) in that series is at least \(kd\ge1\), so \(r=n-\ell\) always satisfies \(n\ge r+1\). The same strict comparison proves monotonicity when \(n\ge kd\) because at least one old term is strictly positive. At \(n=kd-1\) the moment goes from zero to a positive value. The moments vanish for $n<kd$ and increase strictly at each step from $n=kd-1$ onward, including for a single marked size. The corresponding falling factorial moments are \(k!\) times these binomial moments.
+
+\subsection{The transition to degree two}\label{actual-signs-through-the-first-degree-increase}
+
+Return to the threshold \(j\ge2\), and write \(q_n=O_{n,j}/n!\) and \(b_n=\sum_{s=j}^n c_{n-s}/s!\). For \(j\le n<2j\), \(q_n(t)=a_n+(t-1)b_n\), from the mark expansion about \(t=1\). The unique root \(\xi_n=1-a_n/b_n\) is strictly negative because the unmarked coefficient is positive. The \(k=1\) growth theorem says \(b_{n+1}/a_{n+1}>b_n/a_n\). For \(j\le n\le2j-2\) this yields \(q_{n+1}(\xi_n)<0\) and puts its root strictly between \(\xi_n\) and zero.
+
+For \(N=2j-1\) and \(X=a_N/b_N\) the exact new value is
+\[
+q_{N+1}(1-X)=a_{N+1}-Xb_{N+1}+\frac{X^2}{(j!)^2}.
+\]
+The quadratic term comes from the two marked blocks of size exactly \(j\) filling the row. Put \(T=a_{N+1}/a_N\). The desired sign is equivalent to
+\[
+b_{N+1}-T b_N>\frac{a_N}{(j!)^2 b_N}.
+\]
+Each common summand of \(b_{N+1}-Tb_N\) is positive by the coefficient growth comparison. For \(j\ge9\), retain just \(s=j\), with \(r=j-1\) and \(n=N\) in that comparison. The margin \(9/10\) gives
+\[
+c_j-Tc_{j-1}>\frac{9/10}{4 A_N^{\ast}\lambda^{j+2}}>\frac{1}{5\lambda^{j+2}},
+\]
+since \(A_N^{\ast}<101/100\). On the other side \(b_N\ge c_{j-1}/j!\) and \(C_{j-1}^{\ast}\ge j\) since \(196\mu^8<693/1000\). Consequently
+\[
+\frac{a_N}{j! b_N}\le\frac{a_N}{c_{j-1}}<\frac{202}{100j}\lambda^{1-j}<\frac{1}{5\lambda^{j+2}}.
+\]
+The last inequality follows from \(5(202/100)(7/10)^3<9\le j\). Dividing the comparison by \(j!\) verifies the desired sign. For \(2\le j\le8\), the checker compares the exact value from this formula with the direct original recurrence at the exact rational old zero. All seven signs are negative. The direct recurrence also certifies the 28 equal-degree pairs at the same thresholds. The quadratic has positive constant and leading coefficients, so the old negative value forces a simple negative new root on each side of the old one. This proves oriented strict consecutive interlacing through the first degree increase at every threshold.
+
+\section{Quadratic old rows}\label{sec:quadratic}
+Finally take $2j\le n<3j$~\cite{quadratic}. We subtract a multiple of the old row to remove the constant term in a shifted variable. The remaining quadratic has a known zero at the origin. Its other zero will separate the two old roots. Throughout this section $d$ denotes the quadratic coefficient.
+\subsection{A sign separator from the coefficient differences}\label{a-sign-separator-from-the-coefficient-differences}
+
+Write \(q_n(t)=O_{n,j}(t)/n!\) and \(A(z)=(2-e^z)^{-1}\). For the marked block series \(B_j(z)=\sum_{\ell\ge j}z^\ell/\ell!\), the coefficient of \((t-1)^k\) in \(q_n(t)\) is \([z^n]B_j^k A^{k+1}\) by the original reciprocal generating function. Put \(\lambda=\log2\), \(s=n-2j\), and \(m=n-j=j+s\). Define
+\[
+a_n^{\ast}=2\lambda^{n+1}[z^n]A,
+ \qquad C_r^{\ast}=4\lambda^{r+2}[z^r]A^2,
+ \qquad E_r^{\ast}=8\lambda^{r+3}[z^r]A^3.
+\]
+Let \(u_\ell=\lambda^\ell j!/(j+\ell)!\), \(U=\sum_{\ell\ge0}u_\ell\), and \(w_\ell=\sum_{i=0}^\ell u_i u_{\ell-i}\). Then \(\sum w_\ell=U^2\). Set
+\[
+B_m^{\ast}=\sum_{\ell=0}^m u_\ell C_{m-\ell}^{\ast},
+ \qquad D_s^{\ast}=\sum_{\ell=0}^s w_\ell E_{s-\ell}^{\ast}.
+\]
+At the common coordinate \(y=\lambda^{j-1}(1-t)/(2j!)\), multiplication of \(q_n(t)\) by \(2\lambda^{n+1}\) gives
+\[
+P(y)=a-b y+d y^2,\qquad (a,b,d)=(a_n^{\ast},B_m^{\ast},D_s^{\ast}).
+\]
+For the next row write \((a',b',d')=(a_{n+1}^{\ast},B_{m+1}^{\ast},D_{s+1}^{\ast})\). Put \(v=a'/a\), \(\Delta b=b'-v b\), and \(\Delta d=d'-v d\). If the next row is quadratic, subtracting \(vP\) from its normalized polynomial gives exactly \(y(\Delta d y-\Delta b)\). Thus if \(\Delta b,\Delta d>0\), the signs at the old roots are in the desired directions provided that
+\[
+b>a\frac{\Delta d}{\Delta b}+d\frac{\Delta b}{\Delta d}.
+ \tag{1}
+\]
+Indeed (1) is exactly \(P(y_*)<0\) for \(y_*=\Delta b/\Delta d\). Since \(d>0\), the old quadratic has two distinct real roots \(y_1<y_*<y_2\). Both correspond to strictly negative \(t\) because \(q_n\) has positive constant and nonnegative coefficients. In particular both \(y_i\) are positive. The new values at \(y_1,y_2\) are strictly negative and positive, respectively. The value at \(t=0\) is positive, so there is a new root before \(y_1\) and one between the old roots. These exhaust the degree. At a degree increase the cubic perturbation to this comparison will be treated below.
+
+\subsection{Coefficient estimates uniform in the quadratic band}\label{coefficient-estimates-uniform-in-the-quadratic-band}
+
+Use \(\mu=7/20\). The simple and double poles give the estimates
+\[
+a_n^{\ast}=1+\epsilon_n,\quad |\epsilon_n|\le14\mu^n,
+ \qquad C_r^{\ast}=r+1+\lambda+\eta_r,\quad |\eta_r|\le196\mu^r.
+\]
+These are the estimates proved in Section~\ref{sec:linear}, with $a_n^\ast=A_n^\ast$.
+
+For the triple pole, put \(x=z-\lambda\). The principal part of \(A(z)^3\) is \(-1/(8x^3)+3/(16x^2)-1/(8x)\) by cubing \(A=-1/(2x)+1/4-x/24+O(x^3)\). The same circle bounds give a pole-subtracted remainder of modulus below \(800\). Cauchy's estimate gives
+\[
+E_r^{\ast}=\frac{(r+1)(r+2)}2+\frac{3\lambda}{2}(r+1)+\lambda^2+\eta^{(3)}_r,
+ \qquad |\eta^{(3)}_r|\le2200\mu^r.
+\]
+It follows for every \(r\ge0\) that
+\[
+0<E_r^{\ast}\le\frac{(r+4)^2}{2},\qquad r+2\le E_{r+1}^{\ast}-E_r^{\ast}\le r+4.
+ \tag{2}
+\]
+For \(r\ge8\), the first-difference error is at most \(2200(1+\mu)\mu^8<19/20\), and the polynomial part has first difference \(r+2+3\lambda/2\). The additive error for the value bound is at most \(2200\mu^8<1\), which is smaller than the margin to \((r+4)^2/2\). For \(r<8\), the checker bounds the exact coefficients using \(693147/10^6<\lambda<693148/10^6\) from the positive series for \(\log2\) at argument \(1/3\) in the expansion of $2\,\mathrm{arctanh}$.
+
+Suppose now \(j\ge20\) and \(0\le s\le j-1\). Let \(\gamma=1/30\). Since \(u_\ell\le\gamma^\ell\) we have \(1\le U\le(1-\gamma)^{-1}\) and
+\[
+\frac{1}{U^2}\sum_{\ell\ge0}\ell w_\ell
+ \le \frac{2\gamma}{(1-\gamma)^2}.
+\]
+The required bounds are
+\[
+\begin{gathered}\frac bU\ge j+s,
+ \qquad \frac{49}{50}\le\frac{\Delta b}{U}\le\frac{51}{50},
+ \qquad s+\frac32\le\frac{\Delta d}{U^2}\le s+5,
+ \\ \frac{d}{U^2}\le\frac{(s+4)^2}{2},
+ \qquad a\le\frac{101}{100}.\end{gathered}
+ \tag{3}
+\]
+To check the first bound, retain just \(u_0=1\) in \(b\). For \(m=j+s\ge20\), \(C_m^{\ast}\ge m+1+\lambda-1/20\). Dividing by \(U\) loses at most \(\lambda(m+2)/(j+1)<7/5\) since \(U\le(1-\lambda/(j+1))^{-1}\) and \(m\le2j-1\). The additive gain \(1+\lambda-1/20\) is larger. We also have the crude upper bound \(b/U\le m+198\) from the \(C_r^{\ast}\) bound.
+
+For the raw first difference in \(B_m^{\ast}\), compare
+\[
+B_{m+1}^{\ast}-B_m^{\ast}=
+ \sum_{\ell=0}^m u_\ell(1+\eta_{m+1-\ell}-\eta_{m-\ell})+u_{m+1}C_0^{\ast}
+\]
+with \(U\). Use \(C_0^{\ast}=4\lambda^2<2\) and bound the tail by \(3\gamma^{m+1}/(1-\gamma)\). The coefficient errors total at most \(196(1+\mu)\mu^m/(1-\gamma/\mu)\), and the two bounds sum to less than \(1/100\) at \(m\ge20\). Moreover \(|v-1|<30\mu^{2j}\) from the estimate on \(a_n^{\ast}\). The correction \(|v-1|b/U\) is smaller than \(1/100\) by \(b/U\le2j+198\). These bounds prove the estimate for \(\Delta b\). The bound for \(a\) follows from \(n\ge2j\).
+
+For \(d\), summing (2) against \(w_\ell\) gives its upper bound in (3). The raw first difference is
+\[
+D_{s+1}^{\ast}-D_s^{\ast}=
+ \sum_{\ell=0}^s w_\ell(E_{s+1-\ell}^{\ast}-E_{s-\ell}^{\ast})+w_{s+1}E_0^{\ast}.
+\]
+It is at most \(U^2(s+4)\) by (2) and \(E_0^{\ast}=8\lambda^3<3\). For a lower bound, use \(E_{s+1-\ell}^{\ast}-E_{s-\ell}^{\ast}\ge s+2-\ell\). Since \(s+2\le2\ell\) when \(\ell>s\), the lost tail in the \(s+2\) term costs at most \(2\sum\ell w_\ell\). Hence the raw difference is at least \(U^2(s+2)-3\sum\ell w_\ell > U^2(s+7/4)\). Finally \(|v-1|d/U^2\le15\mu^{2j}(j+4)^2<1/4\). This proves the bound for \(\Delta d\). The products involving \(\mu^{2j}\) decrease for \(j\ge20\), so the indicated rational checks at that endpoint suffice.
+
+\subsection{Same-degree pairs}\label{same-degree-pairs}
+
+Divide the right side of (1) by \(U\). From (3) it is bounded above by
+\[
+\frac{11}{10}(s+5)+\frac{21}{40}\frac{(s+4)^2}{s+3/2}
+ \le\frac{13}{8}s+\frac{451}{40},
+\]
+using \((s+4)^2/(s+3/2)\le s+11\). Since \(s\le j-1\), the difference from the lower bound \(b/U\ge j+s\) is at least \(3j/8-451/40>0\) for \(j\ge32\). This proves both signs for every same-degree pair at these thresholds. For \(2\le j<32\), the checker reconstructs the original labelled rows by choosing their first block, independently matches the coefficient expansion about \(t=1\), and tests (1) without numerical roots on all 465 same-degree pairs.
+
+\subsection{First cubic row}\label{first-cubic-row}
+
+At the first cubic row, \(n+1=3j\), the coefficient of \((t-1)^3\) in $q_{3j}$ is \((j!)^{-3}\). Under the same normalization its contribution is \(-e y^3\) with \(e=16\lambda^4<4\). Here \(s=j-1\) in the old row. For \(j\ge64\) the proof of (1) gives the quantitative margin
+\[
+b-a\frac{\Delta d}{\Delta b}-d\frac{\Delta b}{\Delta d}>\frac{jU}{6},
+\]
+since \(3/8-451/(40\cdot64)>1/6\). At the smaller old root, adding the negative cubic term preserves the strict negative sign. At the larger old root, \(-P(y_*)=d(y_*-y_1)(y_2-y_*)\) and \(y_1>0\). The quantitative margin therefore gives \(y_2-y_*>jU/(6d)\). By (3), \(\Delta d\ge(j+1/2)U^2\) and \(d\le U^2(j+3)^2/2\), so
+\[
+\Delta d(y_2-y_*)>\frac{U}{3}\left(\frac{j}{j+3}\right)^2>\frac U4.
+\]
+On the other hand \(d\ge E_s^{\ast}\ge s^2/2\) from (2), and \(b/U\le2j+198\). Thus \(y_2\le b/d<11U/j\) for \(j\ge64\). The perturbation after factoring out \(y_2\) is \(e y_2^2<4(11U/j)^2<U/4\), since \(U\le30/29\). The new sign at the farther old root remains positive. The new cubic is positive at \(t=0\) and negative at infinity in the positive \(y\) direction, so these two interior signs exhaust three distinct negative roots in the specified order.
+
+For \(2\le j<64\), the exact checker reduces the new cubic modulo the old quadratic in \(x=1-t\). The affine remainder has positive slope and its rational zero gives a negative old quadratic value in each of the 62 cases, so the same strict signs and degree count follow. This completes the quadratic case and the proof of Theorem~\ref{thm:main}.
+
+\section{Verification and credits}\label{sec:verify}
+All checks use Python 3.10 or later with assertions enabled. Use the standard library and start in the directory of the cubic and quartic certificates~\cite{cert}.
+\begin{verbatim}
+python3 -B replay.py finite-3-64.json finite-4-128.json
+python3 -B all-finite.py 3 64
+python3 -B all-finite.py 4 128
+python3 -B independent-finite.py 3 64
+python3 -B independent-finite.py 4 128
+python3 -B ../first-degree-increase/check.py
+python3 -B ../quadratic-rows/check.py
+\end{verbatim}
+The first command reads the rational rectangles and root brackets. It recomputes every coefficient bound and sign comparison, without a numerical root solver. The expected counts for Section~\ref{sec:large} are as follows. The last two columns count pairs for $2\le j<J$.
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\hline
+$d$ & $J$ & Rectangles & Ordinary brackets & Ends at $1$ & Equal degrees & Increases\\
+\hline
+3 & 64 & 73 & 216 & 3 & 1,953 & 62\\
+4 & 128 & 1,615 & 6,451 & 9 & 8,001 & 126\\
+\hline
+\end{tabular}
+\end{center}
+For each $d$ the two finite programs produce the same digest of the complete coefficient pairs. The second uses independent integer signed remainders to check the old root count and the residue signs. The final two commands check the estimates and finite ranges in Sections~\ref{sec:linear} and~\ref{sec:quadratic}. They cover 28 equal-degree and seven increasing-degree pairs in the linear case, then 465 and 62 in the quadratic case. This theorem has no Lean or Rocq verification.
+
+\paragraph{Credits.}
+ProgramComputer developed these arguments with AI assistance. OpenAI Codex assisted with computations and exposition. The original packages record separate agent-assisted mathematical reviews and independent finite checks~\cite{quadratic,cert}.
+
+\clearpage
+\begingroup\small
+\paragraph{Subsequent work and attribution, 22 December 2026.}
+For the ordered problem in Alexandersson's original formulation~\cite{oldcat},
+Schubr~\cite{schubr} reports strict windows at fixed thresholds for large sizes
+and all sizes at thresholds two through four. See also the threshold papers
+of Zuo~\cite{zuo} and the revised results of Abdelli~\cite{abdrev}.
+Fang~\cite{gammaDec} reports all sizes and thresholds. At shape $a=1$,
+the rising factorial $(1)_b=b!$ counts all orders of the $b$ blocks.
+Shift one gives consecutive rows, with the same large-block statistic.
+This is a statement comparison. The external proof and its calculations
+await independent verification. None of these reports is an input to the proof above.
+
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \emph{Open problems on real-rootedness}, SymCat, conjecture on ordered set partitions.
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{November 24, 2026, lines 421--429} and
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex\#L183-L199}{December 22, 2026, lines 183--199}.
+\bibitem{abd} K. Abdelli, \emph{Real-rootedness and interlacing for ordered set partitions with big blocks ($j=2$, extensions to $j=3,4$, and asymptotic general $j$)}, v1.1.0, Theorems 2.7, 3.5 and 4.7, pp.~6, 10 and 14, 2026. \href{https://doi.org/10.5281/zenodo.24835198}{doi:10.5281/zenodo.24835198}.
+\bibitem{scope} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/README.md}{\emph{Zeros of ordered partitions counted by large blocks}}, 2026, threshold table, initial range and uniform eventual theorem.
+\bibitem{effective} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/effective-degree/README.md}{\emph{An explicit growing-degree interlacing bound for ordered partitions}}, 2026, stated threshold and certificate table.
+\bibitem{linear} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/first-degree-increase}{\emph{Strict interlacing through the first ordered-partition degree increase}}, 2026, proof and rational checks.
+\bibitem{quadratic} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/quadratic-rows}{\emph{Consecutive ordered-partition signs with a quadratic old row}}, 2026, proof, checks and review of the first two degrees.
+\bibitem{cert} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/bounded-degree}{\emph{Strict interlacing through the first quintic ordered-partition row}}, 2026, uniform certificates, independent review and finite replays.
+\bibitem{oldcat} P. Alexandersson, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{Ordered set partitions counted by large blocks}, Symmetric Functions Catalog, 24 November 2026.
+\bibitem{schubr} S. Schubr,
+\href{https://doi.org/10.5281/zenodo.24575152}{Interlacing windows for ordered set partitions counted by large blocks},
+v1, 26 November 2026, Theorems 1.2--1.4, p.~2 and Section 1.2.
+\bibitem{zuo} B. Zuo, ordered partition windows for thresholds
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-two/releases/tag/v1.0.0}{two},
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-three/releases/tag/v1.0.0}{three} and
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-four/releases/tag/v1.0.0}{four}, respective releases v1.0.0, 2026.
+\bibitem{abdrev} K. Abdelli, \href{https://doi.org/10.5281/zenodo.25153586}{Real-rootedness and interlacing for ordered set partitions with big blocks}, v1.2.0, 13 December 2026, Sections 2--3. The general asymptotic discussion is an outline.
+\bibitem{gammaDec} C. Fang, \href{https://doi.org/10.5281/zenodo.25117011}{Zeros of set partitions counted by large blocks}, v1.0.0, 12 December 2026, Chapter 2, Theorem 1, p.~5.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,6 +1,8 @@
 # Coefficient inequalities at every size for ordered large-block partitions
 
-Give each block of an ordered partition of $[n]$ a common weight $u\ge1$, and give it a further factor $t$ if its size is at least $j\ge2$. Write $P_n(t)=\sum_k a_{n,k}t^k$ for the enumerator. Alexandersson asks for real-rootedness and consecutive interlacing when $u=1$. The inequalities below apply at every size and every threshold. Formal verification is ⬜ None. [Original statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsSetPartitions)
+**External proof reported, independent check pending.** [Chengyi Fang, v1.0.0, Chapter 2, Theorem 1, p. 5](https://doi.org/10.5281/zenodo.25117011) reports all thresholds and sizes. At shape one the weight of a partition with $b$ blocks is $b!$, counting all block orders. Shift one gives the consecutive pair. [Issue #1](https://github.com/ProgramComputer/open-math-research/issues/1) tracks the review. The following statements describe the repository’s own results.
+
+Give each block of an ordered partition of $[n]$ a common weight $u\ge1$, and give it a further factor $t$ if its size is at least $j\ge2$. Write $P_n(t)=\sum_k a_{n,k}t^k$ for the enumerator. Alexandersson asks for real-rootedness and consecutive interlacing when $u=1$. The inequalities below apply at every size and every threshold. Formal verification is ⬜ None. [Original statement](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429)
 
 **Theorem.** Let $x=n/j$ and $d=\lfloor x\rfloor$. For every $1\le k<d$,
 
@@ -18,7 +20,7 @@ $$
 
 For every fixed tilt $t>0$ there is a single coupling of the counts $X_n$ of large blocks, with the tilted law at every size, such that $X_n\le X_m\le X_n+1$ whenever $n\le m\le n+j$. Thus successive jumps have separation at least $j$. This coupling concerns the counts themselves.
 
-Chengyi Fang's Theorem 8 establishes the derivative and likelihood comparisons for **unordered** set partitions using the exponential formula. The ordered family has a reciprocal generating function, and even its unmarked column fails log-concavity for $j\ge3$. We use a compound negative-binomial theorem to control powers of that column. The length-weighted comparison below supplies the extra factor in the fractional Newton inequality. The all-size root and interlacing problem remains open. [Fang, §8, printed pp. 15–16](https://hexagonmath.org/pdf/2611.01129v1#page=15) · [Xia and Lv, Proposition 4.3, printed p. 587](https://doi.org/10.1017/S0269964823000293)
+Chengyi Fang's Theorem 8 establishes the derivative and likelihood comparisons for **unordered** set partitions using the exponential formula. The ordered family has a reciprocal generating function, and even its unmarked column fails log-concavity for $j\ge3$. We use a compound negative-binomial theorem to control powers of that column. The length-weighted comparison below supplies the extra factor in the fractional Newton inequality. This argument alone does not settle every size. [Fang, §8, printed pp. 15–16](https://hexagonmath.org/pdf/2611.01129v1#page=15) · [Xia and Lv, Proposition 4.3, printed p. 587](https://doi.org/10.1017/S0269964823000293)
 
 ## The length columns
 
@@ -92,6 +94,22 @@ python3 verify.py
 python3 verify.py --ledger ordered-rows.jsonl.gz
 ~~~
 
-An independent agent-assisted reviewer reconstructed the compound law, checked both length comparisons including the zero-support endpoints, and verified the exchangeability step and the strict fractional Newton constant. The reviewer also checked the common-quantile construction. [Independent mathematical review](review.md) A proof of the higher-order minors needed for full real-rootedness remains open.
+An independent agent-assisted reviewer reconstructed the compound law, checked both length comparisons including the zero-support endpoints, and verified the exchangeability step and the strict fractional Newton constant. The reviewer also checked the common-quantile construction. [Independent mathematical review](review.md) This argument does not establish the required higher-order minors.
 
 On 26 November 2026, searches for “ordered set partitions”, “large blocks”, “likelihood ratio”, “log-concavity” and “Alexandersson”, including the author's GitHub discussions and web-indexed X, located Fang's unordered result and earlier work on Riordan arrays. The author's weight-classification issue discusses both the ordered and unordered families. These searches cannot establish priority exhaustively. [Alexandersson's weight question](https://github.com/PerAlexandersson/RealRooted/issues/2590) · [Fang's manuscript](https://hexagonmath.org/pdf/2611.01129v1) · [Program tracking issue](https://github.com/ProgramComputer/open-math-research/issues/1)
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+The [November question](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429) includes threshold two. The [December revision](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex#L183-L199) credits [Khaled Abdelli](https://doi.org/10.5281/zenodo.24835198) for this case. The [revised v1.2.0](https://doi.org/10.5281/zenodo.25153586) describes the general asymptotic discussion as an outline.
+
+Theorem 1 is on pages 1–2. Sections 2–3 give the proof. Section 4 gives the checks.
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/likelihood-ratio/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

@@ -1,10 +1,12 @@
 # Zeros of ordered partitions counted by large blocks
 
+**External proof reported, independent check pending.** [Chengyi Fang, v1.0.0, Chapter 2, Theorem 1, p. 5](https://doi.org/10.5281/zenodo.25117011) reports all thresholds and sizes. At shape one the weight of a partition with $b$ blocks is $b!$, counting all block orders. Shift one gives the consecutive pair. [Issue #1](https://github.com/ProgramComputer/open-math-research/issues/1) tracks the review. The following statements describe the repository’s own results.
+
 Give an ordered set partition of $[n]$ weight $t^k$ when exactly $k$ blocks have size at least $j$. Write $O_{n,j}(t)$ for the sum.
 
 For every threshold, all consecutive pairs with a linear old row strictly interlace in the specified direction, including the first step into degree two. [Proof, exact checks and the continuous-age calculation](first-degree-increase/README.md)
 
-**Theorem.** For each fixed $`j\ge2`$, every sufficiently large row has only simple negative zeros and strictly interlaces its successor. The distribution of the zero moduli has an explicit limit with uniform error $`O_j(1/n)`$. For $`j=2,3,4`$, strict interlacing holds in every size. The fixed-threshold proof has an undetermined cutoff that may depend on $`j`$. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsSetPartitions)
+**Theorem.** For each fixed $j\ge2$, every sufficiently large row has only simple negative zeros and strictly interlaces its successor. The distribution of the zero moduli has an explicit limit with uniform error $O_j(1/n)$. For $j=2,3,4$, strict interlacing holds in every size. The fixed-threshold proof has an undetermined cutoff that may depend on $j$. [Original conjecture](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429)
 
 **Reviewed partial theorem.** One eventual old-size cutoff suffices for simple negative zeros and strict consecutive interlacing at all thresholds and ranks. The cutoff is existential. Formal verification is ⬜ None. A fresh-context mathematical review checked the complete assembly. [Uniform eventual proof package](uniform-eventual/README.md)
 
@@ -29,7 +31,7 @@ For each fixed number of outer ranks, a single old-size cutoff works for every t
 
 Two further joint-growth regimes give strict interlacing at growing outer ranks. The theta limit gives an explicit ratio of neighboring moduli, and the pole comparison covers larger defects when both $h/\sqrt m$ and $hj/m$ tend to infinity. Formal verification is ⬜ None. [Growing outer ranks, proofs and reviews](growing-outer-ranks/README.md)
 
-The proposed joint-growth argument gives an interval containing a positive fraction of the smallest-modulus zeros, all simple and negative, with strict consecutive interlacing when both $j$ and $n/j$ are sufficiently large. It also gives the sharp first-zero scale. For each fixed $K$, the first $K$ ranks by modulus, or all available ranks if the degree is smaller, have this property outside a finite set of pairs $(j,n)$. The upper comparison is omitted at the last available rank if the next row has the same degree. The original all-size conjecture remains open in general. This is a proposed partial theorem under review. [Joint-growth argument](joint-inner-zeros.md) · [Research issue #1](https://github.com/ProgramComputer/open-math-research/issues/1)
+The proposed joint-growth argument gives an interval containing a positive fraction of the smallest-modulus zeros, all simple and negative, with strict consecutive interlacing when both $j$ and $n/j$ are sufficiently large. It also gives the sharp first-zero scale. For each fixed $K$, the first $K$ ranks by modulus, or all available ranks if the degree is smaller, have this property outside a finite set of pairs $(j,n)$. The upper comparison is omitted at the last available rank if the next row has the same degree. This argument alone does not settle every size. This is a proposed partial theorem under review. [Joint-growth argument](joint-inner-zeros.md) · [Research issue #1](https://github.com/ProgramComputer/open-math-research/issues/1)
 
 **⬜ None.** The joint-growth argument and its bounded proportional-window companion have written proofs. Their new claims have no Lean or Rocq verification. The formal coverage below applies to the previously published components.
 
@@ -73,3 +75,17 @@ Giving every block the same positive weight can destroy real-rootedness already 
 [Finite-alphabet renewal states](finite-alphabet-states/README.md) gives a conditional interlacing update for the normalized long states and exact obstructions to extending it by a split compatibility argument.
 
 The reviewed theorem covers every consecutive pair with a quadratic old row, including the first step into degree three. [Proof and exact checks](quadratic-rows/README.md)
+
+## Check the published manuscripts
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run these commands from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/all-fixed-thresholds.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/paper.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/sharp-edge.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/threshold-four.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/threshold-three.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

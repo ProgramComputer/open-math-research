@@ -1,6 +1,8 @@
 # Strict interlacing through the first quintic ordered-partition row
 
-For every threshold $`j\ge2`$, the consecutive ordered large-block partition polynomials have simple negative roots in strict alternating order for $`3j\le n<5j`$. This includes the first quartic and first quintic rows. Together with the earlier linear and quadratic proof, it settles **every consecutive pair with old size $`n<5j`$**. Constant rows use the usual empty-root convention. The all-size conjecture remains open. [Written proof](proof.md) · [Earlier degrees](../quadratic-rows/README.md) · [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsSetPartitions)
+**External proof reported, independent check pending.** [Chengyi Fang, v1.0.0, Chapter 2, Theorem 1, p. 5](https://doi.org/10.5281/zenodo.25117011) reports all thresholds and sizes. At shape one the weight of a partition with $b$ blocks is $b!$, counting all block orders. Shift one gives the consecutive pair. [Issue #1](https://github.com/ProgramComputer/open-math-research/issues/1) tracks the review. The following statements describe the repository’s own results.
+
+For every threshold $j\ge2$, the consecutive ordered large-block partition polynomials have simple negative roots in strict alternating order for $3j\le n<5j$. This includes the first quartic and first quintic rows. Together with the earlier linear and quadratic proof, it settles **every consecutive pair with old size $n<5j$**. Constant rows use the usual empty-root convention. This argument alone does not settle every size. [Written proof](proof.md) · [Earlier degrees](../quadratic-rows/README.md) · [Original conjecture](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429)
 
 **Formal verification**　⬜ None. An independent agent-assisted mathematical review checked the uniform analytic bounds, the old-to-new root order and the two changes of degree. A separate integer Sturm verifier reconstructed and checked every residual pair. [Review](independent-review.md) · [Independent verifier](independent-finite.py)
 
@@ -32,3 +34,19 @@ python3 -B finitej.py 64 3
 python3 -B finitej.py 128 4
 python3 -B replay.py finite-3-64.json finite-4-128.json
 ~~~
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+The [November question](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429) includes threshold two. The [December revision](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex#L183-L199) credits [Khaled Abdelli](https://doi.org/10.5281/zenodo.24835198) for this case. The [revised v1.2.0](https://doi.org/10.5281/zenodo.25153586) describes the general asymptotic discussion as an outline.
+
+Theorem 1 is on page 1. Sections 2–4 give the cubic and quartic, linear, and quadratic arguments. Section 5 gives the checks.
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/bounded-degree/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
