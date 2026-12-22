@@ -20,3 +20,17 @@ python3 -B five-vertex-path/verify.py
 ```
 
 The path replay also checks the obstruction for markings confined to saturated edges. [Independent replay](review/README.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+[Theorem 1 and reductions, pp. 2–3](paper.pdf#page=2) · [Counting argument and collapse, pp. 4–5](paper.pdf#page=4) · [Certificate replay, §5](paper.pdf#page=5)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/tuza/triple-neighborhoods/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

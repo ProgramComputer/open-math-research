@@ -6,7 +6,24 @@ $$
 \tau(G)\le 2\nu(G),
 $$
 
-where $\tau$ is the minimum number of edges meeting every triangle and $\nu$ is the maximum number of edge-disjoint triangles. The second hypothesis bounds the **book number** of $G$. Tuza asks for the same inequality on all finite simple graphs. The proof below establishes a partial theorem toward that conjecture. Formal verification is **⬜ None**. [Original problem](https://doi.org/10.1007/BF01787705) · [Source and scope checks](https://github.com/ProgramComputer/open-math-research/blob/9fc4bef7178bd0aaa6fb0a47c76e34d89ff78a1b/topics/tuza/eligibility.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
+where $\tau$ is the minimum number of edges meeting every triangle and $\nu$ is the maximum number of edge-disjoint triangles. The second hypothesis bounds the **book number** of $G$. Tuza asks for the same inequality on all finite simple graphs. The proof below establishes a partial theorem toward that conjecture. Formal verification is **⬜ None**. No Lean or Rocq proof is claimed.
+
+[Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Theorem 1 states the result. Sections 2–4 prove the local reductions, including the seven prerequisite arguments. Sections 5–6 compare the links around each triangle and check the final three-center and four-center certificates. Section 7 gives separate replay commands for the prerequisite and main computations.
+
+[Tuza’s original question, 1990, abstract on p. 373](https://link.springer.com/article/10.1007/BF01787705#Abs1) · [Source and scope checks](https://github.com/ProgramComputer/open-math-research/blob/9fc4bef7178bd0aaa6fb0a47c76e34d89ff78a1b/topics/tuza/eligibility.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343)
+
+## Build the manuscript
+
+Use Tectonic 0.17.0 with its LaTeX bundle. From the repository root, run
+
+```sh
+cd topics/tuza/book-four-eleven
+SOURCE_DATE_EPOCH=1797897600 tectonic paper.tex
+```
+
+The build produces `paper.pdf` in this folder. The mathematical checks below run separately from the typesetting step.
 
 ## An edge-minimal counterexample
 
@@ -45,4 +62,16 @@ The [replay driver](verify.py) runs the independent-common-neighbor theorem's pr
 python3 topics/tuza/book-four-eleven/verify.py --geng /absolute/path/to/geng
 ```
 
+The replay checks 368 three-center certificates. Expect 93 types after the two incidence stages, 45 after triangle consistency, and 188 four-center certificates covering all 83,521 ordered assignments. The [separate incidence check](review-incidence/README.md) leaves 77 types and gives the same three triangle-containing links. The [prerequisite index](prerequisites.md) links the earlier checks at their pinned research revision. The main driver assumes those reductions.
+
 Kandasamy treats maximum degree ten and gives a supplementary density result at book number three. Tsujimura treats a broader density range at book number three and restricted overlap at book number four. Here there is no restriction on the subgraph formed by the four-triangle edges. The proof leaves degree-eleven graphs with book number at least five outside its scope. [Kandasamy’s degree-ten theorem](https://arxiv.org/html/2610.15269v1#S3.SS3) · [Pinned supplement](https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip) · [Tsujimura, Theorem 1.1](https://arxiv.org/html/2611.11128v2#S1)
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/tuza/book-four-eleven/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
