@@ -1,0 +1,891 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Tuza's inequality for maximum degree eleven and book number four},
+            pdfauthor={ProgramComputer}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\bk}{\mathrm{bk}}
+\newcommand{\core}{\mathcal K}
+\newcommand{\linkg}{L}
+\title{Tuza's inequality for maximum degree eleven\\and book number four}
+\author{ProgramComputer}
+\date{22 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a finite simple graph has maximum degree at most eleven and
+each edge lies in at most four triangles. We prove that some set of
+edges meeting all triangles has size at most twice the maximum number
+of edge-disjoint triangles. The edges in four triangles can overlap
+arbitrarily. Our proof compares the neighborhoods of adjacent vertices
+and requires these comparisons to agree around each triangle. In a
+minimal counterexample only three possible neighborhood graphs would
+contain a triangle. This leaves a finite list of configurations around
+a four-clique. If no four-clique exists, a separate calculation around
+three vertices suffices. We give the reductions, the finite tests and
+the locations of the packing and covering certificates.
+\end{abstract}
+
+\section{The question and the result}
+For a finite simple undirected graph $G$, write $\nu(G)$ for the largest
+size of a family of pairwise edge-disjoint triangles and $\tau(G)$ for
+the fewest edges whose deletion makes $G$ triangle-free. We call such a
+family a \emph{packing} and an edge set meeting every triangle a
+\emph{cover}. The union of a maximal packing covers the triangles, so
+$\nu(G)\le \tau(G)\le 3\nu(G)$. Tuza's question, stated at Eger in
+1981 and recorded in the abstract of~\cite{tuza}, asks whether
+$\tau(G)\le 2\nu(G)$ for every $G$. Indeed, the formulation there
+with at most $k$ edge-disjoint triangles follows by taking $\nu(G)\le k$.
+Conversely one can set $k=\nu(G)$. The factor two is attained by $K_4$,
+where any two triangles share an edge and two opposite edges form a
+minimum cover.
+
+The \emph{codegree} of an edge $uv$ is $|N(u)\cap N(v)|$, the number
+of triangles on it. Its maximum over all edges is the \emph{book
+number} $\bk(G)$, taken as zero for an edgeless graph.
+
+\begin{theorem}\label{thm:main}
+If $\Delta(G)\le 11$ and $\bk(G)\le 4$, then $\tau(G)\le 2\nu(G)$.
+\end{theorem}
+
+Kandasamy~\cite[Theorem 1.1]{kandasamy} reports the inequality at
+maximum degree ten with unrestricted book number. His supplement
+gives the sufficient conditions $\bk(G)\le 3$ and maximum average
+degree at most $45/4$~\cite{supp}. Tsujimura~\cite[Theorem 1.1 and
+\S1.1]{tsujimura} gives a maximum average degree bound of $25/2$
+when $\bk(G)\le 4$ and each component formed by the codegree-four
+edges has at most two edges. Every subgraph of a graph of maximum
+degree eleven has average degree at most eleven. Thus these density
+results already address book number at most three here. Theorem~\ref{thm:main}
+allows components of any size among the codegree-four edges, under
+our maximum degree hypothesis. We use the local approach of
+Puleo~\cite{puleo} and Kandasamy~\cite[\S\S3.3--4]{kandasamy}.
+The earlier degree and density theorems are background only.
+
+\paragraph{Plan of the proof.}
+In a smallest counterexample, we first rule out a pair of adjacent edges
+among the four common neighbors of any edge of codegree four.
+Sections~\ref{sec:tools}--\ref{sec:path} include the finite reductions
+behind this step. In Section~\ref{sec:maps} we compare each vertex
+neighborhood with all its possible neighbors. The key requirement
+is that the two views of a triangle at the ends of an edge admit
+a common third view. If a four-clique exists, this requirement leaves
+few enough possibilities to treat all four of its vertices together.
+In the other case we choose a triangle using a prescribed edge of a
+neighborhood graph. Section~\ref{sec:finish} gives both final checks.
+Section~\ref{sec:verify} identifies the exact computations. The
+argument leaves the unrestricted question and the extension to book
+number five at maximum degree eleven unresolved.
+
+\section{Local reductions and their costs}\label{sec:tools}
+
+Both upper bounds are preserved under deletions. Fix a counterexample
+$G$ with as few edges as possible and discard isolated vertices. It
+has at least one triangle. Write $E(S)$ for the set of edges of a
+packing $S$.
+
+\begin{lemma}[Puleo's edge reduction]\label{lem:reduce}
+There are no nonempty marked edge set $F$, packing $S$ and selected
+edge set $X$ in $G$ satisfying
+\begin{equation}\label{eq:reduce}
+ E(S)\setminus F\subseteq X,\qquad
+ |X|\le 2|S|,\qquad
+ X\text{ meets every triangle containing an edge of }F .
+\end{equation}
+\end{lemma}
+\begin{proof}
+As in~\cite[Definition 4.2, Lemma 4.3]{puleo}, delete $F\cup X$
+to form $G'$. A packing of $G'$ extends by $S$, since all edges
+of $S$ were deleted. A cover extends by $X$, since every lost triangle
+meets $X$. Hence
+\[
+ \tau(G)\le \tau(G')+|X|\le 2\nu(G')+2|S|\le 2\nu(G),
+\]
+contradicting our choice of $G$.
+\end{proof}
+
+An edge in no triangles would give such a reduction with $S=X=\varnothing$.
+For an edge in just one triangle, mark the edge, pack that triangle and
+select its other two edges. Thus every edge has codegree two, three or
+four. We call $|X|-2|S|$ the \emph{cost}. An edge of $E(S)$ is
+\emph{used}. An edge can be both used and selected.
+
+\subsection{One vertex and its link}
+The \emph{link} of $u$ is $\linkg_u=G[N(u)]$. An edge $ux$ is a
+\emph{spoke} at $u$. The degree of $x$ in $\linkg_u$ equals the
+codegree of $ux$. Let $D$ be a component of $\linkg_u$. To mark
+all spokes into $D$, take a packing $A$ in $D$, a matching $M$ of
+$D-E(A)$ and a vertex set $Q$ meeting every edge of $D-E(A)-M$.
+Pack $A$ and the triangles $uxy$ for $xy\in M$. Select $E(A)$,
+$M$ and the spokes to $Q$. Every triangle on a marked spoke has its
+opposite edge in $D$, so is covered. The cost is
+\begin{equation}\label{eq:cost}
+ 3|A|+|M|+|Q|-2(|A|+|M|)=|A|+|Q|-|M|.
+\end{equation}
+If this is nonpositive, Lemma~\ref{lem:reduce} applies.
+The choice $A=\varnothing$ is the weak K\"onig--Egerv\'ary test
+of~\cite[Definition 4.1, Lemma 4.4]{puleo}.
+
+For a direct finite test, enumerate the packings by successively adding
+triangles with disjoint edge sets. Equal used edge sets yield the same
+remaining choices and the same number of packed triangles. For fixed
+$A,Q$, every remaining edge avoiding $Q$ is forced into $M$. If these
+edges form a matching, extend it on the unused vertices. One can compute
+a maximum extension by leaving the first vertex unmatched or pairing it
+with each available neighbor in turn, taking the largest resulting size.
+This also explains the matching calculations below.
+
+\subsection{Several vertices and a common core}\label{s:core}
+
+Consider an edge $01$ with common neighbors $C=\{2,3,4,5\}$.
+We write $ij$ for an edge and $ijk$ for a triangle. Let $H=G[C]$.
+The \emph{core} $\core$ consists of $01$, all eight spokes to $C$
+and the edges of $H$. At $u=0,1$ retain the component of $\linkg_u$
+containing the opposite endpoint. Its other vertices beyond the five
+core neighbors form a private set $P_u$ of size at most six.
+The private sets are disjoint because $C$ lists all common neighbors.
+Let $D_u$ have the private edges and the edges from $P_u$ to $C$,
+called \emph{contacts}. Each private component meets a contact,
+and a common vertex $c$ has at most $3-d_H(c)$ contacts on each
+side. In fact its degree in that link already includes the opposite
+endpoint and its $H$-neighbors.
+
+Choose one or both centers $u$ and mark all spokes into their retained
+components. Take a core packing $S_0$ and core selection $X_0$.
+Require $X_0$ to meet every core triangle on a mark and contain every
+used core edge outside the marks. At each chosen $u$ let $B_u,L_u^*$
+be the subsets of $C$ whose spokes at $u$ are used and selected,
+respectively. Given such sets $B,L^*$, define
+\begin{equation}\label{eq:profile}
+ p_u(B,L^*)=\min_{A,M,Q}\bigl(|A|+|Q|-|M|\bigr),
+\end{equation}
+where $A$ packs triangles in $D_u$, $M$ is a matching in
+$D_u-E(A)$ avoiding $B$, and $Q\subseteq P_u$. Every edge of
+$D_u-E(A)-M$ must meet $Q\cup L^*$. We specify below when $A$ is
+restricted to private triangles or to the empty packing. These
+restrictions suffice because we use only successful constructions.
+Call the vector of costs a \emph{profile}.
+
+\begin{lemma}\label{lem:assemble}
+A core choice as above gives a reduction whenever
+\begin{equation}\label{eq:total}
+ |X_0|-2|S_0|+\sum_{u\ \mathrm{chosen}} p_u(B_u,L_u^*)\le 0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each chosen center add the packing and selections from
+\eqref{eq:cost} with the minimizing $A,M,Q$. Its matching avoids
+all spokes used by the core packing. Each edge of $D_u$ has a
+private end, so neither another side nor the core uses it. All used
+edges outside the marks are selected. A triangle at $u$ arising from
+an edge of $D_u$ is covered by that edge or by a spoke to $Q\cup L_u^*$.
+The remaining triangles on marks are core triangles. Another link
+component cannot meet a marked spoke in a triangle, and edges between
+private sets create no triangle at either center. This proves all
+parts of~\eqref{eq:reduce}, with cost given by~\eqref{eq:total}.
+\end{proof}
+
+The same proof works with three centers when the private sets are
+pairwise disjoint, each private vertex sees only its center among
+them, and every link edge outside the core in the retained components
+is private or a contact. For each center the boundary sets then
+concern just the core vertices that can receive contacts.
+
+\paragraph{How the finite tests work.}
+A core choice can be found by listing triangle packings and all
+subsets of core edges, testing the stated conditions. For a single
+center one can instead use a matching in its core link and a vertex
+cover of the other link edges, as in~\eqref{eq:cost}. For each
+boundary choice enumerate $A$ and the private subsets $Q$.
+All remaining edges avoiding $Q\cup L^*$ are forced into the
+matching. Apply the extension calculation above, excluding $B$.
+Equivalently, one may enumerate matchings first and then minimize
+over covers. We need only the profile coordinates used by the tested
+core choices. For fixed side conditions it suffices to keep the
+coordinatewise maximal vectors. Any smaller vector can use the same
+core choice at no greater cost, with its own minimizing extension.
+
+For the small private graphs in Section~\ref{sec:dense}, enumerate
+all $2^{\binom n2}$ edge subsets at $0\le n\le6$, keeping one
+representative under permutations of the $n$ private labels. On each
+representative try all subsets of private vertices as contacts for
+each labelled common vertex, subject to the capacities, the
+component condition and the link degree upper bound four. This covers
+every side, since relabelling the private graph also transports its
+contacts. Some tests also apply the following two necessary conditions.
+\begin{enumerate}
+\item No observed edge may have more than four common neighbors.
+For an edge with four observed common neighbors these are all of
+them, so already excluded dense common graphs may be rejected.
+\item At the modeled center only, reject retained spokes with
+codegree below two. Their link component gives every triangle on
+those spokes. A partial view of another edge need not do so.
+\end{enumerate}
+The resulting lists may contain unrealizable patterns. Success for
+the enlarged list implies success for every actual configuration.
+
+\section{Excluding dense common graphs}\label{sec:dense}
+
+We first show that four common neighbors span at most two edges.
+This reduces the later comparison of entire links to a much smaller
+problem. The data for this section and Section~\ref{sec:path} are
+in~\cite{prior}. Where a short list of core choices is used, one can
+also enumerate all core choices as in Section~\ref{s:core}.
+
+\begin{lemma}\label{lem:dense}
+For each edge of codegree four, its common graph $H$ has at most
+three edges.
+\end{lemma}
+\begin{proof}
+There are four possibilities with at least four edges.
+
+\paragraph{Complete graph.}
+The core is $K_6$. Every edge already lies in four core triangles,
+so mark the entire core. Pack $012,034,135,245$ and select the six
+edges internal to the two parts of any partition into triples.
+Every triangle has two vertices in a part.
+
+\paragraph{Diamond.}
+Let $45$ be the missing edge. Only $4,5$ can receive contacts,
+at most one each on a side. Take $A=\varnothing$ and write
+$d(T)=p_u(T,\varnothing)$ for $T\subseteq\{4,5\}$. The small
+private enumeration gives $1,3,10,34,156,598,2818$ patterns by
+order, hence $3{,}620$ in total. Testing the three nonempty $T$
+gives 25 distinct triples of costs. Each satisfies
+\begin{align*}
+ \max\{d(\{4\}),d(\{5\})\}&\le1,\\
+ \min\{d(\{4\}),d(\{5\})\}&\le 0
+ \quad\text{or}\quad d(\{4,5\})\le1 .
+\end{align*}
+Use the following core choices with both centers marked.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+$S_0$ & $X_0$ & Cost\\
+\midrule
+$013,025,124$ & $01,03,13,24,25$ & $-1$\\
+$025,034,124,135$ & $01,23,24,25,34,35$ & $-2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first uses just spoke $05$ and spoke $14$ among the spokes
+to $4,5$. If either side has a nonpositive single-tip cost, relabel
+the tips and centers to use it there. The other cost is at most
+one. Otherwise each side has a two-tip cost at most one, and the
+second choice works.
+
+\paragraph{Four-cycle.}
+Use cyclic order $2,3,4,5$. All capacities are one. Apply the
+additional conditions of Section~\ref{s:core}, excluding five or
+more edges on four common neighbors. Of $62{,}246$ sides, a
+single-center core matching gives a reduction on $46{,}098$
+with $A=\varnothing$ and on another $4{,}594$ allowing private
+triangles. Use private triangles also on the remaining $11{,}554$
+sides. The six choices in \path{four-cycle/core-packings.json}
+require eleven coordinates. They give eleven maximal profiles,
+and all $11^2=121$ ordered pairs satisfy~\eqref{eq:total} for some
+choice. The largest minimum cost is zero.
+
+\paragraph{Paw.}
+Let $234$ be the triangle and $25$ the pendant edge. The capacities
+are $0,1,1,2$. The basic enumeration gives $63{,}873$ sides.
+Use $A=\varnothing$. There is one further option if $3,4$ have
+a common private neighbor $b$. Require $34$ selected and unused
+by the core packing. Pack $34b$, select $3b,4b$ and delete those
+two contacts before evaluating the profile. Its extra cost is
+zero. The edge $34$ has common neighbors $0,1,2$ already, so this
+option can be present on at most one side.
+
+The $58{,}452$ sides without the option give 49 maximal profiles.
+For the $5{,}421$ with the option, concatenate the ordinary and
+modified profiles before taking maxima, giving five vectors.
+Enumerating core packings gives 68 used edge sets. Test covers
+for each, imposing the requirement on $34$ precisely when the
+option is taken. All
+$49\cdot50/2+49\cdot5=1{,}470$ allowable pairs, up to
+interchanging centers, have nonpositive cost. Seven choices in
+\path{paw/certificates.json} use the extra triangle.
+This completes all four cases.
+\end{proof}
+
+\begin{lemma}\label{lem:three}
+The graph $G$ contains no $K_5$, and $H$ has at most two edges.
+\end{lemma}
+\begin{proof}
+We exclude the three possible shapes with three edges in turn.
+
+\paragraph{Five-clique.}
+Suppose $0,1,2,3,4$ form a clique. Each of its edges has at most
+one exterior common neighbor. Call such an edge \emph{spiked} if
+this neighbor exists. No exterior vertex sees three clique
+vertices. Otherwise the common graph of the edge joining two of
+them contains the triangle on the remaining clique vertices and
+at least one more edge, contrary to Lemma~\ref{lem:dense}.
+Thus distinct spiked edges have distinct exterior witnesses.
+
+If two unspiked edges meet, call them $01,02$. Mark them, pack
+$012,034$ and select $03,04,12,34$. Every triangle on a mark
+lies in the clique and is hit. Thus the unspiked edges form a
+matching. Choose a spiked edge $01$ with exterior witness $5$.
+The graph $H$ is $234$ plus the isolated vertex $5$.
+At either center, at least two of $2,3,4$ have a contact and
+their contacts are distinct. Vertex $5$ permits three contacts.
+Use the additional tests of Section~\ref{s:core} with the exclusion
+of Lemma~\ref{lem:dense} and allow private triangles.
+Of $200{,}088$ sides, $194{,}148$ pass the single-center matching
+test. On each of the other $5{,}940$,
+$p_u(\{4\},\varnothing)\le0$, with the same fixed label $4$.
+If both sides need this alternative, pack $014,234$ on the core
+and select $01,23,24,34$. Its cost is zero and these are exactly
+the required boundary conditions. This rules out $K_5$ and hence
+any triangle in $H$.
+
+\paragraph{Path on four vertices.}
+The remaining three-edge graphs on four vertices are a path
+and a star. For the path $2,3,4,5$ in that order the capacities
+are $2,1,1,2$. Use the same additional tests as for the clique,
+excluding four or more edges by Lemma~\ref{lem:dense}.
+Of $460{,}610$ sides, single-center matchings handle $421{,}144$
+with $A=\varnothing$ and $9{,}793$ more with private triangles.
+For the remaining $29{,}673$ sides, allow private triangles and
+use the fourteen choices in \path{path-four/core-templates.json}.
+On the thirteen required coordinates there are 43 maximal
+profiles. Each of the $1{,}849$ ordered pairs passes
+\eqref{eq:total}. The worst minimum cost is zero.
+
+\paragraph{Star.}
+Let $2$ be the hub, so $0,1,2$ form a triangle joined to three
+independent leaves $3,4,5$. Each central edge already has four
+common neighbors. Hence every exterior vertex sees at most one
+center. If $03$ has no exterior common neighbor, take
+\[
+ F=\{01,02,12,03\},\quad S=\{015,023,124\},\quad
+ X=\{01,05,14,15,23,24\}.
+\]
+All triangles on $F$ are internal and meet $X$. By symmetry
+each of the nine center--leaf edges must therefore have an
+exterior common neighbor. At each center the three leaves have
+one or two private contacts each. Retain the link component
+containing the other two centers.
+
+Use the additional tests as for the path. Among $183{,}641$ side
+patterns, enumerating all one-center core choices handles
+$169{,}410$ with $A=\varnothing$ and another $6{,}315$ with private
+triangles. For the remaining $7{,}916$, allowing private triangles,
+there are 189 maximal profiles on the $2^3\cdot2^3$ coordinates.
+Use the following choices and all permutations of centers and
+leaves, keeping the leaf labels consistent across the sides.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Marked centers & $S_0$ & $X_0$\\
+\midrule
+$0,1$ & $015,024,123$ & $12,04,05,13,23,24$\\
+$0,1$ & $024,123$ & $01,23,24,25$\\
+$0,1$ & $024,123$ & $12,04,05,13,23,24$\\
+$0,1,2$ & $012$ & $12,04,05,13,23$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only 36 unordered profile pairs fail all pair choices. With
+repetition allowed, 36 unordered triples have all their pairs
+among these failures. Every one passes the three-center choice.
+This excludes the star and completes the proof.
+\end{proof}
+
+\section{The last common graph with adjacent edges}\label{sec:path}
+
+The graph $P_3\cup K_1$ requires a different step. Some pairs of
+sides resist the preceding construction. But a component retained
+for one edge is also the component for every other spoke into it.
+This forces several surviving pairs to occur together.
+
+\paragraph{The component census.}
+Every link component has order three through eleven and degrees
+two through four. We use \texttt{geng -cq -d2 -D4 n} from
+nauty~\cite{geng} to enumerate the connected simple graphs in
+this range up to isomorphism. The counts by order are
+\[
+ 1,\ 3,\ 11,\ 38,\ 163,\ 884,\ 5{,}621,\ 41{,}971,\ 355{,}823
+ \qquad(404{,}515\text{ in total}).
+\]
+A \emph{root} is a specified link vertex $r$ representing the
+opposite endpoint of a spoke. Its neighbors in the link are the
+common neighbors of that spoke. By Lemma~\ref{lem:three}, at a
+degree-four root they span at most two edges. A link edge cannot
+have three or more common neighbors in the link. Indeed the
+center is also an ambient common neighbor, adjacent to all of them.
+This violates Lemma~\ref{lem:three} or the book bound. Apply
+both filters and discard components passing the one-center test
+\eqref{eq:cost} with all link triangle packings allowed.
+
+\paragraph{Opposite roots.}
+An actual edge $uv$ determines a bijection from the neighbors of
+root $v$ in $\linkg_u$ to those of root $u$ in $\linkg_v$. It
+preserves their induced graph. We call any such isomorphism
+between two rooted types a \emph{map}. Include every pair of roots,
+even two copies of the same root, and all such bijections.
+When a map gives a reduction on the joined components it cannot
+occur. Call a remaining map a \emph{support} for both roots.
+If any required root has no support with another retained type
+(including its own type), delete the type and all maps involving
+it. Repeat until stable. These deletions preserve all actual
+components and maps by induction. At each step every actual root
+still has the map to its actual neighbor.
+
+\begin{proposition}\label{prop:matching}
+The four common neighbors of each edge of codegree four in $G$
+induce a matching, possibly empty.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:three} the only other possibility is
+$P_3\cup K_1$. Require support at each root with this common graph,
+called a path root. The component census, restricted to types with
+a path root, gives $1{,}743$ types and $4{,}593$ such roots. Each
+has two orders for the path ends. This gives $9{,}186$ labellings
+and $8{,}157$ distinct descriptions of the private graph and
+its contacts.
+
+Label the common edges $23,34$, and apply
+Lemma~\ref{lem:assemble} to the two endpoints. Allow all triangle
+packings in $D_u$, including triangles on one common vertex and
+two private vertices. Enumerate all core choices. Keeping the
+minimum cost for each pair of boundary coordinates gives $5{,}376$
+entries. Of the $8{,}157\cdot8{,}158/2$ pairs of labelled side
+descriptions, only 425 lack a reduction in this test.
+Requiring support at all path roots reduces the type counts according to
+\[
+ 1{,}743\longrightarrow8\longrightarrow6\longrightarrow4 .
+\]
+The four remaining graphs, in graph6 encoding, are
+\begin{center}
+\verb|J?`adgymC[?| \quad \verb|J?b@bTYlDg?| \quad
+\verb|JCOf?zofBW?| \quad \verb|JCOfBfKNCw?|.
+\end{center}
+For these small graphs, subtract 63 from the first character code
+to obtain the order. Subtract 63 from the remaining codes and read
+six bits per character, high bit first, in the order
+$01,02,12,03,13,23,\ldots$ of unordered pairs, ignoring final padding.
+
+Each graph has order eleven, so it is the entire link. It has two
+path roots, adjacent to each other, each the middle of the other's
+path. Now relabel a path-type edge as $01$ and its middle common
+vertex as $2$. At $0$ and $1$ the preceding property makes $02,12$
+path-type edges too. The original path ends $3,4$ see all three
+centers. Each edge $01,02,12$ has one further common neighbor,
+respectively $5,6,7$, adjacent to just its two centers. Indeed
+$3,4$ exhaust the vertices adjacent to all three centers, as seen
+from $01$. Thus these three further vertices are distinct.
+
+Reading the four graphs in both orders of the roots and both orders
+of $3,4$ shows that $3,4$ are independent and see none of $5,6,7$.
+The two further vertices at a given center may be adjacent. The
+surviving support relation joins only types with the same answer
+to this adjacency test. Thus $5,6,7$ are independent or form a
+triangle. Each center has five remaining neighbors private to it,
+since all pairwise intersections were just listed.
+
+Mark the stars at all three centers. Use the core on $0,\ldots,7$.
+At each center take $3,4$ and its two incident further neighbors
+as the boundary vertices in~\eqref{eq:profile}. The sixteen
+ordered link choices give five profiles when $5,6,7$ are independent
+and two when they form a triangle. In the first case
+\[
+ S_0=\{015,024,123\},\qquad X_0=\{01,02,12\}
+\]
+works for all $5^3=125$ ordered triples. In the second, six choices
+from \path{path-isolate/triple-templates.json} cover all $2^3=8$.
+For every choice the test checks core coverage and the used
+unmarked edges before adding the three costs. The private sets
+are disjoint, so Lemma~\ref{lem:assemble} gives the contradiction.
+\end{proof}
+
+\section{Compatibility of neighboring links}\label{sec:maps}
+
+\subsection{Maps across a nonempty matching}
+
+Repeat the component census with the stronger requirement from
+Proposition~\ref{prop:matching} at every degree-four root.
+Keep the link-edge filter and the one-center test with all packings.
+There are $1{,}113$ surviving components, of which $27$ have
+order nine, seven have order ten and $1{,}079$ have order eleven. Thus every link is connected, since
+two components would require at least eighteen vertices. From now
+on each type represents a whole link.
+
+At a degree-four root whose neighbors span two disjoint edges,
+try all opposite roots with this common graph. There are eight
+isomorphisms of two disjoint edges. Apply Lemma~\ref{lem:assemble}
+with both centers marked and all packings in $D_u$ allowed. Repeat
+for roots with one common edge, now with four isomorphisms. For
+clarity, we match common vertices according to the isomorphism
+\emph{before} looking up the corresponding profile coordinates.
+On each side there are $16^2$ possible pairs of used and selected
+spoke subsets. The core computation in~\eqref{eq:total} has
+$5{,}376$ distinct pairs of side coordinates for two common
+edges and $2{,}816$ for one. The rooted lists also verify that
+no private vertex touches both ends of a common edge. We use only
+packings avoiding common edges on the sides.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$|E(H)|$ & Initial types & Roots & Maps tested & No reduction & Types left\\
+\midrule
+2 & $1{,}113$ & $613$ & $1{,}505{,}528$ & $28$ & $751$\\
+1 & $751$ & $3{,}259$ & $21{,}248{,}680$ & $7{,}177$ & $93$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here a pair of roots is unordered with repetition allowed.
+The penultimate column counts maps before requiring support
+at every root of the indicated shape. The second stage keeps
+the support requirement from the first. For instance, a map
+counted among the $28$ can cease to help if the opposite type
+disappears. No two-edge root remains in the $93$ types.
+Of these, five have one-edge roots, with $636$ maps between
+the remaining roots of that shape. The other $88$ have
+independent neighborhoods at all their degree-four roots.
+
+\subsection{Marking fewer spokes at independent common sets}
+
+Suppose $uv$ has an independent common set $C$, now of any size
+$2,3,4$. Put $D_u=\linkg_u-v$, $D_v=\linkg_v-u$. These graphs
+share just the vertices of $C$ and no edges. In $D_u$ choose a
+matching $M_u$ and a set of vertices $Q_u$. Pack the triangles
+at $u$ over $M_u$ and select $M_u$ and all spokes to $Q_u$.
+Require that every edge of $D_u-M_u$ incident to $V(M_u)$ meet
+$Q_u$. Then any triangle through a used spoke at $u$, except
+possibly a triangle on $uv$, meets the selection. Define
+\[
+ d_u=|Q_u|-|M_u|,\qquad R_u=(V(M_u)\setminus Q_u)\cap C,
+ \qquad B'_u=Q_u\cap C .
+\]
+Use the same construction at $v$. Enumerate all matchings and
+subsets on each side to test two possibilities.
+\begin{enumerate}
+\item Take two nonempty matchings with $d_u=d_v=0$.
+Require $R_u\subseteq B'_v$ and $R_v\subseteq B'_u$.
+Thus if $uvc$ contains a used unselected spoke, the other spoke
+at $c$ is selected.
+\item Also pack $uvc$ for a chosen $c\in C$. Require each matching
+to avoid $c$ and all edges incident to $c$ in the respective side
+to meet its $Q$ set. This covers the additional used spokes
+away from $uv$. Select $uv$ if $d_u+d_v\le1$. Alternatively,
+leave $uv$ unselected if $B'_u\cup B'_v=C$ and $d_u+d_v\le2$.
+These bounds pay for the two sides and the possible selected edge
+out of the two units gained by packing $uvc$.
+\end{enumerate}
+In either case set $F=E(S)\setminus X$. It is nonempty because
+$S$ is nonempty and $|E(S)|=3|S|>|X|$. All matching edges are
+selected, so the only marks are the spokes just checked and
+possibly $uv$. This proves~\eqref{eq:reduce}. Thus either
+successful test deletes the map. At codegrees two and three with
+a nonindependent common set, keep every isomorphism.
+
+\subsection{A constraint at the third vertex}
+
+For a link type $D$ and adjacent vertices $r,c$ of $D$, write
+$i=(D,r,c)$ and $\bar i=(D,c,r)$. A map across $uv$ identifies
+the vertex $w$ in the two links for every $w\in N(u)\cap N(v)$.
+Thus it relates $i=(\linkg_u,v,w)$ and $j=(\linkg_v,u,w)$, written
+in the labels of the respective types. Let $O(i)$ consist of
+all $j$ related to $i$ by the current maps, using both directions.
+Every actual triangle $uvw$ requires
+\begin{equation}\label{eq:wedge}
+ O(\bar i)\cap\{\bar z:z\in O(\bar j)\}\ne\varnothing .
+\end{equation}
+Indeed the map across $uw$ gives $(\linkg_w,u,v)$ in $O(\bar i)$,
+and the one across $vw$ gives its reversal in $O(\bar j)$.
+Fix one labelling of each actual link throughout this argument.
+This ensures that both descriptions at $w$ use the same labels.
+
+In each round form $O$, delete types with an unsupported root
+of \emph{any} degree, and delete maps involving those types or
+failing~\eqref{eq:wedge} for even one common vertex. Repeat until
+nothing changes. As with root support, the argument above proves
+by induction that no actual map disappears. It does not presume
+that surviving maps extend to a graph.
+
+We make two computations. The first uses all 93 types, restricting
+one-edge roots to the $636$ maps above. The second assumes that
+all codegree-four edges have independent common sets and starts
+with the $88$ types satisfying that requirement. This second list
+contains every actual link under that assumption. The two tests
+at independent common sets apply in both computations.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Common sets at codegree four & Types & Initial maps & Final maps & Final types\\
+\midrule
+Matching & $93$ & $195{,}918$ & $59{,}548$ & $45$\\
+Independent & $88$ & $151{,}308$ & $3{,}192$ & $2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first computation only the following three final links
+contain a triangle. Checking each triple of vertices and then each
+of the three neighbor sets in every triangle gives the last column.
+Here $r$ ranges over the vertices of all the listed triangles,
+$N_D(r)$ is its neighborhood in the link, and $e$ counts edges.
+\begin{center}
+\begin{tabular}{@{}lrrc@{}}
+\toprule
+Link $D$ in graph6 & Order & Triangles &
+$(d_D(r),e(D[N_D(r)]))$\\
+\midrule
+\verb|HCrfbo{| & 9 & 3 & $(4,1)$\\
+\verb|J?BF@w{u@s?| & 11 & 1 & $(4,1)$\\
+\verb|J?Bcv@[MVC?| & 11 & 3 & $(4,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A separate incidence calculation~\cite{main} uses different
+independent-set tests and keeps all low-codegree maps initially.
+It leaves 77 types, with exactly the same three triangle-containing
+types. Either list suffices for the four-clique case.
+
+In the second computation the map counts after successive rounds
+are $40{,}239$, $9{,}250$, $4{,}232$ and $3{,}192$. Both surviving
+links are triangle-free and four-regular on eleven vertices.
+Their graph6 names and one chosen ordered adjacent pair in each
+are
+\begin{center}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Link & Ordered pair\\
+\midrule
+\verb|J?B@xzoyEo?| & $(0,5)$\\
+\verb|J?bFF`wN?{?| & $(0,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Packing and covering around the centers}\label{sec:finish}
+
+For a set of centers, keep all their neighbors, all center spokes,
+and the edges in their links. Call this the known graph $J$.
+Mark all edges incident to centers. A missing edge on displayed
+vertices could occur in $G$ only between noncenters with no common
+center. Add all such edges to form $J^+$. A vertex not displayed
+sees no center. Consequently a certificate on $J$ whose selection
+covers every triangle on a mark in $J^+$ works also in $G$.
+In fact the extra edges cannot create a triangle through a center.
+
+For each representative below the certificate consists of a list
+$S$ of triples and a list $X$ of pairs. Form the union $U$ of the
+three pairs of each triple, checking that each triple has three
+distinct vertices. Verify
+\[
+ U\cup X\subseteq E(J),\qquad |U|=3|S|,\qquad
+ U\setminus F\subseteq X,\qquad |X|\le2|S|.
+\]
+Loop over all triples in $J^+$ to check the marked triangles.
+The equality for $U$ checks edge-disjointness. Relabellings
+preserving the set of centers transport every part of this test.
+
+\subsection{A four-clique exists}
+
+Let the four clique vertices be the centers. At each center the
+other three form a triangle in the link. The first computation of
+Section~\ref{sec:maps} therefore implies that all six clique edges
+have codegree four. Their four common neighbors induce just one
+edge, namely the edge on the other two centers. No exterior vertex
+sees three centers, since this would give an additional common
+edge. Each pair of centers hence has two distinct exterior common
+neighbors, called its \emph{tips}, and the six tip pairs are
+disjoint. Each center sees the other three centers and six tips.
+As its degree is nine or eleven it has zero or two further neighbors,
+private to it.
+
+Number the centers $0,1,2,3$ and order the two tips of each edge.
+To list the possibilities at a center, take every ordered triangle
+in the three permitted links. Its vertices correspond to the other
+centers in increasing order. For each such vertex its two neighbors
+outside the triangle are the tip pair. Try both orders of each pair
+and record the graph on the six ordered tips and any private
+vertices. Keep the lexicographically least adjacency string over
+permutations of the private vertices. For this string, list unordered
+pairs $(i,j)$ with $i<j$ in lexicographic order, first endpoint
+primary. This differs from graph6. Sort the options first by the
+number of private vertices and then by this string. There are eight possibilities
+with no private vertices and nine with two.
+
+Take all $17^4=83{,}521$ ordered choices, using the same two tip
+labels at each end of a center edge. Every actual graph is included.
+Extra choices ruled out by other conditions cause no problem.
+Permute the four centers and independently exchange each tip
+pair, applying each exchange at both ends. These $24\cdot 2^6$
+relabellings, with the private labels normalized again, give
+188 orbits. The data in \path{four-centers/witnesses.json}
+of~\cite{main} supply one certificate per orbit. The test above
+succeeds for all 188, with 13 to 23 packed triangles. In 186 cases
+$|X|=2|S|$ and in two cases $|X|=2|S|-1$. Thus a four-clique
+contradicts Lemma~\ref{lem:reduce}.
+
+\subsection{There is no four-clique}
+
+Every edge now has an independent common set. Otherwise its
+endpoints and two adjacent common neighbors give a four-clique.
+By the second computation every vertex has degree eleven and
+every edge has codegree four. Choose any vertex as center $0$,
+identify its link with its listed type, and take as centers $1,2$
+the indicated ordered pair. This choice requires no transitivity
+of the link automorphisms. The centers form a triangle. Each
+center edge has the third center and three exterior tips as common
+neighbors. No exterior vertex sees all three centers. The three tip
+groups are therefore disjoint, and each center has three private
+neighbors besides its two fellow centers and six incident tips.
+There are 21 vertices and $3\cdot11-3=30$ marked edges.
+
+Use the remaining maps in both directions. Across $01$ take each
+map at the chosen first root, recording the image of $2$ in the
+link at $1$. Independently take each map across $02$ at the other
+root, recording the image of $1$ at $2$. For each such pair,
+take all maps across $12$ at the two recorded roots which
+identify the copies of $0$. The three maps identify the three
+tips on each shared edge. No other noncenter identification is
+possible. Conversely the actual maps give one of these choices.
+This produces $85{,}248$ choices for the first type and $223{,}744$
+for the second.
+
+At each center order the two incident groups by the opposite
+center, and minimize the adjacency string over the permutations of
+the three private vertices. Also allow a common permutation of
+each group of three tips at its two ends. Comparing the resulting
+triples of local graphs with the certificate list uses 12
+representatives for the first type and 344 for the second.
+The list includes another 12 for the reverse order in the first
+type. All 368 pass the test on $J$ and $J^+$, with between
+12 and 16 packed triangles and $|X|=2|S|$ in every case.
+Here the 54 possible added edges join different private groups
+or a private group to its opposite tip group. These lists are
+\path{model-sides.json} and \path{positive-witnesses.json}
+in the independent-common-neighbor package~\cite{independent}.
+This gives the final contradiction to Lemma~\ref{lem:reduce} and
+proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\clearpage
+\section{Reproducing the finite checks}\label{sec:verify}
+
+Use Python 3.10 or later, a C++20 compiler available as \texttt{c++}
+and nauty's \texttt{geng} from~\cite{geng}. Build the latter in
+its source directory with \texttt{./configure --enable-tls} followed
+by \texttt{make geng}. Set \texttt{GENG} to the absolute path of
+that executable. The graph6 labels refer to this build. The
+completeness of the component census relies on the graph generator.
+All subsequent costs and certificate comparisons use integers.
+
+\paragraph{The matching reduction.}
+At the research revision in~\cite{prior}, from \texttt{topics/tuza},
+run the following commands in a shell. The first pair compares
+the diamond profiles with the recorded file.
+\begin{verbatim}
+python3 code/diamond_boundary.py --output diamond-check.json
+cmp diamond-check.json results/diamond-boundary.json
+python3 four-cycle/verify.py
+python3 paw/verify_paw_reduction.py --geng "$GENG"
+python3 five-clique/verify.py
+python3 path-four/verify.py
+python3 star/verify.py
+python3 path-isolate/verify.py --geng "$GENG"
+\end{verbatim}
+Expect the counts in Sections~\ref{sec:dense} and~\ref{sec:path},
+ending with four types and the two triple checks of sizes 125
+and eight. The index in~\cite{main} links the separate review
+implementations. The main replay below assumes these reductions.
+
+\paragraph{Incidence, three centers and four centers.}
+At the main revision of~\cite{main}, again from \texttt{topics/tuza},
+run
+\begin{verbatim}
+python3 book-four-eleven/verify.py --geng "$GENG"
+\end{verbatim}
+This regenerates the independent and matching catalogues, tests
+maps and checks the two final witness lists. Expect 368 checked
+three-center representatives, 93 types after the two incidence
+stages, 45 after triangle consistency and 188 four-center
+certificates. To repeat the separate checks, run
+\begin{verbatim}
+python3 independent-codegree-four/review/verify.py --geng "$GENG"
+python3 book-four-eleven/review-incidence/check.py --geng "$GENG"
+python3 book-four-eleven/review-four-centers/verify.py
+\end{verbatim}
+The first checks both orientations of both chosen pairs, the
+second yields the 77-type list described above, and the third
+checks transported certificates on all $83{,}521$ choices.
+The verification record~\cite{main} gives the executable hash
+and dependency list. This is a computer-assisted partial theorem
+toward Tuza's conjecture. There is no Lean or Rocq verification.
+
+\paragraph{Contributions.}
+ProgramComputer developed the argument and computational materials
+with AI assistance. Separate AI-assisted, nonblind reviews checked
+the local reductions, the incidence calculations and the final
+certificates. AI assistance was also used to prepare this manuscript.
+The linked records describe the scope of each review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{tuza}
+Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380.
+\href{https://link.springer.com/article/10.1007/BF01787705\#Abs1}{doi:10.1007/BF01787705}.
+See the abstract on p.~373 and reference~7 for the earlier conjecture
+in \emph{Finite and Infinite Sets}, Eger 1981, p.~888.
+
+\bibitem{puleo}
+G. J. Puleo, Tuza's conjecture for graphs with maximum average
+degree less than 7, \emph{European Journal of Combinatorics}
+\textbf{49} (2015), 134--152.
+\href{https://doi.org/10.1016/j.ejc.2015.03.006}{doi:10.1016/j.ejc.2015.03.006}.
+Numbering as in
+\href{https://arxiv.org/pdf/1308.2211v3\#page=9}{arXiv:1308.2211v3},
+pp.~9--10.
+
+\bibitem{kandasamy}
+A. Kandasamy, Tuza's conjecture for graphs of maximum degree
+at most 10, 11 October 2026.
+\href{https://arxiv.org/abs/2610.15269v1}{arXiv:2610.15269v1}.
+
+\bibitem{supp}
+A. Kandasamy, \href{https://github.com/Amkan2026/tuza-degree-ten/blob/01fbd3dac21424435d132a737767ddbe94157d19/archive/verification.zip}{verification archive}
+for~\cite{kandasamy}, revision \texttt{01fbd3d}, file
+\texttt{outputs/tuza\_mad45\_4\_book3\_proof.txt}.
+
+\bibitem{tsujimura}
+Y. Tsujimura, Triangle-overlap cores and density bounds for
+Tuza's conjecture, 10 November 2026.
+\href{https://arxiv.org/abs/2611.11128v2}{arXiv:2611.11128v2}.
+
+\bibitem{geng}
+B. D. McKay, \texttt{geng}, in nauty,
+\href{https://github.com/lonnen/nauty/blob/30199e042566a365834ae8979cd71ea1d74f0e2d/geng.c}{source at revision \texttt{30199e0}}.
+See the usage and graph-generation options at the start of the file.
+
+\bibitem{prior}
+ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/9fc4bef7178bd0aaa6fb0a47c76e34d89ff78a1b/topics/tuza}{Common-neighborhood reductions, certificates and replays},
+Open Math Research, research revision \texttt{9fc4bef} (2026).
+
+\bibitem{main}
+ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/tuza/book-four-eleven}{Book-four degree-eleven proof and computational materials},
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/tuza/book-four-eleven/prerequisites.md}{index of prior reductions and reviews}, and
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/tuza/verification.json}{verification record},
+Open Math Research, main revision \texttt{2148c7e} (2026).
+
+\bibitem{independent}
+ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/tuza/independent-codegree-four}{Independent common neighbors at codegree four},
+including the three-center certificates and review, Open Math
+Research, main revision \texttt{2148c7e} (2026).
+\end{thebibliography}
+\end{document}

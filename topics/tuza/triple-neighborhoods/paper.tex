@@ -1,6 +1,8 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -8,147 +10,369 @@
 \title{Triangle boundaries in triple common neighborhoods\\
 in Tuza's packing--covering problem}
 \author{ProgramComputer}
-\date{December 2026}
+\date{12 December 2026 \quad Revised 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-In a finite graph of book number at most five, let $H$ be the graph
-induced by the common neighbors of three vertices. For a family of
-$t$ triangles of $H$ omitting every full tetrahedral boundary, let $b$
-count edges in exactly one chosen face. If $11b<6t$, the ambient graph
-has a triangle packing--covering reduction. The proof uses six finite
-witnesses and a count in links of order at most five. Hence in an
-edge-minimal counterexample to Tuza's inequality of book number at
-most five, every such common neighborhood satisfies a uniform binary
-triangle boundary inequality, and the clique complex of each of its
-subgraphs collapses to a graph. The maximum degree is unrestricted.
+Suppose each edge of a finite simple graph lies in at most five triangles.
+In the common neighborhood of three vertices, choose $t$ triangles on
+$v$ vertices, omitting at least one face of every tetrahedron. Write $b$
+for the number of edges used exactly once. We prove that $3b\ge 2v$ and
+$11b\ge 6t$ in every edge-minimal counterexample to Tuza's inequality.
+If either bound fails, one of six explicit packings and edge sets reduces
+the problem to a smaller graph. The proof counts the boundary edges both
+at their endpoints and across from the third vertex of their triangle.
+In particular, the clique complex of every subgraph of such a common
+neighborhood collapses to a graph. We impose no maximum degree bound.
 \end{abstract}
 
-Write $\tau(G)$ for the minimum size of an edge set meeting all
-triangles, $\nu(G)$ for the maximum size of an edge-disjoint triangle
-packing, and $\mathrm{bk}(G)$ for the largest number of triangles
-through a single edge. Tuza asks whether $\tau(G)\le2\nu(G)$ for
-every finite simple graph~\cite{tuza}. We use the following form
-of Puleo's edge reduction~\cite{puleo}. Given a nonempty marked set
-$M$, a packing $P$ and a selection $X$ with $E(P)\subseteq M\cup X$,
-suppose $X$ hits every triangle through $M$ and $|X|\le2|P|$.
-For $G'=G-(M\cup X)$ any packing extends by $P$ and any cover
-extends by $X$. In particular
-$\tau(G)-2\nu(G)\le\tau(G')-2\nu(G')$.
+\section{The question and a boundary criterion}
 
-\begin{theorem}
-Suppose $\mathrm{bk}(G)\le5$. Let $H$ be induced by the common
-neighbors of three distinct vertices, and let $F$ be a family of
-triangles in $H$ containing no full four-face tetrahedral boundary.
-Let $v$ be the number of vertices used by $F$ and $b$ the number
-of edges in exactly one face of $F$. Either $G$ has a reduction,
-or both $3b\ge2v$ and $11b\ge6|F|$.
+In a finite simple graph $G$, a \emph{packing} is a set of pairwise
+edge-disjoint triangles. A \emph{cover} is a set of edges meeting every
+triangle. Write $\nu(G)$ for the maximum packing size and $\tau(G)$ for
+the minimum cover size. The edges of a maximum packing form a cover,
+so $\tau(G)\le 3\nu(G)$. In 1981 Tuza asked if every graph satisfies
+\[
+                    \tau(G)\le 2\nu(G).
+\]
+See the statement in his 1990 paper \cite[abstract and reference 7]{tuza}.
+The factor two is attained by the complete graph on four vertices.
+Any two of its triangles share an edge, and two opposite edges cover
+all four triangles while a single edge meets only two.
+
+For general graphs, Vuong reports a factor $8/3$ \cite[Theorem 1]{vuong}.
+Two approaches to the factor two for restricted classes use local
+reductions. Kandasamy treats maximum degree at most ten
+\cite[Theorem 1.1]{kandasamy}. Tsujimura's density result
+\cite[Theorem 1.1]{tsujimura} assumes maximum average degree at most
+$25/2$, at most four triangles per edge, and at most two edges in each
+component formed by edges in exactly four triangles. We use Puleo's
+edge reduction \cite[Definition 4.2 and Lemma 4.3]{puleo} to obtain
+necessary conditions for a counterexample. Our argument uses only a
+bound on the number of triangles per edge.
+
+Write $\mathrm{bk}(G)$ for the largest number of triangles through one
+edge, or zero for an edgeless graph. Each triangle through an edge is
+a \emph{page} of that edge, identified by its third vertex.
+When $\mathrm{bk}(G)\le 5$, three common neighbors leave room for at
+most two further pages. This makes the common neighborhood of a triple
+a useful place to look for a reduction.
+
+\paragraph{Reductions.}
+Let $M$ be a nonempty set of marked edges, $P$ a packing, and $X$ a
+set of selected edges. Write $E(P)$ for the union of the edges of $P$.
+A \emph{reduction} requires
+\[
+  E(P)\subseteq M\cup X,\qquad |X|\le 2|P|,
+  \qquad X\text{ meets every triangle containing an edge of }M.
+\]
+For $G'=G-(M\cup X)$ any packing extends by $P$ since all edges of $P$
+were removed. Every missing triangle meets $X$, so a cover of $G'$
+extends by $X$. Thus
+\[
+  \tau(G)-2\nu(G)\le\tau(G')+|X|-2\nu(G')-2|P|
+                 \le\tau(G')-2\nu(G').
+\]
+An edge-minimal counterexample fails Tuza's inequality but satisfies
+it after deletion of any nonempty set of edges. It admits no reduction.
+The same reasoning works for minimality in any class closed under
+edge deletion, including $\mathrm{bk}(G)\le 5$.
+
+\begin{theorem}\label{thm:boundary}
+Suppose $\mathrm{bk}(G)\le 5$. Take any set $B$ of three vertices and put
+$H=G[\bigcap_{z\in B}N_G(z)]$. Let $F$ be a set of triangles of $H$ that
+omits at least one of the four faces of each four-clique of $H$.
+Let $v$ count the vertices used by $F$, and let $b$ count the edges
+belonging to exactly one triangle of $F$. If either inequality
+\[
+                        3b\ge 2v,\qquad 11b\ge 6|F|
+\]
+fails, one of the six certificates below gives a reduction in $G$.
+In particular, both inequalities hold in an edge-minimal counterexample.
 \end{theorem}
 
+The exclusion of complete tetrahedral boundaries matters. The four
+faces of a tetrahedron alone have $b=0$. The theorem permits any proper
+subset of these faces. There is no condition on edges within $B$.
+
+\section{Six local reductions}\label{sec:local}
+
+Every neighbor of $x$ in $H$ gives a page on $xz$ for any $z\in B$.
+Thus $\Delta(H)\le5$. Each edge of $H$ has three pages in $B$ and at
+most two in $H$. For a hub $x\in H$, its \emph{link} in $H$ is the graph
+induced by its $H$-neighbors. The degree of $y$ in that link counts
+pages of $xy$ in $H$, so the link has maximum degree two.
+
+Consider a cycle or path in the link. Each of its edges, called a
+\emph{rim edge}, has a page through the hub. Call the edge doubled if
+it has a second page in $H$. A rim edge that is not doubled belongs
+to exactly one triangle of $H$, regardless of the other edges of $G$.
+
+\begin{lemma}\label{lem:rim}
+Unless one of the six certificates gives a reduction, a four-cycle in a
+link has at most two doubled rim edges. On a five-vertex path in a link,
+no three consecutive rim edges are all doubled. In particular a
+five-cycle in a link has at least two rim edges that are not doubled.
+\end{lemma}
+
 \begin{proof}
-Write $B$ for the fixed triple. Every $H$-neighbor of $x\in H$ gives
-a triangle on $xz$ for any $z\in B$, so $\Delta(H)\le5$. Every
-$H$-edge already lies in three triangles with tips in $B$, and hence
-lies in at most two triangles of $H$. The link in $H$ of any vertex
-has maximum degree two.
+A four-cycle in the link is chordless by the link degree bound.
+A second page must therefore lie off the rim and differ from the hub.
+Any three doubled edges form a path. Up to reversal and renaming, the
+sequence of their second pages is $aaa$, $aab$, $aba$ or $abc$, with
+different letters denoting distinct vertices. In $aba$ the first and
+last edges force $a$ adjacent to both ends of the middle edge. That
+edge then has pages through $a,b$, the hub and all of $B$, six in
+total. The other possibilities give the square rows in Table~\ref{tab:rows}.
 
-We record two local consequences in the absence of a reduction.
-In a four-cycle in a link, at most two rim edges have a second
-$H$-page beyond the hub. In a five-vertex path in a link, no three
-consecutive rim edges all have second pages. To see the first,
-order three rim edges along their path. Up to reversal and renaming,
-their page patterns are $aaa,aab,aba,abc$. The cycle is induced, so
-the second pages are outside the rim and the hub. In the third
-pattern the middle rim has at least six pages. For the other three
-patterns the finite certificates~\cite{data} give the first three
-rows below. In the five-vertex path the only possible extra link
-edge joins the endpoints. Even with that edge the five vertices
-induce a triangle-free graph and all second pages lie off the path.
-Three consecutive second pages either coincide or contain consecutive
-distinct pages, giving the final three rows.
+On a five-vertex path, each internal vertex already has two link
+neighbors. The only possible additional edge on the rim joins the
+endpoints. In both cases the rim is triangle-free, so every second
+page lies off the rim and differs from the hub. If three consecutive
+edges are doubled, their second pages either agree or include two
+adjacent unequal pages. Such a pair occupies the first two, middle
+two or last two edges. Reversing the path identifies the first and
+last possibilities. These cases give the path rows of Table~\ref{tab:rows}.
+Four doubled edges of a five-cycle would form a five-vertex path with
+the forbidden property.
 
+\begin{table}[ht]
+\centering
+\caption{Forced pages and the sizes of the certificates.}\label{tab:rows}
+\begin{tabular}{clcrrr}
+\toprule
+Row & Rim and second pages & Pattern & $|P|$ & $|X|$ & $|M|$\\
+\midrule
+1 & Square, three equal     & \texttt{-555} & 8 & 16 & 8\\
+2 & Square, first two equal & \texttt{-556} & 7 & 14 & 8\\
+3 & Square, all distinct    & \texttt{-567} & 9 & 18 & 10\\
+4 & Path, unequal at end    & \texttt{--67} & 9 & 18 & 9\\
+5 & Path, unequal in middle & \texttt{-67-} & 8 & 16 & 8\\
+6 & Path, three equal       & \texttt{-666} & 7 & 14 & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To construct each forced graph, use hub \texttt{0} and take the rim in
+order \texttt{12341} for a square or \texttt{12345} for a path. Join
+the hub to every rim vertex. The four entries of the pattern correspond,
+in order, to the four rim edges. A digit adds a vertex of that name
+joined to both ends of the edge. Repeated digits use the same vertex.
+A dash imposes no requirement. Join each of the three vertices
+\texttt{U,V,W} of $B$ to every numbered vertex present. Keep just these
+forced edges for the check. Other adjacencies, including those within
+$B$, may occur in the ambient graph.
+
+Here are the certificates in the order of Table~\ref{tab:rows}. A
+three-character word denotes one packed triangle and a two-character
+word one selected edge. All pairs and triples are unordered.
 \begin{center}
-\begin{tabular}{lrr}
-Forced configuration & $|P|$ & $|X|$\\ \hline
-Square, $aaa$ & 8 & 16\\
-Square, $aab$ & 7 & 14\\
-Square, $abc$ & 9 & 18\\
-Path, adjacent unequal pages at the end & 9 & 18\\
-Path, adjacent unequal pages in the middle & 8 & 16\\
-Path, three equal pages & 7 & 14
+\small
+\begin{tabular}{ccl}
+\toprule
+Row & Set & Members\\
+\midrule
+1 & $P$ & \texttt{012 03V 04W 14V 15U 23U 25W 345}\\
+  & $X$ & \texttt{02 04 0V 0W 1U 1V 25 2U 2W 3U 3V 45 4V 4W 5U 5W}\\
+\addlinespace
+2 & $P$ & \texttt{012 03W 04U 14V 23V 345 46W}\\
+  & $X$ & \texttt{04 0U 0W 12 14 1V 23 2V 3U 3V 3W 45 46 6W}\\
+\addlinespace
+3 & $P$ & \texttt{01U 023 04W 12W 147 34U 35V 36W 46V}\\
+  & $X$ & \texttt{0U 0V 0W 12 14 17 1U 1W 23 2W 34 35 36 46 47 5V 6V 6W}\\
+\addlinespace
+4 & $P$ & \texttt{01U 02V 03W 045 12W 23U 34V 46U 47W}\\
+  & $X$ & \texttt{01 04 05 12 1U 1W 23 2U 2V 2W 3U 3V 3W 45 46 47 6U 7W}\\
+\addlinespace
+5 & $P$ & \texttt{01V 02W 03U 045 12U 23V 347 36W}\\
+  & $X$ & \texttt{01 03 04 05 12 1U 1V 2U 2V 2W 34 36 37 45 47 6W}\\
+\addlinespace
+6 & $P$ & \texttt{012 03U 04V 05W 236 34W 456}\\
+  & $X$ & \texttt{01 02 05 12 26 34 3U 3V 3W 4U 4V 4W 56 5W}\\
+\bottomrule
 \end{tabular}
 \end{center}
 
-For each row construct the hub spokes, the cycle or path, the listed
-page incidences, and all edges from $B$ to these vertices. The data
-specify $P,X$ literally on these forced graphs. Verify disjointness
-and take $M=E(P)\setminus X$. For each mark the check finds five
-distinct forced triangles hit by $X$. These exhaust its possible
-ambient triangles, giving a reduction regardless of all other
-adjacencies. The certificate lists, standalone verifiers and
-independent reconstructions are provided in the supplement.
-In particular a five-cycle has at least two singly covered rims,
-since four doubled rims would contain three consecutive ones.
+The following finite check uses only the displayed lists. For each row,
+form the three pairs of each triple in $P$. They are distinct across all
+triples and occur in the forced edge set, as do the pairs in $X$. Cross
+out the selected pairs from the packed pairs to obtain
+$M=E(P)\setminus X$. For each remaining pair $ij$, list the numbered
+and lettered vertices $k$ joined to both ends. In each case there are
+exactly five, and for every such $k$ at least one of $ik,jk$ is selected.
+For example, in row 1 the mark \texttt{01} has third vertices
+\texttt{2,4,U,V,W}. The selected edges \texttt{02,04,1U,0V,0W} hit
+these five triangles respectively. The number of marks in each row is
+given in the last column of Table~\ref{tab:rows}.
 
-Classify a used vertex as boundary if it meets a singly covered
-edge, and interior otherwise. Write $D,I$ for the numbers of each.
-The link of a used vertex in $F$ has at most five vertices,
-no isolates and maximum degree two. Boundary vertices meet at least
-two singly covered edges, the ends of link paths. Thus $D\le b$.
-Every interior vertex has a single cycle as its link, since two cycles
-require at least six vertices. If it is a triangle, its opposite face
-is omitted from $F$, and the three rims are singly covered because
-each already has both possible pages in the tetrahedron. Cycles of
-length four and five each have at least two singly covered opposite
-rims by the local consequences.
-
-Let $p$ count boundary vertices having four incident faces.
-A boundary link has at most four edges. Equality requires five
-vertices and exactly one path component, giving a five-vertex path
-or a triangle disjoint from an edge. The path has at least one singly
-covered rim. The triangle has three by the missing-face argument.
-Each singly covered edge has a unique opposite vertex in its unique
-face. We may therefore charge $2I+p\le b$. It follows that
-$2v+p\le3b$. Finally,
-\[
- 3|F|\le5I+3D+p\le \tfrac52(b-p)+3b+p\le\tfrac{11}{2}b.
-\]
+The bound $\mathrm{bk}(G)\le 5$ prevents any additional triangle on
+a mark. Thus the check applies to every completion of the forced graph.
+Since every row has nonempty $M$ and $|X|=2|P|$, it gives a reduction.
 \end{proof}
+
+\section{Counting boundary edges}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+Assume none of the six reductions applies. The empty family satisfies
+both bounds. For a nonempty $F$, call an edge \emph{boundary} if exactly
+one triangle of $F$ contains it. Partition the used vertices into $D$
+boundary vertices, those incident with a boundary edge, and $I$ interior
+vertices, the others. We count the $b$ boundary edges in two ways.
+
+\paragraph{Count at endpoints.}
+The link of $x$ in $F$ has the edges $yz$ with $xyz\in F$ and just the
+endpoints of those edges as vertices. It is a subgraph of the link in
+$H$, so it has at most five vertices and maximum degree two. Its
+degree-one vertices correspond to boundary edges incident with $x$.
+They come in pairs at the ends of path components. Counting at both
+ends of every boundary edge gives $2D\le 2b$.
+
+\paragraph{Count at opposite vertices.}
+An interior vertex has a link consisting of cycles. There is just one
+cycle since two cycles require at least six vertices. In a triangle
+link $abc$, the face $abc$ must be omitted from $F$ because the three
+faces through the hub already occur. Each rim edge has both its
+possible $H$-pages in the tetrahedron, so all three are boundary edges.
+For a cycle of length four or five, Lemma~\ref{lem:rim} gives at least
+two rim edges with only the hub page in $H$. Each is a boundary edge
+of $F$. Thus each interior vertex is opposite at least two boundary
+edges.
+
+A boundary link has at most four edges. Its edge count equals its vertex
+count minus the number of path components, of which it has at least one.
+To have four edges it must have five vertices and exactly one path
+component. With no isolated vertices the only possibilities are a
+five-vertex path or a triangle and a disjoint edge. The path supplies
+at least one boundary rim edge by Lemma~\ref{lem:rim}, even if its
+endpoints are adjacent in $H$. The triangle supplies three by the
+omitted-face argument.
+
+Let $p$ count the boundary vertices incident with four faces of $F$.
+Every boundary edge has exactly one opposite vertex in its unique face.
+Hence the second count gives $2I+p\le b$. Since $v=D+I$ we obtain
+$2v+p\le 3b$. Counting vertex--face incidences now gives
+\[
+ 3|F|\le 5I+3D+p\le \tfrac52(b-p)+3b+p
+                   \le \tfrac{11}{2} b .
+\]
+This proves both bounds.
+\end{proof}
+
+\section{Binary boundaries and collapse}
+
+The clique complex of a graph has its cliques as simplices. A binary
+chain is a set of simplices of the same dimension, with addition by
+symmetric difference. The boundary map $\partial_j$ sends a $j$-simplex
+to the sum of its facets and extends linearly over $\mathbb F_2$.
+Write $|z|$ for the number of simplices in a chain $z$.
 
 \begin{corollary}
-In an edge-minimal book-five counterexample, every binary triangle
-chain $z$ in $H$ satisfies
+For $H$ as in Theorem~\ref{thm:boundary} in an edge-minimal
+counterexample with $\mathrm{bk}(G)\le5$, every triangle chain $z$ in
+the clique complex of $H$ satisfies
 \[
- 11|\partial_2z|\ge6\min_{w\in\mathrm{im}\,\partial_3}|z+w|.
+  11|\partial_2 z|\ge 6\min_{w\in\mathrm{im}\,\partial_3}|z+w|.
 \]
-For every graph subgraph $J$ of $H$, the clique complex of $J$
-collapses to a graph. In particular $t_J-k_J\le e_J-v_J+c_J$,
-where $t_J,k_J,e_J,v_J,c_J$ count triangles, four-cliques, edges,
-vertices and connected components.
+For every subgraph $J\subseteq H$, the clique complex of $J$ collapses
+to a graph. If $t_J,k_J,e_J,v_J,c_J$ count triangles, four-cliques,
+edges, vertices and connected components of $J$, respectively, then
+\[
+                    t_J-k_J\le e_J-v_J+c_J .
+\]
 \end{corollary}
+
 \begin{proof}
-Take a chain of minimum support in the coset of $z$ modulo tetrahedral boundaries.
-It omits every full tetrahedral boundary. Its singly covered edges
-are exactly its binary boundary, since every edge has at most two
-pages in $H$. This proves the inequality. For the collapse, each
-tetrahedron has a free triangular facet; in fact two tetrahedra
-cannot share even an edge, and there is no five-clique. After
-collapsing each three-simplex along one facet, every remaining
-nonempty family of triangles has a singly covered edge by the theorem.
-Collapse a triangle along such an edge until only a graph remains.
-This preserves the vertices and connected components and removes
-$t_J-k_J$ edges.
+Take a minimum-size representative $z+w$ in the displayed coset.
+It contains no full tetrahedral boundary since adding that boundary
+would remove four faces. Its boundary is unchanged, as each edge of
+a tetrahedron occurs twice among its faces. Each edge lies in at most
+two triangles of $H$, so the boundary consists exactly of the singly
+covered edges. Theorem~\ref{thm:boundary} gives the first inequality.
+
+An elementary collapse removes a maximal simplex together with a
+facet belonging to no other maximal simplex. Every edge of a five-clique
+has at least three pages in $H$. Two distinct tetrahedra sharing an edge
+give that edge at least three pages in $H$. Both configurations are
+therefore impossible. We may collapse each tetrahedron of $J$ along one of its
+triangular facets. The remaining triangles contain no full tetrahedral
+boundary since any four such faces in $J$ would have spanned a
+tetrahedron in its clique complex. As long as triangles remain, the
+theorem supplies a singly covered edge. Collapse it with its unique
+triangle. This deletion cannot create a full tetrahedral boundary.
+
+The resulting graph retains all vertices and components, since at
+each edge deletion the other two sides of its triangle still connect
+the endpoints. It has $e_J-(t_J-k_J)$ edges and needs at least
+$v_J-c_J$ edges, by taking a spanning tree of each component.
 \end{proof}
 
+\section{Scope and reproducibility}
+
+The theorem restricts a possible counterexample. It leaves Tuza's
+inequality open for the full class with $\mathrm{bk}(G)\le5$ and for
+general graphs. There is no Lean or Rocq verification of this result.
+The six local checks can be made by hand or replayed with the Python
+standard library. With Python 3.13.5 and assertions enabled, run the
+following from the directory of the pinned supplement~\cite{data}.
+\begin{verbatim}
+python3 -B three-rim-pages/verify.py
+python3 -B five-vertex-path/verify.py
+python3 -B review/verify.py three-rim-pages/certificates.json \
+  five-vertex-path/certificates.json
+\end{verbatim}
+The first two commands reproduce Table~\ref{tab:rows}. The files
+encode \texttt{U,V,W} as $9,10,11$ for squares and $20,21,22$ for
+paths. The square checker also reports the impossible pattern $aba$.
+The path checker's separate search for an obstruction is unnecessary
+for the theorem. The last command independently reconstructs the
+certificates and prints the counts as JSON. Among the $4^4$ ways to
+assign four available labels to four path edges, it finds 172 certified
+placements and 84 violations of the book bound, both with and without
+the endpoint edge.
+
+\paragraph{Credits.}
+ProgramComputer developed the argument and certificates with assistance
+from OpenAI Codex. A separate agent reconstructed the graphs, checked
+the certificates and reviewed the counting and collapse arguments in a
+non-blind review~\cite{data}. Codex assisted with this revision.
+
+\clearpage
 \begin{thebibliography}{9}
-\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs,
-\emph{Graphs and Combinatorics} 6 (1990), 373--380.
-\href{https://doi.org/10.1007/BF01787705}{doi:10.1007/BF01787705}.
-\bibitem{puleo} G. J. Puleo, Tuza's conjecture for graphs with maximum
-average degree less than 7, \emph{European Journal of Combinatorics}
-49 (2015), 134--152. \href{https://doi.org/10.1016/j.ejc.2015.03.006}{doi:10.1016/j.ejc.2015.03.006}.
-\bibitem{data} ProgramComputer, Triple-neighborhood boundary inequalities,
-certificates and independent agent-assisted review (2026).
-\href{https://github.com/ProgramComputer/open-math-research/issues/343}{Tracking issue and supplement links}.
+\bibitem{tuza} Zsolt Tuza,
+\href{https://link.springer.com/article/10.1007/BF01787705}{A conjecture on triangles of graphs},
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380.
+DOI 10.1007/BF01787705.
+The abstract on p.~373 states the conjecture. Reference 7 identifies
+the original Eger 1981 problem in \emph{Finite and Infinite Sets}, p.~888.
+
+\bibitem{puleo} Gregory J. Puleo,
+\href{https://doi.org/10.1016/j.ejc.2015.03.006}{Tuza's conjecture for
+graphs with maximum average degree less than 7},
+\emph{European Journal of Combinatorics} \textbf{49} (2015), 134--152.
+Numbering follows \href{https://arxiv.org/pdf/1308.2211v3#page=9}{arXiv:1308.2211v3},
+\S4, pp.~9--10.
+
+\bibitem{kandasamy} Amrit Kandasamy,
+\emph{Tuza's conjecture for graphs of maximum degree at most 10},
+\href{https://arxiv.org/pdf/2610.15269v1#page=1}{arXiv:2610.15269v1}
+(2026), \S1, p.~1.
+
+\bibitem{tsujimura} Yasuhito Tsujimura,
+\emph{Triangle-overlap cores and density bounds for Tuza's conjecture},
+\href{https://arxiv.org/pdf/2611.11128v2#page=2}{arXiv:2611.11128v2}
+(2026), \S1, p.~2.
+
+\bibitem{vuong} Nguyen Minh Vuong,
+\emph{A third of the way from 3 to 2: An improved upper bound for
+Tuza's conjecture},
+\href{https://arxiv.org/pdf/2612.12882v1#page=2}{arXiv:2612.12882v1}
+(2026), \S1, p.~2.
+
+\bibitem{data} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/tuza/triple-neighborhoods}{Triangle boundaries in the common neighborhoods of three vertices},
+certificates and
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/tuza/triple-neighborhoods/review/README.md}{independent reconstruction},
+\emph{Open Math Research}, snapshot \texttt{2148c7e6} (2026).
 \end{thebibliography}
 \end{document}
