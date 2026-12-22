@@ -14,7 +14,7 @@ Then $\mathcal I=P_n^{(r,d)}(-v^d)/H^n$ is the Haar integral of $R(\theta)^n$ on
    +o\!\left(\frac{|\phi(t_*)|^n}{\sqrt d}(2\pi n|a(t_*)|)^{-(d-1)/2}\right).
 \end{equation*}
 
-The error is absolute on the scale of one saddle, so the statement remains meaningful if the sum almost cancels. The square root and powers use the branch near positive real $a$. The conclusion is uniform in the cap and tilt within the displayed range. It is a pointwise saddle formula; using it to count roots requires control of the phase as the tilt varies.
+The error is absolute on the scale of one saddle, so the statement remains meaningful if the sum almost cancels. The square root and powers use the branch near positive real $a=\mathbb E a_S$. The conclusion is uniform in the cap and tilt within the displayed range. To use this pointwise formula for the root count, we also control the phase as the tilt varies.
 
 \subsection{Tilt estimates and diagonal gap}
 
@@ -24,7 +24,7 @@ The matching lower bound needed here is $V\ge c\min(1,\mu,h)$. If $V\ge1/100$ th
 
 Also $\bar a=\mathbb E a_S\ge V/d$ by $dV\le\mu(d-\mu)$. Independently, $a_s\ge1/d$ for every $1\le s\le r<d$, and Cauchy--Schwarz gives $\mathbb P(S\ge1)\ge\mu^2/(\mu^2+V)\ge\mu/(\mu+1)\ge1/11$. Consequently $\bar a\ge1/(11d)$.
 
-To compare diagonal phases, let $\Delta=S-S'$ with independent copy $S'$. Its distribution is symmetric and log-concave, by preservation of discrete log-concavity under convolution. Its masses decrease with $|j|$. Such a law is a mixture of the uniform laws on integer intervals $[-L,L]$: if the mass at $j$ is $g(j)$, the mixing mass at $L$ is $(2L+1)(g(L)-g(L+1))$. Pick $L_0=C\sqrt{d\log d}$ with $C$ an adequately large fixed constant. The sub-Gaussian bound and $|\Delta|\le d$ give $\mathbb E[\Delta^2;|\Delta|>L_0]=o(V)$ uniformly. The part of the mixture at $L>2L_0$ contributes $o(V)$ to the second moment, because under each such uniform law a fixed fraction of its second moment lies above $L_0$ in absolute value.
+To compare diagonal phases, let $\Delta=S-S'$ with independent copy $S'$. Its distribution is symmetric and log-concave, by preservation of discrete log-concavity under convolution~\cite{convolution}. Its masses decrease with $|j|$. Such a law is a mixture of the uniform laws on integer intervals $[-L,L]$. If the mass at $j$ is $g(j)$, the mixing mass at $L$ is $(2L+1)(g(L)-g(L+1))$. Pick $L_0=C\sqrt{d\log d}$ with $C$ an adequately large fixed constant. The sub-Gaussian bound and $|\Delta|\le d$ give $\mathbb E[\Delta^2;|\Delta|>L_0]=o(V)$ uniformly. The part of the mixture at $L>2L_0$ contributes $o(V)$ to the second moment, because under each such uniform law a fixed fraction of its second moment lies above $L_0$ in absolute value.
 
 For the uniform law on $[-L,L]$, $L\ge1$, $1-\mathbb E\cos(t\Delta)\ge c\min(L^2t^2,1)$ for $|t|\le\pi$. If $L|t|\le1$, use the quadratic lower bound for $1-\cos$. If $1<L|t|\le 10$, the same bound on the subinterval of integers of size $\lfloor1/|t|\rfloor$ suffices when $|t|\le1/2$. For $|t|>1/2$ in that case, $L$ is bounded and the $j=1$ term suffices. If $L|t|>10$, the Dirichlet sum bound $|\mathbb E e^{it\Delta}|\le 1/[(2L+1)\sin(|t|/2)]$ suffices. The mixture and Taylor at low frequency now give
 

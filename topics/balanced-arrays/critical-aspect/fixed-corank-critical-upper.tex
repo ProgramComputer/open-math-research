@@ -3,7 +3,7 @@
 Fix an integer $c\ge1$. Let $r=d-c$, $d\to\infty$, and $n/d^2\to\alpha\in(0,\infty)$. Write $D=\lfloor nr/d\rfloor$ and consider internal quotas $k$ with $(D-k)/d=O(1)$. Let $a_k$ be the balanced-array coefficients and $t_k=\sqrt{a_{k-1}/a_{k+1}}$. Then eventually
 
 \begin{equation*}
-(-1)^kP_n(-t_k)>0
+(-1)^kP(-t_k)>0
 \end{equation*}
 
 throughout this upper quota range, in the sequential sense that the result holds for every sequence with bounded $(D-k)/d$. For $(D-k)/d\to\beta>0$, the local curvature has a finite strict limit and the geometric node agrees to $o(1)$ in log radius with the angular phase node at $k\pi$. For $\beta=0$, the curvature diverges. These are upper-quota conclusions for fixed corank.
@@ -30,7 +30,7 @@ when the denominator is positive, with the cross-multiplied form valid always. H
 
 The candidate tilt also satisfies a uniform factorial tail. Since it is a binomial tilt conditioned to be at least $c$, its mean is at least the unrestricted binomial mean $d w_\ell/(1+w_\ell)$. Therefore $d w_\ell=O(1)$ and the successive size probabilities have ratio at most $C/(s+1)$. This gives both the superpolynomial tail above $L$ and uniformly bounded moments of every fixed order. The deterministic endpoint has the same properties.
 
-For a row profile $\sigma$ with $\max_i s_i\le L$, write $V_{\sigma}=n^{-1}\sum_i(s_i-m)^2$. In Corollary 5.2 of Greenhill--McKay--Wang, the total is $d\ell\asymp d^2$, the product of maximum degrees is $O(d\log d)=o((d\ell)^{2/3})$, and the standardized column variance $\nu_2$ is zero. Its standardized row variance is $\mu_2=V_{\sigma}/[m(1-p)]=O(L)$, since $\sum_i s_i^2\le L\sum_i s_i=Lnm$. The additional condition $(1+\mu_2)(1+\nu_2)=O((d\ell)^{1/3})$ holds. Thus the number of arrays of this profile and column sum $\ell$ is uniformly
+For a row profile $\sigma$ with $\max_i s_i\le L$, write $V_{\sigma}=n^{-1}\sum_i(s_i-m)^2$. In Corollary 5.2 of Greenhill--McKay--Wang~\cite{gmw}, the total is $d\ell\asymp d^2$, the product of maximum degrees is $O(d\log d)=o((d\ell)^{2/3})$, and the standardized column variance $\nu_2$ is zero. Its standardized row variance is $\mu_2=V_{\sigma}/[m(1-p)]=O(L)$, since $\sum_i s_i^2\le L\sum_i s_i=Lnm$. The additional condition $(1+\mu_2)(1+\nu_2)=O((d\ell)^{1/3})$ holds. Thus the number of arrays of this profile and column sum $\ell$ is uniformly
 
 \begin{equation}
 \frac{\binom n\ell^d}{\binom{nd}{d\ell}}\prod_i\binom d{s_i}
@@ -38,11 +38,11 @@ For a row profile $\sigma$ with $\max_i s_i\le L$, write $V_{\sigma}=n^{-1}\sum_
 \tag{S1}
 \end{equation}
 
-The error term in the cited corollary is $O(\ell L/(d\ell)^{2/3})=O(d^{-1/3}\log d)$. \href{https://doi.org/10.1016/j.jcta.2005.03.005}{Greenhill, McKay and Wang, Corollary 5.2} \enspace \href{https://users.cecs.anu.edu.au/~bdm/papers/irregular.pdf}{Authors' accessible manuscript, §5}
+The error term in the cited corollary is $O(\ell L/(d\ell)^{2/3})=O(d^{-1/3}\log d)$.
 
-For independent candidate row sizes, the profile law conditional on $\mathcal E=\{\sum_i X_i=d\ell\}$ is proportional to $\prod_i\binom d{s_i}$ with normalizer $U_\ell$. A polynomial lower bound on $\Pr(\mathcal E)$ suffices here. The row pmf is log-concave with contiguous support, and so is the sum pmf $f$ by convolution. Jensen for the concave piecewise-linear interpolation of $\log f$ gives $\log\Pr(\mathcal E)\ge\mathbb E\log f(\sum_iX_i)\ge-\log(nd+1)$, by the entropy bound on its support. The deterministic case is immediate. Consequently a union bound and the factorial tail remove all candidate profiles with a row above $L$ at superpolynomial conditional cost.
+For independent candidate row sizes, the profile law conditional on $\mathcal E=\{\sum_i X_i=d\ell\}$ is proportional to $\prod_i\binom d{s_i}$ with normalizer $U_\ell$. A polynomial lower bound on $\Pr(\mathcal E)$ suffices here. Each row has a log-concave mass function with interval support. The mass function $f$ of the sum has the same properties by convolution~\cite{convolution}. Jensen for the concave piecewise-linear interpolation of $\log f$ gives $\log\Pr(\mathcal E)\ge\mathbb E\log f(\sum_iX_i)\ge-\log(nd+1)$, by the entropy bound on its support. The deterministic case is immediate. Consequently a union bound and the factorial tail remove all candidate profiles with a row above $L$ at superpolynomial conditional cost.
 
-On regular profiles the exponential correction in (S1) is at most $e^{CL}$, a polynomial in $d$. For unconditioned independent rows, clip $(X_i-m)^2$ to zero when $X_i>L$. The clipped expectation differs from $V_\ell$ by a superpolynomially small term, and each variable is bounded by $O(L^2)$. Hoeffding with tolerance $d^{-1/4}$ gives a superpolynomial bound for the probability of a comparable deviation of the sample mean. Conditioning via the above polynomial lower bound and applying the polynomial correction weight still leaves a superpolynomial error. Thus summing (S1) and using the actual switching tail gives the uniform relative formula
+On regular profiles the exponential correction in (S1) is at most $e^{CL}$, a polynomial in $d$. For unconditioned independent rows, clip $(X_i-m)^2$ to zero when $X_i>L$. The clipped expectation differs from $V_\ell$ by a superpolynomially small term, and each variable is bounded by $O(L^2)$. Hoeffding's inequality~\cite[Theorem 2]{hoeff} with tolerance $d^{-1/4}$ gives a superpolynomial bound for the probability of a comparable deviation of the sample mean. Conditioning via the above polynomial lower bound and applying the polynomial correction weight still leaves a superpolynomial error. Thus summing (S1) and using the actual switching tail gives the uniform relative formula
 
 \begin{equation}
 a_k=\frac{\binom n\ell^d}{\binom{nd}{d\ell}}\,
@@ -88,15 +88,15 @@ Use the tilt equation to cancel the $w_\ell$ derivative. On bounded shifts, $E''
 \tag{S4}
 \end{equation}
 
-If instead $(D-k)/d\to0$, let $e=d\ell-cn=d(nr/d-k)$. Then $d\le e=o(d^2)$ at an internal quota. Apply the scalar negative-binomial normalization to the excess hole-size weights $\binom d{c+j}$, which are positive and log-concave. Its $d$-step lower bound gives
+If instead $(D-k)/d\to0$, let $e=d\ell-cn=d(nr/d-k)$. Then $d\le e=o(d^2)$ at an internal quota. Apply the scalar negative-binomial normalization~\cite[Appendix A]{tall} to the excess hole-size weights $\binom d{c+j}$, which are positive and log-concave. Its $d$-step lower bound gives
 
 \begin{equation*}
 \log\frac{U_\ell^2}{U_{\ell-1}U_{\ell+1}}
-\ge\frac{d(n-1)}{n+e+d-1}\log(1+d/e)
-\ge (1-o(1))\frac{d^2}{e+d}\longrightarrow\infty.
+\ge \frac{d^2(n-1)}{(e+d)(n+e+d)}
+=(1-o(1))\frac{d^2}{e+d}\longrightarrow\infty.
 \end{equation*}
 
-The variance at all three quotas tends to zero, including a possible deterministic saturated neighbor, by the bounded factorial tails and mean deficit tending to zero. Thus the correction in (S2) tends to $e^{-1/2}$ at each, and (S3) has negligible second difference. This gives $\Gamma_k\to\infty$. \href{https://github.com/ProgramComputer/open-math-research/blob/04564a728c21eab6ce511b98a48ccaac754648ff/topics/balanced-arrays/very-tall/very-tall-upper-quota.md#the-last-od-quotas}{Scalar normalization and exact step bound}
+Here $e+d=o(n)$ since $n\asymp d^2$. The variance at all three quotas tends to zero, including a possible deterministic saturated neighbor, by the bounded factorial tails and mean deficit tending to zero. Thus the correction in (S2) tends to $e^{-1/2}$ at each, and (S3) has negligible second difference. This gives $\Gamma_k\to\infty$.
 
 For the sign, global log-concavity of the actual coefficients makes their ratios strictly decreasing, by the binomially normalized curvature inequality. At $t_k$ both neighboring term magnitudes relative to its centered term are $\Gamma_k^{-1/2}$, and each outward tail then has decreasing magnitudes. If $\Gamma_k\to\infty$, the first-term bound on the alternating tails gives the claimed sign. If $\beta>0$, (S4) implies every fixed normalized offset magnitude tends to $\exp[-j^2/(2\alpha V_*)]$. Truncating both outward alternating tails at a fixed distance bounds their errors by the first omitted terms. Passing to the limit and then increasing the distance shows the normalized signed value tends to
 
@@ -125,4 +125,4 @@ For the angular phase $\Psi=n\arg H_{\rm occ}(ve^{i\phi})-\tfrac{d-1}{2}\arg a_\
 
 At the geometric occupied tilt $v_{\rm geo}=t_k^{1/d}$, (S4) gives $\log v_{\rm geo}=\log v-1/(2\ell)+o(1/d)$. Since $d y/d\log v=nV/d$, evaluation at this shifted tilt changes $y$ by $-V/(2m)+o(1)$. Thus $y(v_{\rm geo})=k-V/(2m)+o(1)$ and $\Psi(v_{\rm geo})=k\pi+o(1)$.
 
-When $\beta>0$, the derivative of the row argument in $\log v$ is $V\phi+O(\phi^3)$ by centering its differentiated characteristic function. The log-tilt derivative of $\arg a_\phi$ is $O(\phi)$ by the bounded tilted hole moments, with its value at $\phi=0$ real before taking the imaginary part. Therefore $d\Psi/d\log v\sim\pi n V_*/d$ uniformly near these tilts. The angular node at exactly $k\pi$ has log-tilt distance $o(1/d)$ from the geometric node, hence log-radius distance $o(1)$ in the original polynomial variable. The theta sign persists at any radius $t_ke^{o(1)}$: each fixed-offset normalized magnitude has the same limit, and both first outward ratios stay strictly below one, so the same alternating-tail proof applies. Also the adjacent geometric log-radius spacing tends to $1/(\alpha V_*)$ by (S4). This gives an ordered matching overlap, in particular at $(D-k)/d\to1$, without assuming a Gaussian angular integral expansion in the critical aspect ratio.
+When $\beta>0$, the derivative of the row argument in $\log v$ is $V\phi+O(\phi^3)$ by centering its differentiated characteristic function. The log-tilt derivative of $\arg a_\phi$ is $O(\phi)$ by the bounded tilted hole moments, with its value at $\phi=0$ real before taking the imaginary part. Therefore $d\Psi/d\log v\sim\pi n V_*/d$ uniformly near these tilts. The angular node at exactly $k\pi$ has log-tilt distance $o(1/d)$ from the geometric node, hence log-radius distance $o(1)$ in the original polynomial variable. The theta sign persists at any radius $t_ke^{o(1)}$. Each fixed-offset normalized magnitude has the same limit, and both first outward ratios stay strictly below one, so the same alternating-tail proof applies. Also the adjacent geometric log-radius spacing tends to $1/(\alpha V_*)$ by (S4). This gives an ordered matching overlap, in particular at $(D-k)/d\to1$, without assuming a Gaussian angular integral expansion in the critical aspect ratio.

@@ -1,0 +1,23 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "2a267db430da5abab3182bac4bae285c8b605ba7b0d78ffc4e9b83d043db2732",
+    "manuscript-review.md": "1542cc2ab815caae687e92cf8f82fbe94ab169f9d270c2acfb19114dfa1060ff"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "3ca72e3cb4b9a06bbf75f31770e0f70873b81d26ba347c474a133a95b04cc076",
+    "main-proof.tex": "14af26dd6a530ba8c94e3c680bb676bdf8f8037ee586f3aaaaeda89d6ae78874",
+    "very-tall-upper-quota.tex": "6c55c37717a1b1d65606cf606e18c5f8aa6e649091316483813ffadd589239f3",
+    "very-tall-nearly-empty.tex": "04fa331f7c82e36c0d03ab51d0a7fd22dacb2c8aaa34d4947f6143737c7e9d55",
+    "very-tall-interior-saddle.tex": "c3de758a97005b7ab22d6b498a7418adf0a7b88cf1afa09bd62d633f58f6304c",
+    "growing-cap-upper-saddle.tex": "cc3c5b4d28575531eec72b02d1d518bee19d195062d44ed9f12c3ad5a21aedaa",
+    "paper.pdf": "1b277480ce3078332f353ebc673a3396f3a53ca5370974143390d0d86445fa23"
+  }
+}

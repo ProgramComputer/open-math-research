@@ -60,7 +60,7 @@ The cap range is chosen small enough for $\mathrm{Re}\,a_\tau$ to be positive un
 
 Use normalized Haar measure on $|z_i|=1$, $\prod_i z_i=-1$. With $R=H(t)\mathbb E\prod_{i\in I}z_i$, its integral after raising to the $n$th power equals $P_n^{(r,d)}(-t^d)$ by character orthogonality. Put $\overline z=d^{-1}\sum_i z_i$ and $D_z=\sum_i|z_i-\overline z|^2$.
 
-At size $s$ put $m=\min(s,d-s)$. Generate a uniform subset by making $m$ disjoint random pairs from a uniform permutation, independently choosing one element from each pair, and including the next $s-m$ elements. Given the permutation, the absolute response is bounded by $e^{-X/8}$, where $X$ is the sum of squared chords of the pairs. Each chord is at most four and $\mathbb EX=2mD_z/(d-1)$. For two disjoint pairs the expected product of their squared chords is at most $d(d-1)/[(d-2)(d-3)]$ times the squared mean chord of one pair, by allowing intersections in the numerator. Thus $\mathbb EX^2\le C(\mathbb EX+(\mathbb EX)^2)$. Cauchy--Schwarz gives $\mathbb E[X/(1+X)]\ge(\mathbb EX)^2/\mathbb E[X+X^2]$ when the latter denominator is positive. With $1-e^{-x/8}\ge c x/(1+x)$ this bounds the fixed-size modulus by $1-c\min(mD_z/d,1)$, also valid when $m=0$. On averaging, retain just the size $r$ in the modulus loss. Its mass is at least $1-h$, and $\min(r,d-r)/d\ge (d-1)a_r/d$ with $a_r\asymp a$. Therefore
+At size $s$ put $m=\min(s,d-s)$. Generate a uniform subset by making $m$ disjoint random pairs from a uniform permutation, independently choosing one element from each pair, and including the next $s-m$ elements. Given the permutation, the absolute response is bounded by $e^{-X/8}$, where $X$ is the sum of squared chords of the pairs. Each squared chord is at most four and $\mathbb EX=2mD_z/(d-1)$. For two disjoint pairs the expected product of their squared chords is at most $d(d-1)/[(d-2)(d-3)]$ times the square of the mean squared chord of one pair, by allowing intersections in the numerator. Thus $\mathbb EX^2\le C(\mathbb EX+(\mathbb EX)^2)$. Cauchy--Schwarz gives $\mathbb E[X/(1+X)]\ge(\mathbb EX)^2/\mathbb E[X+X^2]$ when the latter denominator is positive. With $1-e^{-x/8}\ge c x/(1+x)$ this bounds the fixed-size modulus by $1-c\min(mD_z/d,1)$, also valid when $m=0$. On averaging, retain just the size $r$ in the modulus loss. Its mass is at least $1-h$, and $\min(r,d-r)/d\ge (d-1)a_r/d$ with $a_r\asymp a$. Therefore
 
 \begin{equation*}
 |R/H(t)|\le 1-c\min(aD_z,1).
@@ -129,17 +129,17 @@ The exact complex Gaussian gives its leading term with an absolute error at most
 \begin{equation}
 C I_0|H_\tau|^n \exp(Cdh\min(\tau^2,1))\,
 \left(\sqrt{\frac d{na}}+\frac d{na}+\frac{d^2}{n}\right).
-\tag{S6}
+\tag{S6}\label{eq:S6}
 \end{equation}
 
-To see (6), apply $|e^A-e^B|\le|A-B|e^{\max(\mathrm{Re}\,A,\mathrm{Re}\,B)}$ to the two exponents and Cauchy--Schwarz to the exponential correction. Under the real comparison Gaussian, the $L^2$ norms of $Q_3,Q_4,Q_2^2$ are $O(\sqrt d\,A^{-3/2})$, $O(d A^{-2})$, and $O(d^2 A^{-2})$. The first follows from Wick's formula $\mathbb E Q_3^2=6A^{-3}(d-3+2/d)$, since the covariance has row sums zero. The others follow from marginal eighth moments and the chi-square fourth moment. Multiplying by the coefficients in (S3) gives (6). The Gaussian can be extended to the full hyperplane with an additional exponentially small error, since the chart contains a fixed-radius ball and $na\gg d$. Its integral after multiplying by the saddle value is
+To see~\eqref{eq:S6}, apply $|e^A-e^B|\le|A-B|e^{\max(\mathrm{Re}\,A,\mathrm{Re}\,B)}$ to the two exponents and Cauchy--Schwarz to the exponential correction. Under the real comparison Gaussian, the $L^2$ norms of $Q_3,Q_4,Q_2^2$ are $O(\sqrt d\,A^{-3/2})$, $O(d A^{-2})$, and $O(d^2 A^{-2})$. The first follows from Wick's formula $\mathbb E Q_3^2=6A^{-3}(d-3+2/d)$, since the covariance has row sums zero. The others follow from marginal eighth moments and the chi-square fourth moment. Multiplying by the coefficients in (S3) gives~\eqref{eq:S6}. The Gaussian can be extended to the full hyperplane with an additional exponentially small error, since the chart contains a fixed-radius ball and $na\gg d$. Its integral after multiplying by the saddle value is
 
 \begin{equation}
 \frac{H_\tau^n(2\pi n a_\tau)^{-(d-1)/2}}{\sqrt d}.
-\tag{S7}
+\tag{S7}\label{eq:S7}
 \end{equation}
 
-The factor in parentheses in (6) is $o(1)$ since $a\ge c/d$ and $n/d^2\to\infty$.
+The factor in parentheses in~\eqref{eq:S6} is $o(1)$ since $a\ge c/d$ and $n/d^2\to\infty$.
 
 \subsection{Signs at all internal nodes}
 
@@ -147,20 +147,20 @@ At a node $\Psi=k\pi$, the tilted argument expansion and (S2) give
 
 \begin{equation}
 T-k=\frac{nh}{d}\left[1+O(d^{-2}+d/n)\right].
-\tag{S8}
+\tag{S8}\label{eq:S8}
 \end{equation}
 
-Indeed $\mathrm{Im}\log g(\phi)=-h\phi+O(h\phi^3)$ and $\arg a_\phi=O(h\phi)$. The phase at $\phi$ uses $r\phi+\mathrm{Im}\log g(\phi)$ continuously, which is also the argument of $H_\phi$ between zero and $r\phi$. Since $k\le D-1$, (8) implies $nh\ge(1-o(1))d$. It also makes $T-k=O(d)$ equivalent to bounded $nh/d^2$.
+Indeed $\mathrm{Im}\log g(\phi)=-h\phi+O(h\phi^3)$ and $\arg a_\phi=O(h\phi)$. The phase at $\phi$ uses $r\phi+\mathrm{Im}\log g(\phi)$ continuously, which is also the argument of $H_\phi$ between zero and $r\phi$. Since $k\le D-1$,~\eqref{eq:S8} implies $nh\ge(1-o(1))d$. It also makes $T-k=O(d)$ equivalent to bounded $nh/d^2$.
 
-If $nh/d^2\to\infty$, (S1) and (S5) make all nonprincipal clusters negligible on the principal scale. Indeed for $|\tau|\ge3\phi$ the factor $\exp(Cdh\tau^2)$ is absorbed in half the diagonal gap, because $n\gg d$ and $\tau^2\le(9/8)(\tau^2-\phi^2)$. Summing the remaining bound over odd phase labels gives $O(e^{-cnh/d^2})$. The principal conjugate pair in (7) then gives the asserted sign by (6), since its two terms have phase $\pm k\pi$.
+If $nh/d^2\to\infty$, (S1) and (S5) make all nonprincipal clusters negligible on the principal scale. Indeed for $|\tau|\ge3\phi$ the factor $\exp(Cdh\tau^2)$ is absorbed in half the diagonal gap, because $n\gg d$ and $\tau^2\le(9/8)(\tau^2-\phi^2)$. Summing the remaining bound over odd phase labels gives $O(e^{-cnh/d^2})$. The principal conjugate pair in~\eqref{eq:S7} then gives the asserted sign by~\eqref{eq:S6}, since its two terms have phase $\pm k\pi$.
 
-It remains to consider a sequence on which $nh/d^2$ stays bounded. Put $L=d/\sqrt{nh}$. For a fixed large $M$ retain all odd phases $|\tau|\le M/\sqrt{nh}$. Take $M$ large enough that these include the principal phases and the discarded phases satisfy $|\tau|\ge\sqrt2\,\phi$. At a retained phase $\tau=\ell\phi$ with odd integer $\ell$, the argument of (7) can be taken as
+It remains to consider a sequence on which $nh/d^2$ stays bounded. Put $L=d/\sqrt{nh}$. For a fixed large $M$ retain all odd phases $|\tau|\le M/\sqrt{nh}$. Take $M$ large enough that these include the principal phases and the discarded phases satisfy $|\tau|\ge\sqrt2\,\phi$. At a retained phase $\tau=\ell\phi$ with odd integer $\ell$, the argument of~\eqref{eq:S7} can be taken as
 
 \begin{equation*}
 n\mu\tau+O(nh|\tau|^3)+O(dh|\tau|).
 \end{equation*}
 
-Subtracting $\ell$ times the principal argument gives a difference of the same error order, since $|\ell|\phi^3\le|\tau|^3$. Uniformly over retained labels it is $O_M((nh)^{-1/2}+d\sqrt{h/n})=o(1)$ by (8) and $n/d^2\to\infty$. Their signed real parts thus have the sign $(-1)^k$, because $\ell k$ has the same parity as $k$. The local errors (6) are $o(1)$ relative to the sum of their absolute leading amplitudes. In fact $dh\tau^2\le M^2d/n=o(1)$ by the retention condition, and (S2) compares the Gaussian factors uniformly to $I_0$.
+Subtracting $\ell$ times the principal argument gives a difference of the same error order, since $|\ell|\phi^3\le|\tau|^3$. Uniformly over retained labels it is $O_M((nh)^{-1/2}+d\sqrt{h/n})=o(1)$ by~\eqref{eq:S8} and $n/d^2\to\infty$. Their signed real parts thus have the sign $(-1)^k$, because $\ell k$ has the same parity as $k$. The local errors~\eqref{eq:S6} are $o(1)$ relative to the sum of their absolute leading amplitudes. In fact $dh\tau^2\le M^2d/n=o(1)$ by the retention condition, and (S2) compares the Gaussian factors uniformly to $I_0$.
 
 On the scale $|H_\phi|^n I_0$, that positive amplitude sum is at least $c(1+L)$. If $L$ is large, use the at least $cL$ odd phases $|\tau|\le1/\sqrt{nh}$ and the lower bound in (S1). If $L$ is bounded, one principal phase suffices. For the discarded phases, (S1) and (S5) bound their total on the same scale by
 

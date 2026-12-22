@@ -1,7 +1,5 @@
 \section{Upper-edge two-saddle approximation with growing cap}\label{sec:growing-cap-upper-saddle}
 
-2026-11-26 \enspace Private research note
-
 There are absolute constants $h_0>0$ and $C_*>0$ with the following property. Let $d\to\infty$, $1\le r<d$, and $n\ge C_*d^4\log(d+1)$. Take $t>0$ and let $S$ have probabilities proportional to $\binom ds t^s$ for $0\le s\le r$. With $J=r-S$, assume
 
 \begin{equation*}
@@ -85,7 +83,7 @@ For $D_z\ge1/d$, (S4) gives modulus at most $H(t)(1-c/d^2)$. By reducing $h_0$ t
 
 is bounded by $\exp(-c'n/d^2+O(d\log n))$, which is negligible in the asserted range.
 
-For $D_z<1/d$, choose a pin minimizing $\sum_i|z_i-z_j|^2$, which is at most $2D_z$ by averaging. Lift the angles relative to this pin, take their average $\tau$ modulo $2\pi$ in $(-\pi,\pi]$, and write $z_i=e^{i(\tau+y_i)}$ with $\sum_i y_i=0$ and $\|y\|^2=O(1/d)$. The norm bound follows from the small-chord bound and subtracting the mean of the lifted differences. The common phase is an odd multiple of $\phi$ modulo $2\pi$. The representation is unique within this small norm domain: if two lifts give the same point, their relative shifts by integer multiples of $2\pi$ agree at all coordinates because the pairwise angular differences are small, and averaging fixes the canonical phase. In free coordinates the measure is $(2\pi)^{-(d-1)}dy_1\cdots dy_{d-1}$, with $y_d=-\sum_{i<d}y_i$. Each such chart contains the full ball $\|y\|\le d^{-1}$, because $D_z\le\sum_i|z_i-e^{i\tau}|^2\le \|y\|^2$.
+For $D_z<1/d$, choose a pin minimizing $\sum_i|z_i-z_j|^2$, which is at most $2D_z$ by averaging. Lift the angles relative to this pin, take their average $\tau$ modulo $2\pi$ in $(-\pi,\pi]$, and write $z_i=e^{i(\tau+y_i)}$ with $\sum_i y_i=0$ and $\|y\|^2=O(1/d)$. The norm bound follows from the small-chord bound and subtracting the mean of the lifted differences. The common phase is an odd multiple of $\phi$ modulo $2\pi$. The representation is unique within this small norm domain. If two lifts give the same point, their relative shifts by integer multiples of $2\pi$ agree at all coordinates because the pairwise angular differences are small, and averaging fixes the canonical phase. In free coordinates the measure is $(2\pi)^{-(d-1)}dy_1\cdots dy_{d-1}$, with $y_d=-\sum_{i<d}y_i$. Each such chart contains the full ball $\|y\|\le d^{-1}$, because $D_z\le\sum_i|z_i-e^{i\tau}|^2\le \|y\|^2$.
 
 \subsection{Transverse expansion at all common phases}
 

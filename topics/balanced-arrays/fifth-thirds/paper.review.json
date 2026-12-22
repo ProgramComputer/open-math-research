@@ -1,0 +1,25 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "5f3bd7b268d0dc406656c78a745e503b7b12c226fbf43f7b14860d3881148534",
+    "manuscript-review.md": "3468837ac886b9e87b38bcf43c91ba87b7c8cb6d43cd6409ad155b10612b3ef6"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "5c7d18b9483736dfef1b0ad5d664cf3a4bfe0140f809c0e17375fb829373beda",
+    "main-proof.tex": "d053cd9e00eb67e6548ef981971dadadd28950ff1e5fac0ca0c4b61159ed9a64",
+    "fifth-thirds-lower-quota.tex": "2257ac78db492d2d2c49952a8c9fa6eca1233162ebcaaba5fee1266cabccbde4",
+    "subquadratic-interior-saddle.tex": "e682b94038f29b0c2d1f2a44cf3b9e1b7d38b2d412d2935d76d76840f5f9245e",
+    "subquadratic-angular-nodes.tex": "a8bf11edf37fedc47e3f2cb5b82b6a39d31fd508fe2c900cab4695d3d10e0d08",
+    "subquadratic-scaling-corank-upper.tex": "0e80de1062ce6d641c9ec222eb409838d1eec0b8a6e8428e3871d68c65cc0c34",
+    "small-corank-subquadratic.tex": "41d44acaa9493f9452eae340b99f32c9eac19cf93f3cdd057af5995b05a5212a",
+    "small-cap-bounded-degree-ratio.tex": "34d1a3fb392cb1064096872de779acf763dd4330eb490a1999819df3e9666957",
+    "paper.pdf": "9a042a878237b54e218a8205b126d0256e9cfa93e77f30ab0f3dafdeed9e7d44"
+  }
+}

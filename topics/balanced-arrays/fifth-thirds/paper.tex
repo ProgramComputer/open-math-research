@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{2em}
 \title{A five-thirds row bound for balanced arrays}
 \author{ProgramComputer}
-\date{}
+\date{26 November 2026 \quad Revised 22 December 2026}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
@@ -25,13 +25,19 @@ large row counts $n$, it also covers every dimension when the row cap or
 its corank is at most a sufficiently small constant times $n^{1/5}$.
 \end{abstract}
 
-\section{Statement}
-The \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{balanced-array conjecture of Per Alexandersson}
-asks for real-rootedness throughout the parameter range. Write
-$P_n^{(r,d)}(q)=\sum_k a_kq^k$, where $a_k$ counts labeled binary
-$n\times d$ arrays with every column sum $k$ and every row sum at most $r$.
-
-\begin{theorem}
+\section{The question and the result}
+Per Alexandersson~\cite{alex} asks whether the following polynomial has
+only real zeros for all integers $n\ge0$ and $1\le r\le d$.
+Let $a_k$ count labeled binary $n\times d$ arrays in which every row has
+at most $r$ ones and each column has exactly $k$ ones. We call $k$ the
+\emph{quota} and $r$ the \emph{row cap}. The total number $dk$ of ones
+cannot exceed $nr$, so we write
+\[
+ D=\lfloor nr/d\rfloor,\qquad P(q)=P_n^{(r,d)}(q)=\sum_{k=0}^D a_kq^k .
+\]
+At $d=1$ we have $P(q)=(1+q)^n$. For $d\ge2$ we prove simplicity as
+well as real-rootedness in the following range.
+\begin{theorem}\label{thm:main}
 There is an absolute $C>0$ such that, for every $d\ge2$, $1\le r\le d$,
 and $n\ge Cd^{5/3}$, the polynomial $P_n^{(r,d)}$ has exactly
 $\lfloor nr/d\rfloor$ simple, strictly negative zeros.
@@ -41,10 +47,30 @@ There are absolute constants $c>0$ and $N$ such that the same conclusion
 holds for every $n\ge N$, every $d\ge2$, and every admissible row cap with
 $\min(r,d-r)\le c n^{1/5}$.
 \end{corollary}
-The constants are existential. At $d=1$, the polynomial is $(1+q)^n$.
-The original conjecture remains open. In particular, sufficiently large
-counterexamples must satisfy $d>C^{-3/5}n^{3/5}$, $r>cn^{1/5}$, and
-$d-r>cn^{1/5}$.
+
+The constants in these bounds are existential.
+
+The fixed-aspect theorem~\cite{critical} allows any positive lower bound
+on $n/d^2$. Our height estimate also reaches ratios tending to zero.
+In the original argument of 26 November 2026, the height estimate and
+the corollary restricted a hypothetical sequence of counterexamples with $n\to\infty$ to $d>C^{-3/5}n^{3/5}$,
+$r>cn^{1/5}$ and $d-r>cn^{1/5}$ eventually.
+
+The later uniform theorem~\cite{eventual} gives one absolute row threshold
+for all $d\ge2$ and all admissible caps. Together with coefficient
+separation~\cite{orient} for $d\ge n$ and the one-column formula, it leaves
+only finitely many possible exceptions. The threshold is ineffective.
+Real-rootedness for every row count remains open.
+
+\paragraph{Proof outline.}
+Put $b=d^2/n$. For caps of order at most $b$, estimates for neighboring
+coefficients give all the signs of $P(-x)$ that we need. For larger caps
+we also use an angular integral. A cancellation in its fourth cumulant
+leaves a fifth-order error of size $O(d^{5/2}/n^{3/2})$ after integration.
+This explains the exponent $5/3$ in the height bound. If the corank
+$d-r$ is of order at most $b$, counting holes controls the final quotas.
+A separate comparison on circles around unrestricted roots gives the
+small-corank part of the corollary.
 
 \input{main-proof.tex}
 
@@ -56,4 +82,65 @@ $d-r>cn^{1/5}$.
 \input{subquadratic-scaling-corank-upper.tex}
 \input{small-corank-subquadratic.tex}
 \input{small-cap-bounded-degree-ratio.tex}
+
+\section*{Credits and verification}
+ProgramComputer developed the argument with AI assistance.
+OpenAI Codex assisted with the revision and independent agents reviewed
+the written proof. No Lean or Rocq verification is claimed.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{0.3ex}
+\raggedright
+\bibitem{alex} Per Alexandersson,
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted, issue 2005},
+24 October 2026, opening conjecture and formula.
+See also \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids},
+\emph{SymCat}.
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex\#L301-L312}{Source revision 23b83c84, lines 301--312}.
+Accessed 22 December 2026.
+
+\bibitem{orient} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, 2026, theorem and real-rootedness consequence.
+
+\bibitem{full} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-linear-reduction.md}{Balanced arrays with at most 24 rows}, 2026, opening binomial multiplier argument for all $n$.
+
+\bibitem{critical} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/critical-aspect/paper.tex}{Simple negative zeros at every fixed quadratic aspect}, 2026, Theorem 1 and Appendix B.
+
+\bibitem{quad} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/quadratic/paper.tex}{A quadratic row bound for balanced arrays}, 2026, Theorem 1, Corollary 2 and Appendices A--C.
+
+\bibitem{rank} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/rank-dependent/README.md}{Simple negative zeros at a rank-dependent dimension bound}, 2026, main theorem.
+
+\bibitem{tall} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/very-tall/paper.tex}{Simple negative zeros for very tall balanced arrays}, 2026, Theorem 1, Section 2 and Appendices A--C.
+
+\bibitem{gmw} Catherine Greenhill, Brendan D. McKay and Xiaoji Wang,
+\href{https://doi.org/10.1016/j.jcta.2005.03.005}{Asymptotic enumeration of sparse 0--1 matrices with irregular row and column sums},
+\emph{J. Combin. Theory Ser. A} \textbf{113} (2006), 291--324.
+Theorem 1.3 and \href{https://web.maths.unsw.edu.au/~csg/papers/irregular-final.pdf\#page=33}{Corollary 5.2, p.~33 of the authors' manuscript}.
+
+\bibitem{hoeff} Wassily Hoeffding,
+\href{https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf}{Probability inequalities for sums of bounded random variables},
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+Theorem 2, p.~16, and Theorem 4, p.~28.
+DOI \texttt{10.1080/01621459.1963.10500830}.
+
+\bibitem{lattice} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/uniform-lattice-lemma.md}{A uniform lattice local limit estimate}, 2026, lattice lemma.
+
+\bibitem{circles} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/full-rank-root-stability.md}{Uniform root-circle bounds for the full-rank polynomial}, 2026, spacing and product estimates.
+
+\bibitem{transfer} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/proof.md}{Almost all zeros below the row cap}, 2026, local variance and cap error.
+
+\bibitem{eventual} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/proof.md}{Uniform eventual real-rootedness for balanced arrays}, 2026, main theorem.
+
+\bibitem{convolution} Oliver Johnson and Christina Goldschmidt,
+\href{https://numdam.org/item/10.1051/ps\%3A2006008.pdf\#page=2}{Preservation of log-concavity on summation},
+\emph{ESAIM Probab. Stat.} \textbf{10} (2006), 206--215.
+Theorem 1.4 (Hoggar's convolution theorem).
+DOI \texttt{10.1051/ps:2006008}.
+
+\bibitem{poisson} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/1.8.E16}{Section 1.8(iv), Poisson's summation formula, equation (1.8.16)}.
+Use the shift $x=1/2$ for the alternating Gaussian sum.
+Accessed 22 December 2026.
+
+\end{thebibliography}
 \end{document}
