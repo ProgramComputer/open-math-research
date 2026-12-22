@@ -21,7 +21,7 @@ This proves the cap-three ladder conjecture of Alexandersson~\cite{alex}. It ext
 
 \section{Counting the packings}
 
-Number the sites of column $i$ by $2i,2i+1$, starting at zero. A piece in its leftmost column fits inside a window of four columns, since its horizontal extent cannot exceed its number of edges. Enumerate all subsets of one, two or three of the ten window edges that touch the first column and whose edges form a connected set under incidence. This gives 23 choices. In particular the four ways to omit one edge of a square remain distinct.
+Number the sites of column $i$ by $2i,2i+1$, starting at zero. A piece in its leftmost column fits inside a window of four columns, since its horizontal extent cannot exceed its number of edges. Enumerate all subsets of one, two or three of the ten window edges. Keep a subset if it meets the first column and its edges form a connected set under incidence. This gives 23 choices. In particular the four ways to omit one edge of a square remain distinct.
 
 Write a packing as batches in order of starting column. The only possible batch of size two has one piece starting on the top alone and one on the bottom alone, in that order, with disjoint footprints. This order is unique. Conversely any such sequence avoiding earlier occupied sites and ending with no overhang gives exactly one packing. The exponent of $t$ is the total batch size.
 
@@ -116,12 +116,18 @@ If every zero $r_i$ were real, logarithmic differentiation would give $(P')^2-PP
 
 Here is a reproducible enumeration for the inequality. Each packing corresponds uniquely to an edge subset whose nontrivial components have at most six edges. Store the partition of the last two sites by connectivity, recording the edge count of each active component, zero for isolated sites. Start with either choice of first rung. On adding a column, try the eight subsets of the two rails and one rung. Join components along selected edges, counting each new edge once even in a cycle. Discard oversized components and count a factor $t$ for every positive-size component leaving the frontier. Close the remaining components at the end. The frontier separates the processed vertices from future columns, so each edge subset contributes exactly once. For degree $d$, compute $5^df(-33/5)$ by homogeneous Horner evaluation, giving the common multiplier $5^{176}$ above. The full coefficient lists and integer checks are supplied in the classification supplement to~\cite{code}.
 
-In addition, the Wronskian $P_{85}'P_{84}-P_{84}'P_{85}$ at cap six is negative at $-659/100$. Strict alternation would make all residues of $P_{84}/P_{85}$ positive and thus the Wronskian positive. The supplement gives a negative Laguerre value for each cap from 6 to 84. These finite computations are separate from the Lean theorem for cap three. The complete classification remains open.
+In addition, the Wronskian $P_{85}'P_{84}-P_{84}'P_{85}$ at cap six is negative at $-659/100$. Strict alternation would make all residues of $P_{84}/P_{85}$ positive and thus the Wronskian positive. The supplement gives a negative Laguerre value for each cap from 6 to 84. These finite computations are separate from the Lean theorem for cap three. The full classification is now known, as recorded below.
 
 \paragraph{Acknowledgment.} The proof and Lean development were produced with AI assistance.
+\paragraph{Reproduction.} See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-three/checks/certificate.py}{integer checker} and its \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-three/README.md}{topic record}.
+\paragraph{Scope and revision.}
+For a fixed positive integer cap, simple negative zeros and strict consecutive interlacing hold at all widths precisely for caps one through five~\cite{capclassification}. For each larger cap some width gives a nonreal root. This quantifies over widths separately for each cap. The uncapped result concerns a different sequence. Alexandersson originally asked about caps two and three. The classification is a repository extension.
+ProgramComputer revised this exposition on 22 December 2026 with OpenAI Codex assistance. The manuscript received a separate agent-assisted reading.
 \begin{thebibliography}{9}
 \bibitem{alex} P. Alexandersson, \emph{Strict interlacing of clustering polynomials on complete graphs, balanced complete bipartite graphs, and two-row ladders}, RealRooted, issue 2646, 24 November 2026, section “Two-row ladders”. \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
 \bibitem{two} ProgramComputer, \emph{Strict interlacing of two-edge packing polynomials on two-row ladders}, 2026. \url{https://doi.org/10.5281/zenodo.24834377}.
-\bibitem{code} ProgramComputer, \emph{Three-edge ladder packing certificates and Lean sources}, Open Problems in Mathematics, 2026. \url{https://github.com/ProgramComputer/open-math-research/tree/main/topics/ladder-three}.
+\bibitem{code} ProgramComputer, \emph{Three-edge ladder packing certificates and Lean sources}, Open Problems in Mathematics, 2026. \url{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-three}.
+\bibitem{capclassification} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/README.md}{Exact finite cap classification for ordinary two-row ladders}, December 2026. The linked record gives the proof for each range of caps and the formal verification. \href{https://doi.org/10.5281/zenodo.25124472}{Archived Lean sources}.
 \end{thebibliography}
 \end{document}

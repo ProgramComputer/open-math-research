@@ -36,7 +36,7 @@ rails individually and then the new rung. Track the two vertices at
 which further edges can meet the processed subset. Write $S(a,b)$
 when the vertices belong to separate components with $a,b$ edges,
 allowing zero for unused vertices. Write $J(k)$ when they share a
-component of $k$ edges. A component receives its factor $t$ when its
+component of $k$ edges. A positive-edge component receives its factor $t$ when its
 last tracked vertex disappears.
 
 Begin at $S(0,0)$. Sum both choices for each edge, discarding transitions
@@ -52,7 +52,7 @@ weights.
 \end{array}
 \]
 Exchange the roles for the second rail. At termination give each
-remaining distinct component its factor $t$. These rules merge exactly
+remaining distinct component with at least one edge its factor $t$. These rules merge exactly
 the components meeting a chosen edge. A closed component cannot grow
 again and an oversized one cannot shrink. Thus every admissible subset
 contributes exactly its packing weight.
@@ -78,14 +78,20 @@ For $D(f)=(f')^2-ff''$, differentiation gives
 $D(fg)=g^2D(f)+f^2D(g)$. Since $D$ is nonnegative on constants
 and real linear factors, a real-split polynomial cannot have the
 certified sign. Hence $P$ has a nonreal root, contradicting $H(6)$.
-The set of caps satisfying $H$ remains undetermined.
+The cap-six obstruction now forms part of the complete finite-cap classification.
 
 \paragraph{Disclosure.} The argument and formalization were developed with
 AI assistance. The repository records an agent-assisted blind review.
+\paragraph{Reproduction.} See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-six/independent.py}{integer checker} and its \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-six/README.md}{topic record}.
+\paragraph{Scope and revision.}
+For a fixed positive integer cap, simple negative zeros and strict consecutive interlacing hold at all widths precisely for caps one through five~\cite{capclassification}. For each larger cap some width gives a nonreal root. This quantifies over widths separately for each cap. The uncapped result concerns a different sequence. Alexandersson originally asked about caps two and three. The classification is a repository extension.
+ProgramComputer revised this exposition on 22 December 2026 with OpenAI Codex assistance. The manuscript received a separate agent-assisted reading.
 \begin{thebibliography}{9}
 \bibitem{model} P. Alexandersson, Two-row ladders,
 \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
 \bibitem{proposal} ProgramComputer, Proposed edge-cap classification for
 strict ladder interlacing, \url{https://github.com/ProgramComputer/open-math-research/issues/450}.
+\bibitem{capclassification} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/README.md}{Exact finite cap classification for ordinary two-row ladders}, December 2026. The linked record gives the proof for each range of caps and the formal verification. \href{https://doi.org/10.5281/zenodo.25124472}{Archived Lean sources}.
 \end{thebibliography}
 \end{document}

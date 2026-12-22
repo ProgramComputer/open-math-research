@@ -15,3 +15,17 @@ Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24834377](https://ze
 [Proof](proof.md) · [Manuscript](paper.tex) · [Blind review](blind-review.md) · [Formal scope review](formal-review.md) · [Independent transfer check](checks/review-check.py) · [Exact signs](checks/certificate.py)
 
 The proof uses a recurrence advancing by two columns. The adjacent determinant changes sign far from the zeros. Bounding the zeros first lets the recurrence certify positivity on just the required interval.
+
+The [complete finite-cap classification](../ladder-caps/README.md) puts this result in context. For fixed positive integer caps, the all-width property holds exactly for caps one through five.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ladder-two/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

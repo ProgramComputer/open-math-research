@@ -9,11 +9,11 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove strict consecutive interlacing for vertex-disjoint packings of edges and two-edge paths on ladders. The adjacent Turán determinant need not be positive on the entire negative axis. A second exterior power at stride two gives a positive recurrence for a difference of determinants. A separate recurrence confines the zeros to the interval on which the sign argument applies.
+We prove strict consecutive interlacing for vertex-disjoint packings of edges and two-edge paths on ladders. The adjacent Turán determinant need not be positive on the entire negative axis. A second exterior power at stride two gives a positive recurrence for a difference of determinants. The difference restores positivity before we locate the roots. A separate recurrence confines the zeros to the interval on which the sign argument applies.
 \end{abstract}
 \begin{theorem}
 
-On the two-row ladder with $n$ columns, a piece is a single edge or a connected set of two edges. Let $L_n(t)$ enumerate unordered vertex-disjoint packings of pieces by their number, allowing unused vertices. In particular $L_0=1$. Each $L_n$ has exactly $n$ simple negative zeros. The zeros of $L_n$ separate those of $L_{n+1}$ strictly.
+Join corresponding vertices of two paths on $n$ vertices by rungs to form the ladder. On this graph, a piece is a single edge or a connected set of two edges. Let $L_n(t)$ enumerate unordered vertex-disjoint packings of pieces by their number, allowing unused vertices. In particular $L_0=1$. Each $L_n$ has exactly $n$ simple negative zeros. The zeros of $L_n$ separate those of $L_{n+1}$ strictly.
 
 \end{theorem}
 This answers Per Alexandersson’s two-row ladder question at cap two~\cite{alex}. The edge weights are all one. The argument gives no conclusion at cap three.
@@ -97,8 +97,14 @@ The same telescoping gives $G_n=\sum_{i=1}^5u_iG_{n-i}+u_6U_{n-6}$ for $n\ge8$. 
 
 The zero of $F_1=1-x$ lies in $(0,2)$. Suppose the zeros $x_1<\cdots<x_n$ of $F_n$ lie in $(0,B_n)$ and those of $F_{n-1}$ lie one per intervening gap. Since $F_{n-1}(0)=1$, its sign at $x_j$ is $(-1)^{j-1}$. The positive determinant there is $-F_{n-1}(x_j)F_{n+1}(x_j)$, so $F_{n+1}$ has sign $(-1)^j$ at $x_j$. Its signs at zero and $B_{n+1}$ are respectively positive and $(-1)^{n+1}$. The nondecreasing bounds therefore give $n+1$ disjoint open intervals with sign changes. The degree forces exactly one simple root in each. Reflection gives the assertion for $L_n$.
 
+\paragraph{Reproduction.} See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-two/checks/certificate.py}{integer checker} and its \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-two/README.md}{topic record}.
+\paragraph{Scope and revision.}
+For a fixed positive integer cap, simple negative zeros and strict consecutive interlacing hold at all widths precisely for caps one through five~\cite{capclassification}. For each larger cap some width gives a nonreal root. This quantifies over widths separately for each cap. The uncapped result concerns a different sequence. Alexandersson originally asked about caps two and three. The classification is a repository extension.
+ProgramComputer revised this exposition on 22 December 2026 with OpenAI Codex assistance. The manuscript received a separate agent-assisted reading.
 \begin{thebibliography}{9}
 \bibitem{alex} P. Alexandersson, \emph{Strict interlacing of clustering polynomials on complete graphs, balanced complete bipartite graphs, and two-row ladders}, RealRooted, issue 2646, 24 November 2026, section “Two-row ladders”. \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
 \bibitem{code} ProgramComputer, \emph{Two-edge ladder packing certificates and independent review}, Open Problems in Mathematics, 2026. \url{https://github.com/ProgramComputer/open-math-research/tree/research/topics/ladder-two}.
+\bibitem{capclassification} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/README.md}{Exact finite cap classification for ordinary two-row ladders}, December 2026. The linked record gives the proof for each range of caps and the formal verification. \href{https://doi.org/10.5281/zenodo.25124472}{Archived Lean sources}.
 \end{thebibliography}
 \end{document}

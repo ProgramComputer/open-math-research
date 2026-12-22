@@ -17,3 +17,17 @@ The proof uses a second-order difference of adjacent determinants. The global ve
 ## Other caps
 
 The proposed cutoff $1\le s\le6$ fails at cap six. See the [finite counterexamples](classification/README.md) and the [full finite-cap classification](../ladder-caps/README.md).
+
+The [complete finite-cap classification](../ladder-caps/README.md) puts this result in context. For fixed positive integer caps, the all-width property holds exactly for caps one through five.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ladder-three/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

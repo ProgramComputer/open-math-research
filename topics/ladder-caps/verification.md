@@ -24,3 +24,13 @@ Both kernels accepted the release export and all 65,303 declarations in its depe
 The first combined job built the theorem and stopped at its two-hour limit during export. The checked publication represents finite integer checkpoint literals in blocks and retains the same graph and recurrence obligations. An agent-assisted review regenerated every finite witness sign and checked the large-cap inequalities against the statement. A separate reviewer checked the compact encoding and rebuilt the general integer round-trip theorem. [Initial run](https://github.com/ProgramComputer/open-math-research/actions/runs/48950820276/job/150565014868) · [Blind mathematical review](review/classification-blind.md) · [Independent encoding review](review/compact-jets/README.md)
 
 The source archive contains 286 staged Lean files from the dependency closure at verified `main` commit `e809898961d9b6cc69e0f159899f0322c0a6fc92`. The public ZIP has SHA-256 `fee482df554cab707ad8119f0cacf28433018d949f5d26628e2598654787ed2b`. [Version DOI 10.5281/zenodo.25124472](https://doi.org/10.5281/zenodo.25124472) · [Zenodo record](https://zenodo.org/records/25124472)
+
+## Manuscript verification, December 22, 2026
+
+[Theorem 1 (PDF)](paper.pdf#page=1) · [Source](paper.tex) · [Build and certificate commands](README.md#manuscript-and-certificate-checks)
+
+The [classification theorem](classification-lean/CapFinalClassification.lean) gives the equivalence and a nonreal zero for every larger finite cap. For the additional width bound see [`CapSum.large_cap_witness`](large-lean/CapActualWindow.lean#L13) and [the definition of the integer window](large-lean/CapEndpointWindow.lean#L9). The formal proof uses a recurrence and rational evaluation bounds. The manuscript derives the same obstruction with a pole calculation and six moments. The Lean claim concerns the mathematical result. It does not certify each intermediate analytic estimate.
+
+Tectonic 0.17.0 built the self-contained source without unresolved references or overfull boxes. The [table check](checks/verify_paper.py) matched all 260 pairs with the audit inputs. The [independent sign audit](review/classification-audit.py) regenerated all 260 negative signs. Table 1 uses width eight for cap eight, as in that audit. The earlier [finite table](../ladder-three/classification/witnesses.json) uses width seven. Both witnesses work.
+
+The four scripts in `checks/` for the marked counts, pole, moments and aggregate bounds passed. With Python 3.13.5 and SymPy 1.14.0, [the independent symbolic check](review/check_estimates.py) bounded the normalized pole coefficient between 0.05118 and 0.05120. It also gave a closing error below 0.017803 at cap 266. The manuscript revision changes no formal proof source or archive.

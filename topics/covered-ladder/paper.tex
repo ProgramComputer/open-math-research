@@ -18,8 +18,7 @@ since a six-edge limit already allows nonreal roots.
 The unrestricted question~\cite{problem} arises from the finite-cap
 ladder problems of Alexandersson~\cite{source}. Every fixed ladder permits
 every edge subset once the cap reaches its edge count. Consequently our
-theorem precludes a fixed counterexample for all sufficiently large caps,
-while leaving open which finite caps work for every length.
+theorem precludes a fixed counterexample for all sufficiently large caps. The finite-cap classification therefore requires witnesses of unbounded width.
 
 Let $L_n=P_2\square P_n$ have two rows and $n$ columns, without wraparound. A packing is an unordered family of pairwise vertex-disjoint nonempty connected edge sets, with no upper bound on their sizes. Every edge set counts separately. Define $P_n(t)$ by giving each piece weight $t$, including the empty packing with weight one.
 
@@ -29,7 +28,7 @@ Let $L_n=P_2\square P_n$ have two rows and $n$ columns, without wraparound. A pa
 
 Union identifies packings with edge subsets. The nontrivial components recover the pieces, because any two incident edges in the union must belong to one piece. Thus $P_n$ is the covered components polynomial of Trinks~\cite{trinks} evaluated at $(1,1,t)$. Its constant term is one and its degree is $n$, since each piece uses at least two vertices and all rungs attain the bound.
 
-Track the last column. The states in order are empty, one used vertex, two used in distinct components, and two used in the same component. Charge $t$ whenever a component leaves this frontier. For each old state enumerate the two new rails and the new rung, merging the components of every selected edge. A component no longer touching either new vertex can never grow again. The matrix with old states indexing rows is
+Track the last column. The states in order are empty, one used vertex, two used in distinct components, and two used in the same component. Charge $t$ whenever a component with at least one edge leaves this frontier. A departing isolated vertex contributes one. For each old state enumerate the two new rails and the new rung, merging the components of every selected edge. A component no longer touching either new vertex can never grow again. The matrix with old states indexing rows is
 
 \[
 M=\begin{pmatrix}
@@ -117,6 +116,10 @@ checker reconstructs the transfer and verifies the exterior-square
 identity and sign tests using integer polynomials. The proof and
 formalization were developed with AI assistance and reviewed by an
 independent agent.
+\paragraph{Reproduction.} See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/covered-ladder/verify.py}{integer checker} and its \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/covered-ladder/README.md}{topic record}.
+\paragraph{Scope and revision.}
+For a fixed positive integer cap, simple negative zeros and strict consecutive interlacing hold at all widths precisely for caps one through five~\cite{capclassification}. For each larger cap some width gives a nonreal root. This quantifies over widths separately for each cap. The uncapped result concerns a different sequence. Alexandersson originally asked about caps two and three. The classification is a repository extension.
+ProgramComputer revised this exposition on 22 December 2026 with OpenAI Codex assistance. The manuscript received a separate agent-assisted reading.
 \begin{thebibliography}{3}
 \bibitem{trinks} M. Trinks, The covered components polynomial: a new representation
 of the edge elimination polynomial, \emph{Electron. J. Combin.} 19(1), P50
@@ -125,5 +128,7 @@ of the edge elimination polynomial, \emph{Electron. J. Combin.} 19(1), P50
 \url{https://github.com/ProgramComputer/open-math-research/issues/450}.
 \bibitem{source} P. Alexandersson, Two-row ladders,
 \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
+\bibitem{capclassification} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/README.md}{Exact finite cap classification for ordinary two-row ladders}, December 2026. The linked record gives the proof for each range of caps and the formal verification. \href{https://doi.org/10.5281/zenodo.25124472}{Archived Lean sources}.
 \end{thebibliography}
 \end{document}

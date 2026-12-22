@@ -1,0 +1,20 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "42621fa505ea73051b440a205cfe7b1b2647643ab73aded148e5b5ea9715b890",
+    "verification.md": "a9dd26c75fd81fbbe3a3e1c662cd83801582c6040f9bada03dc0c6672cfab99f",
+    "manuscript-review.md": "bfda6871eb36f4970f0314c2091e4a3e4f255544a565e56c611f77caf146d2c2"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "capclassification"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "4e09852c469691724a0c84d7558e71cca22972d82ba584c0b62740f78a2f7923",
+    "paper.pdf": "c0e9e5e11c712ef457d977ec41b691818f30e96804dfa8559854cad547046e7f"
+  }
+}
