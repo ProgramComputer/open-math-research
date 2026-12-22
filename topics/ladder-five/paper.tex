@@ -19,7 +19,7 @@ On the ordinary two-row ladder of length $n$, let $P_n(t)$ count unordered packi
 
 Union identifies packings with edge subsets whose nontrivial components have at most five edges. The inverse takes those components, since incident edges must belong to the same piece. Let $F_n(x)=P_n(-x)$. Its degree is $n$ because every piece needs two vertices and taking every rung gives $n$ pieces. Its constant term is one.
 
-At a vertical cut retain the two most recent vertices. Record either the sizes in edges of the two distinct components touching them (zero for an unused vertex) or the size of their common component. The two separate sizes may be sorted because reflection permutes the continuations. For each old state enumerate the eight subsets of the two new rails and new rung. Merge incident components and reject sizes over five. Multiply by $-x$ for each nonempty component leaving the frontier. No later edge can reach such a component. Begin with either choice of the first rung and finish by closing the remaining components.
+At a vertical cut retain the two most recent vertices. Record either the sizes in edges of the two distinct components touching them (zero for an unused vertex) or the size of their common component. The two separate sizes may be sorted because reflection permutes the continuations. For each old state enumerate the eight subsets of the two new rails and new rung. Count every selected edge once, even when its endpoints are already connected. Merge incident components and reject sizes over five. Multiply by $-x$ for each nonempty component leaving the frontier. No later edge can reach such a component. Begin with either choice of the first rung and finish by closing the remaining components.
 
 The exact checker~\cite{files} constructs the 26 reachable states and their transfer $T$. It computes $\det(I-zT)$ from traces by Newton identities. Its degree is 21. Write it as $1-\sum_{j=1}^{21}c_j z^j$. Cayley–Hamilton gives
 
@@ -31,7 +31,7 @@ for $n\ge27$ since the transfer starts at length one. Direct checks at lengths 2
 
 \section{A positive difference of determinants}
 
-Write $D_n=F_n^2-F_{n-1}F_{n+1}$ for $n\ge1$. For the companion matrix $C$ advancing 21 consecutive values, the minors of two consecutive vectors advance by $M=\bigwedge^2 C$ of dimension 210. One minor up to sign is $D_n$. For stride $k$ put
+Write $D_n=F_n^2-F_{n-1}F_{n+1}$ for $n\ge1$. For the companion matrix $C$ advancing 21 consecutive values, the minors of two consecutive vectors advance by $M=\bigwedge^2 C$ of dimension 210. One minor up to sign is $D_n$. Advancing by $k$ steps amounts to using $M^k$. This allows a different stride on each interval. For stride $k$ put
 
 \[
 \det(I-zM^k)=1-\sum_{j=1}^{210}a_j z^j.
@@ -50,7 +50,7 @@ For each interval in the table choose nonnegative $r,s$ as indicated. The first 
  $(8,108]$  &  1  &  $128x$  &  $8x^4$  \\
 \hline\end{tabular}\end{center}
 
-Put $E_n=D_n-rD_{n-k}-sD_{n-2k}$ and set $b_{-1}=0$, $b_0=-1$, $b_j=a_j+r b_{j-1}+s b_{j-2}$. Expanding and cancelling gives
+The middle intervals share parameters but use separate polynomial positivity tests. Put $E_n=D_n-rD_{n-k}-sD_{n-2k}$ and set $b_{-1}=0$, $b_0=-1$, $b_j=a_j+r b_{j-1}+s b_{j-2}$. Expanding and cancelling gives
 
 \[
 E_n=\sum_{j=1}^{208}b_jE_{n-jk}+b_{209}(D_{n-209k}-rD_{n-210k})+b_{210}D_{n-210k}.
@@ -73,12 +73,20 @@ The checker obtains $g_j>0$ for $1\le j\le21$, $U_n>0$ for $0\le n\le65$ and $V_
 Begin with $F_0=1$ and $F_1=1-x$. Suppose the $n$ roots of $F_n$ in increasing order lie in $(0,B_n)$ and are separated by the roots of $F_{n-1}$. At root number $i$, $D_n>0$ forces $F_{n+1}$ to have sign $(-1)^i$, opposite to $F_{n-1}$. Since $F_{n+1}(0)=1$ and its sign at $B_{n+1}\ge B_n$ is $(-1)^{n+1}$, each of the $n+1$ gaps including the two outer gaps contains a root. Degree forces simplicity and exhausts the roots. Negating the roots proves the theorem.
 
 \paragraph{Verification and disclosure.}
+With Python 3 and \texttt{python-flint}, run \texttt{python3 verify.py} from the topic directory. Leave assertions enabled.
+
 The Lean formalization begins with the sum over unordered graph packings. The accompanying integer checker reconstructs the transfer, computes characteristic polynomials by Newton identities, and checks the interval signs. The proof and formalization were developed with AI assistance.
+\paragraph{Reproduction.} See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-five/verify.py}{integer checker} and its \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-five/README.md}{topic record}.
+\paragraph{Scope and revision.}
+For a fixed positive integer cap, simple negative zeros and strict consecutive interlacing hold at all widths precisely for caps one through five~\cite{capclassification}. For each larger cap some width gives a nonreal root. This quantifies over widths separately for each cap. The uncapped result concerns a different sequence. Alexandersson originally asked about caps two and three. The classification is a repository extension.
+ProgramComputer revised this exposition on 22 December 2026 with OpenAI Codex assistance. The manuscript received a separate agent-assisted reading.
 \begin{thebibliography}{5}
 \bibitem{model} P. Alexandersson, Two-row ladders, \href{https://github.com/PerAlexandersson/RealRooted/issues/2646}{RealRooted issue 2646}.
 \bibitem{problem} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/issues/450}{Proposed edge-cap classification for strict ladder interlacing}, December 2026.
 \bibitem{four} ProgramComputer, \href{https://doi.org/10.5281/zenodo.25040344}{Strict interlacing for cap-four ladder packings}, verified Lean sources, 2026.
 \bibitem{six} ProgramComputer, \href{https://doi.org/10.5281/zenodo.24889257}{The proposed ladder cutoff fails at six}, verified Lean sources, 2026.
-\bibitem{files} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/ladder-five}{Cap-five proof, formal sources and computational checks}, 2026.
+\bibitem{files} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-five}{Cap-five proof, formal sources and computational checks}, 2026.
+\bibitem{capclassification} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/README.md}{Exact finite cap classification for ordinary two-row ladders}, December 2026. The linked record gives the proof for each range of caps and the formal verification. \href{https://doi.org/10.5281/zenodo.25124472}{Archived Lean sources}.
 \end{thebibliography}
 \end{document}

@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\title{Which edge caps preserve strict interlacing\\on two-row ladders?}
+\author{ProgramComputer}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a two-row ladder, count packings of vertex-disjoint connected edge sets by their number of pieces. We classify the fixed positive integer bounds on the size of a piece for which the zeros are simple, negative and strictly interlace from one width to the next. The bounds are exactly one through five. Every larger finite bound admits a polynomial with a nonreal zero, although removing the bound altogether restores strict interlacing. We combine earlier positive theorems with exact finite certificates and a uniform obstruction. For a cap $s\ge266$, a signed count of oversized components forces failure at some width between $2s/5$ and $s/2$.
+\end{abstract}
+
+\section{The classification}
+Let $G_n=P_2\square P_n$ have $n$ columns, two horizontal paths and a vertical rung in every column, with no wraparound. A piece is a connected set of one through $s$ edges. A packing is an unordered family of pieces with disjoint vertex sets. Vertices may be unused. Distinct edge sets on the same support are different choices. For instance, deleting one edge of a square produces four possible three-edge paths. Give all edges unit weight and put
+\[
+ P_{s,n}(t)=\sum_{\mathcal P}t^{|\mathcal P|},\qquad P_{s,0}(t)=1.
+\]
+The constant term is one. Every piece uses at least two vertices and the $n$ rungs form a packing, so the degree is $n$.
+
+Write $H(s)$ for the following assertion. For every $n\ge1$, the zeros of $P_{s,n}$ are simple and negative. Listing them in increasing order as $\xi_{n,1},\ldots,\xi_{n,n}$, we have
+\[
+  \xi_{n+1,i}<\xi_{n,i}<\xi_{n+1,i+1}\qquad(1\le i\le n).
+\]
+Alexandersson~\cite{alex} asked separately for $H(2)$ and $H(3)$. The project then asked which fixed positive integer caps work and proposed a cutoff at six~\cite{proposal}. The width-89 obstruction~\cite{six} ruled out six. The cap-six example alone does not rule out larger caps.
+
+\begin{theorem}\label{main}
+For each positive integer $s$, the assertion $H(s)$ holds if and only if $s\le5$. For every $s\ge6$, some $P_{s,n}$ with $n\ge1$ has a nonreal zero. If $s\ge266$, one can take $2s/5\le n\le s/2$.
+\end{theorem}
+
+\paragraph{Why the witness width must grow.}
+Taking the union of the pieces gives a bijection with edge subsets whose components containing edges have size at most $s$ in edges. Indeed, pieces cannot meet, and taking the nontrivial components recovers them. Without a cap this gives Trinks's covered components polynomial $P_{\infty,n}(t)=C(G_n,1,1,t)$~\cite{trinks}. The unrestricted theorem~\cite{free} gives strict interlacing at all widths for precisely these weights, since isolated vertices contribute one. For $s\ge3n-2$ all edge subsets of $G_n$ are allowed. Thus every fixed finite collection of rows eventually agrees with the unrestricted one.
+
+\paragraph{Positive cases.}
+For $s=1$ packings are matchings, and the matching enumerator theorem~\cite{one} compares precisely the two ladders differing by a terminal column. At $s=2$ every permitted piece is an edge or a two-edge path, as in~\cite{two}. At $s=3$ the pieces include the four distinct paths above, as in~\cite{three}. The theorems in~\cite{four,five} treat all connected edge sets up to four and five edges, respectively, including cycles. Each theorem uses the ordinary unweighted ladder, allows unused vertices and counts one factor of $t$ per piece. Each gives $n$ simple negative roots with one in each open gap of the next row for every $n\ge1$. These five results prove the positive implication.
+
+\paragraph{Plan for the converse.}
+We first mark one component and keep track of its edge count. For caps six through 265 we test an inequality satisfied by every polynomial with only real zeros. For larger caps the marked count at $t=-1$ measures the change in cancellation when oversized pieces are excluded. We sum over widths with weights $23^{-n}$ to detect this change even when individual signed counts oscillate. A pole of the resulting generating function gives a lower bound. If all rows in the stated window had only real zeros, six moments of their transformed zeros would give an incompatible upper bound. All terminating decimals below denote exact rationals.
+
+\section{A transfer with one marked component}\label{a-transfer-with-one-marked-component}
+
+Union identifies the packings without a cap with edge subsets. The pieces are exactly the components containing an edge. A marked edge subset consists of such a subset and one distinguished component, which may be a single isolated vertex. Assign weight \(u\) to each marked edge and \(t\) to each other component containing an edge. Write \(H_n(u,t)\) for the sum.
+
+Process columns from left to right. The two vertices of the last processed column form the frontier. No future edge can meet a component that has left this frontier. For counting continuations, exchanging the two rows preserves all choices.
+
+The unmarked frontier states are empty, one active, two active in separate components, and two in one component. Active means belonging to a component containing an edge. A component leaving the frontier is charged \(t\) when active. In the state order given, the transfer, starting row and ending column are
+
+\[
+M(t)=\begin{pmatrix}
+1&2&1&4\\
+t&1+t&1&2+2t\\
+t^2&2t&1&(1+t)^2\\
+t&2&0&4+t
+\end{pmatrix},\qquad
+B=(1,0,0,1),\qquad V=(1,t,t^2,t)^{\mathsf T}.
+\]
+
+The counts in each transfer row come from the eight choices of the two new rails and new rung. At positive length \(P_{\infty,n}=BM^{n-1}V\).
+
+The columns containing marked vertices form one interval. Inside it use states \(S_0,S_1,J,D\). In the first two, one vertex is marked and the other is respectively inactive or active. In \(J\) both marked vertices are joined in the processed columns. In \(D\) they are separate and must join in a future column. While the interval continues, every marked frontier component must reach the next frontier. Otherwise it can never join a later marked vertex. Permit only edges joining vertices of the same marking status. The middle transfer is
+
+\[
+T(u,t)=u\begin{pmatrix}
+1&1&u&1\\
+t&1&ut&t\\
+2&0&3u+u^2&2\\
+0&0&u^2&u
+\end{pmatrix}.
+\]
+
+In a single-to-single transition the marked rail is required, and the unmarked rail is optional. In a single-to-double transition the marked rail is required and the rung gives the joined state. In a joined-to-joined transition there are three choices with two marked edges and one with three. In a separate-to-double transition both rails are required and the rung gives the joined state. A separate-to-single transition would drop one marked component.
+
+Let \(p,q\) be the numbers of columns before and after the marked interval. Write
+
+\[
+R=\begin{pmatrix}
+2&2&u&1\\
+2t&1+t&ut&t\\
+2t^2&2t&ut^2&t^2\\
+2t&2&ut&t
+\end{pmatrix},\qquad
+X=\begin{pmatrix}
+1&1&0&2\\
+t&1&0&t+1\\
+1&0&0&1\\
+0&0&0&0
+\end{pmatrix}.
+\]
+
+The initial row for the marked interval is \(A_0=(2,0,u,1)\) if \(p=0\), and \(A_p=BM^{p-1}R\) if \(p>0\). Its final column is \(W_0=(1,t,1,0)^{\mathsf T}\) when \(q=0\), and \(W_q=XM^{q-1}V\) if \(q>0\). At entry a single marked vertex has two possible rows. The rail leading to it must be absent and the other rail is optional. If both vertices are marked then both rails are absent and the rung is optional. At exit from a single marked state, the unmarked rail and new rung are optional. Exit from a joined state allows only the rung, and exit from a separate state cannot complete the marked component. These choices give \(R,X,A_0,W_0\) by the same closing rule as \(M\).
+
+Every marked subset determines one history by reading its columns. Conversely the rules keep every marked part present until it joins the others, since exit requires a single marked block. They prohibit any edge to an unmarked vertex. Thus a completed history marks exactly one whole component, including the possibility of a singleton. For every $n\ge1$ this gives
+
+\[
+H_n(u,t)=\sum_{p+q+\ell=n,\ \ell\ge1} A_p T^{\ell-1} W_q .
+\]
+
+When $3n-2<2(s+1)$, there are too few edges for two oversized components. A forbidden subset then occurs exactly once with a mark of size greater than $s$. Restoring its missing factor $t$ gives
+\begin{equation}\label{correct}
+P_{s,n}(t)=P_{\infty,n}(t)-t\sum_{k>s}[u^k]H_n(u,t).
+\end{equation}
+In particular, for $n\le s/2$ the marked tail at $t=-1$ equals the capped value minus the unrestricted value.
+\section{Finite obstructions}\label{finite}
+\begin{lemma}
+For every $6\le s\le265$ there is a width $n$ for which $P_{s,n}$ has a nonreal zero.
+\end{lemma}
+\begin{proof}
+If all zeros $\rho_j$ of a real polynomial $P$ are real, with multiplicity, differentiation of $P'/P$ gives
+\[
+  (P')^2-PP''=P^2\sum_j(t-\rho_j)^{-2}\ge0
+\]
+for real $t$ off the zeros. Continuity gives the inequality everywhere on the real line. We obtain a strict negative value for every entry of Table~\ref{witness}. Here are the instructions for the finite calculation.
+
+At a listed pair $(n,x)$ compute in $\mathbb Q[h]/(h^3)$ with $t=x+h$. For caps six through eight record the partition of the two frontier vertices and the edge count of each block, with zero for an isolated vertex. Start with either choice for the first rung. Append two new isolated vertices. For each of the eight subsets of the two rails and the new rung, join the blocks of the selected endpoints and increment the size by one for each selected edge. Add the old sizes only once when blocks merge. Even a cycle-closing edge increments the size. Reject counts above $s$ and multiply by $t$ for each positive-size block disappearing from the frontier. Sum over choices, keeping just the new frontier, and close its positive-size blocks at the end. Components can only grow until they close. Thus the rejection rule is exact and this procedure gives the required polynomial by the union bijection.
+
+For caps nine through 265, the table satisfies $3n-2<2(s+1)$. Compute the free and marked rows simultaneously. Initialize $(F,U,Z)=(B,A_0,0)$, keeping $u$ as an indeterminate. Repeat
+\[
+ (F,U,Z)\longleftarrow(FM,\ FR+UT,\ UX+ZM)
+\]
+$n-1$ times. These rows count prefixes before, inside and after the marked interval. The desired output is
+\[
+ C_0+C_1h+C_2h^2=FV-t\sum_{k>s}[u^k](UW_0+ZV).
+\]
+This is the correction formula~\eqref{correct}. For the three smaller caps use the direct calculation above for the same coefficients. In each case test $C_1^2-2C_0C_2<0$, since $C_2=P''(x)/2$. The counts of strict negative tests in the three ranges $6$--$8$, $9$--$84$, $85$--$265$ are $3$, $76$, $181$, respectively. For example, Table~\ref{witness} uses $s=n=8$, giving $-434928510089$ at $-4$. The earlier width-seven witness for cap eight also works. At $-4$ it gives $-32014704258$. The table and this recurrence suffice to repeat the checks. The independent implementation in~\cite{data} clears positive denominators during the updates.
+\end{proof}
+
+\begin{table}[p]
+\centering
+\caption{Finite witnesses. In row $s_0$, column $j$ gives the witness for cap $s=s_0+j$. Each entry consists of a width followed by the letter identifying the argument $x$ in the key below. For example, $89\mathrm{a}$ denotes $(89,-33/5)$.}\label{witness}
+\medskip
+\small
+\setlength{\tabcolsep}{4.8pt}
+\begin{tabular}{r|*{10}{c}}
+\toprule
+$s_0\backslash j$ & 0&1&2&3&4&5&6&7&8&9\\
+\midrule
+6 & 89a & 8b & 8b & 6d & 6d & 6c & 7d & 7d & 7d & 8g\\
+16 & 8g & 8g & 9m & 9m & 10m & 10m & 10m & 11m & 11m & 11n\\
+26 & 12m & 12m & 13g & 13g & 13g & 14g & 14g & 14i & 15d & 15o\\
+36 & 16d & 16o & 16k & 17m & 17m & 17l & 18m & 18m & 19m & 19m\\
+46 & 19m & 20m & 20m & 20i & 21k & 21k & 22k & 22k & 22k & 23r\\
+\addlinespace
+56 & 23r & 23g & 24r & 24r & 24g & 25m & 25o & 26m & 26m & 26i\\
+66 & 27m & 27m & 28m & 28m & 28r & 29r & 29r & 29g & 30r & 30r\\
+76 & 30h & 31r & 31r & 32r & 32r & 32i & 33m & 33q & 33f & 34m\\
+86 & 34g & 34g & 35m & 35g & 36m & 36m & 37o & 37o & 38p & 38p\\
+96 & 38p & 39g & 39g & 39g & 39g & 40g & 40g & 40g & 41p & 42m\\
+\addlinespace
+106 & 42m & 42m & 43m & 43m & 44m & 44m & 44m & 44g & 45r & 45g\\
+116 & 45g & 46r & 46g & 47r & 47r & 48r & 48r & 48r & 49m & 49m\\
+126 & 49r & 50m & 50m & 50r & 50g & 51m & 51g & 52m & 52r & 53r\\
+136 & 53r & 53r & 54r & 54r & 55r & 55r & 55g & 55g & 56g & 56g\\
+146 & 56g & 57j & 58m & 58m & 58j & 59m & 59m & 59j & 60m & 60g\\
+\addlinespace
+156 & 60g & 61g & 61g & 61g & 62g & 62k & 63p & 63p & 64p & 64p\\
+166 & 64p & 65m & 65g & 65g & 66m & 66g & 66g & 66g & 67g & 67g\\
+176 & 68m & 68k & 69r & 69r & 70r & 70r & 70r & 71r & 71r & 71r\\
+186 & 71g & 72r & 72r & 73r & 73r & 74m & 74m & 74r & 75m & 75m\\
+196 & 75r & 76m & 76r & 76g & 77r & 77g & 77g & 78p & 79p & 79p\\
+\addlinespace
+206 & 79p & 80p & 80k & 81m & 81m & 81g & 81g & 81g & 82g & 82g\\
+216 & 82g & 83g & 84m & 84j & 86e & 86o & 86g & 86g & 86g & 86g\\
+226 & 86g & 87g & 87g & 87g & 88g & 88g & 89r & 89p & 90m & 90r\\
+236 & 90r & 91m & 91r & 91r & 92r & 92r & 92g & 93r & 93r & 93g\\
+246 & 94r & 94r & 95r & 95r & 95r & 96r & 96r & 97r & 97r & 97r\\
+\addlinespace
+256 & 97g & 98r & 98g & 98g & 100m & 100m & 100p & 101p & 101p & 101p\\
+\bottomrule
+\end{tabular}
+
+\bigskip
+\begin{tabular}{*{6}{rl}}
+\toprule
+a & $-33/5$ & b & $-4$ & c & $-5/2$ & d & $-2$ & e & $-5/3$ & f & $-25/16$\\
+g & $-3/2$ & h & $-23/16$ & i & $-11/8$ & j & $-4/3$ & k & $-5/4$ & l & $-9/8$\\
+m & $-1$ & n & $-31/32$ & o & $-3/4$ & p & $-2/3$ & q & $-5/8$ & r & $-1/2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\clearpage
+\section{The pole governing the weighted marked count}\label{the-pole-governing-the-weighted-marked-count}
+
+\label{pole}
+We now treat all $s\ge266$. The discount $23^{-n}$ lets us sum the marked transfer as a geometric series. It also makes the contributions from widths outside our window small enough to discard. We estimate the complete marked tail first. In this section set \(t=-1\). Define the power series
+
+\[
+G(u)=\sum_{n\ge1}23^{-n}H_n(u,-1)
+= \widetilde A(u)(23I-T)^{-1}\widetilde W,
+\]
+
+where \(\widetilde A=A_0+B(23I-M)^{-1}R\) and \(\widetilde W=W_0+X(23I-M)^{-1}V\). The series converges absolutely on \(|u|\le9/8\) by the transfer bounds below. The matrix expression is its rational continuation. The characteristic polynomial of the marked transfer is
+
+\[
+\begin{aligned} f(u,v)&=v^4-(u^3+4u^2+2u)v^3+(u^5+3u^4+6u^3+2u^2)v^2
+\\&\qquad -(2u^6+4u^5+4u^4)v+2u^7+2u^6 .\end{aligned}
+\]
+
+For \(|u|\le5/2\), eliminate \(S_0,S_1,D\) from the right eigenvalue equation to see that \(f(u,23)=0\) is equivalent to
+
+\[
+23=u^3+3u^2+\frac{2u^3(u+1)}{23-u^2}
+-\frac{4u^5}{(23-u^2)(23^2-46u+2u^2)}.
+\]
+
+In fact multiplying the left side minus the right by $(23-u^2)(23^2-46u+2u^2)$ gives \(f(u,23)\). The denominators are nonzero on that disk. For \(u=(5/2)e^{i\theta}\), put \(x=\cos\theta\). The squared modulus of \(23-u^3-3u^2\) minus its value at \(\theta=0\) is
+
+\[
+\frac{25}{16}(1-x)(1840x^2+2944x+1189).
+\]
+
+The quadratic has negative discriminant and positive leading coefficient, giving minimum modulus \(91/8\). The other two terms have sum of absolute values less than seven, using \(|23-u^2|\ge23-(5/2)^2\) and \(|23^2-46u+2u^2|\ge23^2-46(5/2)-2(5/2)^2\). The cubic \(u^3+3u^2-23\) has one real root in \((2,5/2)\) because its two local extrema are negative. Its complex conjugate pair has squared modulus \(23\) divided by the real root and lies outside \(|u|=5/2\). Rouché's theorem gives exactly one root of \(f(u,23)\) counting multiplicity in \(|u|<5/2\), and none on the circle. Rational sign evaluations locate this root \(r\) in \((2.0166,2.0167)\).
+
+To check the sign and size of the pole directly, put $d(u)=f(u,23)$ and
+\[
+ S(u)=\widetilde A(u)\,\mathrm{adj}(23I-T(u,-1))\,\widetilde W .
+\]
+Then $G=S/d$. Write $m=2.01665$ and $\delta=0.00005$. For each polynomial $p=S,-d'$ expand $p(m+z)=\sum_j p_j z^j$. Use the interval
+\[
+ [p_0-E,p_0+E],\qquad E=\sum_{j\ge1}|p_j|\delta^j .
+\]
+Both lower endpoints are positive. Dividing the bounds and using the bracket on $r$ gives
+\[
+ .05118 < \frac{S(r)}{r(r-1)(-d'(r))}<.05120 .
+\]
+These rational operations are reproduced in~\cite{estimates}. Thus $G(u)=K/(1-u/r)+J(u)$ with $K=-S(r)/(r d'(r))$, $K/(r-1)>1/20$, and $J$ holomorphic on a neighborhood of $|u|\le5/2$.
+
+On \(|u|=5/2\) every entry of \(23I-T\) has modulus at most \(58\). Its determinant has modulus greater than \(26000\), by the lower bounds on the two denominators and the residual. The row and column factors satisfy \(\lVert \widetilde A\rVert_1<7\) and \(\lVert \widetilde W\rVert_\infty<2\). Expanding the adjugate bounds each entry by \(6\cdot58^3\), and the separated pole term has modulus at most \(K/((5/2)/r-1)<1\). Together these estimates give \(|J(u)|<10000\) on the circle. For \(c>1\), Cauchy's coefficient bound on \(|u|=c\) sums to a tail factor \(c^{-s}/(c-1)\). It follows that
+
+\[
+\left|\sum_{k>s}[u^k]G(u)-\frac{K}{r-1}r^{-s}\right|
+\le 10000(5/2)^{-s}.
+\]
+
+\section{Weighted transfer bounds}\label{weighted-transfer-bounds}
+
+For a positive vector \(q\), use \(\max_i |w_i|/q_i\) as the column norm and \(\sum_i |a_i|q_i\) as its dual row norm. The induced norm of a matrix is at most \(L\) if its entrywise modulus sends \(q\) to a vector coordinatewise at most \(Lq\). In all of the bounds each entrywise modulus on \(|u|=c\) is at most the entrywise modulus at \(u=c\).
+
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}
+\toprule\noalign{}
+Transfer & \(c\) & \(q\) & Norm bound \\
+\midrule\noalign{}
+
+\(M(-1)\) & & \((1000,276,386,770)\) & \(51/10\) \\
+\(T(u,-1)\) & \(9/8\) & \((358,358,1000,266)\) & \(53/8\) \\
+\(T(u,-1)\) & \(4\) & \((168,168,1000,625)\) & \(119\) \\
+\(M(1)\) & & \((1,1,1,1)\) & \(8\) \\
+\(T(u,1)\) & \(5/4\) & \((337,337,1000,293)\) & \(33/4\) \\
+\bottomrule\end{tabular}\end{center}
+
+Write \(m,q\) for the weights on the unmarked and marked spaces. Let \(L_M<L\) be the respective norm bounds and \(\lVert R\rVert_{m\to q}=\max_i(\sum_j |R_{ij}|q_j)/m_i\), with the other mixed norm defined in the same way. Summing the geometric prefix and suffix bounds in the marked interval formula gives \(|H_n(u,t)|\le C L^n\), where
+
+\[
+C=\frac1L\left(\lVert A_0\rVert_q+\frac{\lVert B\rVert_m\lVert R\rVert_{m\to q}}{L-L_M}\right)
+\left(\lVert W_0\rVert_q+\frac{\lVert X\rVert_{q\to m}\lVert V\rVert_m}{L-L_M}\right).
+\]
+
+Indeed, bound $T^{\ell-1}$ by $L^{n-p-q-1}$, then sum both $p,q$ independently from zero to infinity. For $p>0$ the factor left after extracting $L^{n-1}$ is bounded by $\lVert B\rVert_m\lVert R\rVert_{m\to q} L_M^{p-1} L^{-p}$. Summing gives the first fraction, and the suffix gives the second. The minus-one cases give \(C<35.563\) at \(c=9/8\) and \(C<.286\) at \(c=4\). The plus-one case gives \(C<200\).
+
+For the weighted sum defining \(G\), split off rows \(n>s/2\) by the bound at \(c=9/8\) and use the bound at \(c=4\) for rows \(n<2s/5\). In either case Cauchy's coefficient bound gives a contribution per row of at most \(C(L/23)^n c^{-s}/(c-1)\). Summing the corresponding geometric progressions and multiplying by \(r^s\) bounds the two omitted ranges by
+
+\[
+400(.963)^s \quad\text{and}\quad .119(.975)^s
+\]
+
+respectively. In the first case the prefactor is \(C/((c-1)(1-L/23))\) and the rate is \((r/c)(L/23)^{1/2}\). In the second case the prefactor is \(C(L/23)/((c-1)(L/23-1))\) and the rate is \((r/c)(L/23)^{2/5}\). The latter bound rounds the upper endpoint up by at most one. The first prefactor is below 400 already with $C=35.563$. The stated comparisons follow by squaring or taking fifth powers and using \(r<2.0167\). The omitted rows can be split after coefficient extraction because the \(9/8\) bound makes their row-weighted tail absolutely summable.
+
+For \(n\le s/2\) the marked correction equals the difference of the capped and free evaluations. Thus for every \(s\ge266\),
+
+\[
+\begin{aligned}
+Y_s&:=r^s\left|
+\sum_{2s/5\le n\le s/2}23^{-n}
+(P_{s,n}(-1)-P_{\infty,n}(-1))
+\right|
+\\&> \frac1{20} - 10000(.807)^s-400(.963)^s-.119(.975)^s .
+\end{aligned}
+\]
+
+\section{A real-rootedness upper bound from six moments}\label{a-real-rootedness-upper-bound-from-six-moments}
+
+We need a bound on $|P_{s,n}(-1)|$ under the hypothesis of real zeros. Values near $t=1$ are easier to control because the cap removes a small fraction of edge subsets there. The first six coefficients of the logarithm near that point will suffice.
+
+Let $P$ be a real-rooted polynomial of degree $n$ with nonnegative coefficients and constant term one. Its zeros $-x_i$, counted with multiplicity, are strictly negative. Transform them to \(y_i=(1+x_i)^{-1}\in(0,1)\). Then
+
+\[
+\frac{P(1+w)}{P(1)}=\prod_i(1+w y_i),\qquad
+\frac{|P(-1)|}{P(1)}=\prod_i|1-2y_i|.
+\]
+
+For \(0\le x<1\), let \(I(x)\) be the cubic Hermite interpolant to \(g(x)=\tfrac12\log(1-x)\) at nodes \(1/5\) and \(9/10\), with values and first derivatives interpolated. The interpolation remainder is nonpositive, because it is a negative fourth derivative times the product of two squared distances divided by \(4!\). Thus \(I(x)\ge g(x)\). To check the rounding, for $z>0$ put $a=(z-1)/(z+1)$. The geometric series integrated from zero to $a$ gives
+\[
+ \left|\log z-2\sum_{j=0}^{119}\frac{a^{2j+1}}{2j+1}\right|
+ \le \frac{2|a|^{241}}{241(1-a^2)} .
+\]
+Use this for $z=4/5,1/10$ and solve the four linear interpolation equations. Upper bounds for the four coefficients in ascending order give, for $x\ge0$, $I(x)\le U(x)$ with
+
+\[
+U(x)=.16-2.3x+5.814x^2-5.417x^3.
+\]
+
+Put \(Q(y)=U(4y(1-y))=\sum_{k=0}^6 q_k y^k\). This majorizes \(\log|1-2y|\), with the latter interpreted as \(-\infty\) at \(y=1/2\). Taking the logarithm of the product gives
+\[
+ \sum_i y_i^k=(-1)^{k+1}k[w^k]\log P(1+w)\qquad(k\ge1).
+\]
+Averaging the majorant over the roots now gives
+
+\[
+\frac1n\log\left(\frac{|P(-1)|}{P(1)}\right)
+\le q_0+\frac1n\sum_{k=1}^6 (-1)^{k+1} k q_k[w^k]\log P(1+w).
+\]
+
+A zero at \(-1\) already gives the desired upper bound. The logarithm on the right uses the real value at \(w=0\).
+
+\subsection{A bound for the capped and free log difference}\label{a-bound-for-the-capped-and-free-log-difference}
+
+The unrestricted ladder theorem~\cite{free} gives only negative free zeros. Every edge subset contributes one at $t=1$, so $P_{\infty,n}(1)=2^{3n-2}=8^n/4$. Each factor $1+wy_i$ has modulus at least $1-|w|$. Thus on \(|w|\le1/10\),
+
+\[
+|P_{\infty,n}(1+w)|\ge P_{\infty,n}(1)(9/10)^n= (36/5)^n/4.
+\]
+
+Suppose \(s\ge2n\). In a subset violating the cap, any oversized component has more than \(2n\) edges, hence more than \(4n/3\) vertices, by the degree bound three. Every other nonempty component uses at least two vertices. Therefore the total number of nonempty components is at most \(1+n/3\). The number of edge subsets with an oversized component is at most \((5/4)^{-s}H_n(5/4,1)\), by counting a marked oversized component. The \(t=1\) weighted bound now gives
+
+\[
+\left|\frac{P_{s,n}(1+w)}{P_{\infty,n}(1+w)}-1\right|
+\le
+880\left(\frac{33/4}{8(5/4)^2}\frac{(11/10)^{1/3}}{9/10}\right)^n
+<880(.76)^n.
+\]
+
+The right side is below \(1/2\) for \(n\ge107\). For $|z|\le1/2$ the logarithm series gives $|\log(1+z)|\le2|z|$. Thus the logarithms of the capped and free polynomials differ by at most \(1760(.76)^n\) on the same disk.
+
+\subsection{A bound for the free log and its limiting coefficients}\label{a-bound-for-the-free-log-and-its-limiting-coefficients}
+
+The scalar resolvent \(B(vI-M(1+w))^{-1}V\) has denominator and numerator
+
+\[
+\begin{aligned}
+D(v,w)&=v^2(v-1)(v-8)-2wv^3-3wv^2+(8w+2w^2+w^3)v-2w^3,\\
+N(v,w)&=(2+w)v^3+(-2+4w)v^2+(-6w-2w^2-w^3)v+2w^3.
+\end{aligned}
+\]
+
+For \(|w|\le1/10\), Rouché's theorem on \(|v|=3\) and \(|v-8|=2\) gives three denominator roots inside the first circle and one simple root \(\lambda(w)\) inside the second. On \(|v|=3\), the unperturbed modulus is at least \(90\), the perturbation is at most \(10.565\), and the numerator is at most \(80.165\). On \(|v-8|=2\), after division by \(|v|^2\), the unperturbed modulus is at least \(10\) and the perturbation is less than \(3\). Coefficient extraction in the resolvent gives
+
+\[
+P_{\infty,n}(1+w)=\lambda(w)^n A(w)+E_n(w),\qquad
+A(w)=\frac{N(\lambda(w),w)}{\lambda(w)D_v(\lambda(w),w)},\qquad
+|E_n(w)|\le 2\cdot3^n .
+\]
+
+Indeed, for large $|v|$ the resolvent expands as $\sum_{n\ge1}P_{\infty,n}(1+w)v^{-n}$. Shrink the extraction contour to $|v|=3$. The residue at the simple root gives the first term. The integral, divided by $2\pi i$, of \(v^{n-1}N/D\) on \(|v|=3\) is the error. The free absolute lower bound above forces \(A\) to be nonzero on \(|w|\le1/10\), since if \(A(w)=0\) there, \(|P_{\infty,n}(1+w)|\) would have the smaller exponential rate at that \(w\) for all \(n\). We have \(A(0)=1/4\), \(\lambda(0)=8\). Simplicity makes $\lambda$ analytic, so $\lambda$ and $A$ both admit analytic logarithms real at zero. In the logarithm there is therefore an error of modulus at most \(16(5/12)^n\) for \(n\ge107\), by applying the logarithm perturbation bound to \(-E_n/P_{\infty,n}\).
+
+For an analytic function \(S(w)\), put \(\mathcal L(S)=\sum_{k=1}^6(-1)^{k+1} k q_k[w^k]S\). Cauchy's estimate on \(|w|=1/10\) gives \(|\mathcal L(S)|\le L_0\sup |S|\) with \(L_0=\sum_{k=1}^6 k|q_k|10^k\). All coefficients of the logarithmic derivatives needed through degree five come from rational truncated series. Solve \(D(\lambda(w),w)=0\) with constant \(8\) by formal Newton iteration, form \(A(w)\), and use \((\log f)'=f'/f\). With \(u_0=q_0+\mathcal L(\log\lambda)\) and \(u_1=\mathcal L(\log A)\), the resulting rational bounds~\cite{estimates} are
+\[
+ -.818474<u_0<-.818473,\quad 1.228496<u_1<1.228497,\quad L_0=2647102264.8 .
+\]
+In particular, using the same logarithm enclosure as above,
+
+\[
+u_0+\frac{u_1}{107}
++\frac{L_0}{107}\left(1760(.76)^{107}+16(5/12)^{107}\right)
+<-.799<\log(9/20).
+\]
+
+Here $u_0+u_1/n$ accounts for $n\log\lambda+\log A$ in the moment inequality. The two perturbations contribute at most $L_0$ times their respective bounds divided by $n$. Each positive error term decreases with \(n\). Since \(P_{s,n}(1)\le8^n/4\), the real-rootedness moment bound now gives
+
+\[
+|P_{s,n}(-1)|\le\frac14 (18/5)^n
+\qquad(n\ge107,\ s\ge2n)
+\]
+
+whenever this capped polynomial is real-rooted.
+
+\section{Contradiction in the length window}\label{contradiction-in-the-length-window}
+
+The free polynomial satisfies the same upper bound at \(-1\) for \(n\ge107\). Indeed its scalar resolvent at \(t=-1\) is
+
+\[
+\frac{2v}{3(v^2-v+2)}-\frac{2(v+12)}{3(v^2-4v+8)}.
+\]
+
+The four poles have modulus at most \(\sqrt8<3\) and residues of absolute value less than \(1,1,3,3\). This gives \(|P_{\infty,n}(-1)|\le8\cdot3^{n-1}\le(18/5)^n/4\) for \(n\ge107\).
+
+When \(s\ge266\), the integer window from $\lceil2s/5\rceil$ to $\lfloor s/2\rfloor$ is nonempty since $s/10>1$. All its widths satisfy \(n\ge107\) and \(s\ge2n\). If every capped polynomial in the window were real-rooted, the triangle inequality and a geometric sum from $\lceil2s/5\rceil$ to infinity would bound $Y_s$ by
+
+\[
+\frac{1}{2(1-(18/5)/23)}\left(r((18/5)/23)^{2/5}\right)^s
+< .593(.961)^s .
+\]
+
+The lower bound from the marked pole contradicts this, since
+
+\[
+10000(.807)^{266}+400(.963)^{266}+.119(.975)^{266}+.593(.961)^{266}<1/20
+\]
+
+and every summand decreases for \(s\ge266\). Hence a capped row in the window has a nonreal zero.
+
+Together with the finite obstructions and the five positive theorems this proves Theorem~\ref{main}. The result classifies fixed finite caps. It does not determine the least failing width as a function of the cap.
+
+\section*{Verification and credits}
+ProgramComputer posed the extension and developed the proofs and computations with assistance from OpenAI Codex. Per Alexandersson supplied the original two ladder questions. Independent agent-assisted reviews checked the finite certificates, the analytic estimates and the combined mathematical claim. Codex assisted with manuscript preparation.
+
+The proof above can be checked independently of the formalization. Run \texttt{python3 -B review/classification-audit.py .} from the topic directory~\cite{data} to regenerate all 260 finite signs. Run \texttt{python3 -B review/check\_estimates.py} with SymPy 1.14.0 to reconstruct the transitions, pole enclosures, norm bounds, Hermite rounding and moment arithmetic~\cite{estimates}. The other arithmetic checks in \texttt{checks/} are listed in the same directory's README.
+
+The Lean theorem \texttt{FiniteLadderCap.intended} verifies the classification and existence of nonreal zeros directly from graph packings. Its large-cap input \texttt{CapSum.large\_cap\_witness} also gives the width window. The formal argument uses a coefficient recurrence and rational evaluation bounds in place of the analytic pole and moment estimates. The verification record~\cite{formal} describes the statement comparison and independent kernel replay.
+
+\begin{thebibliography}{99}
+\bibitem{alex} Per Alexandersson, \emph{Strict interlacing of clustering polynomials on complete graphs, balanced complete bipartite graphs, and two-row ladders}, \href{https://github.com/PerAlexandersson/RealRooted/issues/2646#two-row-ladders}{RealRooted issue \#2646, “Two-row ladders”}, November 24, 2026, updated December 1.
+\bibitem{proposal} ProgramComputer, \emph{Proposed edge-cap classification for strict ladder interlacing}, \href{https://github.com/ProgramComputer/open-math-research/issues/450}{issue \#450, “Original screening”}, December 5, 2026.
+\bibitem{trinks} Martin Trinks, \emph{The covered components polynomial: A new representation of the edge elimination polynomial}, Electronic Journal of Combinatorics 19(1) (2012), P50, \S2, Definition 3, equation (4), p.~3. \href{https://doi.org/10.37236/2072}{doi:10.37236/2072}.
+\bibitem{one} ProgramComputer, \emph{Strict interlacing of ladder matching polynomials under terminal-column deletion}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-one/paper.tex#L15}{main theorem}, December 2026.
+\bibitem{two} ProgramComputer, \emph{Strict interlacing of two-edge packing polynomials on two-row ladders}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-two/paper.tex#L14}{main theorem}, December 2026.
+\bibitem{three} ProgramComputer, \emph{Strict interlacing for packings of up to three edges on two-row ladders}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-three/paper.tex#L14}{main theorem}, December 2026.
+\bibitem{four} ProgramComputer, \emph{Strict interlacing for packings of connected sets of up to four edges on a ladder}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-four/paper.tex#L16}{main theorem}, December 2026.
+\bibitem{five} ProgramComputer, \emph{Strict interlacing for packings of connected sets of up to five edges on a ladder}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-five/paper.tex#L16}{main theorem}, December 2026.
+\bibitem{six} ProgramComputer, \emph{A six-edge obstruction to real-rootedness on two-row ladders}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-six/paper.tex#L25}{main theorem}, December 2026.
+\bibitem{free} ProgramComputer, \emph{Strict interlacing for the covered components polynomial of a ladder}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/covered-ladder/paper.tex#L26}{main theorem}, December 2026.
+\bibitem{data} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/review/classification-audit.py}{\emph{Independent check of the finite signs and transfer identities}}, December 2026.
+\bibitem{estimates} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/review/check_estimates.py}{\emph{Independent exact arithmetic audit of the large-cap ladder proof}}, December 2026.
+\bibitem{formal} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/verification.md}{\emph{Lean verification of the finite-cap classification}}, December 2026.
+Checked sources at \href{https://doi.org/10.5281/zenodo.25124472}{doi:10.5281/zenodo.25124472}.
+\end{thebibliography}
+\end{document}

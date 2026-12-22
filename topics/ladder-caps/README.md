@@ -8,6 +8,10 @@ The graph is $P_2\square P_n$ without wraparound. The polynomial counts unordere
 
 [![Archived Lean proof sources](https://zenodo.org/badge/doi/10.5281%2Fzenodo.25124472.svg)](https://doi.org/10.5281/zenodo.25124472)
 
+[Classification manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [All 260 finite witnesses (Table 1)](paper.pdf#page=5)
+
+Theorem 1 states the classification. Section 1 applies the five positive results. Sections 2 and 3 prove the finite obstructions. Sections 4 through 7 prove the uniform width bound. The formal argument uses a different estimate for the same window. See the [verification record](verification.md).
+
 [Cap one](../ladder-one/proof.md), [cap two](../ladder-two/proof.md), [cap three](../ladder-three/proof.md), [cap four](../ladder-four/proof.md) and [cap five](../ladder-five/proof.md) supply the positive proofs. The witnesses for larger caps combine exact finite checks with the [uniform proof](proof.md).
 
 | Cap | Reason a row has nonreal zeros |
@@ -24,9 +28,24 @@ For the finite range, one computation marks the unique component that is too lar
 
 For larger caps, mark one connected component and record its size in a second variable. Evaluating at $t=-1$ gives a signed count. Its weighted sum over a short interval of lengths exceeds the upper bound that all-real-rooted rows would satisfy. The independent reviewer checked the transition weights, pole estimates, real-rootedness bound, and rounding at the first cap. [Review of the estimates](review/estimates.md)
 
-## Reproduction
+## Manuscript and certificate checks
 
-Run from this topic folder with Python 3.10 or newer. The finite verifier compiles the included C++20 file. The independent symbolic review also needs SymPy.
+Build the manuscript from this folder with Tectonic 0.17.0. The command produces an 11-page `paper.pdf`.
+
+```sh
+SOURCE_DATE_EPOCH=1797897600 tectonic paper.tex
+```
+
+Use Python 3.10 or newer with assertions enabled for these two checks. The first compares all 260 printed witnesses with the audit inputs. The second recomputes the negative Laguerre signs for caps six through 265 and checks the transfer identities.
+
+```sh
+python3 -B checks/verify_paper.py
+python3 -B review/classification-audit.py .
+```
+
+## Further reproduction
+
+Run from this topic folder with Python 3.10 or newer. The finite verifier compiles the included C++20 file. The independent symbolic review also needs SymPy 1.14.0.
 
 ```sh
 python3 -B review/verify.py finite.json
@@ -45,3 +64,13 @@ cmp finite.json /tmp/ladder-caps-85-265.json
 ```
 
 The exact parameter ranges above establish the negative direction for every integer $s\ge6$. The established all-length results for caps two through five and the uncapped limit are distinct theorems.
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ladder-caps/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

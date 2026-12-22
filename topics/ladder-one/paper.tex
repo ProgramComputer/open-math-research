@@ -11,7 +11,7 @@
 For the ordinary unweighted two-row ladder we prove that deleting a terminal column places one zero of the matching enumerator in every gap of the original enumerator. We establish positivity of the adjacent determinant on a bounded interval containing the zeros. Its third-order recurrence and eight rational certificates suffice for every length.
 \end{abstract}
 \section{Introduction}
-Let $L_n=P_2\mathbin{\Box}P_n$ be the ordinary ladder with $n$ columns. We count matchings as edge sets and write $P_n(t)=\sum_M t^{|M|}$.
+Write $G_m$ for a path on $m$ vertices. Let $L_n=G_2\mathbin{\Box}G_n$ be the ordinary ladder with $n$ columns. We count matchings as edge sets and write $P_n(t)=\sum_M t^{|M|}$.
 \begin{theorem}For every $n\ge1$, $P_n$ has $n$ simple negative zeros. Exactly one lies in each gap between consecutive zeros of $P_{n+1}$.\end{theorem}
 Real-rootedness for matchings is classical \cite{HL}. Strict comparison with suitable one-vertex deletions follows from Hamilton paths \cite{FP}. Deletion of a column removes two adjacent vertices. Two successive single-vertex comparisons do not give the asserted strict ordering. For instance, give the rungs of a square activity one and the rails activity two. Its signed matching polynomial is $y^4-6y^2+5$, which shares a zero with the surviving rung polynomial $y^2-1$. The theorem addresses the unweighted case. It supplies the cap-one case of the finite-cap extension \cite{ext} of Alexandersson's ladder questions \cite{PA}.
 \section{Counting matchings}
@@ -47,7 +47,7 @@ For $x\ge1$, the first determinant is $2x-1>0$. The next two differences are $D_
 D_{j+3}-D_{j+2}=(x-1)(D_{j+2}-D_{j+1})+D_{j+1}+D_j.
 \]
 
-Induction gives positivity at every index. On $1/B_j\le x\le1$, the following finite calculation supplies the first eight certificates. For $a=1/B_j$, the table gives the minimum over $0\le k\le j$ of
+Induction gives positivity at every index. On $1/B_j\le x\le1$, the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-one/verify.py}{integer checker} supplies the first eight certificates. For $a=1/B_j$, the table gives the minimum over $0\le k\le j$ of
 
 \[
 \frac{[z^k]\bigl((1+z)^jD_j((a+z)/(1+z))\bigr)}{\binom jk}.
@@ -65,7 +65,7 @@ $j$ & $a$ & Minimum \\ \hline
 8 & $1/20$ & $16512811061/12800000000$ \\
 \hline\end{tabular}\end{center}
 
-For $z\ge0$ the expression after division by $(1+z)^j$ is a weighted average of these coefficients. The coefficient at $z^j$ gives the same strict inequality at $x=1$. The table follows from the two displayed recurrences by integer arithmetic. On $1/20\le x\le1$ all three recurrence coefficients for $D$ are positive. Induction from $D_6,D_7,D_8$ now proves the stated bound for every $j$. The accompanying verifier computes these rational numbers using exact arithmetic.
+The substitution $x=(a+z)/(1+z)$ maps $[0,\infty)$ onto $[a,1)$. For $z\ge0$ the expression after division by $(1+z)^j$ is a weighted average of these coefficients. The coefficient at $z^j$ gives the same strict inequality at $x=1$. The table follows from the two displayed recurrences by integer arithmetic. On $1/20\le x\le1$ all three recurrence coefficients for $D$ are positive. Induction from $D_6,D_7,D_8$ now proves the stated bound for every $j$. The accompanying verifier computes these rational numbers using exact arithmetic.
 
 \section{Signs at the other ends of the intervals}
 
@@ -84,11 +84,16 @@ Let $\Delta_j(t)=P_j(t)^2-P_{j-1}(t)P_{j+1}(t)$. At $0<y\le B_j$ we have $\Delta
 The zero of $P_1$ is $-1$. Inductively suppose that the positive magnitudes of the $j$ zeros of $P_j$ lie below $B_j$ and alternate strictly with those of $P_{j-1}$. At each zero of $P_j$, positivity of $\Delta_j$ gives $P_{j-1}P_{j+1}<0$. As the magnitudes increase from zero, $P_{j-1}$ has signs $+,-,+,\ldots$ at the $j$ test points, because it has constant term one and one simple zero in each intervening gap. The opposite signs for $P_{j+1}$ alternate with its positive value at zero and its sign $(-1)^{j+1}$ at $-B_{j+1}$. Since $B_{j+1}\ge B_j$, the intermediate value theorem gives $j+1$ disjoint open intervals containing zeros of $P_{j+1}$. Its degree is $j+1$, so each zero is simple and the list is complete. This proves the theorem from the matching definition.
 
 \paragraph{Verification and credits.} ProgramComputer directed this AI-assisted research. The repository supplies the exact graph-based Lean statement, proof sources, two agent-assisted mathematical reviews, and independent-kernel verification.
+\paragraph{Scope and revision.}
+For a fixed positive integer cap, simple negative zeros and strict consecutive interlacing hold at all widths precisely for caps one through five~\cite{capclassification}. For each larger cap some width gives a nonreal root. This quantifies over widths separately for each cap. The uncapped result concerns a different sequence. Alexandersson originally asked about caps two and three. The classification is a repository extension.
+ProgramComputer revised this exposition on 22 December 2026 with OpenAI Codex assistance. The manuscript received a separate agent-assisted reading.
 \begin{thebibliography}{9}
 \bibitem{PA} P. Alexandersson, Two-row ladders, RealRooted issue 2646, November 24, 2026. \url{https://github.com/PerAlexandersson/RealRooted/issues/2646}.
 \bibitem{ext} ProgramComputer, Finite edge-cap classification on ladders, issue 450, December 5, 2026. \url{https://github.com/ProgramComputer/open-math-research/issues/450}.
 \bibitem{HL} O. J. Heilmann and E. H. Lieb, Theory of monomer-dimer systems, Comm. Math. Phys. 25 (1972), 190--232. \url{https://doi.org/10.1007/BF01877590}.
 \bibitem{FP} S. Fallat and J. Parenteau, Strictly interlaced spectral data for the weighted matching polynomial of a graph, 2026, Corollary 3.10. \url{https://arxiv.org/abs/2607.02756}.
 \bibitem{MW} E. W. Weisstein, Ladder graph, MathWorld, equation (6). \url{https://mathworld.wolfram.com/LadderGraph.html}.
+\bibitem{capclassification} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ladder-caps/README.md}{Exact finite cap classification for ordinary two-row ladders}, December 2026. The linked record gives the proof for each range of caps and the formal verification. \href{https://doi.org/10.5281/zenodo.25124472}{Archived Lean sources}.
 \end{thebibliography}
 \end{document}

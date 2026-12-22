@@ -13,3 +13,17 @@ Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24899943](https://ze
 The graph invariant is Martin Trinks’s [covered components polynomial](https://doi.org/10.37236/2072), [Definition 3, equation (4), page 3](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v19i1p50/pdf/#page=3), published February 29, 2012. ProgramComputer posed the unrestricted question in [issue #450](https://github.com/ProgramComputer/open-math-research/issues/450) and developed the proof with AI assistance. The question extends the model in [Per Alexandersson’s “Two-row ladders”](https://github.com/PerAlexandersson/RealRooted/issues/2646), which asks about caps [two](../ladder-two/README.md) and [three](../ladder-three/README.md).
 
 The [cap-six counterexample](../ladder-six/README.md) shows why the unrestricted result matters. Limiting component size can destroy the root property. Every fixed ladder eventually allows every subset as the cap increases, so no single ladder or adjacent pair can refute all sufficiently large caps. The [finite-cap classification](../ladder-three/classification/README.md) remains open.
+
+The [complete finite-cap classification](../ladder-caps/README.md) puts this result in context. For fixed positive integer caps, the all-width property holds exactly for caps one through five.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/covered-ladder/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
