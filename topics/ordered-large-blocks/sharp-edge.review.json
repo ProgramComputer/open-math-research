@@ -1,0 +1,20 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "2cd07de7fac862c90df754cb20fb25adf0be341bd747cad22029601b27c252e0",
+    "manuscript-review.md": "928e4c49e6f34b9ca6d3dc2888c3603d38d20ec8e83e9dfdefe9d6750cbf837a"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "25117011",
+    "25153586"
+  ],
+  "excluded": [],
+  "files": {
+    "sharp-edge.tex": "a6fef353e33b0a551efb35f1e68d4cfa5dd70685c24900b942340edb9692d6e1",
+    "sharp-edge.pdf": "b5abefce0326e662c00a2caac9a2691181c2f43bbfc2ccf6d8673ab366214069"
+  }
+}

@@ -1,8 +1,10 @@
 # Zeros of ordered partitions counted by large blocks
 
+**External proof reported, independent check pending.** [Chengyi Fang, v1.0.0, Chapter 2, Theorem 1, p. 5](https://doi.org/10.5281/zenodo.25117011) reports all thresholds and sizes. At shape one the weight of a partition with $b$ blocks is $b!$, counting all block orders. Shift one gives the consecutive pair. [Issue #1](https://github.com/ProgramComputer/open-math-research/issues/1) tracks the review. The following statements describe the repository’s own results.
+
 Give an ordered set partition of $[n]$ weight $t^k$ when exactly $k$ blocks have size at least $j$. Write $O_{n,j}(t)$ for the sum.
 
-**Theorem.** For each fixed $j\ge2$, every sufficiently large row has only simple negative zeros and strictly interlaces its successor. The distribution of the zero moduli has an explicit limit with uniform error $O_j(1/n)$. For $j=2,3,4$, strict interlacing holds in every size. The general proof leaves the cutoff dependent on $j$ and undetermined. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsSetPartitions)
+**Theorem.** For each fixed $j\ge2$, every sufficiently large row has only simple negative zeros and strictly interlaces its successor. The distribution of the zero moduli has an explicit limit with uniform error $O_j(1/n)$. For $j=2,3,4$, strict interlacing holds in every size. The general proof leaves the cutoff dependent on $j$ and undetermined. [Original conjecture](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429)
 
 **Uniform eventual theorem.** One old-size cutoff works for every threshold and every root rank. Above it, each row has simple negative zeros and the consecutive rows strictly interlace. The cutoff is existential. Formal verification is ⬜ None. [Proof, independent reviews and checks](uniform-eventual/README.md)
 
@@ -57,3 +59,17 @@ python -I -O topics/ordered-large-blocks/code/threshold_four_independent.py topi
 ~~~
 
 In the [shared Lean project](../../shared/lean/README.md), run `lake build OrderedThresholdTwoSigns OrderedThresholdTwoPhase OrderedThresholdThreeSigns OrderedGlobalAngular OrderedThresholdFourSigns`.
+
+## Check the published manuscripts
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run these commands from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/all-fixed-thresholds.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/paper.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/sharp-edge.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/threshold-four.tex
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/threshold-three.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

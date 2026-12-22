@@ -1,0 +1,180 @@
+% SPDX-License-Identifier: ISC
+% Copyright 2026 ProgramComputer
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[cmex10]{amsmath}
+\usepackage{amssymb,amsthm,xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdftitle={Coefficient inequalities for ordered partitions counted by large blocks},pdfauthor={ProgramComputer}}
+\title{Coefficient inequalities for ordered partitions\\ counted by large blocks}
+\author{ProgramComputer}
+\date{December 22, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For ordered partitions of an $n$-element set, mark the blocks of size at least $j$ and give each block a common weight $u\ge1$. We prove strict log-concavity of the coefficients after division by the binomial coefficients with upper argument $n/j$. We also compare rows up to $j$ sizes apart in likelihood-ratio order. At each positive value of the mark, one can couple the counts at all sizes so that they increase by unit jumps separated by at least $j$ steps. The proof compares lengths after removing a large block and an adjacent sequence of small blocks.
+\end{abstract}
+
+\section{The question and the inequalities}
+An ordered set partition of $[n]=\{1,\ldots,n\}$ is a sequence of nonempty disjoint subsets with union $[n]$. The order inside a block does not matter. Fix an integer $j\ge2$ and a real weight $u\ge1$. For a partition $\pi$, let $b(\pi)$ count its blocks and $k(\pi)$ its blocks of size at least $j$. Write
+\[
+ P_n(t)=\sum_\pi u^{b(\pi)}t^{k(\pi)}=\sum_{k=0}^{d_n}a_{n,k}t^k,
+ \qquad d_n=\lfloor n/j\rfloor,\qquad P_0=1.
+\]
+Every coefficient in this range is positive. Use $k$ blocks of size $j$ and fill the remainder with singletons. A larger count would require more than $n$ labels.
+
+At $u=1$, Alexandersson asked whether all rows have only real zeros and each row interlaces its successor~\cite{alex}. The question suggests testing the strength of log-concavity across each row and how the mass moves with $n$. Fang~\cite{fang} compared the derivative and the two rows in the \emph{unordered} model. Ordering the blocks replaces the exponential generating function of a set of blocks by that of a sequence. We give a comparison for this reciprocal generating function, including an extra factor that depends on the available length.
+
+For nonnegative sequences $U,V$, extended by zeros, write $U\preceq V$ if $U_iV_k\ge U_kV_i$ for every $i<k$. For polynomials and series this refers to their ordinary coefficients. This is the likelihood-ratio order. On a common interval of positive coefficients, the order amounts to the successive ratios of $U$ being at most those of $V$.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge0$, put $x=n/j$. For $1\le k<d_n$,
+\begin{equation}\label{eq:newton}
+ k(x-k)a_{n,k}^2>(k+1)(x-k+1)a_{n,k-1}a_{n,k+1}.
+\end{equation}
+For integers $n\le m\le n+j$,
+\begin{equation}\label{eq:order}
+ P'_m\preceq P_n\preceq P_m\preceq tP_n .
+\end{equation}
+For each fixed $\tau>0$, there are random variables $X_n$ on a common probability space with
+\[
+ \Pr(X_n=k)=a_{n,k}\tau^k/P_n(\tau),\qquad
+ X_n\le X_m\le X_n+1\quad(n\le m\le n+j).
+\]
+In particular, the positions of any two successive jumps differ by at least $j$.
+\end{theorem}
+
+Equation~\eqref{eq:newton} says that $a_{n,k}/\binom{x}{k}$ is strictly log-concave, with $\binom{x}{k}=x(x-1)\cdots(x-k+1)/k!$. If $j$ divides $n$ these are the strict Newton inequalities for degree $d_n$. Otherwise $x>d_n$ and the factor $(x-k+1)/(x-k)$ is smaller than the one for the actual degree. At $n=2j$ we get $a_{n,1}^2>4a_{n,0}a_{n,2}$, so the first quadratic has distinct negative zeros.
+
+\section{Lengths at a given count}
+The proof uses two comparisons. First we control how the ratio of consecutive count coefficients changes with size. Then we average that comparison over the amount of space freed by removing one large block and a stretch of small blocks.
+
+Let $S,B$ encode sizes below and at least $j$, respectively, and let $G$ encode a sequence of small blocks, possibly empty. Thus
+\[
+ S(z)=\sum_{i=1}^{j-1}\frac{uz^i}{i!},\quad
+ B(z)=\sum_{i\ge j}\frac{uz^i}{i!},\quad G=(1-S)^{-1},\quad D=BG.
+\]
+The $k$ large blocks delimit $k+1$ stretches of small blocks. Consequently
+\[
+ R_k(z)=B^kG^{k+1}=GD^k,\qquad p_{n,k}=[z^n]R_k=a_{n,k}/n!.
+\]
+Indeed, multiplying the reciprocal factorials of the block sizes by $n!$ counts the assignments of labels. In particular $p_{n,k}>0$ exactly for $n\ge kj$. Row normalization does not affect the comparisons.
+
+\begin{lemma}\label{lem:lc}
+For each integer $h\ge2$, $G^h$ has log-concave coefficients.
+\end{lemma}
+\begin{proof}
+Choose $v>0$ small enough that $q=S(v)\in(0,1)$. Put $s_i=[z^i]S$ and $f_i=v^is_i/q$. This probability mass function has $f_0=0$ and interval support $1,\ldots,j-1$. Its successive positive ratios $v/(i+1)$ decrease. A negative binomial number of independent jumps of law $f$, with shape $h$ and success probability $1-q$, gives the generating function
+\[
+ \left(\frac{1-q}{1-q\sum_i f_i z^i}\right)^h=(1-q)^h G(vz)^h .
+\]
+By Xia and Lv~\cite[Proposition 4.3]{xia}, log-concavity holds if $(h-1)q f_1^2\ge 2f_2$, since their parameter $\eta=q/(1-qf_0)$ equals $q$. This is $(h-1)s_1^2\ge2s_2$. Here $s_1=u$, and $2s_2$ equals $u$ for $j\ge3$ and zero for $j=2$. Thus $u\ge1$ suffices. Removing a positive constant and a geometric factor preserves log-concavity.
+\end{proof}
+
+The exponent matters. For $j\ge3$, $G$ starts with $1,u,u^2+u/2$, so its first log-concavity inequality fails. We will only convolve comparisons with powers covered by Lemma~\ref{lem:lc}.
+
+For a nonnegative log-concave sequence $C$ with interval support, the matrix $(C_{i-r})_{i,r\ge0}$ has nonnegative minors of order two. Indeed, the product on the main diagonal uses the two inner indices of four indices with equal pair sums, so decreasing ratios give the inequality whenever the other product is positive. Thus the shifts $z^rC$ increase in likelihood-ratio order. Multiplication of the two-column matrix $(U,V)$ by this matrix convolves both sequences with $C$. Expanding its two-row minors by Cauchy--Binet shows that this preserves $U\preceq V$. Similarly the product of two such convolution matrices has nonnegative minors of order two. Its adjacent minors prove log-concavity of the convolution, whose support is still an interval. Each calculation uses only a finite truncation.
+
+\begin{lemma}\label{lem:slope}
+Let $k\ge1$ and $r_k(n)=p_{n,k}/p_{n,k-1}$ for $n\ge(k-1)j$. Then
+\[
+ \frac{r_k(n)}{n-(k-1)j}\quad\text{is nondecreasing for }n>(k-1)j.
+\]
+\end{lemma}
+\begin{proof}
+In the length index it suffices to show $(z\,d/dz-(k-1)j)R_{k-1}\preceq R_k$. Differentiation gives the left side as
+\[
+ k(zS')B^{k-1}G^{k+1}+(k-1)(zB'-jB)B^{k-2}G^k,
+\]
+where the second term is absent at $k=1$. The support of $zS'$ lies strictly below that of $B$. Convolve $zS'\preceq B$ with $B^{k-1}G^{k+1}$, which is log-concave by Lemma~\ref{lem:lc} and the factorial ratios of $B$. This compares the first term with $R_k$.
+
+For $k\ge2$, compare $zB'-jB$ with $z^jB$. Their supports start at $j+1$ and $2j$. From index $i=2j$ onward, the ratio of the first coefficient to the second is $(i-j)(i-j)!/i!$. Its successive ratio is
+\[
+ \frac{(i-j+1)^2}{(i-j)(i+1)}<1,
+\]
+since the denominator exceeds the numerator by $(i-j)(j-1)-1>0$. Thus $zB'-jB\preceq z^jB$. Each shift $z^\ell B$ with $\ell\ge j$ follows $z^jB$ in the same order. On the common positive tail these comparisons compose by ratios, and the starting indices are ordered. Summing these shifts with weights $[z^\ell]D$ gives $zB'-jB\preceq B^2G$. Convolve with the log-concave $B^{k-2}G^k$ to compare the second term with $R_k$. The determinants are linear in the left sequence, so we can add the two terms.
+\end{proof}
+
+\section{Averaging over the removed length}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:slope} implies that $r_k(n)$ increases strictly once positive. It first becomes positive at $kj$. Multiplying the successive ratio comparisons on common support gives $P_n\preceq P_m$ for every $n\le m$. The support expands only on the right.
+
+Fix $n\le m\le n+j$ and $k\ge1$ with $p_{m,k+1}>0$. Then $m\ge(k+1)j$ and $n\ge kj$. Give $I$ the distribution
+\[
+ \Pr(I=i)=\frac{[z^i]D\,\cdot p_{m-i,k-1}}{p_{m,k}},
+ \qquad j\le i\le m-(k-1)j.
+\]
+This sums to one by $R_k=DR_{k-1}$. At size $m$ with exactly $k$ large blocks, draw a partition with probability proportional to $u^{b(\pi)}$. Then $I$ is the length of one specified large block and the stretch immediately following it. In the product $B^kG^{k+1}$, conditional on the total large-block length $L$, the large-block lengths are exchangeable and the stretch lengths are exchangeable. Thus
+\[
+ \mathbb E I=\frac{\mathbb E L}{k}+\frac{m-\mathbb E L}{k+1}
+             >\frac{m+j}{k+1}.
+\]
+Indeed $L\ge kj$, and $L>kj$ has positive probability. One block can have length $j+1$, the other large blocks length $j$, and the remaining labels can be singletons.
+
+Applying the convolution identity also to $R_{k+1}$ gives $r_{k+1}(m)=\mathbb E[r_k(m-I)]$. Here $(k-1)j\le m-I\le m-j\le n$. At the lower endpoint $r_k$ is zero. Elsewhere apply Lemma~\ref{lem:slope} to get
+\begin{align*}
+ r_{k+1}(m)&\le r_k(n)\frac{m-\mathbb E I-(k-1)j}{n-(k-1)j}\\
+ &<\frac{k}{k+1}\frac{m-kj}{n-(k-1)j}\,r_k(n).
+\end{align*}
+At $m=n$ this is precisely~\eqref{eq:newton}. In the whole window the size fraction is at most one. The ratio of coefficients at $k$ and $k-1$ in $P'_m$ is $(k+1)r_{k+1}(m)/k$, hence at most $r_k(n)$. At $k+1$ and $k$ the ratio in $P_m$ is at most $r_k(n)$, the corresponding ratio in $tP_n$. The supports of $P'_m$ and $P_n$ start at zero when nonempty, and $d_m-1\le d_n$. The shifted row starts at one and ends at $d_n+1\ge d_m$. These endpoints give the required signs for all remaining minors, including a zero derivative. This proves~\eqref{eq:order}.
+
+Multiplying each coefficient of index $k$ by $\tau^k$ preserves the order. For two normalized rows in this order, summing the determinants over $i\le s<k$ gives the first cumulative distribution at $s$ minus the second. It is nonnegative. With a single uniform variable on $(0,1)$ take the least index where each cumulative distribution reaches that variable. The distribution from $tP_n$ shifts this index by one. Thus the bounds on $X_n,X_m$ hold simultaneously. Two jumps at positions $a<b$ with $b-a<j$ would give $X_b-X_{a-1}\ge2$ in at most $j$ steps, a contradiction.
+\end{proof}
+
+\section{Scope and reproducibility}
+The coupling concerns the counts. It does not specify a growth process for the underlying partitions. Nor do the inequalities settle the general interlacing question. The revised catalog~\cite{alex} credits Abdelli~\cite{abd} with the unit-weight case $j=2$. Separate repository arguments~\cite{scope} cover all sizes at $j=2,3,4$, all pairs with $n<5j$, and all sufficiently large $n$ uniformly in $j$. The last cutoff is existential.
+
+The proof above requires no finite verification. For a check, choosing the first block gives
+\[
+ P_n(t)=u\sum_{i=1}^n\binom ni t^{\mathbf 1_{\{i\ge j\}}} P_{n-i}(t).
+\]
+With Python 3.10 or later and assertions enabled, run the following in the coefficient package~\cite{code}.
+\begin{verbatim}
+python3 -B verify.py
+python3 -B check-normalized-review.py
+\end{verbatim}
+The first check constructs 4,617 rows for $0\le n\le80$, $2\le j\le20$ and $u\in\{1,2,4\}$. It compares rows through size eight with direct insertion of the largest label into a block or a new singleton slot. For $2\le j\le12$, $0\le n\le80$, and $u\in\{1,2,3\}$, the second check verifies 16,938 strict normalized inequalities and 18,885 slope comparisons. No Lean or Rocq proof is claimed.
+
+\paragraph{Credits.}
+ProgramComputer developed the argument with AI assistance. OpenAI Codex assisted with the exposition and computations. A separate Codex review of the mathematical argument and support endpoints is recorded in~\cite{code}.
+
+\begingroup\small
+\paragraph{Subsequent work and attribution, 22 December 2026.}
+For the ordered problem in Alexandersson's original formulation~\cite{oldcat},
+Schubr~\cite{schubr} reports strict windows at fixed thresholds for large sizes
+and all sizes at thresholds two through four. See also the threshold papers
+of Zuo~\cite{zuo} and the revised results of Abdelli~\cite{abdrev}.
+Fang~\cite{gammaDec} reports all sizes and thresholds. At shape $a=1$,
+the rising factorial $(1)_b=b!$ counts all orders of the $b$ blocks.
+Shift one gives consecutive rows, with the same large-block statistic.
+This is a statement comparison. The external proof and its calculations
+await independent verification. None of these reports is an input to the proof above.
+
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \emph{Open problems on real-rootedness}, SymCat, conjecture on ordered set partitions.
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{November 24, 2026, lines 421--429} and
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/23b83c84b0522b1f50759e4c06c454c62116d2ba/tex-source/realRootedOpenProblems.tex\#L183-L199}{December 22, 2026, lines 183--199}.
+\bibitem{abd} K. Abdelli, \emph{Real-rootedness and interlacing for ordered set partitions with big blocks ($j=2$, extensions to $j=3,4$, and asymptotic general $j$)}, v1.1.0, Theorem 2.7, p.~6, 2026. \href{https://doi.org/10.5281/zenodo.24835198}{doi:10.5281/zenodo.24835198}.
+\bibitem{fang} C. Fang, \emph{Eventual interlacing of large-block set-partition polynomials}, \href{https://hexagonmath.org/pdf/2611.01129v1\#page=15}{Hexagon 2611.01129v1}, November 26, 2026, \S8, Theorem 8, pp.~15--16.
+\bibitem{xia} W. Xia and W. Lv, \emph{Log-concavity and relative log-concave ordering of compound distributions}, Probab. Engrg. Inform. Sci. \textbf{38} (2024), 579--593, Proposition 4.3, p.~587. \href{https://doi.org/10.1017/S0269964823000293}{doi:10.1017/S0269964823000293}.
+\bibitem{scope} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/README.md}{\emph{Zeros of ordered partitions counted by large blocks}}, 2026, threshold table, initial range and uniform eventual theorem.
+\bibitem{code} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/likelihood-ratio}{\emph{Coefficient inequalities at every size for ordered large-block partitions}}, 2026, proof, review and exact computations.
+\bibitem{oldcat} P. Alexandersson, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{Ordered set partitions counted by large blocks}, Symmetric Functions Catalog, 24 November 2026.
+\bibitem{schubr} S. Schubr,
+\href{https://doi.org/10.5281/zenodo.24575152}{Interlacing windows for ordered set partitions counted by large blocks},
+v1, 26 November 2026, Theorems 1.2--1.4, p.~2 and Section 1.2.
+\bibitem{zuo} B. Zuo, ordered partition windows for thresholds
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-two/releases/tag/v1.0.0}{two},
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-three/releases/tag/v1.0.0}{three} and
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-four/releases/tag/v1.0.0}{four}, respective releases v1.0.0, 2026.
+\bibitem{abdrev} K. Abdelli, \href{https://doi.org/10.5281/zenodo.25153586}{Real-rootedness and interlacing for ordered set partitions with big blocks}, v1.2.0, 13 December 2026, Sections 2--3. The general asymptotic discussion is an outline.
+\bibitem{gammaDec} C. Fang, \href{https://doi.org/10.5281/zenodo.25117011}{Zeros of set partitions counted by large blocks}, v1.0.0, 12 December 2026, Chapter 2, Theorem 1, p.~5.
+\end{thebibliography}
+\endgroup
+\end{document}

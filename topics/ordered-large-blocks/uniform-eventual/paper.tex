@@ -10,7 +10,7 @@
 \hypersetup{pdftitle={Uniform eventual interlacing for ordered set partitions counted by large blocks},pdfauthor={ProgramComputer}}
 \title{Uniform eventual interlacing for ordered set partitions counted by large blocks}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026 \quad Revised 22 December 2026}
 \newtheorem{theorem}{Theorem}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[1]
@@ -18,7 +18,7 @@
 \maketitle
 
 \begin{abstract}
-We prove that one absolute old-size threshold suffices for strict consecutive interlacing of ordered set partition polynomials marked by blocks of size at least \(j\), simultaneously for every \(j\ge2\). The proof uses a compact-modulus rank count, and two alternative descriptions near the highest degrees. Sparse and transition estimates use a signed local limit for positive renewal coefficients. The dense estimates use pole pairs, with an exact residue-phase join between the bounded and diverging radius ranges. The cutoff is existential and the all-size question remains open.
+We prove that one absolute old-size threshold suffices for strict consecutive interlacing of ordered set partition polynomials marked by blocks of size at least \(j\), simultaneously for every \(j\ge2\). The proof uses a compact-modulus rank count, and two alternative descriptions near the highest degrees. Sparse and transition estimates use a signed local limit for positive renewal coefficients. The dense estimates use pole pairs, with an exact residue-phase join between the bounded and diverging radius ranges. The cutoff is existential. This argument leaves a finite range undetermined.
 \end{abstract}
 
 \section{Enumerator and theorem}
@@ -306,7 +306,7 @@ Use \(S_j(x)=\sum_{i=1}^{j-1}x^i/i!\), \(S_j(\rho)=1\), \(T(z)=(1-S_j(\rho z))^{
 d_t=[y^t]D_n(y)=(j!)^{-p_t}\rho^{-e_t}[z^{e_t}]F_{p_t}(z).
 \end{equation*}
 
-For completeness, an ordered sequence with \(p\) marked large blocks has \(p+1\) gaps of small blocks. After the \(p\) forced groups of \(j\) labels are removed from the exponential generating function the remaining factors are precisely \(T^{p+1}U^p\). For a fixed \(R>1\), both \(T,V\) have coefficient sequences of the form \(c_j+O(R^{-i})\) with \(c_j\) bounded above and below by positive constants (a different \(c_j\) for each function). Indeed \((1-z)T\) and \(U\) are uniformly analytic on a slightly larger disk, since \(\rho\to\log 2\) and the removable divided difference \((1-S_j(\rho z))/(1-z)\) converges to \((2-e^{(\log2)z})/(1-z)\) there without zeros for \(R\) close to one. Finite-index positive limits give uniform upper and positive lower bounds on *every* coefficient, using the pole estimate at high indices.
+For completeness, an ordered sequence with \(p\) marked large blocks has \(p+1\) gaps of small blocks. After the \(p\) forced groups of \(j\) labels are removed from the exponential generating function the remaining factors are precisely \(T^{p+1}U^p\). For a fixed \(R>1\), both \(T,V\) have coefficient sequences of the form \(c_j+O(R^{-i})\) with \(c_j\) bounded above and below by positive constants (a different \(c_j\) for each function). Indeed \((1-z)T\) and \(U\) are uniformly analytic on a slightly larger disk, since \(\rho\to\log 2\) and the removable divided difference \((1-S_j(\rho z))/(1-z)\) converges to \((2-e^{(\log2)z})/(1-z)\) there without zeros for \(R\) close to one. Finite-index positive limits give uniform upper and positive lower bounds on \emph{every} coefficient, using the pole estimate at high indices.
 
 At \(0<r<1\) tilt each coefficient sequence of \(T,V\) by \(r^i\) and normalize to get an integer-valued variable. Let \(X_{p,r}\) be the independent sum of one \(T\) variable and \(p\) copies of the \(V\) variable, and let \(L_{p,r}(x)\) be its mass at the integer \(x\), extended by zero off the support. Write \(\mu_V\) for one tilted \(V\) mean. Choose \(r\) to give \(X_{p_h,r}\) the mean \(e_h\) and let \(\sigma^2\) be its variance. The mean increases strictly from zero to infinity because its derivative in \(\log r\) is the variance. Define
 
@@ -384,7 +384,7 @@ H(z)\longrightarrow -a z\Theta_q'(z).
 \subsection{Rank and strictness}
 \label{sec:rank-and-strictness}
 
-Jacobi's triple product factors \(\Theta_q\) as \(\prod_{v\ge1}(1-q^v)(1+q^{v-1}z)(1+q^v/z)\). On \(|z|=q^{1/2}\) the winding number is zero; on \(|z|=q^{-1/2}\) it is one. On the first circle each varying factor traces a circle about \(1\) of radius less than one. On the second the factor \(1+z\) is the only one with positive winding. Uniform convergence and the argument principle, restoring the power \(z^h\), give precisely \(h\) and \(h+1\) roots of \(D_n(y_h z)\) inside the two circles. The intervening root tends to \(-1\), is simple, and is real by conjugation. Repeating at \(h+b\) gives the adjacent ranks and \(y_{h+1}/y_h\to q^{-1}\) from the same coefficient limits. Jacobi triple product~\cite{dlmf}
+Jacobi's triple product~\cite{dlmf}, with nome $\sqrt q$ and $p^2=z/\sqrt q$, factors \(\Theta_q\) as \(\prod_{v\ge1}(1-q^v)(1+q^{v-1}z)(1+q^v/z)\). On \(|z|=q^{1/2}\) the winding number is zero; on \(|z|=q^{-1/2}\) it is one. On the first circle each varying factor traces a circle about \(1\) of radius less than one. On the second the factor \(1+z\) is the only one with positive winding. Uniform convergence and the argument principle, restoring the power \(z^h\), give precisely \(h\) and \(h+1\) roots of \(D_n(y_h z)\) inside the two circles. The intervening root tends to \(-1\), is simple, and is real by conjugation. Repeating at \(h+b\) gives the adjacent ranks and \(y_{h+1}/y_h\to q^{-1}\) from the same coefficient limits.
 
 For the new row its corresponding index is \(h+I\), with the same number of summands as the old anchor and target \(e_h+1\). Its new saddle has log-radius change \(O(1/\sigma^2)\) by the variance estimate, so it satisfies the same hypotheses. Its corresponding balance divided by \(y_h\) tends to one by the first local limit at targets \(e_h+1,e_{h+1}+1\). At the actual negative old root \(y=y_h z\) we have \(z\to-1\) and \(H(z)\to a\Theta_q'(-1)>0\) by the product. Hence \(D_{n+1}(y)\) has sign \((-1)^{h+I}\). In this annulus the unique new root is simple and negative. To read its side from this sign, the number of new negative real roots before the annulus has parity \(h+I\) since nonreal roots inside the smaller circle occur in conjugate pairs and positive coefficients exclude positive roots. The new polynomial is positive at zero. Thus its sign at the old root places the old modulus strictly below the new modulus with rank \(h+I\). The previous new rank is strictly below the old modulus by the limiting factor \(q\), which finishes the proof.
 
@@ -497,7 +497,7 @@ Put \(\gamma_t=C_{p_t}(e_t+1)/C_{p_t}(e_t)\). The same-degree next coefficients,
 
 Indeed \(\gamma_h\asymp(1+w_h)/w_h\), \(w_h\asymp jh/m\), and the error \(O(1/e_h)\) in the logarithm is \(o(\Delta)\). For indices in \([h/2,2h]\), summing consecutive log-radius gaps and using (4) gives \(|\gamma_t-\gamma_{h+1}|\le C(|t-h|+1)\gamma_h\Delta\). The exponential tails therefore dominate the cost of these signed differences relative to \(\gamma_h\Delta\).
 
-For other \(t\ge1\), use the renewal estimate \(0\le\gamma_t-1\le C p_t/(e_t+1)\) for \(p_t\ge1\), and its exponentially small \(p_t=0\) replacement. This bounds the signed cost relative to \(\gamma_h\Delta\) by \(C(h+h^2/t)\). Since these terms are at distance at least a positive multiple of \(h\), the geometric tails absorb the cost, including the \(O(\sqrt m)\) prefactor when \(p_t<m/2\).
+For other \(t\ge1\), use the renewal estimate~\cite[(1)--(3)]{renewal} \(0\le\gamma_t-1\le C p_t/(e_t+1)\) for \(p_t\ge1\), and its exponentially small \(p_t=0\) replacement. This bounds the signed cost relative to \(\gamma_h\Delta\) by \(C(h+h^2/t)\). Since these terms are at distance at least a positive multiple of \(h\), the geometric tails absorb the cost, including the \(O(\sqrt m)\) prefactor when \(p_t<m/2\).
 
 The exceptional index \(t=0\) has signed relative cost at most \(Cjh^2/(s+1)+Ch\). If \(j\le m\), the distance-\(h\) bound suffices: \(hK\asymp \min(j,m/h)\), which grows faster than \(\log(jh^2)\) because \(h=o(j)\), \(h^2=o(m)\), and \(j\le m\). If \(j>m\), use the coefficient comparison (1) in the renewal proof directly. At the anchor indices \(h,h+1\), replace the respective binomial coefficients by their leading powers with log error \(O(1+m^2/(jh))\). At index zero use \(\binom{s+m}{m}\le (s+m)^m/m!\) and log error \(O(m)\). In the ratio \(d_0d_{h+1}^h/d_h^{h+1}\) the linear normalizations cancel and the total log error is \(O(m+h+m^2/j)=O(m)\). With \(u=s/j\), the power factors satisfy
 
@@ -515,7 +515,7 @@ At the actual old root subtract \(\gamma_{h+1}\) times the old reversed row, whi
 
 At \(s=j-1\), the next reversed row is \(d^*+\rho_j^{-1} y\sum_t d_t\gamma_t y^t\), \(d^*=(j!)^{-(m+1)}\). On old rank \(h\), the comparison's signed scale after stripping the factor \(y/\rho_j\) is \(\asymp m/(jh^2)\,d_h|y|^h\). We have \(|y|>y_0\) eventually: the rank-\(h\) Rouché count puts the fixed smallest reciprocal root inside \(y_h/2\), the fixed-rank theorem places it at \(y_0(1+o(1))\), and the moving root is at \(y_h(1+o(1))\). The unweighted off-central estimate at the moving root gives \(d_0=o(d_h|y|^h)\). Consequently it suffices that \(\rho_j d^*/(y_0d_0)=o(m/(jh^2))\).
 
-If \(j/m\to\infty\), the renewal carry calculation bounds this last ratio by \((m/j)(C m/j)^m\), which suffices. On any subsequence with \(j/m\le C\), use the reviewed comparable-threshold first two balances: the extra new balance is exponentially smaller in \(j\) than the following new balance, which is \(O(j)\) times the old first balance. The ratio \(\rho_j d^*/(y_0 d_0)\) is \(\gamma_0\) times the extra new balance divided by \(y_0\). Since \(\gamma_0=O(1+m/j)\), this is again \(o(m/(jh^2))\). These cases exhaust arbitrary growth by subsequences.
+If \(j/m\to\infty\), the renewal carry calculation~\cite{renewal} bounds this last ratio by \((m/j)(C m/j)^m\), which suffices. On any subsequence with \(j/m\le C\), use the comparable-threshold first two balances~\cite{comparable}. Here the extra new balance is exponentially smaller in \(j\) than the following new balance, which is \(O(j)\) times the old first balance. The ratio \(\rho_j d^*/(y_0 d_0)\) is \(\gamma_0\) times the extra new balance divided by \(y_0\). Since \(\gamma_0=O(1+m/j)\), this is again \(o(m/(jh^2))\). These cases exhaust arbitrary growth by subsequences.
 
 The carry constant therefore preserves the strict signed comparison, with the sign reversed by the extra negative reciprocal factor. The matching next rank is \(h+1\), since its two central coefficients are the old ones shifted by one and altered by \(\gamma_h,\gamma_{h+1}\). The moving-rank Rouché argument applies also there with the new degree and residue, and the preceding new rank is exponentially closer to zero. The next inner disk count is now \(h+1\), so the same parity argument gives sign \((-1)^{h+1}\) before the matching root. The old reciprocal root therefore lies strictly between the next roots at ranks \(h\) and \(h+1\). Inverting yields the asserted carry bracket.
 
@@ -695,7 +695,7 @@ The contour and phase estimates also hold on a padded window with \(u\le\varepsi
 \section{Dense regime at bounded coefficient radius}
 \label{sec:dense}
 
-Consider \(n=mj+s\), \(0\le s<j\), with \(j,m\to\infty\) and \(h=o(m)\). This note treats \(h/j\to\infty\) and \(hj/m\) bounded above. It proves simplicity, negativity and the consecutive interlacing comparisons for the root with one-based rank \(k=m-h\) in *increasing* original modulus, including the degree-increasing step. The parameters imply \(m/j^2\to\infty\). The conclusion is \(b_k<a_k<b_{k+1}\) for old and new moduli \(a_k,b_k\). We allow fixed shifts of \(h\) throughout.
+Consider \(n=mj+s\), \(0\le s<j\), with \(j,m\to\infty\) and \(h=o(m)\). This note treats \(h/j\to\infty\) and \(hj/m\) bounded above. It proves simplicity, negativity and the consecutive interlacing comparisons for the root with one-based rank \(k=m-h\) in \emph{increasing} original modulus, including the degree-increasing step. The parameters imply \(m/j^2\to\infty\). The conclusion is \(b_k<a_k<b_{k+1}\) for old and new moduli \(a_k,b_k\). We allow fixed shifts of \(h\) throughout.
 
 \subsection{The positive real radius for a complex modulus}
 \label{sec:the-positive-real-radius-for-a-complex-modulus}
@@ -741,7 +741,7 @@ Write \(M=n/j\) and \(\mu=Mr/j^2\). On positive real \(q\) the closest poles are
 
 For complex \(q\) outside \(|\arg q|<\delta/2\) with fixed small \(\delta>0\), one closest pole dominates by \(O(e^{-c\delta\mu})\) relative error. The squared gap between the smallest two absolute targets is \(4\pi|\arg q|\), and the preceding far-arc and circle bounds still apply. Thus the polynomial does not vanish there.
 
-In \(L=\log q\) near positive real \(q\), select analytic conjugate pole branches \(z_\pm\) with \(z_+\) upper on the real axis. The implicit derivative \(d\log z_\pm/dL=-1/(j+\mathcal M(z_\pm))\) continues them throughout fixed small disks around each real \(L\). For example the map \(j\log(z/z_0)+\log(V(z)/V(z_0))\) is univalent and covers a fixed parameter disk on a log-radius disk of radius \(C/j\) about each starting pole, by comparison with its linear first term. Let \(\Phi\) be the analytic continuation of \(n\arg z_+-\arg K(z_+)\), using half the difference of conjugate logs. Normalize by the geometric mean of the two principal absolute continuations as in the moving pole proof. The two main terms sum to \(\cos\Phi\) in this normalization. The analytic error and its first derivative on smaller disks are \(O(e^{-c\mu})\): throughout a small complex disk all other pole targets have size at least \(3\pi-\delta\), while the two principal ones have size at most \(\pi+\delta\), and the horizontal bounded changes of \(L\) alter \(r\) by a relative \(O(1/j)\). Cauchy's derivative estimate applies to the error written as the analytic normalized polynomial minus the cosine.
+In \(L=\log q\) near positive real \(q\), select analytic conjugate pole branches \(z_\pm\) with \(z_+\) upper on the real axis. The implicit derivative \(d\log z_\pm/dL=-1/(j+\mathcal M(z_\pm))\) continues them throughout fixed small disks around each real \(L\). For example the map \(j\log(z/z_0)+\log(V(z)/V(z_0))\) is univalent and covers a fixed parameter disk on a log-radius disk of radius \(C/j\) about each starting pole, by comparison with its linear first term. Let \(\Phi\) be the analytic continuation of \(n\arg z_+-\arg K(z_+)\), using half the difference of conjugate logs. Use the analytic divisor $2\sqrt{K(z_+)K(z_-)(z_+z_-)^{-n}}$ with branch positive on the real axis. The factors are nonzero in a small disk about each real center, so this branch exists there. The two main terms sum to \(\cos\Phi\) in this normalization. The analytic error and its first derivative on smaller disks are \(O(e^{-c\mu})\): throughout a small complex disk all other pole targets have size at least \(3\pi-\delta\), while the two principal ones have size at most \(\pi+\delta\), and the horizontal bounded changes of \(L\) alter \(r\) by a relative \(O(1/j)\). Cauchy's derivative estimate applies to the error written as the analytic normalized polynomial minus the cosine.
 
 On the real axis,
 
@@ -796,7 +796,7 @@ The positive coefficient saddle for \(p=m-h\) large blocks and residual \(s+hj\)
 \frac{\sigma_h^2}{j^2}\asymp \frac{h}{j}+\frac{h^2}{m}.
 \end{equation*}
 
-After passing to a subsequence, \(j/\sigma_h\) has a limit in \([0,\infty]\). The sparse two-term argument (Section~\ref{sec:sparse}) covers the infinite limit. The signed theta-function limit (Section~\ref{sec:theta}) covers every positive finite limit. For the zero limit, \(h/j+h^2/m\to\infty\). On a further subsequence, \(hj/m\) either tends to infinity or remains bounded. In the first case \(h^2/m\) dominates \(h/j\), so \(h/\sqrt m\to\infty\) and \(h/(m/j)\to\infty\). The moving-pole theorem (Section~\ref{sec:moving-poles}) applies. In the bounded case \(h/j\) dominates up to a constant, hence \(h/j\to\infty\), and the bounded-radius dense argument (Section~\ref{sec:dense}) applies. All four arguments include the prescribed neighboring ranks across a carry and establish ranks among *all* complex roots. This rules out the chosen failure.
+After passing to a subsequence, \(j/\sigma_h\) has a limit in \([0,\infty]\). The sparse two-term argument (Section~\ref{sec:sparse}) covers the infinite limit. The signed theta-function limit (Section~\ref{sec:theta}) covers every positive finite limit. For the zero limit, \(h/j+h^2/m\to\infty\). On a further subsequence, \(hj/m\) either tends to infinity or remains bounded. In the first case \(h^2/m\) dominates \(h/j\), so \(h/\sqrt m\to\infty\) and \(h/(m/j)\to\infty\). The moving-pole theorem (Section~\ref{sec:moving-poles}) applies. In the bounded case \(h/j\) dominates up to a constant, hence \(h/j\to\infty\), and the bounded-radius dense argument (Section~\ref{sec:dense}) applies. All four arguments include the prescribed neighboring ranks across a carry and establish ranks among \emph{all} complex roots. This rules out the chosen failure.
 
 Finally, potential exceptional parameter pairs really are finite: below the asserted \(N\), each \(j>n+1\) gives two constant rows. The proof does not compute \(N\). A finite check through any separately chosen limit therefore does not by itself settle the all-size conjecture.
 
@@ -806,13 +806,25 @@ The complete asymptotic argument and its scope underwent a fresh-context agent-a
 
 \begingroup
 \small
+\paragraph{Subsequent work and attribution, 22 December 2026.}
+For the ordered problem in Alexandersson's original formulation~\cite{oldcat},
+Schubr~\cite{schubr} reports strict windows at fixed thresholds for large sizes
+and all sizes at thresholds two through four. See also the threshold papers
+of Zuo~\cite{zuo} and the revised results of Abdelli~\cite{abdrev}.
+Fang~\cite{gammaDec} reports all sizes and thresholds. At shape $a=1$,
+the rising factorial $(1)_b=b!$ counts all orders of the $b$ blocks.
+Shift one gives consecutive rows, with the same large-block statistic.
+This is a statement comparison. The external proof and its calculations
+await independent verification. None of these reports is an input to the proof above.
+ProgramComputer prepared this paper with AI assistance. OpenAI Codex assisted the revision and a separate agent read the manuscript. The uniform theorem has no Lean or Rocq proof. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ordered-large-blocks/uniform-eventual/README.md}{dated scope and reproduction record}.
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}
-\bibitem{alex} P. Alexandersson, \emph{Open problems regarding real-rootedness, set partitions and trees}. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#openProblemsSetPartitions}{SymCat, ordered set partitions by large blocks}.
+\bibitem{alex} P. Alexandersson, \emph{Open problems regarding real-rootedness, set partitions and trees}. \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{SymCat, ordered set partitions by large blocks}.
 \bibitem{dlmf} NIST Digital Library of Mathematical Functions, \emph{Jacobi's triple product}, \href{https://dlmf.nist.gov/20.5.E9}{equation 20.5.9}.
 \bibitem{fang} C. Fang, \emph{Eventual interlacing of large-block set-partition polynomials}, version 1, \href{https://hexagonmath.org/pdf/2611.01129v1}{Theorem 1, p.~1}, 26 November 2026.
-\bibitem{right} C. Davis, \emph{Initial negative zeros for ordered set partitions}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/f1a5ac298febcfd20b19e1ef3465325eb62e18d6/research/alexandersson-ordered-set-partitions/edge.md}{solved-conjectures, fixed-threshold right-edge argument}, 26 November 2026.
-\bibitem{left} C. Davis, \emph{Largest-modulus zeros of ordered set partition polynomials}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/e39bd018c0f980ff394daa7764272226890c6d14/research/alexandersson-ordered-set-partitions/left-edge.md}{solved-conjectures, fixed-threshold left-edge argument}, 26 November 2026.
+\bibitem{right} Cinna Davis, \emph{Initial negative zeros for ordered set partitions}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/f1a5ac298febcfd20b19e1ef3465325eb62e18d6/research/alexandersson-ordered-set-partitions/edge.md}{solved-conjectures, fixed-threshold right-edge argument}, 26 November 2026.
+\bibitem{left} Cinna Davis, \emph{Largest-modulus zeros of ordered set partition polynomials}, \href{https://github.com/1337isnot1337/solved-conjectures/blob/e39bd018c0f980ff394daa7764272226890c6d14/research/alexandersson-ordered-set-partitions/left-edge.md}{solved-conjectures, fixed-threshold left-edge argument}, 26 November 2026.
 
 \bibitem{fixed} ProgramComputer, \emph{Eventual interlacing for each fixed block threshold}. \href{https://github.com/ProgramComputer/open-math-research/blob/8624d14aef697bf2b515881bdda873228c0b5b50/topics/ordered-large-blocks/all-fixed-thresholds.md}{Reviewed repository version}, 2026.
 
@@ -828,6 +840,16 @@ The complete asymptotic argument and its scope underwent a fresh-context agent-a
 
 \bibitem{package} ProgramComputer, \emph{Uniform eventual interlacing: proofs, reviews and checks}. \href{https://github.com/ProgramComputer/open-math-research/blob/8624d14aef697bf2b515881bdda873228c0b5b50/topics/ordered-large-blocks/uniform-eventual/verification.md}{Reviewed repository version}, 2026.
 
+\bibitem{oldcat} P. Alexandersson, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L421-L429}{Ordered set partitions counted by large blocks}, Symmetric Functions Catalog, 24 November 2026.
+\bibitem{schubr} S. Schubr,
+\href{https://doi.org/10.5281/zenodo.24575152}{Interlacing windows for ordered set partitions counted by large blocks},
+v1, 26 November 2026, Theorems 1.2--1.4, p.~2 and Section 1.2.
+\bibitem{zuo} B. Zuo, ordered partition windows for thresholds
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-two/releases/tag/v1.0.0}{two},
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-three/releases/tag/v1.0.0}{three} and
+\href{https://github.com/AlexZander-666/ordered-partition-threshold-four/releases/tag/v1.0.0}{four}, respective releases v1.0.0, 2026.
+\bibitem{abdrev} K. Abdelli, \href{https://doi.org/10.5281/zenodo.25153586}{Real-rootedness and interlacing for ordered set partitions with big blocks}, v1.2.0, 13 December 2026, Sections 2--3. The general asymptotic discussion is an outline.
+\bibitem{gammaDec} C. Fang, \href{https://doi.org/10.5281/zenodo.25117011}{Zeros of set partitions counted by large blocks}, v1.0.0, 12 December 2026, Chapter 2, Theorem 1, p.~5.
 \end{thebibliography}
 \endgroup
 \end{document}
