@@ -1,8 +1,10 @@
 # Strict interlacing through the first ordered-partition degree increase
 
-**Theorem.** For every threshold $`j\ge2`$, each consecutive pair $`O_{n,j},O_{n+1,j}`$ with a linear old row has simple negative roots and strict oriented interlacing, including the transition from $`n=2j-1`$ to $`2j`$. At equal degrees the new root lies between the old root and zero. At the degree increase the new roots bracket the old root. [Alexandersson’s original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsSetPartitions) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/1)
+**External proof reported, independent check pending.** [Chengyi Fang, v1.0.0, Chapter 2, Theorem 1, p. 5](https://doi.org/10.5281/zenodo.25117011) reports all thresholds and sizes. At shape one the weight of a partition with $b$ blocks is $b!$, counting all block orders. Shift one gives the consecutive pair. [Issue #1](https://github.com/ProgramComputer/open-math-research/issues/1) tracks the review. The following statements describe the repository’s own results.
 
-For a uniform ordered set partition of $`[n]`$, choose any fixed nonempty set of marked block sizes. Every binomial moment of the marked count increases strictly with $`n`$ from the first transition at which that moment can be positive. This includes individual block sizes and yields the signed comparison in the linear band. The endpoint correction for the quadratic row has a separate quantitative bound. Formal verification is ⬜ None.
+**Theorem.** For every threshold $j\ge2$, each consecutive pair $O_{n,j},O_{n+1,j}$ with a linear old row has simple negative roots and strict oriented interlacing, including the transition from $n=2j-1$ to $2j$. At equal degrees the new root lies between the old root and zero. At the degree increase the new roots bracket the old root. [Alexandersson’s original conjecture](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L421-L429) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/1)
+
+For a uniform ordered set partition of $[n]$, choose any fixed nonempty set of marked block sizes. Write $X_n$ for the marked count. Every positive-order binomial moment of $X_n$ increases strictly with $n$ from the first transition at which that moment can be positive. This includes individual block sizes and yields the signed comparison in the linear band. The endpoint correction for the quadratic row has a separate quantitative bound. Formal verification is ⬜ None.
 
 ## Two unrestricted coefficient growth rates
 
@@ -45,7 +47,7 @@ $$
 \mathbb E\binom{X_n}{k}=\frac{[z^n]B(z)^k A(z)^{k+1}}{a_n}\qquad (k\ge1).
 $$
 
-For $`d_{r,k}=[z^r]A^{k+1}`$, convolve the coefficients of $`A^2`$ with those of $`A^{k-1}`$. For a fixed $`n\ge r+1`$ each $`c_{r-s}`$ in the convolution grows to $`c_{r+1-s}`$ by a strictly larger factor than $`a_n`$ grows to $`a_{n+1}`$, by the preceding bound. The other factor has nonnegative coefficients and constant coefficient one. Therefore $`d_{r+1,k}/d_{r,k}>a_{n+1}/a_n`$. Now convolve once more, with $`B^k`$. Each lag $`\ell`$ in that series is at least $`kd\ge1`$, so $`r=n-\ell`$ always satisfies $`n\ge r+1`$. The same strict comparison proves monotonicity when $`n\ge kd`$ because at least one old term is strictly positive. At $`n=kd-1`$ the moment goes from zero to a positive value. This proves the claimed all-size strict growth, including the case of a single marked size. Equivalently the factorial moments grow by the constant factor $`k!`$ times these binomial moments.
+For $d_{r,k}=[z^r]A^{k+1}$, convolve the coefficients of $A^2$ with those of $A^{k-1}$. For a fixed $n\ge r+1$ each $c_{r-s}$ in the convolution grows to $c_{r+1-s}$ by a strictly larger factor than $a_n$ grows to $a_{n+1}$, by the preceding bound. The other factor has nonnegative coefficients and constant coefficient one. Therefore $d_{r+1,k}/d_{r,k}>a_{n+1}/a_n$. Now convolve once more, with $B^k$. Each lag $\ell$ in that series is at least $kd\ge1$, so $r=n-\ell$ always satisfies $n\ge r+1$. The same strict comparison proves monotonicity when $n\ge kd$ because at least one old term is strictly positive. At $n=kd-1$ the moment goes from zero to a positive value. This proves the claimed all-size strict growth, including the case of a single marked size. Multiplying by $k!$ gives the corresponding strict growth of the falling factorial moments.
 
 ## Actual signs through the first degree increase
 
@@ -82,3 +84,15 @@ The last inequality follows from $`5(202/100)(7/10)^3<9\le j`$. Dividing the com
 Run `python3 -B check.py` beside this note and compare with the recorded output. It uses only the standard library. [Exact checker](check.py) · [Recorded output](check-output.txt) The pole estimates concern the classical unrestricted ordered Bell series. The marked factorial-moment identity is obtained by substituting $`1+u`$ in Alexandersson’s reciprocal generating function. The proof gives a partial sign result for the original unweighted statistic and an all-size moment comparison.
 
 [Independent mathematical review of both degree bands](../quadratic-rows/review.md)
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/ordered-large-blocks/first-degree-increase/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
