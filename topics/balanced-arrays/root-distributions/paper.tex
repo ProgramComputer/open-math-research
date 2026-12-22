@@ -9,7 +9,8 @@
 \newcommand{\eps}{\varepsilon}
 \title{Root distributions of balanced binary arrays\\with a common row cap}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026 \quad Revised 22 December 2026}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,6 +19,7 @@ We bound the number of zeros in every fixed disk on a logarithmic scale for the 
 
 Let $a_k$ count the $n\times d$ binary matrices with labeled rows and columns, each column sum $k$, and all row sums at most $r$, where $1\le r\le d$. Set $P(q)=\sum_k a_kq^k$. Its degree is $D=\lfloor nr/d\rfloor$, by filling successive columns in consecutive cyclic intervals of $k$ rows. Its constant term is one. Write $\Z$ for its complex roots counted with multiplicity. Alexandersson asks whether these roots always lie on the negative real axis~\cite{symcat}. The finite bounds below describe root moduli and require no hypothesis about their arguments.
 
+The log of the polynomial at positive arguments is a convex function of log radius. A largest-term estimate controls its size from the array counts. Circular averaging then links its one-sided slopes to the number of zeros in a disk. This approach does not assume that the zeros are real.
 \section{Five limiting counts}
 Throughout, $n,d\to\infty$. The degree and row cap can vary. All limits below hold at every fixed $z>0$. Define
 \[
@@ -140,9 +142,16 @@ For upper-bounded rows put $u=\min(z,1)$, $k=\lfloor Lu\rfloor$; for lower-bound
 \]
 After adding $j\log(sz/d)$ and dividing by $s$, the result tends to $u(1+\log(z/u))$, equal to the upper limit. Lemma~\ref{smooth} costs $O(\log(1+L)/L)$ on this scale. Lemma~\ref{mahler} costs at most $\log\binom nk/(ns)=O((1+\log(d/s))/d)$. Both tend to zero. This proves convergence of the normalized logarithm to the asserted piecewise functions. Their derivatives in $\log z$ agree on either side of $z=1$ and equal $\min(z,1)$ for the cap or $\max(z,1)$ for holes. In the hole interpretation the $\lceil L\rceil$ forced roots contribute one in the limit after normalization by $L$. This proves parts 4 and 5.
 
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/root-distributions/README.md}{dated topic record} for the proof materials and verification status.
 \begin{thebibliography}{9}
 \bibitem{symcat} P. Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. The symmetric functions catalog, accessed November 26, 2026.
-\bibitem{berger} A. Berger. \href{https://arxiv.org/abs/1212.5443}{The connection between the number of realizations for degree sequences and majorization}. arXiv:1212.5443, 2012.
+\bibitem{berger} A. Berger, \href{https://doi.org/10.22108/toc.2017.21469}{Majorization and the number of bipartite graphs for given vertex degrees}, Trans. Comb. 7 (2018), 19--30, Theorem 3.9, p.~28.
 \bibitem{agn} U. Abel, W. Gawronski, and T. Neuschel. \href{https://doi.org/10.1007/s40315-013-0013-3}{Binomial polynomials}. Computational Methods and Function Theory 13 (2013), 163--180.
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+
 \end{thebibliography}
 \end{document}

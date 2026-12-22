@@ -8,7 +8,8 @@
 \newcommand{\q}{\boldsymbol q}
 \title{A sharp coefficientwise comparison for the size of a row in a binary array}
 \author{ProgramComputer}
-\date{Research draft, November 26, 2026}
+\date{November 26, 2026 \quad Revised 22 December 2026}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,7 +44,7 @@ For equality take $n=2K+1$, unrestricted rows and column sums $K$ in the smaller
 
 \section{The exact odds with exchangeable unmarked rows}
 \begin{theorem}\label{th:odds}
-Suppose the unmarked rows have the same size interval and identical weights within each column. Take two vectors of column margins $\boldsymbol a\le\boldsymbol b$. Write
+Suppose $n,d\ge1$. Evaluate all cell weights, including those of the marked row, at nonnegative real numbers. Suppose the unmarked rows have the same size interval and identical weights within each column. Take integer column margins $0\le a_i\le b_i\le n$, written as $\boldsymbol a\le\boldsymbol b$. Write
 \[
 \rho=\max_i\rho_i,\qquad
 \rho_i=\frac{a_i(n-b_i)}{b_i(n-a_i)}\quad (a_i<b_i),\qquad \rho_i=1\quad(a_i=b_i).
@@ -105,9 +106,16 @@ Finally, second quotients strictly greater than four give alternating signs at t
 
 For every fixed $r\ge2$, if $d\to\infty$ and $d^2/n\to c$, the log of the sufficient bound tends to $c/(r-1)$. In contrast the log of the unrestricted binomial second quotient at $k=D-1$ tends to $c/r$. This proves the comparison of regimes in the abstract. A separate finite calculation in the accompanying repository applies concentration to the same weighted-pairing argument at $n=10^6,d=250000,r=127000$.
 
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. Only individual orientation and counting components have Lean proofs. The general inequalities use the written argument.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/marked-row-likelihood/README.md}{dated topic record} for the proof materials and verification status.
 \begin{thebibliography}{9}
 \bibitem{alex} P. Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays}{Balanced arrays of uniform matroids}. The symmetric functions catalog.
 \bibitem{kn} J. Kahn and M. Neiman. Conditional negative association for competing urns. \emph{Random Structures \& Algorithms}, \href{https://doi.org/10.1002/rsa.20395}{doi:10.1002/rsa.20395}. Lemma numbers refer to \href{https://arxiv.org/abs/1001.0610}{arXiv:1001.0610}.
 \bibitem{orient} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/64b3d20d5fa9a8d2eb502de1531969aff6a0fec4/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}.
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+
 \end{thebibliography}
 \end{document}

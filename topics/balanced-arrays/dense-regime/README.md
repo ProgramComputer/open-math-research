@@ -33,3 +33,13 @@ A uniform bound leaves at most $CD\sqrt{n\log(n+1)}/d$ zeros uncertified as simp
 ## Rank-dependent dimension bound
 
 A reviewed all-root theorem applies when $d\ge C_\varepsilon\sqrt{nr/\log n}$ and either $r\le n^{1/5-\varepsilon}$ or $d\ge n^{3/4+\varepsilon}$, for each fixed $0<\varepsilon<1/5$ and all sufficiently large $n$. It gives all simple negative zeros down to order $\sqrt{n/\log n}$ for fixed caps. **⬜ None** for Lean or Rocq. [Rank-dependent theorem, proof and verification](rank-dependent/README.md)
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/dense-regime/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

@@ -10,7 +10,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Binomial normalization of weighted binary matrices\ with interval row degrees}
 \author{ProgramComputer}
-\date{26 November 2026}
+\date{26 November 2026 \quad Revised 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,7 +18,9 @@ Fix intervals for the row sums of a binary matrix and arbitrary nonnegative weig
 \end{abstract}
 
 \section{Margin profiles}
-For $n,d\ge1$, let $A(q)$ be the sum of the weights of labeled binary $n\times d$ matrices with column profile $q\in\{0,\ldots,n\}^d$ and row $i$ having size in $[L_i,U_i]\subseteq[0,d]$. An occupied cell contributes a factor $w_{ij}\ge0$. Write
+Alexandersson asks whether the diagonal polynomial has only real roots when the row cap is $r$ and all cell weights equal one. Its coefficient of $t^k$ is $A(k,\ldots,k)$. To compare successive coefficients, we first allow the column sums to vary independently.
+
+For $n,d\ge1$, let $A(q)$ be the sum of the weights of labeled binary $n\times d$ matrices with column profile $q\in\{0,\ldots,n\}^d$ and row $i$ having size in $[L_i,U_i]\subseteq[0,d]$ with integer endpoints. An occupied cell contributes a factor $w_{ij}\ge0$. Write
 \[
  B(q)=A(q)\bigg/\prod_{j=1}^d\binom n{q_j}.
 \]
@@ -92,7 +94,7 @@ Write $f_k(S)$ for the weight with marked mask $S$ and let $Z(v)$ count residual
  =w_{\star i}\frac{k}{n-k}\frac{B_N(v_k-e_i)}{B_N(v_k)},\qquad
  B_N(v)=Z(v)\bigg/\prod_j\binom N{v_j}.
 \]
-In the common range of positive sizes, Theorem~\ref{normal} shows the last ratio at $b$ is at least its value at $a$. For $\lambda=b(n-a)/[a(n-b)]$, the density $f_b(S)/(\lambda^{|S|}f_a(S))$ consequently increases along inclusions. At margin $a$, adjacent marked-size slices admit an inclusion coupling when the other row caps are at most three \cite{marked,chan}. Averaging the density over this coupling makes $F_b(j)/(\lambda^j F_a(j))$ nondecreasing in $j$ throughout the interval. Cross multiply, then allow zero weights by continuity of the finite sums.
+The cap restriction is needed for the inclusion coupling. In the common range of positive sizes, Theorem~\ref{normal} shows the last ratio at $b$ is at least its value at $a$. For $\lambda=b(n-a)/[a(n-b)]$, the density $f_b(S)/(\lambda^{|S|}f_a(S))$ consequently increases along inclusions. At margin $a$, adjacent marked-size slices admit an inclusion coupling when the other row caps are at most three \cite{marked,chan}. Averaging the density over this coupling makes $F_b(j)/(\lambda^j F_a(j))$ nondecreasing in $j$ throughout the interval. Cross multiply, then allow zero weights by continuity of the finite sums.
 \end{proof}
 
 \section{A nonreal marginal}
@@ -103,6 +105,11 @@ Give four rows the intervals $[0,1],[1,3],[2,2],[2,2]$, use three columns and un
 \]
 The cubic discriminant is $-695$. Thus Lemma~\ref{ulc} need not arise from a real-rooted column marginal. The example leaves the original common-cap, common-quota question open.
 
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/weighted-normalization/README.md}{dated topic record} for the proof materials and verification status.
 \begin{thebibliography}{9}
 \bibitem{symcat} P. Alexandersson, \emph{Balanced arrays of uniform matroids}, SymCat, \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays}{original conjecture}.
 \bibitem{app} J. Kahn and M. Neiman, \emph{A strong log-concavity property for measures on Boolean algebras}, \href{https://doi.org/10.1016/j.jcta.2011.02.007}{J. Combin. Theory Ser. A}.
@@ -110,5 +117,7 @@ The cubic discriminant is $-695$. Thus Lemma~\ref{ulc} need not arise from a rea
 \bibitem{chan} S. H. Chan, \emph{Normalized matching property for competing urn models}, \href{https://arxiv.org/abs/2509.06273}{arXiv:2509.06273}.
 \bibitem{repo} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/106ccf3/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}.
 \bibitem{marked} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/d67335eb435d232228e6165afa6c28f1e4670f50/topics/balanced-arrays/marked-row-likelihood}{How a column-quota increase changes one row}, including the inclusion coupling for row caps at most three.
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+
 \end{thebibliography}
 \end{document}

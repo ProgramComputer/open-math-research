@@ -37,4 +37,4 @@ For $`e^v=1/2,1,2`$, the certified counts at the respective test radii $`(e^v)^{
 
 For a rational input to a logarithm, the checker reduces by powers of two and uses the power series for $`2\,\mathrm{atanh}((x-1)/(x+1))`$ on $`1\le x\le2`$. It bounds the omitted positive tail geometrically. All decisions are exact and use no numerical root or logarithm approximations.
 
-At $`n=10^6`$, $`d=250000`$, $`r=127000`$, the finite theorem with $`\delta=1/32`$ places between 324,834 and 341,833 roots in the disk of radius $`2^{-250000}`$. The computation bounds the error by $`17/2000`$ at $`v=-\log 2`$. This is a certified interval obtained without expanding the polynomial. Its exact count is unknown here.
+At $n=10^6$, $d=250000$, $r=127000$, the finite theorem with $\delta=1/32$ places between 324,834 and 341,833 roots in the disk of radius $2^{-250000}$. The computation bounds the error by $17/2000$ at $v=-\log 2$. This is a certified interval obtained without expanding the polynomial. The [later proof](../../dense-regime/below-cap/finite-aspect/README.md) gives the exact count of 333,333.

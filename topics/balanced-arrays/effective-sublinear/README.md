@@ -71,3 +71,14 @@ Run `python3 -IB verify-angular.py` from this directory. The replay checks the c
 At $`n=4d^2`$ and $`k=d^2`$ the geometric node eventually gives the wrong sign for every $`\lceil d/2\rceil\le r<d`$. The polynomial still has simple negative roots. More generally the limiting sign below the cap at quadratic aspect is governed by an explicit cosine. [Proof of the sign limit](square-phase.md) · [Independent calculation](square-phase-review.md)
 
 On 26 November 2026, searches for “balanced arrays” with “uniform matroids”, real-rootedness and Fourier signs in the public literature, GitHub issues and repositories, and web-indexed X results did not locate a separate proof of these growing-dimension sign statements. The journal literature includes fixed-exponent binomial polynomials. GitHub and X indexing are incomplete, and this search establishes no priority claim. [Primary statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays) · [Author’s issue](https://github.com/PerAlexandersson/RealRooted/issues/2005) · [Binomial polynomials](https://doras.dcu.ie/31197/1/Binomialpolynomials.pdf)
+
+## Check the published manuscripts
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run these commands from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/effective-sublinear/angular.tex
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/effective-sublinear/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

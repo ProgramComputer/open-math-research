@@ -1,0 +1,25 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "c6455e237a7ce3773fd4cb0db39d79b0b3bd01e45af2a819dc9ebb04975a7e4c",
+    "manuscript-review.md": "3aa89f7ad4c9b7e4cefd325bf6e39be716ce1bc5fe3f82196b6c010c7e43cae0"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "2256c81ad5a90b00512baeb0ac919a657f48217a6bfccd83edfba68c9e4280e3",
+    "main-proof.tex": "037b1e2d968c8e2395fc1becd07f612f8ef593916bc9a7f02e3736d38c69eeb1",
+    "analytic-angular-signs.tex": "8df0428404043d4b2485c4d58ca5ff96f3c6a00148940ba54f43471c38de27f0",
+    "sparse-fixed-profile-global-localization.tex": "68cbd9023388d6ba6ad4928bb2a5d7607cd1735af0c8a16637e4bf90c075899b",
+    "sparse-fixed-profile-edgeworth.tex": "47fd7443ac05bf49b4a0d89848978d66ee0540b6b043580ba2a2cef2db9cd0e9",
+    "edgeworth-bounded-rank-ratio.tex": "81a4a99cfd3153228a1b8acdd911376d3788c1c09984feba5acf8115e7275025",
+    "edgeworth-finite-lower-overlap.tex": "3189e4dc9f9848b9c58047b79de1fd0967568e8ccb8160e163e2fb208e0c09ab",
+    "sublinear-b-generic-upper-transfer.tex": "673e0b7ba00d33a736913c8f69fa6a04fc07f0f85fa0dbaf2f4947078e521ab6",
+    "paper.pdf": "f4c24cac2f7f8bbecaa3d9521c15b346de3c2ead3579f42413eac2975268cfb9"
+  }
+}

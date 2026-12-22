@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Real zeros of balanced arrays with a logarithmic dimension bound}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026 \quad Revised 22 December 2026}
 \begin{document}
 \maketitle
 
@@ -27,6 +27,7 @@ estimate reduce the local coefficient ratios to scalar capped-binomial
 saddles. Near saturation the ratios give direct term separation.
 Elsewhere an alternating Gaussian sum gives the required sign.
 \end{abstract}
+Alexandersson asks for real-rootedness at every height, dimension and cap. We prove it here for sufficiently large dimensions. The two density estimates in the enumeration step overlap. This allows one uniform error bound when a sequence crosses between the two ranges.
 
 Theorem~\ref{thm:logarithmic} gives a growing-dimension range of Alexandersson's
 balanced-array conjecture for uniform matroids \cite{Alex}. The
@@ -461,6 +462,11 @@ proof of Theorem~\ref{thm:main}.
 \input{sparse-enumeration.tex}
 \input{uniform-lattice-lemma.tex}
 
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/README.md}{dated topic record} for the proof materials and verification status.
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{Alex}
@@ -496,7 +502,9 @@ Asymptotic enumeration of digraphs and bipartite graphs by degree sequence,
 ProgramComputer,
 \emph{An orientation proof of normalized log-concavity for balanced arrays},
 Open Math Research, 2026.
-\href{https://github.com/ProgramComputer/open-math-research/blob/research/topics/balanced-arrays/orientation-normalization.md}
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}
 {Repository proof}.
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+
 \end{thebibliography}
 \end{document}

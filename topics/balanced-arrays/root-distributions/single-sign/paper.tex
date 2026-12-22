@@ -6,7 +6,8 @@
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Sharp coefficient thresholds for counting zeros on geometric circles}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026 \quad Revised 22 December 2026}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -85,7 +86,7 @@ The bound one is attained by $3+5z+3z^2$, with a boundary pair at $k=1$. The str
 Suppose the coefficients are log-concave. At any single index $0<k<D$ with $G_k>4$, the polynomial has exactly $k$ zeros inside the geometric circle and none on it, and $(-1)^kP(-v)>0$. The conclusion also holds at $G_k=4$ when $D\ge3$.
 \end{theorem}
 \begin{proof}
-Here $t\le1/2$. Log-concavity implies that on either side all outward ratios are at most $t$, so the numbers $2^jw_j$ are nonincreasing for $j\ge1$, starting at $2t$ and eventually zero. Summation by parts expresses the side as a nonnegative weighted sum of $S_m(z)=\sum_{j=1}^m(z/2)^j$ or their conjugates, with weights totaling $2t$. For $|z|=1$ and $u=z/2$,
+On the chosen side put $w_j=a_{k\pm j}v^{\pm j}/a_k$ with consistent signs, taking zero outside the support. Here $t\le1/2$. Log-concavity implies that on either side all outward ratios are at most $t$, so the numbers $2^jw_j$ are nonincreasing for $j\ge1$, starting at $2t$ and eventually zero. Summation by parts expresses the side as a nonnegative weighted sum of $S_m(z)=\sum_{j=1}^m(z/2)^j$ or their conjugates, with weights totaling $2t$. For $|z|=1$ and $u=z/2$,
 \[
  \Re(1+2S_m(z))=\Re\frac{1+u-2u^{m+1}}{1-u}
  \ge\frac{3/4-3\cdot 2^{-m-1}}{|1-u|^2}\ge0.
@@ -100,7 +101,7 @@ Let $a_k$ count the labeled $n\times d$ zero-one matrices with all columns of su
                   \left(1+\frac1{n-i}\right)\right]^d
      \ge \exp\!\left(\frac{4d}{n+2}\right).
 \]
-The last step uses $\log(1+1/i)\ge1/(i+1)$ and the harmonic-mean inequality. The logarithmic inequality here is strict for each positive finite $i$. Therefore $2d\ge(n+2)\log(3/2)$ implies $G_i>9/4$ for every internal $i$. The higher condition $3d\ge(n+2)\log 2$ gives the full angular monotonicity of Theorem~\ref{min}. Throughout the former range Theorem~\ref{one} confines both disk counts to $[k-1,k+1]$ at every geometric radius, even in the transition where the signs are unknown. For example, for $n=10^6$, $d=250000$, and $r=127000$ this covers every one of the 5,518 root positions left between previously certified inner and outer intervals~\cite{switching}. These radii depend on the actual coefficients. This does not classify the roots in that annulus. Positive signs at any consecutive block of geometric radii certify individual simple negative roots between successive radii. The disk counts order the radii, and the intermediate value theorem with the alternating signs gives one root in each annulus of count one. To use this in the finite transition band, one still needs the signs for the actual capped coefficients.
+The last step uses $\log(1+1/i)\ge1/(i+1)$ and the harmonic-mean inequality. The logarithmic inequality here is strict for each positive finite $i$. Therefore $2d\ge(n+2)\log(3/2)$ implies $G_i>9/4$ for every internal $i$. The higher condition $3d\ge(n+2)\log 2$ gives the full angular monotonicity of Theorem~\ref{min}. Throughout the former range Theorem~\ref{one} confines both disk counts to $[k-1,k+1]$ at every geometric radius, even where these estimates alone leave the signs undetermined. For example, for $n=10^6$, $d=250000$, and $r=127000$ this covers every one of the 5,518 root positions left between previously certified inner and outer intervals~\cite{switching}. These radii depend on the actual coefficients. This does not classify the roots in that annulus. Positive signs at any consecutive block of geometric radii certify individual simple negative roots between successive radii. The disk counts order the radii, and the intermediate value theorem with the alternating signs gives one root in each annulus of count one. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/finite-aspect/marked-row/complete-instance/README.md}{subsequent marked-row argument} certified all 508,000 simple negative roots for this instance.
 
 For an application of Theorem~\ref{four} outside this dimension range take $n=10^8,d=100,r=50$. At $k=D-64=49999936$ the prior finite curvature inequality~\cite{upper} gives
 \[
@@ -108,6 +109,11 @@ For an application of Theorem~\ref{four} outside this dimension range take $n=10
 \]
 Its hypotheses and bound persist at all higher internal indices. The resulting disk counts, signs and the leading sign isolate the 64 largest roots as simple and negative. The prior proof counted 64 distinct negative outer roots and proved simplicity of the outermost 42. This calculation concerns the original labeled arrays and uses no evaluated coefficient vector.
 
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/root-distributions/single-sign/README.md}{dated topic record} for the proof materials and verification status.
 \begin{thebibliography}{9}
 \bibitem{alex} P. Alexandersson. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}. The symmetric functions catalog.
 \bibitem{fejer} A. P. Solodov. \href{https://doi.org/10.1070/SM8633}{A sharp lower bound for the sum of a sine series with convex coefficients}. Sb. Math. 207 (2016), Sections 1--2.
@@ -116,5 +122,7 @@ Its hypotheses and bound persist at all higher internal indices. The resulting d
 \bibitem{orientation} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/634a1e212f243289667f917cbb86664d2c81f127/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, 2026.
 \bibitem{switching} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/pull/173}{Row deficits and the outer roots of balanced binary arrays}, 2026.
 \bibitem{upper} ProgramComputer. \href{https://github.com/ProgramComputer/open-math-research/blob/634a1e212f243289667f917cbb86664d2c81f127/topics/balanced-arrays/effective-upper-curvature/proof.md}{An effective upper-edge coefficient inequality for actual balanced arrays}, final section, 2026.
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+
 \end{thebibliography}
 \end{document}
