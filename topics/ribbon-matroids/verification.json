@@ -858,7 +858,15 @@
         "draft_title": "Outerplanarity from the Z-polynomial of a graphic matroid",
         "draft_date": "2026-11-25"
       },
-      "relationship": "Unknown. This audit verifies the preexisting repository argument."
+      "superseded_relationship": "Unknown. This audit verifies the preexisting repository argument.",
+      "relationship": "SymCat credits independent proofs by Steve Raj and ProgramComputer on 25 November 2026. Both delete noncrossing chords to reduce to a cycle. The audit concerns ProgramComputer's proof.",
+      "credit_update": {
+        "supersedes": "The earlier single-author credit and uncertainty about the relationship between the proofs.",
+        "joint_credit_utc": "2026-11-26T18:49:58Z",
+        "joint_credit_source": "https://github.com/PerAlexandersson/symmetricfunctions.com/blob/a3fef6450ca1a091e543c65d89b49a0d302c0a8d/tex-source/schubertMatroidZ.tex#L192-L205",
+        "catalog_source": "https://github.com/PerAlexandersson/symmetricfunctions.com/blob/3ea0aadabdf353c0f7eee0c76d238c2190559210/tex-source/schubertMatroidZ.tex#L348-L367",
+        "checked_on": "2026-12-22"
+      }
     },
     "blind_coverage_review": {
       "file": "topics/ribbon-matroids/formal-coverage-review.md",

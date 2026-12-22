@@ -6,7 +6,7 @@ $$
  Z_M(t)=N_{r+1}(t)=\sum_{i=0}^r\frac{1}{r+1}\binom{r+1}{i}\binom{r+1}{i+1}t^i .
 $$
 
-Its $r$ roots are simple and negative. For $r\ge2$, the same formula holds for the cycle matroid of a convex $(r+1)$-gon together with any collection of noncrossing diagonals. [Alexandersson's ribbon conjecture, item 4](https://github.com/PerAlexandersson/RealRooted/issues/2650) · [SymCat statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsGraphs)
+Its $r$ roots are simple and negative. For $r\ge2$, the same formula holds for the cycle matroid of a convex $(r+1)$-gon together with any collection of noncrossing diagonals. [Alexandersson's ribbon conjecture, item 4](https://github.com/PerAlexandersson/RealRooted/issues/2650) · [SymCat conjecture, 24 November 2026](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L496-L506)
 
 **Deletion lemma.** Suppose a simple graph $G=H_1\cup H_2$ is a parallel connection along an edge $e=uv$. Thus the two sides meet only in $u,v,e$. Suppose both graphs $H_i-e$ are connected. Then $Z_{M(G)}=Z_{M(G-e)}$.
 

@@ -2,7 +2,7 @@
 
 Let $C_n(t)$ count Catalan words by strict peaks. The argument below gives $\lfloor(n-1)/2\rfloor$ simple negative zeros for every $n\ge150$, and the exact prefix verifies the remaining rows. Together they establish all-row real-rootedness. The proof of strict consecutive interlacing uses these bounds and the two effective endpoint comparisons.
 
-The four branch points, the radial cut expansion, and the phase-index method are from the public eventual theorem. The new estimates bound all the required phase-node errors explicitly and supply an effective overlap with the checked prefix. [Prior eventual theorem, §§1, 2 and 5](https://github.com/1337isnot1337/solved-conjectures/blob/research/research/alexandersson-catalan-peaks/EVENTUAL-ZEROS.md) · [Alexandersson's conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjCatalanWordPeaks)
+The four branch points, the radial cut expansion, and the phase-index method are from the public eventual theorem. The new estimates bound all the required phase-node errors explicitly and supply an effective overlap with the checked prefix. [Prior eventual theorem, §§1, 2 and 5](https://github.com/1337isnot1337/solved-conjectures/blob/research/research/alexandersson-catalan-peaks/EVENTUAL-ZEROS.md) · [Alexandersson's conjecture](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L315-L340)
 
 ## Exact rays and the checkpoint range
 

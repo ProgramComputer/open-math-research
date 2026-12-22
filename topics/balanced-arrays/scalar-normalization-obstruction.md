@@ -1,6 +1,6 @@
 # An obstruction to extending the corank-one determinant
 
-The [corank-one proof](no-full-row.md) realizes a factorially normalized polynomial $T_n$ using a nested unit lower triangular matrix $A$ with nonnegative minors. Expanding $\det(A_n-qU_n)$ along its last row forces
+The [corank-one proof](no-full-row.md) realizes a factorially normalized polynomial $T_n$ using a nested unit lower triangular matrix $A$ with nonnegative minors. The [manuscript, Section 4](no-full-row.pdf#page=4) gives the diagonal scalings explicitly. Expanding $\det(A_n-qU_n)$ along its last row forces
 $$
 T_n=T_{n-1}+A_{n,n-1}qT_{n-2}+A_{n,n-2}q^2 T_{n-3}+\cdots+A_{n,1}q^{n-1}T_0.
 $$
@@ -21,4 +21,4 @@ This is convex in $a$. Its endpoint values are $23/68$ and $1172/1377$, both les
 
 If $a>4$, write $b_n=a_{n,1}/n^a$ for $n\ge1$. There are at most $n^4$ ways to choose one entry in each of four columns, so $b_n\to0$, whereas $b_2=6/2^a>0$. The linear coefficient gives $A_{n,n-1}=b_n-b_{n-1}$ for $n\ge2$. These entries cannot all be nonnegative.
 
-This excludes a scalar determinant with the specified upper shift, nested triangular matrix and normalization. Real-rootedness of the original $U(2,4)$ rows remains open. The obstruction leaves room for a matrix with additional states tracking rows with exactly one zero. [Published finite coefficient archive](results/source_range.jsonl)
+This excludes a scalar determinant with the specified upper shift, nested triangular matrix and normalization. The [separate four-column proof](four-columns/README.md) gives simple negative zeros for the original $U(2,4)$ rows at every row count. Consecutive interlacing at every row count remains open. The obstruction leaves room for a matrix with additional states tracking rows with exactly one zero. [Published finite coefficient archive](results/source_range.jsonl)

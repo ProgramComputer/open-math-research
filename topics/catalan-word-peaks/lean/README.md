@@ -4,7 +4,7 @@ Lean defines the strict-peak counting polynomial directly by enumerating
 Catalan words. Words have zero first letter and adjacent increases at most
 one. The bound on each letter identifies the finite alphabet with the
 original nonnegative-integer word definition. Strict peaks use three
-consecutive letters with the middle letter strictly largest. [Alexandersson's conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjCatalanWordPeaks) · [Baril et al., definition and generating function](https://arxiv.org/html/2404.05672v1#S5.Thmtheorem1)
+consecutive letters with the middle letter strictly largest. [Alexandersson's conjecture](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L315-L340) · [Baril et al., definition and generating function](https://arxiv.org/html/2404.05672v1#S5.Thmtheorem1)
 
 The unconditional combinatorial results are in [CatalanStrictPeaks.lean](CatalanStrictPeaks.lean).
 Theorem `coeff_C` gives each coefficient as the cardinality of the set of

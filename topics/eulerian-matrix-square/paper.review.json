@@ -1,0 +1,24 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "2017b5d0693903289920054505b77a82b393af6409b88752cdca62867116af39",
+    "verification.json": "05e94469929f271960dd9fd38f95d6db394277f0815e604b07af2d4764d64f29",
+    "manuscript-review.md": "7c95d35051421ddc2f5eda038f320a8cf598971a8353439285156dbc237ae545"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "Xie",
+    "Kapre",
+    "352"
+  ],
+  "excluded": [
+    "the conjecture has been settled"
+  ],
+  "files": {
+    "paper.tex": "7ffbafa8b64710011c267e6dc78d460aecef7077d608ed2c94b07e51faab011d",
+    "paper.pdf": "ab34344657070c48eb06ae9620cb965d592180838d22dffe087c4e62b63ea270"
+  }
+}

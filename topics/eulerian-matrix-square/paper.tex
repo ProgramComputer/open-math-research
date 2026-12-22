@@ -13,21 +13,23 @@
 \newcommand{\Log}{\operatorname{Log}}
 \newcommand{\RR}{\mathbb R}
 \newcommand{\CC}{\mathbb C}
-\hypersetup{pdftitle={Zeros of the Eulerian matrix square and extreme zeros of its powers}}
+\hypersetup{pdftitle={Zeros of the Eulerian matrix square and extreme zeros of its powers},pdfauthor={ProgramComputer}}
 
 \begin{document}
 \begin{center}
 {\LARGE Zeros of the Eulerian matrix square\par}
 \vspace{0.2\baselineskip}
 {\LARGE and extreme zeros of its powers\par}
+\medskip ProgramComputer\par
+\smallskip 25 November 2026 \quad Revised 22 December 2026
 \end{center}
 \begin{abstract}
-Let \(A\) be the shifted Eulerian matrix, whose entry \(A(n,k)\) counts permutations of \([n]\) with \(k-1\) descents. For the row polynomials of the ordinary square \(A^2\), we prove that all nonzero zeros in each fixed closed disk are eventually simple and negative, with local interlacing of successive rows in each fixed annulus. The logarithms of the magnitudes have a Cauchy limit with scale \(\pi\). At least \(n-O(n^{2/3})\) simple negative zeros of row \(n\) lie in a window \(|\log(-x)|=O(n^{1/3})\). We also give asymptotic formulas and successive-row inequalities at each fixed extreme rank. At the large-modulus end of a fixed ordinary power \(A^p\), the zeros occur in clusters of \(p\) at successive exponential scales. The proofs use Eulerian pole expansions, a factorial integral, and coefficient limits on exponential scales.
+Let \(A\) be the shifted Eulerian matrix, whose entry \(A(n,k)\) counts permutations of \([n]\) with \(k-1\) descents. For the row polynomials of the ordinary square \(A^2\), we prove that all nonzero zeros in each fixed closed disk are eventually simple and negative, with local interlacing of successive rows in each fixed annulus. The logarithms of the magnitudes have a Cauchy limit with scale \(\pi\). At least \(n-O(n^{2/3})\) simple negative zeros of row \(n\) lie in a window \(|\log(-x)|=O(n^{1/3})\). We also give asymptotic formulas and successive-row inequalities at each fixed extreme rank. At the large-modulus end of a fixed ordinary power \(A^p\), the zeros occur in clusters of \(p\) at successive exponential scales. For the square we prove strict alternation at the first two ranks at each end for every \(n\ge3\). The proofs use Eulerian pole expansions, a factorial integral, and coefficient limits on exponential scales.
 \end{abstract}
 
 \section{Results}
 
-Let \(e_{n,j}\) count permutations of \([n]\) with \(j\) descents, with entries outside \(0\le j\le n-1\) equal to zero for \(n\ge1\). Write \(A(n,k)=e_{n,k-1}\) for \(n,k\ge1\), \(A(0,0)=1\), and \(A(n,0)=0\) for \(n\ge1\). Let
+Let \(e_{n,j}\) count permutations of \([n]\) with \(j\) descents (indices \(i<n\) with \(\pi(i)>\pi(i+1)\)), with entries outside \(0\le j\le n-1\) equal to zero for \(n\ge1\). Write \(A(n,k)=e_{n,k-1}\) for \(n,k\ge1\), \(A(0,0)=1\), and \(A(n,0)=0\) for \(n\ge1\). Let
 \[
  A_n(t)=\sum_k A(n,k)t^k,\qquad
  S_{n,p}(x)=\sum_k (A^p)(n,k)x^k,\qquad n,p\ge1.
@@ -36,7 +38,7 @@ The matrix product is ordinary multiplication. The polynomial \(S_{n,p}\) is mon
 \begin{equation}\label{eq:row}
  xH_n(x)=\sum_{k=1}^n A(n,k) A_k(x),\qquad H_n(0)=n!.
 \end{equation}
-Mao and Wang ask whether every row polynomial of \(A^2\) has only real nonpositive zeros \cite[Conjecture 4.1]{MW}. The same conjecture has a Delannoy clause, for which an all-row proof has been posted separately \cite{Delannoy}. The results below concern the Eulerian clause, which remains open over all rows and all root ranks.
+Mao and Wang ask whether every row polynomial of \(A^2\) has only real nonpositive zeros \cite[Conjecture 4.1]{MW}. The same conjecture has a Delannoy clause, for which an all-row argument has been proposed separately \cite{Delannoy}. The difficulty for the Eulerian clause is uniformity. A proof on each fixed annulus alone cannot exclude nonreal roots tending to zero or infinity. We combine a pole calculation on annuli with direct coefficient estimates at the ends. Section~\ref{sec:effective} makes the two extreme ranks at each end effective for all rows of degree at least three before removing the origin.
 
 \begin{theorem}\label{thm:bulk}
 For each \(0<R_0<R_1<\infty\), all zeros of \(H_n\) in \(R_0\le |x|\le R_1\) are simple and negative for sufficiently large \(n\). Between two consecutive zeros of either of \(H_n,H_{n+1}\) in this annulus there is exactly one zero of the other.
@@ -198,7 +200,7 @@ Also \(u_w=1+O(1/\lambda)\), \(u_w-u_R=O(|\vartheta|/\lambda^2)\), and \(\Phi_w(
 \end{lemma}
 
 \begin{proof}
-On the neighborhood in \eqref{eq:phase}, \(\Phi_w(u)+\log\lambda\) and its first three derivatives are uniformly within \(O(1/\lambda)\) of those of \(\log u-u\). Indeed \(\log(Nwu)=\lambda+\ii\vartheta+\Log u\), while \((Nwu)^{-1}=O(e^{-\lambda})\) there. Rouch\'e's theorem for the derivatives on a small circle about \(1\) gives the unique saddle, which satisfies \(u_w=1+O(1/\lambda)\). It is holomorphic in \(w\) wherever the prescribed branches are holomorphic, by the implicit function theorem. At positive \(R\) the saddle is real by uniqueness. At fixed radius, direct differentiation of \eqref{eq:phase} with respect to the angle shows that its first \(u\)-derivative changes by \(O(|\vartheta|/\lambda^2)\), uniformly on a small disk about \(1\). The contribution from the middle logarithm is \(O(|\vartheta|e^{-\lambda})\). Integrating \(\Phi''_w=-1+O(1/\lambda)\) along the segment between \(u_R\) and \(u_w\) proves \(u_w-u_R=O(|\vartheta|/\lambda^2)\).
+On the neighborhood in \eqref{eq:phase}, \(\Phi_w(u)+\log\lambda\) and its first three derivatives are uniformly within \(O(1/\lambda)\) of those of \(\log u-u\). Here \(\log(Nwu)\) denotes the continuous branch \(\lambda+\ii\vartheta+\Log u\) on this neighborhood, including when the argument crosses the principal cut. We have \((Nwu)^{-1}=O(e^{-\lambda})\) there. Rouch\'e's theorem for the derivatives on a small circle about \(1\) gives the unique saddle, which satisfies \(u_w=1+O(1/\lambda)\). It is holomorphic in \(w\) wherever the prescribed branches are holomorphic, by the implicit function theorem. At positive \(R\) the saddle is real by uniqueness. At fixed radius, direct differentiation of \eqref{eq:phase} with respect to the angle shows that its first \(u\)-derivative changes by \(O(|\vartheta|/\lambda^2)\), uniformly on a small disk about \(1\). The contribution from the middle logarithm is \(O(|\vartheta|e^{-\lambda})\). Integrating \(\Phi''_w=-1+O(1/\lambda)\) along the segment between \(u_R\) and \(u_w\) proves \(u_w-u_R=O(|\vartheta|/\lambda^2)\).
 
 Let \(b=\Re u_w\). Taylor expansion at the saddle gives
 \[
@@ -450,34 +452,180 @@ Write \(y_j=-z_j\). Around each such center take a disk of radius \(a y_j^2/N\) 
 
 Choose fixed \(K>2/\eta\) and put \(J=\lfloor K\sqrt N\rfloor\). Since \(u f'(u)\to1\), we have \(Nf'(J)\sim \sqrt N/K\), and \(r_J\ge e^{-\eta\sqrt N}\) for large \(n\). The small-circle counts therefore overlap the two-pole range and finish the proof for the closed unit disk. Combining with Theorem \ref{thm:bulk} on any fixed annulus outside the unit circle proves Theorem \ref{thm:disk}.
 
+\section{Two roots at each end in every row}\label{sec:effective}
+
+For the first two ranks at either end we can remove the unspecified
+threshold from Theorem~\ref{thm:extreme} when $p=2$. This also gives
+information about rows beyond the finite computations but below the
+unknown threshold of the eventual theorem.
+
+\begin{theorem}\label{thm:pairs}
+For every $n\ge3$ the two smallest and the two largest zeros of $H_n$
+in modulus are simple and negative. Write $s_{n,j}$ for the $j$th
+smallest modulus and $b_{n,j}$ for the $j$th largest, counting all
+complex roots with multiplicity. Then
+\[
+\begin{aligned}
+s_{n+1,1}&<s_{n,1}<s_{n+1,2}<s_{n,2}<s_{n+1,3},\\
+b_{n+1,1}&>b_{n,1}>b_{n+1,2}>b_{n,2}>b_{n+1,3}.
+\end{aligned}
+\]
+\end{theorem}
+
+\subsection{Small moduli from row 256}
+Use $N=n+1$ and $p_i=[x^i]H_n$. By \eqref{eq:poles}, for $i\ge1$,
+\[
+ \left|\frac{A_n(i+1)}{n!\rho_i^N}-1\right|
+ \le 2\sum_{m\ge1}\left(1+\frac{4\pi^2m^2}{\log^2(i+1)}\right)^{-N/2}.
+\]
+Replacing $N$ by $2$ and integrating the decreasing summand from
+zero to infinity bounds the right-hand side by $\log(i+1)/2$.
+Alternatively, dropping the $1$ and using $\sum m^{-N}\le2$ gives
+$4(\log(i+1)/(2\pi))^N$. Thus
+$0\le p_i\le A_n(i+1)\le(i+1)n!\rho_i^N$ by $e_{k,i}\le(i+1)^k$.
+
+Write $c_1=\log2$, $c_2=\log3/(2\log2)$ and $q=c_1/c_2$.
+We have $2/3<c_1<7/10$, $c_1<c_2<4/5$ and $q<9/10$.
+Indeed the first term for $v=2$ and first three terms for $v=3$ in
+$\log v=2\sum_{j\ge0}((v-1)/(v+1))^{2j+1}/(2j+1)$ give
+$\log2>2/3$ and $\log3>109/100$. The cubic Taylor sum for $e^{7/10}$
+exceeds $2$, and $3^5<2^8$ gives $c_2<4/5$ and $\log3<6/5$.
+
+Since $e_{k,1}=2^k-k-1$, reversal symmetry yields
+$p_1=A_n(2)-(n+3)n!/2$. Equation~\eqref{eq:coef} gives
+$0\le3^k-e_{k,2}\le(k+1)2^k$, hence
+$0\le A_n(3)-p_2\le(n+1)A_n(2)$.
+The pole estimates and $\pi>3$ now give
+$|p_j/(n!\rho_j^N)-1|\le\delta_j$ for $j=1,2$, where
+\[
+ \delta_1=4(1/8)^N+\tfrac{n+3}{2}(7/10)^N,\qquad
+ \delta_2=4(1/5)^N+2(n+1)(4/5)^N.
+\]
+Put $D_j=\rho_j c_j^j=\rho_{j-1}c_j^{j-1}$ and
+$K_j(u)=H_n(c_j^Nu)/(n!D_j^N)$. By strict log-concavity from
+Section~3.1, the successive ratios of $\rho_i c_j^i$ after $i=j$
+are at most $q$ for $j=1$ and $(3/2)c_2^2$ for $j=2$.
+With $v_1=9/10$, $v_2=24/25$ and $t_j=2v_j^N$, the tail of $K_j$
+on $|u|\le2$ is therefore bounded for $n\ge256$ by
+\[
+ T_j=\sum_{i>j}(i+1)2^iv_j^{N(i-j)}
+ =2^j\left(\frac{t_j}{(1-t_j)^2}+(j+1)\frac{t_j}{1-t_j}\right).
+\]
+Using $p_0=n!$ and $D_2^{-1}=q$ gives
+\[
+\begin{aligned}
+ |K_1(u)-(1+u)|&\le2\delta_1+T_1<1/32,\\
+ |K_2(u)-(u+u^2)|&\le(9/10)^N+2\delta_1+4\delta_2+T_2<1/32.
+\end{aligned}
+\]
+The final rational inequalities hold at $n=256$ by substitution.
+The linear-prefactor terms decrease by factors at most
+$(260/259)(7/10)$ and $(258/257)(4/5)$, and the other terms decrease too.
+
+On $|u|=2$ the comparison polynomials have modulus at least one.
+Rouch\'e gives one and two zeros, respectively, in the open disks.
+Both comparisons change sign between $-17/16$ and $-15/16$,
+with absolute values at the ends at least $15/256$.
+In the second disk the first root has scaled modulus at most
+$(17/16)q^N<15/16$. Consequently the two sign changes locate simple
+negative roots with $(15/16)c_j^N<s_{n,j}<(17/16)c_j^N$.
+All remaining moduli exceed $2c_2^N$. The first chain follows from
+$17c_j<15$, $17q^N<15c_2$ and $17/16<2c_2$.
+
+\subsection{Large moduli from row 40}
+Reversing the two Eulerian rows in \eqref{eq:row} gives
+\[
+ L_n(z)=z^{n-1}H_n(1/z)=
+ \sum_{\substack{A,B\ge1\\A+B\le n+1}} e_{n,A-1}e_{n+1-A,B-1}z^{A+B-2}.
+\]
+Set $Q_n(u)=L_n(2^{-n}u)$ and $F(u)=1+2u+u^2/2$.
+Put $a=(n+1)2^{-n}$ and $b=n2^{1-n}$. The four terms with
+$A,B\le2$ sum to $1+2(1-a)u+(1-a)(1-b)u^2/2$.
+For $|u|\le8$ the error from $F$ is at most $16a+32(a+b)$.
+Each remaining term is bounded by $f(A)^nf(B)^n8^{A+B-2}$, where
+$f(A)=A/2^{A-1}$, using $e_{m,j}\le(j+1)^m$ and $B^{1-A}\le1$.
+The one-variable sum for $A=1,2$ is $9$. Its tail is at most
+$T=64(3/4)^n/(1-8(2/3)^n)$ because $f(A+1)/f(A)\le2/3$ for $A\ge3$.
+Extending to the whole quadrant yields
+\[
+ |Q_n(u)-F(u)|\le16a+32(a+b)+18T+T^2<1/32.
+\]
+The bound decreases for $n\ge40$ and passes by substitution at $40$.
+On $|u|=8$ the quadratic term dominates the rest since $32>17+1/32$.
+Thus precisely two zeros lie inside. At $t=1/2,3/4,13/4,7/2$ the
+values of $F(-t)$ are $1/8,-7/32,-7/32,1/8$. Both changes persist for
+$Q_n$, exhausting the count. Inversion gives
+\[
+ (4/3)2^n<b_{n,1}<2\cdot2^n,\qquad
+ (2/7)2^n<b_{n,2}<(4/13)2^n .
+\]
+Every other modulus is below $2^n/8$. Substituting $n+1$ as well gives
+the second chain, including the last inequality since $1/4<2/7$.
+
+\subsection{Exact finite verification}
+An earlier exact test for row 33 appears in~\cite{row}. The integer and rational verifiers in~\cite{project} reconstruct the rows
+by \eqref{eq:coef} and \eqref{eq:row}. For $2\le n\le256$ the signs
+of $H_n(-t)$ at zero, ordered rational separators and positive infinity
+alternate $n-1$ times. These changes exhaust the degree. Rational
+brackets with opposite endpoint signs inside the corresponding intervals
+locate the first three moduli, or all available ranks for smaller degrees.
+Their strict endpoint comparisons give the first chain for $3\le n\le255$.
+
+For $1\le n\le39$, the Euclidean chain beginning with $H_{n+1},H_n$
+and taking negatives of remainders drops by one degree per step through
+a nonzero constant, always with positive leading coefficient. Starting
+from the last linear member and constant, a backward induction gives
+strict interlacing. Indeed, at each root of a divisor the preceding and
+following members have opposite signs. These signs alternate, with one
+additional change at each exterior end by the positive leading coefficients.
+All roots are negative by coefficient positivity. This proves the second
+chain through $n=39$ and completes Theorem~\ref{thm:pairs}.
+
+From the topic folder with Python 3.10 or later and
+\texttt{python-flint==0.9.0}, run
+\begin{verbatim}
+python -I -O code/nearest_pair_bounds.py
+python -I -O code/nearest_pair_prefix.py --replay
+python -I -O code/extreme_pair_all_rows.py results/extreme-pairs.jsonl --replay
+\end{verbatim}
 \section{The intervening scales}
 
-The moving estimate uses a single outer pole for each of the two inner contributions. On the large-modulus side its gap to the next outer pole is controlled by \(N\Delta/\lambda^2\), of order \(N/y^3\) when \(y\) is positive and large compared with \(L\). This comparison yields a small relative error only with a restriction on the constant in the \(N^{1/3}\) scale. The analogous inner-pole gap is of constant order when \(|y|\) is of order \(\sqrt N\). The fixed-rank extreme roots have \(|y|\) of order \(N\). The closed-disk result covers the small-modulus side. On the large-modulus side, control of all roots in the transition ranges remains open, as does the Eulerian conjecture.
+The moving estimate uses a single outer pole for each of the two inner contributions. On the large-modulus side its gap to the next outer pole is controlled by \(N\Delta/\lambda^2\), of order \(N/y^3\) when \(y\) is positive and large compared with \(L\). This comparison yields a small relative error only with a restriction on the constant in the \(N^{1/3}\) scale. The analogous inner-pole gap is of constant order when \(|y|\) is of order \(\sqrt N\). The fixed-rank extreme roots have \(|y|\) of order \(N\). The closed-disk result covers the small-modulus side. The subsequent companion paper~\cite[Theorem~1]{eventual} controls these transition ranges by winding numbers and a local analysis of nearly coincident roots. It establishes simplicity and negativity of all roots of $H_n$ for sufficiently large $n$. The threshold in that argument is unknown.
 
-\begin{thebibliography}{9}
+Xie reports an all-row proof~\cite[Theorem~1.7, p.~4]{Xie}. His $E_n(x)$ is our $xH_n(x)$. At row 352, group the affine functions
+\[
+ W(r,s;u)=352\log(r+1)+(352-r)\log(s+1)-(r+s)u,\qquad r,s\in\mathbb Z_{\ge0},
+\]
+by the common slope $-(r+s)$. A maximizing interval is the set of $u$ where a pair with a given sum attains the maximum. Kapre~\cite[Proposition~2, p.~3]{Kapre} reports that at row $352$ no maximizing interval has its midpoint in the window $[1.95\sqrt{352},2\sqrt{352}]$ required by \cite[Lemma~8.1(2), p.~17]{Xie}. This objection concerns the proposed proof. Kapre's Theorem~1 reports strict consecutive interlacing of $H_n$ through row $1024$, including this row. We use neither external result. An independent check of the reported all-row proof remains pending.
+
+\paragraph{Verification and credits.}
+ProgramComputer developed the results with AI assistance. Codex assisted the December revision. The project audit~\cite{project} checks five declarations in Lean 4.36.0. In particular, \texttt{EulerianCluster.matrixPowerCluster} proves the coefficient formula and separated real factorization of the limiting cluster polynomial in the modulus variable. Convergence to this polynomial, the analytic root counts and the finite row computations lie outside that formal verification.
+
+
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{Duran}
 A.~J.~Dur\'an, \emph{Asymptotic for the rightmost zeros of Bell and Eulerian polynomials},
-\href{https://arxiv.org/abs/2404.03249v2}{arXiv:2404.03249v2}, 2024.
-\bibitem{MW}
-J.~Mao and L.~Wang, \emph{The Narayana transformation},
-\href{https://arxiv.org/pdf/2607.01572v1}{arXiv:2607.01572v1}, 2026.
+\emph{Indag. Math.} \textbf{36} (2025), 1005--1025. \href{https://doi.org/10.1016/j.indag.2024.11.007}{doi:10.1016/j.indag.2024.11.007}. See also \href{https://arxiv.org/abs/2404.03249v2}{arXiv:2404.03249v2}, Theorem~2.
+\bibitem{MW} J.~Mao and L.~Wang, \emph{The Narayana transformation}, \S4, pp.~10--11, Conjecture~4.1. \href{https://arxiv.org/pdf/2607.01572v1\#page=11}{arXiv:2607.01572v1}, 2026.
+\bibitem{Delannoy} 1337isnot1337, \emph{Mao--Wang's conjecture: the Delannoy clause}, proposed proof, 20 November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/blob/30a77bff87c76d2c6c5a489416a65027bc2a4d64/research/mao-wang/delannoy-proof.md}{Commit 30a77bff}.
+\bibitem{Xie} Q.~Xie, \emph{Real-rootedness of squares and powers of the Delannoy and Eulerian triangles: Complete resolution of a conjecture of Mao and Wang}, \href{https://aixiv.online/pdf/2612.03519v2}{aiXiv:2612.03519v2}, version posted 11 December 2026 (PDF dated 1 December).
+\bibitem{Kapre} S.~Kapre, \emph{Strict interlacing through row 1024 of the squared Eulerian triangle}, \href{https://sarveshkapre.com/papers/eulerian-matrix-square/eulerian-matrix-square-v1.0.0.pdf}{v1.0.0}, 15 December 2026.
+\bibitem{project} ProgramComputer, \emph{Eventual real-rootedness of the Eulerian matrix square}, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/eulerian-matrix-square}{verifiers, certificates and formal verification record}, commit 2148c7e6.
 \bibitem{Mel}
 P.~Melotti, \emph{Distribution of the roots of Eulerian polynomials},
 \href{https://arxiv.org/abs/2507.15908v2}{arXiv:2507.15908v2}, 2025.
 \bibitem{Sir}
 S.~Kh.~Sirazhdinov, \emph{On the limit distribution of the roots of Euler polynomials},
-Dokl. Akad. Nauk SSSR \textbf{239} (1978), no.~1, 56--59.
+\href{https://www.mathnet.ru/eng/dan41569}{Dokl. Akad. Nauk SSSR \textbf{239} (1978), no.~1, 56--59}.
 \bibitem{Sob}
 S.~L.~Sobolev, \emph{On the roots of Euler polynomials},
 \href{https://www.mathnet.ru/eng/dan/v235/i2/p277}{Dokl. Akad. Nauk SSSR \textbf{235} (1977), no.~2, 277--280}.
-\bibitem{Delannoy}
-\emph{Written proof for the Delannoy matrix square},
-solved-conjectures research repository,
-\href{https://github.com/1337isnot1337/solved-conjectures/blob/30a77bf/research/mao-wang/delannoy-proof.md}{commit 30a77bf}, 2026.
+\bibitem{eventual} ProgramComputer, \emph{Eventual real-rootedness of the Eulerian matrix square}, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/eulerian-matrix-square/eventual.pdf}{25 November 2026}.
 \bibitem{Public}
 \emph{Mao--Wang Eulerian and Delannoy square conjectures},
-solved-conjectures research repository,
-\href{https://github.com/1337isnot1337/solved-conjectures/issues/83}{issue 83}, 2026.
+1337isnot1337, solved-conjectures research repository,
+\href{https://github.com/1337isnot1337/solved-conjectures/issues/83}{issue 83}, accessed 22 December 2026.
+\bibitem{row} trureturing, \href{https://www.trureturing.org/knowledge/node/4c8d23f92b2193daa1cb796b24022eb3b71548e0ee51ea5323ac87c69dad6058/}{\emph{Eulerian Matrix Square, Row 33}}, accessed 22 December 2026.
 \end{thebibliography}
 \end{document}

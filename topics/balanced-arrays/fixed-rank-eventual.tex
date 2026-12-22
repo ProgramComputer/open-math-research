@@ -13,14 +13,10 @@
 \newcommand{\dd}{\mathrm d}
 
 \title{Eventual real-rootedness of balanced array polynomials with fixed column count}
-\hypersetup{pdftitle={Eventual real-rootedness of balanced array polynomials with fixed column count}}
-\makeatletter
-\renewcommand{\maketitle}{%
-  \begingroup
-  \centering\LARGE\@title\par
-  \endgroup
-  \vspace{0.4\baselineskip}}
-\makeatother
+\hypersetup{pdftitle={Eventual real-rootedness of balanced array polynomials with fixed column count},pdfauthor={ProgramComputer}}
+\author{ProgramComputer}
+\date{November 25, 2026 \quad Revised December 22, 2026}
+\setlength{\emergencystretch}{2em}
 
 \begin{document}
 \maketitle
@@ -36,6 +32,14 @@ torus integral. Uniform saddle estimates and the absolute indexing of
 zeros in two entire endpoint limits account for every zero.
 \end{abstract}
 
+\section*{The question and the result}
+Alexandersson~\cite{original} asks whether the enumerator of labeled binary
+$n\times d$ arrays by common column sum, with each row sum at most $r$,
+is real-rooted for every $n\ge0$ and $1\le r\le d$.
+The difficulty is that adding a row can restore balance to an unbalanced
+array. We impose balance by a torus integral. This lets us vary the number
+of rows while keeping the dimension of the integral fixed.
+
 \begin{theorem}\label{thm:main}
 Fix integers \(d\ge2\) and \(1\le r<d\). Let \(a_{n,k}\) count labeled
 \(n\times d\) binary arrays with each column sum equal to \(k\) and each
@@ -49,13 +53,20 @@ interlaces, with the rightmost zero belonging to \(P_{n+1}\), whenever
 there are zeros to compare.
 \end{theorem}
 
-The balanced-array conjecture asks for real-rootedness for every
-\(n,d,r\) \cite{balanced}. Its discussion reports a preliminary local
-eventual argument at \(d=4,r=2\) based on endpoint limits and saddle
-estimates. Here the threshold is existential for each fixed pair
-\((d,r)\). The result gives a large-row theorem throughout the proper
-row caps. It leaves the general finite gap to the all-row conjecture.
+The public issue~\cite{original} reports a preliminary AI-assisted
+argument for eventual simple negative zeros when $d=4$ and $r=2$,
+using endpoint limits and saddle estimates. We give a proof for every
+fixed proper cap and column count and compare consecutive rows.
+The threshold here depends on both parameters.
 
+\paragraph{Proof outline.}
+Two conjugate maxima give an oscillating main term. Its signs locate
+the central zeros. Two different rescalings give entire functions that
+govern the extreme zeros. We determine their absolute indices to ensure
+that no roots are missed where the three ranges meet. At every zero of
+$P_n$ we then compare the signs of $P_{n+1}$ and $P_n'$.
+
+\paragraph{Degree and the two-column case.}
 For \(n\ge1\), every integer \(k\) from \(0\) to \(D_n\) is feasible.
 Take \(dk\) consecutive positions in a cyclic list of the \(n\) row
 labels and use successive blocks of \(k\) positions to mark the ones in
@@ -223,15 +234,17 @@ of \(H_s\) from the right, then
 
 \begin{proof}
 The negative zero location is a special case of the hyper-Bessel
-zero theorem \cite[Theorem 2]{hyperbessel}. In generalized
+zero theorem \cite[Theorem~2, p.~4 of the preprint]{hyperbessel}. In generalized
 hypergeometric notation, \(E_d\) is \({}_0F_{d-1}\) with all
 denominator parameters one. The function \(s!H_s\) has
 parameters \((s+1)/d,\ldots,(s+d)/d\) with the parameter one
-removed, at argument \(x/d^d\). Their series give order at
+removed, at argument \(x/d^d\). Each denominator parameter
+is positive, so the corresponding hyper-Bessel index (the parameter
+minus one) exceeds $-1$, as required. Their series give order at
 most \(1/d<1\). For instance, the absolute series for \(E_d\)
 is bounded by \((\sum_{j\ge0}|x|^{j/d}/j!)^d\), and that for
 \(H_s\) by \(e^{|x|^{1/d}}\) for \(|x|\ge1\).
-Hadamard factorization gives infinitely many zeros and a
+Hadamard factorization~\cite[Ch.~5, Theorem~5.1]{stein} gives infinitely many zeros and a
 genus-zero product because these functions are nonpolynomial.
 
 Put \(\vartheta=x\partial_x\). The coefficient identities are
@@ -740,7 +753,7 @@ one, and \(L_{n+1,i}<L_{n,i}<L_{n+1,i+1}\) eventually.
 Otherwise \(s'>s\), the degree is unchanged, and
 \(L_{n,i}<L_{n+1,i}<L_{n,i+1}\) eventually.
 
-At the \(i\)-th root from the right, \(P_{n+1}\) has
+Fix an endpoint index \(i\). At the \(i\)-th root from the right, \(P_{n+1}\) has
 exactly \(i\) roots to its right, while \(P_n'(q)\) has
 sign \((-1)^{i-1}\).
 At the \(i\)-th root from the left, \(P_{n+1}\) has
@@ -759,20 +772,39 @@ infinity supplies a further root to the left. These signs
 account for its entire degree and prove the directed
 strict interlacing.
 
-\begin{thebibliography}{9}
-\bibitem{balanced}
-P. Alexandersson, \emph{Open problems on real-rooted polynomials},
-SymCat. See the balanced-array conjecture and
-\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}
-{RealRooted issue \#2005}.
+\section*{Subsequent results and verification}
+The later uniform theorem~\cite{uniform} gives simple negative zeros
+above one absolute row threshold for all $d\ge2$ and $1\le r\le d$.
+It gives no uniform interlacing assertion. The corank-one proof~\cite{corank}
+gives strict interlacing at every row count for $r=d-1$, and the
+four-column proof~\cite{four} establishes simple negative zeros at
+every row count for $U(2,4)$. The original all-row conjecture remains open.
 
+ProgramComputer developed the proof with AI assistance and revised
+the exposition with OpenAI Codex. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/lean/BalancedTorusComponents.lean}{Lean~4
+component theorem} checks the reduction to a diagonal point in each
+maximizing component in Lemma~\ref{lem:dominance}. The diagonal
+comparison, integral estimates, root counts and interlacing remain
+on paper. See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/verification.json}{axiom audit}.
+
+\begin{thebibliography}{9}
+\bibitem{original} P.~Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted issue~2005}, October 24, 2026, opening question and discussion of $U(2,4)$. See also the unnumbered conjecture \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}, \emph{The Symmetric Functions Catalog}, consulted December 22, 2026.
+\bibitem{corank} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/no-full-row.md}{All row counts when a full row is forbidden}, Open Math Research, November 25, 2026.
+\bibitem{four} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/four-columns/proof.md}{Real-rootedness for four balanced columns with row cap two}, Open Math Research, November 26, 2026.
+\bibitem{uniform} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/proof.md}{Uniform eventual real-rootedness for balanced arrays}, Open Math Research, November 26, 2026.
 \bibitem{hyperbessel}
-\'A. Baricz and S. Singh, Zeros of some special entire functions,
-\href{https://arxiv.org/abs/1702.00626}{arXiv:1702.00626},
-Theorem 2.
+\'A.~Baricz and S.~Singh, Zeros of some special entire functions,
+\emph{Proc. Amer. Math. Soc.} \textbf{146} (2018), 2207--2216.
+\href{https://doi.org/10.1090/proc/13927}{doi:10.1090/proc/13927}.
+\href{https://arxiv.org/pdf/1702.00626v2\#page=4}{Preprint, version~2}.
+
+\bibitem{stein}
+E.~M.~Stein and R.~Shakarchi,
+\href{https://press.princeton.edu/books/ebook/9781400831159/complex-analysis}{\emph{Complex Analysis}},
+Princeton Lectures in Analysis~II, Princeton University Press, 2003.
 
 \bibitem{dlmf}
-\emph{NIST Digital Library of Mathematical Functions}.
+F.~W.~J. Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical Functions}, version 1.2.9 (December 15, 2026).
 See the \href{https://dlmf.nist.gov/18.12.E11}{Legendre generating
 function}, \href{https://dlmf.nist.gov/18.2.vi}{orthogonal-polynomial
 zero interlacing}, \href{https://dlmf.nist.gov/5.8.E1}{Euler gamma limit},

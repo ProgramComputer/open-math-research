@@ -5,14 +5,10 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \title{The Narayana polynomial of a ribbon lattice path matroid}
-\author{}
-\date{25 November 2026}
+\author{ProgramComputer}
+\date{25 November 2026 \quad Revised 22 December 2026}
 \begin{document}
-\begin{center}
-{\LARGE The Narayana polynomial of a ribbon lattice path matroid\par}
-\vspace{0.8em}
-25 November 2026
-\end{center}
+\maketitle
 \begin{abstract}
 The cycle matroid of a polygon with noncrossing diagonals has the same
 $Z$-polynomial as its boundary cycle. We derive this observation from the
@@ -22,17 +18,49 @@ lattice path matroid of rank $r$ with the Narayana polynomial of order $r+1$.
 This answers a question of Alexandersson.
 \end{abstract}
 
+\section{The question and the reduction}
+Take two north-east lattice paths with common start and finish, each having
+$r$ north steps, with the first weakly above the second. The associated
+\emph{lattice path matroid} has the step positions as its ground set.
+Its bases are the sets of north-step positions of paths between these
+bounds. A \emph{ribbon} is a nonempty edge-connected skew diagram of
+unit cells with no $2\times2$ square. We assume the region between the
+paths is a ribbon and the matroid is connected, meaning it has no direct
+sum decomposition on two nonempty sets.
+
+Why should the lengths of the rows of the ribbon have no effect on its
+$Z$-polynomial? Alexandersson conjectured that only $r$ matters and that
+the answer is the real-rooted Narayana polynomial \cite{alex}.
+The circuit and full fan formulas \cite[Proposition~4.9]{pxy},
+\cite[equation~(1.6)]{lxy} suggest a way to see this. A ribbon gives
+a fan with some spokes missing and others repeated. We show that
+deleting interior spokes one at a time preserves $Z$, reducing every
+such fan to a circuit. The same proof works for any polygon dissection.
+
+\paragraph{Independent proofs.}
+Alexandersson's catalog \cite{catalog} credits Steve Raj and
+ProgramComputer with independent proofs on 25 November 2026.
+Both delete noncrossing chords to reach a cycle. The catalog identifies
+Raj's working draft as \emph{Outerplanarity from the $Z$-polynomial of
+a graphic matroid}. We give the argument of \cite{original} here.
+
 \section{Deleting a diagonal}
-Write $P_M$ and $Z_M$ for the Kazhdan--Lusztig and $Z$-polynomials of a
-matroid, using the same ranked-lattice convention for a matroid with
-loops. In terms of its lattice of flats $L(M)$,
+Write $L(M)$ for the ranked lattice of flats of a matroid $M$ of rank
+$d$. A flat contains every element whose addition leaves its rank
+unchanged. Following \cite[\S2, Definition~2.1]{pxy}, write $P_M$ for
+the Kazhdan--Lusztig polynomial, with $P_M=1$ for $d=0$ and
+$\deg P_M<d/2$ for $d>0$. Its recurrence and the definition of $Z$ are
 \[
+ t^d P_M(1/t)=\sum_{F\in L(M)}\chi_{M|F}(t)P_{M/F}(t),
+ \qquad
  Z_M(t)=\sum_{F\in L(M)}t^{\mathrm{rk}(F)}P_{M/F}(t).
 \]
-Both polynomials depend only on the ranked lattice. Write $M(G)$ for the
-cycle matroid of a graph. We will use the following immediate consequence
-of the deletion formula and the parallel-connection calculation of
-Braden and Vysogorets \cite{bv}.
+Here $\chi_{M|F}(t)=\sum_{A\le F}\mu(\hat0,A)t^{\mathrm{rk}(F)-\mathrm{rk}(A)}$
+uses the lattice M\"obius function, and the flats of the contraction
+$M/F$ form the upper interval of $F$ with ranks shifted down by
+$\mathrm{rk}(F)$. Thus both polynomials depend only on the ranked
+lattice. We keep this convention even for loops. Write $M(G)$ for
+the cycle matroid of $G$, whose independent sets are the forests.
 
 \begin{lemma}\label{lem}
 Let a simple graph $G$ be the union of two subgraphs $H_1,H_2$ meeting
@@ -42,15 +70,16 @@ connected, then $Z_{M(G)}=Z_{M(G-e)}$.
 \begin{proof}
 The cycle matroid $M=M(G)$ is simple, and a $u$-to-$v$ path in either
 $H_i-e$ puts $e$ on a cycle. Thus $e$ is a noncoloop and Theorem~2.8,
-equation~(6), of \cite{bv} applies. The difference is a sum over flats $F$
+equation~(6) on p.~6, of \cite{bv} applies. The difference is a sum over flats $F$
 such that $e\notin F$ and $F\cup\{e\}$ is a flat. Each summand contains
 the factor $\tau(M/(F\cup\{e\}))$. In odd rank $s$, $\tau$ is the
 coefficient of $t^{(s-1)/2}$ in the Kazhdan--Lusztig polynomial. In even
 rank it is zero.
 
-As in the proof of Theorem~3.2 of \cite{bv}, contracting $F\cup\{e\}$
+As in the proof of Theorem~3.2 on pp.~11--12 of \cite{bv}, contracting $F\cup\{e\}$
 leaves the two contracted sides meeting only in the vertex containing
-$u$ and $v$. Their cycle matroids form a direct sum. Both summands have
+$u$ and $v$. A simple cycle cannot pass between the sides and return without
+revisiting that vertex, so the cycle matroids form a direct sum. Both summands have
 positive rank. Indeed, at least one edge of each $H_i-e$ is missing from
 $F$, since otherwise $F$ connects $u$ and $v$ and its closure contains $e$.
 Each missing edge survives as a nonloop because $F\cup\{e\}$ is a flat.
@@ -72,67 +101,107 @@ Lemma~\ref{lem}. Each remains connected after deleting the diagonal,
 since it contains the corresponding boundary arc. Delete all diagonals
 in turn. The remaining graph is the cycle on $r+1$ vertices, whose cycle
 matroid is $U_{r,r+1}$. Its $Z$-polynomial is the displayed polynomial by
-Proposition~4.9 of Proudfoot, Xu and Young \cite{pxy}.
+Proposition~4.9 on p.~12 of Proudfoot, Xu and Young \cite{pxy}.
 \end{proof}
 
-\section{Ribbons}
-A ribbon is a connected skew diagram containing no $2\times2$ square.
-Alexandersson asks whether the $Z$-polynomial of a connected ribbon
-lattice path matroid depends only on the rank and equals $N_{r+1}$
-\cite{alex}. The full fan case is the formula of Lu, Xie and Yang \cite{lxy}.
-
+\section{Ribbons and their zeros}
 \begin{theorem}
-Every connected ribbon lattice path matroid $M$ of rank $r$ has
-$Z_M=N_{r+1}$. Its zeros are simple and strictly negative.
+Every connected lattice path matroid $M$ of rank $r$ with a ribbon
+diagram has $Z_M=N_{r+1}$, independently of the row lengths.
+Its $r$ zeros are simple and strictly negative.
 \end{theorem}
 \begin{proof}
 In rank one the lattice of flats is a chain on two elements, giving
-$Z_M=1+t=N_2$. If rank-zero degenerate ribbons are admitted, their
-lattice of flats has one element and $Z_M=1=N_1$.
+$Z_M=1+t=N_2$. This also covers a singleton coloop if empty diagrams
+are allowed. In rank zero the one-element lattice gives $Z_M=1=N_1$.
 
-Suppose $r\ge2$. The two bounding paths have no intermediate common
-vertex. Otherwise the bases split as a direct sum on the nonempty sets
-of step positions before and after that vertex. An interior lattice
-point of the diagram would be incident to four unit squares of the
-diagram, making a $2\times2$ square. Thus $M$ is a snake in the sense of
-Knauer, Mart\'inez-Sandoval and Ram\'irez Alfons\'in \cite{kmr}. Their
-Theorem~3.2 represents $M$ by a multi-fan, with a hub and the $r$
-vertices of a path. Spokes join the hub to selected path vertices,
-including both endpoints. The interval presentation gives one path
-edge for each element shared by consecutive intervals, and a spoke
-for each element belonging to a single interval.
+Suppose $r\ge2$. The bounds have no intermediate common vertex.
+Otherwise every feasible path passes through it and the bases split
+as independent choices on two nonempty sets of positions, contradicting
+connectedness. An interior lattice point would have four incident cells
+in the region, forming a $2\times2$ square. Hence the diagram is a
+snake as in \cite[\S3.2]{kmr}. We detail the multi-fan correspondence
+of Knauer, Mart\'inez-Sandoval and Ram\'irez Alfons\'in
+\cite[Theorem~3.2]{kmr} to specify which spokes are required.
 
-Simplifying each parallel class preserves the ranked lattice of flats.
-The path and its endpoint spokes form a polygonal boundary on $r+1$
-vertices. The other spokes are noncrossing diagonals, so
-Theorem~\ref{polygon} gives the identity. For every $r$, the Jacobi
-binomial expansion gives
+Let $q_i,p_i$ be the positions of north step $i$ on the upper and lower
+paths. A basis in increasing order selects its $i$th position from
+$[q_i,p_i]$. Conversely, distinct representatives of these intervals
+can always be sorted into this order, since both endpoint sequences
+increase strictly and any inverted pair can be exchanged.
+For $i<r$ we have $q_{i+1}=p_i$. A larger value would make the paths
+meet at step $p_i$. A smaller value would separate their north counts by
+at least two at step $q_{i+1}$, leaving a lattice point in the interior
+on the line $x+y=q_{i+1}$.
+
+Thus consecutive intervals share just one position, and no other pair
+intersects. Every position occurs, since a loop would disconnect $M$.
+Make a vertex for each interval and one extra vertex, the hub. Each
+shared position gives a path edge between its intervals, and each
+unshared position gives a spoke to the hub. Both ends have spokes,
+from $q_1$ and $p_r$. Orienting a spanning tree away from the hub
+assigns a distinct edge to every interval vertex. Conversely, orient
+each representative towards its assigned interval vertex. Every such
+vertex has indegree one and the hub has indegree zero. A cycle would
+have to be directed, hence contained in the path, which is impossible.
+The $r$ edges therefore form a spanning tree. This proves the matroid
+identification.
+
+Each flat contains either all or none of a parallel class, so retaining
+one edge per class preserves the ranked lattice. The path and endpoint
+spokes now form a polygonal boundary. All other spokes are noncrossing
+diagonals. Theorem~\ref{polygon} gives the identity.
+
+For the zeros, put $f(x)=x^{r+1}(x-1)^{r+1}$. For $x\ne0$ the product rule gives
 \[
- N_{r+1}(t)=\frac{(1-t)^r}{r+1}
- P_r^{(1,1)}\!\left(\frac{1+t}{1-t}\right).
+ \frac{f^{(r)}(x)}{r!}
+ =\sum_{j=0}^r\binom{r+1}{j}\binom{r+1}{j+1}
+   x^{r+1-j}(x-1)^{j+1}
+ =(r+1)x^{r+1}(x-1)N_{r+1}\!\left(\frac{x-1}{x}\right).
 \]
-The $r$ simple Jacobi zeros in $(-1,1)$ map to negative real numbers
-under $x\mapsto(x-1)/(x+1)$.
+At each of the first $r$ differentiations both endpoint zeros persist,
+so Rolle's theorem supplies at least one more distinct interior zero.
+The $r$ resulting zeros in $(0,1)$ map injectively to negative numbers.
+They exhaust the degree of $N_{r+1}$ and are therefore simple.
 \end{proof}
 
 \paragraph{Relation to earlier work.}
 Braden and Vysogorets explicitly treat polygon dissections as iterated
-parallel connections in their study of Kazhdan--Lusztig polynomials. The
+parallel connections in their study of Kazhdan--Lusztig polynomials \cite[\S3.1]{bv}. The
 same vanishing argument applied to their $Z$-deletion identity gives
 Lemma~\ref{lem}. Ferroni, Matherne and Vecchi also record the vanishing
 in their equivariant treatment \cite[Theorem~1.1 and \S4.1.2]{fmv}.
-Our deduction identifies the consequence for ribbons. Neither its
-validity nor its scope depends on a computation.
+The ribbon theorem does not address real-rootedness for general lattice
+path matroids, where a square can prevent the multi-fan reduction.
 
-\small
+\paragraph{Verification and credits.}
+ProgramComputer used AI assistance in the research, manuscript and
+verification. Separate agent-assisted reviews examined the argument
+and the formal statements. The
+\href{https://doi.org/10.5281/zenodo.24564954}{archived Lean proof}
+checks the full nonempty ribbon theorem directly from the paths, and
+also checks the rank-zero value. For arbitrary noncrossing diagonals
+Lean checks a conditional reduction. The unconditional polygon argument
+and the empty-area singleton coloop case are given here in prose.
+The \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/ribbon-matroids}{verification records and finite checks}
+describe the separate tests.
+
+\newpage
 \begin{thebibliography}{9}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{5pt}
 \bibitem{alex} P. Alexandersson, \emph{Real-rooted polynomials: open problems},
-\href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#openProblemsGraphs}{Symmetric Functions Catalog}, 2026, and \href{https://github.com/PerAlexandersson/RealRooted/issues/2650}{RealRooted issue 2650}, item~4, 24 November 2026.
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L496-L506}{ribbon conjecture, lines 496--506}, 24 November 2026.
+See also \href{https://github.com/PerAlexandersson/RealRooted/issues/2650}{RealRooted issue 2650}, item~4.
+\bibitem{catalog} P. Alexandersson, \emph{$Z$-polynomials of Schubert matroids},
+Symmetric Functions Catalog,
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/3ea0aadabdf353c0f7eee0c76d238c2190559210/tex-source/schubertMatroidZ.tex\#L348-L367}{Ribbons and outerplanar graphs}, 21 December 2026.
+\bibitem{original} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/d27bf1897bff2f426d57bea5efdbc9fca6f17d4f/topics/ribbon-matroids/proof.md}{\emph{The ribbon matroid conjecture}},
+25 November 2026.
 \bibitem{bv} T. Braden and A. Vysogorets, Kazhdan--Lusztig polynomials of matroids under deletion, \emph{Electron. J. Combin.} 27 (2020), P1.17. \href{https://doi.org/10.37236/9026}{doi:10.37236/9026}.
-\bibitem{fmv} L. Ferroni, J. P. Matherne, and L. Vecchi, Deletion formulas for equivariant Kazhdan--Lusztig polynomials of matroids, \emph{SIAM J. Discrete Math.} 39 (2025). \href{https://doi.org/10.1137/24M1673796}{doi:10.1137/24M1673796}.
+\bibitem{fmv} L. Ferroni, J. P. Matherne, and L. Vecchi, Deletion formulas for equivariant Kazhdan--Lusztig polynomials of matroids, \emph{SIAM J. Discrete Math.} 39 (2025), 848--862. \href{https://doi.org/10.1137/24M1673796}{doi:10.1137/24M1673796}. \href{https://arxiv.org/abs/2406.19962v3}{arXiv:2406.19962v3}.
 \bibitem{kmr} K. Knauer, L. Mart\'inez-Sandoval, and J. L. Ram\'irez Alfons\'in, A Tutte polynomial inequality for lattice path matroids, \emph{Adv. Appl. Math.} 94 (2018), 23--38. \href{https://doi.org/10.1016/j.aam.2016.11.008}{doi:10.1016/j.aam.2016.11.008}.
-\bibitem{lxy} L. Lu, M. H. Y. Xie, and A. L. B. Yang, Kazhdan--Lusztig polynomials of fan matroids, wheel matroids, and whirl matroids, \emph{J. Combin. Theory Ser. A} (2022). \href{https://doi.org/10.1016/j.jcta.2022.105665}{doi:10.1016/j.jcta.2022.105665}.
+\bibitem{lxy} L. Lu, M. H. Y. Xie, and A. L. B. Yang, Kazhdan--Lusztig polynomials of fan matroids, wheel matroids, and whirl matroids, \emph{J. Combin. Theory Ser. A} 192 (2022), 105665. \href{https://doi.org/10.1016/j.jcta.2022.105665}{doi:10.1016/j.jcta.2022.105665}.
 \bibitem{pxy} N. Proudfoot, Y. Xu, and B. Young, The $Z$-polynomial of a matroid, \emph{Electron. J. Combin.} 25 (2018), P1.26. \href{https://doi.org/10.37236/7105}{doi:10.37236/7105}.
 \end{thebibliography}
 \end{document}

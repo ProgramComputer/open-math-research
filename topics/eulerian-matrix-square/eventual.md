@@ -4,7 +4,7 @@ Let $A(n,k)$ count permutations of $[n]$ with $k-1$ descents for $1\le k\le n$. 
 $$
  P_n(x)=\sum_{k=1}^n (A^2)(n,k)x^k=x H_n(x)
 $$
-for the row polynomial of the ordinary matrix square. **There exists an integer $n_0$ such that for every $n\ge n_0$, the polynomial $P_n$ has one simple zero at zero and $n-1$ distinct negative zeros.** Mao and Wang ask for all rows. The threshold in this proof is existential. [Original preprint, §4](https://arxiv.org/abs/2607.01572)
+for the row polynomial of the ordinary matrix square. **There exists an integer $n_0$ such that for every $n\ge n_0$, the polynomial $P_n$ has one simple zero at zero and $n-1$ distinct negative zeros.** Mao and Wang ask for all rows. The threshold in this proof is existential. [Conjecture 4.1, §4, p. 11](https://arxiv.org/pdf/2607.01572v1#page=11)
 
 ## Proof
 
@@ -19,4 +19,4 @@ Fix $R=e^{Y_0+2}$ and $d=a/4$. The first two ranges overlap on $Y_0+1\le y\le Y_
 
 ## Verification and the all-row gap
 
-Two separate implementations give exact real-rootedness checks for every $n$ from 0 through 256, as well as $384,512,768,1024$. The argument above supplies no upper bound on $n_0$. A counterexample to the all-row Eulerian clause, if one exists, therefore belongs to a finite set whose largest possible index is currently unknown. Global interlacing of consecutive Eulerian-square rows is a stronger question. [Computations and Lean scope](README.md)
+Two separate implementations give exact real-rootedness checks for every $n$ from 0 through 256, as well as $384,512,768,1024$. The argument above supplies no upper bound on $n_0$. A counterexample to the all-row Eulerian clause, if one exists, therefore belongs to a finite set whose largest possible index is currently unknown. Global interlacing of consecutive Eulerian-square rows is a stronger question. [Computations, subsequent external reports and Lean scope](README.md)

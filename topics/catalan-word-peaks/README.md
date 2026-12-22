@@ -1,6 +1,6 @@
 # Strict peaks in Catalan words
 
-**Theorem.** For a Catalan word of length $n$ with $w_1=0$ and $0\le w_{i+1}\le w_i+1$, count strict peaks $w_{i-1}<w_i>w_{i+1}$. The polynomial $C_n(t)$ that counts words by this statistic has only simple negative zeros, and consecutive nonconstant rows strictly interlace. In each pair the rightmost zero of the longer row lies farther right. The empty word gives $C_0=1$. This answers both assertions in Alexandersson’s conjecture. A fresh agent assessed an anonymized copy of the full argument, checked it against the original conjecture, and recorded a blind referee report. [Blind review and formal-scope supplement](review/README.md) [Original statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjCatalanWordPeaks) · [Proof](proof.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/3)
+**Theorem.** For a Catalan word of length $n$ with $w_1=0$ and $0\le w_{i+1}\le w_i+1$, count strict peaks $w_{i-1}<w_i>w_{i+1}$. The polynomial $C_n(t)$ that counts words by this statistic has only simple negative zeros, and consecutive nonconstant rows strictly interlace. In each pair the rightmost zero of the longer row lies farther right. The empty word gives $C_0=1$. This answers both assertions in Alexandersson’s conjecture. A fresh agent assessed an anonymized copy of the full argument, checked it against the original conjecture, and recorded a blind referee report. [Blind review and formal-scope supplement](review/README.md) [Current catalog and open question](https://www.symmetricfunctions.com/realRootedCatalan.htm#catalanWordPeaksRealRooted) · [Original statement](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L315-L340) · [Proof](proof.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/3)
 
 The analytic proof applies at every length from $150$. It bounds the error in a four-cut coefficient integral, then compares the integrals for adjacent rows at every interior zero. Separate arguments determine the signs at both extreme roots. Exact computation covers rows $0$ through $150$ and all $150$ successive pairs in this range, including vacuous comparisons for constant rows. [Rightmost zero](effective-right-edge.md) · [Farthest zero](far-left.md) · [Coefficient vectors](results/family-rows.jsonl)
 
@@ -28,3 +28,15 @@ python -I -O topics/catalan-word-peaks/code/far_left.py
 [Append-state recurrence obstructions](append-states/README.md) records why two local interlacing invariants fail in a combinatorial approach to the known theorem.
 
 [Motzkin pending-state transfer obstructions](motzkin-pending/README.md) show why pairwise root order alone, or together with either of two separate layer identities, does not force a real-rooted next endpoint in the shifted recurrence.
+
+## Check the published manuscript
+
+[Theorem 1, Sections 2–7 (PDF)](catalan-strict-peaks.pdf) · [LaTeX source](catalan-strict-peaks.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/catalan-word-peaks/catalan-strict-peaks.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

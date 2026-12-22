@@ -11,18 +11,18 @@
 \begin{center}
 {\Large\bfseries Eventual real-rootedness of the Eulerian matrix square\par}
 \medskip ProgramComputer\par
-\smallskip November 2026
+\smallskip 25 November 2026 \quad Revised 22 December 2026
 \end{center}
 
 \begin{abstract}
-Let $A(n,k)$ count permutations of $[n]$ with $k-1$ descents. We prove that, for all sufficiently large $n$, the degree-$n$ row polynomial of the ordinary matrix product $A^2$ has a simple root at zero and $n-1$ distinct negative roots. At moderately large moduli we count roots inside circles by controlling the winding of a sum of four pole terms. At larger moduli a reciprocal coefficient expansion gives two factors whose zeros can coalesce. A mixed derivative separates the two roots at every such collision. These arguments overlap a fixed-disk result and an extreme-root count. The proof does not evaluate the threshold. The all-row Eulerian clause of Mao and Wang's conjecture remains open.
+Let $A(n,k)$ count permutations of $[n]$ with $k-1$ descents. We prove that, for all sufficiently large $n$, the degree-$n$ row polynomial of the ordinary matrix product $A^2$ has a simple root at zero and $n-1$ distinct negative roots. At moderately large moduli we count roots inside circles by controlling the winding of a sum of four pole terms. At larger moduli a reciprocal coefficient expansion gives two factors whose zeros can coalesce. A mixed derivative separates the two roots at every such collision. These arguments overlap a fixed-disk result and an extreme-root count. The proof does not evaluate the threshold. The conclusion leaves a finite range of unknown extent in the all-row question of Mao and Wang.
 \end{abstract}
 \section{The theorem and its proof}
-Write $A(0,0)=1$ and $A(n,k)=0$ outside $1\le k\le n$ for $n\ge1$. Put $A_n(x)=\sum_k A(n,k)x^k$ and
+For a permutation $\pi$ of $[n]$, a descent is an index $1\le i<n$ with $\pi(i)>\pi(i+1)$. Write $A(0,0)=1$, $A(0,k)=0$ for $k>0$, and $A(n,k)=0$ outside $1\le k\le n$ for $n\ge1$. Put $A_n(x)=\sum_k A(n,k)x^k$. Then $P_0(x)=A_0(x)=1$. For $n\ge1$ put
 \[
  P_n(x)=\sum_k(A^2)(n,k)x^k=\sum_{k=1}^n A(n,k)A_k(x)=xH_n(x).
 \]
-The Eulerian clause of Mao and Wang's Conjecture 4.1 asks whether $P_n$ has only real nonpositive zeros for every $n$~\cite{MW}. The Delannoy clause has a separate public proof~\cite{public}.
+The Eulerian clause of Mao and Wang's Conjecture 4.1 asks whether $P_n$ has only real nonpositive zeros for every $n$~\cite{MW}. A proposed proof addresses the separate Delannoy clause~\cite{Delannoy}. The difficulty for the square $A^2$ is that zeros can escape every fixed disk. For such zeros we count roots by the change of argument on circles, then pass to reciprocal coefficients when two families of roots can come arbitrarily close.
 \begin{theorem}
 There exists $n_0$ such that for every $n\ge n_0$ the polynomial $P_n$ has only simple real zeros. Its nonzero zeros are strictly negative.
 \end{theorem}
@@ -36,7 +36,7 @@ For reference, the pole identity and auxiliary integral used throughout Sections
  \left(\frac{t-1}{\log t+2\pi i m}\right)^{k+1},\qquad
  F_n(w)=\int_0^\infty e^{-s}A_n(ws)\,ds.
 \]
-The first holds for $k\ge1$, $t\ne0,1$, with any logarithm. Its derivation, the base saddle estimate, and the fixed-disk and fixed-annulus results are given in the companion paper~\cite{disk}. The last three sections use $e_{k,j}=A(k,j+1)$. Numbered estimates within each section are local to that section.
+The first holds for $k\ge1$, $t\ne0,1$, with any logarithm. Its derivation, the base saddle estimate, and the fixed-disk and fixed-annulus results are given in the companion paper~\cite{disk}. Sections~\ref{extreme}--\ref{bridge} use $e_{k,j}=A(k,j+1)$. Numbered estimates within each section are local to that section.
 
 \section{Counting circles when four poles compete}\label{four}
 Let $P_n(x)=xH_n(x)$ be the shifted Eulerian-square row polynomial, of degree $n$, and put $N=n+1$, $L=\log N$. The following counts resolve the range where the two nearest outer poles are comparable but all farther poles are still negligible. The count includes the zero at the origin. We use the Eulerian pole formula and factorial integral of~\cite{disk}.
@@ -436,7 +436,7 @@ Both $\lambda_U,\lambda_V$ lie in a fixed compact subinterval of $(0,\infty)$. T
 \]
 Indeed, on $|i|\le n^{1/20}$ the cubic remainder in the logarithm of the $U$ weight is $O(|i|^3/b)$ and analogous for $V$. On this truncation the remainders tend uniformly to zero, and the Gaussian bounds sum the errors to $O(b^{-1})$. The tails of both the original and model series are smaller than any fixed power of $n^{-1}$. The same argument holds with derivatives through order two, by weighting the series with the corresponding powers of $i$ or $j$.
 
-For $q=e^{-2\lambda}$ and $p=e^{t-\lambda}$, Jacobi's product gives $\Theta_\lambda(t)=(q,p,q/p;q)_\infty$. The zero set consists of the simple zeros $t=(2j+1)\lambda+2\pi i k$, $j,k\in\mathbb Z$. Jacobi's triple product~\cite{DLMF}
+For $q=e^{-2\lambda}$ and $p=e^{t-\lambda}$, Jacobi's triple product~\cite{DLMF} applies since $0<q<1$ and $p\ne0$. It gives $\Theta_\lambda(t)=(q,p,q/p;q)_\infty$. The zero set consists of the simple zeros $t=(2j+1)\lambda+2\pi i k$, $j,k\in\mathbb Z$. Indeed the factors $1-pq^j$ and $1-q^{j+1}/p$ for $j\ge0$ vanish on disjoint progressions, each with simple zeros.
 
 We record the uniform consequences needed below. For either $W=U$ or $V$, let $Z_W$ be its real zeros in $[-1,1]$, and on $|\Re w|\le1/2$, $|\Im w|\le\pi$ write $d_W(w)=\min(1,\operatorname{dist}(w,Z_W))$, taking the distance to the empty set to be $+\infty$. There are constants $d_0,c_0,M>0$ independent of the anchor and $n$ such that for large $n$
 \[
@@ -512,7 +512,7 @@ with $(p,\sigma,f)=(n,y_0+\log b,a)$ or $(m,y_0,b)$. Then $p\sim n$, $\sigma\sim
        \sum_{k\in\mathbb Z}(\sigma+w+(2k+1)i\pi)^{-p-1}.
  \tag{2}
 \]
-Indeed, the same power sum for $A=f+i$ is $A_p(t)/(1-t)^{p+1}$ at $t=-e^{-(\sigma+w)}$, by the Eulerian generating identity. The Eulerian pole expansion cancels the factors $(1-t)^{p+1}$. Eulerian generating and pole identities~\cite{disk}
+Indeed, the same power sum for $A=f+i$ is $A_p(t)/(1-t)^{p+1}$ at $t=-e^{-(\sigma+w)}$, by the Eulerian generating identity. The pole expansion~\cite[\S2]{disk} cancels the factors $(1-t)^{p+1}$.
 
 Set $s=\sigma+w$ and use the logarithms of $s+i\pi,s-i\pi$ with imaginary parts in $(-\pi/2,\pi/2)$. Define
 \[
@@ -628,11 +628,31 @@ The remainder from (8) in this formula is $O(1/(b\Lambda^2))$. As in the fixed s
 \section{Exact finite checks and the outstanding gap}
 The exact census covers $0\le n\le256$, as well as rows $384,512,768,1024$. At $n=1024$, rational sign changes account for all $1023$ nonzero roots. The supplementary files~\cite{project} give the integer coefficients, exact rational separators for the larger rows and an independent reconstruction from the Eulerian alternating formula. The asymptotic threshold has not been bounded above by the census. An effective bound small enough for exact verification, or an argument applying to every row, would settle the Eulerian clause.
 
+The verifier \texttt{verify.py} reconstructs the Eulerian rows from
+the alternating sum in~\cite[\S2]{disk} and multiplies them as in Section~1. For the initial range it checks a rational Sturm chain or dyadic sign separators for $P_n$. At larger indices the certificate for $H_n(-t)$ lists $n-2$ increasing positive dyadic arguments. Starting positive at zero, the signs alternate at these points and finally at infinity by the leading term. The $n-1$ disjoint sign changes account for the degree. The origin was removed exactly once. Reproduce all three archives from the topic directory with Python 3.10 or later and \texttt{python-flint==0.9.0}.
+\begin{verbatim}
+python -I -O verify.py --initial
+python -I -O verify.py --interval 126 255 --archive results/rows-126-255.jsonl.gz
+python -I -O verify.py
+\end{verbatim}
+
+Xie reports an all-row proof~\cite[Theorem~1.7, p.~4]{Xie}. His $E_n(x)$ is our $xH_n(x)$. At row 352, group the affine functions
+\[
+ W(r,s;u)=352\log(r+1)+(352-r)\log(s+1)-(r+s)u,\qquad r,s\in\mathbb Z_{\ge0},
+\]
+by the common slope $-(r+s)$. A maximizing interval is the set of $u$ where a pair with a given sum attains the maximum. Kapre~\cite[Proposition~2, p.~3]{Kapre} reports that at row $352$ no maximizing interval has its midpoint in the window $[1.95\sqrt{352},2\sqrt{352}]$ required by \cite[Lemma~8.1(2), p.~17]{Xie}. This objection concerns the proposed proof. Kapre's Theorem~1 reports strict consecutive interlacing of $H_n$ through row $1024$, including this row. We use neither external result. An independent check of the reported all-row proof remains pending.
+
+\paragraph{Verification and credits.}
+ProgramComputer developed the results with AI assistance. Codex assisted the December revision. The project audit~\cite{project} checks five declarations in Lean 4.36.0. In particular, \texttt{EulerianCluster.matrixPowerCluster} proves the coefficient formula and separated real factorization of the limiting cluster polynomial in the modulus variable. Convergence to this polynomial, the analytic root counts and the finite row computations lie outside that formal verification.
+
 \begin{thebibliography}{9}
-\bibitem{MW} J. Mao and L. Wang, \emph{The Narayana transformation}, 2026. \href{https://arxiv.org/abs/2607.01572}{arXiv:2607.01572}.
+\raggedright
+\bibitem{MW} J.~Mao and L.~Wang, \emph{The Narayana transformation}, \S4, pp.~10--11, Conjecture~4.1. \href{https://arxiv.org/pdf/2607.01572v1\#page=11}{arXiv:2607.01572v1}, 2026.
+\bibitem{Delannoy} 1337isnot1337, \emph{Mao--Wang's conjecture: the Delannoy clause}, proposed proof, 20 November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/blob/30a77bff87c76d2c6c5a489416a65027bc2a4d64/research/mao-wang/delannoy-proof.md}{Commit 30a77bff}.
+\bibitem{Xie} Q.~Xie, \emph{Real-rootedness of squares and powers of the Delannoy and Eulerian triangles: Complete resolution of a conjecture of Mao and Wang}, \href{https://aixiv.online/pdf/2612.03519v2}{aiXiv:2612.03519v2}, version posted 11 December 2026 (PDF dated 1 December).
+\bibitem{Kapre} S.~Kapre, \emph{Strict interlacing through row 1024 of the squared Eulerian triangle}, \href{https://sarveshkapre.com/papers/eulerian-matrix-square/eulerian-matrix-square-v1.0.0.pdf}{v1.0.0}, 15 December 2026.
+\bibitem{project} ProgramComputer, \emph{Eventual real-rootedness of the Eulerian matrix square}, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/eulerian-matrix-square}{verifiers, certificates and formal verification record}, commit 2148c7e6.
 \bibitem{disk} ProgramComputer, \emph{Zeros of the Eulerian matrix square and extreme zeros of its powers}, 2026. \href{https://github.com/ProgramComputer/open-math-research/blob/adaf65207ac972d491e8759b83ef07c5d483401d/topics/eulerian-matrix-square/paper.pdf}{Companion manuscript}.
 \bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/17.8.E1}{17.8.1, Jacobi's triple product}.
-\bibitem{public} \emph{Mao--Wang's conjecture}, public investigation and proof record, November 2026. \href{https://github.com/1337isnot1337/solved-conjectures/issues/83}{Issue 83}.
-\bibitem{project} ProgramComputer, \emph{Open Problems in Mathematics}, 2026. \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/eulerian-matrix-square}{Verification materials}.
 \end{thebibliography}
 \end{document}

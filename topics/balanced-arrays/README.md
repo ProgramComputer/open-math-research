@@ -135,3 +135,23 @@ An exact screen checks the individual rays and their coordinate adjacencies. Two
 [Carried-load curvature and finite extensions](engset-curvature/README.md) proves strict extension concavity in three fixed-shape asymptotic regimes and gives a conditional linear dimension bound.
 
 [Column balance near quota saturation](bessel-margins/README.md) gives an explicit outer-root bound and narrows the band in which normalized curvature could obstruct real-rootedness.
+
+## Manuscript scope, 22 December 2026
+
+The fixed-parameter threshold gives interlacing. The uniform eventual theorem covers simple zeros. The corank-one proof includes the original three-column enumerator. The three-column analysis also covers its normalization. The obstruction to a scalar determinant does not prevent the separate four-column real-rootedness theorem.
+
+## Check the published manuscripts
+
+[Three columns (PDF)](three-column-all-rows.pdf) · [LaTeX source](three-column-all-rows.tex)
+
+[Corank one (PDF)](no-full-row.pdf) · [LaTeX source](no-full-row.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run these commands from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/three-column-all-rows.tex
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/no-full-row.tex
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/fixed-rank-eventual.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
