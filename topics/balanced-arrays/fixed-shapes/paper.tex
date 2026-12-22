@@ -6,8 +6,9 @@
 \geometry{margin=1.1in}
 \title{Fixed Jacobi--Trudi minors of balanced-array counts}
 \author{ProgramComputer}
-\date{November 2026}
+\date{November 2026 \quad Revised 22 December 2026}
 
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -15,17 +16,19 @@ For each fixed skew shape, we give a finite decision procedure for nonnegativity
 \end{abstract}
 
 \noindent The quota sequence comes from Per Alexandersson's
-\href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{balanced-array real-rootedness question}.
+\href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{balanced-array real-rootedness question}~\cite{alex}.
+The method separates dimensions using the factorial gain from sorting a permutation.
+Once the dimension is small, the total number of occupied cells bounds the number of rows needed to compute the whole polynomial.
 
-Let $a_k(n,r,d;\mathbf w)$ enumerate the labeled binary arrays with common column sum $k$ and row sums at most $r$, marking every occupied cell independently. Write $a_k=0$ for $k<0$ and $a_0=1$. For partitions $\mu\subseteq\lambda$, padded to length $h$, put
+Fix integers $n\ge0$ and $1\le r\le d$. Each cell has its own variable $w_{ij}$, shared across the factors of a determinant term. Let $a_k(n,r,d;\mathbf w)$ enumerate the labeled binary arrays with common column sum $k$ and row sums at most $r$, marking every occupied cell independently. Write $a_k=0$ for $k<0$ and $a_0=1$. For partitions $\mu\subseteq\lambda$, padded to length $h$, put
 
 \begin{equation*}
 J_{\lambda/\mu}=\det\big[a_{\lambda_i-\mu_j-i+j}\big]_{1\le i,j\le h}.
 \end{equation*}
 
-For each fixed skew shape, nonnegativity at unit weights simultaneously for all $n,d,r$ is decidable. Coefficientwise nonnegativity simultaneously for all triples is also decidable. For every skew shape with at most 18 boxes and every $d,r$, the unit-weight minor is a nonnegative integer linear combination of $\binom ns$.
+\paragraph{Theorem.} For each fixed skew shape, nonnegativity at unit weights simultaneously for all $n,d,r$ is decidable. Coefficientwise nonnegativity simultaneously for all triples is also decidable. For every skew shape with at most 18 boxes and every $d,r$, the unit-weight minor is a nonnegative integer linear combination of $\binom ns$.
 
-\subsection{A rational dimension bound}
+\section{A rational dimension bound}
 
 Set $x_i=\lambda_i-i$, $y_i=\mu_i-i$. Both sequences strictly decrease. For a permutation $\sigma$ set $q_i(\sigma)=x_i-y_{\sigma(i)}$. Discard permutations with a negative quota. The identity survives by containment. Define
 
@@ -33,7 +36,24 @@ Set $x_i=\lambda_i-i$, $y_i=\mu_i-i$. Both sequences strictly decrease. For a pe
 \rho_\sigma=\frac{\prod_i(\lambda_i-\mu_i)!}{\prod_i q_i(\sigma)!}.
 \end{equation*}
 
-The cellwise balancing theorem for two copies with the same row intervals implies that, for integers $0<t<b-a$, moving quotas $(b,a)$ to $(b-t,a+t)$ increases their product coefficientwise by at least $\big[b!a!/((b-t)!(a+t)!)\big]^d$. The proof pairs exclusive cells and applies Kahn and Neiman's graph-orientation comparison at each common cell monomial. \href{https://github.com/ProgramComputer/open-math-research/blob/df69845d684709dfc8a6bc21f08eb7e4c49d8727/topics/balanced-arrays/quota-minors/cellwise-balancing.md}{Cellwise balancing proof} · \href{https://github.com/ProgramComputer/open-math-research/blob/df69845d684709dfc8a6bc21f08eb7e4c49d8727/topics/balanced-arrays/quota-minors/regular-toeplitz-order-two-review.md}{Independent review} · \href{https://github.com/ProgramComputer/open-math-research/pull/109}{Original contribution \#109}
+The cellwise balancing theorem for two copies with the same row intervals implies that, for integers $0<t<b-a$, moving quotas $(b,a)$ to $(b-t,a+t)$ increases their product coefficientwise by at least $\big[b!a!/((b-t)!(a+t)!)\big]^d$. Here is the argument from the cited two-copy proof.
+Fix a cell monomial with nonzero source coefficient. Call the smaller copy red, the larger blue.
+In a column with $c$ double sites, the numbers of exclusive sites are $x=a-c$ and $y=b-c$.
+Add $y-x$ labeled dummy sites, each in a new row of its own. All are red in the source.
+In the target prescribe $t$ of them blue, the rest red.
+Pair exclusive red and blue sites in the column, forbidding dummy--dummy pairs.
+There are $y!$ refinements per source coloring. In the target, match the blue dummies to real red sites, then red dummies to real blue sites, then pair the remaining $x$ sites of each color. This gives
+$(x+t)!(y-t)!/x!$ refinements.
+
+Each fixed undirected pairing gives labeled edges on row vertices, oriented from red to blue.
+At a real row, if $c'$ sites are double and the degree is $m$, both outdegree and indegree must be at least $\max(0,m+c'-r)$. This is equivalent to the two upper bounds because their sum is $m$.
+At dummies the lower bounds change from $(1,0)$ to either $(1,0)$ or $(0,1)$.
+Thus the first source bound dominates both target bounds, and their sums agree at every vertex.
+Kahn and Neiman~\cite{kn} give at least as many target orientations.
+Summing and dividing by the multiplicities gives a per-column gain of
+$x!y!/((x+t)!(y-t)!)$.
+This is $\prod_{i=1}^t (b-c-t+i)/(a-c+i)$, minimized at $c=0$ since $b-t>a$.
+Multiplication over columns proves the comparison. \href{https://github.com/ProgramComputer/open-math-research/blob/df69845d684709dfc8a6bc21f08eb7e4c49d8727/topics/balanced-arrays/quota-minors/cellwise-balancing.md}{Cellwise balancing proof} · \href{https://github.com/ProgramComputer/open-math-research/blob/df69845d684709dfc8a6bc21f08eb7e4c49d8727/topics/balanced-arrays/quota-minors/regular-toeplitz-order-two-review.md}{Independent review} · \href{https://github.com/ProgramComputer/open-math-research/pull/109}{Original contribution \#109}
 
 Sort $\sigma$ into the identity by swapping adjacent inverted images. For an inversion at $i,j=i+1$, put $t=y_{\sigma(j)}-y_{\sigma(i)}>0$, $b=q_i(\sigma)$ and $a=q_j(\sigma)$. Since $b-a=x_i-x_j+t>t$, the new quotas $b-t,a+t$ remain nonnegative. The factorial quotient exceeds one, as
 
@@ -55,9 +75,9 @@ in coefficientwise order. This inequality also covers vanishing products. Retain
 
 The sum tends to zero. Its first successful positive integer dimension $D$ can be found by exact doubling and binary search. Let $B_{ij}=1/((x_i-y_j)!)^d$ when $x_i\ge y_j$ and zero otherwise. The sum is $(\mathrm{per}(B)-\det(B))/(2\prod_i B_{ii})$. Multiplying each row by the factorial of its largest quota raised to the $d$th power makes all entries integral.
 
-In the uncapped case with one alphabet per column, replace every quota entry $a_k$ by $(k!)^s a_k$. The permutation-to-identity multiplier contributed by these factorials is $(\prod_i q_i(\sigma)!/\prod_i(\lambda_i-\mu_i)!)^s=\rho_\sigma^{-s}$, so the same sufficient bound uses $\rho_\sigma^{d-s}$. Thus for a fixed shape and the integer exponents in Conjecture 5.1, the requested monomial positivity holds whenever $d-s\ge D$. \href{https://arxiv.org/html/2511.08969v1#S5.Thmthm1}{Angarone--Kim--Oh--Soskin, Conjecture 5.1}.
+In the uncapped case with one alphabet per column, replace every quota entry $a_k$ by $(k!)^s a_k$. The permutation-to-identity multiplier contributed by these factorials is $(\prod_i q_i(\sigma)!/\prod_i(\lambda_i-\mu_i)!)^s=\rho_\sigma^{-s}$, so the same sufficient bound uses $\rho_\sigma^{d-s}$. Thus for a fixed shape and the integer exponents $0\le s\le d-1$ in Sokal's conjecture recorded as Conjecture 5.1 of \cite{akos}, the requested monomial positivity holds whenever $d-s\ge D$. \href{https://arxiv.org/html/2511.08969v1#S5.Thmthm1}{Sokal, as recorded in Conjecture 5.1}.
 
-\subsection{The two finite reductions}
+\section{The two finite reductions}
 
 Fix $d<D$, $1\le r\le d$, and let $S=|\lambda|-|\mu|$. Every surviving determinant term has total quota $S$, hence uses $dS$ cells counted with multiplicity. At unit weights group its arrays by the exact set of occupied row labels across all factors. Deleting unused rows and relabeling the rest identifies the signed contribution of a given support of size $s$ with an integer $c_s$ independent of $n$. Thus
 
@@ -69,21 +89,41 @@ This identity holds also for $d\ge D$, where summing the nonnegative cell coeffi
 
 For the coefficientwise question expand the determinants on at most $dS$ rows and inspect every coefficient in these remaining dimensions and caps. Each negative coefficient would persist upon deleting all rows absent from its cell monomial. This gives a second finite algorithm. A positive unit-weight result alone does not certify this stronger property.
 
-\subsection{Universal positivity through 18 boxes}
+\section{Universal positivity through 18 boxes}
 
 Of the 1,596 nonempty straight partitions through size 18, the 99 of length at most two have nonnegative cell coefficients by two-copy balancing or direct counting. The 136 other hooks have this property by the balanced-array ribbon theorem. Both arguments also give nonnegative binomial-basis coefficients $c_s$ by exact row support. \href{https://github.com/ProgramComputer/open-math-research/blob/172dabe7220ba9f23fe41f1589c1ba461f193b6a/topics/balanced-arrays/koszul-ribbons/README.md}{Ribbon theorem and independent reviews}
 
-Of the remaining 1,361 partitions, respectively 95, 291, 427, 384, 151 and 13 have first sufficient dimensions $D=1,2,3,4,5,6$. Below these cutoffs 5,581 shape-dimension-cap polynomials were reconstructed. Every binomial-basis coefficient was nonnegative. The primary implementation adds labeled rows while identifying column permutations and uses closed formulas at cap one, full cap and corank one. Its determinants use straight Jacobi--Trudi. The independent replay adds whole columns while tracking row capacities, applies dual Jacobi--Trudi to the conjugate shape, and checks every integer in every archived vector. It also checks coverage and both sides of each cutoff. \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/balanced-arrays/fixed-shapes/fixed-minor-review}{Independent replay and verdict}.
+Of the remaining 1,361 partitions, respectively 95, 291, 427, 384, 151 and 13 have first sufficient dimensions $D=1,2,3,4,5,6$. Below these cutoffs 5,581 shape-dimension-cap polynomials were reconstructed. Every binomial-basis coefficient was nonnegative. The primary implementation adds labeled rows while identifying column permutations and uses closed formulas at cap one, full cap and corank one. Its determinants use straight Jacobi--Trudi. The independent replay adds whole columns while tracking row capacities, applies dual Jacobi--Trudi to the conjugate shape, and checks every integer in every archived vector. It also checks coverage and both sides of each cutoff. \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/fixed-shapes/fixed-minor-review}{Independent replay and verdict}.
 
-The specialization $h_j\mapsto a_j$ is a ring homomorphism from the symmetric functions because the $h_j$, $j\ge1$, freely generate them over the integers. The Littlewood--Richardson expansion expresses $s_{\lambda/\mu}$ as a nonnegative integer combination of straight Schur functions of the same size. Its coefficients are independent of $n,d,r$. This proves the same binomial-basis conclusion for every skew shape through size 18. The empty shape gives one.
+The specialization $h_j\mapsto a_j$ is a ring homomorphism from the symmetric functions because the $h_j$, $j\ge1$, freely generate them over the integers. The Littlewood--Richardson expansion~\cite{ec} expresses $s_{\lambda/\mu}$ as a nonnegative integer combination of straight Schur functions of the same size. Its coefficients are independent of $n,d,r$. This proves the same binomial-basis conclusion for every skew shape through size 18. The empty shape gives one.
 
-The finite Aissen--Schoenberg--Whitney criterion requires nonnegativity of all the Toeplitz minors, including unbounded shapes. The original real-rootedness question stays open. At $r=d=2$ the stronger cellwise question contains Sokal's monomial-positivity conjecture for a Hadamard product of elementary Toeplitz matrices. Angarone, Kim, Oh and Soskin establish the uncapped three-by-two-avoiding case and discuss the multi-alphabet question. \href{https://arxiv.org/html/2511.08969v1}{Conjecture 1.1, Theorem 1.3 and Section 5}
+The finite Aissen--Schoenberg--Whitney criterion~\cite{asw} requires nonnegativity of all the Toeplitz minors, including unbounded shapes. The original real-rootedness question stays open. At $r=d=2$ the stronger cellwise question contains Sokal's monomial-positivity conjecture for a Hadamard product of elementary Toeplitz matrices. Angarone, Kim, Oh and Soskin establish the uncapped three-by-two-avoiding case and discuss the multi-alphabet question. \href{https://arxiv.org/html/2511.08969v1}{Conjecture 1.1, Theorem 1.3 and Section 5}
 
 
-\paragraph{Sources.}
-The Aissen--Schoenberg--Whitney criterion is in
-\emph{On the generating functions of totally positive sequences. I},
-\href{https://doi.org/10.1007/BF02786970}{DOI 10.1007/BF02786970}.
-The symmetric-function identities used above appear in
-R.~P.~Stanley, \emph{Enumerative Combinatorics}, vol.~2, Chapter~7.
+\paragraph{Reproduction.}
+With Python 3 and \texttt{python-flint} 0.9.0, run the following in the topic folder. The checks must cover the cutoff ledger and all 5,581 residual cases.
+\begin{verbatim}
+python3 fixed-minor-review/check.py
+python3 fixed-minor-review/replay_w18.py
+\end{verbatim}
+\paragraph{Credits and scope.}
+ProgramComputer developed this argument with AI assistance and revised the paper with OpenAI Codex.
+A separate agent reviewed the exposition. This partial result has no Lean or Rocq proof.
+See \cite{files} for the independent checks and reproduction instructions.
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \emph{Balanced arrays of uniform matroids},
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted, issue 2005}, 24 October 2026, open problem and formula.
+\bibitem{kn} J. Kahn and M. Neiman,
+\href{https://arxiv.org/pdf/1001.0610v1\#page=9}{Conditional negative association for competing urns},
+Random Structures Algorithms 41 (2012), 262--281. DOI \texttt{10.1002/rsa.20395}.
+See arXiv:1001.0610v1, Section 4, Lemma 8, p.~9.
+\bibitem{akos} R. Angarone, J. S. Kim, J. Oh and D. Soskin,
+\href{https://arxiv.org/abs/2511.08969v1}{Hadamard Products of dual Jacobi--Trudi matrices}, arXiv:2511.08969v1, November 2025, Theorem 1.3 and Section 5.
+\bibitem{asw} M. Aissen, I. J. Schoenberg and A. M. Whitney,
+\href{https://doi.org/10.1007/BF02786970}{On the generating functions of totally positive sequences I}, 1952, pp.~93--103.
+\bibitem{ec} R. P. Stanley, \href{https://doi.org/10.1017/CBO9780511609589}{Enumerative Combinatorics}, vol.~2, 1999, Chapter 7, Jacobi--Trudi identities and Littlewood--Richardson rule.
+\bibitem{files} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/fixed-shapes/README.md}{Proof materials and computational checks}, 2026.
+Snapshot of 22 December 2026.
+\end{thebibliography}
 \end{document}

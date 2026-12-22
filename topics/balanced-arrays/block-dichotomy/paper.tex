@@ -9,11 +9,12 @@
 \newcommand{\cl}[1]{\left\lceil #1\right\rceil}
 \title{A divisibility criterion for real zeros of balanced arrays with two blocks}
 \author{ProgramComputer}
-\date{December 14, 2026}
+\date{December 14, 2026 \quad Revised 22 December 2026}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
-We count labeled binary arrays of constant column sum. Each row has ones either in at most $r$ of $d$ special columns or in an arbitrary subset of $L$ ordinary columns. For every fixed height the generating polynomial in the column sum eventually has only real zeros as $L$ grows if and only if $r$ divides $d$. Otherwise, given any positive integer $H$, at each sufficiently large height the polynomial eventually violates log-concavity at $H$ indices in arithmetic progression. The proof uses the smallest number of rows occupied by the special columns. A Lean formalization begins with the labeled arrays and proves both directions.
+We count labeled binary arrays of constant column sum. Each row has ones either in at most $r$ of $d$ special columns or in an arbitrary subset of $L$ ordinary columns. The polynomial in the column sum eventually has only real zeros as $L$ grows for every fixed height if and only if $r$ divides $d$. Otherwise, given any positive integer $H$, at each sufficiently large height the polynomial eventually violates log-concavity at $H$ indices in arithmetic progression. The proof uses the smallest number of rows occupied by the special columns. A Lean formalization begins with the labeled arrays and proves both directions.
 \end{abstract}
 
 \section{The question}
@@ -110,6 +111,6 @@ The Lean theorem \texttt{Blocks.dichotomy} proves the general classification and
 \begin{thebibliography}{9}
 \bibitem{primary} P. Alexandersson, \emph{Real-rootedness of balanced arrays for uniform matroids}, October 24, 2026, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{issue 2005} and \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{SymCat}.
 \bibitem{earlier} ProgramComputer, \emph{Log-concavity failures under hereditary row restrictions}, November 2026, \href{https://github.com/ProgramComputer/open-math-research/tree/e80f533d392b4b0431d2966840a89e0b9bc2f5f4/topics/balanced-arrays/koszul-ribbons/limitations}{research note and independent checks}.
-\bibitem{package} ProgramComputer, \emph{Divisibility criterion for balanced arrays with two blocks}, December 2026, \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/balanced-arrays/block-dichotomy}{proof sources, verification record and integer computations}.
+\bibitem{package} ProgramComputer, \emph{Divisibility criterion for balanced arrays with two blocks}, December 2026, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/block-dichotomy}{proof sources, verification record and integer computations}.
 \end{thebibliography}
 \end{document}

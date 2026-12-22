@@ -29,3 +29,15 @@ The special columns occupy at least $\lceil dk/r\rceil$ rows. When $r\mid d$, th
 This classifies a hereditary extension of [Alexandersson’s balanced-array problem](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays). His model has a single cap and allows all supports of permitted size. The nondivisible examples here prohibit mixing the blocks. The [uniform-cap conjecture](../README.md) remains open. [Issue #2](https://github.com/ProgramComputer/open-math-research/issues/2)
 
 ProgramComputer developed this result with assistance from OpenAI Codex. A separate agent performed the blind review.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/block-dichotomy/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

@@ -8,7 +8,7 @@
 \newcommand{\erfc}{\operatorname{erfc}}
 \title{Real zeros of four-column balanced arrays with row cap two}
 \author{ProgramComputer}
-\date{November 26, 2026}
+\date{November 26, 2026 \quad Revised 22 December 2026}
 \begin{document}
 \maketitle
 
@@ -32,7 +32,7 @@ P_n(q)=\sum_{k\ge0}a_{n,k}q^k
 \]
 has exactly $\lfloor n/2\rfloor$ distinct negative zeros. For $n=0,1$ it equals 1.
 
-This is the $(r,d)=(2,4)$ specialization of Per Alexandersson's conjecture on balanced arrays of uniform matroids. All allowed row supports carry unit weight. The conjecture for arbitrary $(r,d)$ remains open, and consecutive interlacing is a separate question. The literature record (\path{literature.md}) discusses prior computations and the author's reported eventual claim. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{SymCat, ``Balanced arrays of uniform matroids''}; \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Alexandersson's statement and counting formula}
+This is the $(r,d)=(2,4)$ specialization of Per Alexandersson's conjecture on balanced arrays of uniform matroids~\cite{alex}. All allowed row supports carry unit weight. The conjecture for arbitrary $(r,d)$ remains open, and consecutive interlacing is a separate question. Alexandersson~\cite{alex} reports checks through row 40 and an eventual argument for this case. Even the later uniform eventual result~\cite{later} leaves the transition to small rows unspecified. Here explicit estimates overlap a finite verification, so there is no unknown threshold. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{SymCat, ``Balanced arrays of uniform matroids''}; \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Alexandersson's statement and counting formula}
 
 \subsection{Degree and coefficient formula}
 \label{sec:degree-and-coefficient-formula}
@@ -46,6 +46,8 @@ a_{n,k}=\frac{1}{(k!)^4}\sum_{p=0}^{2k} M_{k,p}(n)_{4k-p},
 (x)_s=\prod_{h=0}^{s-1}(x-h).
 \tag{1}
 \]
+This is a falling factorial. For the Gaussian moments and tail bounds we use the rising factorial
+$x^{\overline j}=\prod_{h=0}^{j-1}(x+h)$ instead.
 If $s>n\ge0$, then $(n)_s=0$. The matching counts can be computed from the empty graph by appending one color at a time. For an old matching with $p$ edges on $c$ colors, there are $ck-2p$ unused old vertices. Appending $i$ edges to the new color has $\binom{ck-2p}{i}\binom{k}{i}i!$ choices. The restriction of the resulting matching to the old colors is unique.
 
 \subsection{The finite range}
@@ -282,7 +284,7 @@ By Taylor's formula along the segments from $J$ to $J\pm K$, the average of thei
 Indeed the linear terms cancel, and all points of the segments are convex combinations of $J+K,J-K$, so their moduli are bounded by $e^{-a_0Q}$. Telescoping the power difference between $J$ and $e^{-\Lambda Q}$ adds at most $nB_0 Q^2e^{-(n-1)a_0Q}$. Since the ball is symmetric, this bounds the local integral error. The integral of the comparison Gaussian on all of $\mathbb R^3$ is $(\pi/(n\Lambda))^{3/2}$ with the branch in the right half-plane. Divide the error by its magnitude, using
 \[
 \int_{\mathbb R^3} Q^j e^{-hQ}\,dp
-=\pi^{3/2}(3/2)_j h^{-3/2-j}.
+=\pi^{3/2}(3/2)^{\overline j} h^{-3/2-j}.
 \]
 For $n\ge450$, both factors $(n/(n-1))^{7/2}$ and $(n/(n-2))^{9/2}$ are less than $21/20$. The normalized error on the ball is bounded by
 \[
@@ -332,7 +334,7 @@ d_3(u)&=1-\frac u3+(3/2-u)d_1(u),&
 d_4(u)&=(3-u)(1-u/3).
 \end{aligned}
 \]
-These follow from the elementary angular bounds in the companion note. For $u=1/4,1/2,1$, they are entrywise at least $37/50,3/5,1/3$ times the vector of leading coefficients $(1/2,1,7/4,3)$. The damping rates follow from the explicit $\Re\Lambda$ and its lower bound above.
+These follow from the elementary angular bounds in Section~2. For $u=1/4,1/2,1$, they are entrywise at least $37/50,3/5,1/3$ times the vector of leading coefficients $(1/2,1,7/4,3)$. The damping rates follow from the explicit $\Re\Lambda$ and its lower bound above.
 
 There is stronger global damping in $\Omega$ available at small $t$. It starts with
 \[
@@ -346,7 +348,7 @@ For $w\ge\pi/4$, the definition of $\Omega$ gives $|D|\le(1/2)^{3/2}$ and $Q\le3
 \]
 is concave on $[\pi/4,\pi/\sqrt8]$ by its second derivative. Its first endpoint is $3/4-1/\sqrt2>0$, and its last endpoint is greater than $1/2-1/(2\sqrt2)-1/8>0$, since $\pi/\sqrt8>\pi/3$. This proves the global angular bound.
 
-Combine that bound with the other three global brackets from the companion note. The damping rate is at least
+Combine that bound with the other three global brackets from Section~2. The damping rate is at least
 \[
 \frac{8\sqrt2t/3+16t^2+16\sqrt2t^3+48t^4}{\pi^2|S|^2}>\frac{t}{4}.
 \]
@@ -362,7 +364,7 @@ In the minus cube, the first exact gap bracket alone is at least $1-1/(2\sqrt2)$
 \subsection{Integrated error}
 \label{sec:integrated-error}
 
-As in the companion note, write $R_+(p)/S=J+K$, $R_+(-p)/S=J-K$. Use the fourth-order bound
+As in Section~2, write $R_+(p)/S=J+K$, $R_+(-p)/S=J-K$. Use the fourth-order bound
 \[
 0\le C-1+Q/2\le
 \sum_i\frac{p_i^4}{24}+\sum_{i<j}\frac{p_i^2p_j^2}{4},
@@ -408,7 +410,7 @@ At $T=40$, this sum is less than $2/5$. The rational enclosure (\path{code/small
 \[
 G_m(x)\le\frac{e^{-x}}{\sqrt\pi}
 \left(\frac1{\sqrt x}
-+\sum_{j=1}^m\frac{x^{j-1/2}}{(1/2)_j}\right),\qquad x>0,
++\sum_{j=1}^m\frac{x^{j-1/2}}{(1/2)^{\overline j}}\right),\qquad x>0,
 \]
 which follows by integration by parts and the Gaussian integral upper bound at the base exponent. The phase estimate follows by taking the real part of the two conjugate saddle contributions as before.
 
@@ -530,7 +532,7 @@ Using $c>7/15$ and $\log(1-z)\le-z$ yields $r_n(t)\le\exp(-3nv/4)$. At a node $\
 \appendix
 \section{Certificate replay}
 The code and archives are in \path{topics/balanced-arrays/four-columns}
-in \href{https://github.com/ProgramComputer/open-math-research}{the project repository}.
+in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/four-columns/README.md}{the dated project record}.
 Use Python 3 and python-flint 0.9.0. From the four-column folder, run
 \begin{verbatim}
 python -m pip install python-flint==0.9.0
@@ -543,4 +545,17 @@ python code/lower.py 533 $(seq 1 40) | diff -u certificates/lower.jsonl -
 python code/prefix.py --directory certificates/rows --verify --last 532
 python code/independent_prefix.py certificates/rows --last 532
 \end{verbatim}
+The compact bound is $33827/100000$ over 2,048 cells. The phase join uses 64 cells. The lower test must reproduce all 40 certificates and the two prefix tests must cover all rows through 532.
+\paragraph{Credits and scope.}
+ProgramComputer developed this argument with AI assistance and revised the paper with OpenAI Codex.
+A separate agent reviewed the exposition. This partial result has no Lean or Rocq proof.
+See \cite{files} for the independent checks and reproduction instructions.
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \emph{Balanced arrays of uniform matroids},
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted, issue 2005}, 24 October 2026, open problem and formula.
+\bibitem{later} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Uniform eventual real-rootedness of balanced arrays}, 2026, main theorem.
+\bibitem{files} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/four-columns/README.md}{Proof materials and computational checks}, 2026.
+Snapshot of 22 December 2026.
+\end{thebibliography}
 \end{document}

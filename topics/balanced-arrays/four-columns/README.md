@@ -27,3 +27,15 @@ python code/independent_prefix.py certificates/rows --last 532
 ~~~
 
 The compact interval replay checks 2,048 cells and gives an error bound of $33827/100000$. The phase join checks 64 cells. The lower replay verifies the 40 shifted integer polynomial sign certificates. The independent finite replay reconstructs 71,289 coefficients and verifies 70,225 interior signs by integer arithmetic.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/four-columns/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
