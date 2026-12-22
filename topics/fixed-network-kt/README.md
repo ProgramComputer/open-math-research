@@ -25,3 +25,15 @@ The guarantee uses $qT$ exchanges over the network. On the [authors' two-node ma
 The [constant-gossip question of Ortega and Jafarkhani, `VII, pp. 12–13](https://arxiv.org/pdf/2510.15644v1#page=13) motivates the [precise scalar question](https://github.com/ProgramComputer/open-math-research/issues/542). Their [later counterexample, Appendix A](https://arxiv.org/pdf/2611.31032v1#page=11) chooses a different matrix for each fixed budget. Here the matrix is fixed first. The [two-dimensional lower bound](../kt-communication/README.md) shows why the scalar assumption matters even for a fixed matrix. This result concerns full-precision scalar potential updates. The wealth-based algorithm, compression and general Hilbert-space guarantees are outside its scope.
 
 ProgramComputer with OpenAI Codex assistance. Both reviews were agent-assisted.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/fixed-network-kt/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

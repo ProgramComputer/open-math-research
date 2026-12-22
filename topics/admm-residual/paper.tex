@@ -233,7 +233,7 @@ A=B=1,\quad b_0=0 .
 Use $f(v)=c_1v^2/2+H\max(0,v-X_0)$ and $g(v)=c_2v^2/2+H\max(0,v-Z_0)$. Zero gives the reference pair and multiplier. Start with $\zeta_0=0$ and $\lambda_0=-(nt+C_0)r$. Then $\xi_i=X_0$, $\zeta_i=Z_0$ and $\lambda_i=\lambda_0+itr$ for $1\le i\le n$. Indeed $X_0+Z_0=r$ and the required subgradients $-\lambda_i+t(Z_0-\zeta_{i-1})$ and $-\lambda_i$ belong to the respective kink intervals, both $[C_0r,C_0r+H]$. These conditions certify the two convex minimizations inductively. Both sides of the bound equal $r$. \hfill$\square$
 
 \paragraph{Verification.}
-The Lean theorem \texttt{Admm.resolution} proves the upper bound from the two block minimizations and the multiplier update. The equality construction is separate. The \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/admm-residual}{repository} provides the independent specification, the proof, agent-assisted reviews and kernel replay instructions.
+The Lean theorem \texttt{Admm.resolution} proves the upper bound from the two block minimizations and the multiplier update. The equality construction is separate. The \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/admm-residual}{repository} provides the independent specification, the proof, agent-assisted reviews and kernel replay instructions.
 
 \begin{thebibliography}{9}
 \bibitem{Z}

@@ -1,0 +1,20 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "2691b2f7b9c0c8492aa3a7f332f8d650a0398293c7019a1e1e69e0b275c7e247",
+    "verification.md": "081db646a836d7e495e2b1fa2434b15ef1ced8d4ff9ca57df835d5a8c6deccfd",
+    "manuscript-review.md": "2f4085f70553981385c542c5103a9265a56d3032e013f86958e05dd4eb8756cf"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "exact arithmetic in the weighted mixing steps"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "814b0f9b8b6ff9a4eed34e694daa4487bdb12fdbc947aa3583d482ac26fec005",
+    "paper.pdf": "03a61d335700a0b87b9c9a600721fbdee0b07a2a597aa0051513cdac73382cc0"
+  }
+}

@@ -20,3 +20,15 @@ Exact search can use this rule to discard orders. In a [synthetic square-root be
 - [Independent reconstruction](independent.md) and [fresh blind review](blind.md), both agent-assisted
 
 ProgramComputer with OpenAI Codex assistance.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/power-order/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

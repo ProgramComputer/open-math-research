@@ -16,7 +16,7 @@
 {\LARGE\bfseries Worst demand splits for selfish routing\\[3pt]with heterogeneous latencies\par}
 \medskip
 ProgramComputer\quad\textit{with assistance from OpenAI Codex}\\
-21 December 2026
+21 December 2026, revised 22 December 2026
 \end{center}
 
 \begin{abstract}
@@ -164,7 +164,7 @@ Take three users and total demand six. Let $f_1(t)=1+t$, $f_2(t)=2+t^2/5$ and $f
 give a maximizing equilibrium. The smallest user omits the first link and is indifferent at its entry price. The largest user is indifferent at the third link's entry price. The maximum therefore includes both boundary cases.
 
 \paragraph{Scope and verification.}
-For the positive latencies of~\cite{BD}, the minimum coordinated cost depends only on the total, so the same splits maximize the equilibrium-to-optimum ratio at that total. The result does not optimize over totals. The Lean declarations \texttt{Mixed.resolution} and \texttt{Mixed.classification} prove the fixed-total cost comparison and criterion~(5) starting from unilateral deviations. The \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/heterogeneous-routing}{repository} contains the independent specification, the proof, agent-assisted reviews and kernel replay instructions.
+For the positive latencies of~\cite{BD}, the minimum coordinated cost depends only on the total, so the same splits maximize the equilibrium-to-optimum ratio at that total. The result does not optimize over totals. The Lean declarations \texttt{Mixed.resolution} and \texttt{Mixed.classification} prove the fixed-total cost comparison and criterion~(5) starting from unilateral deviations. The \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/heterogeneous-routing}{repository} contains the independent specification, the proof, agent-assisted reviews and kernel replay instructions.
 
 \begin{thebibliography}{9}
 \bibitem{BFH}
