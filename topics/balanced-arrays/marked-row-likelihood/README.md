@@ -9,7 +9,7 @@ $$
 
 where $`K`$ is any positive integer at least $`\max_j\min(q_j,n-q_j-1)`$ and $`q_j<n`$. The comparison holds coefficientwise in all cell weights. For every positive $`K`$ and every exponent, a cell monomial attains the factor exactly. The proof weights the possible partners of each auxiliary cell in a pair of arrays. [Manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Mathematical argument](likelihood.md)
 
-With exchangeable unmarked rows, a second pairing gives the exact unrestricted binomial odds as a likelihood-ratio lower bound for any two comparable margin vectors. With unrestricted rows and equal column margins, the bound is attained. [Exact-odds theorem and proof](binomial-odds.md)
+For nonnegative weights on all cells, integer margins in the feasible range and exchangeable unmarked rows, a second pairing gives the exact unrestricted binomial odds as a likelihood-ratio lower bound for any two comparable margin vectors. With unrestricted rows and equal column margins, the bound is attained. [Exact-odds theorem and proof](binomial-odds.md)
 
 For balanced arrays with any $`2\le r<d`$, every root is simple and negative whenever
 
@@ -34,3 +34,13 @@ python3 -IB verify.py
 python3 -IB verify-finite.py
 python3 -IB verify-finite.py --exact-odds
 ~~~
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/marked-row-likelihood/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

@@ -1,13 +1,13 @@
 \section{Sparse-profile Edgeworth transfer for bounded rank ratio}\label{sec:edgeworth-bounded-rank-ratio}
 
-Assume the following uniform sparse fixed-profile Edgeworth estimate. If an $n\times d$ binary array is formed by independent uniform subsets of prescribed row sizes $s_j$, $\sum_j s_j=di$, $i/d\to\beta\in(0,\infty)$, and $\max_j s_j=o(d)$, the probability of all column sums equal to $i$ is
+The preceding localization and Edgeworth arguments give the following uniform sparse fixed-profile estimate. If an $n\times d$ binary array is formed by independent uniform subsets of prescribed row sizes $s_j$, $\sum_j s_j=di$, $i/d\to\beta\in(0,\infty)$, and $\max_j s_j=o(d)$, the probability of all column sums equal to $i$ is
 
 \begin{equation*}
 \sqrt d(2\pi\Lambda)^{-\nu}\exp[-1/(12\beta)+o(1)],
 \quad \Lambda=\sum_j\frac{s_j(d-s_j)}{d(d-1)},\quad\nu=(d-1)/2.
 \end{equation*}
 
-The uniform error is needed across all retained profiles; this note is conditional on that input.
+The uniform error across the retained profiles lets us average this estimate.
 
 Let $d\to\infty$, $b=d^2/n\to\infty$, and $b=o(d)$. At $k/d\to\beta\in(0,\infty)$, work at fixed feasible integer offsets $i=k+O(1)$. Let $m=di/n\asymp b$, $H(z)=\sum_{s\le r}\binom ds z^s$, $A_i=[z^{di}]H(z)^n$, and $S$ be the capped binomial power tilt of mean $m$, with variance $V$. At exact saturation use the deterministic row size $r$. Set $\Lambda_*=i(d-m)/(d-1)$. If $r=O(b)$, all profiles with total $di$ have $s_j\le L=r=O(m)=o(d)$. More generally the transfer below also holds if $L=A(m+\log n)=o(d)$ and both the actual balanced arrays and the scalar law conditioned on its total have $o(1)$ mass above this maximum row size, with the scalar unconditioned second-moment clipping error $o(m)$. The latter case is proved by a switch for $r/b\to\infty$ in \hyperref[sec:edgeworth-finite-lower-overlap]{the lower-quota overlap note}.
 
@@ -48,7 +48,7 @@ For real quota $x$ use the tuned tilt with mean $dx/n$ and set $E(x)=n\log H(z)-
 \begin{itemize}
 \item If $v>0$, then $h\gtrsim\sqrt b$, so the upper support distance $nh/d$ diverges, and the lower distance is $k\asymp d$. At bounded offsets $V/b\to v$ uniformly, the lattice probabilities have relative ratios $1+o(1)$, and the determinant and bounded variance correction have curvature $o(1)$. Consequently $\log\Gamma_{k+j}\to1/v$ at every fixed offset.
 \item If $v=0$ and $h\ge\eta>0$, then $V$ stays bounded below at neighboring shifts. The Lipschitz bound for $\sqrt{1+V}$ gives relative variation $o(1)$ even when $b\gg d^{1/3}$: $\sqrt{1+V(x)}$ changes by $O(b/d)=o(1)$. Thus the lattice prefactors have log differences $o(1)$ and $V=o(b)$ uniformly across the unit neighborhood. Entropy curvature diverges, while the fixed-margin corrections are bounded, so $\Gamma_k\to\infty$.
-\item If $h\to0$, set $e=nh\ge d$ at an internal quota. The \href{https://github.com/ProgramComputer/open-math-research/blob/04564a728c21eab6ce511b98a48ccaac754648ff/topics/balanced-arrays/very-tall/very-tall-upper-quota.md#the-last-od-quotas}{scalar negative-binomial deficit bound} gives positive log curvature of $A_i$ at least $(1-o(1))b/(h+b/d)\to\infty$, including the case with an exactly saturated neighbor. The fixed-margin formula above is valid at saturation, and its prefactor and bounded correction preserve the divergence. Thus $\Gamma_k\to\infty$.
+\item If $h\to0$, set $e=nh\ge d$ at an internal quota. The \href{https://github.com/ProgramComputer/open-math-research/blob/04564a728c21eab6ce511b98a48ccaac754648ff/topics/balanced-arrays/very-tall/very-tall-upper-quota.md#the-last-od-quotas}{scalar negative-binomial deficit bound} gives positive log curvature of $A_i$ at least $d^2(n-1)/((e+d)(n+e+d))$, hence at least $(1-o(1))b/(h+b/d)\to\infty$, including the case with an exactly saturated neighbor. The fixed-margin formula above is valid at saturation, and its prefactor and bounded correction preserve the divergence. Thus $\Gamma_k\to\infty$.
 \end{itemize}
 
 In the first case, fixed-offset magnitudes normalized by the central term at $-t_k$ tend to $e^{-j^2/(2v)}$. The global orientation curvature is bounded below by a positive constant since $D/d=O(1)$, giving a summable Gaussian majorant. The resulting alternating theta sum is strictly positive by Gaussian Poisson summation. The divergent cases directly give correct signs. Thus every internal geometric sign is eventually correct in this regime, and the full root count consists of simple negative zeros. No assumption $b=o(d^{1/3})$ is used.

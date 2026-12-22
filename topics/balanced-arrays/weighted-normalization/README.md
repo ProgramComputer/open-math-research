@@ -9,3 +9,13 @@ A column marginal can still have nonreal roots. For four rows and three columns,
 When each unmarked row has upper bound at most three, the normalization and an inclusion coupling also give the exact unrestricted binomial-odds lower bound for how the marked row changes between homogeneous margins. All cells may have different weights. [Marked-row proof and scope](marked-odds.md) · [Independent review](marked-review.md)
 
 **Formal verification**　⬜ None. The normalization theorem, the heterogeneous marked-row inequality and the marginal example have written proofs. A separate agent reviewed the main theorem and independently reconstructed the example. [Review](review.md) · [Finite checks, exact ledger and replay commands](computation.md)
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/weighted-normalization/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

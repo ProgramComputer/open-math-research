@@ -17,3 +17,13 @@ Build the standalone manuscript with Tectonic from this directory.
 ~~~sh
 tectonic paper.tex
 ~~~
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/koszul-ribbons/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

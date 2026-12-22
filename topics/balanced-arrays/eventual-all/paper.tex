@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{2em}
 \title{Eventual negative zeros for balanced arrays}
 \author{ProgramComputer}
-\date{}
+\date{November 2026 \quad Revised 22 December 2026}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
@@ -19,7 +19,7 @@
 \begin{abstract}
 We study the polynomial counting labeled binary arrays with equal column
 sums and a bound on every row sum. The theorem gives a row
-threshold uniform in the dimension and cap, above which all zeros are
+threshold uniform in the dimension $d\ge2$ and cap, above which all zeros are
 simple and strictly negative. The supporting estimates concern angular
 signs and the probability of exact column balance for prescribed sparse
 row sizes.
@@ -41,6 +41,7 @@ finite range of possible exceptions to the original conjecture, with an ineffect
 \href{https://github.com/ProgramComputer/open-math-research/blob/78e9ef2c0c0b7a5daed126efbe12a46d030d8200/topics/balanced-arrays/orientation-normalization.md}{coefficient separation}
 for $d\ge n$.
 
+The first reduction uses the fixed quadratic and logarithmic dimension theorems~\cite{critical,high}. It isolates an intermediate dimension range. We compare angular contributions in that range and count profiles near the highest quotas, where the angular estimates alone do not separate consecutive signs.
 \input{main-proof.tex}
 
 \appendix
@@ -51,4 +52,14 @@ for $d\ge n$.
 \input{edgeworth-bounded-rank-ratio.tex}
 \input{edgeworth-finite-lower-overlap.tex}
 \input{sublinear-b-generic-upper-transfer.tex}
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{dated topic record} for the proof materials and verification status.
+\begin{thebibliography}{9}
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+\bibitem{critical} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/605cc467a5be93a8408519da331e46f1008df96e/topics/balanced-arrays/critical-aspect}{Fixed quadratic regime for balanced arrays}, 2026, fixed-ratio theorem.
+\bibitem{high} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/README.md}{Logarithmic dimension bound}, 2026, large-dimension theorem.
+\end{thebibliography}
 \end{document}

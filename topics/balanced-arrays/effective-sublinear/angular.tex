@@ -8,25 +8,27 @@
 \emergencystretch=3em
 \title{Geometric test points for balanced arrays of growing dimension}
 \author{ProgramComputer}
-\date{November 2026}
+\date{November 2026 \quad Revised 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 Let $P$ count labeled binary $n$-by-$d$ arrays with equal column totals and a uniform upper bound on every row total. We prove that every geometric test point gives the prescribed strict sign when $\log n\ge10^6$ and $d\ge n^{99/100}$, uniformly in the row bound. In particular all zeros are simple and negative. In the low-curvature case we evaluate the signed Fourier integral itself. The radial shift at a geometric node cancels the phase of the transverse determinant to first order. A second result gives the limiting phase at quadratic aspect below the cap. It implies an infinite family of incorrect geometric signs for polynomials with only simple negative zeros.
 \end{abstract}
+The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/paper.tex}{companion logarithmic theorem} reaches $d\ge100n/\log n$ at the same lower bound on $\log n$. The argument below instead gives angular information. A limitation of a quadratic sign test alone does not imply a nonreal zero.
 \section{Geometric signs at polynomially sublinear dimension}
 
 \textbf{Theorem.} Let $\log n\ge10^6$ and $d\ge n^{.99}$ with integer $n,d$. For every row cap $1\le r\le d$, every internal geometric node $t_k=\sqrt{a_{k-1}/a_{k+1}}$ satisfies $(-1)^kP(-t_k)>0$. In particular all $\lfloor nr/d\rfloor$ zeros are simple and negative. Here $a_k$ counts labeled binary arrays with $n$ rows, $d$ columns, row sums at most $r$, and all column sums equal to $k$, and $P(q)=\sum_{k=0}^{\lfloor nr/d\rfloor}a_kq^k$.
 
-The support is the interval from zero to $D=\lfloor nr/d\rfloor$ by the cyclic construction in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/README.md}{the logarithmic bound}. Degrees zero and one follow immediately. At an internal index put $b_k=\log(a_k^2/(a_{k-1}a_{k+1}))$. For $d\ge n$ the orientation inequality gives $b_k\ge4d/(n+2)>\log4$ at every internal index. At any such index the normalized first neighbors at $-t_k$ have total magnitude $2e^{-b_k/2}<1$, and the two subsequent alternating tails begin with positive terms and decrease in magnitude. This gives the required sign. Otherwise set $s=d/n$. At a difficult index with $b_k=\log(a_k^2/(a_{k-1}a_{k+1}))\ge100/\log n$, the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-overlap.md}{finite-window argument} gives the geometric sign. If $b_k<100/\log n$, at the tilt giving $\mu=dk/n$ it gives $nV/d^2>u/110$ and $nx(1-x)/d>u/200$, where $x=k/n$, $u=\log n$. At the geometric tilt $v=t_k^{1/d}$ these imply
+The support is the interval from zero to $D=\lfloor nr/d\rfloor$ by the cyclic construction in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/README.md}{the logarithmic bound}. Degrees zero and one follow immediately. At an internal index put $b_k=\log(a_k^2/(a_{k-1}a_{k+1}))$. For $d\ge n$ the orientation inequality gives $b_k\ge4d/(n+2)>\log4$ at every internal index. At any such index the normalized first neighbors at $-t_k$ have total magnitude $2e^{-b_k/2}<1$, and the two subsequent alternating tails begin with positive terms and decrease in magnitude. This gives the required sign. Otherwise set $s=d/n$. At a difficult index with $b_k=\log(a_k^2/(a_{k-1}a_{k+1}))\ge100/\log n$, the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-overlap.md}{finite-window argument} gives the geometric sign. If $b_k<100/\log n$, at the tilt giving $\mu=dk/n$ it gives $nV/d^2>u/110$ and $nx(1-x)/d>u/200$, where $x=k/n$, $u=\log n$. At the geometric tilt $v=t_k^{1/d}$ these imply
 
 \[
 nV_v/d^2>u/111,\qquad n a_v/d>u/111,\qquad
 a_v=\mathbb E_v[S(d-S)/(d(d-1))].
 \]
 
-For this transfer let $w_k$ be the real tilt of mean $dk/n$. The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-phase-calibration.md}{phase calculation} gives $|\log(v/w_k)|<3/d$. On the tilt segment the likelihood ratio at any size is between $e^{-3}$ and $e^3$, so the variance remains above $e^{-3}V_k$ by its characterization as the minimum mean squared distance to a constant. The uniform third-moment estimate applies on the segment and bounds $|(\log V)'|$ in log tilt by $10^9\sqrt d/2$. Thus $nV_v/d^2>u/111$. The tilted capped-binomial variance bound gives $V_v\le d a_v$, which suffices for the second inequality. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-phase-review.md}{Transfer proof}
+For this transfer let $w_k$ be the real tilt of mean $dk/n$. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-phase-calibration.md}{phase calculation} gives $|\log(v/w_k)|<3/d$. On the tilt segment the likelihood ratio at any size is between $e^{-3}$ and $e^3$, so the variance remains above $e^{-3}V_k$ by its characterization as the minimum mean squared distance to a constant. The uniform third-moment estimate applies on the segment and bounds $|(\log V)'|$ in log tilt by $10^9\sqrt d/2$. Thus $nV_v/d^2>u/111$. The tilted capped-binomial variance bound gives $V_v\le d a_v$, which suffices for the second inequality. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-phase-review.md}{Transfer proof}
 
+Under tilt $v$ the row size $S$ has probabilities $\binom ds v^s/H(v)$ for $0\le s\le r$ and $I_S$ is a uniform subset of that size. The common-angle centers on the constrained torus have labels $t=(2h+1)\pi/d$ modulo $2\pi$. Using the first $d-1$ angles as coordinates gives a Gram determinant $d$, so the density with respect to Euclidean hyperplane measure is $1/(\sqrt d(2\pi)^{d-1})$.
 For that real tilt the coefficient definition and Fourier orthogonality give the exact identity
 
 \[
@@ -34,9 +36,9 @@ P(-v^d)/H(v)^n=\int_{\prod z_j=-1}
 \big(\mathbb E_v\prod_{j\in I_S} z_j\big)^n\thinspace{}dz ,
 \]
 
-where $H(v)=\sum_{j\le r}\binom dj v^j$ and $dz$ is normalized Haar probability on the translated codimension-one torus. Each monomial in the expansion integrates to zero unless the column sums agree, and its surviving power of $\prod z_j$ is $(-1)^k$. The principal angular terms are conjugates. Their common complex Gaussian leading term at $t=\pi/d$ has phase $n\arg H(ve^{it})-\frac{d-1}{2}\arg a_v(t)$ with the numerator $a_v(t)=\mathbb E_v[a_S e^{itS}]/\mathbb E_v e^{itS}$. By \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-phase-calibration.md}{the calibration}, this differs from $k\pi$ by less than $n^{-1/10}$. In particular the signed sum of these two Gaussian terms exceeds $1.9|G_t|$.
+where $H(v)=\sum_{j\le r}\binom dj v^j$ and $dz$ is normalized Haar probability on the translated codimension-one torus. Each monomial in the expansion integrates to zero unless the column sums agree, and its surviving power of $\prod z_j$ is $(-1)^k$. The principal angular terms are conjugates. Their common complex Gaussian leading term at $t=\pi/d$ has phase $n\arg H(ve^{it})-\frac{d-1}{2}\arg a_v(t)$ with the numerator $a_v(t)=\mathbb E_v[a_S e^{itS}]/\mathbb E_v e^{itS}$. By \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-phase-calibration.md}{the calibration}, this differs from $k\pi$ by less than $n^{-1/10}$. In particular the signed sum of these two Gaussian terms exceeds $1.9|G_t|$.
 
-The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-principal-lower.md}{principal-chart estimate on the ball of radius two fifths} costs less than $0.02|G_t|$ on each of the two principal charts. On the remaining near charts, on the remote charts, and outside all charts the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-mass-dominance.md\#larger-radius-global-version-at-the-original-row-cutoff}{large-radius integral bounds} each cost less than $0.01|G_t|$. Thus the signed integral is greater than $(1.9-0.07)|G_t|>0$ after multiplication by $(-1)^k$.
+The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-principal-lower.md}{principal-chart estimate on the ball of radius two fifths} costs less than $0.02|G_t|$ on each of the two principal charts. On the remaining near charts, on the remote charts, and outside all charts the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-mass-dominance.md\#larger-radius-global-version-at-the-original-row-cutoff}{large-radius integral bounds} each cost less than $0.01|G_t|$. Thus the signed integral is greater than $(1.9-0.07)|G_t|>0$ after multiplication by $(-1)^k$.
 
 All internal curvatures are positive by the orientation inequality, hence $0<t_1<\cdots<t_{D-1}$. The signs at zero, at the negative geometric nodes, and sufficiently far to the left alternate. They give $D$ disjoint negative intervals containing roots. The degree is $D$, so each root is simple. $\square$
 
@@ -73,7 +75,7 @@ In particular, all geometric nodes give the required strict signs if $r\le d^2u/
 
 \section{Phase calibration at a geometric node}
 
-Assume the hypotheses of \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-overlap.md}{the angular overlap reduction}:
+Assume the hypotheses of \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-overlap.md}{the angular overlap reduction}:
 $u=\log n\ge10^6$, $n^{.99}\le d\le n$, and $k$ is an internal
 quota with $b_k<100/u$. Use its adjacent coefficient comparison
 with error $n^{-1/8}$, and its variance conclusion
@@ -108,7 +110,7 @@ the center satisfies $n^{.49}\le\sigma\le\sqrt n$ using the
 overlap variance lower bound. At the means of $k\pm1$ and between,
 $\sigma(m)\ge n^{.49}/2$ by the overlap interior variance estimates
 and the explicit Lipschitz bound $|\sigma'|\le10^9$ in
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{the scalar estimate}. In particular the whole interval is
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{the scalar estimate}. In particular the whole interval is
 inside the domain of that Lipschitz bound. Symmetric Taylor expansion
 of $nf$ therefore gives
 
@@ -322,7 +324,7 @@ $\tfrac12\log(2\pi d w_s)+1/(12d w_s)\le u$,
 which is smaller than $w_s(d-R_0)/10$ because
 $w_s(d-R_0)/10\ge da/100>u$. This gives
 $\log |f_s|\le-.09aD$ in this case.
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-tail.md}{Bessel and row-atom inequalities}
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-tail.md}{Bessel and row-atom inequalities}
 
 The probability of either excluded size event is at most
 $2e^{-.14da}$. To see this, for the tilted mean $m(\eta)$
@@ -353,8 +355,8 @@ their zero sum then forces the labels to agree.
 
 On the complement, $D\ge b^2/3$. Indeed if $D<b^2/3$,
 then $R_0/d>.99$. Taking principal relative angles $x_j$ to
-$\arg\bar z$ gives $\textbackslash{}sum\_j x\_j^2\textbackslash{}le
-(\textbackslash{}pi^2/4)2D/(1+R\_0/d)<3D$. Subtract their ordinary mean to get
+$\arg\bar z$ gives $\sum_j x_j^2\le
+(\pi^2/4)2D/(1+R_0/d)<3D$. Subtract their ordinary mean to get
 a zero-sum lift $y$ of norm below $b$. The common angle has an odd
 label because the original angle sum is $\pi$ modulo $2\pi$.
 This identifies a ball containing the point.
@@ -398,7 +400,7 @@ $|\phi(t)|\le\exp[-10^{-18}\min(Vt^2,1)]$ because
 $\sqrt V\ge10^4$. In particular remote labels have
 $|\phi(t)|\le e^{-10^{-24}}$. This estimate is the cosine
 block bound in the scalar local limit calculation.
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md\#an-explicit-scalar-local-limit-estimate}{Explicit log-concave Fourier bound}
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md\#an-explicit-scalar-local-limit-estimate}{Explicit log-concave Fourier bound}
 
 For a centered real $y$ with $Q_2=\sum_j y_j^2$,
 write $f_s(y)=\mathbb E e^{i\sum_{j\in I_s}y_j}$.
@@ -463,7 +465,7 @@ radius by matching the determinant rather than using the ball
 volume. The following are direct estimates for those two steps.
 
 On the ball the real part of the exact one-row expansion from
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{the single-row expansion} gives
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{the single-row expansion} gives
 $\log|f_s(y)|\le-a_s B_y$ with
 $B_y=Q_2/2-1.26Q_4$. Indeed the quartic has absolute
 bound $(7/24)a_sQ_4$, and the real remainder is at most
@@ -546,7 +548,7 @@ Then
 
 This supplies the principal-chart input for the larger-radius
 suppression argument in
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/angular-mass-dominance.md\#larger-radius-global-version-at-the-original-row-cutoff}{Global integral estimates}.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/angular-mass-dominance.md\#larger-radius-global-version-at-the-original-row-cutoff}{Global integral estimates}.
 That argument also requires the lower bound $nV/d^2\ge u/400$.
 Together the three global terms and the two local errors cost
 less than $.07|G_t|$.
@@ -642,7 +644,7 @@ Thus the summed row factor on $\mathcal I$ has the logarithm
 \]
 
 Here $\log(1+z)$ is its local analytic branch and costs at
-most $|z|/(1-|z|)$. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{Fixed-size expansion}
+most $|z|/(1-|z|)$. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{Fixed-size expansion}
 
 \subsection{A Gaussian fourth-power bound on the larger ball}
 
@@ -751,7 +753,7 @@ C_{n,d,r,k}(-1)^kP(-t_k)\longrightarrow
 \cos\negthinspace{}\left(\frac{\alpha\pi^3}{6}x(1-x)(1-2x)\right).
 \]
 
-The proof specifies the normalization before taking the limit. In particular, for $n=4d^2$, $k=d^2$ and every $\lceil d/2\rceil\le r<d$, the geometric sign is wrong for all sufficiently large $d$. The polynomial itself has simple negative zeros there by the quadratic-aspect theorem. The sign reversal gives an obstruction to extending the polynomial-dimension proof at its current choice of test points. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/critical-aspect/README.md}{Critical-aspect root theorem}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/square-phase-review.md}{Independent agent-assisted calculation}
+The proof specifies the normalization before taking the limit. In particular, for $n=4d^2$, $k=d^2$ and every $\lceil d/2\rceil\le r<d$, the geometric sign is wrong for all sufficiently large $d$. The polynomial itself has simple negative zeros there by the quadratic-aspect theorem. The sign reversal gives an obstruction to extending the polynomial-dimension proof at its current choice of test points. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/critical-aspect/README.md}{Critical-aspect root theorem}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/square-phase-review.md}{Independent agent-assisted calculation}
 
 \subsection{Proof}
 
@@ -768,7 +770,7 @@ At odds $v$, the actual size $S$ of a tilted row is a binomial of parameters $d,
 P(-v^d)/H(v)^n=2\Re G_t+o(|G_t|).
 \]
 
-Specifically the relative principal-chart error is $O(d^{-1/2})$, and the other near labels have a summable Gaussian bound with parameter $nV/d^2\asymp d$. These bounds on absolute errors hold at the chosen tilt before any condition is imposed on the principal phase. Take $C_{n,d,r,k}=1/(2H(v)^n|G_t|)$. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/critical-aspect/critical-aspect-angular-nodes.md}{Chart bounds at arbitrary interior tilt}
+Specifically the relative principal-chart error is $O(d^{-1/2})$, and the other near labels have a summable Gaussian bound with parameter $nV/d^2\asymp d$. These bounds on absolute errors hold at the chosen tilt before any condition is imposed on the principal phase. Take $C_{n,d,r,k}=1/(2H(v)^n|G_t|)$. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/critical-aspect/critical-aspect-angular-nodes.md}{Chart bounds at arbitrary interior tilt}
 
 Along angles from zero to $t$, replacing the capped row law by the binomial at $v_0$ changes its characteristic function $\phi$ and its complex precision $a(t)$ by exponentially small amounts. The test functions for their numerators are bounded, the log-odds displacement is exponentially small, and their binomial values are bounded away from zero in modulus on the segment. Both arguments therefore give an $o(1)$ total error even after multiplication by $n$ or $d$. For the binomial, $\phi(t)=(1+v_0e^{it})^d/(1+v_0)^d$ and $a(t)=v_0e^{it}/(1+v_0e^{it})^2$. Thus
 
@@ -784,8 +786,17 @@ Alexandersson states the conjecture for every row count, dimension and cap
 in the \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Symmetric Functions Catalog}.
 The \href{https://github.com/ProgramComputer/open-math-research/issues/2}{research record}
 links the earlier quota bounds and the independent agent-assisted reviews.
-The \href{https://github.com/ProgramComputer/open-math-research/tree/main/topics/balanced-arrays/effective-sublinear}{repository package}
+The \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear}{repository package}
 contains the individual review reports, exact finite arithmetic checks and full derivations of both chart estimates.
 For prior fixed-exponent asymptotics of binomial powers see U. Abel, W. Gawronski and T. Neuschel,
 \href{https://doras.dcu.ie/31197/1/Binomialpolynomials.pdf}{\emph{Binomial Polynomials}}.
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/README.md}{dated topic record} for the proof materials and verification status.
+\begin{thebibliography}{9}
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+\bibitem{agn} U. Abel, W. Gawronski and T. Neuschel, \href{https://doi.org/10.1007/s40315-013-0013-3}{Binomial Polynomials}, 2013, Theorems 3.1--3.2.
+\end{thebibliography}
 \end{document}

@@ -8,7 +8,7 @@
 \emergencystretch=3em
 \title{An explicit logarithmic dimension bound for balanced binary arrays}
 \author{ProgramComputer}
-\date{November 2026}
+\date{November 2026 \quad Revised 22 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -23,7 +23,7 @@ gives quantitative neighboring quota bounds, which yield a sign at each geometri
 
 \textbf{Theorem.} Let $n,d,r$ be integers with $\log n\ge10^6$, $d\ge100n/\log n$, and $1\le r\le d$. Write $a_k$ for the number of labeled $n\times d$ binary matrices with all column sums $k$ and every row sum at most $r$. Then $P(q)=\sum_{k=0}^{\lfloor nr/d\rfloor} a_k q^k$ has exactly $\lfloor nr/d\rfloor$ simple negative zeros. Here $\log$ is the natural logarithm. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Alexandersson's conjecture}  $\cdot$  \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Author's issue}
 
-A previous theorem in this repository gives the scale $Cn/\log n$ with unspecified constants. This result supplies both constants and an effective bound for the change in the equal-column probability between successive quotas. The all-height conjecture remains open. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/dense-regime/README.md}{Earlier large-dimension theorem}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/eventual-all/README.md}{Eventual theorem in every dimension}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/README.md}{Explicit linear sector at a lower height}
+A previous theorem in this repository gives the scale $Cn/\log n$ with unspecified constants. This result supplies both constants and an effective bound for the change in the equal-column probability between successive quotas. The all-height conjecture remains open. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/README.md}{Earlier large-dimension theorem}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Eventual theorem in every dimension}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/README.md}{Explicit linear sector at a lower height}
 
 
 \subsection{From consecutive quotas to all roots}
@@ -34,17 +34,17 @@ Let $D=\lfloor nr/d\rfloor$. To realize every quota $0\le k\le D$, assign consec
 \log\Gamma_k\ge d\left(\frac1{k+1}+\frac1{n-k+1}\right)\ge\frac{4d}{n+2}.
 \]
 
-At a geometric node $t_k=\sqrt{a_{k-1}/a_{k+1}}$ the two first neighboring terms relative to the center have magnitude $1/\sqrt{\Gamma_k}$. Further terms decrease outwards by log-concavity. Alternating tails therefore give the strict sign $(-1)^k$ at $-t_k$ if $\Gamma_k>4$. This handles every internal quota when $d\ge n$. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/orientation-normalization.md}{Orientation inequality}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/README.md}{Geometric sign bound}
+At a geometric node $t_k=\sqrt{a_{k-1}/a_{k+1}}$ the two first neighboring terms relative to the center have magnitude $1/\sqrt{\Gamma_k}$. Further terms decrease outwards by log-concavity. Alternating tails therefore give the strict sign $(-1)^k$ at $-t_k$ if $\Gamma_k>4$. This handles every internal quota when $d\ge n$. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{Orientation inequality}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/README.md}{Geometric sign bound}
 
 Suppose $d\le n$ and $\Gamma_k\le4$. Put $u=\log n$, $s=d/n$, $\delta=100/u$, and let $J$ be the smallest odd integer at least $2/\delta$. The displayed orientation inequality gives $\min(k,n-k)\ge d/\log4-1$. Since $J+3<u$ and $d/3>u+1$, all densities within $J+2$ indices of $k$ lie in $[s/3,1-s/3]$ whenever they are feasible.
 
-Put $U_j=[z^{dj}](\sum_{i=0}^r\binom di z^i)^n$, $Q_j=a_j/U_j$, and $L_j=[2\pi n (j/n)(1-j/n)]^{-(d-1)/2}$. For each consecutive feasible pair in this density window the direct row-conditioned comparison gives
+In this part $Q_j$ is a probability of column balance. The later local expansion uses the same letter for angular power sums. Put $U_j=[z^{dj}](\sum_{i=0}^r\binom di z^i)^n$, $Q_j=a_j/U_j$, and $L_j=[2\pi n (j/n)(1-j/n)]^{-(d-1)/2}$. For each consecutive feasible pair in this density window the direct row-conditioned comparison gives
 
 \[
 \left|\log(Q_{j+1}/L_{j+1})-\log(Q_j/L_j)\right|< n^{-1/8}.
 \]
 
-Conditioning on each row size first removes the common row-angle fluctuation from the Fourier integral. The variance of the remaining cubic Gaussian phase is at most $5/6$ on regular profiles. This yields a positive lower bound independent of $s$, which is needed as the aspect decreases. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{Subset cumulants and Taylor bound}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-tail.md}{Off-chart estimate}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-comparison.md}{Direct fixed-profile comparison and averaging}
+Conditioning on each row size first removes the common row-angle fluctuation from the Fourier integral. The variance of the remaining cubic Gaussian phase is at most $5/6$ on regular profiles. This yields a positive lower bound independent of $s$, which is needed as the aspect decreases. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{Subset cumulants and Taylor bound}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-tail.md}{Off-chart estimate}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-comparison.md}{Direct fixed-profile comparison and averaging}
 
 The two immediately adjacent edges are feasible, even if $k+1=D$. The log curvature contributed by $L_j$ has absolute value at most $10/(n s^2)$ by the second derivative of $\log(x(1-x))$ on $[s/3,1-s/3]$. Consequently $\log(U_k^2/(U_{k-1}U_{k+1}))<2$. On the other hand scalar deficit normalization bounds this log curvature below by
 
@@ -52,7 +52,7 @@ The two immediately adjacent edges are feasible, even if $k+1=D$. The log curvat
 \frac{n-1}{(h+1)(h+1+1/s)},\qquad h=nr/d-k .
 \]
 
-If $h\le\sqrt n/2$, the denominator is at most $(.6\sqrt n)^2$, since $1+1/s\le1+u/100<.1\sqrt n$. This contradicts the upper bound. Thus $h>\sqrt n/2$, so every quota required by the window is feasible. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/README.md}{Scalar deficit inequality}
+If $h\le\sqrt n/2$, the denominator is at most $(.6\sqrt n)^2$, since $1+1/s\le1+u/100<.1\sqrt n$. This contradicts the upper bound. Thus $h>\sqrt n/2$, so every quota required by the window is feasible. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/README.md}{Scalar deficit inequality}
 
 Choose $\lambda_\theta=\delta$ in the finite theta sign lemma. Its tolerance is $\epsilon_\theta=(\delta/4)\exp(-\pi^2/(4\delta))$. The baseline gives $\lambda_\theta\le(\log\Gamma_k)/2$. Also
 
@@ -60,7 +60,7 @@ Choose $\lambda_\theta=\delta$ in the finite theta sign lemma. Its tolerance is 
 \log(1/\epsilon_\theta)=\log(u/25)+\pi^2u/400<.04u .
 \]
 
-The adjacent slope estimate is smaller than $\epsilon_\theta/100$. The scalar local limit estimate and the variance bound for tilted row sizes control the log curvature throughout the window. The explicit sufficient inequalities are $\sqrt n\ge 10^{12}(J+2)/(\delta^3\epsilon_\theta)$ and $n^{1/4}\ge10^{14}/(\delta\epsilon_\theta)$. Taking logarithms of their right sides gives upper bounds $36+.08u$ and $42+.05u$, respectively, using $\log u\le .01u$. Thus both hold. The theta lemma gives $(-1)^kP(-t_k)>0$ at every difficult quota. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/theta-window.md}{Theta sign lemma and scalar estimates}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{Explicit scalar local limit proof}
+The ordered coupling uses the interval support and log-concavity of the weights $\binom d\ell$ for $0\le\ell\le r$. The adjacent slope estimate is smaller than $\epsilon_\theta/100$. The scalar local limit estimate and the variance bound for tilted row sizes control the log curvature throughout the window. The explicit sufficient inequalities are $\sqrt n\ge 10^{12}(J+2)/(\delta^3\epsilon_\theta)$ and $n^{1/4}\ge10^{14}/(\delta\epsilon_\theta)$. Taking logarithms of their right sides gives upper bounds $36+.08u$ and $42+.05u$, respectively, using $\log u\le .01u$. Thus both hold. The theta lemma gives $(-1)^kP(-t_k)>0$ at every difficult quota. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/theta-window.md}{Theta sign lemma and scalar estimates}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{Explicit scalar local limit proof}
 
 The geometric nodes strictly increase because all internal curvatures exceed one. The signs at these nodes, at zero, and sufficiently far to the left give $D$ disjoint negative intervals containing zeros. Since $P$ has degree $D$, these are all its zeros and each is simple. $\square$
 
@@ -106,7 +106,7 @@ If $M\le1/2$, the analytic logarithm through zero gives
 
 The expansion is a quantitative version of the uniform row logarithm
 in the sparse fixed-profile argument. It applies at both ends of the
-row-size range by complementation. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/eventual-all/sparse-fixed-profile-edgeworth.md\#uniform-logarithmic-expansion-for-one-row}{Sparse fixed-profile expansion}
+row-size range by complementation. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/sparse-fixed-profile-edgeworth.md\#uniform-logarithmic-expansion-for-one-row}{Sparse fixed-profile expansion}
 
 \subsection{Exact moments and fourth coefficient bounds}
 
@@ -210,7 +210,7 @@ identically zero. The formulas include these cases.
 
 \subsection{Summed form in the proposed density window}
 
-Suppose $u=\log n\ge10^6$, $100/u\le s=d/n\le1$, $x=k/n\in[s/3,1-s/3]$ and each $p_i$ is within $n^{-1/4}$ of $x$. Since $x(1-x)\ge2s/9$, the identity $\sum_i p_i(1-p_i)=nx(1-x)-\sum_i(p_i-x)^2$ gives $\sum_i v_i\ge d/5$, using $n^{-1/2}<s/50$. Also $d\ge100n/u>10$.
+Suppose $u=\log n\ge10^6$, $100/u\le s=d/n\le1$, $x=k/n\in[s/3,1-s/3]$ and the integer row sizes satisfy $\sum_i\ell_i=dk$. Put $p_i=\ell_i/d$. Assume each $p_i$ is within $n^{-1/4}$ of $x$. Since $x(1-x)\ge2s/9$, the identity $\sum_i p_i(1-p_i)=nx(1-x)-\sum_i(p_i-x)^2$ gives $\sum_i v_i\ge d/5$, using $n^{-1/2}<s/50$. Also $d\ge100n/u>10$.
 Put $\lambda=\sum_i a_i$, $\Gamma=\sum_i\gamma_i$,
 $A_{\ast}=\sum_i A_{4,i}$ and $B_{\ast}=\sum_i B_{4,i}$.
 In the centered angular coordinates of the column Fourier integral,
@@ -323,8 +323,11 @@ J(z)\ge(6\sqrt{1+z})^{-1}\quad(z\ge0),\qquad
 J(z)\le e^{1/(2z)}(2\pi z)^{-1/2}\quad(z\ge10).
 \]
 
-These follow directly from the cosine integral as in the
-\href{https://github.com/ProgramComputer/open-math-research/blob/7b585bad34491cf9e733a316e1b62f6c3529880f/topics/balanced-arrays/bessel-margins/upper.md}{existing Bessel proof}.
+For the lower bound integrate $e^{-z(1-\cos t)}/\pi$ from zero to $(1+z)^{-1/2}$. The exponential is at least $e^{-1/2}$ and $e^{-1/2}/\pi>1/6$. For the upper bound substitute $u=2\sin(t/2)$ on $0\le t\le\pi/2$. The Jacobian $(1-u^2/4)^{-1/2}$ is at most $1+3u^2/8$ by differentiation in $u^2$. Integrate this bound against $e^{-zu^2/2}/\pi$ on the positive half-line. The remaining angle interval costs at most $e^{-z}$. Thus
+\[
+ J(z)\le(2\pi z)^{-1/2}(1+3/(8z))+e^{-z}.
+\]
+For $z\ge10$ the decreasing quantity $\sqrt{2\pi}z^{3/2}e^{-z}$ is below $1/8$. Now use $1+1/(2z)\le e^{1/(2z)}$.
 
 On $R<d/2$, use $J\le1$ to get $B(R)\le e^{-n^2/(2T^2)}$.
 Every variance factor is at most $n$, so $G\ge(2\pi n)^{-n}$.
@@ -426,17 +429,17 @@ Let $u=\log n\ge10^6$, $100/u\le s=d/n\le1$, and $1\le r\le d$. If $k,k+1$ are f
 \left|\log\frac{Q_{k+1}}{\sqrt d L_{k+1}}-\log\frac{Q_k}{\sqrt d L_k}\right|<n^{-1/8}.
 \]
 
-Here $Q_j=a_j/U_j$, where $a_j$ is the balanced coefficient and $U_j$ counts all row-capped labeled arrays with $dj$ ones in total. We work with scalar row-size profiles conditioned on this total, as in the \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/comparison.md}{earlier coupling argument}. Put $\eta=n^{-1/4}$. Regularity means $|p_i-x|\le\eta$, $p_i=\ell_i/d$. With $A=\sum p_i(1-p_i)$ and $v=x(1-x)$, one has $A=nv-B$, $B=\sum(p_i-x)^2\le n\eta^2$. Since $v\ge2s/9$ and $\eta^2<s/50$, the true Gaussian precision $\lambda=dA/(d-1)$ is at least $d/5$. Also $d\ge100n/u\ge n^{.99}$, since $\log u\le .01u$ for $u\ge10^6$.
+Here $Q_j=a_j/U_j$, where $a_j$ is the balanced coefficient and $U_j$ counts all row-capped labeled arrays with $dj$ ones in total. We work with scalar row-size profiles conditioned on this total, as in the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/comparison.md}{earlier coupling argument}. Put $\eta=n^{-1/4}$. Regularity means $|p_i-x|\le\eta$, $p_i=\ell_i/d$. With $A=\sum p_i(1-p_i)$ and $v=x(1-x)$, one has $A=nv-B$, $B=\sum(p_i-x)^2\le n\eta^2$. Since $v\ge2s/9$ and $\eta^2<s/50$, the true Gaussian precision $\lambda=dA/(d-1)$ is at least $d/5$. Also $d\ge100n/u\ge n^{.99}$, since $\log u\le .01u$ for $u\ge10^6$.
 
 \subsection{The fixed-profile coefficient after conditioning on each row sum}
 
-For row sizes as above, let $P_{\ell}$ be the probability of equal column sums under independent uniform row subsets, and put $G=\sqrt d(2\pi\lambda)^{-(d-1)/2}$. Write $Y_j=(Z_j-\bar Z)/\sqrt\lambda$ with independent standard Gaussians. Put $Q_b(Y)=\sum Y_j^b$. Using the summed subset cumulants in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{the row expansion}, define
+For row sizes as above, let $P_{\ell}$ be the probability of equal column sums under independent uniform row subsets, and put $G=\sqrt d(2\pi\lambda)^{-(d-1)/2}$. Write $Y_j=(Z_j-\bar Z)/\sqrt\lambda$ with independent standard Gaussians. Put $Q_b(Y)=\sum Y_j^b$. Using the summed subset cumulants in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-expansion.md}{the row expansion}, define
 
 \[
 \Phi=-\Gamma Q_3/6,\qquad \Pi=A_{\ast} Q_4/24+B_{\ast}Q_2^2/8,\quad m=\mathbb E\Pi,\qquad K_{\ell}=e^m\mathbb E\cos\Phi .
 \]
 
-We prove $|P_{\ell}/G-K_{\ell}|<n^{-0.18}$. The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sublinear/direct-row-tail.md}{off-chart estimate} bounds the relative torus contribution above column diameter $\epsilon=n^{-2/5}$ by $n^{-10}$. On the complementary set the zero-sum column lifts have $M=\max|Y_j|\le\epsilon$, and their quotient-coordinate Gaussian density is normalized by $G$. Indeed the fixed-last-column form for variance $\lambda$ has matrix $\lambda(I_{d-1}-\mathbf1\mathbf1^{\mathsf T}/d)$ of determinant $\lambda^{d-1}/d$. With column sum $k$ and total row size $dk$, the Fourier integrand is invariant under a common shift. The chart contains all centered real vectors of maximum modulus at most $\epsilon/3$. Thus the Gaussian chart failure probability is at most $2d\exp[-\lambda\epsilon^2/18]$.
+We prove $|P_{\ell}/G-K_{\ell}|<n^{-0.18}$. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/direct-row-tail.md}{off-chart estimate} bounds the relative torus contribution above column diameter $\epsilon=n^{-2/5}$ by $n^{-10}$. On the complementary set the zero-sum column lifts have $M=\max|Y_j|\le\epsilon$, and their quotient-coordinate Gaussian density is normalized by $G$. Indeed the fixed-last-column form for variance $\lambda$ has matrix $\lambda(I_{d-1}-\mathbf1\mathbf1^{\mathsf T}/d)$ of determinant $\lambda^{d-1}/d$. With column sum $k$ and total row size $dk$, the Fourier integrand is invariant under a common shift. The chart contains all centered real vectors of maximum modulus at most $\epsilon/3$. Thus the Gaussian chart failure probability is at most $2d\exp[-\lambda\epsilon^2/18]$.
 
 On the chart the contribution is the real part of $\mathbb E[\mathbf1_{\mathcal C}e^{i\Phi+\Pi+R}]$, where $|R|\le8\lambda Q_2M^3$ and $|\Re R|\le6\lambda Q_2M^4$. Since $\lambda\le n$ and $Q_2\le d\epsilon^2$, $|\Re R|\le6nd\epsilon^6<1$. Under the Gaussian $\lambda Q_2$ is chi-square with $d-1$ degrees of freedom, of second moment $d^2-1$. Therefore $\|R\mathbf1_{\mathcal C}\|_2\le8d\epsilon^3\le8n^{-1/5}$.
 
@@ -481,8 +484,8 @@ The actual and scalar irregularity probabilities are bounded by $t'=2n^2e^{-d\et
 \section{Explicit geometric-node tolerances at any positive linear aspect}
 
 The theta comparison is already part of the
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sectors/sector-proof.md}{effective high-cap sector}.
-Its \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/effective-sectors/sector-logarithmic.md}{logarithmic sector supplement}
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sectors/sector-proof.md}{effective high-cap sector}.
+Its \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sectors/sector-logarithmic.md}{logarithmic sector supplement}
 also uses Poisson summation for the lower bound. The new quantitative
 ingredient here is a tolerance in terms of the \emph{actual center curvature},
 with Gaussian-weighted perturbation control instead of treating every
@@ -574,7 +577,7 @@ already covered by separation.
 Suppose that an effective balancing comparison gives
 $|E_{j+1}-E_j|\le\epsilon_\theta(\lambda)/16$ for consecutive feasible
 quotas with densities in $[\delta/8,1-\delta/8]$, for all sufficiently
-large $n$. Here $E_j=\log(Q_j/L_j)$ is as in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{the scalar local limit estimate};
+large $n$. Here $E_j=\log(Q_j/L_j)$ is as in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{the scalar local limit estimate};
 a constant factor such as $\sqrt d$ in the normalization cancels.
 Only the two immediately adjacent edges and the edges in the feasible local window are used. The proof applies when the slope estimate is available at these edges. The following deductions reduce all difficult centers to the sign lemma.
 
@@ -583,7 +586,7 @@ difficult center, which are feasible even next to saturation. The
 contribution of the baseline $\log L$ is $O_\delta(1/n)$ by a second
 derivative bound on this density window. Thus the logarithmic scalar
 deficit curvature is less than two when $n$ is sufficiently large.
-The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/README.md}{scalar deficit comparison}
+The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/README.md}{scalar deficit comparison}
 bounds it below by
 
 \[
@@ -597,7 +600,7 @@ $n\ge100(1+1/\delta)^2$, the denominator is at most $(.6\sqrt n)^2$.
 Thus the full fixed window of radius $J+1$ is feasible at every
 difficult center. There is no need to assume a separate saturation strip.
 
-Second, the proof of \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{the scalar local limit estimate} applies uniformly on this
+Second, the proof of \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{the scalar local limit estimate} applies uniformly on this
 fixed window. For clarity, for $n$ sufficiently large each local
 deficit is at least $\sqrt n/4$ and each density at least $\delta/8$,
 so the carried-load bound gives $V\ge\delta^2\sqrt n/32$ at the tilted
@@ -645,4 +648,13 @@ smaller than $\epsilon_\theta/16$. Taking differences of the two
 curvatures and adding the assumed slope losses therefore stays
 strictly below $\epsilon_\theta$. These constants are intentionally loose.
 
+\paragraph{Scope and credits.}
+The original question~\cite{arrayOriginal} concerns all labeled arrays with a common row cap at unit weights.
+This paper gives a partial result. There is no formal verification of the full result in this paper.
+ProgramComputer prepared the argument with AI assistance. OpenAI Codex assisted this revision. A fresh reader reviewed the exposition. See the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/README.md}{dated topic record} for the proof materials and verification status.
+\begin{thebibliography}{9}
+\bibitem{arrayOriginal} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, RealRooted issue 2005, 24 October 2026, open problem and formula.
+
+\end{thebibliography}
 \end{document}

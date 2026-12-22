@@ -14,7 +14,7 @@ Both counts equal $`k`$ exactly when $`(-1)^kP(-v_k)>0`$. At equality in the sig
 
 ## Balanced arrays
 
-The disk-count theorem applies simultaneously at **every quota and every row cap** when $`2d\ge(n+2)\log(3/2)`$. This includes all geometric circles in the million-row example, even at quotas where the root type remains unknown. The radii depend on the actual array coefficients. In a different example with $`n=10^8`$, $`d=100`$ and $`r=50`$, the local factor-four theorem upgrades 64 distinct negative outer roots to **64 simple negative outer roots**. General balanced-array real-rootedness remains open. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays) · [Finite counts for the million-row example](../../dense-regime/below-cap/finite-aspect/upper-edge/README.md)
+The disk-count theorem applies simultaneously at **every quota and every row cap** when $2d\ge(n+2)\log(3/2)$. This includes all geometric circles in the million-row example, including the transition range. A [later proof](../../dense-regime/below-cap/finite-aspect/marked-row/complete-instance/README.md) gives all 508,000 simple negative roots. The radii depend on the actual array coefficients. In a different example with $n=10^8$, $d=100$ and $r=50$, the local factor-four theorem upgrades 64 distinct negative outer roots to **64 simple negative outer roots**. General balanced-array real-rootedness remains open. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays) · [Finite counts for the million-row example](../../dense-regime/below-cap/finite-aspect/upper-edge/README.md)
 
 **Formal verification**　⬜ None. An independent agent-assisted reviewer checked the two sharp thresholds, the boundary classification, the factor-four result and the application to arrays. A second agent independently derived the convex-sine proof of angular monotonicity. The exact rational regression checker also implements the real sign test for a supplied coefficient vector. [Mathematical review](review.md) · [Exact checker](verify.py)
 
@@ -27,3 +27,13 @@ tectonic paper.tex
 ~~~
 
 For every positive logarithmic quotient bound, a [degree-independent disk-count theorem](higher-derivatives/README.md) gives an error of optimal order as the bound tends to zero. It applies to balanced arrays of every size and cap.
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/root-distributions/single-sign/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

@@ -1,0 +1,22 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "2a5051ab572bbb89c4fcfe2e7341ff041fd90431ef1913b9c02fb8d1073dbcc4",
+    "manuscript-review.md": "d8f10d0e876a4834a0c147ae302b6c6ce7cc280d81b94604f0a56a608f668187"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "708d29e450b453730436b49aeeac7d579d725f2c25703c7331cc9dbd8ec7b82c",
+    "logarithmic-window.tex": "f25ff5180ddad054cbae7d6d6112eae2cf42377d66aed8fad515eeb6dbb6cadc",
+    "quantitative-margins.tex": "c6cdb1db3a2eb51ebf4843b18776e3d6939ffa85af5304e3d012df61906a3581",
+    "sparse-enumeration.tex": "7be18328f3595a53162dc78324fc71513ad003e2b554aa4fcece5740b6e53355",
+    "uniform-lattice-lemma.tex": "2b3affac380b213e94c669dfccfb5d7176cb6ae624b4a1218a9bf2dc182c718c",
+    "paper.pdf": "42d77b2ed9049a1f0e0fec2547946bb4dae0217ba69f05ca8153d97d47138c7f"
+  }
+}

@@ -25,3 +25,15 @@ Both growing cases assume $`s\to\infty`$ and $`ns/d\to\infty`$. In the growing-c
 At one million rows, 250,000 columns and cap 127,000, the finite theorem places between 324,834 and 341,833 roots within radius $`2^{-250000}`$. At 64 rows and columns with cap 63, an independent integer calculation gives exactly 32 roots in the unit disk. [Exact checks and reproduction](verification/README.md)
 
 At every internal geometric radius, a sharp universal coefficient criterion bounds the disk count within one of its central index. For balanced arrays it applies to every cap when $`2d\ge(n+2)\log(3/2)`$. [Sharp disk counts and exact sign criterion](single-sign/README.md)
+
+The [later disk count](../dense-regime/below-cap/finite-aspect/README.md) gives exactly 333,333 roots within radius $2^{-250000}$ for the million-row example. The [complete-instance proof](../dense-regime/below-cap/finite-aspect/marked-row/complete-instance/README.md) gives all 508,000 simple negative roots.
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/root-distributions/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

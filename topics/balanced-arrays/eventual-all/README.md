@@ -24,3 +24,13 @@ Per Alexandersson’s original conjecture asks for real-rootedness at every row 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex)
 
 Build from this directory with `tectonic paper.tex`.
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/eventual-all/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
