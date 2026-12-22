@@ -10,6 +10,8 @@ This resolves the **second** [unnumbered conjecture after Example 3, printed p. 
 
 **Formal verification** · 🟩 Full · Lean 4.37.1 for the conjectured upper bound. [Independent specification](lean/AdmmQuestion.lean) · [Theorem](lean/AdmmResolution.lean) · [Build and verification record](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25532815.svg)](https://doi.org/10.5281/zenodo.25532815)
+
 [Proof](proof.md) · [Manuscript](paper.tex) · [Independent reconstruction](independent.md) · [Blind review](blind.md) · [Research issue](https://github.com/ProgramComputer/open-math-research/issues/591)
 
 ## What improves
