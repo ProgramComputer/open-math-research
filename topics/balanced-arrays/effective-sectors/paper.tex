@@ -6,7 +6,8 @@
 \geometry{margin=1.1in}
 \title{Effective real-rootedness sectors for balanced arrays}
 \author{ProgramComputer}
-\date{November 2026}
+\date{November 2026 \quad Revised 22 December 2026}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -28,7 +29,7 @@ the finite replay for $36\le n<1024$ and the
 \href{https://github.com/ProgramComputer/open-math-research/blob/4f011fab7ca16608d1472edc462a99d97a78dd78/topics/balanced-arrays/finite-residual/README.md}{reviewed result through 35 rows}.
 Constant polynomials have no roots. Throughout we use the
 validity-probability log-concavity theorem, which reduces to the
-Kahn--Neiman orientation inequality.
+Kahn--Neiman orientation inequality~\cite{kn}.
 \section{Analytic sectors}\label{sec:analytic}
 
 Let $a_k$ count the labeled $n$ by $d$ binary arrays whose row sums are at most $r$ and whose column sums are all $k$. Write $D=\lfloor nr/d\rfloor$, $p_k=a_k/\binom nk^d$ and $g_k=((1+1/k)(1+1/(n-k)))^d$. We use the previously proved orientation inequality $p_k^2\ge p_{k-1}p_{k+1}$. The $a_k$ are positive throughout their support, as one sees by placing consecutive cyclic blocks of $k$ ones in the successive columns. The maximum row sum then equals $\lceil dk/n\rceil$. \href{https://github.com/ProgramComputer/open-math-research/blob/ccd2cd0eaaf9555d680ea405a5cc013176fcd7e2/topics/balanced-arrays/orientation-normalization.md}{Orientation proof}
@@ -94,7 +95,7 @@ Since $w_{\pm1}=G_k^{-1/2}$ and the successive log slopes on each side change by
 
 \section{An explicit sublinear dimension bound near full rank}\label{sec:logarithmic}
 
-\textbf{Theorem.} Let $L=\log n\ge64$, $d\ge4n/L$, $d\ge2$, and $4n(d-r)\le d^2$. Then the balanced-array polynomial has exactly $\lfloor nr/d\rfloor$ simple negative roots. In particular the dimension-to-height ratio may tend to zero. The earlier all-cap theorem at this scale has unspecified constants. The present cap restriction gives an effective uniform bound.
+\textbf{Theorem.} Let $L=\log n\ge64$, $d\ge4n/L$, $d\ge2$, and $4n(d-r)\le d^2$. Then the balanced-array polynomial has exactly $\lfloor nr/d\rfloor$ simple negative roots. In particular the dimension-to-height ratio may tend to zero. The cap restriction permits an explicit estimate already at $L=64$. For comparison, the later all-cap bound~\cite{other} assumes $L\ge10^6$ and $d\ge100n/L$.
 
 Use $g_k,G_k,w_j$ and the alternating-node test in the \hyperref[sec:analytic]{analytic sector proof}. We may assume $d<n$, and put $c=d/n$. A quota requiring attention has $g_k\le4$. Necessarily $d/2<k<n-d/2$: otherwise $\log g_k\ge d/(d/2+1)>\log4$ since $d\ge5$. Put $a=(\log g_k)/2$. Then $3c/2\le a\le\log 2$, by $\log g_k\ge4d/(n+2)$.
 
@@ -130,11 +131,13 @@ The bound $(2J+1)2z\le99J^4/d\le127L^5/n< n^{-1/2}/2$ implies $z<1$ and bounds t
 
 Therefore the actual alternating sum on the window is positive, since $e^{-2/c}\ge n^{-1/2}$. The rest of the actual alternating sum is nonnegative by pairing outwards from the even distance $J+1$ on each side. All required signs follow.
 
-At the opposite endpoint, $4nr\le d^2$ gives $D\le d/4$, for which ordinary separation alone suffices. Both bounds leave the central caps open.
+At the opposite endpoint, $4nr\le d^2$ gives $D\le d/4$, for which ordinary separation alone suffices. These two estimates do not address central caps. A separate theorem~\cite{other} reaches $d^2\ge16384n\log(n+1)$ near full rank when $50n(d-r)\le29d^2$.
 
 \section{Finite high-rank certificate}\label{sec:finite}
 
-\textbf{Result.} For $36\le n<1024$, $d\ge\lceil n/4\rceil$, and $r\ge\lceil9d/10\rceil$, the original balanced-array polynomials have only simple negative zeros. The finite replay below uses the available full-cap and corank-one endpoints and the normalized log-concavity theorem. The initial rows are supplied by the earlier reviewed finite proof.
+\textbf{Result.} For $36\le n<1024$, $d\ge\lceil n/4\rceil$, and $r\ge\lceil9d/10\rceil$, the original balanced-array polynomials have only simple negative zeros. The finite sweep can omit $r=d-1$ by the corank-one theorem~\cite{cap} for precisely this labeled model. For $r=d$ the coefficients are $\binom nk^d$. To verify simplicity directly, let $T$ divide the coefficient of $x^k$ by $k!$. With $\theta=x\,d/dx$, the operators
+$\prod_{j=1}^m(1+\theta/j)$ applied to $f(x/m)$ converge coefficientwise to $Tf$, since $\binom{m+k}k/m^k\to1/k!$.
+Each factor acts by $(x^jf)'/(jx^{j-1})$ and preserves negative real zeros by Rolle's theorem when the constant is nonzero. For a degree-$n$ polynomial with negative zeros, reserve the first $n$ factors until after taking the limit. The remaining limit acts on $x^k$ by the factor $n!/(n+k)!$, retains the degree and nonzero constant and hence has only negative roots by continuity. Each reserved factor reduces the multiplicity at every old root by one and gives a simple root in each intervening interval and between the largest root and zero, exhausting the degree. Thus $Tf$ has simple negative roots. Applying $T$ and its conjugate by degree-$n$ reversal, then multiplying by $n!$, multiplies coefficients by $\binom nk$. Start from $(1+x)^n$ and repeat $d-1$ times. The initial rows are supplied by the earlier reviewed finite proof.
 
 Let $p_k=a_k/\binom nk^d$, let $D=\lfloor nr/d\rfloor$, and let
 
@@ -170,7 +173,7 @@ The checker advances each elementary arithmetic operation with IEEE binary64 out
 
 \subsection{Refinement}
 
-The first pass at $r_0=\lceil9d/10\rceil+1$ covers every relevant pair. For the 100 pairs where the first pass at $r_0=\lceil9d/10\rceil$ is incomplete, only that exact minimum cap remains. Bound its $p_k$ by exact integer Bonferroni sums, using the prescribed-row defect histogram in \href{https://github.com/ProgramComputer/open-math-research/blob/114696f2f69429411c6cd4f11955aee963d5320d/topics/balanced-arrays/curvature-compensation/defect-histogram.md}{defect-histogram proof}. For an additional upper bound, negative association of the independent column indicators yields $p_k\le(1-\mathbb P(\mathrm{Bin}(d,k/n)>r_0))^n$. This upper bound applies to the exact cap under refinement.
+The first pass at $r_0=\lceil9d/10\rceil+1$ covers every relevant pair. For the 100 pairs where the first pass at $r_0=\lceil9d/10\rceil$ is incomplete, only that exact minimum cap remains. Bound its $p_k$ by exact integer Bonferroni sums, using the prescribed-row defect histogram in \href{https://github.com/ProgramComputer/open-math-research/blob/114696f2f69429411c6cd4f11955aee963d5320d/topics/balanced-arrays/curvature-compensation/defect-histogram.md}{defect-histogram proof}. Each column samples $k$ distinct rows uniformly without replacement, and the columns are independent. The indicators within one column are negatively associated, and independent concatenation preserves this property~\cite{jp}. Row validity indicators are decreasing functions of disjoint cell sets. The covariance bound also holds for decreasing functions by negating both. Applying it successively to a row indicator and the product of the remaining indicators gives $p_k\le(1-\mathbb P(\mathrm{Bin}(d,k/n)>r_0))^n$. This upper bound applies to the exact cap under refinement.
 
 Use the resulting rational intervals to bound each needed $\Gamma_i$ from both sides, clipping its lower bound below by $g_i$. A dyadic upper bound $T$ on $\Gamma_k^{-1/2}$ then gives the correction $C$ by bounding each summand in the displayed second--third term formula. The exact minimum of $1-2\tau+C\tau^2$ over $0\le\tau\le T$ is its endpoint value if $CT\le1$, and $1-1/C$ otherwise. This uses only rational arithmetic and an integer square root. The largest Bonferroni order needed anywhere is eight, so no whole-array count is required.
 
@@ -186,4 +189,22 @@ The exact component uses two directed arithmetic implementations in its first pa
 and rational arithmetic for the 100 remaining minimum-cap inputs. The accompanying
 replay records all misses and their refinements. The theorem applies to the ordinary
 unweighted polynomial. The unrestricted all-row conjecture remains open.
+\paragraph{Credits and scope.}
+ProgramComputer developed this argument with AI assistance and revised the paper with OpenAI Codex.
+A separate agent reviewed the exposition. This partial result has no Lean or Rocq proof.
+See \cite{files} for the independent checks and reproduction instructions.
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \emph{Balanced arrays of uniform matroids},
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted, issue 2005}, 24 October 2026, open problem and formula.
+\bibitem{kn} J. Kahn and M. Neiman,
+\href{https://arxiv.org/pdf/1001.0610v1\#page=9}{Conditional negative association for competing urns},
+Random Structures Algorithms 41 (2012), 262--281. DOI \texttt{10.1002/rsa.20395}.
+See arXiv:1001.0610v1, Section 4, Lemma 8, p.~9.
+\bibitem{jp} K. Joag-Dev and F. Proschan, \href{https://doi.org/10.1214/aos/1176346079}{Negative Association of Random Variables with Applications}, Ann. Statist. 11 (1983), 286--295, Sections 2--3.
+\bibitem{cap} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/no-full-row.tex}{Strict interlacing of balanced arrays with no full row}, November 2026, opening theorem.
+\bibitem{other} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/README.md}{Explicit dimension bounds for balanced arrays}, logarithmic dimension theorem, and \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sectors/square-root/README.md}{Effective square-root dimension at near-full row capacity}, main theorem, 2026.
+\bibitem{files} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sectors/README.md}{Proof materials and computational checks}, 2026.
+Snapshot of 22 December 2026.
+\end{thebibliography}
 \end{document}

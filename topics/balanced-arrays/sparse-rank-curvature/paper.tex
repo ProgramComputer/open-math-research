@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.98in,vmargin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+\usepackage[unicode,colorlinks,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={An effective sparse-rank bound for balanced binary arrays},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\q}{\boldsymbol q}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\ee}{\boldsymbol e}
+\newcommand{\B}{\mathcal B}
+\raggedbottom
+\title{An effective sparse-rank bound\\for balanced binary arrays}
+\author{ProgramComputer}
+\date{November 26, 2026. Revised December 22, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider binary arrays with equal column sums and a cap on each row sum.
+Near the highest feasible column sum, a full row can prevent many
+possible insertions. We count transfers into one row to bound the
+frequency of this obstruction. This gives an explicit lower bound for
+every second quotient of the counting sequence. In the resulting test for
+simple negative zeros, the effective rank drops from $r-1$ to
+$r-\sqrt{r\log r}/8$ when the cap $r$ is large and at most half the
+number of columns. We exhibit infinitely many parameter triples where
+the improvement crosses the threshold of the test.
+\end{abstract}
+
+\section{The question and the bound}
+
+For integers $n\ge0$ and $1\le r\le d$, let $a_k$ count labeled
+$n\times d$ binary arrays with $k$ ones in every column and at most $r$
+ones in each row. Per Alexandersson~\cite{alex} asks whether
+\[
+ P(z)=\sum_{k=0}^D a_k z^k,\qquad D=\lfloor nr/d\rfloor,
+\]
+has only real zeros for all such triples. The row supports are the
+independent sets of the uniform matroid of rank $r$ on $d$ elements.
+The degree follows from the total capacity $nr$. Indeed, for
+$0\le k\le D$, deal $dk$ successive labels from a cyclic list of the $n$
+rows in blocks of $k$, one per column. For $k>0$ each block has distinct
+labels and each row occurs at most $\lceil dk/n\rceil\le r$ times.
+The all-zero array gives $a_0=1$.
+
+For a real parameter $0\le g<r$ define
+\[
+ \B(g)=\left(1+\frac{d}{d+n(r-g)}\right)^d .
+\]
+The earlier marked-row criterion~\cite[Corollary 3]{marked} gives
+simple negative zeros for $2\le r<d$ if $\B(1)>4$. Our aim is to
+increase $g$ while retaining a bound that can be tested at a specified
+height $n$. All logarithms are natural.
+
+\begin{theorem}\label{main}
+Suppose $n\ge d\ge2r$ and $\log r\ge32$. Set $L=\sqrt{r\log r}/8$.
+Then
+\[
+ \Gamma_k=\frac{a_k^2}{a_{k-1}a_{k+1}}\ge\B(L)
+ \qquad(1\le k<D).
+\]
+If $\B(L)>4$, all $D$ zeros of $P$ are simple and negative.
+\end{theorem}
+
+The parameter $r-L$ is the effective rank in this test. The arrays
+still have cap $r$. We compare two successive increases in the common
+column sum, one column at a time. The binomial factors alone suffice
+until the mean row size comes within $L$ of the cap. In that last
+range we need two quantities, the probability that a row is full and
+the mean number of unused places in a row. A comparison of row sizes
+combines them into an extra factor in $\Gamma_k$. A transfer of one
+entry then bounds the first quantity throughout this range.
+
+\section{How a row affects successive insertions}
+
+Fix $1\le k<D$. Raise each column from $k-1$ to $k$ in a fixed order,
+then from $k$ to $k+1$ in the same order. All intermediate column sums
+are feasible by deleting ones from a balanced array of quota $k+1$.
+Call the set of capped arrays with column sums $\q$ a fiber and write
+$A(\q)$ for its size. At a step of the first path let $i$ be the next
+column, so $q_i=k-1$ and $q_j\in\{k-1,k\}$. The second path uses
+$\q+\one$ at the corresponding step.
+
+In a uniform array in the first fiber fix one row, write $J$ for its
+size and $X_i$ for its entry in column $i$. Define
+\[
+ e=\Pr(J=r\mid X_i=0),\quad U=r-J,\quad
+ \mu=\E[U\mid X_i=0].
+\]
+Use $e^+$ for the second path and $e_0$ for equal margins $k-1$.
+All these conditional probabilities exist since $k<D\le n/2$ and
+rows are exchangeable. There are $(n-q_i)(1-e)$ possible insertions
+on average and $q_i+1$ reverse deletions per resulting array. Thus
+$A(\q)/\prod_j\binom n{q_j}$ gains a factor $1-e$ on increasing
+$q_i$. Both $1-e$ and $1-e^+$ are positive by feasibility. Taking the
+ratio of products for the paths and restoring the binomial factors gives
+\begin{equation}\label{path}
+ \Gamma_k=\left[\left(1+\frac1k\right)
+ \left(1+\frac1{n-k}\right)\right]^d
+ \prod_{\text{steps of the first path}}\frac{1-e}{1-e^+}.
+\end{equation}
+
+\begin{lemma}\label{pair}
+At each step, $e\ge e_0$. In the law conditional on $X_i=0$,
+$U$ has log-concave masses with interval support. With $w=k/(k+1)$,
+\[
+ e^+\ge \frac{e}{\E[w^U\mid X_i=0]} .
+\]
+\end{lemma}
+
+\begin{proof}
+We give the needed special cases of the array comparisons
+in~\cite{orient,marked,finite}. We use Kahn and Neiman's orientation
+inequality~\cite[Lemma 8]{kn}. In a finite multigraph impose
+nonnegative integer lower bounds $(a,b)$ on outdegree and indegree
+at each vertex. Replacing them by $(a',b')$ cannot decrease the
+number of orientations if, at every vertex,
+$a\ge\max(a',b')$ and $a+b\ge a'+b'$.
+
+Color two arrays red and blue. If a column has one fewer red entry,
+add a red cell on a new auxiliary row for that column. With the totals
+now equal, fix in each column the common cells and the set occupied
+by just one color. Pair the exclusive cells in that column, one of
+each color. With $m$ of each color, there are $m!$ choices. Fix the
+unordered pairs. Each gives a labeled edge from the red row to the blue
+row. Orientations recover the colors, and an auxiliary row requires
+outdegree one. In an ordinary row with $c$ common cells and degree
+$H$, both directed degrees must be at least $\max(0,H+c-r)$ to
+respect both caps. A cell forbidden in both arrays can be left out
+of the data.
+
+First take a column $j\ne i$ and compare the red and blue margins
+$\q,\q+\ee_i+\ee_j$ with $\q+\ee_i,\q+\ee_j$, where $\ee_j$ denotes
+a unit vector. The auxiliary cell in column $i$ changes from red to
+blue, so its bounds change from $(1,0)$ to $(0,1)$. The other auxiliary
+row keeps $(1,0)$ and all ordinary bounds are symmetric. The orientation
+inequality applies. Summing over pairings and canceling the factorials
+for each fixed set of common and exclusive cells gives
+\[
+ A(\q)A(\q+\ee_i+\ee_j)\le A(\q+\ee_i)A(\q+\ee_j).
+\]
+The binomial normalizations cancel too. Thus raising another column
+can only decrease the normalized insertion ratio for column $i$.
+Only other columns have changed since the first step, so $e\ge e_0$.
+
+Next forbid the cell in column $i$ of the fixed row in both arrays
+and write $F_{\q}(s)$ for the count with that row of size $s$.
+For two equal margins $\q$ there are no auxiliary cells. If the red
+and blue sizes are $t,s$ with $r\ge t\ge s+2$, their directed degrees
+in the fixed row must be $t-c,s-c$. For any contributing pair these
+are nonnegative and sum to its degree. Replacing them by $t-1-c,s+1-c$
+meets the orientation hypotheses. Consequently
+\[
+ F_{\q}(t)F_{\q}(s)\le F_{\q}(t-1)F_{\q}(s+1).
+\]
+The gap two case gives log-concavity. Iterating with any two positive
+masses fills the intervening sizes. Reflection preserves both facts.
+
+Finally use margins $\q,\q+\one$, with the same forbidden cell.
+For $0\le s<t\le r$, swap the fixed row sizes from $t,s$ to $s,t$.
+Again the orientation hypotheses hold. In each column let $m$ include
+the auxiliary red cell, so $1\le m\le k+1$. Give that column's pairing
+weight $1-m/(k+1)$ if the auxiliary cell is paired with the fixed row,
+and one otherwise. These nonnegative weights depend only on the
+unordered pairs. For a blue-exclusive cell in the fixed row, a fraction
+$1/m$ of pairings receive the reduced weight, giving average $w$.
+Otherwise the average is one. Multiply these weights across columns. The averages factor because the column pairings are chosen independently. For fixed common and exclusive data the
+two weighted multiplicities are therefore $w^{s-c}$ and $w^{t-c}$
+times the same product of factorials. Canceling and summing gives
+\[
+ F_{\q}(t)F_{\q+\one}(s)\le w^{t-s}F_{\q}(s)F_{\q+\one}(t).
+\]
+Set $t=r$, include equality for $s=r$, sum over $s$ and divide by
+the two positive fiber counts with the specified cell absent.
+\end{proof}
+
+\section{The extra factor from the mean deficit}
+
+Put $y=d(k-1)/n$, the mean row size before the first path, and
+$\Delta=r-y$. Define
+\[
+ h=e_0\max(1,\Delta/8).
+\]
+We claim that
+\begin{equation}\label{gain}
+ \Gamma_k^{1/d}\ge 1+\frac{1+h}{k}.
+\end{equation}
+The argument adapts the conditional deficit estimate in~\cite{finite}.
+
+First we bound $\mu$. At fixed $J=j$, a column of quota $k-1$ is
+at most as likely to occur in the row as one of quota $k$. Indeed,
+pair each row pattern containing the former but missing the latter
+with the pattern obtained by interchanging the entries. If $k=1$
+the first pattern is impossible. Otherwise the two residual quotas
+change from $(k-2,k)$ to $(k-1,k-1)$. Fix all other columns and the
+sum of the two entries in each remaining row. This fixes the row
+constraints. The rows requiring exactly one entry can be split between
+the two columns in at least as many ways for equal residual quotas,
+by maximality of the middle binomial coefficient. This proves the
+comparison. By symmetry among the low columns,
+$\Pr(X_i=0\mid J=j)\ge1-j/d$.
+
+The functions $r-J$ and $1-J/d$ have nonnegative covariance, since
+their differences between two independent copies always have the same
+weak sign. Row symmetry gives $\E J\le dk/n$ and
+$\Pr(X_i=0)=(n-k+1)/n$. Therefore
+\[
+ \mu\ge\frac{\E[(r-J)(1-J/d)]}{\Pr(X_i=0)}
+ \ge (r-dk/n)\frac{n-k}{n-k+1}.
+\]
+For $\Delta\ge2$ this is at least $\Delta/4$, since
+$r-dk/n=\Delta-d/n\ge\Delta-1$ and $n-k\ge1$.
+
+Work now in the conditional law. Put $T_j=\Pr(U\ge j\mid X_i=0)$
+and $f_j=T_j-T_{j+1}$. Lemma~\ref{pair} implies that $T_{j+1}/T_j$
+is nonincreasing wherever defined. Indeed, on the mass support
+$T_j/f_j$ is a sum of products of nonincreasing consecutive mass
+ratios. Before the support the tail ratio is one. Multiplication of
+tail ratios, with $T_0=1$, gives $T_{j+m}\le T_j T_m$.
+
+Let $\eta=1-w=1/(k+1)$ and $M=\sum_{j\ge1}w^{j-1}T_j$. Expanding
+$1-w^{j-1}$ in the difference $\mu-M$ gives
+\[
+ \mu-M=\eta\sum_{j,m\ge1} w^{j-1}T_{j+m}\le\eta M\mu .
+\]
+Thus $M\ge\mu/(1+\eta\mu)$ and summing by parts yields
+$\E[w^U\mid X_i=0]=1-\eta M\le1/(1+\eta\mu)$.
+Lemma~\ref{pair} implies $e^+-e\ge e\eta\mu$, so
+\[
+ \frac{1-e}{1-e^+}=1+\frac{e^+-e}{1-e^+}\ge1+e\eta\mu .
+\]
+Also $w^U\le w$ on $U>0$, giving
+$e^+\ge e/[e+(1-e)w]$ and hence
+$(1-e)/(1-e^+)\ge 1+e/k$.
+Since $\eta\ge1/(2k)$ and $e\ge e_0$, these inequalities give
+at least $1+h/k$ per step, including $\Delta<2$. Substituting
+in~\eqref{path} and retaining just $1+1/k$ from the binomial
+factors proves~\eqref{gain}.
+
+\section{Counting transfers into a fixed row}
+
+If $y\le r-L$, inequality~\eqref{gain} suffices with $h\ge0$.
+We now work in the remaining range $0<\Delta<L$. Take all column
+sums equal to $b=k-1>0$, and let $p_j$ be the probability that the
+fixed row has size $j$ before conditioning on a missing cell.
+By column symmetry and $d\ge2r$,
+\begin{equation}\label{full}
+ e_0=\frac{1-r/d}{1-b/n}\,p_r=\frac{d-r}{d-y}\,p_r\ge p_r/2 .
+\end{equation}
+
+From a row of size $j<r$, choose one of its $d-j$ absent columns
+and move an entry from any of the $b$ occupied rows in that column
+to the fixed row. Only these two rows change and both respect the cap.
+An inverse move chooses one of $j+1$ occupied columns in the fixed row
+and a recipient below the cap among at most $n-b$ rows with a zero
+there. Counting these mutually inverse choices gives
+\[
+ (d-j)b\,p_j\le(j+1)(n-b)\,p_{j+1}.
+\]
+In particular, $p_r>0$. With $x=(d-r)b/(n-b)=(d-r)y/(d-y)$ we get
+\begin{equation}\label{transfer}
+ \frac{p_{r-u}}{p_r}
+ \le\prod_{\ell=0}^{u-1}\frac{r-\ell}{x}
+ \le\exp\left(uv-\frac{u^2}{2r}\right),\qquad
+ v=\log(r/x)+\frac1{2r},\qquad 0\le u\le r.
+\end{equation}
+Here $\log(1-\ell/r)\le-\ell/r$. As $r-x=d\Delta/(d-y)\le2\Delta$
+and $2L/r\le1/2$, we have $x\ge r/2$ and
+$\log(r/x)\le(r-x)/x\le4\Delta/r$. In particular
+$v\le(3/5)\sqrt{\log r/r}$, since $\sqrt{r\log r}\ge5$.
+
+\paragraph{When $\Delta\ge\sqrt r/4$.}
+Complete the square in~\eqref{transfer} and sum over integer $u$.
+The sum of $\exp(-(u-rv)^2/(2r))$ is at most one plus its integral
+over the line. To see this, set aside a largest grid value. Bound every
+other value by the integral over the adjacent unit interval towards
+that maximum. The intervals have disjoint interiors, and unimodality
+bounds the function below on each interval by its smaller endpoint
+value. Thus
+\[
+ p_r^{-1}\le (1+\sqrt{2\pi r})\exp(rv^2/2)
+ \le 4r^{1/2+9/50}.
+\]
+By~\eqref{full} and $\Delta/8\ge\sqrt r/32$,
+$h\ge r^{-9/50}/256$.
+
+\paragraph{When $\Delta\le\sqrt r/4$.}
+Here the original argument~\cite{record} uses the row-deficit estimate
+of~\cite[Section 2, (3)]{deficit}. Its hypotheses hold because all
+column sums agree, the cap is proper, $n,d\ge2$, and the fiber is
+feasible. Write $s=n\Delta$ and $R=r(d-r)/d$. The number of rows
+below the cap has mean $n(1-p_r)$. Using the second bound in
+\cite[(1)]{deficit} gives
+\[
+ p_r\ge\frac{n-1}{n+s-1}
+ \left(1-\left(\frac2R+\frac2r\right)\frac{s(s-1)}{n(n-1)}\right).
+\]
+The subtracted term is at most $12\Delta^2/r\le3/4$, as $R\ge r/2$.
+The prefactor is at least $1/[2(1+\Delta)]$.
+Consequently $p_r\ge1/[8(1+\Delta)]$.
+
+There is also a direct check using~\eqref{transfer}. The nonnegative
+deficit in this balanced fiber has mean $\Delta$, so at least half the
+mass lies at $u\le2\Delta$ by Markov's inequality. At such integers
+the first bound in~\eqref{transfer} gives
+\[
+ p_{r-u}/p_r\le (r/x)^u\le \exp(8\Delta^2/r)\le \exp(1/2)<2 .
+\]
+There are at most $1+2\Delta$ such integers. Hence
+$p_r\ge1/[4(1+2\Delta)]\ge1/[8(1+\Delta)]$.
+Either argument gives $e_0\ge1/[16(1+\Delta)]$ by~\eqref{full}.
+Since $\max(1,\Delta/8)\ge(1+\Delta)/9$, we have $h\ge1/144$.
+
+\section{From the uniform bound to the zeros}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Both lower bounds on $h$ for $\Delta<L$ imply $h\ge2L/r$.
+Indeed, with $t=\log r\ge32$ the required comparisons are
+\[
+ \exp(8t/25)\ge64\sqrt t,\qquad \exp(t/2)\ge36\sqrt t .
+\]
+Each ratio of the left side to the right increases on this range.
+At $t=32$ use $\sqrt{32}<6$ and $\exp(8)>384$ from the terms of
+degrees zero through five of its series. Since $L\le r/2$ and $y\le r$,
+we have $1+2L/r\ge y/(r-L)$. For $y\le r-L$ we already had
+$h\ge0$. Combining the ranges gives
+\[
+ (1+h)\left(1+\frac{n(r-L)}d\right)
+ \ge\max\left(1,\frac y{r-L}\right)\left(1+\frac{n(r-L)}d\right)
+ \ge 1+\frac{ny}{d}=k .
+\]
+Now~\eqref{gain} gives $\Gamma_k\ge\B(L)$.
+
+For completeness we prove the strict factor-four test, related to
+Hutchinson's coefficient criterion~\cite{hutch}. Suppose
+$\B(L)>4$. Write $t_k=\sqrt{a_{k-1}/a_{k+1}}$ for $1\le k<D$.
+The ratios $a_{k-1}/a_k$ increase strictly, so their successive
+geometric means $t_k$ do too. At $-t_k$ each immediate neighbor of
+the central term $a_k(-t_k)^k$ has relative magnitude
+$1/\sqrt{\Gamma_k}<1/2$. Log-concavity makes magnitudes decrease
+outwards on each side. The remaining alternating tails start at
+distance two and therefore have nonnegative sums relative to the
+central sign. Thus $P(-t_k)$ has sign $(-1)^k$. With $P(0)=1$ and
+sign $(-1)^D$ far enough along the negative ray, the intermediate
+value theorem gives $D$ distinct negative zeros. They exhaust the
+degree, proving simplicity.
+\end{proof}
+
+\section{When the new test crosses four}
+
+\paragraph{An exact example.}
+Take $r=2^{48}$, $d=r^2$ and $G=2^{23}$. To specify $n$ exactly put
+\[
+ \ell=4\sum_{j=0}^{23}\frac1{(2j+1)3^{2j+1}},\qquad
+ H=\ell+\frac{4}{49\cdot3^{49}}\frac98,\qquad
+ n=\left\lfloor\frac{d^2}{(r-G/2)\ell}\right\rfloor .
+\]
+Expanding $4\,\mathrm{atanh}(1/3)=\log4$ and bounding the omitted
+tail by a geometric series of ratio $1/9$ gives $\ell<\log4<H$.
+The checker~\cite{record} verifies $n\ge d\ge2r$, $24\ell>32$ and
+$64G^2\le24r\ell$. Thus $\log r=24\log4>32$ and $G\le L$.
+Writing $u_g=d/[d+n(r-g)]$, it checks with rational arithmetic
+\[
+ d(u_G-u_G^2/2)>H,\qquad d u_1<\ell,\qquad
+ d\left(\frac1{D-1}+\frac1{n-D+1}\right)<\ell .
+\]
+Run \texttt{python3 -IB verify.py} in the linked source directory to
+reproduce all comparisons. Since
+$u-u^2/2\le\log(1+u)\le u$ for $u\ge0$ by integration, the first two
+give $\B(L)\ge\B(G)>4>\B(1)$. The third bounds the logarithm of the
+binomial part of~\eqref{path} at $k=D-1$ below $\log4$. The example
+compares three sufficient tests without evaluating any $a_k$.
+
+\paragraph{An infinite family.}
+Let $r$ tend to infinity through integers, put $d=r^2$ and round
+$d^2/[(r-L/2)\log4]$ to the nearest integer $n$. Write $\alpha=L/r$.
+Then $n\asymp r^3$, so $n\ge d$ eventually and rounding has relative
+effect $O(r^{-3})$. For $g=L,1$ we have $u_g=O(r^{-2})$ and
+\[
+ \frac{\log\B(g)}{\log4}
+ =\frac{r-L/2}{r-g}+O(r^{-2})
+ =\begin{cases}
+  1+\alpha/2+o(\alpha)&(g=L),\\
+  1-\alpha/2+o(\alpha)&(g=1).
+ \end{cases}
+\]
+Indeed $d u_g^2=O(r^{-2})$, and removing the additive $d$ in
+the denominator of $u_g$ has relative effect $O(r^{-2})$.
+For $k=D-1=n/r+O(1)$ we similarly have
+$d/k=(1-\alpha/2)\log4+O(r^{-2})$ and $d/(n-k)=O(1/r)=o(\alpha)$.
+The logarithm of the binomial factor in~\eqref{path} therefore has
+the same first-order expansion as $\log\B(1)$. Only the new test
+among these three passes for all sufficiently large $r$.
+
+Here $r\asymp n^{1/3}$ and $d\asymp n^{2/3}$. Thus the family
+eventually misses the explicit dimension ranges $d\ge n^{99/100}$
+and $d\ge100n/\log n$, as well as the near-full cap ranges
+of~\cite{ranges}, since $r/d\to0$ and $n(d-r)/d^2\to\infty$.
+It also misses both restrictions $r\le n^{1/5-\varepsilon}$ and
+$d\ge n^{3/4+\varepsilon}$ of the rank-dependent theorem
+in~\cite{ranges} for any fixed $0<\varepsilon<1/5$.
+The uniform eventual theorem~\cite{eventual} applies for all sufficiently
+large $n$ and every $d\ge2$, without an explicit height threshold.
+Theorem~\ref{main} gives a test at finite parameters. The conjecture
+for every row count remains open.
+
+\paragraph{Credits and verification.}
+ProgramComputer developed the argument with OpenAI assistance.
+AI agents assisted with the manuscript and with independent review
+of the written proof and rational example~\cite{record}. The
+sparse-rank theorem has no Lean or Rocq verification.
+
+\begin{thebibliography}{10}
+\bibitem{alex}
+P. Alexandersson.
+\href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}.
+The symmetric functions catalog, \emph{Graphs, matroids and arrays},
+December 21, 2026 version. See also
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted issue 2005},
+\emph{Open problem}, October 24, 2026.
+
+\bibitem{hutch}
+J. I. Hutchinson.
+\href{https://www.jstor.org/stable/1989293}{On a remarkable class of entire functions}.
+Trans. Amer. Math. Soc. \textbf{25} (1923), 325--332.
+DOI \texttt{10.1090/S0002-9947-1923-1501248-1}.
+
+\bibitem{kn}
+J. Kahn and M. Neiman.
+\href{https://arxiv.org/pdf/1001.0610v1\#page=9}{Conditional negative association for competing urns}.
+Random Structures Algorithms \textbf{41} (2012), 262--281.
+DOI \texttt{10.1002/rsa.20395}. Orientation inequality in
+arXiv:1001.0610v1, Section 4, Lemma 8, p.~9.
+
+\bibitem{orient}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays},
+\emph{Extension across two coordinates}, (4), 2026.
+
+\bibitem{marked}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/marked-row-likelihood/paper.tex}{A sharp coefficientwise comparison for the size of a row in a binary array},
+Theorem 1 and Corollary 3, November 26, 2026.
+
+\bibitem{finite}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/marked-row-likelihood/finite.md}{A second sign certificate for all 508,000 roots},
+\emph{The mean deficit gives a curvature increment}, 2026.
+
+\bibitem{deficit}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/below-cap/finite-aspect/upper-edge/paper.tex}{Row deficits and the outer roots of balanced binary arrays},
+Section 2 and (1), November 26, 2026.
+
+\bibitem{ranges}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sublinear/README.md}{Explicit dimension bounds for balanced arrays},
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/effective-sectors/README.md}{Effective real-rootedness sectors for balanced arrays}
+and \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/rank-dependent/README.md}{Simple negative zeros at a rank-dependent dimension bound},
+theorem statements, 2026.
+
+\bibitem{eventual}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Eventual negative zeros for balanced arrays},
+uniform threshold theorem, 2026.
+
+\bibitem{record}
+ProgramComputer.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/sparse-rank-curvature/README.md}{An effective sparse-rank bound for balanced binary arrays},
+November 26, 2026.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/sparse-rank-curvature/verify.py}{Exact checker},
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/sparse-rank-curvature/verify-output.txt}{output}
+and \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/sparse-rank-curvature/review.md}{independent review}.
+\end{thebibliography}
+\end{document}

@@ -40,3 +40,15 @@ cmp "$work/refined" sector-finite-integer-refine90.txt
 For the separately reproduced binary64 sweep use `c++ -std=c++17 -O3 -ffp-contract=off -fno-fast-math sector-finite.cpp` on a binary64 target with no excess precision and run the same three input ranges. The [90% replay](sector-finite-integer-run90.txt), [offset-one replay](sector-finite-integer-run90-plus1.txt), [95% replay](sector-finite-integer-run95.txt), and [exact refinement replay](sector-finite-integer-run-refine90.txt) record the counts.
 
 The original all-cap, all-row conjecture remains open.
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/effective-sectors/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

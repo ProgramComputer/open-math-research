@@ -17,6 +17,21 @@ If the right-hand side exceeds four, all $D$ zeros of $P$ are simple and negativ
 
 **Formal verification**　⬜ None. An independent agent checked the written proof and replayed the exact witness using a separate logarithm enclosure. [Review](review.md) · [Checker](verify.py) · [Replay record](verify-output.txt) · [Prior-art check](literature.md)
 
+[Manuscript PDF](paper.pdf) · [LaTeX source](paper.tex) · [Alexandersson’s original conjecture][conjecture] · [Author’s issue](https://github.com/PerAlexandersson/RealRooted/issues/2005)
+
+Theorem 1 gives the bound and the root criterion. Sections 2–5 prove the theorem. Section 4 also gives a direct check of the small-deficit estimate by counting transfers and applying Markov’s inequality. Section 6 compares the new criterion with two earlier tests.
+
+## Reproduce the manuscript and example
+
+Use Tectonic 0.17.0 with its default bundle and Python 3.10 or later. The first build needs access to the TeX packages. From this directory, run
+
+~~~sh
+SOURCE_DATE_EPOCH=1797897600 tectonic paper.tex
+python3 -IB verify.py
+~~~
+
+The first command builds `paper.pdf`. The second prints the integer example in [the replay record](verify-output.txt). It checks that the new criterion passes and that both earlier tests fail. The proof of Theorem 1 does not depend on this calculation.
+
 ## Inputs
 
 The count normalized by $\prod_j\binom n{q_j}$ loses a factor $1-e_i(\boldsymbol q)$ when one raises margin $q_i$. Here $e_i$ is the probability the marked row is full given a zero in column $i$, in the uniform fiber of margins $\boldsymbol q$. This probability is coordinatewise increasing on feasible fibers. The marked-row likelihood comparison for $\boldsymbol q$ and $\boldsymbol q+\mathbf 1$ gives a tilt by $\lambda^J$ in likelihood ratio order, with $\lambda=1+1/k$ when all coordinates of $\boldsymbol q$ are at most $k$. It permits the zero weight imposed on cell $i$. The conditional marked-size law is log-concave with interval support by the equal-margin pairing argument. [Orientation normalization][orientation] · [Marked-row likelihood comparison][likelihood] · [Equal-margin pairing and conditional means][finite]
@@ -113,3 +128,13 @@ An infinite crossover family takes $d=r^2$ and $n$ nearest to $d^2/[(r-L/2)\log4
 [rank]: https://github.com/ProgramComputer/open-math-research/blob/33e0e399398c10e4455ceda4f430219858ceccc3/topics/balanced-arrays/dense-regime/rank-dependent/README.md
 [eventual]: https://github.com/ProgramComputer/open-math-research/blob/33e0e399398c10e4455ceda4f430219858ceccc3/topics/balanced-arrays/eventual-all/README.md
 [conjecture]: https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/sparse-rank-curvature/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).
