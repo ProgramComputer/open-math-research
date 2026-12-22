@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[left=.92in,right=.92in,top=.96in,bottom=.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern,microtype}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\title{Simple negative zeros for balanced binary arrays through 36 rows}
+\author{ProgramComputer}
+\date{22 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We treat the common-column-sum enumerator with any uniform upper bound on the row sums. At height 36 a normalized coefficient comparison handles an infinite range of dimensions. Earlier theorems and a finite set of integer inequalities leave 28 polynomials. Exact coefficient counts and rational sign tests separate all 617 of their roots. This completes the finite range through height 36.
+\end{abstract}
+
+\section{Question and result}
+Let $a_k$ count binary $n\times d$ arrays with labeled rows and columns, column sums $k$ and row sums at most $r$, where $n\ge0$ and $1\le r\le d$. Alexandersson~\cite{cat} asks whether $P(q)=\sum_k a_k q^k$ always has only real zeros. The degree is $D=\lfloor nr/d\rfloor$. Indeed, $dk\le nr$ is necessary. For $n>0$, split the first $dk$ entries of the repeated row list $1,\ldots,n,1,\ldots,n,\ldots$ into consecutive groups of length $k$ to obtain the supports of the columns. Since $k\le n$, the entries of each group are distinct, and each row occurs at most $\lceil dk/n\rceil\le r$ times. Thus every coefficient through degree $D$ is positive. At $n=0$ the polynomial is $1$.
+
+\paragraph{Theorem.} For $0\le n\le36$ and $d\ge2$, all $D$ roots are simple and negative. For $d=1$ we have $P(q)=(1+q)^n$.
+
+The column case follows from the binomial theorem. The earlier height theorem~\cite{earlier} covers $0\le n\le35$ under exactly these hypotheses. We work at $n=36$. To avoid expanding most of the arrays, we first compare neighboring coefficients independently of the cap. Only a short list will require actual counts.
+
+\section{Separation and the dimension tail}
+Write $G_k=a_k^2/(a_{k-1}a_{k+1})$ at each internal quota $1\le k<D$. The orientation comparison~\cite{orient} applies to labeled binary matrices with a common upper row bound. Along the diagonal of column profiles it gives
+\[
+ G_k\ge \left(\frac{(k+1)(37-k)}{k(36-k)}\right)^d.
+\]
+Indeed, the normalized coefficients $a_k/\binom{36}k^d$ are log-concave and the denominator is positive. Each factor $1+1/k$ and $1+1/(36-k)$ is at least $37/36$. For $d\ge36$, the lower bound is therefore at least $(37/36)^{72}>4$ by direct integer comparison.
+
+Here is the separation argument. If $G_k>4$ at every internal index, put $x_k=\sqrt{a_{k-1}/a_{k+1}}$. The successive ratios $a_j/a_{j-1}$ decrease, so $x_k$ strictly increases. At $-x_k$ the monomials on each side of the central term alternate and decrease in magnitude as we move outward. The two immediate neighbors each have magnitude $G_k^{-1/2}$ times that of the central term. The two alternating tails together cannot change its sign. Hence $(-1)^k P(-x_k)>0$. The signs at zero and at negative infinity complete $D$ sign changes, yielding $D$ simple negative roots. Degrees zero and one follow immediately from positivity.
+
+\section{Partition of the finite range}
+For $2\le d<36$ there are $\sum_{d=2}^{35}d=629$ pairs. Apply the following tests from the top down and stop at the first applicable one. The named theorems give simplicity since $d\ge2$. The degree test allows $D=14$, and the separation test uses strict inequality.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test & Pairs\\ \midrule
+$r=1$ or $r=d$, endpoint theorem~\cite{end} & 68\\
+$r=d-1$, forbidden full row~\cite{co} & 33\\
+$(r,d)=(2,4)$, four-column theorem~\cite{four} & 1\\
+$D\le14$, low-degree theorem~\cite{low} & 211\\
+$((k+1)(37-k))^d>4(k(36-k))^d$ for every $1\le k<D$ & 288\\
+Exact counts and signs below & 28\\
+\bottomrule
+\end{tabular}
+\end{center}
+One can reproduce the table with two integer loops over $d$ and $1\le r\le d$. For an explicit description of the last line, the remaining caps by dimension are
+\[
+\begin{array}{c|rrrrrrrr}
+d&5&6&7&8&9&10&11&12\\ \hline
+r&3&3\!:\!4&3\!:\!5&4\!:\!6&4\!:\!7&5\!:\!8&5\!:\!9&5\!:\!10
+\end{array}
+\]
+where both endpoints of an interval are included.
+
+\section{Recovering the residual polynomials}
+For a chosen $k$, process the columns in label order. Initially all 36 rows have capacity $r$. When $c$ columns remain, a capacity above $c$ is equivalent to $c$. Let $h_i$ count rows of clipped capacity $i$. From each bucket $i>0$ select $b_i$ rows with $0\le b_i\le h_i$ and $\sum_i b_i=k$. Each choice contributes the old multiplicity times $\prod_i\binom{h_i}{b_i}$. Selected rows go to capacity $i-1$, unselected rows to $\min(i,c-1)$. Sum contributions to identical histograms. For a fixed initial array the choices give exactly the distinct legal extensions, so induction gives $a_k$ as the total multiplicity after the last column. Processing buckets in increasing order prevents selecting a row twice.
+
+An alternative for high caps is inclusion--exclusion on rows of size above $r$. For $b$ prescribed offending rows, record how many zeros each has accumulated. In the next column give a set $S$ of these rows zeros and the rest ones. Choose $k-b+|S|$ ones in the other $36-b$ rows in $\binom{36-b}{k-b+|S|}$ ways, using zero outside the possible range. Reject a transition if any prescribed row would accumulate more than $d-r-1$ zeros. Sum the final counts with weights $(-1)^b\binom{36}b$ for $0\le b\le36$. This is the same polynomial coefficient because each illegal array cancels. Grouping prescribed rows by their zero counts preserves the argument with the same binomial multiplicities as above.
+
+When $r=d-2$, the sets of prescribed rows receiving zeros in different columns are disjoint. For prescribed column zero counts $s_i$ among these rows, write $S=\sum_i s_i\le b$. There are $b!/((b-S)!\prod_i s_i!)$ choices of these sets. Multiply by the choices of the other rows in each column and sum over $S\le b$. Equivalently, take the coefficients through degree $b$ of the product of the column series with terms $\binom{36-b}{k-b+s_i}x^{s_i}/s_i!$ and weight degree $S$ by $b!/(b-S)!$. This gives the optimized corank-two recount.
+
+\section{Integer certificate}
+For each residual vector, set
+\[
+ y_k=2^{-144}\left\lfloor\sqrt{\left\lfloor
+    2^{288}a_{k-1}/a_{k+1}\right\rfloor}\right\rfloor,\qquad 1\le k<D.
+\]
+Compute the inner quotient and square root by integer division and integer square root. For each $k$ the test checks $y_k>y_{k-1}$ with $y_0=0$ and evaluates $(-1)^k 2^{144D}P(-y_k)>0$ by integer arithmetic. The tests in~\cite{data} pass at all $617-28=589$ internal positions. Unlike the first separation argument, this computation requires no lower bound on $G_k$. With $P(0)=1$ and leading sign $(-1)^D$ at negative infinity, it gives $D$ disjoint intervals containing roots for every remaining pair. This completes the proof.
+
+\section{Reproduction and scope}
+Use the repository snapshot~\cite{data} and Python 3.10 or later. In the cited folder run \texttt{python3 -B verify.py --dyadic-only} for the ledger and signs on the archived coefficients. Expect 629 finite cases, 28 exact cases and 617 simple negative roots. With \texttt{python-flint} 0.9.0 run \texttt{python3 -B verify.py} for a rational Sturm check and the corank-two recount. For the remaining counts, compile \texttt{count.cpp} as described in the cited README with C++17, GMP and \texttt{-DCLIPPED}. Pass \texttt{--engine} followed by the executable path and \texttt{--recount-defect} to the full checker. The coefficient recurrences justify these replays. The finite argument imposes no upper bound on $d$ and gives no general conclusion at heights above 36.
+
+
+\paragraph{Credits and verification.} ProgramComputer prepared this manuscript from the
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-36/README.md}{published proof and checks}. OpenAI Codex assisted the research and the preparation of this paper. The result has no Lean or Rocq verification.
+
+\begin{thebibliography}{99}
+
+\bibitem{cat} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, original question, and \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Symmetric Functions Catalog}, accessed 22 December 2026.
+\bibitem{earlier} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-residual/README.md}{Balanced arrays through 35 rows}, opening theorem and replay, snapshot \texttt{2148c7e6}.
+\bibitem{orient} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, diagonal comparison, same snapshot.
+\bibitem{end} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-linear-reduction.md}{Balanced arrays with at most 24 rows}, dimension-independent endpoint proof in the opening paragraphs, same snapshot.
+\bibitem{co} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/no-full-row.md}{All row counts when a full row is forbidden}, main theorem, same snapshot.
+\bibitem{four} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/four-columns/README.md}{Four balanced columns with row cap two}, opening theorem, same snapshot.
+\bibitem{low} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/low-degree.md}{Every balanced-array polynomial of degree at most fourteen is real-rooted}, opening theorem, same snapshot.
+\bibitem{data} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/finite-36}{Proof, executable checks and supporting data}, repository snapshot \texttt{2148c7e6}, 22 December 2026.
+\end{thebibliography}
+\end{document}
