@@ -139,6 +139,16 @@
       ]
     }
   ],
+  "manuscript_revision": {
+    "date": "2026-12-22",
+    "source": "https://doi.org/10.4153/S0008414X24000233",
+    "location": "Ferroni and McGinnis, Conjecture 5.12, section 5.3, printed page 1034",
+    "scope": "Lean and Rocq each verify noninterlacing for every integer a >= 6. The individual real-rootedness clause for general prism slices remains outside the result.",
+    "additional_written_claim": "The two numerators at a = 6 each have simple negative roots. The manuscript gives rational sign tests and the Python verifier checks an isolating certificate. No formal coverage of simplicity is claimed.",
+    "certificate": "topics/prism-splitting/certificates/transport_split.json",
+    "checker": "topics/prism-splitting/verify_counterexample.py",
+    "rocq_record": "topics/prism-splitting/rocq/verification.json"
+  },
   "stable_recheck": {
     "topic": "prism-splitting",
     "scope": "For every integer a >= 6, the actual lattice slices at level a with capacities (1^(2a-2),2) and (1^(2a)) have Ehrhart numerators that fail to weakly interlace. The endpoint and the infinite family are covered. The separate universal real-rootedness assertion is outside this claim.",

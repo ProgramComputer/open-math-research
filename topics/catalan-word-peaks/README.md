@@ -1,6 +1,8 @@
 # Strict peaks in Catalan words
 
-**Theorem.** For a Catalan word of length $n$ with $w_1=0$ and $0\le w_{i+1}\le w_i+1$, count strict peaks $w_{i-1}<w_i>w_{i+1}$. The polynomial $C_n(t)$ that counts words by this statistic has only simple negative zeros, and consecutive nonconstant rows strictly interlace. In each pair the rightmost zero of the longer row lies farther right. The empty word gives $C_0=1$. This answers both assertions in Alexandersson’s conjecture. A fresh agent assessed the anonymized proof against the original statement and found no substantive objections. [Blind referee report and formal-scope supplement](review/README.md) [Original statement](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjCatalanWordPeaks) · [Manuscript](catalan-strict-peaks.pdf) · [LaTeX source](catalan-strict-peaks.tex) · [Proof](proof.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/3)
+**Theorem.** For a Catalan word of length $n$ with $w_1=0$ and $0\le w_{i+1}\le w_i+1$, count strict peaks $w_{i-1}<w_i>w_{i+1}$. The polynomial $C_n(t)$ that counts words by this statistic has only simple negative zeros, and consecutive nonconstant rows strictly interlace. In each pair the rightmost zero of the longer row lies farther right. The empty word gives $C_0=1$. This answers both assertions in Alexandersson’s conjecture. A fresh agent assessed the anonymized proof against the original statement and found no substantive objections. [Blind referee report and formal-scope supplement](review/README.md) [Original statement, 24 November 2026](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L315-L340) · [Current SymCat theorem and open question](https://www.symmetricfunctions.com/realRootedCatalan.htm#catalanWordPeaksRealRooted) · [Manuscript](catalan-strict-peaks.pdf) · [LaTeX source](catalan-strict-peaks.tex) · [Proof](proof.md) · [Tracking issue](https://github.com/ProgramComputer/open-math-research/issues/3)
+
+SymCat credits ProgramComputer for the all-length theorem. The separate question of a recurrence or combinatorial interlacing proof remains open in its 21 December 2026 entry.
 
 The analytic proof applies at every length from $150$. It bounds the error in a four-cut coefficient integral, then compares the integrals for adjacent rows at every interior zero. Separate arguments determine the signs at both extreme roots. Exact computation covers rows $0$ through $150$ and all $150$ successive pairs in this range, including vacuous comparisons for constant rows. [Rightmost zero](effective-right-edge.md) · [Farthest zero](far-left.md) · [Coefficient vectors](results/family-rows.jsonl)
 
@@ -23,3 +25,17 @@ python -I -O topics/catalan-word-peaks/code/effective_right_edge.py
 python -I -O topics/catalan-word-peaks/code/far_left.py
 python3 -I topics/catalan-word-peaks/code/independent_tarski.py --through 151
 ~~~
+
+## Build the manuscript
+
+From this folder run `tectonic --keep-logs catalan-strict-peaks.tex`. Theorem 1 is proved in Sections 2–7.
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/catalan-word-peaks/catalan-strict-peaks.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

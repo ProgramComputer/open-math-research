@@ -1,0 +1,21 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "0cbe90ef860b080683c04c6c503f7d33455a3d91c1a4723765e2e384c9bfddcc",
+    "verification.json": "10ead4718926a2322b85e3db855c8fd4cb10555854e2e18c904d8d4fa3c3ffc7",
+    "manuscript-review.md": "ed21bc94c9dc6acdcfcad4a46a8cab3afc47acee0fa3b81cfe48c506ef088465"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "Steve Raj",
+    "25 November 2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "f26b65c49a4a3dc2d1d5a9fd98f807faea9bbf8b8129f919ffaf604c6b3b2b43",
+    "paper.pdf": "b0835c4296c51ca74af8ba5738de8547a453aefb57e26db12b97ee0eb258d2fc"
+  }
+}

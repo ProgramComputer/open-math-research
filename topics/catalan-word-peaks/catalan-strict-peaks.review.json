@@ -1,0 +1,21 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e85c4fa71928ee8cce0483acc827256563b728434b55be25f6fc5ab8af9e0685",
+    "verification.json": "f102ab46b2ec3218bc08ce15ff5c2d90d2771a2638ee35e835841d0b2b85cd83",
+    "manuscript-review.md": "4494a9c5d405ed9e574e841b048c237e823511e79990e74cf7f98e29984e0d9a"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "catalanWordPeaksRealRooted",
+    "n-1/2"
+  ],
+  "excluded": [],
+  "files": {
+    "catalan-strict-peaks.tex": "56832d4aab4cd0c6e605eaf2e15a121dbfbf671b4ce63517282d3421e4eb14fc",
+    "catalan-strict-peaks.pdf": "1191e84150119452b2bc13416e21086ba98a1a7e507d2b101ff05f33171a0979"
+  }
+}

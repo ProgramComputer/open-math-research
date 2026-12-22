@@ -1,6 +1,6 @@
 # Independent audit of Bowen Zuo’s ordinary-descent release
 
-**Agent-assisted review, 26–27 November 2026.** I compared Theorems 1 and 2 of release v1.0.0 with Alexandersson’s ordinary-descent question and the Lean theorem types at commit `e632c19bc246b819cd6b882cbf22c2fa9bc453de`. The mathematical statement is an exact match for the original row real-rootedness question. The stronger assertion concerns nonnegative mixtures of entire cutoff rows at a single size. [Original question](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#permutations-with-long-cycles) · [Reviewed release](https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/releases/tag/v1.0.0)
+**Agent-assisted review, 26–27 November 2026.** I compared Theorems 1 and 2 of release v1.0.0 with Alexandersson’s ordinary-descent question and the Lean theorem types at commit `e632c19bc246b819cd6b882cbf22c2fa9bc453de`. The mathematical statement is an exact match for the original row real-rootedness question. The stronger assertion concerns nonnegative mixtures of entire cutoff rows at a single size. [Original question](https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex#L40-L96) · [Reviewed release](https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/releases/tag/v1.0.0)
 
 ## Original objects and theorem scope
 

@@ -1,5 +1,7 @@
 # Real zeros of balanced binary arrays
 
+[Per Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays) asks whether the enumerator of labeled binary arrays by common column sum has only real zeros for every row count, column count and uniform row cap. His [October 24, 2026 statement](https://github.com/PerAlexandersson/RealRooted/issues/2005) gives the full parameter range and raises the stronger interlacing question for four columns with cap two.
+
 One absolute threshold $N$ gives $\lfloor nr/d\rfloor$ simple negative zeros for every $n\ge N$, $d\ge2$, and $1\le r\le d$. The threshold is ineffective, and the original all-row-count conjecture remains open. **⬜ None** for Lean or Rocq. [Proof and independent reviews](eventual-all/README.md)
 
 For a [two-block extension](block-dichotomy/README.md), divisibility of the special block size by its cap is equivalent to eventual real-rootedness at every fixed height. The extension forbids mixing blocks within a row. **🟩 Full · Lean 4.37.0** for this classification.
@@ -24,7 +26,9 @@ A reviewed [sparse-rank curvature bound](sparse-rank-curvature/README.md) gives 
 
 For four columns with row cap two, the polynomial has exactly $\lfloor n/2\rfloor$ distinct negative zeros at every row count $n$. The computer-assisted proof covers $0\le n\le532$ by exact finite certificates and $n\ge533$ by a uniform sign argument. Consecutive-row interlacing remains open in this case. **⬜ None** for Lean or Rocq. [Theorem, proof and independent review](four-columns/README.md)
 
-For every $d\ge2$, balanced arrays with row cap $r=d-1$ have $\lfloor n(d-1)/d\rfloor$ simple negative zeros for every row count $n$. Consecutive rows strictly interlace. When the degree stays the same, the new rightmost zero is closer to zero. This settles the entire family $U(d-1,d)$. The general conjecture remains open. [Four-page paper](no-full-row.pdf) · [Proof](no-full-row.md) · [Independent review](review-no-full-row.md) · [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays)
+## Strict interlacing when a full row is forbidden
+
+For every $d\ge2$, balanced arrays with row cap $r=d-1$ have $\lfloor n(d-1)/d\rfloor$ simple negative zeros for every row count $n$. Consecutive rows strictly interlace. When the degree stays the same, the new rightmost zero is closer to zero. This settles the entire family $U(d-1,d)$. The general conjecture remains open. [Theorem and proof, pp. 1–4](no-full-row.pdf) · [LaTeX source](no-full-row.tex) · [Proof](no-full-row.md) · [Independent review](review-no-full-row.md) · [Alexandersson’s conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays)
 
 **🟨 Partial · Lean 4.** Lean proves the all-dimension inclusion–exclusion formula directly from the labeled binary matrices. The determinant, spectral argument and strict interlacing have written proofs. The independent referee reviewed the written proof before this Lean theorem was added. A separate exact computation reconstructed 275 rows and checked 242 consecutive nonconstant pairs. [Lean theorem](lean/BalancedNoFullRowCounting.lean) · [Build and axiom audit](lean/README.md#arrays-with-no-full-row) · [Replay](verify_corank_one.py) · [Archive](results/corank-one.jsonl.gz)
 
@@ -36,9 +40,9 @@ The same nested scalar determinant fails for $U(2,4)$ at every nonnegative power
 
 Fix a column count $d\ge2$ and a row cap $1\le r<d$. Let $a_{n,k}$ count labeled $n\times d$ binary arrays with $k$ ones in each column and at most $r$ ones in each row. Define $P_n(q)=\sum_k a_{n,k}q^k$.
 
-**Theorem.** For every fixed pair $(r,d)$ with $1\le r<d$ and all sufficiently large $n$, all $\lfloor nr/d\rfloor$ zeros of $P_n$ are simple and negative. They strictly interlace the zeros of $P_{n+1}$, whose rightmost zero is further right. The proof gives an existential threshold $N(d,r)$. The conjecture for every $n$ remains open. [Proof](fixed-rank-eventual.pdf) · [Manuscript source](fixed-rank-eventual.tex)
+**Theorem.** For every fixed pair $(r,d)$ with $1\le r<d$ and all sufficiently large $n$, all $\lfloor nr/d\rfloor$ zeros of $P_n$ are simple and negative. They strictly interlace the zeros of $P_{n+1}$, whose rightmost zero is further right. The proof gives an existential threshold $N(d,r)$. The later [uniform theorem](eventual-all/README.md) removes the parameter dependence for eventual simplicity and negativity. The interlacing threshold here still depends on the fixed pair. [Theorem 1 and proof, pp. 1–10](fixed-rank-eventual.pdf) · [Manuscript source](fixed-rank-eventual.tex)
 
-The dominant terms in a torus integral come from the two points at which all coordinates have angle $\pi/d$ or all have angle $-\pi/d$. The resulting sign changes locate the central roots. Two limits of the coefficient sequence identify the remaining roots at either end and account for the full degree. The author’s public issue had already described a preliminary eventual argument for $(r,d)=(2,4)$. The manuscript credits this overlap. The project proof has received independent internal review. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#openProblemsGraphs) · [Prior four-column claim](https://github.com/PerAlexandersson/RealRooted/issues/2005)
+For three or more columns, the dominant terms in a torus integral come from the two points at which all coordinates have angle $\pi/d$ or all have angle $-\pi/d$. The resulting sign changes locate the central roots. Two limits of the coefficient sequence identify the remaining roots at either end and account for the full degree. The author’s public issue had already described a preliminary eventual argument for $(r,d)=(2,4)$. The manuscript credits this overlap. The project proof has received independent internal review. [Original conjecture](https://www.symmetricfunctions.com/realRootedOpenProblems.htm#conjBalancedArrays) · [Prior four-column claim](https://github.com/PerAlexandersson/RealRooted/issues/2005)
 
 **🟨 Partial · Lean 4.** Lean proves that each connected component of the maximizing set for the balanced-array row polynomial on the fixed-product torus contains a diagonal point. The diagonal phase comparison, integral estimates and final root count have written proofs. [Exact formal scope](lean/README.md) · [Kernel report](verification.json)
 
@@ -48,9 +52,29 @@ A fixed skew shape has an exact decision procedure for nonnegativity of its quot
 
 ## Three columns with row cap two
 
-For every $n\ge0$, the polynomial for $U(2,3)$ has $\lfloor2n/3\rfloor$ distinct negative zeros. The proof uses explicit sign bounds for $n\ge20$ and exact Sturm counts below that cutoff. One binomial normalization gives an algebraic generating function with four branch points. Estimates for its coefficients at selected phases locate all the zeros, and a finite multiplier transfers the result back to the array polynomial. Agent-assisted independent review checked the argument and ran a separate exact calculation through $n=20$, including the overlap row. [Seven-page paper](three-column-all-rows.pdf) · [LaTeX source](three-column-all-rows.tex) · [Proof and review](three-column-all-rows.md) · [Prefix verifier](code/verify_three_column_prefix.py) · [Exact prefix records](results/three_column_prefix.jsonl)
+For every $n\ge0$, the polynomial for $U(2,3)$ has $\lfloor2n/3\rfloor$ distinct negative zeros. Theorem 1 proves the same for the polynomial after one binomial normalization. The [corank-one theorem](no-full-row.pdf) also gives strict consecutive interlacing for the original enumerators. The three-column proof uses explicit sign bounds for $n\ge20$ and exact Sturm counts below that cutoff. One binomial normalization gives an algebraic generating function with four branch points. Estimates for its coefficients at selected phases locate all the zeros, and a finite multiplier transfers the result back to the array polynomial. Agent-assisted independent review checked the argument and ran a separate exact calculation through $n=20$, including the overlap row. [Theorem and proof, pp. 1–7](three-column-all-rows.pdf) · [LaTeX source](three-column-all-rows.tex) · [Proof and review](three-column-all-rows.md) · [Prefix verifier](code/verify_three_column_prefix.py) · [Exact prefix records](results/three_column_prefix.jsonl)
 
 **🟨 Partial · Lean 4.** The three-column module turns strict signs at integer phase levels into an exact count of all $\lfloor2n/3\rfloor$ simple roots of the reflected, once-normalized polynomial. The coefficient formula, analytic estimates, small-row Sturm counts, and multiplier transfer remain at the level of the written proof and exact Python checks. [Formal statement and build instructions](lean/README.md#three-columns-with-row-cap-two) · [Kernel report](verification.json)
+
+## Rebuild the three manuscripts and replay the checks
+
+The December 22, 2026 revisions distinguish the original three-column enumerators from their binomial normalizations and record the later [four-column proof](four-columns/README.md). The earlier open-status remarks on these cases are superseded. Lean coverage is unchanged. The [historical audit](verification.json) reports the original checks and the separate stable recheck.
+
+From this directory with Tectonic 0.17.0, run
+
+~~~sh
+tectonic no-full-row.tex
+tectonic fixed-rank-eventual.tex
+tectonic three-column-all-rows.tex
+~~~
+
+For the supplemental corank-one replay and the twenty exact three-column rows, use Python 3.10 or later in a virtual environment here.
+
+~~~sh
+python3 -m pip install python-flint==0.9.0
+python3 -I -O verify_corank_one.py
+python3 -I -O code/verify_three_column_prefix.py | diff -u results/three_column_prefix.jsonl -
+~~~
 
 ## A sufficient bound valid at every row count
 
@@ -82,3 +106,15 @@ When $d\ge2$ and $nr\ge d$, the unique closest zero is $-b_n$. In the next row e
 ~~~sh
 python -I -O topics/balanced-arrays/verify_first_root.py
 ~~~
+
+## Check the published manuscripts
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run these commands from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/three-column-all-rows.tex
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/no-full-row.tex
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/fixed-rank-eventual.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

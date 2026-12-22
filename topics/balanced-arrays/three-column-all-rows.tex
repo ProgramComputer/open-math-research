@@ -13,7 +13,7 @@
 \clubpenalty=4000
 \title{Real-rootedness for balanced arrays\\ with three columns and row cap two}
 \author{ProgramComputer}
-\date{November 25, 2026}
+\date{November 25, 2026 \quad Revised December 22, 2026}
 
 \begin{document}
 \maketitle
@@ -22,7 +22,15 @@
 For every \(n\), the polynomial that counts binary \(n\times3\) arrays with a common column sum and row sums at most two has only simple negative zeros. This is the \(U(2,3)\) specialization of Alexandersson's balanced-array conjecture. Dividing the coefficient at column sum \(k\) by \(\binom nk\) yields an algebraic generating function with four branch points. Exact contour bounds and a Legendre differential-equation estimate give the full number of sign changes for every \(n\ge20\). A finite multiplier restores the original coefficients, and exact rational Sturm calculations verify the twenty remaining rows.
 \end{abstract}
 
-\section{Statement}
+\section{Statement and strategy}
+Alexandersson~\cite{original} asks whether, for every $n\ge0$ and
+$1\le r\le d$, the enumerator of labeled binary $n\times d$ arrays
+by common column sum is real-rooted when all row sums are at most $r$.
+Equality of the column sums couples the columns. With three columns
+and cap two, fixing the support of one column leaves a two-column
+problem with an explicit generating function. The normalization
+arising from that choice gives a second polynomial whose zeros
+can be studied directly.
 
 For \(n,k\in\mathbb Z_{\ge0}\), let \(a_{n,k}\) count the \(n\times3\) zero--one matrices in which every column has sum \(k\) and every row has sum at most two. Rows and columns are indexed. Allow the empty array at \(n=0\), and set
 \[
@@ -36,7 +44,12 @@ where \(e_j\) is the \(j\)th elementary symmetric polynomial. The permitted row 
 For every \(n\ge0\), \(P_n\) and \(G_n\) have degree \(D_n=\lfloor 2n/3\rfloor\) and each has \(D_n\) distinct negative zeros. The statement includes the constant rows \(n=0,1\).
 \end{theorem}
 
-Alexandersson conjectures real-rootedness for all row caps and all column counts, and identifies \(U(2,4)\) as the first target in the original issue~\cite{original,catalog}. Here we establish the three-column specialization for every row count. Consecutive-row interlacing is a separate question.
+\paragraph{Proof outline.}
+The generating function in $n$ has four branch points, including a conjugate pair.
+Its phase gives test points at which we prove alternating signs by contour
+integration and a Legendre estimate. This accounts for the degree from
+$n=20$ onward. Rational Sturm chains cover the smaller rows.
+Finally, a binomial multiplier transfers simplicity and negativity to $P_n$.
 
 \section{The normalized generating function}\label{sec:generating}
 
@@ -67,7 +80,9 @@ Set $t=xq$, multiply by $x^u$, and sum over $u$ by the Legendre generating funct
 D(x,q)=1-2x+(1-6q)x^2+(2q-4q^2)x^3+q^2x^4.
 \label{eq:gf}
 \end{equation}
-The branch equals $1$ at $x=0$. See \cite[(15.8.1), (18.5.8), and (18.12.11)]{dlmf} for these identities.
+The branch equals $1$ at $x=0$. The first identity above uses Euler's
+transformation with $a=b=u+1$ and $c=1$. The second specializes the
+Jacobi expansion at parameters $(0,0)$. See \cite[(15.8.1), (18.5.8), and (18.12.11)]{dlmf} for these identities.
 
 \section{Four reciprocal branch points}\label{sec:branch}
 
@@ -256,7 +271,7 @@ Define $T_n(q^k)=\binom nk q^k$ on real polynomials of degree at most $n$. Its h
 \[
 J_n(q)=\sum_{k=0}^n\binom nk^2q^k=(1-q)^n L_n\big((1+q)/(1-q)\big).
 \]
-The Legendre zeros lie in $(-1,1)$~\cite[\S18.16(iii)]{dlmf}, so $J_n$ has only strictly negative zeros. The homogeneous symbol is a product of factors $z+bw$ with $b>0$, up to a positive constant, and is therefore real stable. Borcea and Br\"and\'en give real-rootedness preservation~\cite[Theorem~2(b), p.~470]{bb}. Thus $P_n=T_n(G_n)$ is real-rooted and has strictly negative zeros because its coefficients are nonnegative and its constant coefficient is $1$. To see simplicity, restrict $T_n$ to real polynomials of degree at most $D_n$, where the diagonal map is invertible. A neighborhood of the simple-rooted $G_n$ consists of real-rooted polynomials, as witnessed by sign changes in disjoint intervals about its roots. Therefore a neighborhood of $P_n$ consists of real-rooted polynomials. If $P_n$ had a repeated real factor $(q-\xi)^2$, replacing this factor by $(q-\xi)^2+\varepsilon$ for small $\varepsilon>0$ would contradict that neighborhood property.
+The Legendre zeros lie in $(-1,1)$~\cite[\S18.16(iii)]{dlmf}, so $J_n$ has only strictly negative zeros. A polynomial in two variables is real stable if it has real coefficients and is nonzero when both variables have positive imaginary part. The homogeneous symbol is a product of factors $z+bw$ with $b>0$, up to a positive constant, and is therefore real stable. Borcea and Br\"and\'en give real-rootedness preservation~\cite[Theorem~2(b), p.~470]{bb}. Thus $P_n=T_n(G_n)$ is real-rooted and has strictly negative zeros because its coefficients are nonnegative and its constant coefficient is $1$. To see simplicity, restrict $T_n$ to real polynomials of degree at most $D_n$, where the diagonal map is invertible. A neighborhood of the simple-rooted $G_n$ consists of real-rooted polynomials, as witnessed by sign changes in disjoint intervals about its roots. Therefore a neighborhood of $P_n$ consists of real-rooted polynomials. If $P_n$ had a repeated real factor $(q-\xi)^2$, replacing this factor by $(q-\xi)^2+\varepsilon$ for small $\varepsilon>0$ would contradict that neighborhood property.
 
 \section{Exact finite verification}\label{sec:finite}
 
@@ -267,7 +282,11 @@ b_{n+1}(\mathbf i)=\sum_{\substack{S\subseteq\{1,2,3\}\\|S|\le2}}
 \]
 States with negative coordinates are zero. All twenty diagonal vectors \(b_n(k,k,k)\) agree with \(\binom nk g_{n,k}\).
 
-For each nonconstant polynomial, the verifier starts a Sturm chain with the polynomial and its derivative and repeatedly takes the negative remainder in \(\mathbb Q[q]\). A nonzero constant has a singleton chain. Every chain ends in a nonzero constant. For both polynomials the variation at \(-\infty\) is \(D_n\), the variation at \(0\) is zero, and the constant coefficient is positive. Thus every zero is simple and negative in these rows. Table~\ref{tab:prefix} shows the counts, with the endpoint signs and both coefficient vectors retained in the archive.
+For each nonconstant polynomial, the verifier starts a Sturm chain with the polynomial and its derivative and repeatedly takes the negative remainder in \(\mathbb Q[q]\). A nonzero constant has a singleton chain. Every chain ends in a nonzero constant, ruling out repeated roots. To see why
+the variation counts roots, omit zero entries in the sign list. At a zero of an
+interior member its two neighbors have opposite signs by the negative-remainder
+rule, so the variation stays fixed. At a zero of the first member it decreases
+by one because the second member is the derivative. For both polynomials the variation at \(-\infty\) is \(D_n\), the variation at \(0\) is zero, and the constant coefficient is positive. Thus every zero is simple and negative in these rows. Table~\ref{tab:prefix} shows the counts, with the endpoint signs and both coefficient vectors retained in the archive.
 
 \begin{table}[htbp]
 \centering
@@ -299,13 +318,27 @@ a_{n,k}=\sum_{j=0}^{\lfloor n/2\rfloor}
 \]
 where out-of-range binomial coefficients are zero. To derive it, set \(B=1+x_3\), \(x_1=\sqrt{u}\,w\), \(x_2=\sqrt{u}/w\) in the row polynomial. It becomes \(B+u+B\sqrt{u}(w+w^{-1})\). Only even powers of the last summand survive the constant term in \(w\). Choosing \(2j\) such factors and then the coefficient of \(u^k\) leaves \(B^{n-k+j}\), giving the required \(x_3^k\) coefficient.
 
-Consecutive-row interlacing for \(U(2,3)\) and real-rootedness for all ranks and column counts remain open.
+\paragraph{Later results.}
+The corank-one theorem~\cite{corank} proves strict consecutive-row
+interlacing for the original $P_n$ by taking $d=3$ and $r=d-1$. The
+two-polynomial conclusion here includes the normalized $G_n$. We make
+no interlacing claim for $G_n$. The first target highlighted
+in~\cite{original}, $U(2,4)$, now has a separate proof of real-rootedness
+at every row count~\cite{four}. The general all-row conjecture remains open.
+
+\paragraph{Credits and verification.} ProgramComputer developed the proof with AI assistance and revised it
+with OpenAI Codex. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/lean/BalancedThreeColumnSigns.lean}{Lean~4
+theorem} checks the root count for the reflected $G_n$ assuming the degree,
+phase and sign hypotheses of Section~\ref{sec:count}. The analytic estimates,
+finite checks and multiplier argument lie outside that formalization.
+See the \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/verification.json}{axiom audit}.
 
 \begin{thebibliography}{9}
-\bibitem{original} P.~Alexandersson, \emph{Real-rootedness of balanced arrays for uniform matroids}, RealRooted issue~2005, October 24, 2026. \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Original conjecture}.
-\bibitem{catalog} P.~Alexandersson, \emph{Real-rooted polynomials: open problems}, The Symmetric Functions Catalog, section on graphs, matroids and arrays. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#openProblemsGraphs}{Conjecture entry}.
+\bibitem{original} P.~Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{RealRooted issue~2005}, October 24, 2026, opening question and discussion of $U(2,4)$. See also the unnumbered conjecture \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Balanced arrays of uniform matroids}, \emph{The Symmetric Functions Catalog}, consulted December 22, 2026.
+\bibitem{corank} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/no-full-row.md}{All row counts when a full row is forbidden}, Open Math Research, November 25, 2026.
+\bibitem{four} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/four-columns/proof.md}{Real-rootedness for four balanced columns with row cap two}, Open Math Research, November 26, 2026.
 \bibitem{bb} J.~Borcea and P.~Br\"and\'en, P\'olya--Schur master theorems for circular domains and their boundaries, \emph{Ann. of Math.} (2) \textbf{170} (2009), no.~1, 465--492. \href{https://doi.org/10.4007/annals.2009.170.465}{doi:10.4007/annals.2009.170.465}.
-\bibitem{dlmf} F.~W.~J. Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical Functions}, Chapters~15 and~18. \href{https://dlmf.nist.gov/}{DLMF}.
-\bibitem{code} ProgramComputer, \emph{Balanced binary arrays}, Open Math Research, 2026. \href{https://github.com/ProgramComputer/open-math-research/pull/8/files}{Reviewed proof and exact computation}.
+\bibitem{dlmf} F.~W.~J. Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical Functions}, version 1.2.9 (December 15, 2026), Chapters~15 and~18. \href{https://dlmf.nist.gov/}{DLMF}.
+\bibitem{code} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/code/verify_three_column_prefix.py}{Exact prefix verifier} and \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/results/three_column_prefix.jsonl}{the twenty archived records}, Open Math Research, November 25, 2026.
 \end{thebibliography}
 \end{document}

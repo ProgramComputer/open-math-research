@@ -1,0 +1,21 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "617f34fb0b1ba7597dde9dfad8eae94d5de7b127a70144b8d416396e877caae6",
+    "external-verification/README.md": "62994ab538e6fe173c0aadb7a21bb61e6952ab06c8f68b82838ff25e411a7c0a",
+    "manuscript-review.md": "a9f1e0468105f7f8d2717d58067f07dcd6f01b4ffcb96c2fbc539d4153fb85df"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "Bowen Zuo",
+    "v1.0.0"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "7abf84f6ebe92a92884e78fb66af65f3de2a4c1a344969ba82358a693e37f168",
+    "paper.pdf": "94cc6e42581f0276cfb4b5c04570827200bf83f2962cd5720e50d88b632ae438"
+  }
+}

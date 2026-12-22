@@ -15,7 +15,7 @@
 
 \title{Real zeros and strict interlacing\\ for strict peaks in Catalan words}
 \author{ProgramComputer}
-\date{November 25, 2026}
+\date{25 November 2026 \quad Revised 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -26,7 +26,7 @@ We prove Alexandersson's conjecture on strict peaks in Catalan words. Every row 
 
 \section{Statement and generating function}
 
-A Catalan word of length \(n\ge1\) is a word \(w_1\cdots w_n\) of nonnegative integers with \(w_1=0\) and \(w_{i+1}\le w_i+1\). A strict peak is an index \(1<i<n\) with \(w_{i-1}<w_i>w_{i+1}\). Write \(C_n(t)=\sum_w t^{\mathrm{pk}(w)}\), with \(C_0(t)=1\). Alexandersson conjectured real-rootedness and consecutive interlacing for these polynomials~\cite{original}.
+A Catalan word of length \(n\ge1\) is a word \(w_1\cdots w_n\) of nonnegative integers with \(w_1=0\) and \(w_{i+1}\le w_i+1\). A strict peak is an index \(1<i<n\) with \(w_{i-1}<w_i>w_{i+1}\). Write \(C_n(t)=\sum_w t^{\mathrm{pk}(w)}\), with \(C_0(t)=1\). Alexandersson conjectured real-rootedness and consecutive interlacing for these polynomials~\cite{original}. The conjecture allows equality. To obtain strict inequalities, it is enough to determine the sign of the next polynomial at each zero of the current one. This comparison is delicate near the two ends, where the scales of consecutive zeros differ from the scales in the middle.
 
 \begin{theorem}\label{thm:main}
 All zeros of \(C_n\) are simple and negative. The degree is \(m_n=\max(0,\lfloor(n-1)/2\rfloor)\). If the zeros of \(C_n\) are \(-q_{n,j}\), with \(0<q_{n,1}<\cdots<q_{n,m_n}\), then
@@ -38,7 +38,7 @@ The first inequality holds for \(1\le j\le m_n\). The second holds whenever \(j+
 
 An earlier public argument gives real-rootedness and interlacing for all sufficiently large \(n\) with an existential cutoff~\cite{eventual}. We use its branch-point parametrization and contour setup. Here the bounds hold throughout the middle range at an explicit cutoff, and the two extreme roots are compared directly. The exact finite checks overlap the analytic range.
 
-Let \(F(X,t)=\sum_{n\ge0}C_n(t)X^n\). For a Catalan word the rise into a strict peak has size one, so these peaks are the short peaks of Baril et al.~\cite[Theorem~5.1, \(\ell=1\)]{baril}. Adding the empty word to their generating function gives the equivalent quadratic identity
+Let \(F(X,t)=\sum_{n\ge0}C_n(t)X^n\). For a Catalan word the rise into a strict peak has size one, so these peaks are the short peaks of Baril et al.~\cite[\S5.1, Theorem~5.1, pp.~17--18, \(\ell=1\)]{baril}. Adding the empty word to their generating function gives the equivalent quadratic identity
 \begin{equation}\label{eq:quadratic}
 F=1+(1-t)X^2F+X(1+(t-1)X)F^2.
 \end{equation}
@@ -86,7 +86,7 @@ H_\zeta(s)=\frac{B_\zeta(\zeta(1+s))}{B_\zeta(\zeta)}
 \qquad b_0=\frac{\zeta}{\zeta-c},\quad b_\nu=\frac{\zeta}{\zeta-\nu}.
 \label{eq:radial}
 \end{equation}
-The remaining rational terms have no jump. The square-root factor $\sqrt{1-x/\zeta}$, has top-minus-bottom boundary value along $x=\zeta(1+s)$ is $-2i\sqrt{s}$. Continuing the branch along the positive real axis makes the apparent pole at $x=c$ removable, since the square root there equals $1-c^2$. The small arcs at the branch points vanish. The rationalized function is bounded on large circles. After multiplication by $x^{-n-1}$ the outer integral vanishes for $n\ge1$. Each square-root ratio in \eqref{eq:radial} is continued from its value one and is the principal square root along the indicated line.
+The remaining rational terms have no jump. The top-minus-bottom jump of $\sqrt{1-x/\zeta}$ along $x=\zeta(1+s)$ is $-2i\sqrt{s}$. Continuing the branch along the positive real axis makes the apparent pole at $x=c$ removable, since the square root there equals $1-c^2$. The small arcs at the branch points vanish. The rationalized function is bounded on large circles. After multiplication by $x^{-n-1}$ the outer integral vanishes for $n\ge1$. Each square-root ratio in \eqref{eq:radial} is continued from its value one and is the principal square root along the indicated line.
 
 Let $\gamma=\arg(-B_z(z))$ be the continuous phase and $\Psi_n=n\theta-\gamma$. At a branch point, $c-z=(1-z^2)^2/(4z)$. The factors from the other conjugate pair have product
 \[
@@ -200,7 +200,7 @@ J_{n+1}-J_n=\frac{\operatorname{Cov}_n(H_z,u)}{\mathbb E_n u},\qquad
 \mathbb E_n u=\frac{n-1/2}{n+1}.
 \label{eq:covariance}
 \end{equation}
-The covariance here is $\mathbb E_n[(H_z-\mathbb E_n H_z)(u-\mathbb E_n u)]$. Put $M_j=\mathbb E_n S^j$ and $e=3/(2n)$. Then $|u-\mathbb E_n u|\le S+e$, and also $|u-\mathbb E_n u|\le1$. The beta moments are
+The covariance here is $\mathbb E_n[(H_z-\mathbb E_n H_z)(u-\mathbb E_n u)]$. For integers $1\le j<n-1/2$ (only orders through four are needed), put $M_j=\mathbb E_n S^j$ and $e=3/(2n)$. Then $|u-\mathbb E_n u|\le S+e$, and also $|u-\mathbb E_n u|\le1$. The beta moments are
 \[
 M_j=\frac{(3/2)_j}{(n-3/2)(n-5/2)\cdots(n-j-1/2)},\qquad
 \operatorname{Var}_n(S)=\frac{(3/2)n}{(n-3/2)^2(n-5/2)}.
@@ -274,7 +274,7 @@ and the cut joins \(x_0-\ii b\) to \(x_0+\ii b\). On this parameter interval, wh
 \end{equation}
 on the chord \(x=x_0+\ii by\) for \(|y|\le1\). For the last bound use \(c-x_0+b\) and \(b\le(3/5)\theta\). The distant pair has modulus \(a^{-1}>5/3\).
 
-Deform the coefficient contour to \(|x|=3/2\) around the chord and the pole \(x=c\). On the circle the numerator of \eqref{eq:gf} has absolute value at most \(1+(3/2)^2+\sqrt{(1+(3/2)^2)^2+6}<15/2\), and the denominator has absolute value at least \(3/2\). Hence the circle integral is \(E_n(c)\) with \(|E_n(c)|\le5(2/3)^n\). Inside the circle, \(\sqrt{Q}\) is analytic and positive on the real axis. Let \(h(x)\) be the branch of \(\sqrt{(x-x_0)^2+b^2}\) off the chord with \(h(x)\sim x-x_0\) at infinity. It is negative on the real axis to the left of the chord and positive to the right. Thus the germ at zero has square root \(-h(x)\sqrt{Q(x)}\), yielding \(\sqrt{D_c(c)}=-(1-c^2)\). The pole contribution is \(p(c)c^{-n}\), where \(p(c)=(1-c^2)/c^2\). On the west side of the chord the square root is \(+\sqrt{Q(x)}\sqrt{b^2-(\Im x)^2}\), and on the east side it is its negative. Subtracting the counterclockwise chord contour gives
+The vertical chord changes the continuation from zero to $x=c$ compared with Section~\ref{sec:rays}. The square root now has the opposite sign there, so the numerator no longer cancels the pole. Deform the coefficient contour to \(|x|=3/2\) around the chord and the pole \(x=c\). On the circle the numerator of \eqref{eq:gf} has absolute value at most \(1+(3/2)^2+\sqrt{(1+(3/2)^2)^2+6}<15/2\), and the denominator has absolute value at least \(3/2\). Hence the circle integral is \(E_n(c)\) with \(|E_n(c)|\le5(2/3)^n\). Inside the circle, \(\sqrt{Q}\) is analytic and positive on the real axis. Let \(h(x)\) be the branch of \(\sqrt{(x-x_0)^2+b^2}\) off the chord with \(h(x)\sim x-x_0\) at infinity. It is negative on the real axis to the left of the chord and positive to the right. Thus the germ at zero has square root \(-h(x)\sqrt{Q(x)}\), yielding \(\sqrt{D_c(c)}=-(1-c^2)\). The pole contribution is \(p(c)c^{-n}\), where \(p(c)=(1-c^2)/c^2\). On the west side of the chord the square root is \(+\sqrt{Q(x)}\sqrt{b^2-(\Im x)^2}\), and on the east side it is its negative. Subtracting the counterclockwise chord contour gives
 \begin{equation}\label{eq:vertical}
 v_n(c)=p(c)c^{-n}+E_n(c)-I_n,\qquad
 I_n=\frac{b^2}{2\pi}\int_{-1}^{1}
@@ -384,13 +384,14 @@ For the old rightmost root, the vertical-slit comparison in Section~\ref{sec:rig
 We now have sign $(-1)^j$ at every old root of rank $j$. Starting at $t=0$, where $C_{n+1}(0)>0$, this forces one new root before the first old root in increasing modulus and one between each consecutive old pair. If the degree increases, the leading sign also forces a new root beyond the last old root. These roots exhaust the degree and give strict consecutive interlacing in the indicated orientation for $n\ge150$. The remaining pairs are covered by the following exact check.
 
 \paragraph{Finite check.}
-The companion verifier reconstructs all \(151\) rows from \(0\) through \(150\) independently using \eqref{eq:coefficient} and the coefficient recurrence of \eqref{eq:quadratic}. Both agree with the archived coefficient lists. It counts all roots as simple and negative by rational Sturm division. For each consecutive pair the signed Euclidean chain starts with the new row and either the old row, if its degree is lower, or the ordinary remainder of the old row modulo the new row, if their degrees coincide. All degrees then drop by one, all leading coefficients are positive, and the chain ends in a nonzero constant. Constant pairs have no roots. The signed remainder identities certify the prescribed orientation. In particular, at zeros of the new row the old row has the sign of the second chain member. That member is positive at the rightmost new zero and alternates at the others.
+The companion verifier reconstructs all \(151\) rows from \(0\) through \(150\) independently using \eqref{eq:coefficient} and the coefficient recurrence of \eqref{eq:quadratic}. Both agree with the archived coefficient lists. It counts all roots as simple and negative by rational Sturm division. For each consecutive pair the signed Euclidean chain starts with the new row and either the old row, if its degree is lower, or the ordinary remainder of the old row modulo the new row, if their degrees coincide. All degrees then drop by one, all leading coefficients are positive, and the chain ends in a nonzero constant. Constant pairs have no roots. To see the orientation, start with the last linear member and positive constant and work backwards. At the roots of a divisor the preceding member has sign opposite to that of the next one. Interlacing of the last two members therefore forces alternating signs of the preceding member at all divisor roots. Its positive leading coefficient supplies the two exterior changes, so the degree count yields strict interlacing at the preceding step. In particular, at zeros of the new row the old row has the sign of the second chain member. That member is positive at the rightmost new zero and alternates at the others.
 
-With Python and \texttt{python-flint==0.9.0} installed, run the companion files in the same directory.
+With Python and \texttt{python-flint==0.9.0} installed, run these commands in the topic folder of the supplementary materials~\cite{project}.
 \begin{verbatim}
-python -I -O verify_catalan.py
+python -I -O code/verify_catalan.py results/family-rows.jsonl
+python -I code/independent_tarski.py --through 151
 \end{verbatim}
-The program checks the rational margins. The 150 consecutive pairs complete the finite prefix, with row \(150\) in both ranges.
+The program checks the rational margins. The first 150 consecutive pairs complete the finite prefix, with row \(150\) in both ranges.
 
 \begin{samepage}
 \paragraph{Independent check.}
@@ -398,9 +399,13 @@ An agent-assisted review checked the analytic bounds and reproduced the finite r
 
 \end{samepage}
 
+\paragraph{Scope and credits.}
+ProgramComputer developed the proof with AI assistance. Codex assisted with the manuscript revision and separate agents checked the argument and its formal scope. The Lean theorem \texttt{CatalanStrictPeaks.strict\_peaks\_all\_lengths} starts from the word enumerator and proves both assertions, including the orientation. The verification record~\cite{project} documents the Lean 4.36.0 build, independent kernel replay and comparison with the original statement. The current catalog~\cite{original} asks whether a recurrence or combinatorial interlacing argument can replace the analytic estimates. That question is separate from Theorem~\ref{thm:main}.
+
 \begin{thebibliography}{9}
-\bibitem{original} P. Alexandersson, \emph{Real-rooted polynomials: open problems}, The Symmetric Functions Catalog, section on words, parking functions and Catalan words. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjCatalanWordPeaks}{Conjecture on Catalan-word peaks}.
+\bibitem{original} P.~Alexandersson, \emph{Real-rooted polynomials: open problems}, Symmetric Functions Catalog, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L315-L340}{Catalan-word conjecture, 24 November 2026}. See also \href{https://www.symmetricfunctions.com/realRootedCatalan.htm\#catalanWordPeaksRealRooted}{\emph{Real-rooted polynomials: Catalan families}, Peaks on Catalan words, 21 December 2026}.
+\bibitem{project} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/catalan-word-peaks}{\emph{Strict peaks in Catalan words}}, coefficient tables, verifiers and formal verification record, commit 2148c7e6. \href{https://doi.org/10.5281/zenodo.24552076}{Archived Lean sources, doi:10.5281/zenodo.24552076}.
 \bibitem{baril} J.-L. Baril, P. E. Harris, K. J. Harry, M. McClinton, and J. L. Ram\'irez, Enumerating runs, valleys, and peaks in Catalan words, \emph{Art Discrete Appl. Math.} \textbf{8} (2025), no.~2, article P2.07. \href{https://doi.org/10.26493/2590-9770.1794.fc5}{doi:10.26493/2590-9770.1794.fc5}.
-\bibitem{eventual} 1337isnot1337, \emph{Eventual real-rootedness and interlacing for Alexandersson's Catalan-word peak polynomials}, research note announced November 24, 2026. \href{https://github.com/1337isnot1337/solved-conjectures/blob/research/research/alexandersson-catalan-peaks/EVENTUAL-ZEROS.md}{Proof note} and \href{https://github.com/1337isnot1337/solved-conjectures/issues/59\#issuecomment-7134751818}{dated announcement}.
+\bibitem{eventual} 1337isnot1337, \emph{Eventual real-rootedness and interlacing for Alexandersson's Catalan-word peak polynomials}, research note announced November 24, 2026. \href{https://github.com/1337isnot1337/solved-conjectures/blob/54e5c55eb18f6d13dbf8c5d60b2d18122140770f/research/alexandersson-catalan-peaks/EVENTUAL-ZEROS.md}{Proof note} and \href{https://github.com/1337isnot1337/solved-conjectures/issues/59\#issuecomment-7134751818}{dated announcement}.
 \end{thebibliography}
 \end{document}

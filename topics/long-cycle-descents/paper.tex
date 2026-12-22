@@ -15,8 +15,8 @@
 \newcommand{\Rea}{\operatorname{Re}}
 
 \title{Real zeros of descent polynomials for permutations with long cycles}
-\author{}
-\date{25 November 2026}
+\author{ProgramComputer}
+\date{25 November 2026 \quad Revised 22 December 2026}
 
 \begin{document}
 \maketitle
@@ -42,9 +42,18 @@ sum $t^{\des(\pi)}$ over permutations of cycle type $\lambda$. Write
 D_{n,k}(t)=\sum_{\substack{\lambda\vdash n\\\min(\lambda)\ge k}}
 D_\lambda(t).
 \]
-Alexandersson asks whether $D_{n,k}$ is real-rooted for all $3\le k\le n$
+Alexandersson asked whether $D_{n,k}$ is real-rooted for all $3\le k\le n$
 in the Symmetric Functions Catalog~\cite{Alex}. The derangement case
-$k=2$ has a separate proof~\cite{AlexD}. Here and throughout,
+$k=2$ has a separate proof~\cite[Theorem~2.1]{AlexD}. Bowen Zuo subsequently
+proved the full conjecture~\cite[Theorems 1 and 2]{Zuo}. His theorem
+also permits nonnegative mixtures of the cutoff rows at each fixed
+size. In such a mixture, the weight of a type with minimum part $s$ is
+$\sum_{k=1}^{s}w_k$, where $w_k\ge0$ is the weight of cutoff $k$.
+This weight depends only on $s$ and increases weakly with $s$. We ask
+instead how much freedom one can allow in weighting individual types.
+We use a disk estimate for the primitive necklace polynomials and
+prove a criterion that transfers this estimate to simple real zeros
+of the corresponding descent numerator. Here and throughout,
 $\log$ is the natural logarithm.
 
 \begin{theorem}\label{thm:main}
@@ -65,13 +74,13 @@ For $s\ge1$, define the primitive necklace polynomial
 \[
 M_s(z)=\frac1s\sum_{d\mid s}\mu(d)z^{s/d}.
 \]
-At a positive integer $q$, $M_s(q)$ counts primitive necklaces of
+Here $\mu$ is the M\"obius function. A primitive necklace is a rotation class of words of least cyclic period $s$. At a positive integer $q$, $M_s(q)$ counts primitive necklaces of
 length $s$ over $q$ letters. If $r_s$ parts of $\lambda$ equal $s$, put
 \[
 B_\lambda(z)=\prod_{s:r_s>0}\binom{M_s(z)+r_s-1}{r_s}
  =\prod_{s:r_s>0}\frac1{r_s!}\prod_{i=0}^{r_s-1}(M_s(z)+i).
 \]
-The Gessel--Reutenauer necklace bijection gives
+The Gessel--Reutenauer necklace bijection~\cite[Theorem~3.6]{GR} gives
 \begin{equation}\label{eq:gr}
 D_\lambda(t)=(1-t)^{n+1}\sum_{q\ge1} B_\lambda(q)t^{q-1}.
 \end{equation}
@@ -84,7 +93,7 @@ multisets of primitive necklaces of lengths $\lambda$. Choosing the
 multiset of necklaces at each size gives $B_\lambda(q)$. Summing
 $\binom{q+n-a-1}{n}t^{q-1}$ over $q\ge1$ gives
 $t^a/(1-t)^{n+1}$. This also follows from Gessel and Zhuang's
-principal-specialization formula~\cite[Theorem 3.1(c)]{GZ}.
+principal-specialization formula~\cite[Theorem 3.1(c)]{GZ}. Their numerator uses the descent number plus one in the exponent, so we divide by $t$.
 See \cite{GR,DMP,ET} for the cycle-type and single-cycle enumeration.
 
 \section{A root criterion for the numerator transform}
@@ -297,8 +306,17 @@ in the supplementary source and per-row certificates. A second,
 standard-library verifier counts primitive words by subtracting all
 proper periods, then proves real-rootedness by integer sign evaluations
 on a dyadic grid. Its sign changes account for the entire degree after
-removing the zero at the origin. It evaluates the exceptional size five
-separately.
+removing the zero at the origin. More precisely, for $n\ne1,5$ scan
+from zero through $-m2^e/16$ in increasing modulus for $-n\le e\le n$,
+$16\le m\le31$, then use the leading sign at $-\infty$. Skip zero
+evaluations. Each change of sign forces a distinct root in a disjoint
+interval. The verifier compares the cases $1,5$ directly with the
+displayed polynomials. To reproduce this second check from the topic
+folder in~\cite{project}, run
+\begin{verbatim}
+python3 -I -O verify_single_cycles.py \
+    --check-archive results/cycle_research_single.jsonl
+\end{verbatim}
 
 One infinite subfamily also has a direct argument without finite
 verification. For a prime power $n=p^a\ge3$,
@@ -346,19 +364,36 @@ admissible as standalone quadratics. This degree-dependent estimate
 and the use of the two vanishing coefficients are what give the
 disk criterion applied above.
 
-We did
-not locate a previous proof of these real-rooted ranges in the
-enumeration and transformation references checked. The findings
-leave open the long-cycle descent conjecture for fixed $k\ge3$ and
-all $n$, and make no claim about the separate excedance conjecture.
+For $k>n/2$ only the single-cycle type occurs. Thus Zuo's
+Theorem~1 gives the conclusion of Theorem~\ref{thm:single} for $n\ge3$
+by a different proof. Theorem~\ref{thm:main} leaves unrestricted
+cycle-type weights outside its stated range untreated. The original
+question about the unweighted rows is settled.
+
+\paragraph{Verification and credits.}
+ProgramComputer developed these arguments with AI assistance.
+GPT-6.2 Sol assisted the independent review and Codex assisted this revision.
+A separate audit~\cite{project} reproduced Zuo's Lean 4.33.1 release
+and checked the original permutation statistic. This manuscript gives
+a written proof of the individual-type mixture theorem. There is no
+Lean or Rocq verification of that theorem in the project.
 
 \begin{thebibliography}{99}
+\raggedright
 \bibitem{Alex} P.~Alexandersson, \emph{Real-rooted polynomials: open problems},
-Symmetric Functions Catalog, 2026.
-\href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm}{Open problems}.
+Symmetric Functions Catalog, \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/b4a005205cfd78dd987facedf2e1916ef1e308fd/tex-source/realRootedOpenProblems.tex\#L40-L96}{Permutations with long cycles,
+24 November 2026}. See also \href{https://www.symmetricfunctions.com/realRootedWords.htm\#longCycleDescentsRealRooted}{\emph{Real-rooted polynomials
+from permutation statistics}, Descents on permutations with long cycles,
+17 December 2026}.
+\bibitem{Zuo} B.~Zuo, \emph{Real zeros of descent polynomials for
+permutations with a minimum cycle length}, 26 November 2026.
+\href{https://github.com/AlexZander-666/cycle-minimum-descent-real-roots/releases/tag/v1.0.0}{Preprint and Lean sources, v1.0.0}.
+\bibitem{project} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-descents}{\emph{Ordinary
+descents of permutations with long cycles}}, single-cycle certificates,
+integer verifier and external proof audit, commit 2148c7e6.
 \bibitem{AlexD} P.~Alexandersson, \emph{Real-rooted Eulerian polynomials
 from permutations, words, and paths}, 2026.
-\href{https://arxiv.org/abs/2609.07325}{arXiv:2609.07325}.
+\href{https://arxiv.org/abs/2609.07325v2}{arXiv:2609.07325v2}.
 \bibitem{GR}
 I.~M.~Gessel and C.~Reutenauer,
 \emph{Counting permutations with given cycle structure and descent set},
@@ -368,7 +403,7 @@ J. Combin. Theory Ser. A \textbf{64} (1993), 189--215.
 \bibitem{GZ}
 I.~M.~Gessel and Y.~Zhuang,
 \emph{Plethystic formulas for permutation enumeration}.
-\href{https://arxiv.org/abs/2001.00654}{arXiv:2001.00654}.
+\href{https://doi.org/10.1016/j.aim.2020.107370}{doi:10.1016/j.aim.2020.107370}.
 
 \bibitem{DMP}
 P.~Diaconis, M.~McGrath, and J.~Pitman,
@@ -380,11 +415,11 @@ Combinatorica \textbf{15} (1995), 11--29.
 S.~Elizalde and J.~M.~Troyka,
 \emph{Exact and asymptotic enumeration of cyclic permutations according to descent set},
 J. Combin. Theory Ser. A \textbf{165} (2019), 360--391.
-\href{https://arxiv.org/abs/1710.05103}{arXiv:1710.05103}.
+\href{https://doi.org/10.1016/j.jcta.2019.02.012}{doi:10.1016/j.jcta.2019.02.012}.
 
 \bibitem{BJ}
 P.~Br\"and\'en and K.~Jochemko, \emph{The Eulerian transformation}.
-\href{https://arxiv.org/abs/2103.00890}{arXiv:2103.00890}.
+\href{https://doi.org/10.1090/tran/8539}{doi:10.1090/tran/8539}.
 
 \bibitem{Brenti}
 F.~Brenti, \emph{Unimodal, log-concave and P\'olya frequency sequences
@@ -405,7 +440,7 @@ Algebra Appl. (2026).
 \bibitem{CX}
 Y.~Cheng and G.~Xin, \emph{Weighted Euler transforms, real-rootedness,
 and $\gamma$-positivity}.
-\href{https://arxiv.org/abs/2611.17839}{arXiv:2611.17839}.
+\href{https://arxiv.org/abs/2611.17839v1}{arXiv:2611.17839v1}.
 \end{thebibliography}
 
 \end{document}
