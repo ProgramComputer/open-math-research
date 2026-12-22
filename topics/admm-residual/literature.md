@@ -1,0 +1,30 @@
+# Prior work on the ADMM primal residual
+
+The search on 22 December 2026 found no external proof or counterexample for the published bound in [issue #591](https://github.com/ProgramComputer/open-math-research/issues/591). The same bound can be stated using the multiplier increment divided by the penalty.
+
+## Statement and priority
+
+Moslem Zamani, Hadi Abbaszadehpeivasti and Etienne de Klerk, [*The exact worst-case convergence rate of the alternating direction method of multipliers*](https://doi.org/10.1007/s10107-023-02037-0), *Mathematical Programming* **208** (2024), 243–276, online 26 December 2023. The target is the [second unnumbered inequality after Example 3, §3, p. 261](https://link.springer.com/content/pdf/10.1007/s10107-023-02037-0.pdf#page=19). The authors report numerical tests. The first inequality concerns the dual objective.
+
+For [Algorithm 1 and its assumptions, pp. 244–245](https://link.springer.com/content/pdf/10.1007/s10107-023-02037-0.pdf#page=2), start from arbitrary $\lambda^0,z^0$. Assume both subproblems attain their minima, an optimal pair and multiplier exist, and strong duality holds. Both proper closed convex objectives have positive relative strong convexity moduli $c_1,c_2$ for the seminorms induced by the nonzero maps $A,B$ (Definition 1, §1.2, p. 246). Theorem 3, p. 255, supplies $0 \lt t\le c_1$ and $N\ge4$. The conjecture is
+
+$$
+\lVert Ax^N+Bz^N-b\rVert\le \frac{\sqrt{\lVert \lambda^0-\lambda^\star\rVert^2+t^2\lVert B(z^0-z^\star)\rVert^2}} {Nt+c_1c_2/(c_1+c_2)}.
+$$
+
+[Theorem 4, (22), p. 257](https://link.springer.com/content/pdf/10.1007/s10107-023-02037-0.pdf#page=15) gives denominator $Nt$. Example 2, pp. 258–259, attains it with a piecewise linear second objective. Theorem 5, (26), p. 259, bounds $\lVert B(z^N-z^{N-1})\rVert$.
+
+[Version 1, 20 June 2022, p. 18](https://arxiv.org/pdf/2206.09865v1#page=18), by Abbaszadehpeivasti, de Klerk and Zamani, already proposes the correction for ordinary strong convexity with $c_1=\mu_1/\lVert A\rVert^2$ and $c_2=\mu_2/\lVert B\rVert^2$. Its reference to [Theorem 3, p. 9](https://arxiv.org/pdf/2206.09865v1#page=9) imports $N\ge2$. [Version 4, 24 May 2023, p. 19](https://arxiv.org/pdf/2206.09865v4#page=19) uses the published relative formulation. The published question leaves $N=2,3$ outside its scope.
+
+## Closest comparisons
+
+* [Davis and Yin](https://doi.org/10.1287/moor.2016.0827) give a constraint violation estimate and a per-instance little-o rate. Their [preprint, Proposition 6.3 and Theorem 6.2, pp. 23–25](https://arxiv.org/pdf/1407.5210v3#page=23) initializes through a dual splitting state and uses one ordinary strong convexity modulus. The estimate lacks the second curvature term.
+* [Abbaszadehpeivasti and Zamani, Conjecture 1, p. 6](https://arxiv.org/pdf/2509.06676v2#page=6) and the [anonymous threshold manuscript, §1.1, (3)](https://doi.org/10.5281/zenodo.25459947) concern Douglas–Rachford state displacement. At unit relaxation the proposed bound is initial fixed-point distance divided by $N$. Even when displacement represents a scaled feasibility residual, that expression supplies no second curvature correction. [Liu and Hu, Theorem 1](https://arxiv.org/pdf/2612.01305v1#page=2) and [Wang](https://doi.org/10.5281/zenodo.24632906) study the objective at a proximal output. [Nguyen, Suh, Jiang and Ma](https://doi.org/10.1287/ijoo.2025.0106) analyze an averaged primal–dual gap.
+* [Wu, Theorem 6.3](https://arxiv.org/pdf/2609.27924v1#page=13) obtains $O(1/N)$ for a **squared** combined residual. [Kang, Jiang and Yang](https://doi.org/10.1007/s10107-026-02438-x) study local linear convergence for semidefinite programs with strict complementarity. [Liu, Dai and Wen](https://arxiv.org/abs/2611.09169v1) and [Tao](https://arxiv.org/abs/2612.20876v2) address the multiplier relaxation range. The [symmetric ADMM harmonic-mean result](https://github.com/omar7550/ml-optimization-frontiers/tree/8ee3a3105c91b115d3b2c46d43fc8ad528ded6a0/he-ma-yuan-2016-symmetric-admm-exact) limits a sum of relaxation parameters.
+* The Lean statements in [PaperLib](https://github.com/google-deepmind/formal-papers/blob/c7d2ccac2252417a1f0333e2fd45dbbc3eb2f823/PaperLib/Optimization/ADMM/ExtendedPointwise.lean#L236-L254) and [OptimizationDynamics](https://github.com/phierhager/OptimizationDynamics/blob/7dae66b867992774fca261860fbd26bb55e38b42/OptimizationDynamics/Convergence/ADMM/Pointwise.lean#L266-L283) concern convergence to zero and a squared residual estimate, respectively. This comparison used source inspection only.
+
+## Search record, 22 December 2026
+
+* Screened 19 [OpenAlex](https://api.openalex.org/works?filter=cites:W4390232798&per_page=200&select=id,doi,title) and 18 [Semantic Scholar](https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s10107-023-02037-0?fields=title,citations.title,citations.year) citing entries, with overlap. Web, arXiv and alphaXiv queries combined the title, surnames and `ADMM` with `conjecture`, `sharp last iterate`, `nonergodic`, `primal feasibility`, `relative strong convexity` and `Douglas–Rachford residual`. Zenodo searches included `ADMM AND Zamani`, `"ADMM" AND "primal residual"`, `"ADMM" AND "sharp"` and both paper identifiers.
+* GitHub code, issues and repository searches included `"s10107-023-02037-0"`, `"2206.09865" ADMM`, `"Zamani" "ADMM" "conjecture"`, `"Abbaszadehpeivasti" "ADMM"`, `"ADMM" "relative strong convexity"`, `"primal residual" "ADMM" language:Lean` and `Douglas Rachford sharp`. The [journal index](https://github.com/LexiaoLai/Lexiaolai.github.io/blob/f993a3fabed0f97dfb4a35ae6f3eec0e7e57c924/open-problems/data/audits/mp/methodology.md#L78) lists two problems. At most 100 hits per query were screened.
+* [Direct X searches](https://x.com/search?q=%22Zamani%22%20%22primal%20residual%22%20ADMM&src=typed_query&f=live) returned JavaScript shells. Queries included `"Zamani" "primal residual" ADMM`, `"Abbaszadehpeivasti" "ADMM"`, `"2206.09865"` and `"ADMM" "sharp" "last iterate"`. Indexed `site:x.com` and `site:twitter.com` searches found no relevant announcement. Indexing delays and inaccessible posts limit coverage.
