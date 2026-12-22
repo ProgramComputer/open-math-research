@@ -53,3 +53,13 @@ by the neighbor bound and $`\Gamma_k>3.2`$. At zero the sign is positive, and su
 Run `python3 -B scalar-constants.py` in this directory to replay the rational comparisons for the scalar local limit estimate, localization, height cutoff and sign compensation. The code checks finite numerical bounds used by the proof. [Gaussian and coupling review](review-comparison.md) · [Scalar and root-count review](independent-review-scalar.md)
 
 The general dense margin asymptotics of Canfield, Greenhill and McKay describe binary matrices with prescribed row and column sums. The earlier eventual result in this repository already covers every dimension at an unspecified height. The contribution here is the explicit height cutoff and the effective comparison of adjacent balancing probabilities. On 26 November 2026 we checked the original SymCat entry, GitHub issue search for “balanced arrays” and “real-rooted”, and public web results for explicit dense binary matrix margins and for those terms on X. The X search was limited to public indexing. No separate resolution of the full original conjecture was identified in these checks. [Primary dense-enumeration paper](https://doi.org/10.1016/j.jcta.2007.03.009) · [Research and earlier source checks](https://github.com/ProgramComputer/open-math-research/issues/2)
+
+## Check the published manuscript
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/adjacent-quotas/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

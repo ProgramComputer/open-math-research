@@ -17,9 +17,11 @@ There are 629 pairs $(r,d)$ with $2\le d<36$ and $1\le r\le d$. The [coverage le
 | Exact vectors, with Sturm and dyadic signs | 28 |
 
 The first three rows use the [rank-one and full-cap criteria](../finite-linear-reduction.md) and the [corank-one theorem](../no-full-row.md). The next two use the [four-column theorem](../four-columns/README.md) and the [degree bound theorem](../low-degree.md). For orientation separation the verifier tests, at each internal quota $k$,
+
 $$
 \big((k+1)(36-k+1)\big)^d>4\big(k(36-k)\big)^d.
 $$
+
 The [orientation comparison](../orientation-normalization.md) lower-bounds the actual coefficient ratio by the ratio in this test, and the strict separation criterion then gives simple negative zeros. For every $d\ge36$ and each cap, the lower bound is at least $(1+1/36)^{72}>4$. The verifier checks the last strict inequality by integer powers. The ledger includes a single analytic tail record for these infinitely many dimensions.
 
 ## Exact residual cases
@@ -54,3 +56,15 @@ To recount the 17 newly archived vectors of cap at most seven, compile the bucke
 c++ -DCLIPPED -std=c++17 -O3 topics/balanced-arrays/finite-36/count.cpp $(pkg-config --cflags --libs gmpxx) -o /tmp/balanced-36-bucket
 python3 -B topics/balanced-arrays/finite-36/verify.py --engine /tmp/balanced-36-bucket
 ~~~
+
+## Check the published manuscript
+
+[Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex)
+
+Use Python 3.10 or later and Tectonic 0.17.0. Run this command from the repository root.
+
+~~~sh
+python3 -B shared/manuscripts/check.py --build topics/balanced-arrays/finite-36/paper.tex
+~~~
+
+Expect `PASS` for each source. The checker compares the clean build with the published PDF. See the [independent manuscript review and editorial response](manuscript-review.md).

@@ -1,0 +1,19 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e3fc4ad92ac20d123bafc1ff008e4dc8c2e55b261f2fe9d271b157a564d8f699",
+    "scalar-constants.py": "d186b7f7be1df52393d790958eaa9f4f650af92493b0333e776d0c67d24f2f44",
+    "manuscript-review.md": "6a7759ab15d48d5250ca8902973d62022aad376f107bebbddbc0e3ce0f78ec6c"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "c16a2576da722dcd255fb990da86f3d3ecfca63408efad1f45816f187fde7801",
+    "paper.pdf": "82657ed7252195ab94f1c56206365824ecfa3fa70814042c5cfb6b19708e2e65"
+  }
+}

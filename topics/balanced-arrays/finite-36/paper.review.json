@@ -1,0 +1,23 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "f4daeffd9b333ed6b5154293c8081fcf22d9eb839a5a131068c286e152d2a975",
+    "coverage.jsonl": "8c5e4888173458039f5f565a042a494104cea63251c576d0933db4abd94ea2e3",
+    "exact-vectors.jsonl": "eea2b4519ef71be6904638ac07c57c1a852e2976fa59b98eca8fb406a69aadf0",
+    "verify.py": "af2bf627b163d4133e4f8e2f8a2d5ccbcdee4891061947d3ec8d4e0a3ed1e0e1",
+    "count.cpp": "a7a7753119138d07458bba28b865ca709905e6d0ef4ad4ef904425fe812cbe43",
+    "independent-audit.py": "d30c25929c7409d527e908e16c783f9a43a24731f6c770d74794667608026cd4",
+    "manuscript-review.md": "7e7c4c4d4c7cfa3ba4bdef513896f7d526e577866d78d502b6a980214a567a59"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026"
+  ],
+  "excluded": [],
+  "files": {
+    "paper.tex": "e9ec9cc4183fd90670d5a921271ea1cb01eaf72561ab76a6bbc388cf57dc56ba",
+    "paper.pdf": "78dbc2bd43135602fadde6c9542c62b49ebd12b35d2a1cf90147f16974fc4f2e"
+  }
+}

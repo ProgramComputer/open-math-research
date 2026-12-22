@@ -8,7 +8,8 @@
 \emergencystretch=3em
 \title{An explicit all-cap dimension bound for balanced binary arrays}
 \author{ProgramComputer}
-\date{November 2026}
+\date{November 2026 \quad Revised 22 December 2026}
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -21,18 +22,20 @@ the two neighboring coefficient curvatures at each difficult sign.
 \end{abstract}
 \section{Simple negative zeros at an explicit linear dimension bound}
 
-\textbf{Theorem.} Let $n\ge10^{200}$, let $200d\ge59n$, and let $1\le r\le d$. For each $k$ let $a_k$ count the labeled $n\times d$ binary matrices with all column sums $k$ and all row sums at most $r$. The polynomial $\sum_{k=0}^D a_k q^k$ has $D=\lfloor nr/d\rfloor$ simple negative zeros. Every row cap is allowed. The theorem gives a numerical height cutoff in part of the range covered by the qualitative eventual theorem. The full conjecture remains open. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Alexandersson's conjecture}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/eventual-all/README.md}{Eventual theorem in every dimension}
+Alexandersson~\cite{alex} asks whether the common-column-sum polynomial has only real zeros for every height $n\ge0$, every dimension $d\ge1$ and every uniform row cap $1\le r\le d$. The qualitative theorem~\cite{unif} treats all sufficiently large heights without specifying how large. We give an explicit cutoff when the dimension is at least a fixed fraction of the height.
+
+\textbf{Theorem.} Let $n\ge10^{200}$, let $200d\ge59n$, and let $1\le r\le d$. For each $k$ let $a_k$ count the labeled $n\times d$ binary matrices with all column sums $k$ and all row sums at most $r$. The polynomial $\sum_{k=0}^D a_k q^k$ has $D=\lfloor nr/d\rfloor$ simple negative zeros. Every row cap is allowed. The theorem gives a numerical height cutoff in part of the range covered by the qualitative eventual theorem. The full conjecture remains open. \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{Alexandersson's conjecture}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/README.md}{Eventual theorem in every dimension}
 
 
 \subsection{From consecutive quotas to all roots}
 
-The coefficients are positive through $D$. For example, fill the $dk$ column positions successively, using consecutive blocks of $k$ residues modulo $n$ as the row labels of each column. Every row then has at most $\lceil dk/n\rceil\le r$ cells. For $D\le1$ the assertion follows at once. Write $\Gamma_k=a_k^2/(a_{k-1}a_{k+1})$ for $1\le k<D$. By the orientation inequality the normalized sequence $a_k/\binom nk^d$ is log-concave, so
+The coefficients are positive through $D$. For example, fill the $dk$ column positions successively, using consecutive blocks of $k$ residues modulo $n$ as the row labels of each column. Every row then has at most $\lceil dk/n\rceil\le r$ cells. For $D\le1$ the assertion follows at once. Write $\Gamma_k=a_k^2/(a_{k-1}a_{k+1})$ for $1\le k<D$. The orientation theorem~\cite{orient} compares quota extensions for labeled columns under a common row cap. Here the cell weights are one, the quota vectors are diagonal, and the three relevant counts are positive. The diagonal case, obtained by multiplying the one-coordinate comparisons along the same path at two successive quotas, says the normalized sequence $a_k/\binom nk^d$ is log-concave, so
 
 \[
 \log\Gamma_k\ge d\log\left[(1+1/k)(1+1/(n-k))\right]\ge4d/(n+2).
 \]
 
-The last inequality follows from $\log(1+1/u)\ge1/(u+1)$ and convexity of the reciprocal. For $d\ge n$ this gives $\Gamma_k>4$ at every internal index. For $59n/200\le d\le n$ it gives $\Gamma_k>3.2$. Call an index difficult if $\Gamma_k\le4$. Such an index lies in $.305n<k<.695n$, by retaining both individual reciprocal bounds. Consequently the two feasible edges from $k-1$ to $k+1$ lie in the density interval $[.30,.70]$. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/orientation-normalization.md}{Orientation proof}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{Localization and constants}
+The last inequality follows from $\log(1+1/u)\ge1/(u+1)$ and convexity of the reciprocal. For $d\ge n$ this gives $\Gamma_k>4$ at every internal index. For $59n/200\le d\le n$ it gives $\Gamma_k>3.2$. Call an index difficult if $\Gamma_k\le4$. Such an index lies in $.305n<k<.695n$, by retaining both individual reciprocal bounds. Consequently the two feasible edges from $k-1$ to $k+1$ lie in the density interval $[.30,.70]$. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{Orientation proof}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{Localization and constants}
 
 Let $U_j$ be the number of arrays with the row cap and $dj$ ones in total, and $Q_j=a_j/U_j$. Put $x_j=j/n$ and $L_j=(2\pi n x_j(1-x_j))^{-(d-1)/2}$. The adjacent-quota estimate gives, for consecutive feasible indices in that density interval,
 
@@ -40,7 +43,7 @@ Let $U_j$ be the number of arrays with the row cap and $dj$ ones in total, and $
 \left|\log\frac{Q_{j+1}}{\sqrt d\thinspace{}L_{j+1}}-\log\frac{Q_j}{\sqrt d\thinspace{}L_j}\right|<10^{-6}.
 \]
 
-The Gaussian expansion for fixed row sums controls the leading factor even when both the number of rows and the number of columns vary. A monotone coupling then compares consecutive total sums before the equal-column condition is imposed. Conditioning on two actual rows bounds the contribution of irregular profiles after that condition is imposed. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/fixed-profile.md}{Fixed-profile estimate}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/comparison.md}{Coupling and averaging proof}
+The Gaussian expansion for fixed row sums in Section~2 controls the leading factor even when both the number of rows and the number of columns vary. In Section~3 a monotone coupling compares consecutive total sums before the equal-column condition is imposed. Conditioning on two actual rows bounds the contribution of irregular profiles after that condition is imposed. Section~4 controls the change of the scalar curvature. Together these estimates keep the two neighboring curvatures close enough for the alternating sign test. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/fixed-profile.md}{Fixed-profile estimate}  $\cdot$  \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/comparison.md}{Coupling and averaging proof}
 
 At a difficult index, the two immediate comparisons give
 
@@ -58,7 +61,7 @@ For the $d$-step curvature the binomial factor alone consequently gives a log lo
 \ \ge\ \frac{n-1}{(h+1)(h+5)} .
 \]
 
-The last estimate uses $n/d\le4$. At $h\le .84\sqrt n$ the last quantity exceeds $1.4$ for $n\ge10^{200}$. Therefore $h>.84\sqrt n$ at every difficult index. This gives room for three further quotas on both sides using the lower density bound on $k$. All four edges from $k-2$ through $k+2$ now obey the adjacent-quota estimate. The scalar local limit estimate and the variance bound for the tilted row size give $\Gamma_{k\pm1}\le1.001\Gamma_k$. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{Proof of neighboring curvature control}
+The last estimate uses $n/d\le4$. At $h\le .84\sqrt n$ the last quantity exceeds $1.4$ for $n\ge10^{200}$. Therefore $h>.84\sqrt n$ at every difficult index. This gives room for three further quotas on both sides using the lower density bound on $k$. All four edges from $k-2$ through $k+2$ now obey the adjacent-quota estimate. The scalar local limit estimate and the variance bound for the tilted row size give $\Gamma_{k\pm1}\le1.001\Gamma_k$. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{Proof of neighboring curvature control}
 
 Finally take the geometric nodes $t_k=\sqrt{a_{k-1}/a_{k+1}}$. Strict log-concavity gives $0<t_1<\cdots<t_{D-1}$. At $-t_k$ the two first neighbors have relative magnitude $1/\sqrt{\Gamma_k}$. On either side the successive magnitudes decrease outwards, so the alternating remainders after the first neighbors are nonnegative. This gives the sign $(-1)^k$ when $\Gamma_k>4$. When $\Gamma_k\le4$, retain the second and third neighbors on both sides. The resulting signed value, divided by $a_k t_k^k$, is at least
 
@@ -66,7 +69,7 @@ Finally take the geometric nodes $t_k=\sqrt{a_{k-1}/a_{k+1}}$. Strict log-concav
 1-2/\sqrt{\Gamma_k}+1.88/\Gamma_k^2>0,
 \]
 
-by the neighbor bound and $\Gamma_k>3.2$. At zero the sign is positive, and sufficiently far to the left the sign is $(-1)^D$. Thus $D$ disjoint open negative intervals each contain a zero. Degree $D$ gives simplicity. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/scalar.md}{Alternating-tail bounds}
+by the neighbor bound and $\Gamma_k>3.2$. At zero the sign is positive, and sufficiently far to the left the sign is $(-1)^D$. Thus $D$ disjoint open negative intervals each contain a zero. Degree $D$ gives simplicity. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/scalar.md}{Alternating-tail bounds}
 
 \section{Direct cubic-phase lower bound for nearly homogeneous row profiles}
 
@@ -224,7 +227,7 @@ Suppose $n\ge 10^{200}$ and $n/4\le d\le n$. Both $k$ and $k+1$ are feasible, an
 
 The scalar law on row profiles $\ell$ of total $dk$, with each $0\le\ell_i\le r$, assigns mass proportional to $\prod_i\binom d{\ell_i}$. For each such profile let $P_\ell$ be the probability of equal column sums when each labeled row independently chooses a uniform subset of its prescribed size. Put $H_k(\ell)=P_\ell/(\sqrt d L_k)$ and $W_k=\mathbb E H_k=Q_k/(\sqrt d L_k)$. Tilting the scalar law by $H_k/W_k$ gives the law of the row profile of a uniformly random capped array with equal column sums.
 
-Call a profile regular when $|p_i-x|\le\eta=n^{-1/4}$ for every $p_i=\ell_i/d$. Set $v_i=p_i(1-p_i)$, $A=\sum_i v_i$, and $B=\sum_i(p_i-x)^2$, so $A=nv-B$. Write $b_i=\Pr(\mathrm{Bin}(d,p_i)=\ell_i)$. The joint Fourier expansion in \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/fixed-profile.md}{the fixed-profile estimate} gives, on regular profiles,
+Call a profile regular when $|p_i-x|\le\eta=n^{-1/4}$ for every $p_i=\ell_i/d$. Set $v_i=p_i(1-p_i)$, $A=\sum_i v_i$, and $B=\sum_i(p_i-x)^2$, so $A=nv-B$. Write $b_i=\Pr(\mathrm{Bin}(d,p_i)=\ell_i)$. The joint Fourier expansion in \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/fixed-profile.md}{the fixed-profile estimate} gives, on regular profiles,
 
 \[
 H_k=(1-B/(nv))^{-(d-1)/2}
@@ -273,7 +276,7 @@ Robbins' factorial bounds give $\log(m!)-\log(\sqrt{2\pi m}(m/e)^m)=1/(12m)+e_m$
 
 \subsection{Removing the regularity condition}
 
-The scalar law can be obtained by conditioning independent tilted rows of mean $dx$ on total $dk$. A single tilted capped binomial is dominated in convex order by $\mathrm{Bin}(d,x)$, and the conditioning event has probability at least $1/(nd+1)$ by log-concavity and entropy. The proofs apply unchanged to point masses. Consequently the scalar probability of an irregular profile is at most $t=2n(nd+1)e^{-2d\eta^2}$. For the actual array, condition on all but two rows. Their size gap has the law of $2Y-b$ for $Y\sim\mathrm{Bin}(b,1/2)$ conditioned to a symmetric central interval, with $b\le d$. If a row differs from $dx$ by more than $d\eta$, some pair differs by more than $d\eta$. Thus the actual irregular-profile probability is at most $t'=2n^2e^{-d\eta^2/2}$. \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/dense-regime/quantitative-margins.md}{Tail and conditioning proofs}
+The scalar law can be obtained by conditioning independent tilted rows of mean $dx$ on total $dk$. A single tilted capped binomial is dominated in convex order by $\mathrm{Bin}(d,x)$, and the conditioning event has probability at least $1/(nd+1)$ by log-concavity and entropy. For the comparison, on the retained support the ratio to the ordinary binomial mass is a constant times a geometric sequence. It is zero beyond the cap. The set where the capped mass exceeds the ordinary mass is thus an interval. Subtract from a convex test function its affine secant across this interval, using a supporting line for a singleton. The residual is nonpositive inside and nonnegative outside. Equal mass and equal mean cancel the subtracted line, which gives the convex order. For the total, log-concavity follows by convolution of log-concave sequences with interval support. If $p_s$ is its mass function, Jensen's inequality for the linearly interpolated log mass gives $\log p_{dk}\ge\sum_s p_s\log p_s\ge-\log(nd+1)$ at the integer mean. A point mass satisfies both conclusions directly. Applying the binomial tail estimate~\cite{hoeff} to exponential test functions and summing over the rows now gives the needed bound. Consequently the scalar probability of an irregular profile is at most $t=2n(nd+1)e^{-2d\eta^2}$. For the actual array, condition on all but two rows. Their size gap has the law of $2Y-b$ for $Y\sim\mathrm{Bin}(b,1/2)$ conditioned to a symmetric central interval, with $b\le d$. If a row differs from $dx$ by more than $d\eta$, some pair differs by more than $d\eta$. Thus the actual irregular-profile probability is at most $t'=2n^2e^{-d\eta^2/2}$. \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/quantitative-margins.md}{Tail and conditioning proofs}
 
 On regular profiles, $H\le e^{100+10B}$ by the product formula, the factorial bounds above, and $-\log(1-u)\le2u$. Also $H\ge1/200$ there: the determinant factor is at least 1 and the factorial estimate bounds the product below by $e^{-n/d^2}\ge1/2$. In particular $W_k\ge1/400$. For a single unconditioned tilted row put $Y=(S-dx)/d$. Integrating $\Pr(|Y|>z)\le 2e^{-2dz^2}$ gives $\mathbb E e^{20Y^2}\le1+40/(2d-20)$. Independence and conditioning therefore give
 
@@ -309,7 +312,7 @@ strictly within the support under the stated density and deficit conditions.
 \subsection{An explicit scalar local limit estimate}
 
 The following quantitative restricted version of the
-\href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/dense-regime/uniform-lattice-lemma.md}{uniform lattice estimate} suffices.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/dense-regime/uniform-lattice-lemma.md}{uniform lattice estimate} suffices.
 Let $X$ have a finite log-concave mass function with integer interval
 support, mean $\mu$ and standard deviation $10^4\le\sigma\le n$.
 If $n\ge10^{200}$ and $n\mu$ is an integer, then for the sum of $n$
@@ -491,5 +494,13 @@ formula then bounds the normalized signed value below by
 
 Indeed at $t_k=\sqrt{a_{k-1}/a_{k+1}}$ the first neighbors have magnitude $\tau$ relative to the center, the second neighbors have magnitude $\tau^2/\Gamma_{k\pm1}$, and the ratios from second to third are $\tau/(\Gamma_{k\pm1}\Gamma_{k\pm2})$. Subsequent terms decrease because every curvature exceeds one. The alternating tail beyond the third has nonnegative net contribution on each side. Each second term less the corresponding third is at least $\tau^2(1-.56/3.2^2)/(1.001\Gamma_k)$. The displayed expression is increasing past $3.2$, since
 $3.2^{3/2}>3.76$, and positive at $3.2$ by squaring its equivalent
-inequality with positive sides. The normalized value is strictly positive at each such center. The \href{https://github.com/ProgramComputer/open-math-research/blob/main/topics/balanced-arrays/adjacent-quotas/README.md}{assembly of the argument} supplies the slope hypotheses.
+inequality with positive sides. The normalized value is strictly positive at each such center. The \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas/README.md}{assembly of the argument} supplies the slope hypotheses.
+
+\paragraph{Credits and scope.} ProgramComputer prepared this paper with assistance from OpenAI Codex. The estimates are explicit sufficient conditions. They do not classify the smaller heights. There is no Lean or Rocq verification of this result. The \href{https://github.com/ProgramComputer/open-math-research/tree/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/adjacent-quotas}{supporting calculations and parameter checks} accompany the written argument.
+\begin{thebibliography}{9}
+\bibitem{alex} P. Alexandersson, \href{https://github.com/PerAlexandersson/RealRooted/issues/2005}{Balanced arrays of uniform matroids}, original question and \href{https://www.symmetricfunctions.com/realRootedOpenProblems.htm\#conjBalancedArrays}{catalog statement}, accessed 22 December 2026.
+\bibitem{unif} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/eventual-all/paper.tex}{Uniform eventual theorem}, main statement, snapshot \texttt{2148c7e6}.
+\bibitem{orient} ProgramComputer, \href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/balanced-arrays/orientation-normalization.md}{An orientation proof of normalized log-concavity for balanced arrays}, coordinate comparison and diagonal consequence, snapshot \texttt{2148c7e6}. See J. Kahn and M. Neiman, \href{https://arxiv.org/pdf/1001.0610v1\#page=9}{Conditional negative association for competing urns}, version 1, Section 4, Lemma 8, p.~9.
+\bibitem{hoeff} W. Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, JASA 58 (1963), 13--30, Theorem 2, p.~16. The $d$ independent Bernoulli summands have range length one.
+\end{thebibliography}
 \end{document}
