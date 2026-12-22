@@ -58,3 +58,34 @@ cmp topics/admm-residual/statement-linux.txt /tmp/admm-check/statement.log
 ~~~
 
 For a source archive use the exact verified commit for the shared configuration and verification driver. Extract the twelve `Admm*.lean` files into `topics/admm-residual/lean/` and run the same build in a fresh destination.
+
+## Independent builds
+
+The Linux jobs for [research PR #592](https://github.com/ProgramComputer/open-math-research/actions/runs/51093784629) and [publication PR #593](https://github.com/ProgramComputer/open-math-research/actions/runs/51093921133) rebuilt the proof and ran all three checkers. Both full proof exports matched the macOS export byte for byte. The standalone statement digest and byte count, axiom reports, export audits and all three kernel logs agreed. The runs used the same pinned versions and the Linux workflow's mathlib cache option. The following command retrieves one run while GitHub retains its artifacts.
+
+~~~sh
+gh run download 51093921133 --repo ProgramComputer/open-math-research -n admm-residual-audit -D /tmp/admm-linux
+cmp /tmp/admm-check/solution.ndjson /tmp/admm-linux/solution.ndjson
+~~~
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25532815](https://doi.org/10.5281/zenodo.25532815) archives the twelve Lean proof files from [verified commit 4f5a136](https://github.com/ProgramComputer/open-math-research/commit/4f5a1364d674a89c388d3ea3f58007747ad0188f). The downloaded ZIP matched the checked archive byte for byte, with SHA-256 `1418939341dc62d2e4b1a6f73ff9eef316841bddd013f9f79c264bb14826491e`. The extracted sources passed a fresh build and replay. A second build using the commands below also reproduced the complete statement and proof exports byte for byte. An independent agent compared the public files with the import closure and repository sources at that commit.
+
+To reproduce the download and build without overwriting a checkout, start in the repository root. This uses Git only for the pinned drivers and expected hashes. Every topic module comes from the public archive.
+
+~~~sh
+set -eo pipefail
+stage=$(mktemp -d)
+rev=4f5a1364d674a89c388d3ea3f58007747ad0188f
+src=topics/admm-residual
+git archive "$rev" shared/lean/release-4.37.1 shared/lean/publication/audit_export.py \
+    "$src/lean/verify.sh" "$src/audit-linux.json" "$src/statement-linux.txt" | tar -x -C "$stage"
+cd "$stage"
+curl -fsSL https://zenodo.org/api/records/25532815/files/admm-residual-Lean.zip/content -o proof.zip
+echo '1418939341dc62d2e4b1a6f73ff9eef316841bddd013f9f79c264bb14826491e  proof.zip' | sha256sum -c -
+unzip -q proof.zip -d "$src/lean"
+bash "$src/lean/verify.sh" "$stage/out"
+cmp "$src/audit-linux.json" out/summary.json
+cmp "$src/statement-linux.txt" out/statement.log
+~~~
