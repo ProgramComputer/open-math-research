@@ -7,14 +7,14 @@ and $P_{n+1}=E_{n+1,k}/t$ have respectively $n-2$ and $n-1$ simple,
 strictly negative roots, and they interlace strictly.
 The larger row supplies the two outer roots.
 
-The rows themselves occur as the associated Stirling Eulerian polynomials
+The unreduced rows $E_{n,k}$ occur as the associated Stirling Eulerian polynomials
 $A_n^{k-1}$ of Rakotoson and Rakotondrajao
 (\href{https://cs.uwaterloo.ca/journals/JIS/VOL28/Rakotoson/rakoto12.html}
 {\emph{J. Integer Seq.} 28 (2025), Article 25.5.7, Section~5}).
 Their Theorems 30--32 give the insertion, distinguished-cycle, and generating
 function identities. The conjecture addresses the zeros of these rows.
 
-For the parameter decomposition put $x=n/k$. The insertion argument
+Appendices A--C detail the large-size estimates. Appendices D--M give the smaller-size certificates and comparisons. For the parameter decomposition put $x=n/k$. The insertion argument
 already gives the theorem for $x<4$. At $x\ge4$ the two common-pole
 comparisons treat all old sizes $n\ge10{,}000$ (with overlapping
 aspect intervals $[4,48]$ and $[44,\infty)$). Through $n=250$, the
@@ -30,7 +30,7 @@ first hit of the upper level and the last hit of the lower level before it.
 Between these points the phase stays strictly between the levels.
 The exterior estimate places the innermost ranks before the first required hit. The precise contour, constants and
 first-hit comparison are in the
-\href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/long-cycle-excedances/aspect-20}{large-aspect proof}.
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20}{large-aspect proof}.
 
 It remains to consider $4\le x<20$. Use the parametrization
 $t=-\exp(-\pi\cot\theta)$, $0<\theta\le\pi/2$, and set
@@ -44,7 +44,7 @@ This last condition holds at the sample $(H+1)\pi/n$ and persists to the
 midpoint. These two estimates therefore join without an unchecked gap.
 The joint value and derivative bounds and their finite rational
 majorants are in the
-\href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/long-cycle-excedances/bounded-aspect}{bounded-aspect proof}.
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect}{bounded-aspect proof}.
 
 For $251\le n\le1000$, the finite exterior computation again supplies
 these $H$ ranks with their signs. Put $\theta_j=j\pi/n$ and
@@ -62,7 +62,7 @@ are $y_j\le a<b\le y_{j+1}$ with
  (-1)^j P_{n+1}(-y)>0\quad(a\le y\le b).
 \]
 It follows for all the required gaps from the accompanying
-\href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/long-cycle-excedances/intermediate}{finite sign certificate}.
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate}{finite sign certificate}.
 The coefficients used in the certificate are integer prefixes of the literal
 cycle enumerators. An omitted term in the reduced polynomial has
 absolute value at most $p^N y^{p-1}$ in row $N$. Indeed, cutting the

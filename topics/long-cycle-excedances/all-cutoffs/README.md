@@ -4,9 +4,21 @@ For $k\ge3$ and $n\ge k$, define $E_{n,k}(t)$ by summing $t^{\mathrm{exc}(\pi)}$
 
 **Formal verification**　🟩 Full · Lean 4.36.0
 
-Archived Lean proof sources · [![Zenodo DOI 10.5281/zenodo.24817517](https://zenodo.org/badge/DOI/10.5281/zenodo.24817517.svg)](https://doi.org/10.5281/zenodo.24817517)
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.24817517.svg)](https://doi.org/10.5281/zenodo.24817517)
 
 [Lean theorem](../lean/publication/sources/OriginalLongCycleExcedance.lean) · [Build, axiom audit and independent replay](../lean/publication/verification.md) · [Separate statement](../lean/publication/sources/AuditLongCycleAll.lean) · [Earlier research build](lean/README.md)
+
+## Manuscript
+
+[Compiled article](../paper.pdf) · [TeX source](../paper.tex) · [Large-cutoff proof](../all-large-cutoffs.tex) · [Detailed estimates and certificate checks](../range-details.tex) · [Reader report](../manuscript-review.md)
+
+Section 17 covers the argument from cutoff seven. Section 18 proves the full statement. The verification and attribution discussion on page 38 explains how the Lean proof uses Zuo's results through cutoff seven. Use Python 3.10 or later and Tectonic 0.17.0 with its default bundle. From the repository root, run
+
+~~~sh
+python3 shared/manuscripts/check.py --build topics/long-cycle-excedances/paper.tex
+~~~
+
+Expect a PASS line for the article. [Build environment and checks](../../../shared/manuscripts/README.md)
 
 ## Proof by cutoff
 

@@ -1,0 +1,1041 @@
+\section{Consecutive excedance interlacing at every threshold from size 100,000}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks}{Proof data and checks}
+
+Let \(E_{n,k}(t)\) enumerate permutations on \(n\) labels by excedances when all cycles have length at least \(k\), and put \(P_n=E_{n,k}/t\) at fixed \(k\).
+
+\textbf{Theorem.} For \(n\ge100000\) and every \(3\le k\le n\), all \(n-2\) zeros of \(P_n\) are simple and negative. They strictly interlace the zeros of \(P_{n+1}\) with the next row supplying both outer zeros. Zero itself is a simple common root of the unreduced rows. Alexandersson's conjecture concerns every size.
+
+The proof controls the value and the angular derivative together. Its rational certificate comprises eleven intervals in the continuous parameter \(x=n/k\). It uses the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/uniform-hilbert/README.md}{signed-pole product}, the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/effective-front.md}{exterior-root theorem}, the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/differentiated-residues/README.md}{differentiated common-residue comparison} at large \(x\), and the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/lower-circle/README.md}{lower-size common contour}. The two latter inputs are specified in the final join below.
+
+\subsection{Cycle probabilities}
+
+Write \(D(u)=\exp(\sum_{j\ge k}u^j/j)=\sum_r d_r u^r\). Here \(d_0=1\), \(d_j=0\) for \(0<j<k\), and \(r d_r=\sum_{j=0}^{r-k}d_j\) for \(r\ge k\). Therefore \(d_r=1/r\) on \([k,2k)\) and \(1/(2k-1)\le d_r\le1/k\) for \(r\ge k\). For \(k\ge100\) we also have
+
+\[
+k d_r\le4/7\quad(r\ge2k),\qquad
+ k d_r\ge547/1000\quad(r\ge3k).
+\]
+
+For \(2k\le r<3k\), put \(y=r/k-1\). The decreasing integral bound gives \(r d_r\le1+1/k+\log y\). The tangent of \(\log\) at \(7/4\), together with \(1/k+\log(7/4)<4/7\), makes this at most \((4/7)(1+y)\). For \(r\ge3k\) use induction after summing \(d_k\) through \(d_{2k-1}\), whose sum is at most \(\log 2+1/k\). The upper estimate follows from \(1+\log 2+(1+4/7)/k<12/7\). For \(3k\le r<4k\), the same harmonic sum is at least \(\log 2\). In the following block we may use \(kd_j\ge1/2\), hence \(k d_r\ge1/2+(\log 2-1/2)/(r/k)>547/1000\). For \(r\ge4k\), the contribution of \(d_0\) and the blocks \([k,2k)\) and \([2k,3k)\) is at least \(1+\log 2+1/2>4(547/1000)\). Induction proves the lower bound.
+
+Let \(b_s\) be the coefficient of \(u^s\) in \((1-u)(D(u)-1)\). There is an atom \(b_k=1/k\). For \(k<s<2k\), \(|b_s|=1/(s(s-1))\). The jump at \(2k\) is positive and below \(1/(4k^2)\). For \(j\ge2\), the coefficients at \(jk<s\le(j+1)k\) satisfy \(|b_s|\le1/(2j!k^2)\). Indeed \(s b_s=d_{s-k}-d_{s-1}\) on the second block and both probabilities are between \(1/(2k-1)\) and \(1/k\). On the following blocks \(s b_s=-\sum_{i=s-k+1}^{s-1}b_i\) divides the preceding block maximum by at least \(j\), also when part of the sum is in the current block. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/cycle-probability-variation.md}{Cycle differences}
+
+\subsection{A two-dimensional sign test}
+
+For \(0<\theta\le\pi/2\) put \(t=-\exp(-\pi\cot\theta)\), \(S=\sin\theta\), \(C=\cos\theta\), and \(z_a=(C+iaS)^{-1}\) with \(\rho_a=|z_a|\) for odd integers \(a\). Use \(F_j=(\pi/S)^j E_{j,k}(t)/(j!(1-t)^j)\), \(B_j=\sum_a z_a^j\), and \(m=n+1-k\). A prime on \(F_j\) or \(z_a\) denotes an angular derivative. At an old zero the exact insertion normalization gives \((n+1)F_{n+1}=SF'_n+B_kF_m\).
+
+Consider the two real vectors
+
+\[
+V_{\pm}=k\left(F_n,\frac{F'_n}{n}\pm\frac{B_k F_m}{nS}\right),
+ \qquad U_n=2kd_n(\cos(n\theta),-\sin(n\theta)).
+\]
+
+It suffices to show \(\Vert V_{\pm}-U_n\Vert_2<2kd_n\) for both signs. The strict disk inequality gives \(V_{\pm}\cdot U_n>0\). At \(\theta=j\pi/n\) this gives the sign of \(F_n\). At an old zero the second coordinates have the sign of \(-\sin(n\theta)\). This also gives simplicity there, since the average of the two second coordinates is \(kF'_n/n\). At an old root between the integer phases \(j\pi\) and \((j+1)\pi\), the sign of \(P_{n+1}\) is \((-1)^j\) after division by \(t<0\).
+
+Use the partial-fraction identity
+
+\[
+F_M=\sum_a [u^M](D(z_a u)-1)Q_a(u),\qquad
+ Q_a(u)=\prod_{q\ne a}\left(1+\sum_{s\ge k}
+   \frac{b_s z_q^{s-1}u^s}{i(q-a)S}\right),\quad M\in\lbrace n,m\rbrace .
+\]
+
+It follows by distinguishing one pole in each nonempty occupied set in \(\prod_q D(z_q u)\). The constant term of \(Q_a\) gives the single-pole contribution \(d_M B_M\). All pole sums contributing a fixed coefficient and its derivative converge locally absolutely in the indicated angular range. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/uniform-hilbert/README.md}{Partial fractions and the insertion formula}
+
+For the remaining factors let \(T\) denote total non-distinguished degree and \(r=M-T\ge k\). Write \(h\) for a term of the coefficient of \(u^T\) in \(Q_a-1\). Conjugate symmetry permits summing the real part of each term over all signed indices. In the old row, \(y=r/n\) and the contribution from \(z_a^r h\) to the joint vector, before the derivative of \(h\), has norm at most
+
+\[
+\rho_a^r |h|\left(\max(1,y|a|)+y(a^2-1)S\rho_a^2\right).
+\]
+
+Indeed the matrix on the real and imaginary parts of \(z_a^r h\) has top row \((1,0)\) and bottom row \((y\Re(z'_a/z_a),-y\Im(z'_a/z_a))\). The real and imaginary parts of \(z'_a/z_a\) are \(-(a^2-1)SC\rho_a^2\) and \(-a\rho_a^2\). Bound the diagonal matrix and its one off-diagonal entry separately. The latter entry is zero for \(|a|=1\). For the others
+
+\[
+y(a^2-1)S\rho_a^r\le |a|\rho_a^{r/2}/\sqrt n.
+\]
+
+In fact \((1+v)^{r/4}\ge1+rv/4\ge\sqrt{rv}\) at \(v=(a^2-1)S^2\) and \(r\ge4\). The derivative of \(h\) contributes at most \(\rho_a^r |h'|/n\) to the norm. Retaining the real two-coordinate matrix here avoids charging the principal poles twice for the same coefficient.
+
+\subsection{Bounds by degree}
+
+Fix an interval \(\ell\le x=n/k\le X\) in the certificate and let \(k\ge K\), \(kS\ge A\), \(nS^2\ge u_0=6/5\). Here \(K\ge1000\). For degree \(s\) use bin \(i=\lceil Bs/k\rceil\) with \(B=4\). Attach a factor \(v^i\) to each primitive term before taking products. A product uses the sum \(b\) of its bin indices. Different products contributing to one coefficient of degree \(T\) can therefore occupy different bins. For a nonempty product of total degree \(T\), every primitive degree is at least \(k\), so
+
+\[
+\max(1,b/(B+1))\le T/k\le b/B.
+\]
+
+In particular a contributing product has \(b\le(B+1)X\). All coefficientwise upper bounds below are sums of absolute contributions. Expansion and differentiation can therefore be performed with nonnegative binned polynomials, keeping just these bin indices.
+
+For each bin use an upper bound \(v_i\) on \(k\sum_s|b_s|\) and a lower bound \(g_i\) on \(s/k\). Include the singleton \(i=B\) with \(g_i=v_i=1\). On \((g,g+1/B]\) inside the first block \(1<s/k\le2\), use
+
+\[
+v_i=\frac{1}{g-1/K}-\frac{1}{g+1/B}
+     +\frac{\mathbf 1_{i=2B}}{4K},\qquad g_i=g .
+\]
+
+This follows by telescoping \(1/(s(s-1))\) at the two integer endpoints and allowing separately for the jump. In block \(j\ge2\) use \(g_i=(i-1)/B\) and \(v_i=(1/B+1/K)/(2j!)\) since a bin contains at most \(k/B+1\) integers. No primitive degree above \(Xk\) can contribute.
+
+Put \(W_p(c)=(1+c(p^2-1))^{-96}\). Bernoulli's inequality gives \(\rho_q^{s-1}\le W_q(c_i)\) with \(c_i=(g_i-1/K)u_0/(192X)\) because \(s-1\ge192\) and \((s-1)S^2\ge(g_i-1/K)u_0/X\). Define
+
+\[
+U(c)=\sup_a\sum_{q\ne a}\frac{W_q(c)}{|q-a|},\qquad
+ U_1(c)=\sup_a\sum_{q\ne a}\frac{|q|W_q(c)}{|q-a|}.
+\]
+
+The linear factors summed over all \(q\ne a\) have coefficient majorant \(L(v)\) in the bin variable. Their angular derivatives divided by \(n\) have majorant \(J(v)\), where
+
+\[
+L_i=v_i U(c_i)/A,\qquad
+ J_i=v_i\left(\frac{(i/B)U_1(c_i)}{\ell A}
+                  +\frac{U(c_i)}{K u_0}\right).
+\]
+
+The derivative uses \(|z'_q/z_q|\le|q|\) and \(|(1/S)'|\le1/S^2\). For a fixed bin \(i\) these estimates hold after summing over the primitive degrees in the bin, uniformly in \(a\). Expanding the product of distinct factors and then allowing repetitions gives the majorant \(Q=\exp L-1\) for \(Q_a-1\). Differentiating one marked factor gives \(J\exp L\) for \(Q'_a/n\). This retains degree information even after taking the supremum over the distinguished pole.
+
+For bin \(b\) write \(h=b/B\), \(g=\max(1,b/(B+1))\). Omit \(g+1>X\) since then \(r<k\). For the old row use
+
+\[
+y_- =\max(1/X,1-h/\ell),\qquad y_+=1-g/X.
+\]
+
+They bound \(r/n\) from below and above. For the residual row \(M=m\) use the lower bound \(y_m=\max(1/X,1-(h+1)/\ell)\). Set \(w=4/7\) when \(\ell-h\ge2\) and \(w=1\) otherwise, and set \(w_m=4/7\) when \(\ell-1-h\ge2\) and \(w_m=1\) otherwise. These bound \(k d_r\) in the corresponding rows. With \(c=y_-u_0/192\) and \(W(c)=\sum_a W_a(c)\), the three costs from this bin are bounded by
+
+\[
+\begin{aligned}
+ V_b &=
+ w Q_b\left(\sum_a W_a(c)\max(1,y_+|a|)
+ +\frac{\sum_{|a|>1}|a|W_a(c/2)}{\sqrt{K\ell}}\right),\\
+ D_b &= w [v^b](J\exp L) W(c),\\
+ Z_b &= w_m Q_b W(y_m u_0/192).
+\end{aligned}
+\]
+
+The first two bounds control the joint norm. The last controls \(k|F_m-d_mB_m|\). The previously proved single-pole tails in \(B_n\) and \(B_n'/n\) are below \(1/50\) and \(1/16\) respectively after excluding the principal pair. Their joint error multiplied by \(k d_n\) is less than \(0.038\). As \(m\ge3k\) here, the normalized insertion lag is bounded by
+
+\[
+I=\frac{W(u_0/(192X))}{A\ell}
+       \left((4/7)W((1-1/\ell)u_0/192)+\sum_b Z_b\right).
+\]
+
+Thus each disk inequality holds if \(1.094-0.038-I-\sum_b(V_b+D_b)>0\).
+
+\subsection{Exact intervals and joins}
+
+The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/verify_degree_blocks.py}{checker} encloses both signed pole lattices by keeping \(|p|\le63\) and rounding upward on the grid \(2^{-56}\). Writing \(P=63\), the omitted first moment is at most \((1+c(P^2-1))^{-95}/(190c)\) by integrating the decreasing weighted kernel beyond \(P\) on each odd lattice. The omitted mass is at most this divided by \(P\). In computing the two suprema \(U,U_1\), the omitted kernel is at most half the corresponding tail because distinct odd indices differ by at least two. For the retained lattice it is enough to check distinguished indices through \(P+2\) in absolute value, since every retained denominator increases farther out. The exponential majorant uses the recurrence \(b[v^b]\exp L=\sum_{i=1}^b i L_i[v^{b-i}]\exp L\), with outward rounding in every bin.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rlr@{}}
+\toprule\noalign{}
+Lower bound on \(n\) & Interval for \(x=n/k\) & Sufficient \(A\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+100,000 & \([4,6], [6,10], [10,16], [16,25]\) & \(10\) \\
+100,000 & \([25,34]\) & \(9\) \\
+100,000 & \([34,42]\) & \(8\) \\
+100,000 & \([42,50]\) & \(27/4\) \\
+100,000 & \([50,62], [62,75]\) & \(7\) \\
+100,000 & \([75,86]\) & \(27/4\) \\
+120,000 & \([86,96]\) & \(7\) \\
+\end{longtable}
+}
+
+For each interval \(K=\lfloor n_{\min}/X\rfloor\). The least certified disk margin exceeds \(65716/10^6\). \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/verified-output.txt}{Exact output}
+
+For \(x<4\) the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/three-cycle-complete.md}{three-cycle theorem} gives the result. In the intervals up to \(x=50\) the middle condition \(nS^2\ge6/5\) already implies \(kS\ge\sqrt{(6/5)n}/X\ge A\). For the remaining displayed intervals \(kS\ge3\) at every middle point. If \(kS<A\) then \(kS^2<A^2/K\le1/25\). The differentiated common-residue comparison applies at \(x\ge50\), \(kS\ge3\), \(kS^2\le1/25\) and \(nS^2\ge6/5\). Both comparisons give the same old signs at integer phase samples and the same actual next-row signs at old roots, even when the estimate used changes inside a gap. The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/effective-front.md}{exterior-root theorem} supplies the first \(\lfloor7\sqrt n/20\rfloor\) root ranks at each end, with the last exterior root preceding the first middle sample. Reciprocity and degree give exactly one old root in each remaining gap, including the central root for odd \(n\). The signs at all old roots and the endpoint coefficients then give strict consecutive interlacing.
+
+For \(100000\le n<120000\) use the table through \(x=86\). At \(x\ge86\), \(0.89x>47+2.5\log n\) because \(\log 120000<11.7\). For \(120000\le n<4062720\) use the full table, then the same inequality at \(x\ge96\) since \(\log 4062720<15.3\). The lower-size radial theorem applies under this inequality for \(k\ge400\), \(n\ge10000\), and the small-threshold circle covers \(4\le k<400\) from \(55000\). The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fixed-threshold.md}{threshold-three theorem} covers \(k=3\) at every size. For \(n\ge4062720\) use the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/adaptive-poles/README.md}{earlier uniform result}.
+
+This is an analytic proof with finite rational certificates for its constants. Below \(100000\) we use the following sharper estimates and finite comparisons.
+
+\href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/review.md}{Independent agent-assisted review} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/verify-independent.py}{Independent rational checker} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/independent-output.txt}{Independent results}
+
+\textbf{Reproduction.} From this directory, run the following two standard-library programs.
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python3 -I -B verify_degree_blocks.py
+python3 -I -B verify-independent.py
+\end{Verbatim}
+
+\textbf{Source check, November 26, 2026.} Alexandersson lists consecutive interlacing for the excedance statistic on permutations with every cycle of length at least the given cutoff. Native GitHub issue searches for \texttt{"excedance"\ "minimum\ cycle\ length"\ "interlacing"} and code searches for \texttt{"long-cycle\ excedances"\ "angular\ derivative"} returned no results. Indexed web and X searches by author, minimum cycle length, excedances, interlacing and joint degree estimates surfaced no competing proof of this cutoff. Newly published or unindexed work can escape those searches. \href{https://www.symmetricfunctions.com/realRootedWords.htm\#conjLongCycleExcedances}{Original statement} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/differentiated-residues/literature.md}{Related prior-art search}
+
+\section{Consecutive excedance interlacing from size 10,000 at bounded ratios}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/paired-residues}{Proof data and checks}
+
+For integers \(n\ge10000\) and \(3\le k\le n\) with \(4\le n/k\le48\), the nonzero roots of the consecutive minimum-cycle-length excedance polynomials at sizes \(n,n+1\) are simple, negative and strictly interlace. The common root zero is simple.
+
+Use the notation and identities of the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/README.md}{degree-block proof}. In particular \(S=\sin\theta\), \(C=\cos\theta\), \(z_a=(C+iaS)^{-1}\) and \(A=kS\). On the middle interval, \(U=6/5\le nS^2\). Write \(\ell\le n/k\le X\) for a table interval in the checker and \(K=\lfloor10000/X\rfloor\ge208\). We estimate both signed insertion vectors \(V_\pm\) from the degree-block proof.
+
+\textbf{Large angles.} If \(A\ge10\), the degree-block disk proof applies with the same numerator weights, kernels and cycle bounds. For the off-diagonal matrix entry we retain the estimate using \(\rho_a^{r/2}\), where \(\rho_a=|z_a|\) and \(r\ge k\) is the distinguished degree. In the Bernoulli bound on this half power we use exponent 48, since \(r/4\ge52\). With \(y\le r/n\) and \(c=yU/192\) the resulting kernel is \((1+c(a^2-1))^{-48}\). Its first moment beyond the odd indices \(\pm63\) is bounded by \((1+c(63^2-1))^{-47}/(94c)\) by monotone integration. For \(\rho_a^r\) the original exponent 96 still applies. All nine intervals have strict disk margin.
+
+\textbf{Small angles.} Suppose \(A\le10\). The two intervals with \(X\le10\) already have \(A\ge10\) from \(A\ge\sqrt{Un}/X\). In the other seven intervals take \(A_0=\lfloor4\sqrt{12000}/X\rfloor/4\ge9/4\), a lower bound on \(A\). Put \(d_\infty=\exp(-\sum_{j=1}^{k-1}1/j)\) and \(M_1=d_\infty Q_1(z_1^{-1})\). Retain the full contribution \(M_1z_1^n\) and its conjugate. The comparison vector is
+
+\[
+U_M=2k\left(\Re(M_1z_1^n),\Re(-iM_1z_1^n)\right).
+\]
+
+The goal is to put both \(V_\pm\) within \(0.97\lVert U_M\rVert_2\) of \(U_M\). The bound on the phase of \(M_1\) below will give the correct integer sample signs even though the direction of \(U_M\) differs from that used at larger angles.
+
+\textbf{The principal residue.} Use \(r_0=\pi/S\), \(s=r_0 C\), \(w=s+i\pi\), and \(H\) from the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/differentiated-residues/README.md}{differentiated residue identity}. It gives \(M_1=z_1 e^{-H(w)}/r_0\) and
+
+\[
+\frac{M'_1}{nM_1}=\frac{z_1}{nS}+\frac{\pi H'(w)}{nS^2}.
+\]
+
+We have \(C>0.998\), \(s>65\), and \(\theta<1/20\). Along the segment from \(s\) to \(w\), the unimodal gamma-density bound gives \(\pi|H'|\le\pi\exp(A^2/(2kC^2))(1/s+1/\sqrt{2\pi(k-1)})<0.18\). Indeed \((k-1)\log(|w|/s)\le A^2/(2kC^2)\). Thus \(|\arg M_1|<0.23\), and \(\cos(\arg M_1)>0.97\). At \(s\) sum \(1/b\) for \(b\le5k/(4s)\). For the remaining terms the Poisson lower tail bound at mean \(bs\) is at most \(e^{-bs/50}\) since \(k<4bs/5\). The sum is at most \(e^{-k/40}/(1-e^{-s/50})<0.01\). With \(h=\lfloor(2/5)A\rfloor\) and \(H_h\) the harmonic number, this proves
+
+\[
+2k|M_1|\ge (2A/\pi)\exp(-H_h-0.19)>0.47.
+\]
+
+Here \(5k/(4s)\le(2/5)A\), and it suffices to check \(0\le h\le4\) at \(A\ge\max(9/4,5h/2)\). The normalized derivative of the multiplier has magnitude below \(1/(A_0\ell)+0.18/U\).
+
+\textbf{Coefficient errors at the principal poles.} Define \(\tilde d_r=d_r\) for \(r\ge k\) and zero for every other integer, including zero and negative indices. The contribution at \(a=1\) to the difference between \(F_N\) and the carrier \(M_1z_1^N\) is
+
+\[
+\sum_{T\ge0}(\tilde d_{N-T}-d_\infty)z_1^{N-T}[u^T]Q_1(u).
+\]
+
+Use \(N=n\) for the old row or \(N=n+1-k\) for the residual. The numerator factorial bound and the weighted estimate below give locally uniform absolute convergence also after one angular derivative. For the joint vector the contribution from differentiating \(z_1^{n-T}\) pairs with its value through a diagonal two-by-two real matrix of norm \(\max(1,|n-T|/n)\). The same coefficient difference multiplies the term with \(Q_1'\). Differentiating the carrier itself adds the separate cost \(2k|M'_1|/n\).
+
+If \(r/k\ge g\), an upper bound \(e(g)\) for \(k|\tilde d_r-d_\infty|\) is \(4/7\) for \(g<1\), and \(0.453\) for \(1\le g<2\). For \(g\ge2\) take \(j=\lfloor g\rfloor\). The cycle bounds give \(4/7-1/2\) for \(j=2\) or \(4/7-0.547\) for \(j\ge3\). Intersect this bound with \((j+1)/(2j\,j!)\), obtained by summing the factorial numerator differences over all blocks beyond \(r\). The cycle bounds also apply to \(d_\infty\) by passage to the limit in \(D(u)=e^{-\sum_{i<k,\,i\ge1}u^i/i}/(1-u)\). The checker may weaken the factorial estimate by capping \(j\) at 40.
+
+In bin \(b\) use \(h_b=b/4\), and let \(Q_b,D_b\) denote the binned coefficient majorants for \(Q_a,Q_a'/n\) including \(Q_0=1\). They are computed by the nonnegative exponential and its marked-factor derivative from the degree-block proof. Through bin 240 the two principal poles incur old and residual errors bounded respectively by
+
+\[
+\begin{aligned}
+ p_n&=2\sum_b e(\ell-h_b)\bigl[Q_b\max(1,h_b/\ell-1)+D_b\bigr],\\
+ p_m&=2\sum_b e(\ell-1-h_b)Q_b .
+ \end{aligned}
+\]
+
+For the tails evaluate the degree majorants at \(v=9/8\), with \(t=v^4\). The singleton primitive mass is one before applying its lattice weight. For block \(jk<s\le(j+1)k\) the actual numerator mass is at most \(0.51/j!\) for \(j\ge1\). In the first block use the telescoping variation \(k\sum_{k<s<2k}1/(s(s-1))<1/2\), plus the jump at \(2k\) of size at most \(1/(4k)\) in these units. In later blocks there are precisely \(k\) integers and the factorial pointwise bound applies. Consequently the actual weighted mass is at most \(t+0.51t(e^t-1)<7\) and its moment with factor \(b/4\) is at most \(t+0.51t((1+t)e^t-1)<13\). The lattice suprema for the scalar and first moment are below 4 and 20 on the entire range. Using these full-block masses in the weighted product bound gives \(L(v)<14\), \(vL'(v)<104\), and \(J(v)<14\). Bound the sums of the omitted true product masses and their \(b\)-moments using \(e^{L(v)}v^{-240}\) and \(vL'(v)e^{L(v)}v^{-240}\), and use \(J(v)e^{L(v)}v^{-240}\) for the marked derivative. Since \(e(g)\le4/7\) and \(\ell\ge10\), the tail added to either displayed error is less than \(10^{-4}\).
+
+\textbf{Remaining poles and insertion.} Sum the degree-block matrix and residual estimates over \(|a|\ge3\), using the exponent-48 correction above. Keep the constant bin accounting for single-pole terms. The two principal poles have diagonal mass exactly two in every bin since \(r/n\le1\); they have zero off-diagonal entry. Denote the resulting errors by \(v_n,z_m\). Products with total bin index above \(5X\) cannot contribute to an actual row. The normalized insertion factor \(|B_k|/(nS)\) is at most \(I=W(U/(192X))/(A_0\ell)\) with \(W\) the signed-lattice mass defined in the degree-block proof. Hence, in units of \(2k|M_1|\), each disk error is strictly below
+
+\[
+\frac{1}{A_0\ell}+\frac{0.18}{U}+I+
+     \frac{p_n+v_n+I(p_m+z_m)}{0.47}.
+\]
+
+Both \(p\) bounds here include their infinite tails. The seven small-angle replays put this expression below \(0.97\) with margin exceeding \(0.324\). Since the unrotated unit vector \((\cos(n\theta),-\sin(n\theta))\) has scalar product \(2k|M_1|\cos(\arg M_1)\) with \(U_M\), its scalar product with either \(V_\pm\) is strictly positive. At an integer phase this fixes the sign of the old value. At an old zero it fixes the signs of both second coordinates, including the one that gives the actual next row. Thus the small- and large-angle comparisons agree on the actual old and new signs even if the angle regime changes within a gap.
+
+The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/effective-front.md}{exterior theorem} supplies the first \(\lfloor7\sqrt n/20\rfloor\) roots at both ends before their first middle samples. The remaining integer-phase gaps, their reciprocal images and the central root for odd \(n\) exhaust the degree. The actual signs at the old roots alternate, and the two endpoint coefficients give both outer roots in the next row. This proves the claimed consecutive interlacing.
+
+Run the following from this directory with Python 3. The checker imports the earlier degree-block rational lattice and numerator bin bounds.
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python3 -I -B check.py
+\end{Verbatim}
+
+\href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/paired-residues/review.md}{Independent review} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/paired-residues/verify.py}{Independent checker} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/paired-residues/replay.txt}{Independent output}
+
+\textbf{Source check, November 26, 2026.} Alexandersson states consecutive interlacing for the excedance statistic on permutations with all cycles longer than the forbidden lengths. GitHub searches for \texttt{"excedance"\ "minimum\ cycle\ length"\ interlacing} in issues and \texttt{"excedance"\ "Fourier"\ interlacing} in code returned no matches. A web search by author, statistic, threshold, and interlacing, including indexed X posts, surfaced no competing general proof or proof of these cutoffs. Index coverage of X was limited. \href{https://www.symmetricfunctions.com/realRootedWords.htm\#conjLongCycleExcedances}{Original conjecture} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/differentiated-residues/literature.md}{Earlier source checks}
+
+\section{A common-circle comparison without a height loss}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fourier-circle}{Proof data and checks}
+
+\textbf{Theorem.} For every \(n\ge10{,}000\) and \(3\le k\le n\) with \(n/k\ge44\), the nonzero roots of the minimum-cycle-length excedance rows at \(n\) and \(n+1\) are simple, negative and strictly interlace. This is a partial theorem for Alexandersson's conjecture about the actual consecutive rows.
+
+Use the notation and coefficient identity of the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/radial-taylor.md}{wider-circle proof}. Thus \(t=-e^{-s}\), \(w_p=s+ip\pi\) for odd \(p\), \(r=|w_1|\), \(S=\pi/r=\sin\theta\), \(C=\cos\theta\), and \(z_p=r/w_p\). On the first half-axis take \(s\ge0\) and write \(T_s=e^G\), where \(G\) is the Taylor polynomial of degree \((k-1)\) for \(L(w)=\log((1+e^{w-s})/(1+e^{-s}))\). We assume \(nS^2\ge1\) throughout the contour estimates. Reuse the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/lower-circle/README.md}{phase join} at \(\theta_*=(\lfloor7\sqrt n/20\rfloor+5/6)\pi/n\) and the established exterior-root result.
+
+\subsection{Two Fourier integrations}
+
+Let \(f(w)=e^{G(w)}/(1+e^{w-s})\). Fix a circle \(w=Re^{i\varphi}\) avoiding every pole. Write \(f_j\) for the Fourier coefficient of \(f(Re^{i\varphi})\) at index \(j\), using the factor \(e^{-ij\varphi}\) and normalized angular measure. Put
+
+\[
+a_p=R^k/w_p^{k-1},\qquad
+ D(\varphi)=\sum_p\frac{a_p}{w_p-w},\qquad
+ K(p)=|R^2-|w_p|^2|^{-1/2}.
+\]
+
+The Eulerian simple-pole formula for \(L'\) gives the exact Taylor remainder \(G'-L'=\sum_p(w/w_p)^{k-1}/(w_p-w)\). It follows first for \(|w|<r\) from the Taylor coefficients of the simple poles and then throughout the pole-free domain by absolute convergence and analytic continuation. Consequently \(\partial_\varphi f=i e^{ik\varphi}fD\). For \(j>k\) the first integration by parts gives \(j f_j=\widehat{fD}(j-k)\). Before taking absolute values, integrate by parts at frequency \(j-k\). Since \(\Vert (w_p-w)^{-1}\Vert _2=K(p)\) and \(\Vert (w_p-w)^{-2}\Vert _1=K(p)^2\), the Cauchy--Schwarz inequality gives
+
+\[
+|f_j|\le\frac{\Vert f\Vert _\infty}{j(j-k)}(S_0^2+R T_0),
+ \qquad
+ S_i=\sum_p |a_p|\cdot |p|^i K(p),\quad
+ T_i=\sum_p |a_p|\cdot |p|^i K(p)^2 .
+\]
+
+The two kernel integrals follow by the geometric-series formula on the circle about the origin, with the powers reversed when the pole is enclosed. These formulas require only \(R\ne|w_p|\).
+
+For the consecutive-row contrast use the exact identity
+
+\[
+\frac{r/w-C}{w_p-w}
+ =\frac{z_p-C}{w_p-w}+\frac{z_p}{w}.
+\]
+
+In fact \(n((r/R)f_{n+1}-C f_n)=\widehat{f(r/w-C)D}(n-k)-(r/R)f_{n+1}\) by the first integrations. Integrating the first kernel term at \(n-k\), bounding \(|z_p-C|\le |p|S\), and evaluating the term proportional to \(1/w\) gives
+
+\[
+\left|(r/R)f_{n+1}-C f_n\right|
+ \le\frac{\Vert f\Vert _\infty S}{n(n-k)}(S_0 S_1+R T_1)
+ +\frac{|\sum_p a_pz_p|}{nR}|f_{n+1-k}|
+ +\frac{r}{nR}|f_{n+1}|.
+\]
+
+All the sums used in these two integrations converge absolutely for the thresholds below. Both the old circle error and the contrast circle error are obtained by multiplying the corresponding Fourier expression by \(r(r/R)^n/(2|T_s(w_1)|)\), apart from the harmless factor \(r/R\) when normalizing the following row alone.
+
+\subsection{Bounding the numerator and denominator at the same angle}
+
+For \(r\le|w|\le(1+1/k)r\), set \(\widehat w=(1-1/k)r w/|w|\). The Taylor contraction below bounds
+
+\[
+|G(w)-L(\widehat w)|+|G(w_1)-L((1-1/k)w_1)|<M_k ,
+\]
+
+where \(M_k=30\) for \(k\ge100\), \(32\) for \(50\le k<100\), and \(60\) for \(10\le k<50\).
+
+For small \(s\le\beta\sqrt k\), use the wider-circle pole bound with \(U=1/(S\sqrt k)\). Convexity of \(\sinh\), \((1+1/k)^j\le e^{j/k}\), and \((1-1/k)^j\ge e^{-j/k}-j/[k(k-1)]\) give
+
+\[
+\frac{(1+1/k)^j-(1-1/k)^j}{j}
+ \le\frac{2\sinh(1)+1/(k-1)}{k},\qquad 1\le j<k .
+\]
+
+Use \(1/k\) for the analogous linearized change from the principal radius and \(1/[e(1-1/(2k))]\) for the two contracted tails. The small-\(s\) sum is bounded by \(12/k+(a+1)(2+4.5U)+2b(2+2.25U)\) with \(a=2\sinh(1)+1/(k-1)\) and \(b=1/[e(1-1/(2k))]\). The checked splits use \(\beta=4,4,8\) for the three ranges, respectively.
+
+For \(s>\beta\sqrt k\), use the positive Poisson radial sums in the wider-circle proof. Here \(r-s<ds/k\), \(r/s<q\), and \(R_*-s<(d+q)s/k\) for \(R_*=(1+1/k)r\). Split the Poisson frequencies at \(a=u k/s\) and use the lower-tail exponent \(v\) on the remaining frequencies. Below the split the radial costs at \(|w|\) and \(w_1\) are bounded by \(2qu e^{(d+q)u}\) and \(qu e^{du}\). Above it the analogous costs are at most \(2q/(k(v-(d+q)/k))\) and \(q/(k(v-d/k))\), by a geometric sum. Each contracted Taylor tail is bounded by \((1+\log k)e^{-k/6}+2/(1-d)\). The exact constants used are as follows.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrrrr@{}}
+\toprule\noalign{}
+Minimum \(k\) & \(\beta\) & \(d\) & \(q\) & \(u\) & \(v\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+100 & 4 & \(.31\) & \(1.004\) & \(5/4\) & \(1/50\) \\
+50 & 4 & \(.31\) & \(1.007\) & \(7/5\) & \(9/200\) \\
+10 & 8 & \(.078\) & \(1.008\) & \(2\) & \(1/8\) \\
+\end{longtable}
+}
+
+For \(k\ge100\) we use the actual quotient. If the circle is at distance at least \(\delta\) from all poles and \(\Delta=|w-\widehat w|\le 2r/k\), then
+
+\[
+\frac{|1+e^{\widehat w-s}|}{|1+e^{w-s}|}\le1+4\Delta/\delta .
+\]
+
+Indeed if \(\Re w\ge0\), divide the difference of the exponentials by \(e^{w-s}\), and use \(|e^{\widehat w-w}-1|\le\Delta\) together with the inverse denominator bound for \(e^{s-w}\). If \(\Re w\le0\), directly bound the exponential difference by \(\Delta\) since the two real parts after subtracting \(s\) are nonpositive. The same bound holds with \(2\) in place of \(4\) if \(\delta\le.03\). To see this write the squared denominator as \(4e^u(\sinh^2(u/2)+\sin^2(y/2))\), with \(u=\Re(w-s)\) and \(y\) the distance of its imaginary part from an odd multiple of \(\pi\). For \(|u|\le .4\) this gives modulus at least \(2e^{-.2}\sqrt{u^2+y^2}/\pi\ge\delta/2\). For larger \(|u|\) the modulus is at least \(1-e^{-.4}\). The same argument works for the negative exponent.
+
+The contraction then gives
+
+\[
+\frac{r\Vert f\Vert _\infty}{|T_s(w_1)|}
+ \le\frac{r e^{30}(1+4\Delta/\delta)}
+              {|1-e^{-(s+i\pi)/k}|},
+\]
+
+with the same improvement in the coefficient of \(\Delta/\delta\) where applicable.
+
+\subsection{\texorpdfstring{Quantitative circle choice for \(k\ge100\)}{Quantitative circle choice for k\textbackslash ge100}}
+
+Write \(x=n/k\) and let \(a=k(R^2-r^2)/r^2\) be the squared shift. The projected positive pole radii have positions \(kS^2(p^2-1)\) for odd \(p\ge1\). Adjacent nonprincipal positions have gap at least \(16/x\). Throughout \(R/r<1.01\), and \(|a_p|\le 3r|z_p|^{k-1}\).
+
+For \(48\le x\le100\), choose \(a\in[1.92,2]\) at projected distance at least \(.039\) from the poles. At most one nonprincipal position can lie in the enlarged interval and its excluded subinterval has length less than \(.08\). Set \(c=.039\). This gives \(K(p)\le(1/\sqrt c)\sqrt k/r<5.07\sqrt k/r\) and physical distance at least \(cr/(4k)\) from every pole, by subtraction of squares for \(|w_p|\le2r\) and direct comparison for the others. The factor \((r/R)^n\) is at most \(e^{-.95x}\). If \(u=s/k\) and \(v=\pi/k\), use \((1-e^{-u})\ge u/(1+u)\) and \(2e^{-u/2}\sin(v/2)\ge e^{-u/2}v(1-v^2/24)\) in the squared modulus to obtain \(|1-e^{-u-iv}|\ge r/(5k)\) since \(r/k\le\pi\). Thus \(r\Vert f\Vert _\infty/|T_s(w_1)|<4110 k e^{30}\).
+
+The established pole moments with \(\nu=(k-1)S^2\ge.99/100\) give \(\sum|z_p|^{k-1}<23\) and \(\sum|p||z_p|^{k-1}<326\). Therefore \((S_0^2+RT_0)/k<125000\). The effective contrast constant is below \(1860000\): the first term gives \((S_0 S_1+RT_1)/k\), the correction from \(f_{n+1-k}\) costs at most \(.69(48/46)\cdot125000\), and the last correction costs at most \(.01\cdot125000\). These bounds use \(nS\ge100\) and \((n(n-k))/((n+1-k)(n+1-2k))\le x/(x-2)\). Consequently the old circle error is below \(.02\) and the contrast error below \(.29 S\), by substituting \(x=48\) into \(4110 e^{30-.95x}/(2x(x-1))\) times the respective constants.
+
+For \(44\le x\le48\) keep the same projected gap, using physical distance \(\delta=4cr/(9k)\) by the squared-radius gap for \(|w_p|\le1.1r\) and direct comparison otherwise. This \(\delta\) is below \(.03\). Use \(r/k\le .48\pi\) to get principal contraction modulus at least \(r/(3k)\) in the same two squares. The quotient bound becomes \(696 k e^{30}\). Here the zeroth pole moment is below \(16\). The first moment is below \(74\): for \(|p|\ge3\) Bernoulli at exponent \((k-1)/96\) gives the envelope \((1+\nu p^2/108)^{-48}\). For \(g(u)=u(1+\nu u^2/108)^{-48}\) the odd-lattice contribution is at most \(2\max g+\int_0^\infty g\), by unimodality and mesh two. These terms are at most \(2\sqrt{9/(8\nu)}\) and \(108/(94\nu)\). Include the two principal poles and take \(\nu\ge.99/48\). Repeating the displayed Fourier estimates gives old constant \(61000\) and contrast constant \(313000\); the two smaller corrections now cost at most \((.48(44/42)+.01)61000\). Evaluate \(696 e^{30-.95x}/(2x(x-1))\) at \(x=44\) to get circle errors below \(.09\) and \(.44 S\).
+
+For \(x\ge100\), use \(a\in[1.8,2]\) with projected gap at least \(1/x\). The enlarged interval of width \(.2+2/x\) contains at most \(9/8+x/80\) positions, with total excluded length at most \(9/(4x)+1/40<.2\). The physical gap may be taken as \(r/(4kx)\). We have \(|1-e^{-u-iv}|\ge (r/k)/(2+r/k)\): if \(s\ge r/2\) use \(1-e^{-u}\ge u/(1+u)\), and otherwise \(s<\pi/\sqrt3<2\) and \(\pi\ge\sqrt3 r/2\), so the sine contribution is at least \(.8 r/k\). The quotient bound is therefore \(2 k x^2 e^{30}\), since \(r/k\le\pi x/100\) and the denominator ratio is at most \(1+32x\). Also \((r/R)^n\le e^{-.89x}\). Use pole moments \(3\sqrt x,4x\) from \(\nu\ge.99/x\) and kernel bound \(\sqrt{kx}/r\). They give \(S_0\le9x\sqrt k\), \(S_1\le12x^{3/2}\sqrt k\), \((S_0^2+RT_0)/k\le82 x^2\) and \((S_0 S_1+RT_1)/k\le110 x^{5/2}\). The remaining contrast terms add at most \(77x^2\) to the last constant. Both normalized circle errors, with the contrast divided by \(S\), are at most
+
+\[
+122 x^{5/2} e^{30-.89 x}<.01 .
+\]
+
+The endpoint check is at \(x=100\), and this function decreases thereafter.
+
+\subsection{Small thresholds and the enclosed residues}
+
+For \(10\le k<100\), the direct Cauchy estimate with \(R/r\in[1+.9/k,1+1/k]\) has normalized error at most \(1300 n^2e^{M_k-\eta x}\), by the wider-circle argument using the Taylor contractions proved above. Here \(\eta=.89\) for \(50\le k<100\) and \(.85\) for \(10\le k<50\). These give error below \(S/100\) from \(n=10{,}000\) in both ranges: \(\eta n/k>M_k+13+2.5\log n\) at that height for the largest \(k\) of each range, and the difference increases thereafter. For \(4\le k\le9\), the first variable contour in the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/lower-circle/README.md}{lower-height proof} already passes its circle-error bound from \(n=10{,}000\) with \(k\le9\). The established all-size result gives \(k=3\).
+
+For \(k\ge100\) and the Fourier circles, a nonprincipal enclosed pole forces \(s>6.27\sqrt k\) since \(R^2-r^2\le2r^2/k\). On each enclosed pole segment, \(k\log(|w|/s)<1.126\). The gamma density of shape \(k\) at the real mesh \(bs\), \(b\ge1\), has sum below \(1.05\) times its maximum. Indeed let \(m=k-1\) be the mode. Relative to the maximum, points at distance \(y\) from \(m\) have density at most \(\exp[-y^2/(2(m+y))]\) on either side, using the log derivative of the density. Apart from one closest point, mesh points occur in pairs with distances at least \((j-1/2)s\) for \(j\ge1\). The exponents are at least \(3.7(2j-1)\) for \(s>6.27\sqrt k\) and \(k\ge100\). Their geometric sum is below \(.05\). Thus the gamma formula for \(H'\) gives \(\pi|H'|<.42\) throughout the segments. The same estimate applies to the principal pole segment at the outer phase point \(s_*>2\sqrt n\). For enclosed poles, \((p^2-1)S^2\le2/k\) gives decay \(|z_p|^n\le e^{-.49(p^2-1)}\). The amplitude ratio is at most \(e^{.42(p+1)}\). The weighted sum of nonprincipal terms divided by the principal pair amplitude is below \(.33\), using \(p=3\) separately and the decreasing integral beyond \(5\). The unweighted sum is below \(.11\).
+
+For \(10\le k<100\), a nonprincipal pole enclosed by \(R/r\le1+1/k\) forces \(s>6\sqrt k\), and the vertical log-ratio bound is \(k\log(|w|/s)<1.14\). When \(s\ge\max(50,2k)\) the Poisson lower-tail estimate yields \(\pi|H'|<.02\). In the complementary regime the simpler gamma density sum bound gives \(\pi |H'|<2\) for \(k\le49\) and \(.82\) for \(50\le k<100\). In these respective regimes \(s<98\) or \(s<198\), so \(nS^2>10\) or \(nS^2>2.5\). The decay \(|z_p|^n\le e^{-.44 nS^2(p^2-1)}\) compensates for these larger phase bounds, giving weighted nonprincipal error below \(.11\) in all three cases. The outer phase point \(s_*>200\) always meets the small phase bound. For \(4\le k\le9\) the previous contour's weighted sum is below \(.42\) and the outer phase check is unchanged.
+
+\subsection{Consecutive sign and degree count}
+
+Write \(Y_j\) for the common normalization from the wider-circle proof, \(\gamma=\Im G(w_1)\) and \(\Psi=(n+1)\theta-\gamma\). The principal pair gives \(\cos\Psi\) in the old row. Subtracting \(C Y_n\) from \(Y_{n+1}\) multiplies each common residue by \(z_p-C\), and the principal pair gives \(-S\sin\Psi\). The circle errors and residue terms above give throughout this range
+
+\[
+|Y_n-\cos\Psi|<.20,\qquad
+ |Y_{n+1}-C Y_n+S\sin\Psi|<.77 S.
+\]
+
+At an integer phase hit the value has the principal sign. At an old zero between consecutive integer phase levels, \(|\sin\Psi|\ge\sqrt{1-.20^2}>.77\), which gives the required actual next-row sign. The first-hit proof therefore applies with precisely the same exterior and central endpoints. Reflection and degree exhaustion give all simple old roots and the actual next-root order. The theorem concerns only the stated aspect range.
+
+Run \texttt{python3\ -I\ -B\ check.py} for the scalar comparisons. It uses rational exponential and logarithm enclosures. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fourier-circle/output.txt}{Recorded output}
+
+\href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fourier-circle/review.md}{Independent review} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fourier-circle/check-independent.py}{Independent checker} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fourier-circle/independent-output.txt}{Independent output}
+
+\section{Exact long-cycle excedance interlacing through size 250}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix}{Proof data and checks}
+
+For every \(3\le k\le n\le250\), the nonzero roots of the minimum-cycle-length excedance rows at \(n\) and \(n+1\) are simple, negative and strictly interlace. The computation checks the remaining 7,021 pairs with \(4\le k\le\lfloor n/4\rfloor\). The earlier results cover old size \(n\le4k-1\) at each threshold and all sizes at \(k=3\). \href{https://www.symmetricfunctions.com/realRootedWords.htm\#conjLongCycleExcedances}{Original conjecture} · \href{https://github.com/ProgramComputer/open-math-research/issues/4}{Tracking issue} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/three-cycle-complete.md}{Three-cycle theorem} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fixed-threshold.md}{All-size threshold-three proof}
+
+\subsection{Exact polynomial and change of coordinate}
+
+Write \(Q_{n,k}=E_{n,k}/t\), where \(E_{n,k}\) sums the excedance monomials over permutations whose cycles all have length at least \(k\). For each fixed ordered label set of size \(\ell\) the weighted sum over single cycles is \(tA_{\ell-1}(t)\). To see this, write the cycle starting at its greatest label and read the remaining entries in cycle order. The greatest entry contributes no excedance, its predecessor contributes one, and on the other edges excedances are ascents of the remaining word. The distribution of ascents equals the Eulerian distribution.
+
+The cycle containing the least label gives the exact recursion
+
+\[
+Q_{n,k}= A_{n-1}+t\sum_{\ell=k}^{n-k}\binom{n-1}{\ell-1}A_{\ell-1}Q_{n-\ell,k}.
+\]
+
+Set \(d=n-2\). Multiplying the basis elements \(t^j(1+t)^{d-2j}\) adds their indices and their formal degrees. Thus the recurrence works directly in the gamma variable with the same binomial factors and a shift by one in every summand with two factors. For \(A_r\) at formal degree \(r-1\), its usual Eulerian recurrence gives
+
+\[
+g_{r,j}=(j+1)g_{r-1,j}+2(r-2j)g_{r-1,j-1}
+\]
+
+with \(g_{1,0}=1\) and zero out-of-range coefficients. In particular the reduced row has degree \(d\), is reciprocal, and has constant and leading coefficient one. Its gamma polynomial \(G_{n,k}\) has degree \(\lfloor d/2\rfloor\) by its single-cycle contribution, and the checker also tests the degree explicitly.
+
+On \(0<y<1\),
+
+\[
+Q_{n,k}(-y)=(1-y)^dG_{n,k}\left(-\frac{y}{(1-y)^2}\right).
+\]
+
+The map \(v=y/(1-y)^2\) is strictly increasing onto \((0,\infty)\). A strict bracket for a positive root of \(G_{n,k}(-v)\) gives one negative root in \((-1,0)\) and one in \((-\infty,-1)\) by reciprocation. For odd \(d\), there is also exactly one central root \(-1\), because the top gamma coefficient is nonzero. For even \(d\), the same coefficient gives a nonzero value at \(-1\).
+
+\subsection{Sign certificate}
+
+The constant term in the gamma coordinate is one. For each old row the checker maintains sorted disjoint strict rational brackets, one for each positive gamma root, with alternating endpoint signs. The number of brackets equals its gamma degree, so there are no additional roots or multiplicities. For the next row it refines each old bracket until both endpoints have the expected next-row sign \((-1)^i\), where \(i\) starts at one in increasing \(v\) order. It then constructs new brackets in \((0,a_1)\) and each \((b_i,a_{i+1})\), where \((a_i,b_i)\) is the refined old bracket. If the new gamma degree increases by one, it also requires a strict bracket beyond the last old bracket. In each new bracket the endpoint signs are opposite by construction. Explicit zero evaluation at an old midpoint is handled by shrinking both endpoints towards it. The old bracket already contains just one root, so the signs on either side are preserved. All arithmetic in the endpoints is exact.
+
+If the old degree \(d\) is even, both gamma rows have the same degree. New then old roots alternate in increasing \(v\), and the new row has the central root. If \(d\) is odd, the new gamma row has one more root, including the extra bracket toward \(v=\infty\). The old row has the central root. Both orders give strict consecutive interlacing after reflection. The constant gamma polynomial at size 3 (where $P_3=1+t$) supplies degree-zero bootstrap brackets for the single-cycle sequence. Subsequent sizes before \(4k\) are used to propagate the brackets.
+
+For a sign query, Python-FLINT evaluates the polynomial at the rational point using certified Arb enclosure arithmetic. If the enclosure excludes zero, its sign is rigorous. Otherwise the checker evaluates the same polynomial as a rational number and compares to zero exactly. No root solver or Sturm chain is needed. The loop limit causes a hard failure if sign brackets fail to separate.
+
+The independent coefficient checker constructs rows by adding cycle lengths in succession with the exact multinomial factors for repeated cycles. It computes ordinary Eulerian polynomials from a separate coefficient recurrence, expands the gamma side back to ordinary coefficients, and requires full vector equality.
+
+\subsection{Replay}
+
+Run from this directory with Python-FLINT 0.9.0 and FLINT 3.6.0. The certificate cap is inclusive on the old size, so these runs include the next row at size 251. The coefficient cross-check uses 101 as its row-size cap.
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python -B certify.py 250
+python -B certify-rolling.py 250
+python -B cross-check.py 101
+python -B verify-independent.py
+\end{Verbatim}
+
+The independent check enumerates cycle partitions, compares 37 full vectors against the certifier, and uses Sturm chains directly on the original polynomials to isolate 436 roots across ten sample pairs. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/independent-output.txt}{Representative check output} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/independent-rolling-replay.txt}{Full independent rolling replay} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/independent-cross-check-replay.txt}{Ordinary-vector replay}
+
+This is an exact finite calculation. A whole range beyond the tested cap would require a further completed replay or a theorem.
+
+\subsection{Completed range and performance}
+
+Both complete replays certify all 7,021 pairs with \(4\le k\le \lfloor n/4\rfloor\) and old size \(n\le250\). The pair count is \(\sum_{k=4}^{62}(251-4k)\) and the old-root count is \(\sum_{k=4}^{62}\sum_{n=4k}^{250}(n-2)=1{,}190{,}089\). Together with the published all-size \(k=3\) and \(n\le4k-1\) results, this covers every allowed threshold through old size 250. The logs report 4,603,257 sign queries and three exact rational fallbacks. The counters include setup from row size \(k\) through \(4k-1\) and exclude transient single-cycle bootstrap objects below size \(k\). The independent ordinary-vector calculation checked 1,925 full rows through size 101. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/cross-check-output.txt}{Ordinary coefficient log}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Coefficient generation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Wall time
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Maximum resident set size
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Output
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cycle containing the least label & 86.51 s & 38.6 MB & \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/output-250.txt}{Sign log}, \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/resource-250.txt}{timing} \\
+Descending cycle-length threshold & 37.98 s & 40.1 MB & \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/rolling-output-250.txt}{Sign log}, \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/finite-prefix/rolling-resource-250.txt}{timing} \\
+\end{longtable}
+}
+
+The rolling engine takes the rows at threshold \(k+1\) and adds \(h\) cycles all of size \(k\) with multiplicity \(\binom{n}{hk}(hk)!/((k!)^h h!)\). Raise the cycle gamma polynomial to power \(h\), multiply by the residual gamma row, and shift the result by \(h\). If the residual is empty the shift is \(h-1\), accounting for removing the common \(t\). Updating row sizes in descending order keeps the residual at threshold \(k+1\) until it is used. Both runs matched the pair counts, root counts and sign-query counts separately at all 59 thresholds. The coefficient generation and ordinary-vector cross-check are distinct from the root certificate, which both benchmark runs share.
+
+In the rolling run the sum of reported generation times is a small fraction of total time. The outstanding cost is repeated signed evaluation, and the measurement at 250 does not establish feasibility through the published analytic cutoff.
+
+\section{Low-height exterior certificate from dominant monomials}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior}{Proof data and checks}
+
+For old size \(n\) and minimum cycle size \(k\), put \(H=\lfloor7\sqrt n/20\rfloor\). The certificate treats the actual consecutive pair at fixed \(k\). It certifies the first \(H\) old roots in increasing modulus as simple and negative, with their signs in the new reduced row equal to \((-1)^h\) at rank \(h\). It also certifies that the new root of rank \(h\) lies strictly before the old root, and all remaining new roots lie after the old root, in modulus. The last old root in the front is before the common-circle entrance \(t_{\ast}=-\exp[-\pi\cot((H+5/6)\pi/n)]\). Reflect for the far end. This supplies an exterior input, with the central and middle roots requiring a separate argument.
+
+\subsection{Certificate}
+
+Use the exact positive coefficients \(c_p=[t^p]E_{n,k}\) and \(c_p^{\prime}=[t^p]E_{n+1,k}\). At index \(h\) form the rational adjacent balances \(u=c_h/c_{h+1}\) and \(v=c_h^{\prime}/c_{h+1}^{\prime}\). Certify \(v<u\) and then set \(L=(u+v)/2\), \(R=u+(u-v)/2\). For both rows the test bounds the sum of the moduli of all monomials except the two at \(h,h+1\) on the circles of radii \(L\) and \(R\). The four required strict dominances are
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Row & At \(L\) & At \(R\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Old & \(c_h L^h\) & \(c_{h+1}R^{h+1}\) \\
+New & \(c_{h+1}^{\prime}L^{h+1}\) & \(c_{h+1}^{\prime}R^{h+1}\) \\
+\end{longtable}
+}
+
+Each entry exceeds the sum of all other monomial moduli in its row at its indicated radius. Rouché's theorem counts \(h,h+1\) zeros of the old row in the two disks and \(h+1\) of the new row in each. There are no zeros on the circles. The zero at zero is included in each count. The old annulus therefore has exactly one root counting multiplicity. The dominant monomials give opposite old signs at \(-L,-R\), so this root is negative, simple and of rank \(h\) in modulus. The new polynomial is nonzero throughout the annulus and has the sign of \(c_{h+1}^{\prime}(-L)^{h+1}\) at its old root. Division by \(t\) yields \((-1)^h\). The counts also establish the assertion about the new roots' moduli. If the middle theorem is used to verify all roots, these counts give the ordinary strict order at both ends.
+
+Use computed terms from \(p=\max(1,h-3)\) to \(p=h+4\). Any omitted nonnegative coefficient is at most \(p^N\) in a size \(N\) row. Cut each cycle at the ascents, which are precisely the excedance edges. There are \(p\) nonempty decreasing runs in total since every cycle has length at least three. Label the runs by \(p\) distinct colors. The assignment of the \(N\) labels to colors and the successor permutation on the colors jointly determine the original permutation. Each run is read in decreasing order, and its successor is recorded by that permutation on colors. Thus each original permutation yields \(p!\) distinct pairs of assignments and successor permutations, among at most \(p^N p!\) such pairs. This is the coefficient bound used in the published front result.
+
+The sequence \(p^N y^p\) for \(y=L,R\) has decreasing successive forward ratios. Each omitted tail is consequently bounded by its first term divided by one minus the ratio to the second term (when proceeding away from the retained interval). Each ratio is tested to be strictly below one. Arb checks the rational dominances by outward enclosure and checks the trigonometric entrance by the same interval arithmetic. An undecidable inequality counts as a failure. The last right radius comparison \(R_H<|t_{\ast}|\) suffices because every smaller old root has modulus below the rank \(H\) root.
+
+For \(n\ge251\), the entrance itself has \(n\sin^2\theta_{\ast}>1\). In fact \(\sqrt n\ge15\) gives \((61/180)\sqrt n<h+5/6\le (73/180)\sqrt n\) for \(h=H\), so \(\theta_{\ast}\le(73/2700)\pi<.086\) and \(\sqrt n\sin\theta_{\ast}\ge (61/180)\pi(1-.086^2/6)>1\). Phase modulation still has to be checked in the middle argument.
+
+\subsection{Coefficient generation}
+
+Let \(A_{j-1}\) be the ordinary Eulerian row at size \(j-1\). A single \(j\)-cycle on fixed labels contributes \(tA_{j-1}\). Start above half the maximal new size, where every nonzero row is single-cycle. On descending from cutoff \(k+1\) to \(k\), add \(a\) cycles all of size \(k\) with multiplicity \(\binom{N}{ak}(ak)!/((k!)^a a!)\). Multiply their weights and the residual row at cutoff \(k+1\). On the reduced rows \(E/t\), the shift is \(a\) when the residual is nonempty and \(a-1\) when it is empty. Updating sizes in descending order retains the required old residual. Polynomial arithmetic is over exact integers, truncated only above the retained prefix.
+
+Run with python-flint 0.9.0, FLINT 3.6.0.
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python check.py 251 1000
+python check-prefix.py
+\end{Verbatim}
+
+The primary run selects only \(k\ge4\) and \(n\ge4k\), since the reviewed lower-cycle theorem covers the other pairs. Old sizes through 250 were separately certified in full by reciprocal reduction. The prefix cross-check uses the independent insertion recurrence for its specified cutoff sample. The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior/review.md}{independent review} links a separate replay covering the entire certified range.
+
+\subsection{Completed range}
+
+All 114,750 remaining pairs with old size \(251\le n\le1{,}000\) passed, a total of 991,894 tested exterior ranks on one side. The run used 104.70 seconds and 51.0 MB of maximum resident memory. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior/check-251-1000.txt}{Sign log}
+
+The independent insertion comparison matched 15,685 whole width-15 prefixes through row 1,001 at 17 cutoffs. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior/prefix-output.txt}{Coefficient replay}
+
+The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior/fast.py}{four-term replay} retains only indices from \(\max(1,h-1)\) to \(h+2\), with the same geometric majorants beginning one index earlier. For small cutoffs it uses the insertion recurrence to generate all rows in a single pass. It repeated the complete calculation in 34.57 seconds and 52.8 MB maximum resident memory. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior/fast-251-1000.txt}{Sign log}
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python fast.py 251 1000
+\end{Verbatim}
+
+\section{Uniform exterior signs at heights 1,001--9,999 and aspect at least 20}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/high-exterior}{Proof data and checks}
+
+Let \(E_{n,k}(t)\) enumerate permutations by excedances when every cycle length is at least \(k\), and put \(P_n=E_{n,k}/t\) at fixed \(k\). For \(1001\le n<10{,}000\), \(k\ge3\), and \(n/k\ge20\), let \(H=\lfloor7\sqrt n/20\rfloor\). The first \(H\) old nonzero roots in modulus are simple and negative, and the actual next-row sign at old rank \(h\) is \((-1)^h\) for \(P_{n+1}\). The new root of rank \(h\) lies before the old one in modulus and all higher new ranks lie after it. The entire old front lies strictly before the common-circle sample at angle \((H+5/6)\pi/n\) and the first integer-phase middle sample \((H+1)\pi/n\). Reciprocation gives the other end. This supplies the exterior input to a separately certified middle argument.
+
+\subsection{Run colors and a uniform coefficient floor}
+
+Write \(\alpha_{N,p}=[t^p]E_{N,k}/p^N\), the run-color acceptance probability. With \(p\) colors, assign the labels independently and uniformly and take an independent uniform permutation of the colors. Each color cycle collects all labels assigned to its colors. The acceptance probability \(f(N,p,k)\) tests minimum cycle lengths alone. The further run boundary and nonempty-color conditions give
+
+\[
+0\le f(N,p,k)-\alpha_{N,p}\le2p\exp[-\lfloor N/2\rfloor/p].
+\]
+
+Indeed every color appearing in both halves of the labels suffices for all these conditions, and the complementary event is bounded by a union bound. These are the same encoding and coupling as in the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/effective-front.md}{effective exterior proof}.
+
+For \(1001\le N\le10{,}000\), \(N/k\ge20\) and \(p\le\lfloor7\sqrt N/20\rfloor+1\), we claim \(\alpha_{N,p}>.30\). The case \(p=1\) has \(\alpha_{N,1}=1\). For \(p\ge2\), condition the color permutation to have no fixed color. Its probability \(d(p,2)\) belongs to \([1/3,1/2]\) by the elementary cycle-probability bounds. A full color cycle cannot fail. For \(2\le j<p\), the conditional expected number of \(j\)-cycles is at most \(3/(2j)\): it is \(d(p-j,2)/(j d(p,2))\) and vanishes if the residual size is one. A \(j\)-cycle has mean \(jN/p\) assigned labels. For \(v=\sqrt N\), use \(p\le .35v+1\le .382v\) and \(v\le100\) to bound the binomial lower-tail exponent by
+
+\[
+\frac{jN}{2p}\left(1-\frac{p}{20j}\right)^2
+\ge\frac{jv}{2(.382)}(.975-.00875v)^2>1.3j.
+\]
+
+The last function of \(v\), without \(j\), has its minimum at an endpoint of \([31.25,100]\) because the derivative changes from positive to negative. The conditional union bound is at most \((3/4)e^{-2.6}/(1-e^{-1.3})<.08\). Subtracting the word-boundary error gives \(\alpha_{N,p}>.30\), since \(1/3\) times the success probability exceeds \(.30\) even after subtracting \(.001\). All probability estimates here apply to both the old and new central coefficients.
+
+\subsection{Appending one label}
+
+For \(p\le\sqrt n/2\) we have the uniform absolute estimate
+
+\[
+p|\alpha_{n+1,p}-\alpha_{n,p}|<.1 .
+\]
+
+To see this, append a uniform color to the old word with the color permutation unchanged. Acceptance can only increase for the minimum-size event, and a newly accepted word must hit an old color cycle with exactly \(k-1\) assigned labels. Summing over possible marked cycles gives
+
+\[
+0\le p(f(n+1,p,k)-f(n,p,k))
+\le\sum_{j=1}^{p-1}b(j/p),\qquad
+b(y)=\binom n{k-1}y^{k-1}(1-y)^{n+1-k}.
+\]
+
+Here the old mean count \(1/j\) of \(j\)-cycles cancels their hit probability \(j/p\) after multiplication by \(p\). In the case \(k\le n/(2p)\) a geometric lower-tail bound gives \(\sum_{j\ge1}e^{-jn/(8p)}\), using \(n/p\ge2\sqrt n\). Otherwise \(k-1\ge31\) and the maximum of the unimodal kernel is bounded by
+
+\[
+\max b\le
+\frac{e^{1/(12n)}}{\sqrt{2\pi(k-1)(1-(k-1)/n)}}<.075 .
+\]
+
+This is the ordinary Stirling bound at the continuous mode, with \(1-(k-1)/n\ge19/20\). The sum of the kernel values on the \(1/p\) lattice is at most its maximum plus \(p\) times its integral, which is \(p/(n+1)<.016\) by the beta integral. In passing from \(f\) to \(\alpha\), the two word-boundary errors after multiplication by \(p\) cost at most \(n\exp[-(n-1)/\sqrt n]<.001\) uniformly. This proves the estimate, and \(p=1\) in fact has zero difference.
+
+\subsection{Root brackets and actual next signs}
+
+For \(1\le h\le H\), set \(\rho=\alpha_{n,h}/\alpha_{n,h+1}\), \(u=\rho(h/(h+1))^n\), and
+
+\[
+F(z)=\frac{E_{n,k}(uz)}{\alpha_{n,h}h^n(uz)^h}.
+\]
+
+The central terms are \(1,z\), and \(\max(\rho,\rho^{-1})<10/3\). The outward geometric ratios for the pure monomial bases are at most \(q=e^{-n/(h+1)^2}<1/900\): the first ratios have exact bases \(1-1/h^2\) and \(1-1/(h+1)^2\), and the successive outward ones decrease. All coefficients satisfy \(0\le\alpha_{n,p}\le1\), so ratios to the respective central coefficient are at most \(10/3\). At modulus between \(r_-\) and \(r_+\) put \(s_0=q(10/3)\max(r_+,1/r_-)\). Then the absolute tail bound is \((10/3)(1+r_+)s_0/(1-s_0)\). It is below \(.05\) on \(|z+1|=.05\), below \(1/2\) at \(|z|=1/2\), and below 2 at \(|z|=3\). Rouché's theorem on \(z^{h-1}F(z)\) gives one root in the disk about \(-1\), and \(h-1\) and \(h\) roots within the two concentric circles. Consequently the root in the annulus is negative, simple and of rank \(h\). The same analysis applies to the next row with its own adjacent balance \(u_{n+1}\), since its central coefficient floor holds through size \(10{,}000\).
+
+At the real old root \(t=uz\), divide \(E_{n+1,k}(t)-hE_{n,k}(t)\) by \(\alpha_{n,h}h^n t^h\). The old normalized terms acquire weight \(p-h\) and give the central contribution \(z<-.95\). The remaining terms from the size change have coefficients \(p(\alpha_{n+1,p}-\alpha_{n,p})\) on the same pure monomial scales. For the two central terms their absolute sum is at most \((1+1.05)/3\). On the root disk we may take the geometric ratio \(s=1/250\). The weighted old tails cost at most
+
+\[
+\frac{10}{3}\left(\frac{s}{(1-s)^2}
++1.05\big((1-s)^{-2}-1\big)\right)<.05.
+\]
+
+The noncentral changes with \(p\le\sqrt n/2\) contribute below \((1+1.05)s/(3(1-s))<.003\). All other indices have \(p=h+1+l\) with \(l\ge4\) and \(p<5l\), since \(h+1\le.35\sqrt n+1\le.382\sqrt n\). Use \(|\alpha_{n+1,p}-\alpha_{n,p}|\le1\) and sum \((10/3)(1.05)\sum_{l\ge4}5l s^l<.001\). Together these errors are below \(.95\), so the scaled next row is negative and \(P_{n+1}(t)\) has sign \((-1)^h\). This step works directly with the actual consecutive rows.
+
+For order, the old coefficient ratio \(\alpha_{n+1,p}/\alpha_{n,p}\) is in \([5/6,7/6]\) at central \(p\ge2\), and equals one for \(p=1\). Consequently \(|t|/u_{n+1}\in(1/2,3)\), multiplying the old factor \(|z|\in(.95,1.05)\) by the adjacent ratios and by \((h+1)/h\). At \(t=-u_{n+1}/2\) the same Rouché tail bound gives sign \((-1)^{h-1}\) for \(P_{n+1}\). Its unique annulus root is therefore closer to zero than the old root. All its remaining higher ranks are outside the larger annulus radius.
+
+\subsection{Phase join}
+
+The last old exterior root has modulus below \((7/2)(H/(H+1))^n\). At \(\theta_{\ast}=(H+5/6)\pi/n\) one has \(\pi\cot\theta_{\ast}<n/(H+5/6)\). The integral of \(1/(H+x)\) over \([0,1]\) is at least its value at the midpoint by convexity, so
+
+\[
+n\left(\log(1+1/H)-\frac1{H+5/6}\right)
+\mathrel{>}\frac{n}{3(H+1)^2}\ge\frac1{3(.382)^2}>\log(7/2).
+\]
+
+This places the entire old front before the common-circle entrance. The integer sample \((H+1)\pi/n\) is later. The sine bound gives \(n\sin^2\theta_{\ast}>1\) and \(n\sin^2((H+1)\pi/n)>6/5\), using \(.34\sqrt n<H+5/6\), \(.35\sqrt n<H+1\), and both angles below \(.039\). The common-circle entrance also has \(\pi\cot\theta_{\ast}>2\sqrt n\) by the cosine bound. Reflecting across \(t=-1\) gives the exterior signs and rank order on the other half-axis.
+
+Run \texttt{python3\ -I\ -B\ check.py} here for the rational scalar checks. No polynomial roots are tested by this checker. The proof controls continuous root brackets via the displayed inequalities.
+
+\section{Middle-root signs at sizes 251 through 9,999}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/middle}{Proof data and checks}
+
+Fix integers \(251\le n<10000\), \(4\le k\) and \(n/k\ge20\). Let \(E_{N,k}\) be the excedance enumerator of permutations whose minimum cycle length is at least \(k\). Put \(t=-e^{-s}\), \(r^2=s^2+\pi^2\), \(\theta=\arg(s+i\pi)\) and \(S=\sin\theta=\pi/r\). The following sign comparison holds throughout the continuous interval \(nS^2\ge1\) on the half-axis \(s\ge0\). With the common positive normalization \(Y_N\) and phase \(\Psi=(n+1)\theta-\Im G_s(s+i\pi)\) from the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/fixed-threshold.md}{coefficient formula},
+
+\[
+|Y_n-\cos\Psi|<0.05,\qquad
+|Y_{n+1}-\cos\theta\thinspace Y_n+S\sin\Psi|<0.12 S .
+\]
+
+It follows that the actual next row has the strict principal sign at each old root between consecutive phase levels. At \(\theta_{\ast}=(\lfloor7\sqrt n/20\rfloor+5/6)\pi/n\) we have \(n\sin^2\theta_{\ast}>1\) and \(\Psi<(\lfloor7\sqrt n/20\rfloor+1)\pi\). Thus the usual first-hit and degree argument gives the full consecutive interlacing theorem for any pair in this range once its exterior root signs and count before \(\theta_{\ast}\) are certified.
+
+\subsection{Two bounds for each Taylor coefficient}
+
+Use \(G_s(w)=\sum_{j=1}^{k-1}g_j(s)w^j\), the Taylor polynomial of the logarithm \(\log((1+e^{w-s})/(1+e^{-s}))\). On a height interval \(u\le s\le v\), set \(r_v=\sqrt{v^2+\pi^2}\). We seek upper bounds \(c_j\) for \(|g_j(s)|r^j\). The linear coefficient gives \(c_1=r_v/(1+e^u)\). For \(j\ge2\) the logarithmic derivative has the simple-pole expansion, whence
+
+\[
+|g_j(s)|r^j\le\frac{2}{j}\sum_{p=1,3,\ldots}
+\left(\frac{v^2+\pi^2}{v^2+p^2\pi^2}\right)^{j/2}.
+\]
+
+Indeed the ratio before taking the power increases with \(s\). Keep \(p\le31\); in the remaining sum keep \(j-2\) powers at \(p=31\) and bound the two remaining powers by \(r_v^2/(p^2\pi^2)\). The monotone half-integral bounds \(\sum_{p>31,\ p\text{ odd}}p^{-2}\) by \(1/62\).
+
+On \(u\ge2\) we have a second bound by expanding the logarithm in powers of \(e^{-s}e^w\) at zero and taking absolute coefficients,
+
+\[
+|g_j(s)|r^j\le\sum_{a\ge1}e^{-au}(ar_v)^j/(a\thinspace j!).
+\]
+
+At frequency \(a\) the ratio of the next term to the current term is at most \(\exp((j-1)/a-u)\). For \(au\ge2j\) bound the whole remaining series by its first term divided by \(1-e^{-u/2}\). Take the smaller of the two upper bounds for each degree. Estimates that separately bound the entire series need not attain their maxima at the same height.
+
+\subsection{A circle for both adjacent rows}
+
+A threshold group \(K\le k\le L\) has \(A=1+3/K\). On every circle of radius \(R\le(1+3/k)r\) the quotient of the numerator magnitudes satisfies
+
+\[
+\log\frac{\max_{|w|=R}|e^{G_s(w)}|}{|e^{G_s(s+i\pi)}|}
+\le \sum_{j=1}^{L-1}c_j(A^j+1).
+\]
+
+All poles have the form \(w_p=s+ip\pi\), \(p\) odd. If \(1+8\pi^2/r_v^2>(1+4/K)^2\), take \(R=(1+3/k)r\). Its distance to each pole is at least \(r/k\) since the nearest nonprincipal radius exceeds \((1+4/k)r\).
+
+Otherwise select a radius in \([r(1+2.7/k),r(1+3/k)]\). Subdivide this interval at every distinct enclosed pole radius in its interior. There are at most \(D=2+(1+3/K)r_v/(2\pi)\) resulting intervals, since the positive pole imaginary parts are \(\pi,3\pi,\ldots\). The midpoint of the widest interval is at distance at least \(0.15 r/(kD)\) from every pole, including exterior poles. Choose this circle for both adjacent coefficients.
+
+If a circle has distance at least \(\delta\le1/2\) from the poles, then \(|1+e^{w-s}|^{-1}\le4/\delta\). For \(|\Re(w-s)|\ge\delta/2\) use \(1-e^{-\delta/2}\ge\delta/4\). Otherwise the distance of the imaginary part from an odd multiple of \(\pi\) is at least \(\sqrt3\delta/2\), and the squared modulus is \((1-e^x)^2+4e^x\sin^2(y/2)\) for \(x=\Re(w-s)\) and the nearest imaginary displacement \(|y|\le\pi\). The chord bound for the sine gives the claim. Cap the chosen physical distance at \(1/2\).
+
+In the normalized coefficient formula the circle error at \(N=n\) or \(n+1\) is at most \(r(r/R)^n/(2|e^{G_s(w_1)}|)\) times the maximum modulus of \(e^{G_s(w)}/(1+e^{w-s})\). After division by \(S\), the prefactor \(2r/(S\delta)\) is at most the larger of \(4r_v^2/\pi\) and \(2Lr_v/\pi\) on the first circle. On the second use the larger of \(4r_v^2/\pi\) and \((40/3) Lr_vD/\pi\). For \(b=3\) or \(2.7\) respectively, the exponent \(n\log(R/r)\) is bounded below by
+
+\[
+\max\left(\max(251,1+u^2/\pi^2)\log(1+b/L),\quad 20K\log(1+b/K)\right).
+\]
+
+This uses monotonicity of \(k\log(1+b/k)\). The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/middle/check_amplitude.py}{interval checker} verifies the resulting error is less than \(S/100\) for both rows. Its 61 integer threshold groups cover \(4\) through \(499\). Its 630 real height intervals cover \(0\) through \(315\), since \(nS^2\ge1\) implies \(s\le\pi\sqrt{9998}<315\).
+
+\subsection{Adding the enclosed poles}
+
+The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/middle/phase/README.md}{vertical estimate} bounds the summed nonprincipal residues weighted by \(p\) by \(0.1\) (a finer replay gives \(0.08\)). Thus the old value error is below \(0.01+0.1/3<0.05\). Subtracting \(\cos\theta\) times the old row from the true next row multiplies a common residue by \(z_p-\cos\theta\), where \(z_p=r/w_p\) and \(|z_p-\cos\theta|\le pS\). Its nonprincipal cost is below \(0.1S\), and the two circle errors cost less than \(0.02S\). At an old zero, \(|\sin\Psi|\ge\sqrt{1-0.05^2}>0.12\), yielding the actual sign throughout each open integer phase gap. The entrance and the central phase allow the first-hit argument in the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/effective-uniform.md}{original uniform comparison}.
+
+The programs use python-flint 0.9.0 with FLINT 3.6.0 for rigorous real ball arithmetic. The reported decimal maximum in the amplitude output is informational. Every pass is decided by a strict interval comparison.
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python -I -B check_amplitude.py --x 20
+python -I -B phase/check.py
+python -I -B phase/check-independent.py
+\end{Verbatim}
+
+\section{Vertical phase and enclosed residues at old sizes 251 through 9,999}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/middle/phase}{Proof data and checks}
+
+Let \(251\le n<10{,}000\), \(k\ge4\), \(n/k\ge20\), \(s\ge0\), \(r^2=s^2+\pi^2\), \(S=\pi/r\), and \(w_p=s+ip\pi\) for odd \(p\). Assume \(nS^2\ge1\) and \(R\le (1+3/k)r\). For the numerator \(T_s=e^{G_s}\) of the common-circle coefficient formula, the weighted sum over all enclosed positive nonprincipal poles satisfies
+
+\[
+\sum_{\substack{p\ge3\text{ odd},\quad |w_p|\le R}}
+p\left(\frac r{|w_p|}\right)^{n+1}
+\left|\frac{T_s(w_p)}{T_s(w_1)}\right| < \frac1{10}.
+\]
+
+The bound includes poles at the limiting radius, so it applies to every allowed choice of pole-avoiding circle. It gives the same bound on the nonprincipal contribution to the common-residue contrast after division by \(S\), since \(|z_p-C|\le pS\). The unweighted contribution to the old row is below \(1/30\). Circle integration errors are a separate input.
+
+\subsection{Interval estimate}
+
+Put \(m=k-1\) and \(a_k=6/k+9/k^2\). A nonprincipal pole can be enclosed only if \(p^2-1\le a_k(1+s^2/\pi^2)\). Since \(a_k\le33/16\), this excludes all such poles for \(s\le5\). In particular no logarithm at \(s=0\) is needed. The inequality \(nS^2\ge1\) gives \(s<315\) at the top size. The enclosure condition also gives \(p<145\).
+
+For \(s>0\), the established expansion at the odd poles is \(G_s(w_p)=-\log(1+e^{-s})-H(w_p)\) with
+
+\[
+H(w)=\sum_{a\ge1}\frac{e^{-aw}}{a}
+\sum_{j=0}^{m}\frac{(aw)^j}{j!}.
+\]
+
+Differentiation cancels all terms except the highest power. The exponential series and its derivative converge locally on \(\Re w>0\). With \(D_m(s)=\sum_{a\ge1} e^{-as}(as)^m/m!\),
+
+\[
+|H'(s+iy)|\le D_m(s)(1+y^2/s^2)^{m/2}.
+\]
+
+Integrate between \(w_1\) and \(w_p\) on the vertical segment, of length \(\pi(p-1)\). The real part of \(H(w_1)-H(w_p)\) is therefore at most \(\pi(p-1)D_m(s)(1+p^2\pi^2/s^2)^{m/2}\). This yields the required exponential bound on the numerator ratio.
+
+For an integer box \(s\in[l,h]\subset[5,315]\), let \(P=157/50<\pi<Q=22/7\). Use only odd \(p\ge3\) with \(p^2-1\le a_k(1+h^2/P^2)\). For a density term at frequency \(a\) maximize \(e^{-t}t^m/m!\) at \(t=m\) clipped to \([al,ah]\). For frequencies \(a\ge A=\max(1,\lceil2m/l\rceil,\lceil180/l\rceil)\), use the Poisson lower tail at half the mean. This gives \(e^{-as}(as)^m/m!\le e^{-al/8}\), and the remaining sum is geometric. Call the total bound \(D\).
+
+Put \(n_0=\max(251,20k,1+l^2/Q^2)\) and \(u=(p^2-1)P^2/(P^2+h^2)\). The logarithm of the radial power is at most \(-(n_0+1)\log(1+u)/2\). The upper bound \((1+3/k)^2(1+\pi^2/s^2)\) on \(|w_p|^2/s^2\) supplies a second choice for the vertical factor. Thus the upper bound on the summand in the displayed result is
+
+\[
+p\exp\left[-\frac{n_0+1}{2}\log(1+u)
++Q(p-1)D(1+b)^{m/2}\right],
+\qquad
+b=\min\left(\frac{p^2Q^2}{l^2},
+(1+a_k)(1+Q^2/l^2)-1\right).
+\]
+
+The checker evaluates these upper bounds with rigorous Arb enclosures. Each strict inequality compares the upper end of the enclosed bound with the claimed cap. The integer boxes cover the whole continuous angle range after the analytic exclusions. The bound uses the lower size allowed at each box, so it applies simultaneously to all integers \(n\) without testing individual angles or row sizes.
+
+\subsection{Exterior phase join}
+
+This part applies to all \(n\ge251\) when \(n/k\ge20\). Let \(H_0=\lfloor7\sqrt n/20\rfloor\) and \(\theta_{\ast}=(H_0+5/6)\pi/n\). Using \(\sqrt n>15\), its phase numerator \(H_0+5/6\) lies between \((61/180)\sqrt n\) and \((73/180)\sqrt n\). The elementary sine and cosine Taylor inequalities give \(\theta_{\ast}<.086\), \(n\sin^2\theta_{\ast}>1\) and \(s_{\ast}=\pi\cot\theta_{\ast}>(12/5)\sqrt n>38\). On the segment from \(s_{\ast}\) to \(s_{\ast}+i\pi\),
+
+\[
+k\log\frac{|s_{\ast}+iy|}{s_{\ast}}\le\frac{k\pi^2}{2s_{\ast}^2}<.043.
+\]
+
+For \(k\ge25\), unimodality and mesh spacing give \(D_{k-1}(s_{\ast})\le1/s_{\ast}+1/\sqrt{2\pi(k-1)}<1/38+1/12\). Precisely, omit a largest mesh value and charge every other term to the integral over the interval toward the mode. The omitted term is at most the gamma density maximum \(1/\sqrt{2\pi(k-1)}\) by Stirling's inequality. Consequently \(|\gamma(\theta_{\ast})|=|\Im G_{s_{\ast}}(s_{\ast}+i\pi)|<.37\). For \(4\le k\le24\), use \(m\le23<(5/8)s_{\ast}\) and the Poisson lower-tail exponent \(1-5/8+(5/8)\log(5/8)>.08\). The density sum is at most \(1/(e^{.08\cdot38}-1)\), giving \(|\gamma|<.18\). In both cases \(|\gamma|+\theta_{\ast}<\pi/6\), as required for the initial common-residue phase to lie below \((H_0+1)\pi\).
+
+\subsection{Replay}
+
+With python-flint 0.9.0 and FLINT 3.6.0, run \texttt{python\ check.py}. The completed default replay checks 32,859 continuous boxes and 170,560 pole bounds in under four seconds. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/middle/phase/output.txt}{Recorded output}
+
+A tighter replay, \texttt{python\ check.py\ -\/-step\ 1\ -\/-cap\ 2/25}, checks 129,687 boxes and 666,005 pole bounds and certifies the upper bound \(2/25\) in place of \(1/10\). \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/middle/phase/output-tight.txt}{Tighter replay output}
+
+\section{Uniform bounded-aspect exterior signs from old size 1,000}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect}{Proof data and checks}
+
+Let \(E_{n,k}(t)\) count excedances over permutations with minimum cycle length \(k\), and put \(P_n=E_{n,k}/t\). Suppose \(1000\le n<10{,}000\) and \(4\le n/k\le20\). With \(H=\lfloor7\sqrt n/20\rfloor\), the first \(H\) nonzero old roots by increasing modulus are simple and negative. The sign of the actual next \(P_{n+1}\) at rank \(h\) is \((-1)^h\). The new root of rank \(h\) lies before the old rank-\(h\) root, and every higher new rank lies after it in modulus. The old exterior roots precede the integer middle sample at \((H+1)\pi/n\) and the common-circle sample at \((H+5/6)\pi/n\). The reciprocal conclusions hold at the opposite end. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/high-exterior/README.md}{Large-aspect exterior proof}
+
+\subsection{Coefficient bounds at the front}
+
+Use the ordinary run-color coefficients \(\alpha_{N,p}=[t^p]E_{N,k}/p^N\). If \(f(N,p,k)\) is the acceptance probability of the minimum-size condition on cycles of the color permutation, then \(0\le f(N,p,k)-\alpha_{N,p}\le2p e^{-\lfloor N/2\rfloor/p}\). Each color appearing in both label halves suffices for the run boundaries. Adopt the encoding and append-one-label coupling from the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/effective-front.md}{effective exterior theorem}.
+
+Here \(1000\le N\le10{,}000\) and \(4\le N/k\le21\), which covers both the old and next rows. Write \(v=\sqrt N\), \(a=kp/N\), and \(J=\lfloor v/2\rfloor\). The following estimates suffice:
+
+\[
+\begin{aligned}
+\alpha_{N,p}&\ge\frac{.99}{1+(8/3)a}&&\text{for }p\le\lfloor.35v\rfloor+1,\\
+\alpha_{N,p}&\le\min(1,1.52/a)&&\text{for }p\le J.
+\end{aligned}
+\]
+
+For the lower bound the case \(p=1\) is exact. Otherwise condition the run permutation to have no cycle shorter than \(b=\lceil 4a/3\rceil\). This has probability \(d(p,b)\ge1/(2b-1)\). A \(j\)-cycle with \(j\ge b\) receives a binomial number of labels with mean \(jN/p\ge4k/3\). Its probability of receiving fewer than \(k\) labels is at most \(e^{-jN/(32p)}<e^{-2.55j}\), using \(p\le .382v\). For \(j<p\) the conditional mean number of \(j\)-cycles is at most \(2/j\), because the residual probability \(d(p-j,b)\) is at most \(1/b\) when nonzero. The full cycle always succeeds. If \(b\ge2\), the total relative loss is bounded by \(\sum_{j\ge2}e^{-2.55j}\) plus the relative word cost \(4p^2e^{-\lfloor N/2\rfloor/p}\le N e^{-(N-1)/v}\). This is below \(.01\), giving the lower bound. If \(b=1\) the count of \(j\)-cycles has mean \(1/j\), so using the geometric sum from \(j=1\) gives \(\alpha_{N,p}>.90\). This also suffices because \(a\ge2/21\).
+
+For the upper bound at \(p\le J\), only \(a>3/2\) requires work. Compare against \(b=\lceil2a/3\rceil\). Any accepting color permutation with a shorter cycle must supply at least \(k\) labels to a binomial mean below \(2k/3\). Its probability is at most \(e^{-k/15}\) by the moment generating function at \(\log(3/2)\). Sum the expected counts \(1/j\) of these shorter cycles. Then \(f(N,p,k)\le 1/b+(1+\log p)e^{-k/15}\). The second term times \(a\) is bounded by \((3/2)(1+\log(v/2))e^{-v/5}<.02\), as \(N/p\ge2v\) and both maximizations reduce to the smallest admissible \(a\) and \(v\). This gives the asserted coefficient upper bound.
+
+In particular, if \(q\) is a central index at most \(\lfloor.35v\rfloor+1\) and \(p\le J\), then
+
+\[
+\frac{\alpha_{N,p}}{\alpha_{N,q}}
+\le5.12\max(1,q/p).
+\]
+
+To obtain this bound, use \(a_q\le a_p\max(1,q/p)\) and \((1+(8/3)a_p)\min(1,1.52/a_p)\le1+(8/3)1.52\).
+
+\subsection{Comparing the actual next-row coefficients}
+
+At the old size write \(v=\sqrt n\), \(x=n/k\), and put \(\delta_p=p(\alpha_{n+1,p}-\alpha_{n,p})\). Extend both coefficient sequences by zero outside their supports. By appending one uniform color, \(f(n+1,p,k)\ge f(n,p,k)\), and new acceptance requires a hit to a color cycle with exactly \(k-1\) labels. As in the large-aspect proof, the mean count \(1/j\) cancels the hit probability \(j/p\). With
+
+\[
+b(y)=\binom n{k-1}y^{k-1}(1-y)^{n+1-k},
+\]
+
+one obtains \(p(f(n+1,p,k)-f(n,p,k))\le\sum_{j=1}^{p-1}b(j/p)\). For \(p\le J=\lfloor v/2\rfloor\), put \(\epsilon=n e^{-(n-1)/v}<10^{-6}\). The total word-boundary contribution to the absolute change on this scale is at most \(\epsilon\). Thus
+
+\[
+-\epsilon\le\delta_p\le .47/\sqrt k+p/(n+1)+\epsilon .
+\]
+
+In detail, \(b\) is unimodal and its sampled sum is at most its maximum plus \(p\) times its beta integral \(1/(n+1)\). Since \(k\ge50\) and \((k-1)/n\le1/4\), Stirling's bounds give \(\max b\le e^{1/(12n)}/\sqrt{2\pi(k-1)(1-(k-1)/n)}<.47/\sqrt k\).
+
+If \(q\) is any central index, multiplying the bound by \(1/\alpha_{n,q}\le(1+(8/3)(.382)v/x)/.99\) gives
+
+\[
+-.001<\frac{\delta_p}{\alpha_{n,q}}<.46
+\qquad(p\le J).
+\]
+
+Indeed use \(q\le .382v\), \(p/(n+1)\le1/(2v)\), \(4\le x\le20\), \(31.25\le v\le100\), and \(1/\sqrt k=\sqrt x/v\). The upper bound uses the sum \(.47(\sqrt{20}/31.25+(8/3)(.382)/2)+1/(2\cdot31.25)+(8/3)(.382)/8+\epsilon(1+(8/3)(.382)100/4)\) before division by \(.99\). The stronger lower bound exploits the direction of the append coupling.
+
+\subsection{Root isolation and signs}
+
+Fix \(1\le h\le H\). Use \(\rho=\alpha_{n,h}/\alpha_{n,h+1}\), \(u=\rho(h/(h+1))^n\), and the normalized old row \(F(z)=E_{n,k}(uz)/(\alpha_{n,h}h^n(uz)^h)\). Its central terms are \(1,z\). The consecutive outward ratios of the pure monomial bases are bounded by \(q_0=e^{-n/(h+1)^2}\). In particular \(q_0\max(\rho,\rho^{-1})<1/150\): for \(h\ge6\) the coefficient ratios are below 6 and \(h+1\le .382\sqrt n\), and for \(h\le5\) the ratios are below 11 and \(q_0\le e^{-1000/36}\).
+
+At offset \(l\ge1\) from the central pair the left coefficient ratio to its central term is at most \(5.12(l+1)\). The right local ratio for \(p=h+1+l\le J\) is at most \(5.12\). For \(p>J\) one has \(l\ge4\), \(p<5l\), and \(1/\alpha_{n,h+1}<3(l+1)\). These follow from \(l>(.15)\sqrt n-1\) and the lower bound on the central coefficient. Thus with \(s=(1/150)\max(r_+,1/r_-)\) at \(r_-\le |z|\le r_+\), the left tail is at most \(5.12\sum_{l\ge1}(l+1)s^l\). The right tail is at most \(r_+(5.12\sum_{l\ge1}s^l+3\sum_{l\ge4}(l+1)s^l)\). They give a combined bound below \(.15\) on \(|z+1|=.15\). For each outer circle use the simpler bound \(5.12(1+|z|)\sum_{l\ge1}(l+1)s^l\), which is below \(1/2\) at \(|z|=1/2\) and below 2 at \(|z|=3\). Rouché for \(z^{h-1}F\) gives one real simple negative root in the disk about \(-1\) and respectively \(h-1\) and \(h\) roots in the smaller and larger circles. This fixes the absolute rank after scaling. The same estimates hold with the next row's own adjacent balance \(u_{n+1}\) and the same \(h\).
+
+At the actual old root \(t=uz\) use
+
+\[
+\frac{E_{n+1,k}(t)-hE_{n,k}(t)}{\alpha_{n,h}h^n t^h}
+=\sum_{p\ge1}\frac{p^n t^p}{\alpha_{n,h}h^n t^h}\bigl((p-h)\alpha_{n,p}+\delta_p\bigr).
+\]
+
+The weighted old terms have central contribution \(z<-.85\). The two central coefficient changes have normalized total at most \(.46+1.15(.001)\) from the directional bounds above, since \(z<0\). On this disk \(s<1/125\). The old weighted tails are bounded by
+
+\[
+5.12\sum_{l\ge1}l(l+1)s^l
++1.15\left(5.12\sum_{l\ge1}(l+1)s^l+3\sum_{l\ge4}(l+1)^2s^l\right)<.19 .
+\]
+
+The noncentral local changes contribute at most \(.46(1+1.15)s/(1-s)<.008\). The far changes contribute at most \(1.15\sum_{l\ge4}15l(l+1)s^l<.001\), using \(|\delta_p|\le p\). Hence the actual next scaled value is strictly negative. Restoring the sign of \(t^h\) and dividing by \(t\) gives \((-1)^h\) for \(P_{n+1}\).
+
+For \(p\ge2\) central, \(\alpha_{n+1,p}/\alpha_{n,p}\) lies in \([.77,1.23]\), and at \(p=1\) it is one. The old root therefore has \(|t|/u_{n+1}\) in \((1/2,3)\), since the ratio of the balances contains the factor \((h+1)/h\) and \(|t|/u\in(.85,1.15)\). When \(h=1\) use \(p=1\) exactly in this comparison. The next row has sign \((-1)^{h-1}\) at \(-u_{n+1}/2\) by its bound at \(|z|=1/2\). The sign at the old root places it after the unique rank-\(h\) new root and before all higher new ranks.
+
+\subsection{Join and scalar replay}
+
+At \(h=H\ge6\) the old modulus is below \(7(H/(H+1))^n\). The bound
+
+\[
+n\left(\log(1+1/H)-\frac1{H+5/6}\right) >\frac{n}{3(H+1)^2}\ge\frac1{3(.382)^2}>\log7
+\]
+
+follows from the convex midpoint estimate on the integral of \(1/(H+y)\), and \(\pi\cot((H+5/6)\pi/n)<n/(H+5/6)\). Thus the front lies before this phase sample, hence also before the integer sample at \((H+1)\pi/n\). As in the large-aspect proof, \(n\sin^2((H+5/6)\pi/n)>1\) and \(n\sin^2((H+1)\pi/n)>6/5\). Reciprocity gives the other end.
+
+Run \texttt{python3\ -I\ -B\ check-exterior.py} for the exact rational scalar checks. The proof supplies the exterior roots and actual next signs on this whole aspect range. The middle proof is a separate input. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/exterior-output.txt}{Checker output}
+
+\section{Distinct-pole bounds for the bounded-aspect middle}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect}{Proof data and checks}
+
+Use the notation of the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/README.md}{degree-block} and \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/paired-residues/README.md}{paired-residue} proofs. Let \(x=n/k\), \(A=kS\), \(U=6/5\), and restrict to \(nS^2\ge U\). A box uses aspect endpoints \(\ell,X\), a minimum row \(N\), and threshold bounds \(K_0\le k\le K_1\) when the upper bound is finite. In a low-angle box \(A_0\le A\le A_1\), we can additionally require \(k\le XA_1^2/U\). Conversely when \(A\ge A_0\) and \(k\le K_1\), use \(nS^2\ge\max(U,\ell A_0^2/K_1)\). Increase the row lower bound to \(\lceil\ell K_0\rceil\) when this is larger.
+
+\subsection{Distinct factors and their pole tails}
+
+Use bins \(i=\lceil Bs/k\rceil\) with \(B=8\). For primitive degree \(s\), use the absolute numerator bin-mass bound \(v_i\) from the degree-block proof with this bin width. At each signed odd pole \(q\) retain its own mass and \(\lvert q-a\rvert\) denominator for a fixed distinguished pole \(a\). If the box has \(nS^2\ge U_*\), then the factor \(\rho_q^{s-1}\) is at most
+
+\[
+W_q((g_i-1/K)U_*/X,E),\qquad
+ W_p(d,E)=(1+d(p^2-1)/(2E))^{-E},
+\]
+
+for \(g_i\le s/k\), \(K\le k\) and \(2E\le K-1\). Denote this upper bound by \(w_{qi}\). The absolute primitive mass and its angular derivative divided by \(n\) are bounded respectively by
+
+\[
+\frac{v_i w_{qi}}{|q-a| A_0},\qquad
+ \frac{v_i w_{qi}}{|q-a|}
+ \left(\frac{(i/B)|q|}{\ell A_0}+\frac1{KU_*}\right).
+\]
+
+Use the product of one factor per retained \(q\ne a\) and the corresponding product derivative. This retains the distinct-pole restriction. Past \(|q|=P\), the weighted tail of \(W_q\) has integral bound \((1+c(P^2-1))^{1-E}/(2c(E-1))\) for \(c=d/(2E)\), and the mass tail costs at most the weighted tail divided by \(P\). Bound its gap denominators by \(1/2\). Exponentiate only the omitted primitive majorant, with its linear derivative factor. For distinguished \(|a|>P\), switch to the full uniform star majorant and bound the remaining distinguished kernel by the weighted tail. This yields a separate nonnegative pair of binned majorants for every retained \(a\), and one uniform pair for all \(|a|>P\).
+
+For a total bin \(b\), use \(g=\max(1,b/(B+1))\), \(h=b/B\), hence \(g\le T/k\le h\) for nonempty terms. For the empty term use \(g=h=0\). If \(g+1>X\) both finite row contributions vanish. The distinguished degrees satisfy \(r/n\ge y=\max(1/X,1-h/\ell)\) and \(r/n\le1-g/X\) in the old row. The residual row uses \(y_m=\max(1/X,1-(h+1)/\ell)\). In the old kernel \(W_a(yU_*,E_n)\) one may use \(2E_n\le\max(K,Ny)\). The half-powered off-diagonal kernel uses \(4E_{1/2}\le\max(K,Ny)\) and argument \(yU_*/2\). This retains the stronger damping for bins whose distinguished degree is comparable to \(n\). The residual kernel has analogous exponent \(2E_m\le\max(K,Ny_m)\). Sum the finite-bin estimates with the two-coordinate matrix bounds of the degree-block proof.
+
+For \(k\ge22\), the cycle probability bound \(kd_r\le59/100\) for \(r\ge2k\) follows from the original tangent and induction proof with that upper bound substituted. The scalar conditions are \(1/22+\log(100/59)<59/100\) and \(1+\log2+(1+59/100)/22<3(59/100)\). The lower bound \(kd_r>547/1000\) for \(r\ge3k\) follows from the same induction as before using the elementary lower probability \(kd_r>1/2\) for \(r\ge k\). These hypotheses also bound \(kd_\infty\). The two single-pole tails for the high-angle comparison can be bounded directly by the same lattice.
+
+\subsection{Principal multiplier for low angles}
+
+Take rational bounds \(c_*\le\sqrt{1-(A_1/K)^2}\) and \(\tau_*\le\pi c_*/A_1\). Then \(s/k\ge\tau_*\). The \(j\)-th real gamma density relative to its maximum at \(k-1\) is
+
+\[
+\exp\bigl(-(k-1)I(js/(k-1))\bigr),\qquad I(v)=v-1-\log v .
+\]
+
+The ratio in \(I\) lies between \(j\tau_*\) and \(j\pi K/(A_0(K-1))\). Bound \(I\) from below at the point of this interval closest to one, using its monotonicity on each side. The upper gamma-density peak is \(1/\sqrt{2\pi(K-1)}\). For \(H(s)\), each Poisson lower tail is at most \(\exp(-K I(\max(1,j\tau_*)))\). Sum these bounds for finitely many frequencies. Beyond frequency \(J\) with \(J\tau_*>1\), the increasing derivative of \(I\) gives geometric factor \(\exp(-(K-1)\tau_*(1-1/(J\tau_*)))\). Bound the vertical tilt by \(\exp(A_1^2/(2Kc_*^2))\). This gives the separate estimates for \(\eta=\pi\sup_{0\le v\le\pi}|H'(s+iv)|\), the multiplier phase, and \(2k|M_1|\) as in the paired-residue proof.
+
+For the insertion multiplier one may use absolute pole mass, or for \(\tau_*>1\) the Eulerian expansion
+
+\[
+|B_k|\le (r/s)^k s\sum_{j\ge1} e^{-js}(js)^{k-1}/(k-1)! .
+\]
+
+It follows by expanding the simple-pole identity in \(e^{-s}\). If \(K I(\tau_*)\ge1\) and \(\tau_*>1+1/(K-1)\), the factor \(s\) can be bounded explicitly. At fixed \(k\) the function \(s\exp(-(k-1) I(s/k))\) decreases on \(s\ge k\tau_*\). At \(s=k\tau_*\) the bound \(k\tau_*\exp(-(k-1)I(\tau_*))\) decreases with \(k\ge K\). Estimate the remaining frequency sum by the geometric tail just described and use the gamma peak and vertical tilt bounds. In both approaches the lag multiplier is \(\lvert B_k\rvert/(nS)\).
+
+Apply the signed principal continuation and infinite tail argument of the paired-residue proof. At weight \(\lambda>1\) the bin tail after \(b_*\) is bounded by \(\lambda^{-b_*-1}\) times the absolute exponential majorant, its degree-weighted derivative, and the angular derivative majorant. The finite nonprincipal and principal-continuation errors enter the same unrotated phase projection. The checker computes all formal nonnegative bin series with outward fixed-point rounding. Integer packing computes the products exactly on the grid before rounding each output coefficient upward. No arithmetic between coefficient fields can carry because the field size exceeds length times the product of the maximum input coefficients.
+
+\subsection{Full cover at old size 1,000}
+
+\textbf{Theorem.} At every old size \(n\ge1{,}000\) and aspect \(4\le x\le20\), the integer-phase values have alternating signs in the angular middle \(nS^2\ge6/5\), and both signed insertion comparisons have the derivative's sign at every old root there. In particular the actual consecutive row has the prescribed strict sign in each middle gap. The claim supplies the middle signs. A separate exterior certificate is needed for a global interlacing conclusion at this height.
+
+Use the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/narrow.md}{narrow replay} on \([4,15/2]\). On the remaining aspects, use the high-angle entrances in the table. For smaller \(A\) in each row, partition the interval between the hundredth-grid lower entrance and that displayed entrance at half-integer points, using the paired principal comparison on each closed subinterval.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2727}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3636}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Aspect
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+High-angle entrance for \(k\le100\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+High-angle entrance for \(k\ge100\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\([15/2,10]\) & \(9/2\) & \(5\) \\
+\([10,14]\) & \(9/2\) & \(11/2\) \\
+\([14,18]\) & \(4\) & \(11/2\) \\
+\([18,20]\) & \(4\) & \(11/2\) \\
+\end{longtable}
+}
+
+The hundredth-grid entrance is rounded downward from \(\sqrt{(6/5)\max(1000/X^2,K_0/X)}\). The low-angle scalar code discards boxes with no feasible \(k\). Each of the eight high-angle bounds exceeds \(45932/10^6\). The low-angle bounds, scaled by the principal amplitude, exceed \(286423/10^6\). The lower threshold guard \(k\ge22\) used in the derivation is automatic here since \(n\ge1{,}000\) and \(x\le20\) imply \(k\ge50\).
+
+Run \texttt{python3\ -I\ -B\ verify-1000.py} from this directory. The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/check-grouped.py}{proof arithmetic} uses only the Python standard library, and the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/replay-1000-exact.txt}{recorded output} gives individual margins. The independent \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/check-narrow.py}{small-aspect checker} covers \([4,15/2]\).
+
+\section{Middle signs from size 1,000 through aspect 7.5}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect}{Proof data and checks}
+
+At each threshold \(k\) and old size \(n\ge1{,}000\) with \(4\le n/k\le15/2\), put \(t=-\exp(-\pi\cot\theta)\) and \(S=\sin\theta\). The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/degree-blocks/README.md}{published joint-vector criterion} gives the old integer sample signs in the half-axis range \(nS^2\ge6/5\), and both signed insertion signs at every old root in that range. In particular the actual next row has the required middle signs. This statement concerns the angular middle.
+
+Use intervals \([\ell,X]=[i/4,(i+1)/4]\) for integers \(16\le i\le29\). In the degree-block majorants set \(K=\lceil1{,}000/X\rceil\), bound \(A=kS\ge\sqrt{1200}/X\) from below on a hundredth grid, and keep the signed odd lattice through modulus 81 with outward rounding on a \(2^{-60}\) grid. All \(K\ge134\), so the cycle probability bounds requiring \(K\ge100\) apply.
+
+Use the ordinary kernel exponent \(E=\lfloor(K-1)/2\rfloor\) and off-diagonal exponent \(F=\lfloor E/2\rfloor\). Bernoulli gives the kernel \((1+c(p^2-1))^{-e}\) if the exponent in the original power of \(\rho_p\) is at least \(2e\) and its product with \(S^2\) is at least \(2ec\). In particular the off-diagonal factor uses \(\rho_p^{r/2}\) with \(r\ge K\ge4F\). Thus the general weighted tail at lattice endpoint \(P\) is \((1+c(P^2-1))^{1-e}/(2c(e-1))\) when \((2e-1)cP^2>1-c\). The off-diagonal factor outside the kernel is at most \(|p|/\sqrt{1{,}000}\). Its checker upper bound uses \(\lfloor\sqrt{1{,}000}\rfloor\) in the denominator. The old single-pole pair's nonprincipal tail norm, scaled by \(kd_n\), is below \(0.038\) on every slab by the same lattice estimate.
+
+The replay certifies a disk margin above \(28/1000\) on all fourteen slabs. Run the standalone \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/check-narrow.py}{checker} with \texttt{python3\ -I\ -B\ check-narrow.py}. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/narrow-output.txt}{Exact output}
+
+\section{High-angle middle signs from size 251}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect}{Proof data and checks}
+
+For \(n\ge251\), \(4\le n/k\le20\), and \(nS^2\ge6/5\), the high-angle argument in the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/grouped-proof.md}{grouped proof} gives the alternating integer-phase signs and the prescribed sign of the actual next row at each old zero whenever \(kS\ge7\). The table gives lower local entrances.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Aspect & Entrance for \(k\le100\) & Entrance for \(k\ge100\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\([4,15/2]\) & 7 & 7 \\
+\([15/2,10]\) & 5 & 5 \\
+\([10,14]\) & 5 & 6 \\
+\([14,18]\) & 5 & 6 \\
+\([18,20]\) & 5 & 6 \\
+\end{longtable}
+}
+
+The only changed probability constant is \(kd_r\le61/100\) for \(r\ge2k\). Here \(k\ge\lceil251/20\rceil=13\) and the sufficient tangent and induction conditions become \(1/13+\log(100/61)<61/100\) and \(1+\log2+(1+61/100)/13<3(61/100)\). The old lower probability bound \(kd_r>547/1000\) for \(r\ge3k\) still applies. Both kernel powers adapt to the guaranteed distinguished degree and all signed pole tails come from the same integrals. The least disk margin exceeds \(9563/10^6\).
+
+Replay all ten fixed boxes with \texttt{python3\ -I\ -B\ high-251.py}. \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/high-251.py}{Checker} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/high-251-output.txt}{Output}
+
+\section{Finite middle-root certificates between the exterior and high-angle bounds}
+
+\href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate}{Proof data and checks}
+
+Fix \(251\le n\le1000\) and \(7\le k\) with \(4\le n/k<20\). Put \(P_N=E_{N,k}/t\), where the enumerator counts excedances in permutations whose cycles have length at least \(k\). The finite calculation supplies a root and its actual next-row sign in each angular gap between the exterior and high-angle inputs.
+
+\subsection{Selecting the entrance}
+
+Let \(H=\lfloor7\sqrt n/20\rfloor\) and set \(\theta_j=j\pi/n\). The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/aspect-20/finite-exterior/README.md}{exterior certificate} verifies \(H\) negative simple roots, their signs in the actual \(P_{n+1}\), and their position before \((H+5/6)\pi/n\). From the \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/bounded-aspect/high-251.md}{high-angle table} use cutoff \(A=7\) for \(4\le n/k\le15/2\), \(A=5\) for \(15/2<n/k\le10\), and for \(10<n/k<20\) use \(A=5\) if \(k\le100\) and \(A=6\) otherwise. Let \(J\) be the first tested integer \(j\ge H+1\) for which
+
+\[
+k\sin\theta_j\ge A,\qquad n\sin^2\theta_j\ge6/5.
+\]
+
+The checker verifies both inequalities using outward-rounded real balls. The choice of the earliest certified integer is an optimization. Any later certified entrance works if all additional intervening ranks are covered. Monotonicity of sine on the first half-axis makes the high-angle inequalities valid from \(\theta_J\) through \(\pi/2\). In this range the high-angle argument gives alternating signs at integer phase samples and the actual next-row sign at each old root in an open integer gap.
+
+\subsection{Certificate in each intervening gap}
+
+For each integer \(H+1\le j<J\), put \(y_j=\exp[-\pi\cot(\theta_j)]\). The checker finds positive dyadic endpoints \(a<b\) inside the gap in modulus. It requires
+
+\[
+\begin{aligned}
+y_j&\le a<b\le y_{j+1},\\
+(-1)^{j+1}P_n(-a)&>0,\\
+(-1)^{j+2}P_n(-b)&>0,\\
+(-1)^jP_{n+1}(-y)&>0\quad (a\le y\le b).
+\end{aligned}
+\]
+
+The old-root interval in fact lies strictly inside \((y_j,y_{j+1})\) because neither \(a\) nor \(b\) is a zero. The inequalities establish one old zero by continuity and its required next-row sign. They require neither local uniqueness nor trusted numerical root approximations. Even if several roots were compatible with an isolated test, the degree exhaustion below proves uniqueness. The checker also confirms the old signs at its rounded sample endpoints.
+
+To check the inequalities, compute the first \(W=64\) coefficients of \(P_N\) exactly. The omitted coefficients satisfy \([t^p]E_{N,k}\le p^N\). Indeed, a permutation at exponent \(p\) has \(p\) decreasing runs on its cycles, obtained by cutting at the excedance edges. The assignment of labels to \(p\) distinct run colors and the successor permutation on the colors determine the original permutation. Each permutation has \(p!\) run labelings among at most \(p^N p!\) such labeled pairs. The bound follows by division.
+
+For \(y\le y_{j+1}\) and for either \(N=n\) or \(N=n+1\), the checker bounds the omitted absolute sum by
+
+\[
+\frac{(W+1)^N B^W}{1-B((W+2)/(W+1))^N},
+\qquad B\ge y_{j+1}.
+\]
+
+It checks that the denominator is positive. The bound holds because the ratio of successive terms \(p^Ny^{p-1}\) decreases with \(p\). The initial term occurs at \(p=W+1\) because the common factor \(t\) has been removed. For both polynomial endpoint evaluations and the whole new-row interval, use Horner evaluation of the signed coefficients with Arb. The evaluation ball must be separated from zero by more than the certified tail. In particular, same-signed new endpoint values are insufficient on their own. The program verifies the sign of the actual new row on the entire real interval.
+
+Approximate Newton iterations only propose dyadic bracket endpoints. Each proposed bracket must pass the displayed rigorous inequalities. When a candidate fails, bisection maintains the two strict old endpoint signs and tests the new row on the remaining interval. The starting endpoints are the upper and lower enclosures of \(y_j\) and \(y_{j+1}\), respectively. The recorded digests identify the certified endpoints by integer mantissas and binary exponents.
+
+\subsection{Exact coefficient construction}
+
+The contribution on a fixed \(\ell\)-label single cycle is \(tA_{\ell-1}(t)\), with \(A\) the Eulerian polynomial. The code generates ordinary Eulerian prefixes by their usual insertion recursion. At high thresholds it lowers the cutoff from \(k+1\) to \(k\) and adds all repetitions of the newly permitted cycle length \(k\). Adding \(a\) cycles of length \(k\) uses multiplicity \(\binom{N}{ak}(ak)!/((k!)^a a!)\). On the reduced polynomials the power shift is \(a\) when the residual row is nonempty and \(a-1\) when it is empty. Updating sizes in descending order preserves the old residual row. At lower thresholds the program uses the cycle insertion recurrence directly. All polynomial operations in both constructions preserve the exact truncated coefficient vector.
+
+\subsection{Joining the three ranges}
+
+The exterior verifies ranks \(1\) through \(H\). The finite certificate chooses an old zero in each gap \(H+1\) through \(J-1\), where a gap has index \(j\) if its endpoints are \(\theta_j\) and \(\theta_{j+1}\). The high-angle argument chooses an old zero in each gap \(J\) through \(\lfloor n/2\rfloor-1\). All selections are disjoint and ordered in modulus. The given signs of the new row on that side alternate as \((-1)^j\) at the selected index \(j\).
+
+Reciprocity reflects the half-axis selections. If \(n\) is odd, the old row also has its forced root at \(-1\), where the high-angle sign supplies the central next-row sign. In either parity this accounts for exactly \(n-2\) distinct old roots, the degree of \(P_n\). Hence they are all simple and the selected signs run over every old root. The signs at zero and at the far negative end of the next row, together with its alternating values at the old roots, give \(n-1\) distinct negative zeros meeting strict consecutive interlacing.
+
+This certificate needs the exterior proof and the high-angle argument as stated above. The finite replay itself does not establish either analytic input.
+
+\subsection{Replay}
+
+Use Python-FLINT 0.9.0 with FLINT 3.6.0. In a disposable copy of the linked \texttt{intermediate} directory, generate a fresh ledger with assertions enabled and check it before using the counts.
+\begin{Verbatim}[fontsize=\small]
+python -B check.py > output.txt && python -B verify-output.py
+\end{Verbatim}
+Without the redirection the second program reads the shipped ledger. It checks coverage counts and endpoint ordering. It does not establish equality of file digests. The expected counts are 93,902 pairs and 541,199 finite middle gaps, and the maximum entrance index is 33. Pairs with \(J=H+1\) obtain their entire conclusion from the two analytic or previously certified inputs. The file \texttt{entrance.py} counts the eligible pairs and required ranks using only the angular entrance test. The replay compares each threshold record to this independent count.
+
+The optional \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/check-fixtures.py}{rational fixture replay} rebuilds the prefixes by a separate coefficient implementation. It checks the candidate endpoints and full new-row intervals with rational Horner bounds instead of Arb. Its \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/fixtures-output.txt}{output} records 80 checked gaps across five fixtures.
+
+The complete run passed all 93,902 pairs, including 82,395 with finite gaps. It certified 541,199 intermediate roots and their actual next-row signs in 333.87 seconds of wall time with 116.2 MB maximum resident memory. The \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/output.txt}{main log} and \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/verified-coverage.txt}{coverage replay} record these checks.
+
+\subsection{Independent separating-point check}
+
+The second program tested the same 93,902 parameter pairs and all 541,199 intervening ranks. It uses 60 coefficients, 160-bit Arb arithmetic, and ordinary bisection. For the pair of reduced polynomials \(f=P_n\) and \(g=P_{n+1}\) it finds two positive points \(a<b\) within each required phase gap of index \(j\), with the four strict signs
+
+\[
+(-1)^{j-1}f(-a)>0,\quad (-1)^jf(-b)>0,\qquad
+(-1)^jg(-a)>0,\quad (-1)^jg(-b)>0.
+\]
+
+The interval \([a,b]\) contains an old zero. Between consecutive closed brackets the two nearest endpoints have opposite new-row signs, so the complementary gap contains a new zero. Treat the old exterior and high-angle roots with known next-row signs as one-point brackets. Reflection preserves the separation, since \(P_{n+1}\) has known parity of its degree in the reciprocity identity. The signs at zero and at the far negative end give the two outer new zeros. The resulting \(n-1\) disjoint gaps exhaust the new degree, establishing strict consecutive interlacing. This argument uses only point values of the new row.
+
+The second implementation builds all prefixes at each fixed cutoff by insertion and obtains the single-cycle Eulerian coefficients by their finite-difference formula. A separate decomposition by the cycle containing the least label reconstructed 720 exact coefficient entries from six pairs, including the joins at \(n=4k\) and at the first checked size. The selected entries consist of 60 consecutive coefficients from each of the two rows. The exact rational fixture check for the primary method also verified 80 gaps from five pairs.
+
+\begin{Verbatim}[fontsize=\scriptsize,breaklines=true]
+python -B cross-check/verify.py
+python -B cross-check/cycles.py
+python -B check-fixtures.py
+\end{Verbatim}
+
+\href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/cross-check/independent-output.txt}{Second sign ledger} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/cross-check/cycle-output.txt}{Cycle decomposition results} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/fixtures-output.txt}{Rational fixtures} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/output.txt}{Primary sign ledger} · \href{https://github.com/ProgramComputer/open-math-research/blob/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances/intermediate/verified-coverage.txt}{Finite coverage record}

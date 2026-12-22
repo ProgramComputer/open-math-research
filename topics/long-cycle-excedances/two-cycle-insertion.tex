@@ -32,7 +32,7 @@ interlacing follows from
 $A_{m+1}=(1+mt)A_m+t(1-t)A_m'$ by induction from $A_1=1$,
 evaluating the recurrence at the simple negative zeros of $A_m$.
 The first nonzero insertion term, at $n=2k-1$, is covered by the
-\href{https://github.com/ProgramComputer/open-math-research/pull/27}{reviewed first-transition argument}.
+\href{https://github.com/ProgramComputer/open-math-research/blob/2148c7e64d02e5e05661a2ad799d0e9541ad9ae0/topics/long-cycle-excedances/first-lag.md}{reviewed first-transition argument}.
 It compares $A_{2k-2}$ with both polynomials
 $A_{2k-1}\pm\binom{2k-1}{k-1}tA_{k-1}^2$.
 We treat $2k\le n\le3k-2$ below.
@@ -437,7 +437,7 @@ each old bracket, and the central check and reciprocity give the
 corresponding signs at the other old roots. This proves
 \eqref{eq:two-cycle-lag} and strict interlacing for all finite pairs.
 
-The \href{https://github.com/ProgramComputer/open-math-research/tree/research/topics/long-cycle-excedances}{topic archive}
+The \href{https://github.com/ProgramComputer/open-math-research/tree/b194a0b21a6fbcbb09f23ca65b8818b945b60aa9/topics/long-cycle-excedances}{topic archive}
 contains the rational bound checker, the finite verifier and its replay
 materials. Run the following from that topic directory with Python~3
 and \texttt{python-flint} installed. FLINT is used for integer
@@ -450,4 +450,4 @@ The second command reconstructs the brackets and needs no root archive.
 Its optional \texttt{--records} argument writes a gzip JSONL index with
 the certified pair ranges and hashes of the coefficients and endpoints.
 The first command checks all sixteen rational endpoint comparisons and
-the checkpoint join. No Lean or Rocq verification is asserted here.
+the checkpoint join. We make no separate formal verification claim for the stronger lag inequality.

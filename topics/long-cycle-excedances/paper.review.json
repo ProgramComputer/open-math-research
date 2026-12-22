@@ -1,0 +1,40 @@
+{
+  "landing": [
+    "all-cutoffs/README.md",
+    "README.md"
+  ],
+  "records": {
+    "all-cutoffs/README.md": "c4231a9f60efb70a23a530d69182fc260633f172db63712bc2614437fb7f037b",
+    "README.md": "9f15c7b5d0771603f29cf6a8a03f30891b819c29d3a369736785b21e9ca0371a",
+    "lean/publication/verification.md": "eeb4b85acf25ba4b79fa443c0333617432d6747a141d5e44f7ebc78dac5103fb",
+    "manuscript-review.md": "7e682a0a4cc993d05fa5198c9fd676968896ea91df843e2deb453628e4c73aab"
+  },
+  "required": [
+    "Bowen Zuo",
+    "v1.2.0",
+    "v1.3.0",
+    "Lean 4.36.0",
+    "ProgramComputer",
+    "10.5281/zenodo.24817517",
+    "OpenAI",
+    "Alexandersson",
+    "541,199"
+  ],
+  "excluded": [
+    "formal verification remains open",
+    "No end-to-end Lean",
+    "general conjecture is open"
+  ],
+  "files": {
+    "paper.tex": "cad132cb981f02b3f9a458a6d528c251c3eda5930fb9af2468c1623510150313",
+    "two-cycle-insertion.tex": "ec5bc5a46369f320277f81d64619deabe78bc4b3b2b10b437ef92e60508d7d2b",
+    "effective-interlacing.tex": "bac9909259fe04bc19eb182ec7f2b445713d703c4258dfdb4b3f1415c0604701",
+    "three-cycle-insertion.tex": "ef75e73538a66162cb419ba7eb38efef7900d971fc68f8b02115de287cbd79a9",
+    "uniform-crossover.tex": "67dbf1f3d8e7d35d47c2c2d15d3c0550db92e15d9708dd9980522f9721cb5097",
+    "degree-block-cutoff.tex": "59f88dedf519ad3e5375c70806c3d1ad71f7c678a0773e07e656367e31004fc5",
+    "paired-fourier-cutoff.tex": "0b60534c83ec7d5b6a6aeb03e681cd83f9bd881d4b9ce2d318d6f0e28b78b40a",
+    "all-large-cutoffs.tex": "29d06be5a1d03af47dd4d2fd8a1382c533ca7cdaaab0afbbcae64cea9e3dff14",
+    "range-details.tex": "1474e928ed6656bdaa859865a14fc563e2b0f059888a01ed6e5e940053124783",
+    "paper.pdf": "ae85384af4a20932d0937081573a3accd92e32f70201108b8eef0611910fe8d3"
+  }
+}
