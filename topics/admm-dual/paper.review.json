@@ -3,12 +3,12 @@
     "README.md"
   ],
   "records": {
-    "README.md": "b7dbb7c50b5dea0d65b0624d1fad92a7ebd2e73c263299f471e26d6eb6c00a0c",
-    "verification.md": "a8eb77ec3a39c5db72c9bf230be0188cfe35e4294c8420f0f7b552a49b9d87ab",
+    "README.md": "e0069f83c3a09d964467b389c98ce9028e8c8388f917dc01ff860dda0c771385",
+    "verification.md": "6f27d6638f2fb2c30a5e7cf3af720d13b6ae45793a2c1cbe7ce5a13bc27b24fe",
     "manuscript-review.md": "8b056f056f978740dca0198b29285c38e108302d8d8239ccdf053348a4a9fde6",
     "blind.md": "4ce49d0281081463b8f31aac360a8de31815e99fd405375b51535fdaef047abf",
     "independent.md": "63d0e7e63a84f561d2b619749b0b12cd3099d2473fc9003764b476467e70bb88",
-    "literature.md": "3c2a9bc2af3f704dd54109b9abc5257e0f1e848cea46b24312d1cdf3bc296391"
+    "literature.md": "6ef137666e02b8f1b8b4ceb9ad2a4097abfde0d98dd1d43e13b8d68d97ec2576"
   },
   "required": [
     "ProgramComputer",
