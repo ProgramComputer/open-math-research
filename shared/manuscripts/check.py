@@ -140,11 +140,13 @@ if __name__ == '__main__':
     parser.add_argument('--write', action='store_true', help='replace PDF from clean build before review')
     parser.add_argument('--links', action='store_true', help='also test TeX bibliography and external links')
     args = parser.parse_args()
+    if args.write and not args.papers:
+        parser.error('--write requires an explicit TeX file')
     if args.inventory:
         inventory()
     elif not args.papers:
-        args.papers = [p.with_suffix('').with_suffix('.tex') for p in (ROOT / 'topics').rglob('*.review.json')
-                       if p.with_suffix('').with_suffix('.tex').exists()]
+        records = sorted((ROOT / 'topics').rglob('*.review.json'))
+        args.papers = [p.with_suffix('').with_suffix('.tex') for p in records]
         require(args.papers, 'No reviewed manuscripts found')
     for paper in args.papers:
         check(paper.resolve(), args)
