@@ -7,6 +7,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [No exact Hausdorff gauge for the class of planar Kakeya sets](topics/kakeya-exact/README.md) | Proof of nonexistence and a criterion for all gauges | 🟩 Full · Lean 4.37.1 |
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp last-iterate primal residual for ADMM with two relative curvatures](topics/admm-residual/README.md) | Proof of the conjectured bound for $N\ge4$ | 🟩 Full · Lean 4.37.1 |
+| [Sharp last-iterate dual objective bound for ADMM with two relative curvatures](topics/admm-dual/README.md) | Proof of the conjectured bound for $N\ge4$ | 🟩 Full · Lean 4.37.1 |
 | [Local–global precedence for single-machine scheduling with power costs](topics/power-order/README.md) | Proof of Conjecture 1 for all positive real exponents | 🟩 Full · Lean 4.37.1 |
 | [Worst demand splits for selfish routing with heterogeneous latencies](topics/heterogeneous-routing/README.md) | Proof of equal-demand maximality and characterization of all ties | 🟩 Full · Lean 4.37.1 |
 | [Weighted online matching without duration samples](topics/reusable-matching/README.md) | Proof of a uniform gain over half, even against the occupancy linear program | 🟩 Full · Lean 4.37.0 |

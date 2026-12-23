@@ -1,0 +1,34 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "b7dbb7c50b5dea0d65b0624d1fad92a7ebd2e73c263299f471e26d6eb6c00a0c",
+    "verification.md": "49fa1de3c38a6b29375fdfbbbd3d9014b52fc33eb18fb8d002a6e73faf128979",
+    "manuscript-review.md": "8b056f056f978740dca0198b29285c38e108302d8d8239ccdf053348a4a9fde6",
+    "blind.md": "4ce49d0281081463b8f31aac360a8de31815e99fd405375b51535fdaef047abf",
+    "independent.md": "63d0e7e63a84f561d2b619749b0b12cd3099d2473fc9003764b476467e70bb88",
+    "literature.md": "6ef137666e02b8f1b8b4ceb9ad2a4097abfde0d98dd1d43e13b8d68d97ec2576"
+  },
+  "required": [
+    "ProgramComputer",
+    "OpenAI Codex",
+    "23 December 2026",
+    "4nt+2C_0",
+    "first conjecture after Example 3",
+    "Admm.dual\\_resolution",
+    "0<t\\le c_1",
+    "n\\ge4",
+    "10.1007/s10107-023-02037-0",
+    "scalar equality example is a separate written argument"
+  ],
+  "excluded": [
+    "still conjectural",
+    "verification remains open",
+    "formal proof is pending"
+  ],
+  "files": {
+    "paper.tex": "68ecac79233c9955420a729865ec38dab250b79b2020aaf31659aeaec5363020",
+    "paper.pdf": "3f1697f29572458c98ad2138ae444486105b7ab894fb8de30b1bfee17e432507"
+  }
+}

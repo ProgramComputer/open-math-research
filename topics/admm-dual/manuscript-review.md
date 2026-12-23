@@ -1,0 +1,7 @@
+# Manuscript review and response
+
+On 23 December 2026 a fresh agent read the manuscript independently of the Lean sources, then compared its statement and scope with those sources. The [blind report](blind.md) includes the mathematical verdict and exposition assessment. The [other reconstruction](independent.md) checked the source and argument separately.
+
+The blind reviewer found the paper self-contained and requested two explanations. Section 1 now relates the infimum to equation (7) in the original article and specifies the earlier horizon in the preprint. Section 4 explains how the choice of $h$ cancels the mixed term and how $\beta$ enters the square in Section 5. The review copy withheld the byline, earlier assessments and identifying companion reference. The final copy restores the credits and complete references. Both reviews concern the same argument and formal statement.
+
+The editor checked the title, author order and date against the first preprint and the version of record. The journal article states the question on p. 261. The companion manuscript is pinned to its published Git commit. The research issue links the review history. The manuscript link checker confirmed the pinned file and successful HTTPS responses for the other four targets. A clean Tectonic 0.17.0 build produced six pages. All six rendered pages were inspected for equations, margins, references and line breaks. The scalar equality proof is identified as written only in the paper and in the topic records.
