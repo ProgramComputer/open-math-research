@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "0997d9b5c4a8f3866699fb3b24b6f11917084e6d3b696493794edffa12cd5ba8",
+  "declaration_count": 14934,
+  "reachable_declarations": 14934,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Admm.dual_resolution : Admm.DualInfimumClaim"
+}

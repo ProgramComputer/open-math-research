@@ -1,0 +1,318 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[width=6.15in,height=8.95in,footskip=28pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{RGB}{16,68,103}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={The sharp dual objective bound of ADMM with two relative curvatures},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\lt}{<}
+\newcommand{\gt}{>}
+\setlength{\emergencystretch}{1em}
+\widowpenalty=9000
+\clubpenalty=9000
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The sharp dual objective bound of ADMM\\[3pt]with two relative curvatures\par}
+\medskip
+ProgramComputer\quad\textit{with assistance from OpenAI Codex}\\
+23 December 2026
+\end{center}
+
+
+\begin{abstract}
+For the alternating direction method of multipliers, the dual objective at the final multiplier supplies a lower bound on the optimal cost. We prove the conjectured worst-case error bound of Zamani, Abbaszadehpeivasti and de Klerk when both objectives are strongly convex relative to their constraint maps. The correction to the denominator is twice the parallel sum of the two curvatures. A scalar family attains equality at every admissible horizon. The proof uses a shifted terminal multiplier to combine two quadratic estimates and controls the discrepancy between the final block updates and a dual evaluation.
+\end{abstract}
+
+\section{The last dual value}
+
+A decomposition algorithm may have to return a price vector after a fixed budget of iterations. The value of the ordinary Lagrangian minimized at that price gives a lower bound even if the primal iterate violates the coupling constraint. How close is that lower bound to the optimal cost?
+
+Consider minimizing $f(\xi)+g(\zeta)$ subject to $A\xi+B\zeta=b_0$ in real inner product spaces with a common constraint space. The maps are linear. On their convex effective domains the objectives are real and
+
+\[
+f(\xi)-\tfrac{c_1}{2}\|A\xi\|^2,\qquad
+g(\zeta)-\tfrac{c_2}{2}\|B\zeta\|^2
+\]
+
+are convex, with $c_1,c_2\gt0$. Fix a feasible pair $(\xi_*,\zeta_*)$ minimizing the ordinary Lagrangian at $\lambda_*$, as follows from primal and dual attainment with zero gap. Start from arbitrary $\lambda_0,\zeta_0$. At iteration $i$ minimize, in order, over the respective effective domains
+
+\[
+\begin{aligned}
+\xi_i &\in\mathrm{argmin}_{\xi}\quad
+ f(\xi)+\langle\lambda_{i-1},A\xi\rangle
+ +\tfrac t2\|A\xi+B\zeta_{i-1}-b_0\|^2,\\
+\zeta_i &\in\mathrm{argmin}_{\zeta}\quad
+ g(\zeta)+\langle\lambda_{i-1},B\zeta\rangle
+ +\tfrac t2\|A\xi_i+B\zeta-b_0\|^2,\\
+\lambda_i&=\lambda_{i-1}+t(A\xi_i+B\zeta_i-b_0).
+\end{aligned}
+\]
+
+Assume these minima are attained. In particular the first update uses only the image of the starting point in the second block.
+
+Define the dual objective by
+\[
+ D(\lambda)=\inf_{\xi,\zeta}
+ \{f(\xi)+g(\zeta)+\langle\lambda,A\xi+B\zeta-b_0\rangle\},
+\]
+where the infimum ranges over the effective domains. In particular
+$D(\lambda_*)=f(\xi_*)+g(\zeta_*)$.
+Write $C_0=c_1c_2/(c_1+c_2)$.
+
+\begin{theorem}\label{thm}
+For $0<t\le c_1$ and every integer $n\ge4$ the final dual value is finite and
+\[
+ D(\lambda_*)-D(\lambda_n)
+ \le\frac{\|\lambda_0-\lambda_*\|^2+t^2\|B(\zeta_0-\zeta_*)\|^2}
+ {4nt+2C_0}.
+\]
+For each allowed $n,t,c_1,c_2$ the coefficient of the numerator is optimal.
+\end{theorem}
+
+This answers the first conjecture after Example 3 in~\cite[p.~261]{Z}.
+The published question uses closed proper convex objectives in Euclidean spaces, nonzero maps, strong duality and attained solutions. These imply the saddle condition above since the Lagrangian at a feasible optimum equals its infimum at an optimal multiplier. Theorem 3, equation (19) of~\cite{Z}, gives the denominator $4nt$ with a merely convex second objective. For a known numerator bound of one, $t=1$ and $c_1=c_2=8$, the new estimate certifies an error of at most $1/24$ after four iterations. The previous guarantee requires six. This comparison concerns a priori bounds at fixed penalty.
+
+The infimum in our definition agrees with the conjugate formula in~\cite[equation (7)]{Z}, and with the minimum whenever attained. We do not assume an auxiliary minimizer at $\lambda_n$. The 2022 formulation~\cite[p.~18]{pre} uses ordinary strong convexity and $n\ge2$. We address the published range. The second conjecture on p.~261 concerns primal feasibility~\cite{P}. Although the multiplier increment measures that residual, evaluation of the dual objective requires a fresh minimization.
+
+\paragraph{Proof strategy.}
+The second ADMM update minimizes its part of the ordinary Lagrangian at the final multiplier. The first update uses an earlier value of the second block. We bound the resulting loss by a squared difference of successive second-block images. We use a weighted sum of support inequalities, as in~\cite[Lemma 2]{Z} and~\cite[Sections 2--3]{P}, and reserve enough of the last difference to pay for this loss. The crucial step is to shift the final multiplier by a multiple of the residual. A second completion of squares then produces the denominator for the dual objective. We include the interpolation argument to make the proof self-contained.
+
+\section{Normalization and support}
+
+Put $a=c_1/t\ge1$, $b=c_2/t\gt0$ and write
+
+\[
+\begin{aligned}
+x_i&=A(\xi_i-\xi_*), & z_i&=B(\zeta_i-\zeta_*),&
+u_i&=(\lambda_*-\lambda_i)/t,\\
+r_i&=x_i+z_i,& d_i&=z_i-z_{i-1},&p_i&=u_i+d_i.
+\end{aligned}
+\]
+
+Thus $u_{i-1}=u_i+r_i$. Let $F_i=(f(\xi_i)-f(\xi_*)+\langle\lambda_*,x_i\rangle)/t$ and define $G_i$ analogously with the second block. At the reference pair all four of $x_*,z_*,F_*,G_*$ vanish. For $1\le i\le n$ and any comparison pair $j$ in the effective domains, including the reference pair, the following quantities are nonnegative, where a dot denotes the real inner product.
+
+\[
+\begin{aligned}
+B_i&=(2F_i-a\|x_i\|^2)+(2G_i-b\|z_i\|^2),\\
+L^f_{ij}&=2(F_j-F_i)-2p_i\cdot(x_j-x_i)-a\|x_j-x_i\|^2,\\
+L^g_{ij}&=2(G_j-G_i)-2u_i\cdot(z_j-z_i)-b\|z_j-z_i\|^2.
+\end{aligned}
+\]
+
+Indeed, compare the first minimizer to its convex combination with $\xi_j$ of weight $\theta\in(0,1)$ on the latter. Use relative convexity for the objective and expand the penalty. Dividing the resulting upper bound on the nonnegative objective change by $t\theta/2$ gives
+
+\[
+0\le L^f_{ij}+\theta(a+1)\|x_j-x_i\|^2,
+\]
+
+since $u_{i-1}-x_i-z_{i-1}=p_i$. Let $\theta$ decrease to zero. The second block uses $u_{i-1}-r_i=u_i$. The same argument at the reference pair for the unaugmented Lagrangian gives each term of $B_i$ nonnegative.
+
+\section{A telescoping estimate}
+
+The free vector $Y$ lets us remove an endpoint cross term by choosing the last first-block image at the end. Fix $Y$ throughout the sum. Set $w_k=2k^2-3k-1$, $v_k=x_{k+1}-x_k$ and
+
+\[
+\begin{aligned}
+H_i&=(a-1)\|x_i\|^2+b\|z_i\|^2+2Y\cdot x_i,\\
+P_k&=\|u_k+kr_k\|^2+2(Y-x_k)\cdot(u_k+kr_k-(k-1)d_k)\\
+&\quad +(k-1)^2\|d_k\|^2-2((k-1)F_k+kG_k)-k\|Y\|^2.
+\end{aligned}
+\]
+
+For $1\le k\lt n$, substitution of $u_k=u_{k+1}+r_{k+1}$ and expansion of squares gives the identity
+
+\[
+\begin{aligned}
+P_k-P_{k+1}
+&=B_{k+1}+(k^2-1)L^f_{k,k+1}+(k^2-k)L^f_{k+1,k}\\
+&\quad +(k^2+k)L^g_{k,k+1}+k^2 L^g_{k+1,k}+H_{k+1}\\
+&\quad +w_k\|v_k\|^2+(a-1)(2k^2-k-1)\|v_k\|^2\\
+&\quad +b(2k^2+k)\|d_{k+1}\|^2\\
+&\quad +\|(k-1)d_k+(k+1)x_{k+1}-kx_k-Y\|^2 .
+\end{aligned}
+\]
+
+At the start,
+
+\[
+\|u_0\|^2=P_1+2u_0\cdot(x_1-Y)-2F_1+H_1+B_1+\|x_1-Y\|^2.
+\]
+
+Since $w_1=-2$, combine the initial square and the last square at $k=1$ using
+
+\[
+\|x_1-Y\|^2-2\|v_1\|^2+\|2x_2-x_1-Y\|^2=2\|x_2-Y\|^2.
+\]
+
+Now take $Y=X=x_n$ and write
+
+\[
+\begin{aligned}
+Z&=z_n,\quad R=X+Z,\quad U=x_1-X,\quad u=u_n,\quad z=z_0,\quad d=d_n,\\
+E&=\sum_{i=1}^n x_i,\quad J=\sum_{i=1}^n z_i,\quad T=E+J=u_0-u,\\
+M&=2\|x_2-X\|^2+\sum_{k=2}^{n-1}w_k\|v_k\|^2.
+\end{aligned}
+\]
+
+Sum the identity, keeping $M$ and all $H_i$ and dropping the remaining nonnegative terms. Bound each sum of squared norms from below by the squared norm of the sum divided by $n$. Thus
+
+\[
+\begin{aligned}
+\|u_0\|^2\ge P_n+2u_0\cdot U-2F_1+
+\tfrac{a-1}{n}\|E\|^2+\tfrac b n\|J\|^2+2X\cdot E+M .
+\end{aligned}
+\]
+
+The accumulated deviation $P=E-nX-U$ satisfies
+
+\[
+P=x_2-X-\sum_{k=3}^{n-1}(k-2)v_k,\qquad 2\|P\|^2\le(n-2)M .
+\]
+
+This follows by Cauchy on $n-2$ terms since $w_2=1$ and $w_k\ge2(k-2)^2$ for $k\ge3$.
+
+\section{Keeping the dual objective}
+
+Set $F=F_n$, $G=G_n$ and $\Delta=\|u_0\|^2+\|z\|^2$. The normalized dual error is bounded above by
+\[
+ \frac{D(\lambda_*)-D(\lambda_n)}{t}
+ \ \le\ L:=u\cdot R-(F+G)+\tfrac12\|d\|^2.
+\]
+Indeed, for any comparison pair $j$, the normalized difference between the optimum and its Lagrangian value at $\lambda_n$ equals
+$u\cdot(x_j+z_j)-(F_j+G_j)$. By $L^f_{nj}, L^g_{nj}\ge0$, this is at most
+\[
+ u\cdot R-(F+G)-d\cdot(x_j-X)
+ -\tfrac a2\|x_j-X\|^2-\tfrac b2\|z_j-Z\|^2.
+\]
+Complete the square using $a\ge1$ and take the supremum. The bound is finite, and the reference pair gives a finite Lagrangian value.
+
+Add $\|z\|^2$ to both sides of the telescoping estimate and subtract $L^f_{1n}$ from its lower bound. Using $p_1=u_0-x_1-z$ cancels $F_1$ and gives
+\begin{equation}\label{base}
+\begin{aligned}
+\Delta&\ge \|u+nR\|^2-2n(F+G)+\|z+U\|^2+(n-1)^2\|d\|^2+A_0,\\
+A_0&=2\|X+U\|^2+2X\cdot(E-X-U)+M-n\|X\|^2\\
+&\quad +(a-1)(\|E\|^2/n+\|U\|^2)+b\|J\|^2/n .
+\end{aligned}
+\end{equation}
+To see the boundary terms, the initial cross terms reduce to
+$2(x_1+z)\cdot U+a\|U\|^2$ before combining with $\|z\|^2+2X\cdot E$.
+
+Define
+\[
+ s=\frac{b}{a+b},\quad C=as=\frac{C_0}{t},\quad
+ h=\frac{s}{n-s},\quad q=\frac Cn,\quad
+ \beta=(a+2)h+(a+1)h^2 .
+\]
+Choose $h$ to cancel the cross term in $U\cdot T$ in the estimate below. The coefficient $\beta$ will complete the square involving the initial second block in Section~5. Then $0<h\le1/3$, $nh=s(1+h)$ and $q(1+h)=ah$.
+
+\paragraph{Curvature of the mean.}
+We show
+\begin{equation}\label{mean}
+ A_0+\big((n-1)^2-2n\big)\|d\|^2
+ \ge q\|T\|^2+2hU\cdot z+\beta\|U\|^2.
+\end{equation}
+The sum $L^f_{1n}+L^f_{n1}\ge0$ gives
+$U\cdot(aU+X+U+d+z-T)\le0$.
+Add $2h$ times this nonpositive expression to the left of~\eqref{mean}.
+For any vectors $V,W,D_0$,
+\begin{equation}\label{curv}
+ a\|V\|^2+b\|W\|^2+2D_0\cdot V+\|D_0\|^2
+ \ge C\|V+W\|^2+2sD_0\cdot(V+W).
+\end{equation}
+With $I=V-s(V+W)$ the difference is
+$\|D_0+I\|^2+(a+b-1)\|I\|^2$.
+Use~\eqref{curv} with $(V,W,D_0)=(E,J,(1+h)U)$, divided by $n$.
+Its right side is $q\|T\|^2+2hU\cdot T$. The last term cancels the correction involving $T$.
+
+After subtracting the right side of~\eqref{mean} and the nonnegative difference in~\eqref{curv} divided by $n$, the remainder is
+\[
+\begin{aligned}
+ &M-\frac1n\|P+(2+h)U\|^2+
+ (a+1+ah-(a+1)h^2)\|U\|^2\\
+ &\qquad+2hU\cdot d+\big((n-1)^2-2n\big)\|d\|^2.
+\end{aligned}
+\]
+In this expansion $P+(2+h)U=E-nX+(1+h)U$.
+Use $2hU\cdot d\ge-h^2\|U\|^2-\|d\|^2$. The remaining coefficient of $\|d\|^2$ is $n(n-4)\ge0$ and that of $\|U\|^2$ is at least $2+h-3h^2\ge2$. Weighted Cauchy and the deviation estimate give
+\[
+\begin{aligned}
+\|P+(2+h)U\|^2
+ &\le (n-2+(2+h)^2)\left(\frac{\|P\|^2}{n-2}+\|U\|^2\right)\\
+ &\le n(M+2\|U\|^2),
+\end{aligned}
+\]
+since $(2+h)^2\le6\le n+2$. This proves~\eqref{mean}.
+
+\section{The shifted multiplier}
+
+In~\eqref{base}, replace the first two terms by the identity
+\[
+ \|u+nR\|^2-2n(F+G)
+ =4nL+\|u-nR\|^2+2n(F+G)-2n\|d\|^2 .
+\]
+This is the reason for reserving $2n\|d\|^2$ in~\eqref{mean}. The endpoint bounds give $2(F+G)\ge a\|X\|^2+b\|Z\|^2\ge C\|R\|^2$ by~\eqref{curv}. Thus, with $w=u-nR$,
+\[
+\begin{aligned}
+\Delta\ge {}&4nL+nC\|R\|^2\\
+&+\|w\|^2+\|z+U\|^2+q\|T\|^2+2hU\cdot z+\beta\|U\|^2.
+\end{aligned}
+\]
+The second line is at least $K(\|w+T\|^2+\|z\|^2)$ with $K=C/(n+C)$.
+In fact the difference multiplied by $1+q$ is
+\[
+ \|w-qT\|^2+\|z+(1+q)(1+h)U\|^2,
+\]
+using $1+\beta=(1+q)(1+h)^2$. Now $w+T=u_0-nR$. To return to the original starting distance, put $k=C/(2n+C)$. A final square gives
+\[
+\begin{aligned}
+ &K\big(\|u_0-nR\|^2+\|z\|^2\big)+nC\|R\|^2-k\Delta\\
+ &\qquad=\frac{nC}{(n+C)(2n+C)}
+ \big(\|u_0-(2n+C)R\|^2+\|z\|^2\big)\ge0 .
+\end{aligned}
+\]
+Hence $4nL\le(1-k)\Delta$, or $(4n+2C)L\le\Delta$.
+Since $t^2\Delta$ is the numerator in Theorem~\ref{thm} and $tC=C_0$, this proves the upper bound.
+
+\section{Equality and scope}
+
+Take scalar variables, $A=B=1$, $b_0=0$. For $r>0$ put
+$X_0=C_0r/c_1$, $Z_0=C_0r/c_2$ and $H=2ntr$. Choose
+\[
+ f(v)=\tfrac{c_1}2v^2+H\max(0,v-X_0),\qquad
+ g(v)=\tfrac{c_2}2v^2+H\max(0,v-Z_0).
+\]
+The reference pair and multiplier are zero. Start with $\zeta_0=0$ and
+$\lambda_0=-(2nt+C_0)r$. Then $\xi_i=X_0$, $\zeta_i=Z_0$ and
+$\lambda_i=\lambda_0+itr$ for $1\le i\le n$. Indeed $X_0+Z_0=r$, and the required subgradients at the two kinks are
+$-\lambda_i+t(Z_0-\zeta_{i-1})$ and $-\lambda_i$.
+Both belong to $[C_0r,C_0r+H]$ since $Z_0\le r$ and the first correction vanishes after step one. These subgradients certify the two convex minimizations inductively.
+
+At the final multiplier both kink intervals contain $-\lambda_n$. The kink pair therefore minimizes the ordinary Lagrangian as well. Its combined objective is $C_0r^2/2$. The dual error is
+$(nt+C_0/2)r^2$, exactly $(2nt+C_0)^2r^2/(4nt+2C_0)$. This proves sharpness. \hfill$\square$
+
+The bound applies to the unrelaxed method at the published horizons. Rates for other penalties or shorter horizons require separate analysis.
+
+\paragraph{Formal verification and credits.}
+The Lean theorem \texttt{Admm.dual\_resolution} checks the upper bound, including the finiteness of the infimum at the final multiplier. The scalar equality example is a separate written argument. The \href{https://github.com/ProgramComputer/open-math-research/issues/624}{research record of 23 December 2026} links the verification materials. ProgramComputer used OpenAI Codex for the argument, formalization and exposition. Two separate agents reviewed the mathematics, including one blind reviewer. The weighted potential and normalization in Sections 2 and 3 adapt the companion proof~\cite{P}.
+
+\begin{thebibliography}{9}
+\bibitem{Z}
+M.~Zamani, H.~Abbaszadehpeivasti and E.~de Klerk,
+\emph{The exact worst-case convergence rate of the alternating direction method of multipliers},
+Math. Program. \textbf{208} (2024), 243--276.
+\href{https://doi.org/10.1007/s10107-023-02037-0}{doi:10.1007/s10107-023-02037-0}.
+See Algorithm 1, Definition 1, Theorem 3 and the conjectures on p.~261.
+
+\bibitem{pre}
+H.~Abbaszadehpeivasti, E.~de Klerk and M.~Zamani,
+\emph{The exact worst-case convergence rate of the alternating direction method of multipliers},
+\href{https://arxiv.org/abs/2206.09865v1}{arXiv:2206.09865v1}, 20 June 2022, pp.~9, 18.
+
+\bibitem{P}
+ProgramComputer,
+\emph{The sharp primal residual of ADMM with two relative curvatures},
+\href{https://github.com/ProgramComputer/open-math-research/blob/fb19fd10b996a2433dfad826f90ce2a42e370bbb/topics/admm-residual/paper.pdf}{manuscript of 22 December 2026}, Sections 2--4.
+Lean sources \href{https://doi.org/10.5281/zenodo.25532815}{doi:10.5281/zenodo.25532815}.
+\end{thebibliography}
+\end{document}
