@@ -62,3 +62,30 @@ cmp /tmp/admm-dual-check/solution.ndjson /tmp/admm-dual-linux/solution.ndjson
 ~~~
 
 The comparison should exit successfully with no output.
+
+The [publication run on Linux](https://github.com/ProgramComputer/open-math-research/actions/runs/51366328474) for [PR #626](https://github.com/ProgramComputer/open-math-research/pull/626) reproduced the same complete export and logs.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25571999](https://doi.org/10.5281/zenodo.25571999) archives the fifteen Lean sources at [verified commit a64ad8f2](https://github.com/ProgramComputer/open-math-research/commit/a64ad8f279959ae113a52a76d09b7922e76930b7). The ZIP includes the eight modules imported from the companion topic. A separate agent compared the public archive with the import closure and source bytes at that commit. We rebuilt the public ZIP in an empty directory using the pinned driver. The statement and full proof exports matched byte for byte, and all three checkers passed.
+
+To repeat the archive check, use the prerequisites above, `curl`, `unzip` and a Git checkout containing the verified commit. Start from the repository root. The archive supplies every Lean source. Git supplies the build and audit scripts and the expected results.
+
+~~~sh
+set -eo pipefail
+stage=$(mktemp -d)
+rev=a64ad8f279959ae113a52a76d09b7922e76930b7
+src=topics/admm-dual
+git archive "$rev" shared/lean/release-4.37.1 shared/lean/publication/audit_export.py \
+    "$src/lean/verify.sh" "$src/audit-linux.json" "$src/statement-linux.txt" | tar -x -C "$stage"
+cd "$stage"
+curl -fsSL https://zenodo.org/api/records/25571999/files/admm-dual-Lean.zip/content -o proof.zip
+echo '38617533070a311c073b2a2be13366c963e8d925ed58b552e81fa74dff53ff22  proof.zip' | sha256sum -c -
+unzip -q proof.zip -d "$src/lean"
+bash "$src/lean/verify.sh" "$stage/out"
+cmp "$src/audit-linux.json" out/summary.json
+cmp "$src/statement-linux.txt" out/statement.log
+pwd -P
+~~~
+
+Expect `proof.zip: OK` and the driver's `PASS` line. Both comparisons should succeed silently. The final line prints the temporary build directory.

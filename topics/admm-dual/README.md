@@ -12,6 +12,8 @@ This proves the first conjectured inequality after Example 3 in [Zamani, Abbasza
 
 **Formal verification** · 🟩 Full · Lean 4.37.1 for the conjectured inequality, including finiteness of the final dual value. [Independent statement](lean/AdmmDualValue.lean) · [Theorem](lean/AdmmDualResolution.lean) · [Verification record](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25571999.svg)](https://doi.org/10.5281/zenodo.25571999)
+
 [Proof and scalar equality case (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Prior work](literature.md) · [Issue #624](https://github.com/ProgramComputer/open-math-research/issues/624)
 
 ## Why the bound improves
