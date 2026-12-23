@@ -6,7 +6,11 @@ on:
       - 'topics/**/*.tex'
       - 'topics/**/*.pdf'
       - 'topics/**/*.md'
-      - 'topics/**/*.review.json'
+      - 'topics/**/*.json'
+      - 'topics/**/*.jsonl'
+      - 'topics/**/*.py'
+      - 'topics/**/*.txt'
+      - 'topics/**/*.cpp'
       - 'shared/manuscripts/**'
       - '.github/workflows/manuscript-records.yml'
 permissions:
@@ -18,5 +22,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Test the checker on isolated fixtures
+        run: python3 -B shared/manuscripts/test_check.py
       - name: Check reviewed sources, PDF hashes, topic links and scope
         run: python3 -B shared/manuscripts/check.py

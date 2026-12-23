@@ -8,3 +8,7 @@ Use Python 3.10 or later and Git. To compile, install [Tectonic 0.17.0](https://
 4. To check cited URLs, add `--links`. This step needs curl and network access. The checker resolves pinned repository paths from local Git objects when available. It checks other URLs over HTTPS and checks SymCat anchors against the returned HTML. Investigate non-success responses against publisher metadata and dated sources. A server can deny automated requests to valid pages. Read the linked statements to confirm authors, version and scope.
 
 For revisions, `--write` with an explicit TeX file replaces its PDF with a clean build. Inspect every page and resolve the reader's concerns before recording the new hashes. Keep the reader report in the topic. Keep separate reports of formal verification with the theorem they cover.
+
+## Test the checker
+
+Run `python3 -B shared/manuscripts/test_check.py` from the repository root. Expect eight tests and `OK`. The temporary fixtures exercise missing root and included files, scope changes, PDF and README mismatches, new dependencies and the write guard. The offline check follows each `*.review.json` record even if the main TeX source disappears.
