@@ -58,3 +58,9 @@ Local macOS arm64 runs built the project modules with the stable release and cac
 ## Review record
 
 The [blind review](blind-review.md) and [independent manuscript review](reader-review.md) used fresh agent contexts. Both checked the anonymized argument against the original paper and found no gap. The second reader checked the HAL thesis PDF, which the first could not access. The revision previews the terminal inequalities before introducing the weights, gives a rising-value example, derives the rate and distinguishes the symmetric Huber formula from the starting-point calculation. It also supplies the full thesis citation. The four-page PDF was inspected after the clean build. The [search record](literature.md) describes the limits of the priority check.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25606484](https://doi.org/10.5281/zenodo.25606484) contains all seven checked Lean files from [commit e722841](https://github.com/ProgramComputer/open-math-research/commit/e7228413c71b776b061773cff8a0864ac28238b0). The [research check](https://github.com/ProgramComputer/open-math-research/actions/runs/51616766086) and [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/51617283004) both reproduced the two statement and proof hashes, axiom lists and three kernel verdicts for each export.
+
+The public ZIP has SHA-256 `0e10b0f8e44508167eb2a5590b2f32f7d0bcdc993a2dcdd434643790ef9d85c9`. The [independent archive review](archive-review.md) matched all seven source files to the verified commit byte for byte. To check the archive, use the linked commit and the prerequisites above. Extract the ZIP into an empty directory, compare or copy its seven `.lean` files to `topics/qg-last-iterate/lean/`, and follow [the clean build steps](#clean-build-and-kernel-replay) with a fresh output directory. The checkout supplies the build driver and pinned dependencies.

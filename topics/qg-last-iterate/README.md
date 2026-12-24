@@ -25,6 +25,8 @@ The proof moves an auxiliary point along the same subgradients. Convexity compar
 
 🟩 Full · Lean 4.37.1 checks Conjecture A.3, equation (26), including the distance to the full minimizer set.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25606484.svg)](https://doi.org/10.5281/zenodo.25606484)
+
 [Distance statement](lean/DistanceQuestion.lean) · [Distance theorem](lean/DistanceProof.lean) · [Comparator theorem](lean/Solution.lean) · [Build and verification](verification.md) · [Blind review](blind-review.md) · [Independent manuscript review](reader-review.md)
 
 The equality example and the scalar asymptotic are on paper. ProgramComputer used OpenAI Codex for research, writing, Lean development and agent-assisted reviews.
