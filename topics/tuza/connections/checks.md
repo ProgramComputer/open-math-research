@@ -40,3 +40,7 @@ These computations were replayed on 24 December 2026 with Python 3.13.5 and Appl
 | [Geometry](geometry/README.md) | [Path-power bounds](geometry/check.py) check 5,859 finite pairs and 62 affine tails. | Exact small-radius arithmetic. The Skolem construction and large-radius argument are separate. |
 
 The two scripts [nonmatching.py](coding/nonmatching.py) and [rectangles.py](probability/rectangles.py) were written during editing to reproduce calculations described by the blind reviewers. The reviewers’ original judgments concern the drafts identified in their reports. Follow-up notes record the clarifications made after review.
+
+## Simultaneous boundary profiles
+
+Follow the [separate reproduction instructions](duality/losses/README.md#reproduce-the-exact-checks). The workflow runs the exact Python elimination, the matching enumeration and both independent C++ checks. The optional HiGHS comparison in the review is numerical.

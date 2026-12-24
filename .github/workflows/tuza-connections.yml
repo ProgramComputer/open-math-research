@@ -21,3 +21,12 @@ jobs:
           python3 -B topology/mixed/verify.py
           python3 -B topology/chains/verify.py
           python3 -B topology/chains/check_cycles.py
+      - name: Check simultaneous boundary losses and gluing
+        working-directory: topics/tuza/connections/duality/losses
+        run: |
+          python3 -B jointcheck.py
+          python3 -B localcheck.py
+          c++ -std=c++17 -O3 termcheck/alllocal.cpp -o "$RUNNER_TEMP/tuza-loss-local"
+          "$RUNNER_TEMP/tuza-loss-local"
+          c++ -std=c++17 -O3 termcheck/split.cpp -o "$RUNNER_TEMP/tuza-loss-split"
+          "$RUNNER_TEMP/tuza-loss-split"

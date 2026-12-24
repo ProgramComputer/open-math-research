@@ -2,7 +2,7 @@
 
 **Research notes, 24 December 2026.** For a finite simple graph $G$, let $\nu(G)$ be the maximum number of edge-disjoint triangles and $\tau(G)$ the minimum number of edges that meet every triangle. [Zsolt Tuza’s conjecture](https://doi.org/10.1007/BF01787705) asks whether $\tau(G)\le 2\nu(G)$ for every $G$. It remains open. See [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343), the [source and literature screen](../eligibility.md) and the [Tuza index](../README.md).
 
-## Two ways to lose information
+## Three ways to lose information
 
 **Restricting the cover.** Suppose each triangle contains exactly one marked edge. Make the unmarked edges vertices of $J$. Each triangle joins its two unmarked edges and takes its marked edge as color. A triangle packing is a matching with distinct colors. If $Y$ is the set of colors bought for a cover, the remaining cost is the vertex cover number of $J$ after deleting all edges in those colors. Thus [Jandhyala, equation (3)](https://hexagonmath.org/pdf/2612.03499v1#page=8) gives
 
@@ -11,6 +11,8 @@ $$
 $$
 
 Forcing $Y$ to be empty can be expensive. [Question R](../rainbow-bound/README.md) imposes fractional load conditions on a properly colored triangle-free graph. An abstract 18-vertex instance has vertex cover number 11 and rainbow matching number 5. The [Lean disproof of R](../rainbow-bound/README.md) verifies the two bounds needed for [#630](https://github.com/ProgramComputer/open-math-research/issues/630). This instance has no triangle realization. The separate [sharp bound of four](../support-bound/README.md) applies even to graph realizations. In that family the optimal fractional triangle cover is unique. If an integral cover can use only edges of positive fractional weight, its minimum size divided by the maximum packing size approaches four. The unrestricted cover still satisfies Tuza’s inequality in this family. The sharp bound has a written proof and [agent-assisted review](../support-bound/report.md), with no Lean or Rocq check.
+
+**Discarding absolute values.** The [simultaneous boundary theorem](duality/losses/README.md) shows that every pair of deletion-loss functions satisfying the local conditions occurs in one graph, even with arbitrarily high edge codegrees. A numerical example survives all 8,388,607 proper local deletions but fails by one at the full graph. The losses leave two additive constants undetermined. Proving an absolute slack bound for every realization is the missing step.
 
 **Ignoring compatibility.** After deleting an edge $uv$ in a hypothetical edge-minimal counterexample, take a common neighbor $x$. Some maximum triangle packing uses $ux$ alone among the two spokes. Another uses $vx$ alone. Moving between these choices changes at least four edges in the two stars. The [two-terminal Lean theorem](../star-exchange/README.md) checks this necessary condition. The [nine-vertex example](polyhedral/README.md#obstruction-to-weakened-hypotheses) shows why avoiding each edge separately gives too little information. A remaining question is whether equality $\tau=2\nu$ in the residual graph can force a maximum packing whose used terminal edges all lie in one minimum cover.
 
