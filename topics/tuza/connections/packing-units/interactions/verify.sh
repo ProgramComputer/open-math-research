@@ -19,4 +19,7 @@ python3 -B cycle-audit/local.py
 python3 -B cycle-audit/separate.py
 c++ -O3 -std=c++17 construction-review.cpp -o "$work/construction"
 "$work/construction"
+python3 -B switch/verify_switches.py | diff -u switch/verify_switches.log -
+python3 -B switch/outside.py | diff -u switch/outside.log -
+python3 -B cayley/check.py
 echo PASS

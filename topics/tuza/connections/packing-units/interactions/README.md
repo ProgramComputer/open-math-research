@@ -13,9 +13,15 @@ Fix a maximum packing. Its members are called owners. A [unit](../units.md) is a
 * When the intersection graph of the exceptional owners is a forest with $c$ components, the [rooted construction](forest/forest.md) gives the [sharp bound](forest/deficit.md) $\tau(G)\le 2k-\lceil c/2\rceil$. A request for one edge in a unit cover can save an extra payment. At least half the savings can be realized together. See the [independent check](forest-review-final.md) and [sources](forest/checks.md).
 * If the exceptional owners have a common vertex, the [fan argument](apex/overlap.md) proves the inequality when each relevant unit shares at most one distinct edge with the other relevant units. It also treats [certain groups with several shared edges](apex/centers.md). The [disjoint case](apex/classified.md) states a variant for a prescribed fan of packed triangles. See the [independent review](apex-review.md) and [sources](apex/sources.md).
 
+## Deleting owners before choosing unit covers
+
+The [expansion argument](expansion.md) reduces the four-owner condition to the part of the interaction graph left after peeling vertices of degree at most one and setting aside pseudoforest components. It also gives a necessary neighbor assignment for any first failure, with one assignment prescribed in advance. The [spectral example](cayley/proof.md) shows exactly why the deletion rules alone do not settle the conjecture.
+
 ## A second test using just the packed edges
 
 Suppose there is no four-clique. Let $a$ count owners admitting another triangle with just one packed edge on that owner. Among these, let $r$ count those admitting at least two such triangles. The [marking proof](active/marking.md) gives a cover **within the given packing** of size at most $3k-a-r$. This proves the factor two whenever $a+r\ge k$. It settles the four-clique-free case of [AI Math Experiments' T1 question](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-18/notes/apex_type1_gate.md). See the [earlier argument](active/argument.md), [first review and literature](active-review.md) and [independent reconstruction](mark-review.md).
+
+[Choosing pages and switching the packing](switch/README.md) gives two further tests when four-cliques are allowed. One handles reciprocal pairs receiving no outside choices. The other covers a class with no chosen leg between the tip and apex. An eight-vertex example shows why buying only the chosen hinges can fail.
 
 ## Open step
 
@@ -23,7 +29,7 @@ When several cycles meet, an owner may have to help more than one neighbor. Some
 
 ## Local checks
 
-Use Python 3.10 or later, Clang or GCC with C++17, and assertions enabled. The [four-owner enumeration](four/four.md#reproduce) is the only finite check needed in these proofs. To run all self-contained checks here, use
+Use Python 3.10 or later, Clang or GCC with C++17, and assertions enabled. The [four-owner enumeration](four/four.md#reproduce) and the [spectral example](cayley/proof.md) use exact computations. The other scripts provide cross-checks. To run all self-contained checks here, use
 
 ```sh
 bash verify.sh

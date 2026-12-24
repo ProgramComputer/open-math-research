@@ -2,6 +2,8 @@
 
 **Research notes, 24 December 2026.** For a finite simple graph $G$, let $\nu(G)$ be the maximum number of edge-disjoint triangles and $\tau(G)$ the minimum number of edges that meet every triangle. [Zsolt Tuza’s conjecture](https://doi.org/10.1007/BF01787705) asks whether $\tau(G)\le 2\nu(G)$ for every $G$. It remains open. See [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343), the [source and literature screen](../eligibility.md) and the [Tuza index](../README.md).
 
+The [Hall expansion test](packing-units/interactions/expansion.md) detects sets of packed triangles that can be paid for together. The [spectral example](packing-units/interactions/cayley/proof.md) blocks both deletion rules on every maximum packing, even though all triangles have a common vertex. The [switching proofs](packing-units/interactions/switch/README.md) handle two different kinds of page choices without requiring sparse interaction.
+
 ## Three ways to lose information
 
 **Restricting the cover.** Suppose each triangle contains exactly one marked edge. Make the unmarked edges vertices of $J$. Each triangle joins its two unmarked edges and takes its marked edge as color. A triangle packing is a matching with distinct colors. If $Y$ is the set of colors bought for a cover, the remaining cost is the vertex cover number of $J$ after deleting all edges in those colors. Thus [Jandhyala, equation (3)](https://hexagonmath.org/pdf/2612.03499v1#page=8) gives
