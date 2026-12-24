@@ -6,6 +6,8 @@ Tuza’s inequality holds whenever some triangle edge cover has at most one cycl
 
 [Question R on vertex covers and rainbow matchings](rainbow-bound/README.md) has a negative answer. The formal disproof (🟩 Full · Lean 4.37.1) covers the abstract auxiliary question. Tuza’s original conjecture remains open because it permits additional cover choices.
 
+[The sharp support bound](support-bound/README.md) shows that a triangle cover confined to the positive edges of a unique fractional optimum can cost arbitrarily close to four times the packing number. Unrestricted covers in this family satisfy Tuza’s inequality. Formal coverage is ⬜ None.
+
 [Two terminal stars](star-exchange/README.md) give a necessary condition on every minimum failure. Switching which spoke is used at a tip changes at least four edge indicators. The conditional theorem has 🟩 Full · Lean 4.37.1 coverage. The existence of a contradictory short exchange remains open.
 
 At book number at most five, the common neighborhood of any triple in an edge-minimal counterexample satisfies a triangle boundary inequality at every maximum degree. A family of $t$ triangles omitting full tetrahedral boundaries has at least $6t/11$ singly covered edges. The clique complex of every subgraph of this neighborhood collapses to a graph. [Boundary theorem and six certificates](triple-neighborhoods/README.md)
