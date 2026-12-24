@@ -4,6 +4,8 @@
 
 **Reviewed partial theorem.** [Independent agent-assisted review](review.md) covers the proof and the [finite calculation](verify.py). Lean and Rocq coverage is ⬜ None. No priority claim.
 
+The [five-edge reservation argument](mixed/README.md) raises the overlap threshold from nine to nineteen and treats some dense families. The small reservations below remain an alternative proof.
+
 ## Claim and translation
 
 For a finite simple graph $G$, [Tuza's inequality](https://doi.org/10.1007/BF01787705) asks whether its minimum triangle edge cover $\tau$ is at most twice its maximum edge-disjoint triangle packing $\nu$. Suppose some set $M$ of marked edges meets **each triangle exactly once**. Form $F$ on the unmarked edges. Each triangle gives an edge joining its two unmarked edges, colored by its marked edge. Two adjacent graph edges determine at most one triangle, so $F$ is simple. A rainbow matching in $F$ is exactly a triangle packing. A cover consists of colors $Y\subseteq M$ and a vertex cover of $F-Y$, where deleting colors deletes all edges of those colors. Write $c$ for vertex cover number. Thus
@@ -75,6 +77,6 @@ Arrange an odd cycle of $m\ge5$ copies of $Z$. In each copy use the disjoint edg
 
 ## Limits and search
 
-The next question is whether larger shared sets admit (1), possibly with larger matchings, or whether a different chain argument is necessary. Exact-one marking itself fails on $K_5$, where three times the mark count would equal ten. This is a partial theorem only. The review includes a [separate computation of the local lemma](local.cpp).
+The remaining question is how to coordinate reservations without an overlap hypothesis. Exact-one marking itself fails on $K_5$, where three times the mark count would equal ten. This is a partial theorem only. The review includes a [separate computation of the local lemma](local.cpp).
 
 On 2026-12-24 the web queries included `connectivity matching complex vertex cover nonbipartite triangle-free graph topological Hall Aharoni Haxell Ryser theorem line graph Meshulam K4`, `rainbow matching Aharoni nonbipartite properly edge-colored graphs "vertex cover" Ryser 3-graph bipartite hypergraph triangle-free list matching`, `Tuza conjecture topological Hall matching theorem triangle cover Ryser conjecture hypergraph edge coloring`, `Tuza Jandhyala Hexagon 2612.03499 triangle packing ordinary exceptional overlap github site:github.com`, and `site:x.com Jandhyala “Tuza” triangle-free 13 matching complex`. The main direct source was the Hexagon preprint cited above, whose identifier differs from arXiv's. GitHub and X web indexing is incomplete. [Its release page](https://hexagonmath.org/2612.03499v1) identifies Lean files for Theorem 1.1 and Corollary 1.2 only. The topological inputs used here are on paper.
