@@ -1,0 +1,30 @@
+name: Tuza degree-seven deletions
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/tuza/seven-core/**'
+      - '.github/workflows/tuza-seven-core.yml'
+permissions:
+  contents: read
+jobs:
+  seven:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Recompute the local tests and compare the independent enumeration
+        working-directory: topics/tuza/seven-core
+        run: |
+          for name in verify mixed obstruction; do
+            python3 -B "$name.py" > "$RUNNER_TEMP/$name.log"
+            diff -u "$name.log" "$RUNNER_TEMP/$name.log"
+          done
+          c++ -std=c++17 -O3 -Wall -Wextra seven-review/audit.cc -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check" > "$RUNNER_TEMP/audit.txt"
+          diff -u seven-review/audit.txt "$RUNNER_TEMP/audit.txt"
+          python3 -B seven-review/witness.py > "$RUNNER_TEMP/witness.txt"
+          diff -u seven-review/witness.txt "$RUNNER_TEMP/witness.txt"
+          python3 -B seven-review/tri_direct.py

@@ -1,0 +1,14 @@
+Single-center residual obstructions 13842
+Root degree, links, residual pairs, tests, survivors 2 16 1152 192 182
+Root degree, links, residual pairs, tests, survivors 3 41 1620 929 226
+Root degree, links, residual pairs, tests, survivors 4 105 432 3753 7
+Root degree, links, residual pairs, tests, survivors 5 93 60 1376 0
+Root degree, links, residual pairs, tests, survivors 6 33 0 33 0
+Double-neighbor patterns 7
+Path degree, missing pairs, left, right, overlaps 3 0 3 3 306
+Path degree, missing pairs, left, right, overlaps 3 1 2 4 272
+Path degree, missing pairs, left, right, overlaps 3 2 2 2 136
+Path degree, missing pairs, left, right, overlaps 4 0 2 2 28
+Triangle allowed shared pairs, residual triples 1 196049
+Triangle allowed shared pairs, residual triples 7 489512
+PASS

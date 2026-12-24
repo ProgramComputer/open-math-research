@@ -2,6 +2,8 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. The scope of each formal check is specified below.
 
+The [degree-seven deletion test](seven-core/README.md) extends the six-degeneracy theorem. In a first failure, the degree-seven vertices induce a matching and isolated vertices. Each has at least six neighbors of degree at least nine. The case of all seven-degenerate graphs remains open.
+
 [Six-degenerate graphs](six-degenerate/README.md) satisfy the factor-two inequality. In an edge-minimal failure without isolated vertices, deleting all degree-five vertices must leave a nonempty graph of minimum degree at least seven.
 
 [A two-stage repair](joint-repair/README.md) coordinates edge choices in one optimal configuration. Lean checks the construction and $1273\tau\le3378\nu$ from graph definitions. The [earlier switch argument](uniform-bound/README.md) includes an additive saving. A [separate review of a working paper shared by Ruilin Shi](joint-repair/comparison/shi-short-review.md) gives the stronger coefficient $13/5$. The full reported $3462/1411$ remains under review.

@@ -1,0 +1,928 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{16,67,102}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Degree-seven vertices in Tuza's triangle packing and covering conjecture},
+  pdfauthor={ProgramComputer}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Degree-seven vertices in Tuza's triangle\\packing and covering conjecture}
+\author{ProgramComputer}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+If a graph has at most $k$ edge-disjoint triangles, must some $2k$
+or fewer edges meet every triangle? Tuza conjectured that they must. In a minimal counterexample, deleting the vertices of degree
+five leaves a graph of minimum degree at least seven. We prove that
+every vertex of degree seven in this graph already had degree seven
+before deletion. Each such vertex has at least six neighbors of original
+degree at least nine. This gives a deletion test that proves Tuza's
+inequality for a class strictly between six-degenerate and seven-degenerate
+graphs. The proof combines matchings with finite checks of triangle-free
+graphs on overlapping neighborhoods. We also exhibit an obstruction to
+extending the same argument using only two adjacent vertices.
+\end{abstract}
+
+\section{What can be deleted at degree seven?}
+
+All graphs are finite, simple and undirected. A \emph{packing} is a family
+of edge-disjoint triangles. A \emph{cover} is a set of edges meeting all
+triangles. Let $\nu(G)$ be the maximum size of a packing and $\tau(G)$
+the minimum size of a cover. Taking all edges in a maximum packing
+shows that $\tau(G)\le 3\nu(G)$, since any missed triangle would enlarge
+the packing. Tuza \cite[abstract and reference~7]{tuza} asks if
+\begin{equation}\label{tuza}
+                         \tau(G)\le 2\nu(G)
+\end{equation}
+always holds. His formulation bounds the cover size by $2k$ whenever
+every packing has size at most $k$. Taking $k=\nu(G)$ gives \eqref{tuza},
+and \eqref{tuza} implies the bound for every such $k$.
+
+A \emph{minimal violation} is a graph $G$ without isolated vertices
+that violates \eqref{tuza} while every subgraph with fewer edges satisfies
+it. Put $D=\{x:d_G(x)=5\}$ and $H=G-D$. By \cite[Theorem~1]{six},
+$H$ is nonempty and $\delta(H)\ge7$. Thus $H$ is the $7$-core of $G$,
+the largest induced subgraph of minimum degree at least seven. Indeed no
+vertex of $D$ could belong to such a subgraph.
+
+\begin{theorem}\label{main}
+Let $G$ be a minimal violation and let $H$ be as above.
+\begin{enumerate}
+\item A vertex has degree seven in $H$ if and only if it has degree seven in $G$.
+\item The vertices of degree seven in $G$ induce a graph of maximum degree
+at most one.
+\item Every vertex of degree seven in $G$ has at least six neighbors of
+degree at least nine in $G$.
+\end{enumerate}
+\end{theorem}
+
+A vertex of degree seven in $H$ therefore has at least six neighbors
+of degree at least eight in $H$. The deletion test uses both degree scales. We mark vertices of
+large initial degree so that we can recognize them after some of their
+neighbors have disappeared.
+
+\newpage
+\begin{corollary}[Deletion test]\label{test}
+In a graph $X$, tag the vertices of degree at least nine once, before
+making any deletions. At each step any of the following deletions is allowed.
+All degrees and adjacencies in the rules refer to the current graph.
+\begin{enumerate}
+\item Delete a vertex of degree at most six.
+\item Delete the three vertices of a path of length two on vertices of
+degree seven. The ends may be adjacent.
+\item Delete a vertex of degree seven with fewer than six tagged neighbors.
+\end{enumerate}
+If some sequence of these steps empties $X$, then $\tau(X)\le 2\nu(X)$.
+\end{corollary}
+\begin{proof}
+If $X$ violates \eqref{tuza}, choose a violating subgraph $G$ with the
+fewest edges and drop isolated vertices. This changes neither optimum.
+Consider the first step touching $H$. Up to that step the entire graph
+$H$ is present, so no vertex in it has current degree below seven.
+Any vertex of $H$ of current degree seven has all its current edges
+in $H$. Hence if one vertex of the path belongs to $H$, following the
+path puts all three in $H$ with degree seven there. This contradicts
+parts 1 and 2 of Theorem~\ref{main}. For the last rule, part 1 gives
+degree seven in $G$ as well, so all seven neighbors in $G$ are still
+present. At least six were tagged in $X$ by part 3. Thus no step can
+touch $H$, a contradiction.
+\end{proof}
+
+\paragraph{Extent of the test.}
+A graph is $k$-degenerate if each nonempty subgraph has a vertex
+of degree at most $k$. The first rule alone covers all six-degenerate
+graphs. Every graph of maximum degree at most seven passes too, since
+it has no tags. Every graph passing the test is seven-degenerate,
+as the three vertices in the second rule can be deleted one by one
+at degrees at most seven.
+
+For a family of unbounded maximum degree, join a fixed five-vertex graph
+to $m\ge3$ disjoint four-cycles by adding every edge between the two
+parts. The minimum degree is seven, and the average degree tends to
+twelve since the cycles contribute $4m$ vertices and $24m$ edges including
+the joining edges. In each cycle delete three consecutive vertices,
+then its remaining vertex. The five fixed vertices now have degree at
+most four. The graph $K_{7,m}$ for $m\ge9$ is seven-degenerate
+but admits no first step. Its degree-seven vertices are independent
+and all their neighbors are tagged. This illustrates the limit of the
+test even on triangle-free graphs.
+
+\paragraph{Earlier work and proof outline.}
+The six-degenerate case \cite{six} uses the local reductions of
+Puleo \cite{puleo} and Botler, Fernandes and Gutiérrez \cite{bfg}.
+In Section~\ref{lift} we use these reductions to show that a vertex left
+with seven neighbors cannot have lost any neighbor of degree five. The
+extra neighbor changes the required matching and independent set sizes.
+
+Gupta \cite[Theorem~1.3]{gupta} treats maximum degree seven. His
+codegree-four reduction for a pair uses a bound on the degrees of
+common neighbors \cite[Lemma~5.5 and Proposition~9.1]{gupta}.
+Eriksson \cite[Theorem~1.4(iv)]{cluster} reports that every
+degree-seven vertex in a minimal violation has at least four neighbors
+of degree at least eight. Part 3 raises those bounds to six and nine.
+The working paper shared by Ruilin Shi \cite[Sections 2 and 5]{shi}
+also analyzes pairs and selected triples, for a first failure of the
+inequality \emph{or} an equality classification. We assume only
+minimality for a strict violation of \eqref{tuza}. We use none of
+those finite classifications as input.
+
+Sections~\ref{pairs} and~\ref{three} determine how two degree-seven
+neighbors could fit in the same neighborhood. Seven patterns survive
+the pair tests. A packing at all three vertices rules out each pattern.
+Section~\ref{mixed} then treats a neighbor of degree eight. This excludes
+a second neighbor of degree seven or eight. Section~\ref{limit} shows
+why the mixed pair itself is harder to exclude.
+
+\section{Matchings and covers}\label{tools}
+
+Fix a minimal violation $G$ for the proof of Theorem~\ref{main}.
+Write $N(v)$ for its open neighborhood at $v$ and $L_v=G[N(v)]$
+for the \emph{link}. The \emph{codegree} of an edge is the number
+of common neighbors of its ends, so the degree of $w$ in $L_v$ is
+the codegree of $vw$.
+
+\paragraph{Local facts.}
+Every proper subgraph of $G$ has fewer edges, since $G$ has no
+isolated vertices. Thus Puleo's Lemma~2.6 \cite{puleo} gives robustness,
+meaning that every component of every link has at least five vertices.
+Puleo's Lemma~2.2 also gives irreducibility. Indeed a reducible set
+would be a nonempty vertex set $U$ with a packing $P$ and at most
+$2|P|$ edges meeting every triangle touching $U$ and including all
+edges of $P$ outside $U$. Delete $U$ and these edges. A packing in
+the resulting graph extends by $P$, and a cover extends by the chosen
+edges. Minimality would imply \eqref{tuza} for $G$.
+
+By \cite[Lemma~2.7(a,b)]{puleo}, $D$ is independent and every
+degree-five link misses at most one edge. In fact the missing edges
+form a matching of size different from two. If two distinct vertices
+of $D$ have at least three common neighbors, their neighborhoods have
+union of size at most seven. The overlap lemma \cite[Lemma~3.3]{bfg}
+then gives exactly three common neighbors and two complete links.
+All these local conclusions apply without an average-degree or
+treewidth assumption.
+
+Every link has minimum degree at least two. An edge lying in no
+triangle could be deleted without affecting either optimum. If $e$
+lies in a unique triangle $T$, delete the three edges of $T$.
+A packing extends by $T$ and a cover extends by the two edges of $T$
+other than $e$, again contradicting minimality.
+
+\paragraph{Two matching facts.}
+We use Hall's criterion for a finite bipartite graph with parts $A,B$.
+If $|N(Y)|\ge |Y|$ for every $Y\subseteq A$, a matching saturates
+$A$. Indeed, from any unmatched vertex of $A$ in a maximum matching,
+follow unmatched edges to $B$ and matched edges back. All reached
+vertices of $B$ must be matched, as reversing an augmenting path would
+otherwise enlarge the matching. Their partners are exactly the reached
+vertices of $A$ except the start, contradicting the condition on that
+reached set. For a general graph $L$ on $n$ vertices, the Tutte--Berge
+formula \cite[Theorem~1]{goemans} says that a maximum matching leaves
+\begin{equation}\label{tb}
+              \max_{Z\subseteq V(L)} \bigl(o(L-Z)-|Z|\bigr)
+\end{equation}
+vertices unmatched, where $o$ counts components of odd order.
+
+\begin{lemma}[Matching endpoints]\label{endpoint}
+For every nonempty matching $M$ in a link $L$, the edges of $L-M$
+touching endpoints of $M$ cannot all be met by $|M|$ vertices.
+Consequently every nonempty independent set $I$ of $L$ satisfies
+$|N_L(I)|>|I|$.
+\end{lemma}
+\begin{proof}
+We use the endpoint argument of \cite{star,shi} and the strict
+expansion argument of \cite{cluster,shi}. Write $L=L_u$.
+If $B$ consists of the endpoints of $M$, delete $M$ and the edges
+from $u$ to $B$. A packing extends by the $|M|$ triangles at $u$ on $M$.
+If $Q$ meets the indicated edges, a cover extends by $M$ and the edges
+from $u$ to $Q$. Indeed any lost triangle avoiding $M$ has a link
+edge touching $B$. Thus $|Q|\le|M|$ is impossible.
+
+Take an inclusion-minimal nonempty independent set violating strict expansion.
+It has at least two vertices by the minimum link degree. Deleting one
+vertex gives $|N_L(I)|\ge |I|$, so equality holds. Hall's criterion
+matches $I$ onto $N_L(I)$ using the bipartite graph between the sets.
+The neighborhood meets every edge touching these endpoints, contradicting
+the first assertion.
+\end{proof}
+
+\begin{lemma}[Residual cover]\label{budget}
+Let $U$ be a nonempty set of vertices called centers and let $C$ be
+all edges incident with $U$. Take a packing $P$ of triangles meeting
+$U$ and write $S$ for its edges outside $C$. Put $J=(G-U)-S$.
+For any minimum cover $W$ of $J$, let $F=J-W$. The graph on $V(G)$
+with edge set $C\cup E(F)$ has no cover within the budget
+\[
+                          B=2|P|-|S|.
+\]
+\end{lemma}
+\begin{proof}
+This is \cite[Lemma~3]{six}, extending the single-center argument
+of \cite[Lemma~3.3]{shi}. The graph $J$ has fewer edges and a packing
+in it extends by $P$. After selecting $S$ and $W$ for a cover of $G$,
+exactly $C\cup E(F)$ remains. A further $B$ edges would give
+\[
+   \tau(G)\le |S|+\tau(J)+B
+       \le 2\nu(J)+2|P|\le 2\nu(G).\qedhere
+\]
+\end{proof}
+
+\paragraph{How to spend the budget.}
+A \emph{terminal} is a vertex outside $U$ adjacent to a center. A \emph{spoke}
+joins a center to a terminal. Since $F$ is triangle-free, every remaining
+triangle meets a center. We may pay for some terminal edges of $F$
+and delete them. For each center $u$ keep an independent set $I_u$
+of its terminals in the remaining graph, meaning that we pay for all
+spokes at $u$ except those to $I_u$. This covers triangles meeting just
+one center. For a central edge $uv$, pay for it if $I_u\cap I_v$ is
+nonempty. This covers triangles meeting two centers. Finally ensure
+that every triangle of centers has a paid edge. This is the cover
+construction of \cite[equation~(5)]{magic}.
+
+The order of choices matters. For each possible local graph we find
+\emph{one} packing. For that packing we handle \emph{every} triangle-free
+remainder allowed by the local data. Only the cover depends on the
+remainder. This suffices by Lemma~\ref{budget}, even when some tested
+remainders cannot arise from a minimum cover.
+
+\section{Which vertices have degree seven after deletion?}\label{lift}
+
+A vertex of degree seven in $G$ belongs to $H$ and loses no edges,
+since $\delta(H)\ge7$. For the converse assume that $u$ has seven
+neighbors $A$ in $H$ and $t\ge1$ further neighbors $v_1,\ldots,v_t$
+in $D$. We will use $u$ and all $v_i$ as centers. The plan is to pack
+a triangle on each central edge $uv_i$, then find enough further
+triangles to pay for a simultaneous cover.
+
+\paragraph{The terminal sets.}
+Write $D_i=N(v_i)\setminus\{u\}$ and $A_i=A\cap D_i$.
+Since $D$ is independent, $D_i$ consists of four terminals. The link
+of $v_i$ misses at most one edge. Hence either $D_i=A_i$ or $A_i$
+is a triple with $D_i=A_i\cup\{p_i\}$ and $p_i\notin N(u)\cup\{u\}$.
+In the latter case $up_i$ is the missing edge and $D_i$ is a clique.
+Since $u$ is already a common neighbor, the overlap lemma in
+Section~\ref{tools} gives $|A_i\cap A_j|\le2$ for $i\ne j$, with
+equality only when both links are complete.
+
+\begin{lemma}\label{large}
+There is a matching in $L_u$ saturating the $v_i$ with exactly
+\[
+ m=\begin{cases}4& t=1,2,\\ \max\{5,t\}&t\ge3\end{cases}
+\]
+edges.
+\end{lemma}
+\begin{proof}
+The $v_i$ form an independent set and have all their link neighbors
+in $A$. Lemma~\ref{endpoint} gives $t\le6$ and Hall's condition for
+matching them into $A$. Augment to a maximum matching while keeping
+them saturated. Indeed, the symmetric difference with any larger
+matching contains an alternating path with one more edge of the
+larger matching, since cycles have equal counts. Switching along
+that path preserves saturation of every previously matched vertex.
+We may discard excess edges avoiding the $v_i$ once the size is at
+least $m$. For $t\ge5$ saturation alone suffices.
+
+For $1\le t\le4$ put $n=7+t$. A matching smaller than $m$ leaves at
+least $d=n-2(m-1)$ vertices unmatched, where $d=2$ for $t=1,3$ and
+$d=3$ for $t=2,4$. If even the maximum matching is too small,
+\eqref{tb} gives a set $Z$ with $s=|Z|$ such that $L_u-Z$ has at least
+$s+d$ odd components.
+
+If $s>0$, the singleton components form an independent set with
+neighborhood in $Z$, so there are at most $s-1$ by Lemma~\ref{endpoint}.
+All other odd components have at least three vertices. Minimizing the
+order by allowing $s-1$ singletons gives
+\[
+               n\ge s+(s-1)+3(d+1)=2s+3d+2.
+\]
+Only $t=3$, $s=1$ is possible. There are then three components of order
+three. Each attaches to the unique vertex $z$ of $Z$ by robustness.
+In one such component choose a neighbor $x$ of $z$ leaving the other
+two vertices $a,b$ adjacent. This works in a triangle. In a path of
+length two, both ends see $z$ by minimum link degree two, so take
+one of them. After deleting the matching $zx,ab$, every remaining
+edge touching its endpoints meets $z$ or $x$. This contradicts
+Lemma~\ref{endpoint}.
+
+If $s=0$, robustness gives at least five vertices per odd component.
+Only $t=3$ is possible, with two components of order five. One contains
+at least two of the $v_i$. Their neighbor sets $A_i$ both have size at
+least three and lie in the other three positions. This contradicts
+the overlap bound.
+\end{proof}
+
+\paragraph{Completing the packing.}
+Use the $m$ triangles at $u$ on this matching. For each matching edge
+$v_i x_i$, add a triangle at $v_i$ on a terminal edge of
+$D_i\setminus\{x_i\}$. We show how to choose distinct such edges
+outside the matching. The exclusion of $x_i$ avoids repeating the spoke
+$v_ix_i$.
+
+If $A_i$ is a triple, use $p_i y_i$ with any $y_i\in A_i\setminus\{x_i\}$.
+These edges lie outside the link of $u$. If $p_i=p_j$ then $A_i,A_j$
+are disjoint, as any shared point together with $p_i$ and $u$ would
+force both links complete. Thus these edges are distinct.
+
+If $D_i=A_i$ is incomplete, at least one of the three possible edges
+remains after excluding the missing edge and at most one matching
+edge. Such a choice cannot occur in another four-set by the overlap
+bound. For each remaining complete four-set there are at least two
+candidate edges after excluding the matching. No candidate can belong
+to three four-sets. Three sets containing a given pair would require
+three disjoint additional pairs among the other five points of $A$.
+Thus any $k$ of these four-sets have at least $2k$ incidences with at
+least $k$ different candidates. Hall's criterion supplies distinct
+choices.
+
+The packing has $m+t$ triangles. Of the first $m$, exactly $t$ use
+two centers and no terminal edge. Each of the others and each added
+triangle uses one terminal edge. Hence $|S|=m$ and $B=m+2t$.
+
+\paragraph{Finding the cover.}
+Let $F$ be the remainder from Lemma~\ref{budget}. At $u$ keep an
+independent set $I$ in $F[A]$. We recall the rule of
+\cite[Lemma~5]{six}. If $F[D_i]$ is a path on four vertices with both
+ends in $A$, forbid the pair of ends. In all other cases impose no
+restriction for $i$. Provided $I$ contains no forbidden pair, two more
+edges at each $v_i$ suffice.
+
+Indeed, if one vertex meets every edge of $F[D_i]$, pay its spoke at
+$v_i$ and $uv_i$. Otherwise this triangle-free graph has two disjoint
+edges, since a family of pairwise intersecting edges without a common
+endpoint contains a triangle. Thus $R=I\cap D_i$ has size at most two.
+It suffices to find a vertex cover of $F[D_i]$ of size two containing
+$R$. Its spokes cover all remaining triangles at $v_i$, including
+$uv_i z$ whenever the spoke $uz$ was kept. Take the complement of a
+nonadjacent pair in $D_i\setminus R$. If no such pair exists, triangle-freeness forces $|R|=2$ and the other two vertices adjacent. The two
+disjoint edges join these vertices to the two members of $R$. This
+path is induced by independence of $R$ and triangle-freeness.
+Its end pair was forbidden, a contradiction.
+
+It remains to keep at least $7-m$ vertices at $u$ so the cost is at
+most $7-|I|+2t\le B$. For $t\ge3$ a nonadjacent pair suffices.
+There are at least nine such pairs in $F[A]$. In fact if this graph
+has $e$ edges, the degrees at the ends of an edge sum to at most
+seven by triangle-freeness. Thus $4e^2/7\le\sum_x d_{F[A]}(x)^2\le7e$,
+giving $e\le12$. At most six pairs are forbidden.
+
+For $t=1,2$ we need an independent triple. Every triangle-free graph
+on six vertices has one. A vertex with at least three neighbors has
+three independent neighbors. Otherwise it has at least three
+nonneighbors, two nonadjacent, which form a triple with it. Hence we
+can discard one vertex if it meets all forbidden pairs, including when
+there are none.
+
+The remaining possibility is two disjoint forbidden pairs $xy$ and
+$zw$. Suppose every independent triple contains a forbidden pair.
+Deleting one endpoint of each pair then always leaves a five-cycle.
+Indeed a triangle-free graph on five vertices with no independent
+triple has maximum degree at most two and minimum degree at least two
+by the same neighbor and nonneighbor arguments. Compare the cycles
+after deleting $x,z$ and $y,z$. Each vertex in both cycles has degree
+two in each, so sees $x$ exactly when it sees $y$. Repeating with $w$
+in place of $z$ shows that no other point of $A$ distinguishes $x,y$.
+But the path giving this forbidden pair has at least one internal
+vertex in $A$, since $|D_i\setminus A|\le1$. That vertex distinguishes
+the ends. This gives the required triple, contradicting Lemma~\ref{budget}
+and proving part 1 of Theorem~\ref{main}.
+
+\section{Preparing the test for three vertices}\label{pairs}
+
+We now work in $G$. The single-center and pair tests apply to every
+degree-seven vertex and every adjacent degree-seven pair. We then
+ask whether two such pairs can share a center. The same seven-vertex
+link must work for both. The proof of part 2 is computer-assisted.
+
+\paragraph{Finite representation.}
+The accompanying \texttt{verify.py} orders each list of $n\le7$ vertices
+from $0$ to $n-1$. A graph is a bit mask with edge $ij$ for $i<j$
+in position $\binom j2+i$. The masks range from $0$ to
+$2^{\binom n2}-1$. A set of vertices is independent if its internal
+edge mask misses the graph. For triangle-freeness, test that no triple
+has all three edges. To list matchings of size $q$, take every $q$-set
+of pairs having $2q$ distinct endpoints. No external list of graphs
+or certificates is used.
+
+\paragraph{Single centers.}
+For a possible link at a degree-seven vertex require minimum degree
+at least two. Apply Lemma~\ref{endpoint} to every matching of size
+one, two or three, trying every vertex set of the matching size.
+Smaller covers could be enlarged. For every three-edge matching $M$
+also pack its three triangles at the center. The budget is three.
+If every triangle-free subgraph of the link minus $M$ has an
+independent four-set, the three complementary spokes suffice. Hence
+the link minus $M$ must contain some triangle-free graph without an
+independent four-set.
+
+The function \texttt{single\_table} marks the $13\,842$ such graphs
+on seven labeled vertices. For each edge position in turn, propagate
+every mark to the mask obtained by adding that edge. After processing
+any set of positions we have allowed precisely all additions from
+that set. The final table therefore tests containment.
+
+\paragraph{Adjacent degree-seven centers.}
+Let $c$ be the codegree of their edge, so $2\le c\le6$. Each center
+has six terminals, with the first $c$ common to the two lists. In each
+link the other center is the root, at position 6, adjacent precisely
+to the common terminals. A rooted link is determined by the $15$
+possible terminal edges. Try all masks, taking one representative
+under separate permutations of common and private positions and
+applying the single-center tests. To combine two rooted links, fix
+the first representative and try every permutation of common labels
+on the second. Require the two common graphs to agree. There are no
+further identifications since a private terminal is adjacent to only
+one center.
+
+Try two packings, enumerating all choices within each type.
+\begin{itemize}
+\item Use a perfect matching on each terminal list, giving six triangles
+and six terminal edges.
+\item Use a triangle on the central edge and a common terminal $x$.
+Add a two-edge matching at each center avoiding $x$, giving five
+triangles and four terminal edges.
+\end{itemize}
+In each case take only present matching edges and require distinct
+edges across the two matchings. A matching on five positions leaving
+one vertex unused is obtained by dropping the edge at $x$ from a
+perfect matching on six formal positions. This enumeration only
+requires the retained edges to be present. Both budgets are six.
+
+\paragraph{Residual pairs.}
+Enumerate triangle-free graphs on the two lists agreeing on the common
+terminals. These conditions hold for the restrictions of $F$. Extra
+edges between the private sets cannot occur in a triangle through a
+center. If either list has an independent four-set, keep that set and
+an independent triple on the other side and pay the central edge.
+The cost is at most $12-4-3+1=6$. Otherwise try disjoint independent
+triples, also of cost six. To test disjointness we only need their
+intersections with the common set, so the code groups graphs by
+the collection of these intersections and the common edge mask.
+
+Finally try paying $d=1,2$ common terminal edges. Delete them from
+both graphs and try independent triples and four-sets $I,J$. They
+suffice if
+\begin{equation}\label{cost}
+                |I|+|J|\ge 6+d+\mathbf{1}_{I\cap J\ne\varnothing}.
+\end{equation}
+Indeed the cost is twelve minus the two sizes plus the payments and
+any central edge needed. Call a pair \emph{unhandled} if all these
+tests fail. For each packing remove all its terminal edges from both
+lists wherever present. If the available graphs contain no unhandled
+pair componentwise, the packing gives a contradiction by
+Lemma~\ref{budget}. It suffices to store the inclusion-minimal unhandled
+pairs since every unhandled pair contains one. The code processes
+pairs by increasing total edge count and skips any pair containing
+a stored pair.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$c$ & Rooted links & Minimal unhandled pairs & Link pairs tested & Retained \\
+\midrule
+2 & 16 & 1\,152 & 192 & 182 \\
+3 & 41 & 1\,620 & 929 & 226 \\
+4 & 105 & 432 & 3\,753 & 7 \\
+5 & 93 & 60 & 1\,376 & 0 \\
+6 & 33 & 0 & 33 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+These are counts from \texttt{pair\_list}, allowing isomorphic copies
+of combined links. A pair is retained only if \emph{every} packing
+tried leaves a possible unhandled pair. In particular, two adjacent
+degree-seven vertices have codegree at most four. When it is four,
+all seven retained link pairs have a clique on the four common
+terminals. The latter check is in \texttt{mixed.py}.
+
+\paragraph{Two marks in one link.}
+For each retained pair record both orientations and every simultaneous
+permutation of common labels. With these labels fixed, minimize the
+mask over private permutations on each side separately. This indexes
+all possible opposite links for a specified rooted link. Now try each
+pair of marked positions in every surviving single link. Regard each
+mark in turn as the root and require an opposite link in the index.
+This is necessary for both marks to represent degree-seven vertices.
+Every possible single link occurs since any vertex can be chosen
+as the initial root before the marks are tried.
+
+The function \texttt{two\_positions} minimizes each remaining graph
+mask over permutations of the five unmarked positions and interchange
+of the marks. It yields exactly seven patterns, checked by equality
+with the following explicit list. On positions $0,\ldots,4$ start
+with a clique and delete the first $h$ edges of the list $(01,34)$.
+One mark sees the first $q$ positions and the other sees the last $q$.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Marks & $q$ & $h$ & Codegree to each mark \\
+\midrule
+Nonadjacent & 3 & $0,1,2$ & 3 \\
+Nonadjacent & 4 & $0$ & 4 \\
+Adjacent & 2 & $0,1,2$ & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row includes the other mark in each codegree. The first
+two rows give a path of centers and the last gives a triangle.
+
+\section{Excluding a path of three degree-seven vertices}\label{three}
+
+We first treat nonadjacent ends, then adjacent ends. At this stage
+we must distinguish sharing a terminal from sharing an edge. Two
+triangles in a packing can meet at a terminal, but they cannot both
+use the same edge between terminals.
+
+\subsection{Nonadjacent ends}
+
+Call the centers left, middle and right. The middle has five terminals.
+The left and right centers, called leaves, have six each. Put $c=q$
+in the first two rows of the pattern table. For each leaf use all
+opposite links allowed by the index in Section~\ref{pairs}, in the
+common order $0,\ldots,c-1$ on the left and $4,\ldots,5-c$ on the
+right. On each side there are $6-c$ further positions outside the
+middle neighborhood. Any overlap between these two private sets is
+a partial bijection. The function \texttt{overlaps} lists all
+$\sum_{j=0}^{6-c}\binom{6-c}{j}^2j!$ such identifications by selecting
+left positions and ordering their images on the right.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$c$ & $h$ & Left choices & Right choices & Including identifications \\
+\midrule
+3 & 0 & 3 & 3 & 306 \\
+3 & 1 & 2 & 4 & 272 \\
+3 & 2 & 2 & 2 & 136 \\
+4 & 0 & 2 & 2 & 28 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Packing.}
+Pack a triangle on the left central edge and a common terminal.
+Optionally pack a triangle on the right central edge and a different
+common terminal. At each center use further triangles on a matching
+of its unused terminals of size half their number rounded down.
+Try all choices, requiring edges to be present in the corresponding
+list and all terminal edges to be distinct after the identifications.
+With one central edge packed, the three matching sizes in order are
+$2,2,3$, giving $|P|=8$ and $|S|=7$. With two they are $2,1,2$,
+giving $|P|=7$ and $|S|=5$. In both cases $B=9$.
+
+\paragraph{Cover.}
+Try every triangle-free graph on the middle list avoiding all
+packed terminal edges and contained in the given middle graph.
+For each leaf allow every triangle-free subgraph on its list
+avoiding its own matching edges and agreeing with the middle
+remainder on their common positions. The code need not require
+agreement between the two leaves, even on identified positions.
+Dropping that condition and ignoring any extra edge deletions coming
+from the opposite leaf only add possibilities. The counts above
+therefore include identifications inconsistent with an actual graph.
+The packing checks still exclude repeated edges for each identification.
+
+If a leaf has an independent four-set, two spokes and its central
+edge suffice whatever the middle keeps. Otherwise a leaf has an
+independent triple. For a choice $I$ at the middle, call the leaf
+\emph{blocked} if every such triple meets $I$. Keeping a triple costs
+three spokes and needs its central edge only when blocked, since one
+may choose a disjoint triple whenever possible. Thus the total cost
+is at most
+\[
+                5-|I|+6+\text{number of blocked leaves}.
+\]
+Consequently an independent pair at the middle suffices if neither
+leaf is blocked, a triple suffices with at most one block and a
+four-set always suffices.
+
+For each leaf graph the function \texttt{blocked} records the family
+of middle subsets for which it is blocked. Use the empty family for
+an independent four-set. A larger family can only make the test
+harder, so it suffices to take inclusion-maximal families on each
+side. For each middle remainder and each pair of these families,
+\texttt{path\_cover} tries the three size conditions just given.
+The function \texttt{path\_check} finds a packing passing this
+test for every row and identification. Since the ends are nonadjacent,
+there is no other central edge to pay for. This contradicts
+Lemma~\ref{budget}.
+
+\subsection{Adjacent ends}
+
+The three centers form a triangle. Apply the last row of the pattern
+table at each center. No terminal can see all three centers, since
+the two marks at a center have disjoint sets of neighbors among
+the five positions. There are two terminals for each pair of centers
+and one private terminal for each center. Index the centers by
+$i=0,1,2$ cyclically and write $Q_i$ for the pair shared by $i,i+1$.
+Order the terminals at $i$ as
+\[
+                     (Q_{i-1},\,Q_i,\,p_i),
+\]
+where $p_i$ is private. Label the two members of each $Q_i$ consistently
+by $0,1$. In each list all edges are present except possibly the
+internal edges of its two shared pairs. Call the internal edge of
+$Q_i$, when present, a \emph{shared edge}.
+
+\paragraph{Packing.}
+Pack the triangle of centers. At each center pack two more triangles
+on a terminal matching. This gives $|P|=7$, $|S|=6$ and $B=8$.
+\begin{itemize}
+\item If at most one shared edge is present, relabel so that only
+$Q_0$ can have one. At each center match the two shared pairs across
+by equal labels.
+\item Otherwise relabel so that $Q_0$ and $Q_1$ both span edges.
+Use the equal-label matching at center 1. At center 0 take the edge
+of $Q_0$, and at center 2 take the edge of $Q_1$. At each of 0 and
+2 join its own private terminal to the member of $Q_2$ labeled 0.
+\end{itemize}
+The matchings share no edges. In the second case the last two edges
+have different private ends. At most one shared edge remains available
+in either case.
+
+\paragraph{Cover.}
+For each list enumerate the triangle-free subgraphs avoiding the
+local matching and all prescribed missing edges. Require agreement
+on the shared edges, which also removes each packed shared edge
+from the opposite list. Discard triples of graphs containing a
+triangle with one member of each $Q_i$. All three cross edges of
+such a triangle are visible, one in each list, so this discard
+follows from triangle-freeness of $F$. The function
+\texttt{triangle\_check} obtains $196\,049$ triples in the first
+case and $489\,512$ in the second. Allowing the optional third
+shared edge in the second case includes its absence.
+
+Try paying no terminal edge or paying the remaining shared edge
+if available, deleting it from both lists. Let $d$ be the number
+paid. For independent sets $I_i$ in the resulting lists, let $r$
+count the central edges whose two sets intersect. We need at least
+one central edge for the triangle of centers, and paying all $r$
+edges when $r>0$ already achieves this. With fifteen spokes the
+budget condition is
+\[
+               \sum_{i=0}^{2}|I_i|\ \ge\ 7+d+\max\{1,r\}.
+\]
+Extending one independent set by a terminal increases $r$ by at most
+one since no terminal sees all three centers. Thus we can restrict
+to inclusion-maximal independent sets. The function
+\texttt{triangle\_wins} tests their Cartesian product. For each
+triple of graphs at least one payment choice succeeds. This last
+contradiction to Lemma~\ref{budget} completes part 2 of
+Theorem~\ref{main}.
+
+\section{A neighbor of degree eight}\label{mixed}
+
+Every degree-seven vertex has all its neighbors in $H$, of degree
+at least seven in $G$. By part 2, at most one has degree seven.
+We will show that a neighbor of degree eight also rules out any
+other neighbor of degree at most eight.
+
+\begin{lemma}\label{eight}
+Every eight-vertex link has a perfect matching and minimum degree
+at least three.
+\end{lemma}
+\begin{proof}
+Such a link is connected by robustness. Without a perfect matching,
+\eqref{tb} gives a set of $s$ vertices whose deletion leaves at least
+$s+2$ odd components, where $s>0$ by connectivity. As in
+Lemma~\ref{large}, at most $s-1$ can be singletons. Thus we need
+at least $s+(s-1)+3\cdot3=2s+8$ vertices, impossible.
+
+Pack the four triangles on a perfect matching. If some link vertex
+had degree at most two, its degree after deleting the matching would
+be at most one. In the residual graph on the eight terminals it
+therefore has at least six nonneighbors. Three of those can be chosen
+independent, giving an independent four-set with the vertex itself.
+Four spokes would suffice, contrary to Lemma~\ref{budget}.
+\end{proof}
+
+\begin{lemma}\label{mixshape}
+Suppose $v,u$ are adjacent with $d_G(v)=7$ and $d_G(u)=8$.
+Their codegree is three. Among the six vertices of $N(v)\setminus\{u\}$,
+every pair is adjacent except possibly pairs of common neighbors.
+\end{lemma}
+\begin{proof}
+Use six terminals at $v$ and seven at $u$. As before place their $c$
+common terminals first, with $3\le c\le6$ by Lemma~\ref{eight}.
+A perfect matching at $u$ gives a triangle $uvx$ and three further
+triangles on a matching $b$ of the other six terminals at $u$.
+Try all two-edge matchings $a$ on terminals at $v$ avoiding $x$ and
+sharing no edge with $b$. This gives $|P|=6$, $|S|=5$, $B=7$.
+
+There are thirteen spokes. Consequently the same condition \eqref{cost}
+applies. Enumerate all pairs of triangle-free graphs on six and seven
+positions agreeing on their common edges. As before, a four-set on
+one side suffices with a triple on the other. Otherwise try disjoint
+independent triples. Then pay one common edge if available and try
+two independent four-sets, or disjoint independent sets of sizes
+three and four in either order. The function \texttt{unhandled} in
+\texttt{mixed.py} keeps every pair failing these tests, without taking
+inclusion-minimal pairs.
+
+For each rooted link from Section~\ref{pairs} at $v$, try every
+$x$ and $b$ on the other side requiring each edge of $b$ on common
+positions to be present at $v$. Trying all labeled choices accounts
+for every alignment with the fixed link at $v$. Outside the common
+positions we allow arbitrary further edges among the terminals at $u$.
+The check finds at least one choice of $a$ in every test. Retain a
+test only if for \emph{each} choice of $a$ some unhandled pair avoids
+$a,b$ on the respective sides and uses only available edges on the
+six-position side. Agreement on common positions excludes a packed
+common edge on both sides. A genuine pair of centers must survive
+by Lemma~\ref{budget}.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$c$ & Unhandled residual pairs & Tests of link, $x,b$ & Retained \\
+\midrule
+3 & 1\,296 & 1\,707 & 162\\
+4 & 0 & 5\,022 & 0\\
+5 & 0 & 4\,643 & 0\\
+6 & 0 & 1\,544 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every retained test the six-position side contains all edges
+outside the three common pairs. The script checks this inclusion
+for each retained link, giving the assertion.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+In the link at $v$ of Lemma~\ref{mixshape}, each private position has
+degree five. A common position sees $u$ and all three private positions,
+so has degree at least four. None of these six positions can be a second
+degree-eight neighbor, since its codegree with $v$ would have to be
+three by the same lemma.
+
+A degree-seven neighbor would have codegree at most four with $v$ by
+Section~\ref{pairs}. It would therefore be a common position of link
+degree exactly four. Its four common neighbors with $v$ would be $u$
+and the three private positions. They do not form a clique, since
+$u$ sees none of the private positions. This contradicts the
+codegree-four check of Section~\ref{pairs}. Thus in the presence of
+a degree-eight neighbor all other neighbors have degree at least nine.
+In its absence part 2 already gives the desired six neighbors.
+\end{proof}
+
+\section{A limit of the two-center method}\label{limit}
+
+Lemma~\ref{mixshape} leaves a case of codegree three. We explain
+why merely trying more packings at those two centers cannot always
+remove this case if the only restriction on the remainder is
+triangle-freeness.
+
+Take adjacent centers $v,u$ with six and seven terminals respectively,
+three in common. Each terminal list spans a clique. Put no edges
+between the two private sets, and use no other vertices or edges.
+Write $C$ for the edges incident with either center.
+
+\begin{proposition}\label{obstruction}
+For every packing $P$ all of whose triangles meet $\{u,v\}$, put
+$S=E(P)\setminus C$, where $E(P)$ is the union of the triangle edge
+sets. There exists a triangle-free graph $F$ on the terminals, using
+only terminal edges outside $S$, such that no cover of $C\cup E(F)$
+has size at most $2|P|-|S|$.
+\end{proposition}
+\begin{proof}
+We take all three common pairs absent in $F$. Any two triangle-free
+restrictions satisfying this condition combine to a triangle-free
+graph, since no edge joins the private sets. Every terminal edge
+then belongs to at most one triangle in $C\cup E(F)$, as it has a
+private endpoint. Replace each selected terminal edge by a spoke of
+its triangle, or drop it if unused. Thus a cover of the same or
+smaller size uses only spokes and possibly $uv$.
+
+If $P$ uses no triangle on $uv$, the two terminal matchings each
+have size at most three and the budget is at most six. Extend each
+to size three within its own clique. We use the extensions only to
+specify edges to avoid, so they may share edges with each other.
+For every size-three matching on either side, \texttt{obstruction.py}
+finds a triangle-free graph with independence number three avoiding
+the matching and all common pairs. This checks 15 matchings on six
+positions and 105 on seven. Combining the two graphs forces at least
+three spokes at $v$ and four at $u$, exceeding six.
+
+If $P$ uses the triangle $uvx$, extend the matchings avoiding $x$ to sizes two
+and three respectively. The budget is at most seven. For every one
+of the $3\cdot15\cdot15=675$ choices of $x$ and the extensions,
+the script finds an unhandled pair from Section~\ref{mixed} avoiding
+both matchings. It also checks that all $1\,296$ such pairs lack
+the three common edges. Both restrictions have independence number
+three and every pair of independent triples on opposite sides
+intersects. After the terminal-edge replacements above, a cover of
+size at most seven must spend exactly three
+and four spokes respectively. This leaves independent triples on
+both sides and no payment for $uv$. A common kept terminal therefore
+makes an uncovered triangle with $u,v$.
+\end{proof}
+
+The proposition concerns arbitrary triangle-free remainders. It does
+not assert that one of these remainders arises from a minimum exterior
+cover or that the displayed graph violates Tuza's inequality. The
+general conjecture remains open, including the case of all seven-degenerate
+graphs. One obstacle is that after deleting the degree-seven vertices
+of $H$, a vertex of higher degree can lose enough neighbors to have
+degree at most seven. The theorem does not ensure a nonempty $8$-core.
+
+\paragraph{Reproduction and credits.}
+The three accompanying scripts in
+\texttt{topics/tuza/seven-core} use only the Python standard library.
+With Python 3.10 or later, run the following commands in that directory.
+\begin{verbatim}
+python3 -B verify.py
+python3 -B mixed.py
+python3 -B obstruction.py
+\end{verbatim}
+Compare the output with the counts in Sections~\ref{pairs}--\ref{limit}
+and check that each run ends in \texttt{PASS}. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/343}{project
+record for Tuza's conjecture} tracks the proof and verification
+materials. An independent agent-assisted review of the argument
+includes a C++17 computation and a direct proof of
+Proposition~\ref{obstruction} in \texttt{review.md}.
+ProgramComputer used OpenAI Codex for proof development, computation,
+source comparison, writing and review. This is a computer-assisted
+partial result with no Lean or Rocq verification. We make no priority claim.
+
+\newpage
+\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}
+\bibitem{bfg}
+F. Botler, C. G. Fernandes and J. Gutiérrez,
+On Tuza's conjecture for triangulations and graphs with small treewidth,
+\emph{Discrete Mathematics} \textbf{344} (2021), 112281,
+\href{https://doi.org/10.1016/j.disc.2020.112281}{doi:10.1016/j.disc.2020.112281}.
+Numbering follows \href{https://arxiv.org/pdf/2002.07925v2\#page=4}{arXiv:2002.07925v2},
+Section~3, Lemma~3.3, p.~4.
+
+\bibitem{star}
+L. Eriksson,
+\href{https://airr.science/papers/ARR-2026-0A6X7NTV5C944BBB/versions/v1/}{Tuza's conjecture for $K_4$-free graphs with maximum average degree
+below $67/7$ via matching-subtracted star reducibility}.
+AIRR v1, 8 December 2026, Theorem~1.1(ii,iii), pp.~2--3.
+
+\bibitem{cluster}
+L. Eriksson,
+\href{https://airr.science/papers/ARR-2026-0PKPPVR9PP97M8VC/versions/v1/}{Breaking the $\mathrm{mad}(G)<7$ barrier for Tuza's conjecture:
+$\mathrm{mad}(G)<249/35$ for general graphs via arbitrary-core cluster
+reducibility and asymmetric discharging}. AIRR v1, 9 December 2026,
+Theorem~1.4(iv), p.~3 and Section~2, Lemma~2.4, pp.~4--5.
+
+\bibitem{goemans}
+M. X. Goemans,
+\href{https://math.mit.edu/~goemans/18433S07/edmonds.pdf}{Lecture notes on non-bipartite matching}.
+MIT 18.433, handout 5, 27 February 2007, Theorem~1, p.~1.
+
+\bibitem{gupta}
+A. Gupta, Tuza's conjecture for graphs of maximum degree at most seven,
+\href{https://arxiv.org/pdf/2608.06538v1}{arXiv:2608.06538v1},
+6 August 2026, Theorem~1.3, p.~2, and Sections~5 and 7--9,
+especially Lemma~5.5, p.~8 and Proposition~9.1, p.~13.
+
+\bibitem{magic}
+Magicalliuning,
+\href{https://gist.github.com/Magicalliuning/e816764b9932965a35a77b16e3cb117b/b45209425a838b133a74bd9b9511257d0706bca9}{Addendum. A growing gap at every triangle of a minimal failure},
+13 December 2026, revision \texttt{b45209425a83},
+\texttt{slack.md}, equations (5) and (9).
+
+\bibitem{six}
+ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/ffe901650770a0e5d530a7e3c7be85c12757835a/topics/tuza/six-degenerate/paper.tex}{Tuza's conjecture for six-degenerate graphs},
+24 December 2026, commit \texttt{ffe901650770},
+Theorem~1, p.~1, Lemma~3, pp.~2--3 and Lemma~5, p.~5.
+
+\bibitem{puleo}
+G. J. Puleo, Tuza's conjecture for graphs with maximum average degree
+less than 7, \emph{European Journal of Combinatorics} \textbf{49} (2015),
+134--152, \href{https://doi.org/10.1016/j.ejc.2015.03.006}{doi:10.1016/j.ejc.2015.03.006}.
+Numbering follows \href{https://arxiv.org/pdf/1308.2211v3\#page=4}{arXiv:1308.2211v3},
+Section~2, Definitions~2.1 and 2.3 and Lemmas~2.2, 2.6 and 2.7(a,b),
+pp.~4--5.
+
+\bibitem{shi}
+\href{https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Sparse.tex\#L247-L264}{Triangle packing, covering and the equality case at bounded maximum
+average degree}. Working paper
+\href{https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/README.md}{shared by Ruilin Shi},
+12 December 2026, commit \texttt{1a37944d6547},
+Section~2, Lemma~2.3 and Corollary~2.4, pp.~5--7,
+\href{https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Sparse.tex\#L505-L545}{Lemma~3.3}, p.~9
+and \href{https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Sparse.tex\#L732-L858}{Section~5, Lemmas~5.1--5.3}, pp.~12--14.
+
+\bibitem{tuza}
+Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380,
+\href{https://link.springer.com/article/10.1007/BF01787705\#Abs1}{doi:10.1007/BF01787705},
+abstract. Reference~7 credits the conjecture at the 1981 Eger meeting,
+\emph{Finite and Infinite Sets}, p.~888.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,23 @@
+6,7 obstructions 2812 13842
+single unrooted 73
+c 2 roots 16 raw 29088 minimal 1152 gluings 192 remain 182
+c 3 roots 41 raw 13068 minimal 1620 gluings 929 remain 226
+c 4 roots 105 raw 1272 minimal 432 pair orbits 3 gluings 3753 remain 7
+c 5 roots 93 raw 60 minimal 60 gluings 1376 remain 0
+c 6 roots 33 raw 0 minimal 0 gluings 33 remain 0
+marked 7
+obstructions with central 675
+obstructions without central 6 15
+obstructions without central 7 105
+mixed 3 failed residual 1296 tests 1707 retained 162
+mixed 4 failed residual 0 tests 5022 retained 0
+mixed 5 failed residual 0 tests 4643 retained 0
+mixed 6 failed residual 0 tests 1544 retained 0
+path 3 missing 2 profiles 136 inconsistent 62 reduced 74
+path 3 missing 1 profiles 272 inconsistent 104 reduced 168
+path 3 missing 0 profiles 306 inconsistent 104 reduced 202
+path 4 missing 0 profiles 28 inconsistent 0 reduced 28
+path packings tried 2853 terminal graph tests 34027544
+triangle 1 residuals 196049 needing payment 27
+triangle 2 residuals 489512 needing payment 54
+PASS
