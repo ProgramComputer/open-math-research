@@ -6,11 +6,11 @@ triangles. The reviewed book-four theorem proves the inequality when the maximum
 
 Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
 
+[Question R on vertex covers and rainbow matchings](rainbow-bound/README.md) has a negative answer. The formal disproof (🟩 Full · Lean 4.37.1) covers the abstract auxiliary question. Tuza’s original conjecture remains open because it permits additional cover choices.
+
 At book number at most five, every edge-minimal counterexample satisfies two lower bounds on the number of boundary edges in triangle families in a triple common neighborhood. The result allows arbitrary maximum degree. [Boundary theorem, six certificates and independent review](triple-neighborhoods/README.md)
 
-**Formal verification: ⬜ None.** Exact finite certificate checks and
-independent agent-assisted reviews are available; no Lean or Rocq proof is
-claimed.
+**Formal verification of the graph-class theorems is ⬜ None.** Exact finite certificate checks and independent agent-assisted reviews are available.
 
 - [Book-four degree-eleven theorem, proof and reproduction](book-four-eleven/README.md)
 - [Independent incidence review](book-four-eleven/review-incidence/README.md)

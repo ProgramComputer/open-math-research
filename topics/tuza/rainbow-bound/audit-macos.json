@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "876d53d415bdd59bfde744efd38d9723637b87d0139bcf4e4f9dd810a6f1f516",
+  "declaration_count": 9251,
+  "reachable_declarations": 9251,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Rainbow.disproof : Rainbow.Disproof"
+}
