@@ -1,0 +1,14 @@
+start 2 1 2 20 8
+done 2 1 2 False
+start 3 1 2 52 114
+done 3 1 2 False
+start 4 1 2 104 418
+done 4 1 2 False
+start 4 2 4 488 7196
+done 4 2 4 False
+start 5 2 4 1048 55212
+done 5 2 4 False
+start 5 3 6 2872 1091518
+done 5 3 6 False
+start 5 3 7 3816 2542775
+done 5 3 7 False

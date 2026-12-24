@@ -80,6 +80,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Exact interval point-count moments in the cubic family](topics/ecdlp-plain-box/cubic-moments/README.md) | Partial theorem for prescribed-model coverage, with a sharper lower-tail bound for cubic curves | 🟩 Full · Lean 4.36.0 |
 | [Small quadratic nonresidues forced by uniform elliptic-curve abscissas](topics/ecdlp-plain-box/nonresidues/README.md) | Partial theorem with a sharp factor bound for one split-cubic construction | 🟩 Full · Lean 4.36.0 |
 | [Which five-clique and exterior-page packings give Tuza reductions?](topics/tuza/high-codegree/five-clique-pages/README.md) | Exact criterion for this local method. It gives a reduction for 3,901 of 5,725 contact patterns under the degree-eleven and book-five bounds. | ⬜ None |
+| [Tuza’s inequality for cells with private opposite edges](topics/tuza/paired-covers/README.md) | Partial theorem under an auxiliary independence condition, strict in the stated sparse case with an external triangle | ⬜ None |
 | [Forced change on two terminal stars in a minimal Tuza counterexample](topics/tuza/star-exchange/README.md) | Supporting theorem on maximum triangle packings after deleting an edge | 🟩 Full · Lean 4.37.1 |
 | [A fixed pair of centers can miss every Tuza reduction at book five](topics/tuza/high-codegree/fixed-center-obstruction/README.md) | Method obstruction on an explicit graph of degree eleven | ⬜ None |
 

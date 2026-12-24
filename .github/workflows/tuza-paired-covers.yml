@@ -1,0 +1,22 @@
+name: Tuza paired covers
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/tuza/paired-covers/**'
+      - '.github/workflows/tuza-paired-covers.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - working-directory: topics/tuza/paired-covers
+        run: |
+          python3 -m pip install --disable-pip-version-check python-sat==1.9.dev27
+          python3 -B tight.py 2,1,2 3,1,2 4,1,2 4,2,4 > "$RUNNER_TEMP/paired.txt"
+          head -n 8 tight.txt | diff -u - "$RUNNER_TEMP/paired.txt"
