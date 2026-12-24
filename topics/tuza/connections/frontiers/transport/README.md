@@ -2,6 +2,8 @@
 
 Partial results for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). Partial results by ProgramComputer with OpenAI Codex, 24 December 2026. [Independent agent-assisted review](review/README.md) passed. Formal verification ⬜ None.
 
+[Seven-owner switching](../../labels/seven-switch/README.md) gives a three-edge residual cover after at most two changes when up to three prescriptions already pay for all pairs.
+
 1. [Pair exchanges and integral prescriptions](proof.md) give a single marked purchase at each type 3 owner meeting every two-owner interaction between these owners. Even arbitrarily many requests at a unit can be paid while saving at least half their number.
 2. [Localization and random cuts](triples.md) show that every remaining three-owner demand has at least two marked positions, and give two complementary bounds.
 3. [Binary transport and realizations](coupling.md) give a joint-cost criterion. Every triangle-free graph can occur as the exact residual two-mark constraint graph. Thus a cycle obstruction to assembling pairwise plans arises for actual maximum packings. This is a limit on the prescription rule, not a counterexample to Tuza.
