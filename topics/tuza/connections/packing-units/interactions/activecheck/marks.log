@@ -1,0 +1,2 @@
+graph8.g6 Counter({'maximum packings': 16762, 'graphs': 12346, 'K4 free': 6431, 'fully active nonempty': 6006, 'red connector': 275, 'blue connector': 9})
+graph9.g6 Counter({'maximum packings': 360443, 'graphs': 274668, 'K4 free': 103164, 'fully active nonempty': 90820, 'red connector': 6215, 'blue connector': 574, 'both legs nonisolated / leg': 48})

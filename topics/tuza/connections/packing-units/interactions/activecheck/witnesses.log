@@ -1,0 +1,8 @@
+vzt wzb utd vwu xzt xzb xtd ywu vertices 9 triangles 10 maximum 5
+all maximum packings Counter({'maximum packings': 1})
+vzt wzb utd uvp xzt xzb xtd wvp vertices 9 triangles 10 maximum 4
+specified packing Counter({'both legs nonisolated / leg': 2, 'maximum packings': 1, 'fully active nonempty': 1, 'blue connector': 1, 'red connector': 1})
+all maximum packings Counter({'maximum packings': 17, 'red connector': 15, 'both legs nonisolated / leg': 12, 'fully active nonempty': 6, 'blue connector': 6})
+vzt wzb utd uvp ybc ywq xzt xzb xtd wvp xbc vwq vertices 12 triangles 15 maximum 6
+specified packing Counter({'both legs nonisolated / leg': 4, 'blue connector': 2, 'maximum packings': 1, 'fully active nonempty': 1, 'red connector': 1, 'matching not empty': 1})
+all maximum packings Counter({'maximum packings': 40, 'red connector': 35, 'both legs nonisolated / leg': 24, 'blue connector': 14, 'fully active nonempty': 1, 'matching not empty': 1})

@@ -1,0 +1,6 @@
+graphs 12346 packings 66651 forest 24731 trees 26499 four-owners 0 marked-pairs 2264 exterior-root 48 requests 987 multiple 15 triple 0
+K4-free 6431 packings 16762 fully-active-nonempty 6006 red 275 blue 9 with-multipage 3086 inactive-but-factor-two 661
+graphs 274668 packings 2132038 forest 442472 trees 519050 four-owners 56419 marked-pairs 36058 exterior-root 500 requests 14940 multiple 217 triple 0
+K4-free 103164 packings 360443 fully-active-nonempty 90820 red 6215 blue 574 with-multipage 76206 inactive-but-factor-two 23059
+graphs 1 packings 104 forest 104 trees 114 four-owners 0 marked-pairs 0 exterior-root 0 requests 114 multiple 8 triple 2
+K4-free 0 packings 0 fully-active-nonempty 0 red 0 blue 0 with-multipage 0 inactive-but-factor-two 0

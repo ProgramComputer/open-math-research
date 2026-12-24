@@ -18,7 +18,7 @@ Forcing $Y$ to be empty can be expensive. [Question R](../rainbow-bound/README.m
 
 ## Packing structure and graphic matroids
 
-The [clique decomposition and spanning tree](packing-units/README.md) use one maximum packing. Outside the four- and five-clique pieces, at most two exceptional packing members suffice for the inequality. In the residual graph, prescribing two exact paths can fail even when another choice on the same terminals succeeds. The [tree argument](packing-units/tree.md) uses the rank of a graphic matroid. It does not guarantee that witnesses for different packed triangles can be used together.
+The [clique decomposition and spanning tree](packing-units/README.md) use one maximum packing. Outside the four- and five-clique pieces, [at most four exceptional packing members](packing-units/interactions/four/four.md) suffice for the inequality. A [graph of unpaid demands](packing-units/interactions/cycle.md) admits one cycle per component, with no bound on the number of components. The obstruction to extending this orientation argument is a component with more edges than owners. The [page marking method](packing-units/interactions/active/marking.md) can still handle dense demands under separate hypotheses. In the residual graph, prescribing two exact paths can fail even when another choice on the same terminals succeeds. The [tree argument](packing-units/tree.md) uses the rank of a graphic matroid. It does not guarantee that witnesses for different packed triangles can be used together.
 
 ## Research map
 

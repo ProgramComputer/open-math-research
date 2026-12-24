@@ -4,12 +4,12 @@
 
 * [Clique and counting lemmas](units.md) show that deleting the exceptional triangles’ edges leaves only triangles inside units. A minimal counterexample to [Tuza’s conjecture](https://link.springer.com/article/10.1007/BF01787705#Abs1) must have $k\le 5r-4+\lfloor9r^2/4\rfloor$ for every maximum packing.
 * [Changing the tips](path.md) allows a packing to avoid two compatible paths at once even when the units overlap. Prescribing the exact paths can fail.
-* [At most two exceptional owners](two.md) suffice for the factor-two bound. In a first failure, every maximum packing has at least three exceptional owners.
+* [At most two exceptional owners](two.md) suffice for the factor-two bound. The [interaction results](interactions/README.md) extend the bound to four exceptional owners, arbitrary forests and a criterion allowing one cycle in each component of unpaid demands. A first failure requires at least five exceptional owners in every maximum packing.
 * [A graphic matroid argument](tree.md) turns the deficit of one into a spanning tree between the packing and any minimum cover. It gives an ordering with simultaneous witnesses at each step. Witnesses at different steps can still conflict.
 
 **Formal verification — ⬜ None.** The [first review](units-review.md) and [two-owner review](two-review.md) are independent and agent-assisted. ProgramComputer used OpenAI Codex for these results, the computations and reviews. No priority claim. See [prior work](checks.md), [the research map](../README.md) and [issue 343](https://github.com/ProgramComputer/open-math-research/issues/343).
 
-The remaining cover problem concerns triangles meeting two or three different exceptional owners. The one-owner argument requires two payments for its own triangles. It does not show that these payments can be coordinated across arbitrary interactions.
+The remaining problem is to coordinate payments across arbitrary interactions. A component with more demands between pairs than owners does not admit an orientation with at most one edge directed out of each owner. Several demands can sometimes be covered by the same payment.
 
 ## Reproduce the finite checks
 

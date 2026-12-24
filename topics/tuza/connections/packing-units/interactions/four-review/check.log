@@ -1,0 +1,14 @@
+Owners 012 034 135 246
+  counts {'graphs': 512, 'admissible': 336, 'assignments': 37868, 'ordinary': 37864, 'one': 4}
+Owners 012 034 135 245
+  counts {'graphs': 8, 'admissible': 8, 'assignments': 3524, 'ordinary': 3524}
+Owners 012 034 056 135
+  B = ((1, 4), (2, 5), (3, 6))
+  failed pairs: {(0, 1): ((0, 1), (0, 4)), (0, 2): ((0, 2), (0, 5)), (0, 3): ((1, 2), (1, 5)), (1, 2): ((0, 3), (0, 6)), (1, 3): ((3, 4), (1, 3)), (2, 3): ((5, 6), (3, 5))}
+  B = ((1, 6), (2, 3), (4, 5))
+  failed pairs: {(0, 1): ((0, 2), (0, 3)), (0, 2): ((0, 1), (0, 6)), (0, 3): ((1, 2), (1, 3)), (1, 2): ((0, 4), (0, 5)), (1, 3): ((3, 4), (3, 5)), (2, 3): ((5, 6), (1, 5))}
+  counts {'graphs': 512, 'admissible': 432, 'assignments': 59069, 'ordinary': 58963, 'one': 104, 'two': 2}
+Owners 012 034 056 137
+  counts {'graphs': 65536, 'admissible': 26658, 'assignments': 1255662, 'ordinary': 1255350, 'one': 312}
+total {'graphs': 66568, 'admissible': 27434, 'assignments': 1356123, 'ordinary': 1355701, 'one': 420, 'two': 2}
+PASS

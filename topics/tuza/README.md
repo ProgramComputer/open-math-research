@@ -8,6 +8,8 @@ The [degree-seven deletion test](seven-core/README.md) extends the six-degenerac
 
 [A two-stage repair](joint-repair/README.md) coordinates edge choices in one optimal configuration. Lean checks the construction and $1273\tau\le3378\nu$ from graph definitions. The [earlier switch argument](uniform-bound/README.md) includes an additive saving. A [separate review of a working paper shared by Ruilin Shi](joint-repair/comparison/shi-short-review.md) gives the stronger coefficient $13/5$. The full reported $3462/1411$ remains under review.
 
+The [interaction criteria](connections/packing-units/interactions/README.md) prove the inequality with at most four exceptional packed triangles and for arbitrarily many with at most one cycle of unpaid demands per component. They also give a sharp deficit in the forest case and a packing-supported cover for certain graphs without four-cliques. The proofs have independent agent-assisted reviews and no formal verification.
+
 The [map of ten approaches](connections/README.md) gives reductions, obstructions, independent reviews and open steps. [Reproduce the finite checks](connections/checks.md).
 
 [Mixed covers in overlapping layers](connections/topology/mixed/README.md) treat an exceptional matching complex with up to nineteen shared colors at each step and some dense families. [Modified matching chains](connections/topology/chains/README.md) allow all colors to be shared if each occurs at most three times across exceptional components. Each proof requires an exact marking and structural assumptions on all layers.

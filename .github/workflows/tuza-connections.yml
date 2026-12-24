@@ -36,3 +36,6 @@ jobs:
           python3 -B check.py
           c++ -O3 -std=c++17 seven.cpp -o "$RUNNER_TEMP/tuza-unit-check"
           "$RUNNER_TEMP/tuza-unit-check"
+      - name: Check interactions of exceptional triangles and alternative pages
+        working-directory: topics/tuza/connections/packing-units/interactions
+        run: bash verify.sh
