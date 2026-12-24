@@ -1,0 +1,22 @@
+name: Tuza external comparison
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/tuza/external/shi-41/**'
+      - '.github/workflows/tuza-external-shi.yml'
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Reproduce the independent finite calculations for Theorem 41
+        working-directory: topics/tuza/external/shi-41
+        run: |
+          python3 -B verify_omissions.py
+          python3 -B verify_shi41.py
