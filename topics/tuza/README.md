@@ -2,6 +2,8 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. **Formal verification is ⬜ None** for all results here.
 
+Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
+
 At book number at most five, the common neighborhood of any triple in an edge-minimal counterexample satisfies a triangle boundary inequality at every maximum degree. A family of $t$ triangles omitting full tetrahedral boundaries has at least $6t/11$ singly covered edges. The clique complex of every subgraph of this neighborhood collapses to a graph. [Boundary theorem and six certificates](triple-neighborhoods/README.md)
 
 At maximum degree eleven and book number five, an exact reduction excludes every edge in six four-cliques from a minimal counterexample. Each edge belongs to at most five four-cliques. [Argument and verification](high-codegree/five-four-cliques/README.md)

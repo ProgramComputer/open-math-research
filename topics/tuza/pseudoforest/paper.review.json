@@ -1,0 +1,29 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "da87d71a069a08af7c92c555666cd247329169410f514bcfda79ddb0d22ddeaf",
+    "proof.md": "a11deb60a39920b4e6932b58c71edf3f79e207cf05f58b8e8bc0cea85d7e2a5a",
+    "verification.md": "ad876c12565650fde7a9eb8956817b1adf960c6cb527967dbb068fcedf51b60f",
+    "blind-review.md": "6ee60e97c568b8c578624724860418013a03352c338aa2a4a1bad21dec6d9680",
+    "manuscript-review.md": "655e5f598291a607ae97b1bc6b2d96eada3b23efa77b8b0e10776784881d40a6",
+    "matroids.md": "ca6aba0c32731510880ebdf2e9cdd59519b8f960b4b5f92219f52eef5fbf605a"
+  },
+  "required": [
+    "ProgramComputer",
+    "2026",
+    "AI Math Experiments",
+    "is a pseudoforest",
+    "unrestricted",
+    "no finite enumeration"
+  ],
+  "excluded": [
+    "general proof of Tuza",
+    "Lean-verified"
+  ],
+  "files": {
+    "paper.tex": "833fdb86d94db5e5bb889d60eb6ec2da17e2f709f18637a797e73bd744096c8d",
+    "paper.pdf": "a4e494cadb46801840c5e3a72cd36484ea8faed8e9d0280e08099263f16d7e42"
+  }
+}
