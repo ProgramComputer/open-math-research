@@ -28,6 +28,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Strict interlacing for covered components on two-row ladders](topics/covered-ladder/README.md) | Proof for every length with unrestricted component size | 🟩 Full · Lean 4.36.0 |
 | [Strict interlacing after deleting a column of a ladder matching graph](topics/ladder-one/README.md) | Proof for every ladder length at cap one | 🟩 Full · Lean 4.36.0 |
 | [The proposed ladder cutoff at six fails](topics/ladder-six/README.md) | Disproof by a nonreal root at cap six and length 89 | 🟩 Full · Lean 4.36.0 |
+| [A finite Ramsey bound for rational triangle covers](topics/tuza/ramsey-cover/README.md) | Partial theorem for every finite loopless multigraph, Theorem 1 | 🟩 Full · Lean 4.37.1 |
 | [Tuza’s inequality by degree-seven deletions](topics/tuza/seven-core/README.md) | Partial theorem extending six-degeneracy | ⬜ None |
 | [Tuza’s inequality for all six-degenerate graphs](topics/tuza/six-degenerate/README.md) | Partial theorem with no maximum degree restriction | ⬜ None |
 | [A two-stage repair for triangle covers](topics/tuza/joint-repair/README.md) | Partial theorem toward Tuza’s conjecture. Two prescribed edge sets and $1273\tau\le3378\nu$. | 🟩 Full · Lean 4.37.1 |

@@ -1,0 +1,33 @@
+name: Tuza fractional Ramsey bound
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/tuza/ramsey-cover/lean/**'
+      - 'topics/tuza/ramsey-cover/export.json'
+      - 'shared/lean/release-4.37.1/**'
+      - '.github/workflows/tuza-ramsey-cover.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Install pinned stable Lean with both kernels
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the graph proof and replay its export
+        env:
+          USE_MATHLIB_CACHE: '1'
+          LEAN_NUM_THREADS: '2'
+          BUILD_JOBS: '2'
+        run: bash topics/tuza/ramsey-cover/lean/check.sh "$RUNNER_TEMP/ramsey"
