@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Vertex covers can exceed twice the rainbow matching number},
+            pdfauthor={ProgramComputer}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\vc}{\mathrm{vc}}
+\title{Vertex covers can exceed twice the rainbow matching number}
+\author{ProgramComputer}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer question R of AI Math Experiments in the negative.
+A properly edge-colored triangle-free graph on 18 vertices has a
+fractional rainbow matching saturating every vertex and every used
+color, yet its minimum vertex cover has size 11 and its maximum
+rainbow matching has size 5. The construction joins pairs of
+alternating squares by matchings of a single color. It obstructs a
+proposed approach to triangle packing and covering. Tuza's original
+inequality remains open.
+\end{abstract}
+
+\section{The question}
+
+Let $J=(V,E)$ be a finite simple triangle-free graph with an edge
+coloring $c$ in which incident edges have distinct colors. A
+\emph{rainbow matching} consists of disjoint edges with pairwise
+distinct colors. Write $\rho(J,c)$ for its maximum size and $\vc(J)$
+for the least number of vertices meeting every edge. Suppose there
+are real weights $x_e\ge0$ satisfying
+\begin{equation}\label{load}
+ \sum_{e\ni v}x_e=1\quad(v\in V),\qquad
+ \sum_{e:\, c(e)=a}x_e\le1\quad(a\text{ a color}).
+\end{equation}
+Question R in Section~6 of the TUZA-10 companion report~\cite{R}
+asks whether $\vc(J)\le 2\rho(J,c)$ always follows. The question
+allows edges of weight zero. The cover can use vertices only.
+
+The basic obstruction to rounding a fractional rainbow matching is
+an alternating two-color square, used for example by Kelk and
+Stamoulis~\cite{KS}. Adjacent edges meet, and opposite edges repeat a
+color. A matching of weight two can be achieved fractionally, while an
+integral rainbow matching has size at most one. The square still has
+a vertex cover of size two. Kelk and Stamoulis also connect squares
+in a ring by a matching of one new color. The joining edges can take
+weight zero. Their construction in Section~3.2, Figure~1 is bipartite.
+Taking the first and third vertices of each square in their numbering
+covers all those edges. We change the joining rule. A permutation
+between paired squares forces an extra cover vertex for every pair,
+while all joining edges together contribute at most one rainbow edge.
+
+\newpage
+\section{A finite counterexample}
+\begin{theorem}\label{result}
+Question R has a negative answer. There is an instance on 18 vertices
+and 25 edges with $\vc(J)\ge11$ and $\rho(J,c)\le5$.
+\end{theorem}
+
+\begin{proof}
+For $q=0,1,2,3$ put a square on
+$4q,4q+1,4q+2,4q+3$ in that order. Give its four edges the colors
+$2q,2q+1,2q,2q+1$ in cyclic order, starting at $4q$.
+Add the following edges, all of color 8:
+\[
+\begin{array}{cccc}
+(0,4)&(1,6)&(2,5)&(3,7)\\
+(8,12)&(9,14)&(10,13)&(11,15).
+\end{array}
+\]
+Finally add the edge $(16,17)$ of color 8 on two new vertices.
+The color-8 edges are disjoint. Each of the other colors occurs
+only on two opposite sides of one square. The coloring is therefore
+proper. A triangle between two squares would have to contain two
+joining edges with a common endpoint. Within a square there is no
+triangle, and the final edge is a separate component.
+
+Give each square edge weight $1/2$, the eight joining edges weight
+zero and the final edge weight one. The two square edges at every
+square vertex have total weight one. The final edge saturates its
+endpoints. Every color has total weight one, proving~\eqref{load}.
+
+A rainbow matching uses at most one edge of each square and at most
+one edge of color 8. Taking $(4q,4q+1)$ for all four values of $q$
+together with $(16,17)$ attains five.
+
+Each square requires at least two cover vertices. If a pair of joined
+squares had a cover of size four, each square would contribute exactly
+two opposite vertices. In the first square the two vertices left out
+are then opposite as well. Their two mates in the second square must
+both be in the cover. Yet the matching sends the opposite pairs
+$\{0,2\}$ and $\{1,3\}$ to the adjacent pairs $\{4,5\}$ and
+$\{6,7\}$. The second block has the same property after translating
+by eight. Thus each block requires at least five vertices.
+The set $\{0,1,2,5,7\}$ covers the first block, and its translate
+covers the second. Adding vertex 16 gives an optimal cover of size
+$5+5+1=11$. Hence $11>2\cdot5$.
+\end{proof}
+
+\paragraph{Positive weights.}
+The obstruction also survives strict positivity. Take $s\ge3$ copies
+of the eight-vertex block, omit the isolated edge, and give the
+squares disjoint two-color palettes. Give all joining edges a new
+common color. Put $\epsilon=1/(8s)$ on these $4s$ edges and
+$(1-\epsilon)/2$ on every square edge. Each vertex has weight
+one and each color has weight strictly below one. Every cover needs
+$5s$ vertices, while a rainbow matching has size at most $2s+1$.
+Now $5s>2(2s+1)$.
+
+\newpage
+\section{Scope and verification}
+Tuza~\cite{tuza} asked whether every graph admits a triangle edge
+cover of size at most twice the largest number of edge-disjoint
+triangles. To explain why R matters, partition the edges of a graph
+$G$ into $B$ and $Z$ so that every triangle contains two $B$-edges.
+For each triangle join those two edges as vertices of $J$ and use
+its $Z$-edge as the color. Edge-disjoint triangles correspond exactly
+to rainbow matchings. A vertex cover of $J$ can only select edges
+in $B$. In Tuza's problem a cover may also select edges in $Z$.
+The report~\cite{R} gives conditions for this construction to
+satisfy~\eqref{load}.
+
+There is a second distinction. The finite example in
+Theorem~\ref{result} cannot itself arise by this construction.
+As observed in~\cite{R}, a three-edge path on distinct vertices with
+equal first and last colors must close with an edge of the middle
+color. Indeed the repeated color is an edge $ab$ of $G$, and its
+two triangles have distinct tips $u,v$. The middle edge must join
+two incident spokes, say $au,av$. Its color is then $uv$. The
+triangle $buv$ gives the closing edge on $bu,bv$. In our example
+the path $4,0,1,6$ has colors $8,0,8$, but $4,6$ are nonadjacent.
+Thus the example answers the abstract question alone.
+
+\paragraph{Reproducibility.}
+The proof of the negative answer is formalized in Lean as
+\texttt{Rainbow.disproof}. It uses the lower bound of eleven and the
+upper bound of five. The matching and cover attaining those bounds
+are supplied above. The positive-weight observation and the discussion
+of graph representations are outside the formal claim.
+ProgramComputer used Codex for mathematical exploration, formalization,
+independent agent-assisted checking and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{R}
+AI Math Experiments,
+\href{https://github.com/pappa211/ai-math-experiments/blob/e93e3c8b5a04b561190d02dd4c6092bc0903b1bf/papers/tuza-further-investigations/main.md\#L520-L528}{Further Investigations of Tuza's Conjecture:
+Equality Extensions, Cover Switching, and Integrality Obstructions},
+technical report, 1 November 2026, Sec.~6, p.~18, and the \href{https://github.com/pappa211/ai-math-experiments/blob/e93e3c8b5a04b561190d02dd4c6092bc0903b1bf/papers/tuza-further-investigations/main.md\#L593-L599}{path closure argument} in the same section.
+See also the \href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-10/notes/RAINBOW_FORMULATION.md}{exact formulation}.
+\bibitem{KS}
+S. Kelk and G. Stamoulis,
+Integrality gaps for colorful matchings,
+\emph{Discrete Optimization} \textbf{32} (2019), 73--92.
+\href{https://doi.org/10.1016/j.disopt.2018.12.003}{doi:10.1016/j.disopt.2018.12.003}.
+See also \href{https://arxiv.org/pdf/1801.07937v3\#page=10}{arXiv:1801.07937v3, pp.~10--11}.
+\bibitem{tuza}
+Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380,
+abstract and reference~7.
+\href{https://link.springer.com/article/10.1007/BF01787705\#Abs1}{doi:10.1007/BF01787705}.
+\end{thebibliography}
+\end{document}

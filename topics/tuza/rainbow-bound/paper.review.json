@@ -1,0 +1,31 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "8a4881d3a38896345b920ae0e42c7f53ff019fbbdb41e7fd456a8472897f1ac2",
+    "verification.md": "36291a34d5b070cd3eee5087fa76ed46acebf4bda3839186692facf27e0d801e",
+    "blind-review.md": "15a20a6e78899f9156e8bcc7daea884f98b8ce53ac7981064802eb565530cd7f",
+    "sources.md": "cee7d8664ed879b9b1a81407204975ca1bf0a027f7f6abef2b162307c9f46ec8",
+    "lean/RainbowQuestion.lean": "b4c396aba406bb65e151950db09258c18ca929edf630f09eb387d9fcd2905e80",
+    "lean/Squares.lean": "0a6a957d696a5340e20a4cb4a295dcec5e0e757d10c12099e0417a1ac41aa3f7",
+    "lean/CoverBound.lean": "40a0a19680b104dab82b673ec1c5a3b23b180f6a2dbd1d3af5c9d02a61fae0f0"
+  },
+  "required": [
+    "ProgramComputer",
+    "24 December 2026",
+    "AI Math Experiments",
+    "Kelk and Stamoulis",
+    "18 vertices",
+    "Rainbow.disproof",
+    "abstract question alone"
+  ],
+  "excluded": [
+    "disproof of Tuza",
+    "graph-realizable instance"
+  ],
+  "files": {
+    "paper.tex": "86c4c43ab1cb4758a3116d33ab1c0a332a9aa8674bdecccfcc62dda63da421e2",
+    "paper.pdf": "398f144ff33b6eb23105eee53ed2a6c50235f7055010d4364c12db3e29ff06d5"
+  }
+}
