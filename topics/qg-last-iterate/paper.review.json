@@ -1,0 +1,42 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e1793d3ec887403cc160982b28e3d3b271bd9e0971e0c1f2ee93dbf05853e6d4",
+    "blind-review.md": "fb7f76b0aec21ef0e4e7b80d9d7efa93681e3e4455f04936ebb695aaac28ccde",
+    "distance-statement.txt": "7abcebe79d82f5cf6874bce28b6ce94320a210966d53e3dec90fd4ff826572fc",
+    "distance.json": "6a69bfcf8565c8582dba48c667c0cd105f121893564be3bb73d25f31a59ef042",
+    "export.json": "187398a2a83b681194b619986217a45b0d5f89525e1f76deffcc339913c66c4d",
+    "lean/DistanceProof.lean": "85c8f724802ffef1881609bf6548510c41e24e7b3e85e3a1b8d4249485c807fb",
+    "lean/DistanceQuestion.lean": "ebb43a341e79c4fec674b3c036436e0d1a32528dc2541b9f054867ce6b1b73cc",
+    "lean/Potential.lean": "8dc41afa40c84faf262505adb24a34af6226ab5b750eb77b7015a062fe4ec24c",
+    "lean/Question.lean": "98f53c9de305c75febef032744ff60e0cf20f00a70c26dc77ec94e040746a19b",
+    "lean/Solution.lean": "79f12959362eec69f5f61cc7f9dba051efaf412ddfeac22698443695d8f5aec5",
+    "lean/Transfer.lean": "d4ef43713ff9c53676d7c5087c64fa2b4ab918575148979c441dc70cc4937ee9",
+    "lean/Weights.lean": "2784886dca2c07451515dc6c290db5410d0a4328bac022b5ee537b78b06b5a95",
+    "lean/verify.sh": "c6e5af5e6077f93d55cbb7710ad42f3278b74ea2b140b0e98b1bb2ad439ea7a3",
+    "literature.md": "3ef44eff59854b13cc30e4df4f9407bb048507e1c4b7e5861a456c1bf07c6345",
+    "reader-review.md": "83f127d73aba5692796f60b3e88ddc1c5d3b11aa69e1a0403ad84d0da4599987",
+    "statement.txt": "63a1b3600fc886fcf9194e39865c2623088c4df951af8e8c32ff7d2dc22282f2",
+    "verification.md": "6e4efe2e0343ae0db3d67a06cf7e256ec4a50aec4b74c63e61bfe5d22cfb67f0"
+  },
+  "required": [
+    "ProgramComputer",
+    "24 December 2026",
+    "Conjecture A.3",
+    "\\begin{theorem}",
+    "B_i(B_i-1)=U(U-u_i)",
+    "\\texttt{Growth.equation26}",
+    "Huber",
+    "Conjecture 6.A.3"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "ae7d7155a727936a3c2bead9a19c75cf99cab8bef42efd0d4483a2aa359e606b",
+    "paper.pdf": "6ece09a468b72844e508aca90eb3bae1c27a243ad1e0058684b4202b944deaa6"
+  }
+}

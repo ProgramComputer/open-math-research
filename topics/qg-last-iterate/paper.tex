@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\nn}[1]{\left\lVert#1\right\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{A sharp last-iterate bound for decreasing subgradient steps under quadratic upper growth}
+\author{ProgramComputer}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A quadratic upper bound around the minimizers allows nonsmooth convex functions. For this class we prove the last-iterate guarantee conjectured by Goujaud, Taylor and Dieuleveut for a decreasing sequence of steps. The constant is attained in one dimension at every prescribed horizon. We compare function values at two moving points. Convexity propagates the comparison, and quadratic upper growth converts it into a bound on a squared distance.
+\end{abstract}
+\section{The question}
+A subgradient step can increase the objective even when a quadratic upper bound holds around every minimizer. A guarantee for the average therefore need not describe the point returned by an algorithm. Goujaud, Taylor and Dieuleveut~\cite[Theorems 2.1 and 2.2]{GTD} illustrate this distinction. They propose a schedule that balances two last-iterate lower bounds. Their performance estimation experiments suggest the resulting bound is exact.
+
+For example, take $L=1$ and
+\[
+ f(y)=\max\{\nn{y}^2/32,\ y_1+2|y_2|-5/2\}\qquad(y\in\mathbb R^2).
+\]
+The affine pieces are tangent to $\nn{y}^2/2$ at $(1,\pm2)$, so this convex function lies below that quadratic. Its unique minimizer is zero. From $(3,0)$ a step of size $1/2$ along the negative of the active subgradient $(1,2)$ gives $(5/2,-1)$. The value rises from $1/2$ to $2$. This is precisely the first step size of the proposed schedule.
+
+Let $f$ be a real-valued convex function on a real inner product space with a minimizer $p$. Write $f_*=f(p)$. For $L>0$ assume
+\[
+ f(y)-f_*\le \tfrac L2\nn{y-p}^2\qquad\text{for every }y.
+\]
+One fixed comparator suffices. In the original Euclidean setting of a closed proper convex objective the bound is imposed with the distance to the nonempty minimizer set $X_*$, so it holds for each $p\in X_*$. Starting at any $x_0$, set
+\[
+ u_0=1,\qquad u_{i+1}=\frac{u_i}{2}+\sqrt{(u_i/2)^2+2},
+ \qquad x_{i+1}=x_i-\frac{g_i}{L u_{i+1}}.
+\]
+Each $g_i$ is any subgradient, meaning $f(y)\ge f(x_i)+\ip{g_i}{y-x_i}$ for every $y$.
+
+\begin{theorem}\label{thm}
+For every integer $n\ge0$ and every such trajectory,
+\[
+ f(x_n)-f_*\le \frac{L}{2u_n}\nn{x_0-p}^2.
+\]
+In particular, under Definition 1.1 of~\cite{GTD} the right side can be replaced by $L\,d(x_0,X_*)^2/(2u_n)$.
+\end{theorem}
+Taking the infimum over $p$ gives the second assertion. This is (26) in Conjecture A.3 of~\cite[Algorithm 6, p.~18]{GTD}. Its introductory phrase says lower bound, but the sign in (26) is the upper bound. See also~\cite[Algorithm 14 and Conjecture 6.A.3, p.~146]{Thesis}.
+
+\paragraph{Idea.}
+Normalize by $F=(f-f_*)/L$ and write $v_i=g_i/L$ and $F_i=F(x_i)$. Then $x_{i+1}=x_i-v_i/u_{i+1}$. As in~\cite[Theorem 2.6, (9), p.~6]{GTD}, at a point $x$ with subgradient $v$ of $F$, testing the support inequality at $p+v$ gives $F(x)+\nn{v}^2/2\le\ip{x-p}{v}$. This controls the change in squared distance but normally gives a sum of function values. We want a single value with multiplier $U=u_n$.
+
+We grow the multiplier from $1$ to $U$ in a convexity inequality valid for every test point. An auxiliary point moves with the same subgradient so that the test points align at consecutive steps. The scalar weights below pay for this change using the squared norm term and a comparison of consecutive function values. The horizon enters only in the proof.
+
+Here is the target for the construction. We want a point $z_n$ and a running sum $H_n$ of earlier values such that
+\[
+ U F_n\le F(z_n)+H_n,\qquad
+ \nn{z_n-p}^2+2H_n\le \nn{x_0-p}^2 .
+\]
+Quadratic upper growth then gives the theorem. Section~2 chooses scalar coefficients for the two inequalities. Section~3 obtains the first by moving the test point. Section~4 proves the second by decreasing a quantity of the form
+\[
+ \nn{z_i-p}^2+2B_i H_i-2c_i F_i.
+\]
+We therefore need $B_n=1$ and a correction $c_i F_i$ that disappears at both ends. At intermediate steps this correction accounts for the possible increase illustrated above.
+
+\section{Choosing the coefficients}
+The schedule satisfies $u_{i+1}(u_{i+1}-u_i)=2$. In particular $u_i$ increases, and $U=1+2\sum_{i<n}1/u_{i+1}$. Let $B_i$ be the root at least one of
+\[
+ B_i(B_i-1)=U(U-u_i),\quad 0\le i\le n.
+\]
+Let $q_i$ denote the multiplier of the function value in the comparison. Set $q_0=1$ and for $i<n$ set $a_i=B_i-B_{i+1}$ and $q_{i+1}=a_i u_{i+1}$. The number $a_i$ is the step of the auxiliary point. The identity $q_{i+1}/u_{i+1}=a_i$ will align the test points. We need the coefficient $c_i=B_iq_i-U$ to vanish at both ends and satisfy $2c_{i+1}=q_{i+1}(1-a_i)$ in between. Substituting for $q_{i+1}$ in this requirement gives
+\[
+ B_i(B_i-1)-B_{i+1}(B_{i+1}-1)=2U/u_{i+1},
+\]
+which explains the quadratic defining $B_i$.
+
+\begin{lemma}\label{weights}
+The sequence $q_i$ is positive and nondecreasing, $B_0=U$, $B_n=1$, $q_n=U$ and $c_0=c_n=0$. For $i<n$ one has $0<a_i\le1$ and $2c_{i+1}=q_{i+1}(1-a_i)$.
+\end{lemma}
+\begin{proof}
+The endpoints of $B$ follow from the quadratic. The roots strictly decrease with $i$ and subtraction gives
+\[
+ a_i(B_i+B_{i+1}-1)=2U/u_{i+1}.
+\]
+Hence $q_{i+1}=2U/(B_i+B_{i+1}-1)$ increases and exceeds one. Rearranging gives the required identity for $c_{i+1}$. For $n>0$ the last quadratic difference gives $B_{n-1}(B_{n-1}-1)=2$, so $B_{n-1}=2$ and $q_n=U$. For $n=0$ the endpoints coincide.
+
+For the upper bound on $a_i$, put $y=u_{i+1}$ and $b=B_{i+1}$. Since $1\le y\le U$, we have $(1+U-y)(U-y)\le U(U-y)=b(b-1)$. Thus $b\ge1+U-y$ and $by\ge b+y-1\ge U$. It follows that $a_i(2b+a_i-1)=2U/y\le2b$, which precludes $a_i>1$.
+\end{proof}
+
+\section{Moving the comparison point}
+Start at $z_0=x_0$, $H_0=0$ and set
+\[
+ z_{i+1}=z_i-a_i v_i,\qquad H_{i+1}=H_i+(q_{i+1}-q_i)F_i .
+\]
+The scalar $H_i$ records the cost of the convex combinations below.
+
+\begin{lemma}\label{comp}
+For all $0\le i\le n$ and every $y$,
+\begin{equation}\label{move}
+ q_i F\left(x_i+\frac{y-z_i}{q_i}\right)\le F(y)+H_i.
+\end{equation}
+Consequently, for $i<n$,
+\begin{equation}\label{support}
+ q_iF_i-H_i+\tfrac12\nn{v_i}^2\le \ip{z_i-p}{v_i}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At zero \eqref{move} is equality. At the next step the argument of $F$ on the left becomes
+\[
+ x_{i+1}+\frac{y-z_{i+1}}{q_{i+1}}
+ =x_i+\frac{y-z_i}{q_{i+1}}
+ =\frac{q_i}{q_{i+1}}\left(x_i+\frac{y-z_i}{q_i}\right)
+   +\left(1-\frac{q_i}{q_{i+1}}\right)x_i .
+\]
+The first equality uses $a_i/q_{i+1}=1/u_{i+1}$. Apply convexity, multiply by $q_{i+1}$ and use \eqref{move} at $i$. The new term is exactly $H_{i+1}-H_i$.
+
+For \eqref{support}, lower bound the left side of \eqref{move} by $q_iF_i+\ip{v_i}{y-z_i}$ using the chosen subgradient. Set $y=p+v_i$, where $F(y)\le\nn{v_i}^2/2$.
+\end{proof}
+
+\section{Paying for the last iterate}
+The term in $H_i$ is needed because \eqref{move} has accumulated earlier values. A correction in $F_i$ will absorb the remaining squared subgradient.
+\begin{lemma}\label{potential}
+The quantity $P_i=\nn{z_i-p}^2+2B_i H_i-2c_i F_i$ is nonincreasing.
+\end{lemma}
+\begin{proof}
+Expanding the step for $z_i$ and applying \eqref{support} gives
+\[
+ \nn{z_i-p}^2-\nn{z_{i+1}-p}^2
+ \ge 2a_i(q_iF_i-H_i)+a_i(1-a_i)\nn{v_i}^2 .
+\]
+The subgradient inequality at $x_i$ gives $F_i-F_{i+1}\le\nn{v_i}^2/u_{i+1}$. Since $2c_{i+1}=a_i u_{i+1}(1-a_i)\ge0$, the last squared term pays at least $2c_{i+1}(F_i-F_{i+1})$. This step allows either sign of the function difference. Substitution yields
+\[
+ P_i-P_{i+1}\ge
+ 2\bigl[a_i q_i+c_{i+1}-c_i-B_{i+1}(q_{i+1}-q_i)\bigr]F_i=0 ,
+\]
+where the $H_i$ terms cancel by $B_i-B_{i+1}=a_i$, and the bracket vanishes by $c_i=B_i q_i-U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+At $i=n$ in \eqref{move} take $y=z_n$. Lemmas~\ref{weights} and~\ref{potential} give
+\[
+ 2U F_n\le 2F(z_n)+2H_n\le P_n\le P_0=\nn{x_0-p}^2.
+\]
+Multiplication by $L/(2U)$ proves the result, without using a terminal subgradient.
+\end{proof}
+
+\paragraph{Sharpness and scope.}
+For fixed $n$, use the symmetric Huber function of~\cite[Remark A.2, (11), p.~15]{GTD} with the starting point from~\cite[Appendix A.3, pp.~17--18]{GTD}. Take $f(t)=Lt^2/2$ on $|t|\le1$ and $f(t)=L(|t|-1/2)$ outside. Its derivative is nondecreasing and continuous, and outside the central interval the gap below $Lt^2/2$ is $L(|t|-1)^2/2$. From $x_0=U$ the iterates are $x_i=U-(u_i-1)/2\ge1$, by the schedule identity and the derivative $L$ there. Thus $f(x_n)=LU/2$, exactly the upper bound. The theorem certifies this schedule at every horizon. It leaves comparisons with other update rules separate, including the faster heavy-ball method in~\cite{GTD}.
+
+The rate in~\cite[(29)]{GTD} follows directly. Since $u_{i+1}\ge u_1=2$,
+\[
+ u_{i+1}^2-u_i^2=4-4/u_{i+1}^2\ge3 .
+\]
+Thus $u_i$ diverges and these differences tend to four. Averaging them gives $u_n/\sqrt n\to2$, so the guaranteed gap for initial distance $R$ is asymptotic to $LR^2/(4\sqrt n)$ when $R>0$.
+
+\section{Formal verification and credits}
+In Lean, \texttt{Growth.lastIterate} uses the growth hypothesis at every minimizer and quantifies the conclusion over those same comparators. This is equivalent to the distance formulation in the original problem. A second theorem, \texttt{Growth.equation26}, uses the infimum of the distances to all minimizers in both hypothesis and conclusion. The verification covers (26). The one-dimensional equality example and the asymptotic calculation are arguments on paper.
+
+ProgramComputer used OpenAI Codex for proof development, Lean formalization and writing. Two independent agent-assisted reviews checked the argument and exposition. The blind reviewer also supplied the distance conversion. We thank Goujaud, Taylor and Dieuleveut for posing the question and identifying the sharp example.
+\begin{thebibliography}{9}
+\bibitem{GTD}
+B. Goujaud, A. Taylor and A. Dieuleveut.
+\emph{Optimal first-order methods for convex functions with a quadratic upper bound}.
+\href{https://arxiv.org/abs/2205.15033v1}{arXiv:2205.15033v1}, 30 May 2022.
+\href{https://doi.org/10.48550/arXiv.2205.15033}{doi:10.48550/arXiv.2205.15033}.
+\bibitem{Thesis}
+B. Goujaud. \emph{Constructive approaches to worst-case complexity analyses of gradient methods for convex optimization: contributions, new insights, and novel results}. Doctoral thesis, Institut Polytechnique de Paris, 2024, NNT 2024IPPAX039.
+\href{https://doi.org/10.70675/91b62074za88dz4057z9bc3z31135a9b35ed}{Thesis DOI} and
+\href{https://theses.hal.science/tel-04746799v1/document#page=155}{HAL tel-04746799v1, p.~146}.
+\end{thebibliography}
+\end{document}
