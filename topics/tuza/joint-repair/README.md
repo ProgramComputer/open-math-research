@@ -8,6 +8,8 @@ $$
 
 **Formal verification — 🟩 Full · Lean 4.37.1.** The [checked theorem](lean/VerifiedRepair.lean) gives [both sets and their separate budgets](lean/StageStatement.lean) and the [uniform inequality from vertex triples](lean/TriangleStatement.lean). Tuza’s factor two remains open.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25597989.svg)](https://doi.org/10.5281/zenodo.25597989)
+
 [Joint repair, Theorem 2, pp. 2–6](paper.pdf#page=2) · [Numerical consequence, Theorem 1, pp. 1 and 6](paper.pdf#page=1) · [LaTeX](paper.tex) · [Reproduce the verification](verification.md) · [Independent review](review.md) · [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343)
 
 ## What the repair does

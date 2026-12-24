@@ -3,7 +3,7 @@
     "README.md"
   ],
   "records": {
-    "README.md": "f09f62c54ed7e02e06f5d0c80626632989bd45f86d9f11a0a53fbc26d427649c",
+    "README.md": "31e3f992562eec9664031fb8ea5bdb1aab0cb02dbaf8546a242c0193bd18a0b5",
     "comparison/shi-short-review.md": "ce1ba3f7475acd3b2579c4091df150859d149147ea83d45f0d676558e94547f1",
     "comparison/verify_shi_short.py": "8bb3583fbc7f64bc5a5842d7730a00265ee8faacd259bf90a6db0f1e104e4099",
     "export.json": "efda4557a3b1f6eff617f9aea2147265e6b16c3e67eccd9dd285dc0068e68895",
@@ -36,7 +36,7 @@
     "lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "review.md": "f658d9f70c31393bacb30f59cad0512616b6fae2e9a536a662da489b0541eabb",
     "sources.md": "f6b74a5efe3f253215390b0c346728d9808abd54a9becae4cdb5a386d3525f50",
-    "verification.md": "109f0fb03e737f4d93e9fce22c0105e52f0dd3b2f10ad62a6e6ceea78c8eb399"
+    "verification.md": "56102a9bb3a122d348b71a3fc7bb9910c5482db1a7ebece99b8edbc3617852ff"
   },
   "required": [
     "ProgramComputer",

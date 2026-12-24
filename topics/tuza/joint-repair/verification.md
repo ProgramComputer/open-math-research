@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1, 24 December 2026.** [Theorem 2](paper.pdf#page=2) and its [numerical consequence](paper.pdf#page=1) are checked together in [TuzaJoint.verifiedRepair](lean/VerifiedRepair.lean). The unrestricted factor-two conjecture remains open.
 
+The [Zenodo proof archive, DOI 10.5281/zenodo.25597989](https://doi.org/10.5281/zenodo.25597989), contains all 23 local Lean sources from [verified commit e2dfb6b935d3](https://github.com/ProgramComputer/open-math-research/tree/e2dfb6b935d3f51e494dc0e53f44b7b84879e993/topics/tuza/joint-repair). The public ZIP matched the checked sources byte for byte. Its SHA-256 is 1d038791058bea864ff3fac01c6ae0183a8b58d6b86781809ef9b7999f3812bc. The [Linux replay](https://github.com/ProgramComputer/open-math-research/actions/runs/51568063088) and local macOS build gave identical export hashes.
+
 ## Scope of the export
 
 The exported theorem has the type [TuzaJoint.Claim](lean/Claim.lean), the conjunction of two propositions specified separately from the implementation.
