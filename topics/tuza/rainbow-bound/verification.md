@@ -1,5 +1,11 @@
 # Verification of the negative answer to question R
 
+## Checked source archive
+
+[Zenodo version 10.5281/zenodo.25593160](https://doi.org/10.5281/zenodo.25593160) contains `RainbowQuestion.lean`, `Squares.lean` and `CoverBound.lean` from [main commit 443e245](https://github.com/ProgramComputer/open-math-research/commit/443e245cef235f99afe2a2305ace7c8e7a859f8c). No other repository proof modules are imported. The [research replay](https://github.com/ProgramComputer/open-math-research/actions/runs/51538888199/job/159282706972) and [publication replay](https://github.com/ProgramComputer/open-math-research/actions/runs/51539376707/job/159284316623) both produced the same 39,346,264-byte proof export as the local build. The exported statement comparison and audit JSON also matched byte for byte.
+
+I downloaded the public ZIP and compared its complete file list and bytes with the reviewed sources. Its SHA-256 is `fb45445e4e9b1eb6de20aeb0489f89d2198af068939e63e05b8e8c75bcbc5cd9`. To reproduce from the archive, check out the linked commit, extract the three files over the corresponding files under `topics/tuza/rainbow-bound/lean/` and run the build command below.
+
 ## Statement
 
 [AI Math Experiments, 1 November 2026, Section 6](https://github.com/pappa211/ai-math-experiments/blob/e93e3c8b5a04b561190d02dd4c6092bc0903b1bf/papers/tuza-further-investigations/main.md#L520-L528) permits disconnected graphs and zero weights. The cover can select vertices only. The question is equivalent to the existence of a cover and a rainbow matching with the stated size comparison. One direction uses extremal witnesses, which exist by finiteness. In the other direction a minimum cover can only be smaller and a maximum rainbow matching can only be larger.

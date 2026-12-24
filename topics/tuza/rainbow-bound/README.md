@@ -4,6 +4,8 @@
 
 **Formal verification is 🟩 Full · Lean 4.37.1** for the negative answer to R. [Formal statement](lean/RainbowQuestion.lean) · [Checked disproof](lean/CoverBound.lean) · [Verification record](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25593160.svg)](https://doi.org/10.5281/zenodo.25593160)
+
 [Article, Theorem 1](paper.pdf#page=2) · [PDF](paper.pdf) · [LaTeX](paper.tex) · [Blind review](blind-review.md) · [Sources and search limits](sources.md) · [Issue #630](https://github.com/ProgramComputer/open-math-research/issues/630)
 
 Four alternating squares and one separate edge give an 18-vertex example. The joining edges all use one color. They pair opposite vertices in one square with adjacent vertices in the other. This forces at least five cover vertices for each joined pair. In all, the minimum cover has size 11, and the maximum rainbow matching has size 5.
