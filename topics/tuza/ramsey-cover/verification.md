@@ -31,6 +31,10 @@ bash topics/tuza/ramsey-cover/lean/check.sh "$work/check"
 
 3. Expect nine axiom reports, the [pinned export summary](export.json) and `PASS RamseyCover.verified, both statements and both kernels`. Inspect `toolchain.txt`, `Audit.log`, `Comparison.log`, `report.json`, `official.log` and `nanoda.log` in the output directory.
 
+## Proof archive
+
+[Zenodo version DOI 10.5281/zenodo.25603688](https://doi.org/10.5281/zenodo.25603688) contains the ten Lean source files at [verified commit 805bd0b34a26](https://github.com/ProgramComputer/open-math-research/tree/805bd0b34a263f61a078d823f23082d1f8a9afe2/topics/tuza/ramsey-cover). We downloaded the public archive and matched each file to the checked sources byte for byte. The SHA-256 of the ZIP is `4c761d48de12bc1c73af79981d50104fb684c187e081d7f69051fc2c7c009917`. The [publication replay on Linux](https://github.com/ProgramComputer/open-math-research/actions/runs/51599625958) reproduced the local export digest.
+
 ## Recorded check on 24 December 2026
 
 The latest stable release was Lean 4.37.1, commit `6be762c4573d467cf3159beda61a8e74cc269a36`. On arm64 macOS we reused compiled mathlib imports from `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. All eight dependency revisions and clean tracked files were checked. We compiled the seven development modules, the specification and the comparison with `lean -DwarningAsError=true -o NAME.olean NAME.lean`. The [audit](lean/Audit.lean) and comparison reported only `propext`, `Classical.choice` and `Quot.sound`.

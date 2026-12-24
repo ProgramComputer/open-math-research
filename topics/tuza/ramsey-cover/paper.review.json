@@ -3,7 +3,7 @@
     "README.md"
   ],
   "records": {
-    "README.md": "c91310c737efe6d7f65390711a3e122b238cb9557e7f440ddb8b2562bfcf061e",
+    "README.md": "489974758616a106ba0de2c3bf329c5917578583e7e8bedf4d25091f89b7988a",
     "export.json": "9722c6873b1128d9bda5f1c86718cc694514e55e46269ef95a3e62597430f926",
     "lean/Account.lean": "981ddb2822c66db7e8f989938fa9990e73eeb0d2e618b61c4f6591940b0ecfe2",
     "lean/Audit.lean": "1279cba9ecd70d635fae86f5e8f2924d84d3522b452c6d1820bfddaae70fae54",
@@ -19,7 +19,7 @@
     "lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
     "review.md": "ba50f96d5a7aac6db6b5ecf88feabde8bde3fb39bf301afe7dcc60a083206734",
     "sources.md": "7f9464213d91acc23649ce33cc9802d01426826e1eb4f01d65142239e95e3f93",
-    "verification.md": "26c61777000871270914713785071581f7571c62ae50860c3408cd3b985e5499"
+    "verification.md": "53092f3fb586718c2b548f273c023b5ba43b01d3e3328a9835a12fe649ac8bb0"
   },
   "required": [
     "ProgramComputer",
