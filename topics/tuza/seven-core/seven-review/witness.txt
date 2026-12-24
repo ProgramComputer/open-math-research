@@ -1,0 +1,4 @@
+6 central 15
+7 central 15
+7 no central 105
+PASS

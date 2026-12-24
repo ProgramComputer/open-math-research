@@ -1,0 +1,39 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "397f3654f4aebe7d1926b96a171319dfc74cbfd75047f0867fc40f6dcf68c2d7",
+    "manuscript-review.md": "4b0fc4e35894c48630fffd22e00f3e3aa88f06e5217e342bac084b755328c708",
+    "mixed.log": "de0c4274885539413a9b5bad51b6821e746fedb3e213aaf6a4464245a7167f12",
+    "mixed.py": "7a9d1884dcd06de8b7536abc29a4e5688d9bd49be5adbe89d631a43fbe442768",
+    "obstruction.log": "f0681922e2522ac869447405f5735fdaf60ce4c8dda9942689d25c269566a7e7",
+    "obstruction.py": "4b697598ab0522b102b72b67091693f11886d3dd62af246ef851d00391400218",
+    "review.md": "992a06175cc9caa563203a5118887a6d5e09b18f75e881429282a1394d76dc0c",
+    "seven-review/audit.cc": "94241717eaf5dfd4cfa24e0b26c76f61d8a054b7de45a05d6b7d4e5f8efa65ca",
+    "seven-review/audit.txt": "01d8460722226facd05ad4919664b910629753626722405fd3a4eeab64436546",
+    "seven-review/tri_direct.py": "75c2b28c0d4462072ee25b4a27d44c10ef2fa1f09a0da8a003fdc07d7feb2f14",
+    "seven-review/witness.py": "a6871a88d5efd006fee5ca87069ab5cc5ff53c46e67fadd74d6d7005942cb697",
+    "seven-review/witness.txt": "95a6a87a01dfa6d763e20fa7533757692b279a5c462d845cf1269ad3678e7535",
+    "sources.md": "fe4127124c2973d90d63f03c0c8b4f122fdd24f2f543fa8a00c39abbe1da49b3",
+    "verification.md": "34099d8b5872127223c14f23aa05f2c875d3843a436bf8c0471d99260198e632",
+    "verify.log": "1086c2cee02fca7e77b9cf9c08d155b851991c9751b989e974cfbc3d0c754620",
+    "verify.py": "831ddc527859493bb4207068d5fbd0052f709e1915ccdfe4987b59a82ee773ef"
+  },
+  "required": [
+    "ProgramComputer",
+    "24 December 2026",
+    "degree",
+    "seven",
+    "Tuza",
+    "Eriksson"
+  ],
+  "excluded": [
+    "Tuza is proved",
+    "best known coefficient"
+  ],
+  "files": {
+    "paper.tex": "b36fa4118685d49c8b8c534d7fa2aa5b2e0e5df0848684d944fc438b08db309f",
+    "paper.pdf": "d57987bc0d111612d5105f1d914c8584247b45d37f74ffa38113af9d7d2e2516"
+  }
+}
