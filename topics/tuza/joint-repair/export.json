@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "dcfc4093976aa728e1ece35bcd8f271331475e8a46ec977ed4219684dd383f53",
+  "declaration_count": 16672,
+  "reachable_declarations": 16672,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "TuzaJoint.verifiedRepair : TuzaJoint.Claim"
+}

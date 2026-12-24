@@ -29,6 +29,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Strict interlacing after deleting a column of a ladder matching graph](topics/ladder-one/README.md) | Proof for every ladder length at cap one | 🟩 Full · Lean 4.36.0 |
 | [The proposed ladder cutoff at six fails](topics/ladder-six/README.md) | Disproof by a nonreal root at cap six and length 89 | 🟩 Full · Lean 4.36.0 |
 | [Tuza’s inequality for all six-degenerate graphs](topics/tuza/six-degenerate/README.md) | Partial theorem with no maximum degree restriction | ⬜ None |
+| [A two-stage repair for triangle covers](topics/tuza/joint-repair/README.md) | Partial theorem toward Tuza’s conjecture. Two prescribed edge sets and $1273\tau\le3378\nu$. | 🟩 Full · Lean 4.37.1 |
 | [A uniform bound on triangle covers in every finite simple graph](topics/tuza/uniform-bound/README.md) | Partial theorem toward Tuza’s conjecture. The coefficient is $913/344$ with a further saving of order $\sqrt{\nu}$. | 🟨 Partial Lean |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | 🟨 Partial · Lean 4 (support, degree, one-column identity, sign reduction, phase first-hit radii and quantitative tilt) |
 | [Uniform eventual interlacing for ordered large-block partitions](topics/ordered-large-blocks/uniform-eventual/README.md) | Reviewed partial theorem with one eventual cutoff across every threshold and rank | ⬜ None |
