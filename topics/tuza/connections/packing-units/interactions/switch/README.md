@@ -26,4 +26,4 @@ python3 -B verify_switches.py
 
 Compare with [the example output](outside.log) and [the exchange counts](verify_switches.log). The first program reconstructs all sixteen triangles and checks all packings up to size five. There are 38 packings of size four and none of size five. The second tests 117 local assignments in 34 groups. It checks the indicated insertions for edge reuse. Exhaustion of the mathematical cases is proved in the written argument.
 
-The open step is to allow choices leading into a reciprocal pair, especially when other members have no available leg hinge. See the [literature comparison](../active-review.md) and [tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343). No priority claim.
+The [all-leg theorem](../all-leg/README.md) allows outside arrows. In the [mixed case](../two-leg/README.md) the remaining question concerns triangles with three legs. See the [literature comparison](../active-review.md) and [tracking issue](https://github.com/ProgramComputer/open-math-research/issues/343). No priority claim.

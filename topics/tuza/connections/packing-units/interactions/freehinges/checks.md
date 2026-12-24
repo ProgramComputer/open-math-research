@@ -1,10 +1,10 @@
-# Checks of the proposed non-leg proof
+# Checks of the non-leg proof
 
 The [argument](argument.md) is a written proof. The supplementary
 [Python checker](verify_exchanges.py) tests edge use in 23 local exchanges.
 A [second checker](verify_payments.py) tests local cover decisions.
-Both are development checks by the proposing agent. An independent review
-of the theorem, case coverage and budget is still needed. No Lean or
+Both are development checks. A [separate reviewer](review/review.md) checked
+the theorem, case coverage and budget and wrote two independent tests. No Lean or
 Rocq proof is claimed.
 
 ## Reproduction

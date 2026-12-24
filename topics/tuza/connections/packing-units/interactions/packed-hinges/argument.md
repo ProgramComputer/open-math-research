@@ -9,7 +9,7 @@ If an owner has pages on two distinct edges, their tips coincide. Otherwise the 
 * An ordinary owner has exactly one base and two legs. Choose a page as in the hypothesis.
 * A clique owner $abc$ has a unique common tip $d$ and three red edges to it. We write `abcd+`. Buy any two opposite edges of this four-clique, once in each cover. This meets its owner and every page, even if the clique shares edges with another one.
 
-Ordinary owners buy their bases. An arrow to a clique owner is never reciprocal. Buy every unpaired hinge in each cover, including hinges of this kind. The reciprocal pairs are ordinary and we use the same central and fringe choices as before.
+Ordinary owners buy their bases. An arrow to a clique owner is never reciprocal. Buy every unpaired hinge in each cover, including hinges of this kind. The reciprocal pairs are ordinary and we use the same central and fringe choices as before. The fourth edge is dead exactly when it is absent or an ordinary base. It is live if it is red, an ordinary leg or a packed edge of a clique owner. The last case needs a side choice, since buying both central legs can leave a triangle with a clique edge uncovered. The [review example](review/review.md#clarification-required-for-the-fourth-edge) shows why.
 
 A triangle not yet met must have two or three packed edges from distinct owners. It cannot contain a compulsory edge or use both sides of a reciprocal pair. If every packed edge belongs to an ordinary owner the common-head argument still applies. The hinges of ordinary owners in that argument need only be packed, and each unpaired hinge is bought.
 

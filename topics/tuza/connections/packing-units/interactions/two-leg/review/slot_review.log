@@ -1,0 +1,12 @@
+DD two active 2 first repeated 0
+DO two active 1 first repeated 0
+DI two active 2 first repeated 0
+OD two active 1 first repeated 0
+OO two active 0 first repeated 0
+OI two active 0 first repeated 0
+ID two active 2 first repeated 0
+IO two active 0 first repeated 0
+II two active 7 first repeated 8
+reverse cases 8 one extra slot [('D', 4)] both extra slots 0
+first extra uses already placed contact 1
+PASS

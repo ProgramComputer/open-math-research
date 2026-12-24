@@ -4,13 +4,13 @@ These are partial results on [Tuza's question](https://link.springer.com/article
 
 **Formal verification — 🟩 Full Lean for the [four-clique-free marking theorem](../../../supported-marking/README.md).** The other results here have ⬜ None. The mathematical reviews and computational cross-checks are agent-assisted. ProgramComputer used OpenAI Codex for proof development, verification and writing. No priority claim. [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343) tracks the outstanding questions.
 
-## Three proposed extensions
+## Three reviewed extensions
 
 * [Mixed hinges](two-leg/README.md) allow both types of choices and give a simultaneous cover within budget of every triangle with an unpacked edge. Triangles with three packed legs remain.
 * [No leg hinges](freehinges/README.md) treats the opposite extreme to all-leg choices. It allows three bases to form a triangle.
 * [Packed hinges and private four-cliques](packed-hinges/README.md) permits a hinge to belong to a packed triangle with pages on all three of its edges.
 
-These arguments await independent review.
+Each argument has a separate mathematical review and independent checks. The last argument now explicitly includes packed clique edges among the live cases.
 
 ## What remains after paying for cliques
 

@@ -1,11 +1,11 @@
 # When every chosen page has a hinge outside the legs
 
-Proposed partial theorem, 24 December 2026. This is a case of the
+Reviewed partial theorem, 24 December 2026. This is a case of the
 [pure type-one question in AI Math Experiments, TUZA-18](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-18/notes/apex_type1_gate.md).
 The argument starts from the
 [earlier two-mark reduction](https://github.com/ProgramComputer/open-math-research/blob/cdadbd94e7a283f2a9f6b2097c97eaa8b6907a53/topics/tuza/connections/packing-units/interactions/roles/argument.md)
-and removes its exclusion on a triangle of three bases. Independent review
-is pending. The [exchange checks](checks.md) are supplementary.
+and removes its exclusion on a triangle of three bases. [Independent review](review/review.md)
+passed. The [exchange checks](checks.md) are supplementary.
 There is no formal verification or priority claim.
 
 ## Statement

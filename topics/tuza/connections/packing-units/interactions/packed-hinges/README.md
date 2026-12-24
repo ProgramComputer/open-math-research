@@ -1,12 +1,12 @@
 # Allowing private four-cliques among the hinge owners
 
-**Proposed partial theorem.** Let $P$ be a maximum packing of $k$ edge-disjoint triangles of a finite simple graph. A page is a triangle containing just one packed edge. Suppose every packed triangle has at least one page. Those with pages on exactly one edge have a base (that edge) and two legs. For each such triangle require a page whose hinge, the segment joining the two vertices off the base, is a leg of another owner or a packed edge of an owner with pages on all three edges.
+**Partial theorem.** Let $P$ be a maximum packing of $k$ edge-disjoint triangles of a finite simple graph. A page is a triangle containing just one packed edge. Suppose every packed triangle has at least one page. Those with pages on exactly one edge have a base (that edge) and two legs. For each such triangle require a page whose hinge, the segment joining the two vertices off the base, is a leg of another owner or a packed edge of an owner with pages on all three edges.
 
 Under these hypotheses $2k$ edges suffice to meet every triangle. The [all-leg result](../all-leg/README.md) covered the case in which all owners had one base. Here any number of owners can have pages on all three edges and any of their packed edges may be used as hinges. Each such owner may use an unpacked edge in its payment. Neither the full [Tuza conjecture](https://doi.org/10.1007/BF01787705) nor the full [pure type-one problem](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-18/notes/apex_type1_gate.md) follows.
 
-**Formal verification — ⬜ None.** [Proposed proof](argument.md) · [Extended checker](check.py) · [Output](check.log) · [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343)
+**Formal verification — ⬜ None.** [Proof](argument.md) · [Extended checker](check.py) · [Output](check.log) · [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343)
 
-ProgramComputer used OpenAI Codex for research, exact tests and writing. Independent review is pending. No priority claim.
+ProgramComputer used OpenAI Codex for research, exact tests and writing. [Independent agent-assisted review](review/review.md) passed. No priority claim.
 
 ## Reproduction
 
