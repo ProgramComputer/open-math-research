@@ -1,0 +1,39 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "9f0be63c266a5051cf3f274adc41374cae2b8cb2f4a6d79d96777582aec58332",
+    "review.md": "44d06bd024d60c8bfcfdd18b009d5b76c4588a76b972d35ecb166f86d984bac2",
+    "verification.md": "e2c6e08590eff04234558914f7aa783d0fa48ad2ac3662ba420af43106e0e5eb"
+  },
+  "required": [
+    "ProgramComputer",
+    "24 December 2026",
+    "Every six-degenerate graph satisfies $\\tau(G)\\le 2\\nu(G)$",
+    "$\\delta(G-D)\\ge 7$",
+    "forbidden pair",
+    "shared by Ruilin Shi",
+    "AI Math",
+    "Puleo",
+    "Botler, Fernandes and Gutiérrez",
+    "DannyExperiments",
+    "$C\\cup E(F)$",
+    "general conjecture remains open",
+    "no Lean or Rocq verification"
+  ],
+  "excluded": [
+    "first proof",
+    "we resolve Tuza",
+    "we settle Tuza",
+    "we prove the general conjecture",
+    "Lean-verified",
+    "Rocq-verified",
+    "formally verified",
+    "maximum degree at most six"
+  ],
+  "files": {
+    "paper.tex": "efb83ecb2c9257933e3d24b786ad901a0e0effa5ecd9bd9cf25ebff30532b076",
+    "paper.pdf": "8269b6b381d70a9bc8a4cc9337c9a5901533851bc063c96a10e1bb5ca167ec20"
+  }
+}

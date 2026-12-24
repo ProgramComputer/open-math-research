@@ -4,6 +4,8 @@ For a finite simple graph, Tuza asks whether the minimum number of edges
 meeting every triangle is at most twice the maximum number of edge-disjoint
 triangles. The reviewed book-four theorem proves the inequality when the maximum degree is at most eleven and each edge lies in at most four triangles.
 
+[Six-degenerate graphs](six-degenerate/README.md) satisfy the factor-two inequality. In an edge-minimal failure without isolated vertices, deleting all degree-five vertices must leave a nonempty graph of minimum degree at least seven.
+
 Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
 
 [Question R on vertex covers and rainbow matchings](rainbow-bound/README.md) has a negative answer. The formal disproof (🟩 Full · Lean 4.37.1) covers the abstract auxiliary question. Tuza’s original conjecture remains open because it permits additional cover choices.
