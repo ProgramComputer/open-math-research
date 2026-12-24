@@ -6,6 +6,8 @@
 * [Unique decomposition](rounding/argument.md). The union of any number of type 3 owners has a unique triangle decomposition. Prescribe one edge per owner arbitrarily. For $r\le6$ owners the remaining triangles need at most $\lfloor r/2\rfloor$ purchases. The last case uses an [exchange on eight vertices](rounding/six.md).
 * [Additive rounding](rounding/rounding.md). Counting odd request totals separately preserves the rounding gain on disjoint copies.
 
+[Seven-owner obstruction](fixed-seven/README.md). A legal choice can cost four extra edges while another on the same packing costs zero. Gluing copies along an unused edge gives 2-connected examples exceeding half the number of owners by an unbounded amount.
+
 If all owners outside units have type 3, [Tuza's inequality](https://doi.org/10.1007/BF01787705) holds when the graph joining owners in common surviving three-owner demands after the [pair prescriptions](../frontiers/transport/proof.md) has components of order at most six. [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343) remains open.
 
 **Formal verification — ⬜ None.** ProgramComputer used OpenAI Codex for the arguments, computations and independent agent-assisted reviews of [localization](localization/review/review.md), [uniqueness](localization/review/trade.md), [six owners](rounding/check.md) and [rounding](rounding/last-review.md). No priority claim.

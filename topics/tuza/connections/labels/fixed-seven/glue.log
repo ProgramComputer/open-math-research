@@ -1,0 +1,10 @@
+Graph 45 140 117 units 21
+Non-owner demands ['012', '013', '024', '156', '257']
+Packing upper bound 28, explored nodes 4599
+Four edge-disjoint demands ['013', '024', '156', '257']
+Alternative cost b=0. Cover size 42
+PASS
+copies 1 vertices 45 edges 140 triangles 117 packing 28 r 7 b 4
+copies 2 vertices 88 edges 279 triangles 234 packing 56 r 14 b 8
+copies 3 vertices 131 edges 418 triangles 351 packing 84 r 21 b 12
+PASS

@@ -13,4 +13,7 @@ c++ -std=c++17 -O3 rounding/strong.cpp -o "$dir/strong"
 "$dir/strong" >"$dir/thresholds" 2>"$dir/examples"
 diff -u rounding/strong.log "$dir/thresholds"
 diff -u rounding/examples.log "$dir/examples"
+python3 -B fixed-seven/seven.py | diff -u fixed-seven/seven.log -
+python3 -B fixed-seven/independent.py | diff -u fixed-seven/independent.log -
+python3 -B fixed-seven/glue.py | diff -u fixed-seven/glue.log -
 echo PASS

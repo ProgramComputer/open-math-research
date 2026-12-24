@@ -1,0 +1,11 @@
+# Independent check of the seven-owner example
+
+24 December 2026. The coordinating agent independently rebuilt the base example developed by the construction agent. **Pass for the fixed-prescription obstruction.** This is an agent-assisted review. No claim of formal verification.
+
+The [construction calculation](seven.py) lists the 33 triangles not in the added units. It enumerates all 199,742 pairwise edge-disjoint subfamilies of these triangles, including the empty family. A unit whose spoke is still free can take its original packed face. A unit whose spoke was used can contribute only by using the opposite label edge. Exactly one such unit per affected label can do so. The new faces are compatible because distinct units meet in edges only at their common label edge. This explains the formula for the maximum number of additional faces.
+
+The [second calculation](independent.py) instead creates vertices using strings and identifies only the five groups of repeated labels. It enumerates all cliques of orders three, four and five. It checks the 28 disjoint faces and the unit definition, confirms the absence of five-cliques and tests that no triangle uses exactly two exceptional edges.
+
+For the independent upper bound, give each of the 117 triangles a vertex and join two vertices exactly when their triangles are edge-disjoint. A packing is precisely a clique. Color the candidate vertices greedily in independent classes. A clique can use at most one vertex per class. Search in reverse color order, trying each vertex with its remaining neighbors before discarding it. Every unseen clique in the remaining prefix has cardinality at most the largest remaining color. This justifies pruning when that number falls below the number still needed. The search for 29 members completed without finding such a clique in 4,599 recursive calls. No floating-point calculation is used.
+
+The independent check used another zero-cost prescription, with opposite vertices $0,0,3,5,6,4,7$. It verified a 42-edge cover against every triangle. Both calculations agree on the first prescription and its four disjoint demands. Thus $b=4$ for those prescribed choices even though the optimum over allowed choices is zero.
