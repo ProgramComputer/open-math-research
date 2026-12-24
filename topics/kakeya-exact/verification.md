@@ -111,3 +111,9 @@ example : IndependentSigma := noSigmaFinite
 LEAN
 lean -DwarningAsError=true Compare.lean
 ~~~
+
+## Updated proof archive
+
+[Zenodo DOI 10.5281/zenodo.25606067](https://doi.org/10.5281/zenodo.25606067) is the linked version with the countable-cover proof. The [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/51614159794) reproduced both export hashes and all three kernel verdicts on [commit 4cf12a3](https://github.com/ProgramComputer/open-math-research/commit/4cf12a3d9ccb01943e6ad9b41ee41cd8d10741de). The public ZIP contains the same 20 Lean sources as the first version plus `ExactSigma.lean`. All 21 files match the verified commit byte for byte. The ZIP has SHA-256 `73ecec252e2c10138132ff11841a634ccd8310fd3937a47e8ff6a483a0e8209f`.
+
+To rebuild this version, use the linked commit and the prerequisites above. Unpack the ZIP in an empty directory. Copy all 18 `Exact*.lean` files to `topics/kakeya-exact/lean/` and all three `Gauge*.lean` files to `topics/kakeya-gauge/lean/`. Run the build driver with a new output directory and compare the three audit files as shown above.

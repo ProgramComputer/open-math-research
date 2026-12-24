@@ -4,7 +4,7 @@
 
 **Formal verification** · 🟩 Full · Lean 4.37.1. See the [standalone statement](lean/ExactQuestion.lean), [original theorems](lean/ExactResolution.lean), [countable-cover corollary](lean/ExactSigma.lean) and [verification record](verification.md).
 
-[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25432421.svg)](https://doi.org/10.5281/zenodo.25432421)
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25606067.svg)](https://doi.org/10.5281/zenodo.25606067)
 
 Take any nondecreasing right-continuous $h:[0,\infty)\to[0,\infty)$ with $h(0)=0$. For $D_j=3^j$ put
 
