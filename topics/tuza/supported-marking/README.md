@@ -10,6 +10,8 @@ In particular, $a+r\ge k$ gives Tuza’s bound of $2k$. The bound is strict when
 
 **Formal verification — 🟩 Full Lean.** [Theorem and comparison](lean/Comparison.lean) · [Separate statement](lean/Specification.lean) · [Build and kernel checks](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25601260.svg)](https://doi.org/10.5281/zenodo.25601260)
+
 [Theorem 1, page 1](paper.pdf#page=1) · [Proof, pages 3–5](paper.pdf#page=3) · [LaTeX](paper.tex) · [Blind review](review.md) · [Sources and earlier bounds](sources.md) · [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343)
 
 ## Why the second page matters

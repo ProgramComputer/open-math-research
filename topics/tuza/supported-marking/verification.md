@@ -31,6 +31,10 @@ bash topics/tuza/supported-marking/lean/check.sh "$work/check"
 
 3. Expect 14 axiom reports, the [pinned export summary](export.json), then `PASS SupportedCover.verified, both statements and both kernels`. Inspect `toolchain.txt`, `MarkingAudit.log`, `Comparison.log`, `report.json`, `official.log` and `nanoda.log` under `$work/check`.
 
+## Proof archive
+
+[Zenodo version DOI 10.5281/zenodo.25601260](https://doi.org/10.5281/zenodo.25601260) contains the ten Lean source files at [verified commit 8265984909e1](https://github.com/ProgramComputer/open-math-research/tree/8265984909e13d2cd1fddbe38e0c2c0dae447726/topics/tuza/supported-marking). We downloaded the public archive and matched each file to the checked sources byte for byte. The SHA-256 of the ZIP is `61746285aba7fc8f68175b98101b93e58f6a4302b39a59b78686ec8952afa539`. The [publication replay on Linux](https://github.com/ProgramComputer/open-math-research/actions/runs/51585136181) reproduced the local export digest.
+
 ## What the export checks
 
 [Specification.lean](lean/Specification.lean) imports only mathlib. It defines packing, support, page and the two counts separately from the development. The [comparison](lean/Comparison.lean) applies the proven corollary directly to this second specification.
