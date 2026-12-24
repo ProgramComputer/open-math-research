@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A saving in every nonsingleton group of a triangle cover}
+\author{ProgramComputer}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a finite simple graph with triangle packing number $k$
+has a triangle edge cover of size at most $913k/344$. We refine the
+random coloring in Vuong's construction. In small groups we test a
+gate only against the partners still present. In large groups we use
+three pages with at most one internal contact. A Fourier estimate also gives a growing additive saving.
+To improve the initial coefficient $215/81$ further, we use
+complementary faces from AaKanrui and choose additional page
+replacements on a directed graph of outdegree at most one. Tuza's proposed coefficient two
+remains open.
+\end{abstract}
+
+\section{The inequality}
+A triangle packing is a set of pairwise edge-disjoint triangles.
+A triangle edge cover is a set of graph edges meeting every triangle.
+Write $k=\nu(G)$ for the maximum packing size and $t=\tau(G)$ for
+the minimum cover size. Tuza~\cite{tuza} asked if $t\le 2k$.
+Taking every edge in a maximum packing gives $t\le 3k$.
+Vuong~\cite{vuong} obtains $8k/3$ by combining covers, including
+one constructed from a random vertex coloring. Song~\cite{song}
+retains a saving for groups of two pages. AaKanrui~\cite{kan}
+proves $235t\le624k$ using two boundary estimates and an additional
+choice among optimal packings.
+
+\begin{theorem}\label{main}
+Every finite simple graph $G$ satisfies $81\tau(G)\le215\nu(G)$.
+\end{theorem}
+
+Our final result, Theorem~\ref{final}, gives $344t\le913k$
+with an additional term of order $\sqrt{k}$ saved on the right.
+We first derive an intermediate coefficient. We extend the two-page saving to every nonsingleton group.
+Even if there are few such groups, two other cover inequalities
+constrain their number from below. This is what makes the
+improvement uniform. We give the local argument first, then specify
+the estimates we use from~\cite{kan} and prove the numerical implication.
+If $k=0$, there is no triangle. Assume henceforth that $k>0$.
+
+\section{Packing and contacts}
+Use Vuong's configuration~\cite[\S1.2]{vuong}. Write $E(F)$ for the
+union of the edges of a family $F$ of triangles. Choose a packing $O$
+and color $E(O)$ blue and all remaining edges red. Choose a packing $A$
+of triangles with one blue edge. In $H=G-E(A)$ take a packing $P$.
+Its triangles with two blue edges form $Q$. Maximize
+\[
+ (|O|,|A|,|Q|,|P|)=(k,a,p,m)
+\]
+lexicographically over all three choices. We will break ties by a
+further maximization in Section~\ref{cert} before making any groups.
+Write $K=A\cup P$. Maximality of $O$ excludes red triangles, and
+maximality of $A$ excludes a triangle with just one blue edge in $H$.
+Thus $P\setminus Q$ consists of all-blue triangles.
+
+A \emph{source} $abz\in Q$ has red base $ab$ and blue gates $az,bz$.
+A free page is a triangle $abx$ in $H$ with both sides $ax,bx$
+outside $E(K)$. These sides are blue. Call a source single if
+it has one free page and repeated if it has at least two. Denote
+their counts by $s,h$. From the single pages repeatedly choose a
+side contained in the greatest number of remaining pages. Remove
+all pages containing this side as one group with that side as center.
+Fix any such sequence. Let $y$ count groups, $\ell$ singleton
+groups and $z_*=y-\ell$ nonsingleton groups.
+
+A check triangle in $H$ has two blue edges, avoids all source bases
+and avoids both gates of every source without a free page.
+It contains a gate, since otherwise it could be added to $Q$
+in place of using $P$ as the residual packing. Two gates of the
+same source would force its base. We use the contact classification
+of~\cite[Lemma 4.3]{vuong}, whose hypotheses are precisely these
+conditions and the lexicographic choice above.
+\begin{itemize}
+\item A check triangle containing just one gate in total, say $az$ of $abz$, has form
+$azx$. The source is single with page $abx$, and $bzx$ is the other
+one-gate contact. Call the source private and $zx$ its hinge.
+A private source has no two-gate contact.
+\item A contact with gates $wu,wv$ joins two single sources with
+bases $wa,wb$ and pages $wax,wbx$. The shared side is $wx$.
+The gates point from their common tail $w$ to the heads $u,v$.
+Their witness edge $uv$ is red.
+\end{itemize}
+Let $b$ count private sources in singleton groups and $J$ the
+number of their distinct hinges. Thus $J\le b$. These are exactly
+the private singleton marks used in~\cite{kan}. A one-gate contact
+gives the two blue sides and the red hinge outside $E(K)$.
+Conversely, such a mark gives the check triangle $azx$ because
+$ax$ is free and $zx$ lies outside $E(K)$. The unique page
+determines the hinge.
+
+\section{A smaller expected cost}
+Color the vertices independently with two equally likely colors.
+An edge crosses if its ends have different colors. A check triangle
+is dangerous if both blue edges cross. We charge eight times the
+expected number of edges selected. The union of lists costs at most
+the sum of their costs, regardless of dependence between lists.
+
+\begin{lemma}\label{saving}
+There is a selector hitting every dangerous check triangle for every
+coloring, with cost $W$ satisfying
+\[
+ W+9y+z_*\le 8s+\ell+b+2J .
+\]
+\end{lemma}
+\begin{proof}
+Assign each contact to the earliest group containing one of its
+sources. Both sources of a two-gate contact are still present then.
+If its shared side is the center, both are removed together.
+Otherwise it uses the gate corresponding to the other side of the
+page in this group. For a fixed page and side that gate is unique,
+since its tail is the end of the side on the base.
+
+A singleton cannot have an assigned two-gate contact since the
+maximum remaining degree is one. For each distinct hinge across all singleton
+private sources, select the hinge if any associated contact is
+dangerous. For one owner the cost is three. Indeed the hinge ends
+must agree in color and at least one base vertex must have the
+other color, an event of probability $3/8$. With two or more
+owners buy the hinge whenever its ends agree, at cost four.
+Summing gives at most $b+2J$.
+
+Consider a group of $q\ge2$ pages. We allow a charge of $8q-1$
+\emph{including} nine units for its center. Designate two pages
+if $q=2$ and three otherwise, before seeing the colors. On every
+undesignated page buy each crossing gate of its source, at total
+cost eight per page. This covers every dangerous contact using
+such a source in this group.
+
+For each designated private source use its hinge rule of cost three.
+For each designated nonprivate source consider the assigned contacts
+on the other side of its page. Buy the corresponding gate just when
+one of these contacts is dangerous. If there are $i$ distinct partners,
+the $i$ partner gates and the given gate have a common tail.
+Their heads are distinct and different from the tail, since sources
+are edge-disjoint triangles. Conditional on the given gate crossing,
+all partner gates fail to cross with probability $2^{-i}$. Thus
+the cost is $4(1-2^{-i})$. The other side occurred at most $q$ times
+when this group was formed. Every partner still present uses this
+side and two specified gates determine the contact. Hence $i\le q-1$.
+We only need this exact test for $q\le4$. For larger groups we
+simply buy the gate whenever it crosses.
+
+It remains to handle contacts through the center between designated
+pages. On all $q$ pages join two if such a contact exists,
+independently of colors. The contact graph is triangle-free: in a triangle of contacts
+each source uses the same gate at both incidences, so all three
+gates have the same tail. Their distinct heads would form a red
+triangle. A single contact costs two by buying its witness when
+dangerous. Two contacts on three pages share a gate. Buy that gate
+if it crosses and either other gate crosses, at cost three by
+the common-tail calculation.
+\begin{itemize}
+\item For $q=2$ a central contact requires two nonprivate sources.
+Their other-side costs are at most two each. The total is then
+at most $9+4+2=15$. Without a central contact it is at most
+$9+2\cdot3=15$. This is the saving in~\cite[equation (5)]{song}.
+\item For $q=3,4$ take any three pages. The other-side or private
+cost per designated page is at most $7/2$. The charge is at most
+$9+8(q-3)+3(7/2)+3=8q-3/2$.
+\item For $q\ge5$ there are three pages inducing at most one
+contact. Otherwise the complement of the contact graph has maximum
+degree one. On five vertices it then has at least three components,
+and choosing from three different components gives a triangle of
+contacts. Designate such a sparse triple. The charge is at most
+$9+8(q-3)+12+2=8q-1$.
+\end{itemize}
+Every assigned dangerous contact is covered in its group. Summing
+the bounds and adding nine per singleton proves the lemma.
+\end{proof}
+
+\section{Using the same graph estimates}\label{cert}
+We specify the inputs from~\cite{kan} to make explicit which
+quantities must come from the same configuration. A root is a
+member of $O$. A paired root shares an edge with $A$. Let $u$
+count paired roots sharing an edge with $Q$. Write $c_p,c_u$
+for the numbers of paired and unpaired roots, respectively, with
+exactly one edge in $E(K)$, and $c_3$ for the number with all three.
+Let $v$ count sources that meet a paired root in an edge and own a
+private mark: the source and a free page on its base form the four
+vertices of a tetrahedron with the opposite edge red and outside
+$E(K)$ (the private link count in \texttt{RootOccupancy.lean}).
+Among the lexicographic maximizers take one maximizing
+$2v+2c_u+3c_3$. This is the additional choice in
+\texttt{Final.lean}. Fix it and one greedy grouping throughout.
+
+Put $T=m-p$, $\eta=k-a-m$, $\alpha=3k-t-a-u$ and
+$\sigma=c_p+u+2T-a$. The following estimates use the notation
+of \texttt{GroupedState.lean}, with $J$ for the actual hinge count:
+\begin{align}
+ r&=3(a+m)+h+y-t-p\ge0, &
+ d&=3(a+m)+J-t-\ell-h-b\ge0, \label{rd}\\
+ D&=4k+6\eta-t-2a-p-J\ge c_3, &
+ 4J&\le 2v+2c_u+3c_3. \label{gap}
+\end{align}
+There is an integer $0\le x\le u$, the uncharged link count,
+for which $\alpha,\sigma\ge0$ and
+\begin{equation}\label{match}
+ T\le\alpha+\sigma,\qquad c_p+v+T\le x+2\alpha+r+\sigma .
+\end{equation}
+Here \eqref{rd} uses the residual and page covers.
+The marked inequality and the face score give \eqref{gap}
+by \texttt{grouped\_gap} and \texttt{grouped\_score}.
+The regional and matching estimates \eqref{match} are
+\texttt{double\_bounds} and \texttt{residual\_bounds}.
+Their hypotheses are optimality of the chosen triple, the actual
+cover minimum and, where needed, the greedy grouping. The score
+estimate also needs the extra maximization just imposed.
+
+Set
+\[
+ g=72k-27t-12\eta-9r-d-3D-2\alpha-2x .
+\]
+The coloring estimate in~\cite{kan} uses two schedules.
+The first charges $2(u-x)$, the second at most $4r$.
+With the selector of Lemma~\ref{saving}, the first gives
+\begin{equation}\label{new}
+ 12t+4a+8h+9y+z_*
+ \le 4(3k+3a+p)+8p+12k+2(u-x)+\ell+b+2J .
+\end{equation}
+Indeed \texttt{Coloring.combine} in \texttt{InitialRules.lean}
+has left side $12t+4a+8h+8s$ and right side
+$4(3k+3a+p)+8p+12k+2(u-x)+W$. Its selector must hit each
+surviving two-blue triangle in $H$ with all its edges in $E(O)\cup E(P)$ crossing and every incident source gate belonging to a source
+with a free page. Its base cannot be a source base since two
+crossing blue edges force the red edge to be noncrossing.
+It is thus a dangerous check triangle. The cost condition is
+an upper bound on the sum over all vertex colorings. We may
+use the integer budget $8s+\ell+b+2J-9y-z_*$ of Lemma~\ref{saving} after summing the
+expectations, even for rules using the colors of five vertices.
+The initial and boundary selections are unchanged.
+Substituting \eqref{rd} and \eqref{gap}, the right side of
+\eqref{new} minus its left side equals $g-z_*$. Consequently
+\[
+ g\ge z_*,\qquad L=g+4r-2u+2x\ge0 ,
+\]
+where the latter uses just the original second schedule.
+
+For clarity, put $M=x+2\alpha+r+\sigma-c_p-v-T$ and
+$C=v+c_u+3c_3/2-2J$. The identity in
+\texttt{Certificate.lean} of~\cite{kan} now reads
+\begin{align*}
+624k-235t={}&180\eta+4\alpha+4\sigma+53r+9d+2v+4g+8M\\
+ &+15(D-c_3)+2(\alpha+\sigma-T)+5L+6C .
+\end{align*}
+To check the substitution, every root meets $K$, since otherwise
+it could be added to $P$ without changing $p$. Counting the blue
+edges of $K$ by roots gives
+$2k-c_p-c_u+c_3=a+3m-p$, whence
+$c_u=J+D+c_3-5\eta-\alpha-\sigma$.
+In the cited identity the auxiliary affine variable is $J+D$ and
+both gap variables equal $D$ by \texttt{FaceState.lean}.
+The score comparison makes $C\ge0$ for this one state.
+No regrouping or averaging over competing maximizers is needed.
+All terms on the right are nonnegative.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The point of using two covers in \eqref{rd} is that $h$ cancels.
+Subtract the expression for $\ell$ from that for $y$ and use
+$p=k-a-\eta-T$ and $a=3k-t-u-\alpha$ to obtain
+\[
+ z_*=r+d+b-J+3t-8k+u+\alpha+5\eta-T .
+\]
+The matching bound in \eqref{match}, with
+$c_p=a+\sigma-u-2T$, gives
+\[
+ 3k-t\le 3u+3\alpha+r+T
+ \le24k-9t+3g+r+4T-15\eta .
+\]
+The second inequality uses $g\ge z_*$ and $b\ge J$.
+Since $T\le\alpha+\sigma$, the certificate gives
+\[
+ 8t-21k\le 3g+r+4\alpha+4\sigma\le 624k-235t .
+\]
+Thus $243t\le645k$, as claimed.
+\end{proof}
+
+\section{A growing additive saving}
+The linear estimates allow equality. Vertex colorings give more
+information than their expectations. The following argument uses
+the constant coloring, as in Song~\cite[\S3.2]{song}, and a moment
+estimate to exploit the fact that the rules depend on few vertices.
+
+\begin{theorem}\label{fourier}
+Put $S=215k-81t$. Then $345S^2\ge36(3k-t)$.
+In particular, for $k>0$ the inequality in Theorem~\ref{main}
+is strict and $S\ge\sqrt{112k/3105}$.
+\end{theorem}
+
+\begin{proof}
+Expanding the definitions in Section~\ref{cert} gives
+\begin{align*}
+S={}&65\eta+2(\alpha+\sigma-T)+17r+4d+v+(g-z_*)+3M\\
+ &+5(D-c_3)+2L+(b-J)+(u-x)+2C .
+\end{align*}
+For each schedule $i=1,2$, let $F_i$ count the individual
+selections, with multiplicities, before taking unions. We have
+\begin{equation}\label{lists}
+ 8\mathbb E(F_1-t)\le g-z_*,\qquad
+ 8\mathbb E(F_2-t)\le L-z_* .
+\end{equation}
+Here it matters that the budgets hold before taking unions.
+We detail the lists to verify this fact.
+\begin{itemize}
+\item In \texttt{InitialRules.lean}, \texttt{initial\_rate}
+counts the noncrossing edges of the protected set called the shell,
+the crossing unmarked spines and the crossing gates of sources
+without a free page. Each test costs four. The shell contains $E(O)$.
+Their total budget is $4(3k+3a+p)+8(p-s-h)$.
+\item In \texttt{BoundaryRules.lean}, \texttt{rules} uses one
+crossing or noncrossing test per position or external edge, at
+cost four, including the old positions. Empty tests cost zero.
+The first schedule adds at most one simultaneous crossing test
+on two incident edges per charged link, at cost two. The second
+uses position tests instead. The sum of these boundary budgets
+is at most $12k-4(t+a)$ plus $2(u-x)$ or $4r$, respectively.
+These are the cardinality bounds in the proof of \texttt{rules}
+and the bound on the number of sites in \texttt{residual\_bounds}.
+\item Lemma~\ref{saving} bounds the remaining list by
+$8s+\ell+b+2J-9y-z_*$. Count a hinge shared by several singleton
+owners once using the equality test on its ends.
+\end{itemize}
+Adding these budgets and subtracting $8t$ gives \eqref{lists}.
+For every coloring $F_i\ge t$ by coverage. For a constant coloring
+$F_i\ge 3k$ by the shell.
+
+Take either list and put $X=16(F_i-t)$ and $\mu=\mathbb E X$.
+Use independent uniform signs for the colors. Each test is invariant
+under simultaneous sign reversal and uses at most five vertices
+(the gate with at most three partners is the largest test).
+Its indicator is a sum over disjoint patterns of relative signs.
+A pattern on $j$ vertices has the form
+$\prod_{i=2}^j(1\pm x_1x_i)/2^{j-1}$.
+Since $x_i^2=1$, the expansion
+$X=\sum_A f_A\prod_{v\in A}x_v$ has integer coefficients
+supported on sizes $0,2,4$. Orthogonality and $m^2\ge m$ for
+integers $m$ give
+\[
+ \mathbb E X^2=\sum_A f_A^2\ge\sum_A f_A=X(\mathbf 1)
+ \ge16(3k-t).
+\]
+
+For completeness, write $b_i^2=\sum_{|A|=i}f_A^2$ with $b_i\ge0$.
+In $\mathbb E X^3$ a contributing ordered triple of sets must have
+empty symmetric difference. Thus the three sets have the form
+$P_1\cup P_2,P_1\cup P_3,P_2\cup P_3$ for disjoint sets of sizes
+$p_1,p_2,p_3$. For fixed sizes $i,j,l$ of the three unions these
+numbers are determined. The contribution in absolute value is at most
+\[
+ \sqrt{\binom{i}{p_1}\binom{j}{p_1}\binom{l}{p_2}}\, b_i b_j b_l .
+\]
+Indeed form a matrix with entries $|f_{P_1\cup P_2}|$ indexed by
+the two sets of prescribed sizes and zero on intersecting pairs.
+Its squared Frobenius norm is $\binom{i}{p_1}b_i^2$.
+Use the analogous matrices on the other two pairs. The sum of
+products is an inner product of one matrix with the product of
+the others, transposing as necessary. Cauchy--Schwarz bounds it
+by the product of the three Frobenius norms.
+
+For sorted triples $000,022,044,222,224,244,444$ the squared
+factors are respectively $1,1,1,8,6,32,216$. Counting permutations
+gives sum $345$. No other size triples contribute. By Cauchy--Schwarz
+over ordered sizes,
+$\mathbb E X^3\le\sqrt{345}(\mathbb E X^2)^{3/2}$.
+Since $X\ge0$, we have $(\mathbb E X^2)^2\le\mu\mathbb E X^3$.
+Hence $\mathbb E X^2\le345\mu^2$, also when $X$ vanishes.
+
+By \eqref{lists}, each of $g-z_*$ and $L$ is therefore at least
+$2\sqrt{(3k-t)/345}$. The displayed expansion of $S$ retains
+one copy of the former and two of the latter. This proves the
+claim, using $3k-t\ge 28k/81$ for the last assertion.
+\end{proof}
+
+\section{Using the slack of the face comparison}\label{ports}
+We next strengthen Theorem~\ref{main}. Even with the improved
+selector, the earlier linear estimates permit $k=972$, $t=2580$,
+$a=243$, $m=729$, $p=672$, $u=93$, $J=104$ and $C=0$.
+The accompanying exact check gives the remaining coordinates.
+This is a solution of inequalities only. The next lemma would
+give $t\le2545$ there. Its key point is that a page replacement
+can change the occupancies of roots even when the private
+tetrahedra are left untouched.
+
+\begin{lemma}\label{swap}
+For the fixed configuration,
+\[
+ N=3(a+m)-p+2J+u+4C-t\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+Select one private singleton source per distinct hinge. Each
+determines a block, the six edges on its four vertices.
+Different blocks have disjoint edge sets: the owners belong to a
+packing, their free sides avoid $K$ and each other by the greedy
+singleton condition, and the red hinges are distinct and outside
+$E(K)$. Each block has two opposite red edges. Its four blue
+edges form two opposite pairs. A face of the block chooses
+exactly one edge of each blue pair, and all four choices occur.
+
+We first refine the face comparison of~\cite{kan}.
+Allow an arbitrary collection of simultaneous replacements of
+sources outside the blocks by edge-disjoint free pages avoiding
+the blocks. The new packing still attains $(k,a,p,m)$ because
+the new sides were unoccupied and the bases stay fixed.
+The same blocks remain available: all four faces of each block
+avoid the other members of this new packing. Every independent
+choice of one face per block preserves the four counts.
+Thus each resulting face score is at most the original maximum.
+
+For a root $R$ write $B_R$ for the number of its occupied edges
+outside the blocks after the replacements, and $i_R$ for its
+number of blue edges in the blocks. Each of the latter is an
+incidence with a different variable opposite pair, called a port.
+Since the two edges of a pair are disjoint, they cannot both
+lie on $R$. We can choose the faces so that none of these ports
+is occupied on $R$. Every root must still meet the packing, so
+\[
+ 1\le B_R\le 3-i_R,\qquad \sum_R i_R=4J .
+\]
+For unpaired roots with $i_R=0$ put $E_R=2,0,3$ when
+$B_R=1,2,3$, respectively. For unpaired roots with $i_R=1$
+put $E_R=0,1/2$ when $B_R=1,2$, respectively. Put $E_R=0$
+elsewhere. We claim that for each simultaneous replacement
+\begin{equation}\label{excess}
+ \sum_R E_R\le 2C .
+\end{equation}
+
+Here are the precise inputs from the complementary-face argument
+in~\cite{kan}. In one outcome give each paired root one unit per
+occupied port, each unpaired root of total occupancy one a unit,
+and each fully occupied root an additional $3/2$ units.
+The total is at most half the face score by
+\texttt{TetraFamily.score\_lower}: occupied paired ports inject
+into private links. This applies after the replacements because
+we still have disjoint private blocks in an optimal configuration.
+For paired roots two complementary outcomes pay at least $i_R$
+in total. For unpaired roots with at most one port their sum is
+exactly $i_R+E_R$, by the two possible occupancies.
+
+For unpaired roots with two ports we use the simultaneous choice
+from the proof of the averaging lemma in \texttt{Coupling.lean}
+(the theorem named \texttt{exists\_average} in the namespace
+\texttt{RootData}). The required incidence conditions follow from
+\texttt{RootGeometry.lean} for these disjoint blocks, and the
+ports and paired roots are unchanged. A two-port unpaired root is defective if
+exactly one port is occupied in each outcome. The choice from
+\texttt{PortCoupling.lean} makes at most one fifth of these
+roots defective. On the others the two outcomes pay
+$5/2$ in total, as the occupancies are one and three.
+On defective roots the costs are nonnegative. Thus this class
+pays at least two per root on average, exactly the bound needed
+for its total port count. This is also the summation in
+the lemma \texttt{sum\_cost\_bound} in the same namespace. The sum of the two outcome
+costs is therefore at least $4J+\sum_R E_R$ and at most
+$2v+2c_u+3c_3$. This proves \eqref{excess}.
+
+Return now to the original choices. Until a switch is specified,
+$B_R$ denotes the original count outside the blocks. Start a cover with $E(A)$ and
+the blue edges of $P$, at cost $3(a+m)-p$. Any missed triangle
+is a free page: an all-blue triangle could augment $P$, and a
+two-blue triangle with unselected base could augment $Q$
+as in~\cite[Proposition 5.1]{vuong}. Buy the two free sides of
+each block and all bases of sources meeting a paired root.
+The latter cost $u$ by the link bijection
+(\texttt{LinkStats.lean}). Every remaining page avoids the blocks.
+Indeed the owner of a block has a unique page, already hit.
+No other base can be the base or hinge of a block, and its free
+sides avoid the occupied gates. Call the still eligible pages of
+sources meeting no paired root candidates.
+
+First cover the candidates of every source with a gate on an
+unpaired root with $B_R+i_R=3$ and $i_R\le1$. At such a root no
+candidate can add an edge, since all its edges are occupied or
+in the blocks. When $i_R=0$, buy at most three source bases.
+When $i_R=1$, at most two sources have candidates there. One
+source costs one base. If there are two, every pair of their
+candidates must meet. Otherwise the two replacements would
+leave $B_R=0$. Their apices lie outside $R$ since each page
+has a tail on $R$ and avoids its edges. Apply
+\cite[Lemma 4.2]{vuong} with triangle $R$. Both sources meet
+$R$ once and their replacement sides avoid the sources.
+The common endpoint of their gates is either their common tail,
+forcing equal apices, or their common head, forcing reciprocal
+apices at the other base endpoints. These alternatives are fixed
+by the orientations of the gates. In either case fixing one
+page determines the other. Thus each source has a unique
+candidate and one shared edge hits both. This stage costs at most
+$2E_R$ per such root, since the respective excesses are $3$ and
+$1/2$. Exclude all these sources from subsequent replacements.
+The counts at the roots just used can neither decrease nor increase.
+
+Choose an inclusion-maximal edge-disjoint family $F$ of remaining
+candidates. Buy all three edges of each. This completes the cover
+by maximality. There is at most one page per source in $F$.
+For each page $abx$ with original source $abz$ designate a root
+losing a gate and gaining no edge from this replacement.
+Indeed the roots of $az$ and $bz$ are distinct (the base is red).
+The former could gain only $ax$, and the latter only $bx$.
+If both did, both would contain $xz$. The designated root is
+unpaired. It has $B_R\ge2$ by considering this replacement alone.
+The previous stage forces $i_R=0$ and $B_R=2$. No two pages
+designate the same root, since switching just those two would
+leave it empty.
+
+Let $X$ be the bit indicating replacement of a particular source
+in $F$. At its designated root the new count has form $2-X$ or
+$2-X+Y$ for one other replacement bit $Y$. Indeed any other
+negative change would allow a simultaneous drop to zero.
+Only one edge was free and the pages are disjoint, so at most
+one other change is positive. A single page has at most one side
+on a root since its base is red.
+
+Draw $X\to Y$ when $Y$ occurs. This loopless directed graph has
+outdegree at most one. In each weak component, following the
+arrows leads to one sink or one directed cycle. At a sink set
+the bit to one and alternate backwards, giving excess at least
+two at every designated root in that component. In a cyclic
+component alternate around the cycle, leaving one equal pair
+only if its length is odd, and alternate backwards on the trees.
+This also works for a directed two-cycle. At least two thirds
+of the arrows join different bits. Complementing all bits
+interchanges excess two and three on each such arrow. Choose
+the better assignment. Its total excess is at least $5/3$ per
+vertex on average. Thus $3|F|$ is at most twice the sum of
+the excesses on designated roots. These roots are distinct from
+those used in the first stage. Applying \eqref{excess} to the
+chosen replacements pays for both stages with $4C$, as required.
+\end{proof}
+
+\begin{theorem}\label{final}
+For every finite simple graph, $R=913\nu(G)-344\tau(G)$ satisfies
+\[
+ R\ge0,\qquad 345(5R)^2\ge128^2(3k-t).
+\]
+\end{theorem}
+\begin{proof}
+The second inequality of \eqref{lists} gives $L\ge z_*$.
+Substituting the definitions gives the following identity:
+\begin{align*}
+10R={}&24(N+\alpha)+2470\eta+96(\alpha+\sigma-T)+648r+142d\\
+ &+10v+25(g-z_*)+106M+240(D-c_3)+103(L-z_*)\\
+ &+114z_*+14(b-J)+56(u-x).
+\end{align*}
+Every term is nonnegative. In the proof of Theorem~\ref{fourier},
+\eqref{lists} bounds the second mean using $L-z_*$ itself.
+Thus $g-z_*$ and $L-z_*$ are both at least
+$2\sqrt{(3k-t)/345}$. Keeping their coefficients $25$ and $103$
+proves the result.
+\end{proof}
+
+\paragraph{Scope and credits.}
+The result improves a general coefficient. It leaves the factor-two
+problem open. ProgramComputer used OpenAI Codex for mathematical
+development, source comparison, drafting and agent-assisted review.
+The new Lean checks cover the five-vertex choice, local numerical
+budgets and linear deductions from stated hypotheses. The graph
+realization of the stronger coloring estimate, the switches and the moment
+argument remain on paper.
+The earlier formal graph bound belongs to AaKanrui.
+
+\begin{thebibliography}{4}
+\bibitem{kan} AaKanrui, \href{https://github.com/AaKanrui/math/tree/dafa2cb67fde0e1308f706c8b42c87e2c7840f61/Tuza}{Tuza, Lean proof of the $624/235$ bound},
+15 December 2026, commit \texttt{dafa2cb67fde}, files in \texttt{TuzaLean/}
+cited above and \texttt{SingleMarks.lean}, \texttt{LinkStats.lean},
+\texttt{ColoringBound.lean}, \texttt{FaceStats.lean},
+\texttt{MatchedSwap.lean}, \texttt{ResidualBounds.lean} and
+\texttt{ScoreOptimal.lean}.
+\bibitem{song} X. Song,
+\href{https://hexagonmath.org/pdf/2612.00916v1}{Breaking the $8/3$ asymptotic barrier on paired-link-free configurations:
+a $157/59$ bound and strict cluster strengthening for Tuza's conjecture},
+9 December 2026, pp.~2--3, equation (5).
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380,
+\href{https://link.springer.com/article/10.1007/BF01787705\#Abs1}{doi:10.1007/BF01787705}, abstract.
+\bibitem{vuong} N. M. Vuong,
+\href{https://arxiv.org/pdf/2612.12882v1}{A third of the way from 3 to 2:
+An improved upper bound for Tuza's conjecture},
+arXiv:2612.12882v1 (2026), Sections 1, 3--5.
+\end{thebibliography}
+\end{document}

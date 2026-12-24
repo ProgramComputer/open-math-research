@@ -1,0 +1,28 @@
+name: Tuza uniform bound supporting lemmas
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/tuza/uniform-bound/**'
+      - '.github/workflows/tuza-uniform.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - run: python3 -B topics/tuza/uniform-bound/dual/verify.py
+      - run: python3 -B topics/tuza/uniform-bound/dual/switches.py
+      - name: Install pinned stable Lean for the local and arithmetic lemmas
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - run: bash topics/tuza/uniform-bound/lean/verify.sh
