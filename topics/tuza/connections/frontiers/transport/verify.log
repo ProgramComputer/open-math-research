@@ -1,0 +1,25 @@
+mixed demand families 1024
+unit request cases 64
+single-pair 4 4 abt acv bpq cds
+units, exceptional, marks, pair and triple demands 2 2 2 1 0
+repeated-connector 7 7 abc ads ajk atz bfr bpt dpq
+units, exceptional, marks, pair and triple demands 4 3 4 2 1
+bad-single-mark 7 8 abc aty bmn btz cpq cxy htx hyz
+distinct 7 8 acz ajt bez bpt cds dpq efr fjk
+repeated-tip 7 8 acz ajt bez bpt cds dpq efs fjk
+mixed 7 8 abz ajt bfr bps bqt cds dpq fjk
+two wings 2 owners 7 pairs 8 cover 15
+two wings 3 owners 11 pairs 18 cover 23
+two wings 4 owners 15 pairs 32 cover 31
+two wings 5 owners 19 pairs 50 cover 39
+cycle 4 marked-only residual cost 2
+cycle 5 marked-only residual cost 3
+cycle 6 marked-only residual cost 3
+cycle 7 marked-only residual cost 4
+cycle 8 marked-only residual cost 4
+cycle 9 marked-only residual cost 5
+cycle 10 marked-only residual cost 5
+cycle 11 marked-only residual cost 6
+cycle 12 marked-only residual cost 6
+cycle 13 marked-only residual cost 7
+PASS

@@ -1,0 +1,6 @@
+K4: 4 packings, 40 request multisets
+K5: 15 packings, 3150 request multisets
+Second exchange: 136 identifications, 40 retained, 33 direct, 1 repeated tip, 6 mixed
+Three owners: 448 spoke configurations, 16 need the last assignment
+Triangle-free inputs on 0 to 5 labeled vertices: 440
+PASS

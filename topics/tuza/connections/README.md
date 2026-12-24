@@ -1,6 +1,8 @@
-# Ten approaches to Tuza’s triangle conjecture
+# Approaches to Tuza’s triangle conjecture
 
 **Research notes, 24 December 2026.** For a finite simple graph $G$, let $\nu(G)$ be the maximum number of edge-disjoint triangles and $\tau(G)$ the minimum number of edges that meet every triangle. [Zsolt Tuza’s conjecture](https://doi.org/10.1007/BF01787705) asks whether $\tau(G)\le 2\nu(G)$ for every $G$. It remains open. See [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343), the [source and literature screen](../eligibility.md) and the [Tuza index](../README.md).
+
+See also the [six further approaches and review map](frontiers/README.md), including the finite Ramsey bound, joint payments by exceptional owners and limits of local proofs.
 
 The [Hall expansion test](packing-units/interactions/expansion.md) detects sets of packed triangles that can be paid for together. The [spectral example](packing-units/interactions/cayley/proof.md) blocks both deletion rules on every maximum packing, even though all triangles have a common vertex. The [switching proofs](packing-units/interactions/switch/README.md) handle two different kinds of page choices without requiring sparse interaction.
 

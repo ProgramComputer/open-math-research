@@ -56,3 +56,13 @@ jobs:
           python3 -B two-leg/review/atlas_review.py | diff -u two-leg/review/atlas_review.log -
           python3 -B two-leg/review/slot_review.py | diff -u two-leg/review/slot_review.log -
           python3 -B packed-hinges/review/join_review.py | diff -u packed-hinges/review/join_review.log -
+  frontiers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the six further approaches
+        working-directory: topics/tuza/connections/frontiers
+        run: bash verify.sh

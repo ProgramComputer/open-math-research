@@ -1,0 +1,18 @@
+# Six further approaches to Tuza's conjecture
+
+24 December 2026. For a finite simple graph $G$, Tuza asks whether $\tau(G)\le 2\nu(G)$. These numbers count edges in a minimum triangle cover and triangles in a maximum edge-disjoint packing. The [original question](https://doi.org/10.1007/BF01787705) remains open. [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343) records the source screen and assignments.
+
+Six separate agents worked on these directions for ProgramComputer using OpenAI Codex. Separate agents reviewed the parts listed below. A failure of a local proof strategy does not disprove the inequality. No claim of priority.
+
+| Direction and argument | What survives the translation | Remaining obstacle and review |
+|---|---|---|
+| [Finite graph limits and flags](flags/README.md) | Restoring middle-weight edges in a threshold cover gives a triangle-free conflict graph and an optimal-order additive saving against fractional packing. | [Review of four fractional estimates](flags/review/README.md). Integral rounding can cost more than the guaranteed saving. The amplification and bounded-change arguments await separate review. |
+| [Discrete convex exchange](exchange/README.md) | In a first failure two families of forbidden sets on the boundary must have intersecting witnesses and sufficiently long sequences of new edges. | [Review](exchange/review/review.md). The matroid criterion needs a rank hypothesis. The matching test alone cannot enforce it. Vertex deletion requires a nonisolated vertex. |
+| [Optimal transport](transport/README.md) | One marked edge per chosen type 3 owner can meet every two-owner demand. Fair complementary purchases turn the remaining two-mark problem into a maximum cut. | [Review](transport/review/README.md). Any triangle-free graph can occur after fixed prescriptions, so pairwise couplings need not coexist. Three-owner demands remain critical. |
+| [Proof complexity and sums of squares](sos/README.md) | A packing can resist exchanges of logarithmic radius in a regular graph with many triangles per edge while the cover costs almost three times its size. | [Review](sos/review/README.md), including the separate degree-two moment calculation. The exhibited packing is not maximum. Higher-degree relaxations are not ruled out. |
+| [Small graph separations](minors/proof.md) | Each side of a separation of order at most four in a minimal failure must have a tight restriction containing a triangle component beyond cliques of order four and five. | [Review](minors/review/review.md) includes the [triangle adjacency version](minors/adjacency.md). The existence of more general tight components remains open. |
+| [Ergodic theory and regularity](ergodic/README.md) | Finite incidence lifts can reach both fractional optima after scaling. Local randomized marking can require nearly three times the packing size despite an exact global cover. | [Review of the lift and local results](ergodic/review/lifts-review.md). Passing back to the base loses integrality. The strip and twin arguments await separate review. |
+
+**Formal verification.** [The finite Ramsey estimate](../../ramsey-cover/README.md) has full Lean coverage. The asymptotic corollary and all remaining notes are written arguments without formal verification.
+
+Each direction links its source notes and commands. The [combined check](verify.sh) uses Bash and Python 3.10 or later with assertions enabled. Run it from this directory with `bash verify.sh`. Expect a final `PASS`. The optional Z3 profile test has separate [prerequisites and instructions](minors/sources.md#reproduction). The supplied finite checks test the reductions. They do not prove the unrestricted conjecture.

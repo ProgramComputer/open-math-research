@@ -1,0 +1,11 @@
+Families, ordered pairs, certified, infeasible, other feasible, minimal failures (167, 27889, 9220, 7246, 11423, 9484)
+Four-edge matching patterns, matroids, applicable triples 60 68 64620
+Rim family sizes, lengths, first failing size (60, 31, 13, 13, 4)
+Abstract three-tip cases, minimum and maximum cover lengths 3375 4 5
+Five-vertex general pieces by budget, joins, minimal failures 16025 17520 9860
+Five vertices, total, feasible, nontrivial feasible, infeasible (10335, 8380, 60, 1955)
+Minimal occurrence failures with projection and excess checked 2445
+Concrete partition and maximal matching checks on 5 vertices 10365
+Six vertices, total, trivial, nontrivial, pass, at least one failure, both, residual (22933, 19418, 3515, 1740, 540, 240, 1775)
+Concrete partition and maximal matching checks on 6 vertices 61135
+PASS

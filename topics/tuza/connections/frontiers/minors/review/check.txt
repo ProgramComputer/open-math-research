@@ -1,0 +1,14 @@
+K4: 64 restrictions, 42 with prescribed supports
+K5: 1024 restrictions, 414 with prescribed supports
+Rim traces (left, right, union): 3 6 0
+13 edges, 12 triangles, packing 4, cover 4
+15 edges, 12 triangles, packing 4, cover 5
+24 edges, 24 triangles, packing 7, cover 8
+Numerical profile 1, charged cycle [(0, 1), (0, 2), (1, 3), (2, 3)]: 64 subsets, join (1, 3)
+Numerical profile 1, charged cycle [(0, 1), (0, 3), (1, 2), (2, 3)]: 64 subsets, join (1, 3)
+Numerical profile 1, charged cycle [(0, 2), (0, 3), (1, 2), (1, 3)]: 64 subsets, join (1, 3)
+Numerical profile 2: 64 subsets, join (2, 5)
+Separator: 49 labeled cases, 25600 singleton patterns, 2 exceptional orientations
+Adjacency cut 3: 2 gain pairs by 46 trace families, no survivors
+Adjacency cut 4: 168 gain pairs by 1409 trace families, no survivors
+PASS
