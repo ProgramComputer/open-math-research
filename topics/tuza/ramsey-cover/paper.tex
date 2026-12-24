@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{A Ramsey saving in the fractional\\triangle packing bound}
+\author{ProgramComputer}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $t$ be the minimum number of edges meeting all triangles of a finite
+loopless multigraph and let $x$ be the fractional packing number.
+Write $a(b)$ for the least independence number of a triangle-free graph
+on $b$ vertices. We prove $4(2x-t)\ge a(\lceil t/2\rceil)$.
+Thus the additive saving has order at least $\sqrt{x\log x}$ for large $x$.
+The examples of Chapuy, DeVos, McDonald, Mohar and Scheide show
+that this order is optimal. The proof uses a cut to obtain a triangle-free
+conflict graph and counts the cost of the exceptional edges over a finite
+set of thresholds. The finite bound for rational covers is stated separately.
+\end{abstract}
+
+\section{The question}
+
+In a graph $G$, a packing consists of edge-disjoint triangles,
+and a cover is a set of edges meeting every triangle. Let $\nu(G)$
+and $\tau(G)$ be their maximum and minimum sizes, respectively.
+Tuza's conjecture for simple graphs asks whether
+$\tau(G)\le 2\nu(G)$~\cite{tuza,example}. For fractional packing, give each
+triangle a nonnegative real weight so that the weights on each edge
+sum to at most one. The maximum total weight is $\nu^*(G)$.
+Krivelevich proved $\tau(G)\le 2\nu^*(G)$~\cite[Theorem 8]{krive}.
+The question here concerns the size of the saving in this inequality.
+
+Write $t=\tau(G)$ and $x=\nu^*(G)$. Chapuy, DeVos, McDonald, Mohar
+and Scheide~\cite[Section 2]{chapuy} proved a saving of order at least
+$\sqrt{x}$ and gave examples with $2x-t=O(\sqrt{x\log x})$.
+In their argument an auxiliary graph on edges of fractional weight one half
+allows a saving via independent sets. The difficulty with using a stronger
+Ramsey estimate directly is that the auxiliary graph may be too small.
+We use a different selection of edges, derived from the cut comparison
+of Liu and Zeng~\cite[Section 3, equation (3)]{liu}. The conflict graph
+always has at least half as many vertices as a minimum cover has edges.
+The price of retaining heavy edges in this count is paid over all
+thresholds together.
+
+\section{A finite statement}
+
+Allow parallel edges but no loops. An edge always denotes an individual
+copy, and a triangle consists of one copy on each of the three pairs
+of distinct vertices. In particular, parallel copies cannot appear
+together in a triangle. A fractional cover assigns nonnegative weights
+to edge copies so that each triangle has total weight at least one.
+
+We give a graph witness for the saving. This version also works when
+the cover size is replaced by any certified lower bound. The witness
+will depend on the given fractional weights.
+
+\newpage
+\begin{theorem}\label{thm:finite}
+Let $G$ be a finite loopless multigraph, let $t$ be a nonnegative integer
+with $t\le \tau(G)$, and let $d$ be a positive integer. Suppose that
+$w\colon E(G)\to\mathbb Z_{\ge0}$ satisfies $\sum_{e\in T} w(e)\ge d$
+for every triangle $T$. There is a subset $Q$ of the edge copies with
+$2|Q|\ge t$ and a triangle-free simple graph $J$ on $Q$ such that every
+independent set $I$ of $J$ satisfies
+\begin{equation}\label{eq:result}
+  4dt+d|I|\ \le\ 8\sum_{e\in E(G)} w(e).
+\end{equation}
+\end{theorem}
+
+To prove this, multiply all numerators by twelve and write $N=d$.
+Use $u(e)=12w(e)$, $W=\sum_e u(e)$ and
+$B_j=\{e:u(e)>j\}$, $A_j=|B_j|$. The factor twelve lets us compare
+the thresholds without rounding real numbers. All threshold indices are integers. We first find a range
+of cover bounds. Then we choose a single threshold at which the
+independent-set saving can be charged to those bounds.
+
+\begin{lemma}\label{lem:cuts}
+For $0\le j<4N$ put $m_j=6N-1-\lfloor j/2\rfloor$. Then
+\[
+ A_j\ge t,\qquad A_j+A_{m_j}\ge 2t.
+\]
+\end{lemma}
+
+\begin{proof}
+The complement of $B_j$ has no triangle since $3j<12N$.
+For the second assertion note that $m_j\ge j$. Choose a bipartition
+crossing at least half of $B_j\setminus B_{m_j}$. Such a cut exists
+because independent fair bits at vertices separate the endpoints of each
+edge with probability one half. Parallel copies cause no problem with
+this expectation.
+
+Buy all of $B_{m_j}$ and those edges of $B_j\setminus B_{m_j}$ that do
+not cross. If a triangle escapes, at least one of its edges does not cross,
+hence has weight at most $j$. Its other two weights are at most $m_j$.
+Their sum with the first weight is at most
+$j+2m_j\le12N-1$. This contradicts the triangle condition. The number
+bought is at most $(A_j+A_{m_j})/2$, proving the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:price}
+There is an index $0\le i<3N$ such that, with $h_i=12N-1-2i$,
+\[
+ 12Nt+3N(A_i+A_{h_i}-t)\le 2W.
+\]
+\end{lemma}
+
+\begin{proof}
+The two inequalities of Lemma~\ref{lem:cuts} give
+\begin{align*}
+ 8Nt &\le \sum_{j=0}^{4N-1}(A_j+A_{m_j}),&
+ Nt &\le \sum_{j=3N}^{4N-1} A_j.
+\end{align*}
+Add $\sum_{j=0}^{3N-1}(A_j+A_{h_j})$ to both sides of their sum.
+The right side counts every threshold below $4N$ twice.
+Each threshold from $4N$ to $6N-1$ occurs twice as $m_j$.
+The values $h_j=12N-1-2j$ are distinct and greater than $6N$.
+Thus the right side is at most $2\sum_{j\ge0}A_j=2W$, since an edge
+of weight $s$ contributes to precisely $s$ nonnegative thresholds.
+Choose $i$ minimizing $A_i+A_{h_i}$ in the last sum. This gives
+$9Nt+3N(A_i+A_{h_i})\le 2W$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Use the index of Lemma~\ref{lem:price}. Take a cut that crosses at
+least half of $B_i$ and let $Q$ consist of its crossing copies in $B_i$.
+Then $2|Q|\ge A_i\ge t$. Call edges outside $B_i$ light.
+Join two elements of $Q$ in $J$ when they complete a triangle with a light
+edge. The relation is symmetric and has no loops. It also excludes
+parallel pairs.
+
+If three edges were pairwise adjacent in $J$, their underlying pairs would
+be distinct, pairwise intersecting edges across a common cut.
+They must have a common endpoint. Indeed, two of the edges meet there,
+and an edge meeting both elsewhere would join the two other endpoints
+on the same side. The three outer endpoints are distinct, and each
+pair of them has a light edge. But the resulting triangle has weight
+at most $3i<12N$.
+
+Let $I$ be independent in $J$. Starting with the cover $B_i$, restore
+the copies in $I\setminus B_{h_i}$ to the uncovered graph. A missed
+triangle cannot use three restored edges, since they cross the cut.
+It cannot use two, by independence. One restored edge together with
+two light ones has weight at most $h_i+2i=12N-1$. The light graph
+itself is triangle-free. Thus $t\le A_i-|I|+A_{h_i}$.
+Lemma~\ref{lem:price} gives $12Nt+3N|I|\le 2W$. Dividing by three
+and substituting $u=12w$ proves~\eqref{eq:result}.
+\end{proof}
+
+\section{The order of the saving}
+
+Let $a(b)$ be the minimum independence number over all triangle-free
+simple graphs on $b$ vertices, with $a(0)=0$. This function is
+nondecreasing by restriction to induced subgraphs.
+
+\begin{corollary}\label{cor:gap}
+For every finite loopless multigraph, with $t=\tau(G)$ and $x=\nu^*(G)$,
+\[
+ 4(2x-t)\ \ge\ a(\lceil t/2\rceil).
+\]
+In particular $2x-t=\Omega(\sqrt{x\log x})$ as $x\to\infty$.
+There are simple graphs with $x\to\infty$ for which
+$2x-t=O(\sqrt{x\log x})$.
+\end{corollary}
+
+\begin{proof}
+The packing program has one constraint per edge copy and one variable
+per triangle. Its matrix is the edge--triangle incidence matrix.
+The dual minimizes the sum of fractional cover weights. Both are feasible,
+by zero packing and the all-ones cover. Finite linear programming
+duality~\cite[Theorem 3.3]{goemans} gives a fractional cover $f$ of
+total weight $x$. For every positive integer $d$, take
+$w(e)=\lceil d f(e)\rceil$. In Theorem~\ref{thm:finite} choose a largest
+independent set. Its size is at least $a(\lceil t/2\rceil)$. Dividing by
+$d$ gives
+\[
+ 4t+a(\lceil t/2\rceil)\le 8x+8|E(G)|/d.
+\]
+Letting $d$ tend to infinity gives the finite comparison.
+
+An integral cover is also a fractional cover, so $x\le t$.
+Apply the off-diagonal Ramsey upper
+bound $R(3,k)=O(k^2/\log k)$ of Ajtai, Koml\'os and Szemer\'edi,
+with Shearer's improvement, as recorded in~\cite[equation (1)]{kim}.
+For a sufficiently small fixed $c>0$, the choice
+$k=\lfloor c\sqrt{b\log b}\rfloor$ gives $R(3,k)\le b$ for all
+large $b$, since $\log k\sim (\log b)/2$. Thus $a(b)\ge k$.
+Apply this with $b=\lceil t/2\rceil\ge x/2$.
+
+For sharpness in order use the construction of Chapuy et al.~\cite[pp.~8--9
+of the preprint]{chapuy}. Take a triangle-free graph $H$ of order $n$
+with $\alpha(H)=O(\sqrt{n\log n})$, available by
+Kim~\cite[Theorem 1.1]{kim}, and add a universal vertex. All triangles
+contain the new vertex. Giving weight $1/2$ to each new edge and zero
+elsewhere gives $x\le n/2$. In a cover, replace every bought edge of
+$H$ by the spoke to one of its endpoints. This cannot increase the cost,
+since that edge occurs in only one triangle. Buying spokes is equivalent
+to choosing a vertex cover in $H$, so $t=n-\alpha(H)$. Now
+$t/2\le x\le n/2$, hence $x\sim n/2$ and $2x-t\le\alpha(H)$.
+\end{proof}
+
+\section{Scope and verification}
+
+The finite comparison applies to nonnegative integer edge costs~\cite[pp.~3--4 of the preprint]{chapuy} by replacing an edge
+of cost $c$ by $c$ copies, and deleting edges of zero cost for free.
+In an integral cover, buying only part of a bundle is unnecessary. Any
+triangle with no fully bought bundle has a realization avoiding the
+cover. The fractional packing capacities on the original edges are
+the costs. A packing on copies projects by summing over all realizations.
+Conversely, splitting each original triangle weight equally among its
+realizations distributes each edge load uniformly over its copies.
+
+For the original, unweighted problem, put $k=\nu(G)$. A failure would
+have $t\ge 2k+1$ and would force
+\[
+  8(x-k)=4(2x-t)+4(t-2k)\ \ge\ a(k+1)+4.
+\]
+This isolates a necessary loss in passing from fractional to integral
+packings. There is no universal sublinear upper bound on that loss.
+On $j$ disjoint four-cliques, $k=j$ and $x=2j$. Indeed the four
+triangles of one clique can each have weight one half, and summing
+the six edge constraints proves optimality. The integral conjecture
+remains open.
+
+The Lean declaration \texttt{RamseyCover.verified} checks
+Theorem~\ref{thm:finite} with arbitrary endpoint maps on a finite family
+of edge copies. Its specification describes triangles directly through
+these endpoints and quantifies over all covers. The proof includes
+the choice of the cut, the counting argument and the construction
+of the conflict graph. Linear programming duality, the passage to
+real weights, the Ramsey estimates and the examples in
+Corollary~\ref{cor:gap} are written arguments only.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the mathematical arguments,
+the Lean formalization and the manuscript. Separate agents checked
+the mathematics and conducted a blind reading of the manuscript and
+formal statements. The proposed finite estimate arose in the
+graph-limit investigation. Its conflict graph and cut comparison
+build on the work of Chapuy and coauthors and of Liu and Zeng.
+The \href{https://github.com/ProgramComputer/open-math-research/issues/343}{project record}
+tracks the wider investigation.
+
+\begin{thebibliography}{9}
+\bibitem{chapuy}
+G. Chapuy, M. DeVos, J. McDonald, B. Mohar and D. Scheide,
+\href{https://api.crossref.org/works/10.1137/100803869}{Packing triangles in weighted graphs}.
+\emph{SIAM J. Discrete Math.} \textbf{28} (2014), 226--239. DOI 10.1137/100803869.
+See \href{https://arxiv.org/pdf/1012.0372v2}{arXiv:1012.0372v2},
+Section~2, pp.~6--9.
+
+\bibitem{goemans}
+M. X. Goemans,
+\href{https://math.mit.edu/~goemans/18433S13/polyhedral.pdf}{Linear programming and polyhedral combinatorics},
+MIT 18.433 lecture notes, 28 February 2013, Theorem~3.3, p.~4.
+
+\bibitem{kim}
+J. H. Kim,
+\href{https://api.crossref.org/works/10.1002/rsa.3240070302}{The Ramsey number $R(3,t)$ has order of magnitude $t^2/\log t$}.
+\emph{Random Structures Algorithms} \textbf{7} (1995), 173--207. DOI 10.1002/rsa.3240070302.
+See the \href{https://people.tamu.edu/~huafei-yan/Teaching/Math689/ramsey5.pdf}{author text},
+Theorem~1.1 and equation~(1), pp.~1--2.
+
+\bibitem{krive}
+M. Krivelevich,
+\href{https://www.math.tau.ac.il/~krivelev/2.pdf}{On a conjecture of Tuza about packing and covering of triangles}.
+\emph{Discrete Math.} \textbf{142} (1995), 281--286, Theorem~8, p.~284. DOI 10.1016/0012-365X(93)00228-W.
+
+\bibitem{liu}
+Z. Liu and Q. Zeng,
+\href{https://arxiv.org/pdf/2610.15539v1}{Tuza's conjecture under an edge-count condition}.
+arXiv:2610.15539v1 (2026), Section~3, Case~1, p.~6.
+
+\bibitem{tuza}
+Z. Tuza, A conjecture on triangles of graphs.
+\emph{Graphs Combin.} \textbf{6} (1990), 373--380, abstract,
+\href{https://api.crossref.org/works/10.1007/BF01787705}{doi:10.1007/BF01787705}.
+The question dates to the Eger meeting of 1981. The earlier reference is
+\emph{Finite and Infinite Sets}, Colloq. Math. Soc. J\'anos Bolyai
+\textbf{37} (1984), p.~888.
+
+\bibitem{example}
+Z. Tuza,
+\href{https://korandi.org/docs/misc/setsgraphsnumbers/setsgraphsnumbers50.pdf}{Decompositions into subhypergraphs with the K\"onig property}.
+\emph{Sets, Graphs and Numbers} (Budapest, 1991), Colloq. Math. Soc.
+J\'anos Bolyai \textbf{60}, 705--711, Example~1, p.~706.
+\end{thebibliography}
+\end{document}

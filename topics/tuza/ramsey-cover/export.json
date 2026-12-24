@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "57566a888c9f85d11e59e34cb581a0ce10f8d0339839ebb4331b04a74c56bbac",
+  "declaration_count": 7313,
+  "reachable_declarations": 7313,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "RamseyCover.verified : RamseyCover.Claim"
+}
