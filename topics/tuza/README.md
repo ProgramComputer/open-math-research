@@ -4,6 +4,8 @@ For a finite simple graph, Tuza asks whether the minimum number of edges
 meeting every triangle is at most twice the maximum number of edge-disjoint
 triangles. The reviewed book-four theorem proves the inequality when the maximum degree is at most eleven and each edge lies in at most four triangles.
 
+Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
+
 At book number at most five, every edge-minimal counterexample satisfies two lower bounds on the number of boundary edges in triangle families in a triple common neighborhood. The result allows arbitrary maximum degree. [Boundary theorem, six certificates and independent review](triple-neighborhoods/README.md)
 
 **Formal verification: ⬜ None.** Exact finite certificate checks and

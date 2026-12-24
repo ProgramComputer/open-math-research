@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.0in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Triangle packing and covering with a pseudoforest transversal},
+            pdfauthor={ProgramComputer}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\title{Triangle packing and covering with a\\pseudoforest transversal}
+\author{ProgramComputer}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a set of edges in a finite simple graph meets every triangle
+and has at most one cycle in each connected component. We prove that
+the graph has a family of pairwise edge-disjoint triangles of size at
+least half the minimum number of edges meeting all triangles. There is
+no bound on the number of components or on the degrees of the graph.
+The proof restricts how the cycles of a spanning cover can see each
+other. It then chooses triangles along each cycle by a list coloring
+argument and resolves conflicts between pairs of cycles.
+\end{abstract}
+
+\section{The question}
+A triangle \emph{cover}, or transversal, of a finite simple graph $G$
+is a set of edges meeting every triangle. A triangle \emph{packing}
+is a family of edge-disjoint triangles. Let $\tau(G)$ be the minimum
+size of a cover and $\nu(G)$ the maximum size of a packing.
+The union of a maximal packing is a cover, giving $\tau(G)\le3\nu(G)$.
+Tuza asked at Eger in 1981 whether $\tau(G)\le2\nu(G)$ always holds
+\cite{tuza}. The abstract of that paper uses an upper bound $k$ on the
+packing size. Taking $k=\nu(G)$ gives this form, and conversely
+$\nu(G)\le k$ gives $2\nu(G)\le2k$. In $K_4$, two opposite edges form
+a minimum cover and every two triangles share an edge. Thus the factor
+two is sharp even for covers that are matchings.
+
+A \emph{pseudoforest} is a graph with at most one cycle in each connected
+component.
+\begin{theorem}\label{thm}
+If $G$ has a triangle cover $C$ for which $(V(G),C)$ is a pseudoforest,
+then $\tau(G)\le 2\nu(G)$.
+\end{theorem}
+The cover $C$ need not be minimum. The theorem does not assert that
+$|C|\le2\nu(G)$ for an arbitrary such cover.
+
+\paragraph{Prior work.}
+The TUZA-22 project of AI Math Experiments treated covers of total
+cycle rank at most one and at most two \cite{one,two}. Here total
+cycle rank means the number of edges minus the number of vertices
+plus the number of components. The latter hypothesis permits cycle rank
+two in a single component. The present hypothesis
+permits arbitrarily many components with one cycle each.
+The same project reduced the pseudoforest case of a combined inequality
+and equality question to a spanning union of cycles \cite{factor}.
+It also identified a way to count conflicts across components and
+a possible obstruction when two vertices see an entire odd cycle
+\cite{conflict}. We use these ideas for the inequality alone.
+
+\paragraph{Outline.}
+Section~\ref{local} supplies the local reductions, including the
+matching arguments from \cite{synthesis,factor}. In
+Section~\ref{interval} we show that a vertex's neighbors outside
+the spanning cover must obey an interval constraint on the cover
+cycles. In Section~\ref{cross} we propagate this constraint around
+interacting cycles and exclude the two-vertex obstruction. This lets
+us keep at least half of a set of triangles chosen along those cycles.
+Section~\ref{isolated} treats the cycles with no external neighbors.
+We give the full argument, which uses no finite enumeration.
+
+\section{Local reductions and the two-factor}\label{local}
+
+The class is closed under deleting edges, by restricting the given cover. Suppose a counterexample has as few edges as possible, and discard isolated vertices. A reduction consists of deleting a nonempty set of edges, exhibiting $p$ edge-disjoint triangles entirely on the deleted edges, and covering all destroyed triangles with $2p$ or fewer edges. If the remainder is $H$, its packing extends by the exhibited triangles and its cover extends by the purchased edges. A purchased edge can survive in $H$. Taking a union only improves the bound. By minimality we get
+
+\[
+\tau(G)\le\tau(H)+2p\le 2\nu(H)+2p\le 2\nu(G),
+\]
+
+a contradiction. Every edge lies in at least two triangles. An unsupported edge could simply be deleted. If $abc$ is the only triangle containing $ab$, delete that triangle's three edges, pack it, and buy $ac,bc$. Thus every induced neighborhood graph, called a link, has minimum degree at least two.
+
+Here is the precise local rule used below. Fix a vertex $h$. Call the edges from $h$ to its neighbors spokes and the edges of its link rims. In the link choose some vertices $S$ and a matching $M$. If we also use triangles inside the link, let their union of edges be $D$. These triangles are edge-disjoint from each other and $M$. Pack them and the triangles on $h$ and $M$. Delete $M\cup D$ and all $h$-spokes to $S$ or to an endpoint of $M$. Buy $M\cup D$ and spokes from $h$ to $Q$. We require that every matched vertex outside $S$ belongs to $Q$ and that all link edges incident with $S$ outside $M\cup D$ meet $Q$. A destroyed triangle missing the bought rim edges must contain a deleted spoke. Its rim meets $Q$ by the two requirements, so one of its spokes is bought. With $t$ triangles packed inside the link the cost is $|M|+3t+|Q|$ for a packing of size $|M|+t$. Thus we require $|Q|+t\le |M|$. Other spokes and triangles containing them may be left entirely untouched.
+
+We use two matching facts from \cite[BP096]{synthesis}. For every maximum matching $P$ of a pseudoforest $F$, the graph $F-P$ has a vertex cover of size at most $|P|$. Drop isolates. If $u$ is a leaf with neighbor $v$, then $v$ is matched. Removing $u,v$ drops precisely one matching edge and leaves a maximum matching, since a better one could be extended by $uv$. Induct and add $v$ to the cover. If there are no leaves, each nontrivial component is a cycle. Removing its maximum matching leaves a matching, or a two-edge path together with isolated edges, with the asserted cover bound.
+
+A connected pseudoforest without a perfect matching is an isolate, an odd cycle, or has a maximum matching exposing an original leaf. To see this, suppose every original leaf is saturated by every maximum matching, and take a leaf $u$ adjacent to $v$. Remove $u,v$. In some component with no perfect matching, induction exposes a leaf $z$, an isolate, or any chosen vertex of an odd cycle. In the last two cases choose $z$ adjacent to $v$ by connectedness. Adjoin maximum matchings in all the other components and $uv$. This is maximum since $uv$ was forced. If $z$ was an original leaf we are done. Otherwise $zv$ must be an edge, so replace $uv$ by $zv$ to expose $u$.
+
+\subsection*{A component with at most one extra neighbor}
+
+Suppose a nonempty set $S$ of link vertices induces a connected pseudoforest $F$, and every link edge leaving $S$ goes to one vertex $w$ outside $S$ (or no such edge exists). We obtain a reduction using the local rule. This is the part of the argument adapted from the TUZA-22 apex-pseudoforest analysis \cite{factor,synthesis}.
+
+\begin{itemize}
+\item If there is no outside edge, use a maximum matching and the matching fact.
+\item If $F$ has no perfect matching, every leaf, if present, is adjacent to $w$ by minimum link degree. An isolate in this case is impossible. In the odd cycle case expose any neighbor of $w$, and otherwise expose an original leaf, by the preceding fact. Add the edge from the exposed vertex to $w$ to the matching and add $w$ to the vertex cover of the complement.
+\item If $F$ has a perfect matching with $q$ edges and is not a cycle, the edges left after removing the matching number at most $q-1$ edges when $F$ is a tree. In the unicyclic case, two of its $q$ remaining edges meet at a vertex of original degree at least three. Again $q-1$ vertices suffice. Add $w$.
+\item For a cycle of length $2q\ge 6$, number its vertices $0,\ldots,2q-1$ with $w0$ present. Match $w0$ and $12$, then match $2i$ to $2i+1$ for $2\le i\le q-1$. The unused cycle edges are two paths of length two centered at 0 and 3, plus $q-3$ isolated edges. Pay $q-1$ vertices and $w$.
+\item For a four-cycle $abcd$ in order, if $w$ sees at most two vertices, choose a perfect matching of the cycle whose complementary matching can be covered by two vertices containing those neighbors. For two adjacent neighbors put their edge in the matching. For opposite neighbors either matching works. If $w$ sees exactly $a,b,c$, pack $wab,had,hbc$. Pay $wa,wb,ab,ad,bc,hc$. If $w$ sees all four, pack $hab,hcd,wbc,wda$. Pay the eight rim edges $ab,bc,cd,da,wa,wb,wc,wd$. The spoke $hw$ is untouched in the four-cycle cases. In the three-contact case the three edges of $wab$ and the matching edges $ad,bc$ are bought, and the remaining rims $cd,wc$ are both covered at $h$ by $hc$.
+\end{itemize}
+
+Consequently, in \emph{every} pseudoforest triangle cover of our counterexample, every vertex has cover degree at least two. A vertex with cover degree zero has its entire link in the cover, so we can take any component as $S$. A vertex of cover degree one, with sole cover neighbor $w$, has every link edge outside $w$ in the cover, so we can take any component after deleting $w$. Since a pseudoforest has at most as many edges as vertices, all degrees are exactly two. This conclusion for the corresponding combined conjecture appears in \cite{factor,synthesis}.
+
+Fix one such cover. Call its edges red, and all other edges blue. The red graph is a spanning disjoint union of cycles and the blue graph is triangle-free. A triangle with just one red edge $uv$ is private to that edge. Its third vertex $x$ is a private tip, so $ux,vx$ are blue. Every red edge $uv$ has \emph{at least two private tips}. With none we can remove $uv$ from the cover. With one we can replace $uv$ by $ux$. Removing $uv$ opens its cycle into a path, and adding $ux$ either creates one cycle on that path or attaches the path to another unicyclic component. Either way we still have a pseudoforest cover, now with red degree one at $v$, which is impossible.
+
+\section{An interval constraint}\label{interval}
+
+At a vertex $h$ let $b,w$ be its two red neighbors. Its blue neighbor set $B_h$ induces a graph $F_h$ consisting of red edges only. Thus every component is a path, including isolated vertices as one-vertex paths, or a full red cycle.
+
+Every component sees \emph{both} $b$ and $w$ by actual link edges. Otherwise the one-extra-neighbor argument applies to it. Further, an odd-order path $0,\ldots,2q$ has a vertex of even index seeing $b$, and one seeing $w$. For a singleton this was proved already. If $w$ misses every even index, both endpoints see $b$ by minimum link degree. Match $b0,12,34,\ldots,(2q-1)(2q)$. Buy $hb$ and all $q$ odd-index spokes as well as those matching edges. This reduces the whole path. The other direction follows by interchanging $b,w$.
+
+It follows that \emph{at most one component is a path or an odd cycle}. Otherwise take two such components as $S$, and buy both $hb,hw$. An even path on $2q$ vertices contributes $q$ matching edges and needs $q-1$ vertices to cover its remaining edges. Assign each odd component a distinct apex in $\lbrace b,w\rbrace$. On an odd path or odd cycle of order $2q+1$, match one vertex to its assigned apex so the rest has a perfect matching. We just proved this is possible on a path, and for a cycle any neighbor can be used. These $q+1$ matching edges require at most $q$ vertices to cover the remaining internal edges by the matching fact. Each of our two components thus saves a unit, exactly paying for the two apices. All other destroyed triangles are covered by the local rule.
+
+\section{Between different cycles}\label{cross}
+
+Build a graph on the red cycles, joining distinct cycles if any blue edge runs between them. Consider adjacent cycles $A,D$. If $h$ in $A$ has a neighbor in $D$, a component of $F_h$ in $D$ sees both red neighbors of $h$. Its edges to those neighbors must be blue because the cycles are distinct. Iterating along $A$, every vertex of $A$ has a neighbor in $D$, and every red edge of $A$ has a private tip in $D$. The same statements hold with $A,D$ reversed.
+
+A cycle $A$ with a blue chord $hx$ has no neighbor $D$. Indeed $B_h$ intersects $A$ in a proper nonempty subset, contributing at least one path. Its intersection with $D$ must therefore be all of $D$. As $x$ also has a blue neighbor in $D$, we obtain an all-blue triangle.
+
+For each nonisolated red cycle $A$ let $L_e$ be the list of \emph{all} private tips of each edge $e$ in $A$. They are all external to $A$, and each list has size at least two. For a fixed base cycle, distinct bases give triangles that can share a blue edge only when the bases are incident and the tips coincide. The only obstruction to choosing tips so that incident bases get distinct tips is an odd cycle with all lists the same pair. Indeed if the lists differ, start with an edge having a tip unavailable on its predecessor. Such an edge exists, since inclusion in the predecessor's list all around the cycle would imply equality throughout. Choose greedily in cyclic order so each new tip differs from the last. The last tip then differs from the first as well. For identical lists use two tips alternately if the length is even, or use a third for the last edge if the length is odd and there are at least three choices.
+
+Suppose all lists are $\lbrace a,b\rbrace$. Both $a,b$ see every vertex of $A$ in blue, and every cycle $D$ adjacent to $A$ contains one or both of them by propagation. For any $y\in D\setminus\lbrace a,b\rbrace$ its blue neighbors in $A$ are nonempty and independent in the red cycle, since otherwise $y$ occurs as a private tip. Thus they are singleton components of $F_y$ and the interval constraint leaves exactly one. Consecutive such $y$ have the same unique neighbor in $A$, since their joining edge has a private tip in $A$. Deleting $a,b$ from the adjacent cycles leaves at most two runs in total. The vertices of the runs thus see at most two vertices in $A$. Choose $h$ in $A$ outside them, possible since $|A|\ge3$. Its only blue neighbors are $a,b$. Each sees both red neighbors of $h$. This four-vertex link has a perfect matching, and removing the matching from the complete graph on four vertices leaves a four-cycle. Two opposite vertices therefore cover the remaining link edges. The local rule gives a contradiction.
+
+We can therefore choose one triangle per red edge of every nonisolated red cycle, edge-disjoint within each cycle. For each unordered pair of cycles keep just the more numerous direction (either one in a tie), counting a triangle from its base cycle to its tip cycle. This retains at least half the chosen triangles. No blue edge can be used twice since all retained triangles between two cycles have the same base cycle. This is the elementary conflict argument of \cite{conflict}, which applies to our choices even though the cover need not be minimum.
+
+\section{An isolated red cycle}\label{isolated}
+
+Every vertex of an isolated red cycle of length $n$ has all its blue neighbors on that cycle. They form a single proper interval, since $F_h$ cannot contain more than one path. Its length $m$ is at least two. If $m=2$, both red neighbors have both interval vertices as private tips. In the link, match each red neighbor to a different interval vertex. The complement is a subgraph of a four-cycle, so two vertices cover it and we have a reduction.
+
+Write the interval $1,\ldots,m$ in cycle order. Each position sees $b$ or $w$ by a blue edge, since its own interval has length at least two and contains $h$. Both apices occur among the blue contacts, by the private-tip property for the two red edges at $h$. These facts refer only to blue contacts. Red contacts to an apex are allowed.
+
+If $m=2q+1\ge5$, match position 3 to a blue apex neighbor, and pair the remaining path vertices consecutively on both sides. The remaining internal edges number $q$ and two meet at 3, so $q-1$ vertices and both apices cover all remaining link edges. This gives a reduction with $q+1$ matching edges.
+
+For $m=2q$ take positions $i<j$ of odd and even index respectively with blue contacts to distinct apices. If at least one is internal, match them to those apices and pair the remaining path segments perfectly. There are $q+1$ matching edges and $q$ unused internal edges. Two of the latter meet at an internal chosen position, so again $q-1$ vertices and the two apices suffice. Suppose no such choice exists, with $m\ge4$. Each of the pairs $(1,2),(3,4),\ldots,(m-1,m)$ must have the same single blue contact at both of its positions, since each pair has at least one internal position. If $m\ge6$, the pairs $(1,2k)$ for $2k<m$ make the contacts agree across all but the last pair. The pair $(3,m)$ forces that last pair to agree as well. This is impossible because both apices occur.
+
+For $m=4$ the absence of such a choice therefore forces positions 1 and 2 to have just the same blue apex $b$, and 3 and 4 just the other one $w$. Now the blue neighborhoods of positions 2 and 3 are intervals, both containing $h$. One misses $b$ and the other misses $w$. Both omit position 2, since there are no loops and the edge $23$ is red. Thus cutting the cycle there makes these ordinary intervals. Their intersection is just $h$, impossible since the red edge joining positions 2 and 3 requires at least two private tips.
+
+Thus $m=3$ everywhere. Use cyclic indices and write the blue neighborhood of $i$ as three consecutive vertices beginning at $f(i)\in [i+2,i+n-4]$. We have $f(i+n)=f(i)+n$. Consecutive intervals meet in at least two vertices, so $f(i+1)\le f(i)+1$ (both intervals lift into $[i+2,i+n-1]$). Summing over the period forces equality everywhere. All neighborhoods therefore have the same offset triple. Symmetry negates and preserves this triple modulo $n$, so its middle element, the unique element with both neighbors in the triple, equals its negative. It is nonzero, hence $n=2d$ and the triple is $d-1,d,d+1$. Use the $d$ triangles $\lbrace i,i+1,i+d\rbrace$ for $0\le i<d$. Their red bases are distinct. The tips are distinct and the tip set overlaps the union of base vertices only at $d$, so reversed blue edges cannot occur.
+
+All connected components of the graph on red cycles now together yield at least $|V(G)|/2$ edge-disjoint triangles. The red cover has $|V(G)|$ edges. This contradicts the assumed counterexample and proves Theorem~\ref{thm}.\hfill$\square$
+
+
+\section{Scope}
+For $s\ge1$ take two parts of $3s$ vertices each, join every pair
+across the parts and put $s$ disjoint triangles within each part.
+The internal edges form a pseudoforest cover. Pairing off the triangles
+in opposite parts gives $s$ vertex-disjoint copies of $K_6$.
+In a triangle-free graph on $r$ vertices with $m>0$ edges the degrees
+at the ends of every edge sum to at most $r$. Summing and applying
+Cauchy--Schwarz gives $4m^2/r\le\sum_v d(v)^2\le rm$.
+Thus each copy requires at least $15-9=6$ cover edges and hence
+contains a cycle in every cover. The total cycle rank of every cover
+is at least $s$, and the degree of every vertex is $3s+2$.
+
+The same count shows why the hypothesis cannot be imposed on every
+graph. In $K_7$ a cover has at least $21-12=9$ edges while a
+pseudoforest on seven vertices has at most seven. Extending the method
+requires controlling components with several cycles or proving a
+further reduction in a minimal counterexample. The unrestricted
+inequality and the classification of equality cases remain outside
+this argument.
+
+\paragraph{Credits.}
+ProgramComputer conducted this investigation with AI assistance from
+Codex in proof development, checking and exposition. A separate
+agent reviewed an anonymized argument and suggested the shorter
+even-interval argument in Section~\ref{isolated}. The mathematical
+proof above does not depend on a proof assistant.
+
+\begin{thebibliography}{9}
+\bibitem{tuza}
+Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380.
+\href{https://link.springer.com/article/10.1007/BF01787705\#Abs1}{doi:10.1007/BF01787705}.
+See the abstract on p.~373 and reference~7 for the earlier conjecture
+in \emph{Finite and Infinite Sets}, Eger 1981, p.~888.
+\bibitem{factor}
+AI Math Experiments, TUZA-22, \href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-22/notes/coordinator_pseudoforest_cover_two_factor_reduction_v1.md}{Any pseudoforest cover in a minimum-CS failure is a spanning two-factor}, research notes, revision \texttt{c00eec6} (2026).
+\bibitem{synthesis}
+AI Math Experiments, \href{https://github.com/pappa211/ai-math-experiments/blob/eb003880534df60c08bb053904bed766dc0ba65f/papers/tuza-1-26-synthesis/manuscript.md\#L10702-L10758}{Structural Results, Reductions, and Obstructions for Tuza's Triangle Packing--Covering Conjecture. A synthesis of TUZA-1--26}, research notes, revision \texttt{eb00388} (2026). See BP096 and \href{https://github.com/pappa211/ai-math-experiments/blob/eb003880534df60c08bb053904bed766dc0ba65f/papers/tuza-1-26-synthesis/manuscript.md\#L11558-L11806}{BP111--113}.
+\bibitem{one}
+AI Math Experiments, TUZA-22, \href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-22/notes/challenger_one_cycle_cover_cs_v1.md}{Combined CS for every graph admitting a triangle cover with at most one cycle}, research notes, revision \texttt{c00eec6} (2026).
+\bibitem{two}
+AI Math Experiments, TUZA-22, \href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-22/notes/challenger_two_cycle_cover_tuza_v2.md}{Tuza for any triangle cover of total cycle rank at most two}, research notes, revision \texttt{c00eec6} (2026).
+\bibitem{conflict}
+AI Math Experiments, TUZA-22, \href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-22/notes/cover_component_interaction_v1.md}{Minimum-cover components: an exact conflict representation and its limitation}, research notes, revision \texttt{c00eec6} (2026).
+\end{thebibliography}
+\end{document}
