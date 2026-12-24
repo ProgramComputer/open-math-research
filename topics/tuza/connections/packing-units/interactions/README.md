@@ -21,7 +21,7 @@ The [expansion argument](expansion.md) reduces the four-owner condition to the p
 
 Suppose there is no four-clique. Let $a$ count owners admitting another triangle with just one packed edge on that owner. Among these, let $r$ count those admitting at least two such triangles. The [marking proof](active/marking.md) gives a cover **within the given packing** of size at most $3k-a-r$. This proves the factor two whenever $a+r\ge k$. It settles the four-clique-free case of [AI Math Experiments' T1 question](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-18/notes/apex_type1_gate.md). See the [earlier argument](active/argument.md), [first review and literature](active-review.md) and [independent reconstruction](mark-review.md).
 
-[Choosing pages and switching the packing](switch/README.md) gives two further tests when four-cliques are allowed. One handles reciprocal pairs receiving no outside choices. The other covers a class with no chosen leg between the tip and apex. An eight-vertex example shows why buying only the chosen hinges can fail.
+[Two covers for all leg hinges](all-leg/README.md) allow arbitrary outside choices into reciprocal pairs. This settles the pure type-one question whenever each owner has a page whose hinge is a leg. [Choosing pages and switching the packing](switch/README.md) gives the earlier cases and a test at the opposite extreme, when no chosen hinge is a leg. The eight-vertex example there explains why buying only the chosen hinges can fail.
 
 ## Open step
 

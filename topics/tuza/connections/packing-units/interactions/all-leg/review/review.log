@@ -1,0 +1,57 @@
+1 OL vztx szdx vxad sxbd vdcx
+2 O- vztx szdx vxad xsbv vdcx
+3 LO vztx szdx vxat sxbt stcx
+4 MM vztx szdx vxaz sxbz
+5 M- vztx szdx vxaz xsbv
+6 II vztx szdx xvas xsbv
+7 O-L vztx szdx svab vxcd sxba vdex
+8 OL- vztx szdx svab vxcd sxed bsfg vdhx
+9 OLL vztx szdx svab vxcd sxed sbfa vdgx
+10 OL- vztx szdx svab vxcd sxed sbfe vdgx
+11 OL- vztx szdx svab vxcd sxed sbfg vdhx
+12 OLM vztx szdx svab vxcd sxed sbfv vdgx
+13 LO- vztx szdx svab vxct sxet bsfg sthx
+14 LOL vztx szdx svab vxct sxet sbfa stgx
+15 LO- vztx szdx svab vxct sxet sbfd stgx
+16 LO- vztx szdx svab vxct sxet sbfe stgx
+17 LO- vztx szdx svab vxct sxet sbfg stgx
+18 LO- vztx szdx svab vxct sxet sbfg sthx
+19 LOM vztx szdx svab vxct sxet sbfv stgx
+20 M-L vztx szdx svab vxcz sxba
+21 MM- vztx szdx svab vxcz sxez bsfg
+22 MML vztx szdx svab vxcz sxez sbfa
+23 MM- vztx szdx svab vxcz sxez sbfd
+24 MM- vztx szdx svab vxcz sxez sbfe
+25 MM- vztx szdx svab vxcz sxez sbfg
+26 MMM vztx szdx svab vxcz sxez sbfv
+27 -LM vztx szdx svab xvcb sxed sbfv bxgd
+28 ILM vztx szdx svab xvcb sxed sbfv xbgv
+29 -OL vztx szdx svab xvcb sxet sbfa bxgt sthx btix
+30 -OL vztx szdx svab xvcb sxet sbfa xbga sthx xaib
+31 excluded vztx szdx svab xvcb sxet sbfc bxgt sthx
+32 -OO vztx szdx svab xvcb sxet sbfc xbgc sthx scib
+33 -OM vztx szdx svab xvcb sxet sbfv bxgt sthx
+34 IOM vztx szdx svab xvcb sxet sbfv xbgv sthx
+35 -ML vztx szdx svab xvcb sxez sbfa bxgz
+36 -ML vztx szdx svab xvcb sxez sbfa xbga
+37 -M- vztx szdx svab xvcb sxez sbfc bxgz
+38 -M- vztx szdx svab xvcb sxez sbfc xbgc
+39 -MM vztx szdx svab xvcb sxez sbfv bxgz
+40 IMM vztx szdx svab xvcb sxez sbfv xbgv
+Supported slots 24
+Rigid central connectors 27 28 33 34 39 40
+Head requests 4 vz [(14, 1)] []
+Head requests 5 vz [] []
+Head requests 20 vz [] []
+Head requests 21 vz [] []
+Head requests 22 vz [(1, 1), (14, 2), (18, 2)] [((14, 9), 9), ((18, 9), 9)]
+Head requests 23 vz [] []
+Head requests 24 vz [] []
+Head requests 25 vz [(14, 2), (18, 2)] []
+Head requests 26 vz [(1, 2), (14, 2), (18, 2)] []
+Head requests 35 sz [] []
+Head requests 36 sz [] []
+Head requests 37 sz [] []
+Head requests 38 sz [] []
+Row 22 prohibits request 9 on either side at v
+PASS

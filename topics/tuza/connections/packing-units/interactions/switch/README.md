@@ -10,6 +10,7 @@ The two remaining edges of a packed triangle are legs, directed from their commo
 
 * If every chosen hinge is a leg, draw an arrow from the packed triangle to the owner of that leg. [With no reciprocal arrows](argument.md), the distinct chosen hinges suffice. See the [independent proof check](../switch-review.md).
 * If the two members of each reciprocal pair receive no arrows from outside the pair, [a different payment for the pair](isolated.md) suffices. This permits $K_5$. See the [independent review](../isolated-check.md).
+* [Two complementary covers](../all-leg/README.md) remove the restriction on outside arrows when every chosen hinge is a leg. The [independent reconstruction](../all-leg/review/review.md) checks the corrected simultaneous switch.
 * At the opposite extreme, suppose every chosen hinge is absent or already bought as a base. The [two-mark argument](../roles/argument.md) gives the desired bound if the specified triangle of bases with a common tip and two outgoing connectors does not occur. The [review](../roles-review.md) checks why one payment can then meet two demands. For graphs with no four-clique there is a [shorter argument](../active/marking.md).
 
 ## A limit on simply buying the hinges

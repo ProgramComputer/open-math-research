@@ -22,4 +22,6 @@ c++ -O3 -std=c++17 construction-review.cpp -o "$work/construction"
 python3 -B switch/verify_switches.py | diff -u switch/verify_switches.log -
 python3 -B switch/outside.py | diff -u switch/outside.log -
 python3 -B cayley/check.py
+python3 -B all-leg/verify.py | diff -u all-leg/verify.log -
+python3 -B all-leg/review/verify_review.py | diff -u all-leg/review/review.log -
 echo PASS
