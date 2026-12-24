@@ -4,6 +4,14 @@ These are partial results on [Tuza's question](https://link.springer.com/article
 
 **Formal verification — 🟩 Full Lean for the [four-clique-free marking theorem](../../../supported-marking/README.md).** The other results here have ⬜ None. The mathematical reviews and computational cross-checks are agent-assisted. ProgramComputer used OpenAI Codex for proof development, verification and writing. No priority claim. [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343) tracks the outstanding questions.
 
+## Three proposed extensions
+
+* [Mixed hinges](two-leg/README.md) allow both types of choices and give a simultaneous cover within budget of every triangle with an unpacked edge. Triangles with three packed legs remain.
+* [No leg hinges](freehinges/README.md) treats the opposite extreme to all-leg choices. It allows three bases to form a triangle.
+* [Packed hinges and private four-cliques](packed-hinges/README.md) permits a hinge to belong to a packed triangle with pages on all three of its edges.
+
+These arguments await independent review.
+
 ## What remains after paying for cliques
 
 Fix a maximum packing. Its members are called owners. A [unit](../units.md) is a four-clique with one owner and every other edge unused, or a five-clique with two owners and every other edge unused. Call owners outside all units exceptional. They may touch arbitrarily many units. Remove the exceptional edges to obtain $R$. Every triangle of $R$ lies in a unit. Minimum unit covers together cost at most twice the number of owners in units.

@@ -1,0 +1,26 @@
+1 NN vztx szdx / sv / sx vx
+2 NL vztx szdx sxad / sv / vx
+3 NA vztx szdx sxat / sv / st vx
+4 NO vztx szdx sxat stbx / sv / vx
+5 NM vztx szdx sxaz / sv / vx
+6 NB vztx szdx xsav / sv / vx
+7 AL vztx szdx vxad sxbd / sv / dv
+8 OL vztx szdx vxad sxbd vdcx / sv /
+9 Au vztx szdx vxad xsbv / sv / dv
+10 Ou vztx szdx vxad xsbv vdcx / sv /
+11 LA vztx szdx vxat sxbt / sv / st
+12 LO vztx szdx vxat sxbt stcx / sv /
+13 MM vztx szdx vxaz sxbz / sv /
+14 Mu vztx szdx vxaz xsbv / sv /
+15 II vztx szdx xvas xsbv / sv /
+slot modes DD both active 2 first repeated 0
+slot modes DO both active 1 first repeated 0
+slot modes DI both active 2 first repeated 0
+slot modes OD both active 1 first repeated 0
+slot modes OO both active 0 first repeated 0
+slot modes OI both active 0 first repeated 0
+slot modes ID both active 2 first repeated 0
+slot modes IO both active 0 first repeated 0
+slot modes II both active 7 first repeated 8
+reverse exceptions 8 both partners also active 0
+PASS

@@ -24,4 +24,8 @@ python3 -B switch/outside.py | diff -u switch/outside.log -
 python3 -B cayley/check.py
 python3 -B all-leg/verify.py | diff -u all-leg/verify.log -
 python3 -B all-leg/review/verify_review.py | diff -u all-leg/review/review.log -
+python3 -B two-leg/check.py | diff -u two-leg/check.log -
+python3 -B packed-hinges/check.py | diff -u packed-hinges/check.log -
+python3 -B freehinges/verify_exchanges.py | diff -u freehinges/verify_exchanges.log -
+python3 -B freehinges/verify_payments.py | diff -u freehinges/verify_payments.log -
 echo PASS
