@@ -3,13 +3,13 @@
     "README.md"
   ],
   "records": {
-    "README.md": "f99549d990f200c993beb8d5b3d326402284e1edb3e88b275e9a4698448284d9",
-    "verification.md": "2fd4f0abfd1538f73e6c02ef5ec9fff5d69220d916af2ee7f4d381bbf346ed7e",
+    "README.md": "2b9164e38df79a904780db3fa1ae1fe665ac7d352e1a25a135292a9b3f9f9c57",
+    "verification.md": "3f732c0f908ad1c2ca72e67338834411c3e6822b242bd31308043ebb0c510c8d",
     "argument-review.md": "48aca7f80de4d9b6c597c49b3e71310f9b0a7edc319ad947ab943c52e96db74f",
     "group-review.md": "4e6db70ea79611b66018be64ac977751f970fda78a178db287959181b193cea6",
     "moment-review.md": "546283ba4f44467aa29ad0efacebc5d2e71be332c07aae91172c4ff3091815de",
     "port-review.md": "c35cda5f803af362747205f02b1091a5cee5948bc29bfb9065036467c08dd852",
-    "sources.md": "01cd07d059de4aea84887e575bdb1fad4d0ccde28bf67c1dedbfd58b9cad4efe",
+    "sources.md": "2de3800aacd9102ec5dcfab8b564270840b541b31908edacbdc635bb26af6655",
     "dual/README.md": "e358c4b23b471146076e32c65ecba73f0df9dcd1de5ff27cc3db1dd9905562f1",
     "dual/verify.py": "fe77b6a113651ce51e391609616691e877d0e7c4f0fd33aeffa4c0c698cda3c5",
     "dual/switches.py": "82a91b23263abe67a995657ace20ee00791ebb98bfcc1a81a33ba3a13d7a7e47",
@@ -27,14 +27,16 @@
     "Song",
     "Vuong",
     "switch",
-    "remain on paper"
+    "remain on paper",
+    "3462/1411",
+    "joint repair"
   ],
   "excluded": [
     "Tuza is proved",
     "end-to-end Lean proof"
   ],
   "files": {
-    "paper.tex": "9497e9b67032d64777d526c71f918efce2bd373de935ac4a3f42857de76595aa",
-    "paper.pdf": "a446e61ad6418f0dfed1b37d217db0fc45d09608c53a76ad7d23c3654553853d"
+    "paper.tex": "8cc10efff7d2454664f12600d8c9f41e9ec52e74564d8e2ad5e34af1d628624c",
+    "paper.pdf": "7af4d714cf910e22699d9d3994f1a0c92a361d7a0e556a0c401833e80097194f"
   }
 }

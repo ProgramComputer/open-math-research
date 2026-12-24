@@ -57,3 +57,7 @@ All reviews were agent-assisted. They are independent mathematical checks, with 
 * [Independent switch review](port-review.md) checked the strengthened cover, the shared-side purchase, the directed components and the combination with the earlier proof. We clarified that a one-gate contact contains exactly one gate in total. Equation (5) and the final proof use both coloring slacks after the same saving.
 
 The earlier reports describe the drafts they reviewed. The sixth Lean lemma extends the first five by checking the coefficient deduction of Theorem 5.
+
+## Scope update on 24 December 2026
+
+The [two-stage repair](../joint-repair/README.md) now formalizes and extends the switch construction. The additive estimate here still has partial coverage. A [separate review](../joint-repair/comparison/shi-short-review.md) of an earlier working paper shared by Ruilin Shi checks a stronger numerical bound by a different method. The [reported coefficient of 3462/1411](https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Exchanges.tex#L4522-L4541) remains pending independent verification.

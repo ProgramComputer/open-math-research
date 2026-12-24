@@ -6,6 +6,8 @@ triangles. The reviewed book-four theorem proves the inequality when the maximum
 
 [Six-degenerate graphs](six-degenerate/README.md) satisfy the factor-two inequality. In an edge-minimal failure without isolated vertices, deleting all degree-five vertices must leave a nonempty graph of minimum degree at least seven.
 
+[A two-stage repair](joint-repair/README.md) coordinates edge choices in one optimal configuration. Lean checks the construction and $1273\tau\le3378\nu$ from graph definitions. The [earlier switch argument](uniform-bound/README.md) includes an additive saving. A [separate review of a working paper shared by Ruilin Shi](joint-repair/comparison/shi-short-review.md) gives the stronger coefficient $13/5$. The full reported $3462/1411$ remains under review.
+
 Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
 
 [Question R on vertex covers and rainbow matchings](rainbow-bound/README.md) has a negative answer. The formal disproof (🟩 Full · Lean 4.37.1) covers the abstract auxiliary question. Tuza’s original conjecture remains open because it permits additional cover choices.

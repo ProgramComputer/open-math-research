@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{One set of edges for two repairs in a triangle cover}
+\author{ProgramComputer}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We bound the cost of covering two families of triangles arising from a
+maximum triangle packing. We choose replacements outside a family of
+tetrahedra while retaining freedom to change their faces. This lets us
+protect the light positions of a second packing with the same red edges
+used in the first cover. We prove a configuration-dependent inequality
+and deduce $1273\,\tau(G)\le3378\,\nu(G)$ for every finite simple graph.
+We give a Lean proof from the graph definitions. An earlier working paper
+reports a stronger numerical estimate by another method. The factor-two
+question remains open.
+\end{abstract}
+
+\section{The problem and the construction}
+Let $G$ be a finite simple graph. A packing is a set of triangles with
+pairwise disjoint edge sets. A triangle cover is a set of graph edges
+meeting every triangle. Write $k=\nu(G)$ for the largest packing size
+and $t=\tau(G)$ for the smallest cover size. Tuza~\cite{tuza} asks
+whether $t\le 2k$ always holds.
+
+One strategy is to cover the graph in stages. A first choice
+leaves some triangles on the red edges of a residual packing.
+We can hit them by changing faces of tetrahedra and coordinating
+other replacements. A different cover removes edges from some of the
+initial triangles and then repairs the damage. We ask how much of
+the first repair we can keep in the second.
+
+Theorem~\ref{joint} gives a joint cost for the two tasks in the
+configuration of Vuong~\cite{vuong} and AaKanrui~\cite{kan}. It uses
+the coordinated switches of~\cite[\S6]{previous}. We extend those
+switches to private links. We then show that the red edges already
+bought for the other links suffice when we open all light positions.
+The last section gives the following application.
+
+\begin{theorem}\label{uniform}
+For every finite simple graph, $1273\,\tau(G)\le3378\,\nu(G)$.
+\end{theorem}
+
+This improves the linear coefficient $913/344$ in~\cite{previous}.
+It does not supersede the additive estimate there at all sizes.
+An earlier working paper shared by Ruilin Shi~\cite[Theorem 41]{shi}
+reports $3462/1411$, a smaller coefficient. Even a short consequence
+of its book argument gives $13/5$ (Section~\ref{compare}).
+We make no claim of a best numerical bound.
+Our purpose is to show how the two repairs fit together and give
+a machine-checked derivation for this method.
+
+\section{The common configuration}
+For a packing $F$ write $E(F)$ for its union of edges. Take a packing
+$O$, call its members \emph{roots}, color $E(O)$ blue and all other
+edges red. Choose a packing $A$ of triangles with exactly one blue
+edge each, called their spine. Choose a packing $P$ in $G-E(A)$ and
+write $Q$ for its members with exactly two blue edges. Over all
+three choices maximize lexicographically
+\[
+ (|O|,|A|,|Q|,|P|)=(k,a,p,m).
+\]
+Thus there are no red triangles and no one-blue triangles avoiding
+$E(A)$. Write $K=A\cup P$. The $T=m-p$ members of $P\setminus Q$
+are all blue. A root is paired if it meets $E(A)$. Different spines
+lie on different roots since otherwise the corresponding triangles of
+$A$ could replace one root and enlarge $O$. An edge is occupied if it
+belongs to $E(K)$.
+
+A source $abz\in Q$ has red base $ab$ and blue gates $az,bz$.
+Orient each gate from its base endpoint (tail) to $z$ (head).
+The free pages are triangles $abx$ whose two other edges are blue and
+unoccupied. The source is \emph{private} when some free page has a
+red edge $xz$ outside $E(K)$. We call $xz$ the hinge.
+Such a page is unique by~\cite[Lemma 4.3]{vuong}, also
+\texttt{PrivatePage.lean} in~\cite{kan}.
+
+A \emph{link} is a source meeting a paired root. Each link meets
+exactly one paired root, and links correspond bijectively to the
+paired roots meeting $Q$ \cite[\texttt{LinkStats.lean}]{kan}.
+Let $u$ count links and $v$ count private links.
+Let $c_p,c_u$ count the paired and unpaired roots, respectively,
+having exactly one occupied edge. Let $c_3$ count all roots
+having three occupied edges. Fix $O,A$ from a maximizing triple. Among the choices of $P$
+attaining the four maxima with these $O,A$, maximize the score
+\[
+ S=2v+2c_u+3c_3 .
+\]
+Keep it fixed. Call a member of $A$ light if its paired root has
+only its spine occupied. There are $c_p$ light members.
+
+From the sources having just one free page, repeatedly choose a
+free side on as many remaining pages as possible and remove all
+pages containing it as a group. Fix any tie choices. The pages in
+singleton groups are pairwise edge-disjoint because from the first
+singleton onward no two remaining pages share a side. Write $J$
+for the number of distinct hinges on private sources in singleton
+groups. Put
+\[
+ 2C=S-4J,\qquad \alpha=3k-t-a-u,\qquad
+ \sigma=c_p+u+2T-a .
+\]
+The estimates below give $C,\alpha,\sigma\ge0$.
+
+\begin{theorem}\label{joint}
+For every such configuration and grouping there is a set of at most
+\[
+ 3(a+m)-p-c_p+2J+4C+u-v
+\]
+edges which meets every triangle except possibly threats on nonlink
+bases, as defined in Section~\ref{open}. The remaining triangles
+can be covered for a further cost at most $2(\alpha-\max(0,T-\sigma))$.
+In particular,
+\begin{equation}\label{key}
+ t+c_p+v+p+2T\le
+ 3(a+m)+2J+4C+u+2\alpha+2\sigma .
+\end{equation}
+\end{theorem}
+
+\section{Free pages with the private links retained}
+\begin{lemma}\label{blocks}
+At most $2J+4C$ graph edges suffice to meet all free pages of
+nonlinks and of private links.
+\end{lemma}
+\begin{proof}
+Select one private singleton source per distinct hinge. Each
+determines a block, the six edges on its four vertices.
+Different blocks have disjoint edge sets: the owners belong to a
+packing, their free sides avoid $K$ and each other by the greedy
+singleton condition, and the red hinges are distinct and outside
+$E(K)$. Each block has two opposite red edges. Its four blue
+edges form two opposite pairs. A face of the block chooses
+exactly one edge of each blue pair, and all four choices occur.
+
+We use the refinement in~\cite[\S6]{previous} of the face comparison of~\cite{kan}.
+Allow an arbitrary collection of simultaneous replacements of
+sources outside the blocks by edge-disjoint free pages avoiding
+the blocks. The new packing still attains $(k,a,p,m)$ because
+the new sides were unoccupied and the bases stay fixed.
+The same blocks remain available: all four faces of each block
+avoid the other members of this new packing. Every independent
+choice of one face per block preserves the four counts.
+Thus each resulting face score is at most the original maximum.
+
+For a root $R$ write $B_R$ for the number of its occupied edges
+outside the blocks after the replacements, and $i_R$ for its
+number of blue edges in the blocks. Each of the latter is an
+incidence with a different variable opposite pair, called a port.
+Since the two edges of a pair are disjoint, they cannot both
+lie on $R$. We can choose the faces so that none of these ports
+is occupied on $R$. Every root must still meet the packing, so
+\[
+ 1\le B_R\le 3-i_R,\qquad \sum_R i_R=4J .
+\]
+For unpaired roots with $i_R=0$ put $E_R=2,0,3$ when
+$B_R=1,2,3$, respectively. For unpaired roots with $i_R=1$
+put $E_R=0,1/2$ when $B_R=1,2$, respectively. Put $E_R=0$
+elsewhere. We claim that for each simultaneous replacement
+\begin{equation}\label{excess}
+ \sum_R E_R\le 2C .
+\end{equation}
+
+Here are the precise inputs from the complementary-face argument
+in~\cite{kan}. In one outcome give each paired root one unit per
+occupied port, each unpaired root of total occupancy one a unit,
+and each fully occupied root an additional $3/2$ units.
+The total is at most half the face score by
+\texttt{TetraFamily.score\_lower}: occupied paired ports inject
+into private links. This applies after the replacements because
+we still have disjoint private blocks in an optimal configuration.
+For paired roots two complementary outcomes pay at least $i_R$
+in total. For unpaired roots with at most one port their sum is
+exactly $i_R+E_R$, by the two possible occupancies.
+
+For unpaired roots with two ports we use the simultaneous choice
+from the proof of the averaging lemma in \texttt{Coupling.lean}
+(the theorem named \texttt{exists\_average} in the namespace
+\texttt{RootData}). The required incidence conditions follow from
+\texttt{RootGeometry.lean} for these disjoint blocks, and the
+ports and paired roots are unchanged. A two-port unpaired root is defective if
+exactly one port is occupied in each outcome. The choice from
+\texttt{PortCoupling.lean} makes at most one fifth of these
+roots defective. To see the role of the geometry, form a graph
+on the variable opposite pairs, joining the two at each such root.
+The separation and triangle exclusion lemmas of
+\texttt{RootGeometry.lean} make the graph simple and triangle-free.
+Each pair has at most two incidences, on opposite sides. A path
+admits a choice making the two incidences agree at every root
+along the path. The same holds around an even cycle. An odd cycle
+requires only one disagreement, and has at least five edges.
+On the nondefective roots the two outcomes pay
+$5/2$ in total, as the occupancies are one and three.
+On defective roots the costs are nonnegative. Thus this class
+pays at least two per root on average, exactly the bound needed
+for its total port count. This is also the summation in
+the lemma \texttt{sum\_cost\_bound} in the same namespace. The sum of the two outcome
+costs is therefore at least $4J+\sum_R E_R$ and at most
+$2v+2c_u+3c_3$. This proves \eqref{excess}.
+Return to the original occupancy counts $B_R$. Buy the two free sides of each block, at total cost $2J$.
+Keep every free page of a nonlink or private link still unhit and
+call it a candidate. Each candidate avoids the blocks. The owner of
+a block has a unique page, already hit. No other base can equal
+an owner base or a hinge. The free sides avoid the occupied gates.
+
+First cover the candidates of every source with a gate on an
+unpaired root with $B_R+i_R=3$ and $i_R\le1$. At such a root no
+candidate can add an edge, since all its edges are occupied or
+in the blocks. When $i_R=0$, buy at most three source bases.
+When $i_R=1$, at most two sources have candidates there. One
+source costs one base. If there are two, every pair of their
+candidates must meet. Otherwise the two replacements would
+leave $B_R=0$. Their apices lie outside $R$ since each page
+has a tail on $R$ and avoids its edges. Apply
+\cite[Lemma 4.2]{vuong} with triangle $R$. Both sources meet
+$R$ once and their replacement sides avoid the sources.
+The common endpoint of their gates is either their common tail,
+forcing equal apices, or their common head, forcing reciprocal
+apices at the other base endpoints. These alternatives are fixed
+by the orientations of the gates. In either case fixing one
+page determines the other. Thus each source has a unique
+candidate and one shared edge hits both. This stage costs at most
+$2E_R$ per such root, since the respective excesses are $3$ and
+$1/2$. Exclude all these sources from subsequent replacements.
+The counts at the roots just used can neither decrease nor increase.
+
+Choose an inclusion-maximal edge-disjoint family $F$ of remaining
+candidates. Buy all three edges of each. This covers the remaining candidates
+by maximality. There is at most one page per source in $F$.
+For each page $abx$ with original source $abz$ designate a root
+losing a gate and gaining no edge from this replacement.
+Indeed the roots of $az$ and $bz$ are distinct (the base is red).
+The former could gain only $ax$, and the latter only $bx$.
+If both did, both would contain $xz$.
+The designated root can always be chosen unpaired. For a nonlink
+both gate roots are unpaired. For a private link one is unpaired,
+and neither can be restored by its page. Indeed restoration would
+put the red hinge on a blue root.
+The designated root has $B_R\ge2$ by considering this replacement alone.
+The previous stage forces $i_R=0$ and $B_R=2$. No two pages
+designate the same root, since switching just those two would
+leave it empty.
+
+Let $X$ be the bit indicating replacement of a particular source
+in $F$. At its designated root the new count has form $2-X$ or
+$2-X+Y$ for one other replacement bit $Y$. Indeed any other
+negative change would allow a simultaneous drop to zero.
+Only one edge was free and the pages are disjoint, so at most
+one other change is positive. A single page has at most one side
+on a root since its base is red.
+
+Draw $X\to Y$ when $Y$ occurs. This loopless directed graph has
+outdegree at most one. In each weak component, following the
+arrows leads to one sink or one directed cycle. At a sink set
+the bit to one and alternate backwards, giving excess at least
+two at every designated root in that component. In a cyclic
+component alternate around the cycle, leaving one equal pair
+only if its length is odd, and alternate backwards on the trees.
+This also works for a directed two-cycle. At least two thirds
+of the arrows join different bits. Complementing all bits
+interchanges excess two and three on each such arrow. Choose
+the better assignment. Its total excess is at least $5/3$ per
+vertex on average. Thus $3|F|$ is at most twice the sum of
+the excesses on designated roots. These roots are distinct from
+those used in the first stage. Applying \eqref{excess} to the
+chosen replacements pays for both stages with $4C$, as required.
+\end{proof}
+
+\section{Opening all light positions}\label{open}
+We give the rest of the proof of Theorem~\ref{joint}.
+A \emph{threat} at a light member $L\in A$ is a triangle with edges
+$g,f,e$ of the following kinds. The edge $g$ is red on $L$, the edge
+$f$ lies outside $E(P)$ on an unpaired root, and $e$ is a red edge
+of $P$, hence a source base. An unpaired root need not be disjoint
+from $P$; only the edge $f$ must be outside $E(P)$.
+
+Start with $E(A)$ and the blue edges of $P$, at cost $3(a+m)-p$.
+Every missed triangle is a free page. An all-blue missed triangle
+would enlarge $P$ without decreasing $p$. A missed triangle with two
+blue edges must have its red edge in $P$, since otherwise it could
+be added to $Q$, increasing $p$. Its two blue sides are unoccupied.
+These are all possibilities by the first two maximizations.
+
+Add the edges of Lemma~\ref{blocks} and the $u-v$ red bases of
+nonprivate links. This hits every free page. We can now remove the
+two red edges of every light $L$. Keep all spines. For each such $L$,
+write $L=abz$ and its paired root as $abx$. Buy $xz$ if it exists.
+The saving is at least $c_p$. In this count we use a union of the
+retained list, the new opposite edges and our earlier purchases, so
+that removing a list entry never deletes another purchase.
+
+Let $W$ survive these choices. It contains no occupied blue edge.
+It must meet $E(A)$ since otherwise it would have been a free page,
+and the entire list covering free pages is still present. Every
+member $L$ of $A$ that it meets is light. Furthermore $W$ avoids
+the paired root of each such $L$. A triangle meeting both off their
+common spine has to use the purchased edge $xz$.
+
+Here we use the following results of~\cite{kan}. We spell out the
+interfaces to make clear why the new purchases are allowed.
+\begin{enumerate}
+\item The classification in \texttt{Classification.lean},
+\texttt{Optimal.threat}, takes precisely the three conditions just
+proved for a triangle of $G$ and gives a threat. The argument flips
+the pairs touched by $W$, exchanging a light member and its paired root, and applies the maximality of the outer
+packing to force an edge on an unpaired root. By
+\texttt{PrivateExclusion.lean}, \texttt{Threat.not\_private}, its
+base cannot be that of a private source. All nonprivate link bases
+were purchased. Hence its base is on a nonlink.
+\item \texttt{Doubles.lean}, \texttt{Optimal.retain\_doubles},
+supplies a family $Z$ of all-blue members of $P$ each meeting two
+paired roots. No such root meets a source or another member of $Z$.
+It gives $T\le\sigma+|Z|$. The baseline inequality in
+\texttt{MatchedSwap.lean} gives $|Z|\le\alpha$. Neither result
+requires a particular cover.
+\item Take one threat description per surviving triangle and give it
+three labels $(L,f,e)$ in disjoint parts. A family with all labels
+distinct in each part is a three-partite matching. By
+\texttt{RetainedDoubles.exchange} in the same file, every such
+matching $M$ satisfies
+\[
+ t+a+u+|M|+|Z|\le3k.
+\]
+Its hypotheses are the optimal triple, the actual cover number, the
+retained family above and matching threats with their bases off the
+links. In this exchange one flips the distinct matched light
+positions and adds the matched triangles to the old links. The two
+edge labels keep them disjoint. The restriction on bases is essential
+for avoiding the links. The disjoint paired contacts of $Z$ preserve
+the indicated extra gain.
+\item The tripartite cover bound in \texttt{Ryser.lean} and
+\texttt{Gates.lean}, \texttt{repair\_threats}, gives a set of edges covering the threats for
+at most twice the largest such matching size. Indeed the last two
+labels are edges. For the first label, \texttt{Threat.atGate} and
+\texttt{gate\_common} give one graph edge meeting all threats with
+the same $L$, using maximality of $A$. Thus a transversal of labels
+really is a graph edge cover of these triangles.
+\end{enumerate}
+This gives the claimed cost $2(\alpha-|Z|)$ or less and proves
+Theorem~\ref{joint}. The usual light-position repair first buys the
+centers of the single pages and all repeated bases. The proof above
+replaces that entire list. We need only that every free page is
+covered and no surviving threat uses a link base.
+
+\section{Combining the bounds}
+Let $h$ count sources with at least two free pages, $y$ the number
+of groups, $\ell$ the number of singleton groups and $b$ the number
+of private sources in these singleton groups. Define
+\begin{align*}
+ \eta&=k-a-m,& D&=4k+6\eta-t-2a-p-J,\\
+ r&=3(a+m)+h+y-t-p,& d&=3(a+m)+J-t-\ell-h-b.
+\end{align*}
+We use the following earlier estimates, stated with all the
+quantities needed here. For the same triple and greedy grouping,
+$\eta,r,d,D-c_3,\sigma$ are nonnegative and there is a common
+integer $x$ such that the following expressions are nonnegative:
+\begin{align*}
+ H&=\alpha+\sigma-T,& M&=x+2\alpha+r+\sigma-c_p-v-T,\\
+ g&=72k-27t-12\eta-9r-d-3D-2\alpha-2x,\\
+ L&=72k-27t-12\eta-5r-d-3D-2\alpha-2u.
+\end{align*}
+These are the grouped estimates of~\cite{kan}. Here $x$ is the
+number of uncharged links, defined by the filter in
+\texttt{BoundaryTag.lean} and the difference in \texttt{LinkStats.lean}.
+We use only the existence of one $x$ in these inequalities.
+Specifically $r,d$ come from the residual and page covers,
+$D\ge c_3$ from \texttt{grouped\_gap}, and $\sigma\ge0$ from
+\texttt{sigma\_lower}. The regional and matching inequalities follow
+from \texttt{double\_bounds} and \texttt{residual\_bounds}.
+The two coloring estimates are combined with those covers by
+\texttt{estimates\_of\_grouped\_bounds} in \texttt{GroupedState.lean}.
+They require optimality, the actual minimum $t$, the specified
+greedy grouping and the two coloring schedules in
+\texttt{coloring\_bound}. These are exactly the choices in
+Section~2. We do not require the improved group selector of~\cite{previous}.
+
+Let $F$ be the right side of~\eqref{key} minus the left side. The
+remaining counting identity is
+\[
+ 2k+c_3+2a+p=3(a+m)+c_p+c_u.
+\]
+Indeed every root meets $K$, since a disjoint one could enlarge
+$P$ at fixed $p$. Count the occupied blue edges first on the roots
+and then on $K$. The two counts are $2k+c_3-c_p-c_u$ and
+$a+2p+3T$. Substitution now gives
+\begin{align*}
+3378k-1273t
+={}&13\alpha+5v+4\sigma+272r+48d+900\eta+90(D-c_3)\\
+ &{}+23H+32M+16g+32L+9F .
+\end{align*}
+All terms on the right are nonnegative. This proves
+Theorem~\ref{uniform}, including graphs without triangles.
+
+\section{Comparison and verification}\label{compare}
+For clarity, the numerical comparison does not require all the
+structural claims of~\cite{shi}. In this paragraph only, let $p'$
+count groups, each a single triangle or a two-page book, in a family
+with edge-disjoint supports. Let $a'$ count books. Maximize $3p'+a'$
+and then minimize $p'$. Put $d'=k-p'\ge0$ by taking one triangle per
+group. In the normalized family of~\cite[\S\S1--2]{shi}, let $D'$
+count the distinct existing edges between tips of books outside
+the union of single triangles and book bases. The cut estimate in
+\S2 and the first deterministic cover in \S10 of that work give
+\[
+ 2t\le5p'+a'-D',\qquad t\le3p'-2a'+D'+9d'.
+\]
+Using the first twice and the second once gives
+$5t\le13k-D'-4d'$. Our proof does not use either estimate.
+The method of~\cite{shi} starts with a different optimizer. The
+present repair concerns the actual pages of a fixed optimal triple.
+A smaller numerical bound alone gives no such prescribed cover.
+
+The accompanying Lean sources in \texttt{joint-repair/lean/}
+check the construction and numerical conclusion from finite graph
+definitions. The final statement quantifies over both edge sets of
+Theorem~\ref{joint}, with their separate budgets. Its assertion for
+Theorem~\ref{uniform} uses vertex triples
+and the three possible edges of each triangle, with no packing
+parameters as assumptions. The proof depends on a source-level
+port of the pinned development in~\cite{kan}. The reproduction
+script fetches that dependency separately. It exposes three
+lemmas for use in the repair and updates notation and tactics for
+Lean 4.37.1. The ordinary and independent kernels check the
+resulting terms.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for mathematical development,
+formal verification, literature searches, writing and agent-assisted
+review. We thank the authors and contributors to the cited works
+for their public arguments and computational material.
+
+\begin{thebibliography}{5}
+\bibitem{kan} AaKanrui, \href{https://github.com/AaKanrui/math/tree/dafa2cb67fde0e1308f706c8b42c87e2c7840f61/Tuza}{Tuza, Lean proof of the $624/235$ bound},
+15 December 2026, commit \texttt{dafa2cb67fde}, files in \texttt{TuzaLean/}
+cited above and \texttt{SingleMarks.lean}, \texttt{LinkStats.lean},
+\texttt{ColoringBound.lean}, \texttt{FaceStats.lean},
+\texttt{MatchedSwap.lean}, \texttt{ResidualBounds.lean} and
+\texttt{ScoreOptimal.lean}.
+\bibitem{previous} ProgramComputer,
+\href{https://github.com/ProgramComputer/open-math-research/blob/fb317f9e352ef81aeb8c3f0680bc48e99e811b7f/topics/tuza/uniform-bound/paper.pdf}{A saving in every nonsingleton group of a triangle cover},
+24 December 2026, Section~6, commit \texttt{fb317f9e352e}.
+\bibitem{shi}
+\href{https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Exchanges.tex}{Triangle packing and covering. Simultaneous choices in the book-exchange argument}.
+Working paper shared by Ruilin Shi, 12 December 2026, commit
+\texttt{1a37944d6547}, Sections 1--2 and 10, Theorem~41.
+See also the \href{https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/README.md}{accompanying statement on assistance and attribution}.
+\bibitem{tuza} Z. Tuza, A conjecture on triangles of graphs,
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380,
+\href{https://link.springer.com/article/10.1007/BF01787705\#Abs1}{doi:10.1007/BF01787705}, abstract.
+\bibitem{vuong} N. M. Vuong,
+\href{https://arxiv.org/pdf/2612.12882v1}{A third of the way from 3 to 2:
+An improved upper bound for Tuza's conjecture},
+arXiv:2612.12882v1 (2026), Sections 1, 3--5.
+\end{thebibliography}
+\end{document}

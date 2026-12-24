@@ -1,0 +1,62 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "f09f62c54ed7e02e06f5d0c80626632989bd45f86d9f11a0a53fbc26d427649c",
+    "comparison/shi-short-review.md": "ce1ba3f7475acd3b2579c4091df150859d149147ea83d45f0d676558e94547f1",
+    "comparison/verify_shi_short.py": "8bb3583fbc7f64bc5a5842d7730a00265ee8faacd259bf90a6db0f1e104e4099",
+    "export.json": "efda4557a3b1f6eff617f9aea2147265e6b16c3e67eccd9dd285dc0068e68895",
+    "lean/Balance.lean": "b8c83ff0dd0adf461f5c3c1e0bb58dc41e94ac3b32d2b2cd71f21966883069ab",
+    "lean/Claim.lean": "992497888586e61609a09a1009967cd10e5a6e3ecdc5049ea1fe1aff02f8ddae",
+    "lean/ExactClaim.lean": "fad3a42dd4ce627538bd401ad8789140ae6e1bf3b9ddb39888756c2c0c413a41",
+    "lean/JointCover.lean": "d16cf4e0ea69d6747be8339ea8efa9c185dd6078e288e56c8ff59a7e25b87181",
+    "lean/Occupancies.lean": "25299938e3d34b7617da5e56db09de6c36165619e48fb6f53a7109b6ecd881e1",
+    "lean/PageCover.lean": "027cc00332ad32dabedadf85a97ea65afb9a9ec64871c9ab96413c34213c2e34",
+    "lean/PageGeometry.lean": "48db7b36fe03843e84cc45c92de289f976f959b78fb9a81321f844be731b40a6",
+    "lean/Ports.lean": "b1724f1386cd9f255b239007fcd9c4814d8b351845389c372d6f285e560eb2c6",
+    "lean/StageStatement.lean": "9db3d630406e662937cf9258f2bdd61d737974a78e85f9b76af831505f296528",
+    "lean/SwitchAudit.lean": "7bd383c6dfb28bb7a40c6eda93438a73cd29d02257a59b98d5f72f205bf3c5de",
+    "lean/SwitchCoreAudit.lean": "45cf5bfd89c0ac9edf730b703c24d1d16819106018b5c9c4e4009e605c968ab7",
+    "lean/SwitchStatement.lean": "ec5a636a6cba1ad100297fda298628e10af0801c1af6004bb64c1020e6f3da00",
+    "lean/Switches.lean": "af89d87ed7c01d074b1526576d18d6bf1d60ae53110b3193b9242199401a7e52",
+    "lean/TriangleStatement.lean": "aeea32f88d56bfcf275b51363c155e939f22a0d185b7be782bdaf7dea0d193ce",
+    "lean/TriangleStatementAudit.lean": "d6181d26aa9f2c71fe6394065fdcd4610ddaae8fe8c856930c6021673e4483c4",
+    "lean/TuzaOccupancyBridge.lean": "6ff8af272013ddf74f1b76a5f71d22aa694a80cb36e1c9587b89d557a50d8996",
+    "lean/TuzaPackingBridge.lean": "1076bf0aab2beaefc1f3094918fe917c9b1097b6ba1d96f491d4694b5c5325ef",
+    "lean/TuzaPageBridge.lean": "4d758467f7c25dfd21a80732c8a998c425d81e6542defe68c5a647ac85f44dc9",
+    "lean/TuzaPortBridge.lean": "d60fafe155381fd12245ef2ddc342458001d45faa9dce94d8489f849f91838f1",
+    "lean/TuzaSwitchCover.lean": "8ecb2c764cfe2dbff060df9ab3e99665c28c13ad90dc31fc253a183edeed9470",
+    "lean/UniformRepair.lean": "bb63b67d745818df21ecec546109121d913a8186da947a8040c66e3a349d2bdd",
+    "lean/VerifiedRepair.lean": "ebc1bf0903f07f0de383d913d064b8b14b95d74a5f363e8a0d119b366eed4ed0",
+    "lean/Witness.lean": "c891beac7e8ba35d458b5ee03927ab7d5e52b6ca1ea4fd70d768b6a4ecc5d288",
+    "lean/build.py": "acab83490e767c1746b02fe95ca4e1e373e0630a5ebf2f093aced772bf7c9a07",
+    "lean/check.sh": "9423a0028f6899d06ac4ffaa33b94a03b15ac06a0cb446134dbcab2339a40755",
+    "lean/compat.py": "4dca8a2145d15a542122c54d9d68c47b471ead1a9d76ddd0689eeab31bc0b640",
+    "lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "review.md": "f658d9f70c31393bacb30f59cad0512616b6fae2e9a536a662da489b0541eabb",
+    "sources.md": "f6b74a5efe3f253215390b0c346728d9808abd54a9becae4cdb5a386d3525f50",
+    "verification.md": "109f0fb03e737f4d93e9fce22c0105e52f0dd3b2f10ad62a6e6ceea78c8eb399"
+  },
+  "required": [
+    "ProgramComputer",
+    "24 December 2026",
+    "1273",
+    "3378",
+    "3462/1411",
+    "AaKanrui",
+    "Vuong",
+    "Tuza",
+    "4.37.1",
+    "factor-two",
+    "Ruilin Shi"
+  ],
+  "excluded": [
+    "Tuza is proved",
+    "best known coefficient"
+  ],
+  "files": {
+    "paper.tex": "77eceba3f8d4c469e45d2918afcb8c9c55a998dc31328a1fa13b43d94258ee06",
+    "paper.pdf": "cf51836693038bcf63cdced01ce34d403681d244633760fd4e205fdb956c19cc"
+  }
+}

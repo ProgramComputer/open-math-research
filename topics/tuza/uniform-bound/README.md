@@ -8,7 +8,9 @@ $$
 
 Thus $t\le(913/344)k$ with a further saving of order $\sqrt{k}$. [Tuza’s question](https://link.springer.com/article/10.1007/BF01787705#Abs1) asks for $t\le2k$. It remains open.
 
-**Formal verification — 🟨 Partial Lean.** [Six supporting lemmas](lean/UniformBound.lean) check the sparse triple, local budgets and the coefficient deductions from the graph estimates. The graph arguments and Fourier estimate are on paper. [Verification and reproduction](verification.md).
+**Formal verification — 🟨 Partial Lean.** [Six supporting lemmas](lean/UniformBound.lean) check the sparse triple, local budgets and the coefficient deductions from the graph estimates. The stronger coloring and Fourier arguments are on paper. [Verification and reproduction](verification.md).
+
+The [two-stage repair](../joint-repair/README.md) now formalizes and extends the switch construction. The additive estimate here still has partial coverage. A [separate review](../joint-repair/comparison/shi-short-review.md) of an earlier working paper shared by Ruilin Shi checks a stronger numerical bound by a different method.
 
 Read [Theorem 5 and its proof, §6, pp. 6–8](paper.pdf#page=6) or the [LaTeX source](paper.tex). The proof improves the expected cost of every nonsingleton group. To go beyond the resulting linear bound, we fix disjoint private tetrahedra and switch other pages. A directed graph with outdegree at most one coordinates the switches. A Fourier moment inequality gives the additive saving.
 
