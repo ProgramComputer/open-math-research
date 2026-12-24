@@ -34,3 +34,27 @@ grep -Fxq "Checked $count declarations with no errors" nanoda.log
 "$tools/lean4lean" --import solution.ndjson 2>&1 | tee lean4lean.log
 grep -Eq '^checked [1-9][0-9]* declarations$' lean4lean.log
 echo "PASS: ExactGauge.resolution : ExactGauge.Claim, Lean, Nanoda and Lean4Lean."
+
+# The corollary is a separate module. The original two exports above stay fixed.
+"$tools/lean" -DwarningAsError=true -s 64000 -o ExactSigma.olean ExactSigma.lean 2>&1 | tee sigma-build.log
+grep -Fxq "'ExactGauge.noSigmaFinite' depends on axioms: [propext, Classical.choice, Quot.sound]" sigma-build.log
+"$tools/leanexport" ExactSigma -- ExactGauge.noSigmaFinite > sigma.ndjson
+python3 -I "$release/check.py" sigma.ndjson ExactGauge.noSigmaFinite ExactGauge.SigmaClaim | tee sigma-summary.json
+sigma_count="$(python3 -I - <<'PY'
+import json
+from pathlib import Path
+r = json.loads(Path("sigma-summary.json").read_text())
+if r["axioms"] != ["Classical.choice", "Quot.sound", "propext"]:
+    raise SystemExit("Unexpected axiom in the corollary")
+if r["reachable_declarations"] != r["declaration_count"]:
+    raise SystemExit("Extra declaration outside the proof closure")
+print(r["declaration_count"])
+PY
+)"
+"$tools/leanchecker" --from-export sigma.ndjson 2>&1 | tee sigma-leanchecker.log
+grep -Fxq 'Lean default kernel accepts the solution' sigma-leanchecker.log
+"$tools/nanoda_bin" "$release/nanoda.json" < sigma.ndjson 2>&1 | tee sigma-nanoda.log
+grep -Fxq "Checked $sigma_count declarations with no errors" sigma-nanoda.log
+"$tools/lean4lean" --import sigma.ndjson 2>&1 | tee sigma-lean4lean.log
+grep -Eq '^checked [1-9][0-9]* declarations$' sigma-lean4lean.log
+echo "PASS: ExactGauge.noSigmaFinite : ExactGauge.SigmaClaim, Lean, Nanoda and Lean4Lean."

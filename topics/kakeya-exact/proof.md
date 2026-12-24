@@ -124,3 +124,29 @@ $$
 ### Passing to the limit
 
 Add over the intervals at stage $n$ and then include their reflected copies. The cost for the **same** set $K$ is at most $4\cdot10^6/(n+1)$, with diameters at most $2^{-3\cdot3^n}$. Both bounds tend to zero. This proves $\mathcal H^h(K)=0$ and completes the dichotomy.
+
+## A consequence for countable covers
+
+**Corollary.** If $\sum_j w_j(h)$ converges, no $K\in\mathcal K$ has $\sigma$-finite $\mathcal H^h$ measure.
+
+**Proof.** If $h(d)=0$ at some $d>0$, monotonicity makes $h$ zero throughout $[0,d]$. All sufficiently late bands would then have weight one. Thus $h(d)>0$ for every $d>0$.
+
+Write $w_j=w_j(h)$, $r_j=\sum_{i\ge j}w_i$ and $\varepsilon_j=\min(1,\sqrt{r_j})$. The tails are positive and decrease to zero. The multipliers are positive, nonincreasing and tend to zero. The loss from dividing by them is summable, since
+
+$$
+\frac{w_j}{\varepsilon_j}\le w_j+\frac{w_j}{\sqrt{r_j}}
+\le w_j+2(\sqrt{r_j}-\sqrt{r_{j+1}}).
+$$
+
+The second inequality uses $w_j=r_j-r_{j+1}$. The differences telescope.
+
+Put $b_j=2^{-3D_j}$, so $I_j=[b_{j+1},b_j]$. Define $\varepsilon(0)=0$, set $\varepsilon(d)=\varepsilon_j$ on $[b_{j+1},b_j)$, and use $\varepsilon_0$ for $d\ge b_0=1/8$. This step function is nondecreasing and right-continuous, including at zero. At $b_j$ for $j>0$ its value is $\varepsilon_{j-1}\ge\varepsilon_j$. Consequently $k=h\varepsilon$ is an allowed gauge. For $d\in I_j$, set $A=D_j d^2$. Then
+
+$$
+A+k(d)\ge\varepsilon_j(A+h(d)),\qquad
+w_j(k)\le w_j(h)/\varepsilon_j.
+$$
+
+The latter follows by dividing and taking suprema. The convergent case of the theorem gives $\mathcal H^k(K)=\infty$.
+
+For any $E$ with finite $\mathcal H^h(E)$, fix $C>0$ above this measure. Given $\delta,\eta>0$, choose a finer scale at which $\varepsilon(d)\le\eta/C$ and use an $h$-cover of cost at most $C$. Its $k$-cost is at most $\eta$, including zero-diameter members. Hence $\mathcal H^k(E)=0$. If countably many such $E_n$ covered $K$, at any fixed scale their covers with budgets $\eta 2^{-n-1}$ for $n\ge0$ would cover $K$ at cost at most $\eta$. This contradicts infinite $k$-measure. No measurability of the pieces is needed.
