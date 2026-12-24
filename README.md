@@ -34,6 +34,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [A uniform bound on triangle covers in every finite simple graph](topics/tuza/uniform-bound/README.md) | Partial theorem toward Tuza’s conjecture. The coefficient is $913/344$ with a further saving of order $\sqrt{\nu}$. | 🟨 Partial Lean |
 | [Eventual simple negative zeros for balanced arrays in every dimension](topics/balanced-arrays/eventual-all/README.md) | One eventual row threshold works for every dimension $d\ge2$ and every cap | ⬜ None |
 | [Uniform eventual interlacing for ordered large-block partitions](topics/ordered-large-blocks/uniform-eventual/README.md) | Partial theorem with one eventual old-size cutoff across all thresholds and ranks | ⬜ None |
+| [Triangle covers inside any maximum packing of a four-clique-free graph](topics/tuza/supported-marking/README.md) | Partial theorem with separate savings for one and two alternative triangles | 🟩 Full · Lean 4.37.1 |
 | [Tuza’s inequality for pseudoforest triangle covers](topics/tuza/pseudoforest/README.md) | Partial theorem allowing any number of unicyclic cover components and arbitrary graph degrees | ⬜ None |
 | [Tuza’s inequality at maximum degree eleven and book number four](topics/tuza/book-four-eleven/README.md) | Partial theorem for all finite simple graphs under these two bounds | ⬜ None |
 | [Vertex covers versus rainbow matchings in question R](topics/tuza/rainbow-bound/README.md) | Disproof of the auxiliary factor-two bound on a properly colored triangle-free graph | 🟩 Full · Lean 4.37.1 |
