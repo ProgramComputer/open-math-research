@@ -10,6 +10,8 @@ Thus the saving $2x-t$ is at least of order $\sqrt{x\log x}$ for large $x$. The 
 
 **Formal verification — 🟩 Full · Lean 4.37.1 for Theorem 1, the finite estimate below.** The displayed bound from Corollary 4 uses linear programming duality, a limit and classical Ramsey estimates on paper.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25603688.svg)](https://doi.org/10.5281/zenodo.25603688)
+
 [Theorem 1 and its proof](paper.pdf#page=2) · [LaTeX](paper.tex) · [Lean statement](lean/Specification.lean) · [Checked theorem](lean/Comparison.lean) · [Verification](verification.md) · [Review](review.md) · [Sources](sources.md) · [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343)
 
 ## Finite theorem
