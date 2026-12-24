@@ -1,0 +1,9 @@
+r=1, systems=1, choices=3, b=[(0, 3)]
+r=2, systems=2, choices=18, b=[(0, 18)]
+r=3, systems=9, choices=243, b=[(0, 235), (1, 8)]
+r=4, systems=97, choices=7857, b=[(0, 6657), (1, 1152), (2, 48)]
+r=5, systems=2214, choices=538002, b=[(0, 368922), (1, 152670), (2, 16290), (3, 120)]
+Systems with an exception: 15
+Exception counts per system: [(8, 15)]
+Forms including prescribed positions: 1
+All exceptions admit a four-owner trade.

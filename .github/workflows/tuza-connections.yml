@@ -66,3 +66,13 @@ jobs:
       - name: Check the six further approaches
         working-directory: topics/tuza/connections/frontiers
         run: bash verify.sh
+  type-three:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check shared edges and the six-owner reduction
+        working-directory: topics/tuza/connections/labels
+        run: bash verify.sh

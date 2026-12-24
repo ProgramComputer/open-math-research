@@ -1,0 +1,5 @@
+Owner permutations: 720
+Distinct incidence systems: 360
+Multiplicity distribution: [(2, 360)]
+Cost counts over all prescriptions: [(0, 42), (1, 308), (2, 318), (3, 60), (4, 1)]
+Checked five exchanges for owner edges and endpoint groups.

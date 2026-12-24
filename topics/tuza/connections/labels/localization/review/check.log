@@ -1,0 +1,18 @@
+K4: 4 full packings, 2 contain 01
+K5: 15 full packings, 9 contain 01
+Repeated terminal: 964 nonblocked ordered pairs
+Common tip, patterns by number of active units: [1, 6, 27, 92, 211, 268, 149]
+Distinct tips, augmentable: 4182
+Distinct tips, cyclic: 10879
+Distinct tips, first applicable case 1: 372
+Distinct tips, first applicable case 2: 136
+Distinct tips, first applicable case 3: 27
+Distinct tips, one change needed: 420
+Distinct tips, reciprocal only: 869
+Concrete K4 graphs, augmentable / case 1 / case 3: [1307, 592, 144]
+Example 1, all packed=False: 25 triangles, maximum 6
+Example 2, all packed=False: 31 triangles, maximum 7
+Example 3, all packed=False: 29 triangles, maximum 7
+Example 1, all packed=True: 49 triangles, maximum 12
+Example 2, all packed=True: 55 triangles, maximum 13
+Example 3, all packed=True: 49 triangles, maximum 12

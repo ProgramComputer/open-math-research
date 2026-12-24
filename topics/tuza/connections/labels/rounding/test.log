@@ -1,0 +1,6 @@
+r 1 systems 1 choices 3 b distribution [(0, 3)]
+r 2 systems 2 choices 18 b distribution [(0, 18)]
+r 3 systems 9 choices 243 b distribution [(0, 235), (1, 8)]
+r 4 systems 97 choices 7857 b distribution [(0, 6657), (1, 1152), (2, 48)]
+r 5 systems 2214 choices 538002 b distribution [(0, 368922), (1, 152670), (2, 16290), (3, 120)]
+above floor (2, 2, 2, 2, 3, 3) 120 ([[0, 1, 6], [0, 2, 3], [0, 4, 5], [1, 2, 4], [1, 3, 5]], (0, 0, 4, 4, 1), (((0, 1), (0, 3), (1, 3)), ((0, 1), (0, 4), (1, 4)), ((0, 2), (0, 4), (2, 4)), ((1, 4), (1, 5), (4, 5))))
