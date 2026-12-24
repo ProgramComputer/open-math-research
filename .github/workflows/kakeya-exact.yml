@@ -41,6 +41,7 @@ jobs:
             ${{ runner.temp }}/gauge-check/*.txt
             ${{ runner.temp }}/gauge-check/*.log
             ${{ runner.temp }}/gauge-check/summary.json
+            ${{ runner.temp }}/gauge-check/sigma-summary.json
             ${{ runner.temp }}/gauge-check/solution.ndjson
 
       - name: Compare the Linux theorem, statement, axioms and exact export hashes

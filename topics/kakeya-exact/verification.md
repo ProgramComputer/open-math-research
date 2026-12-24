@@ -11,7 +11,7 @@ A separate agent wrote `ExactQuestion.lean` from [Molter and Rela's statement](h
 - `CoverCost` uses arbitrary countable families, including zero-diameter sets. Monotonicity lets one replace any diameter bound by the actual diameter. For nonnegative terms the sum is bounded by a constant exactly when all finite subsums are so bounded.
 - `FiniteCost` requires a single budget at all positive scales. If the supremum of the infima is finite, a budget one larger suffices. The reverse follows by taking infima and then the supremum. `NullCost` requires covers at every positive scale and budget, exactly zero by the same definition. These predicates express the two measure properties directly. The comparison with the infimum terminology is a reading of the definitions. There is no dependency on a library theorem about Hausdorff measures.
 - [Transfer](lean/ExactTransfer.lean) proves both cover reductions, including enlargement using right continuity. [Sampling](lean/ExactSample.lean), [incidence](lean/ExactIncidence.lean), [pixel density](lean/ExactDensity.lean) and [the lower bound](lean/ExactLower.lean) prove universal infinity for convergent series. [Packing](lean/ExactPacking.lean), [windows](lean/ExactWindows.lean), [subdivision](lean/ExactCell.lean), [window covers](lean/ExactWindowCover.lean) and [the construction](lean/ExactUpper.lean) give one compact null example for divergent series.
-- The 17 files here import [GaugeDefs](../kakeya-gauge/lean/GaugeDefs.lean), [GaugeGrowth](../kakeya-gauge/lean/GaugeGrowth.lean) and [GaugeTracks](../kakeya-gauge/lean/GaugeTracks.lean) from the earlier construction. Only these reusable modules are needed from that topic.
+- The 17 original proof files here import [GaugeDefs](../kakeya-gauge/lean/GaugeDefs.lean), [GaugeGrowth](../kakeya-gauge/lean/GaugeGrowth.lean) and [GaugeTracks](../kakeya-gauge/lean/GaugeTracks.lean) from the earlier construction. Only these reusable modules are needed from that topic.
 - An [independent reviewer](independent.md) reconstructed the argument from the sources. A [fresh blind reviewer](blind.md) received the original question, anonymized argument and Lean sources. Both were agent-assisted and found no gap. Neither report constitutes human peer review.
 
 ## Build and replay
@@ -52,12 +52,62 @@ cmp topics/kakeya-exact/audit-linux.json /tmp/gauge-check/summary.json
 cmp topics/kakeya-exact/statement-linux.txt /tmp/gauge-check/statement.log
 ~~~
 
-For a replay from archived sources, use the indicated Git commit for the build infrastructure. Extract the ZIP into an empty directory. Replace the 17 `Exact*.lean` files under `topics/kakeya-exact/lean/` and the three `Gauge*.lean` files of the same names under `topics/kakeya-gauge/lean/` with the extracted files. Run the driver above with a new output directory.
+For a replay of the original 20-file archive, use the original verified Git commit for the build infrastructure. Extract the ZIP into an empty directory. Replace the 17 `Exact*.lean` files under `topics/kakeya-exact/lean/` and the three `Gauge*.lean` files of the same names under `topics/kakeya-gauge/lean/` with the extracted files. Run the driver above with a new output directory.
 
 ## Independent builds
 
 The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/50552177882) and [publication workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/50552226583) repeated the checks on Linux x86-64. We downloaded both artifacts and compared their full `solution.ndjson` files with each other and with the macOS arm64 build using `cmp`. All three exports, axiom reports, statement digests and audit summaries matched byte for byte. All three kernels accepted each export.
 
-## Proof archive
+## Original proof archive
 
 [Zenodo DOI 10.5281/zenodo.25432421](https://doi.org/10.5281/zenodo.25432421) archives the twenty Lean proof files from [verified commit 4060f75](https://github.com/ProgramComputer/open-math-research/commit/4060f753533e15c9fdde9b208992436ead432585). The downloaded ZIP matched the checked archive byte for byte, with SHA-256 `a4729117f02e2375bac5ed8e0a826e1e07a478b0b5437de408dbd590f31e36b9`. The extracted sources passed a fresh build and replay. An independent agent compared the public files with the import closure and repository sources at that commit.
+
+## Countable-cover corollary, 24 December 2026
+
+**🟩 Full · Lean 4.37.1.** The [new module](lean/ExactSigma.lean) proves `ExactGauge.noSigmaFinite : ExactGauge.SigmaClaim`. It invokes the unchanged convergence implication of `classification`. Its conclusion excludes a sequence of arbitrary sets with individually finite costs covering the compact Kakeya set. The proof needs neither a common cost bound nor measurability. See the [source review](sigma-review.md).
+
+The new proof multiplies the gauge directly. It never divides by the original gauge, so the preliminary positivity observation in the paper is unnecessary in Lean. The definition of `stepFactor` uses the first eligible lower endpoint. The two cover lemmas then combine the pieces without appealing to a library comparison of Hausdorff measures.
+
+Use the same prerequisites and build command above. The driver now checks 21 Lean sources. After the original two exports it builds `ExactSigma`, audits the [separate corollary export](sigma-audit.json) and replays it in the same three kernels. From the repository root compare the audit with the reference.
+
+~~~sh
+cmp topics/kakeya-exact/sigma-audit.json /tmp/gauge-check/sigma-summary.json
+~~~
+
+The [research build](https://github.com/ProgramComputer/open-math-research/actions/runs/51612908245) used the pins listed above. It reproduced the original statement and resolution digests. The new export contains 19,868 reachable declarations and has SHA-256 `0e8c603b6cec8025bdd3cb2edf703fde57fcf85c73f0bcbe8dde445a5cf4c5e6`. Lean, Nanoda and Lean4Lean accepted it. The axiom audit printed
+
+~~~text
+'ExactGauge.noSigmaFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+~~~
+
+The macOS build also compiled all 21 modules with warnings as errors. Nanoda independently replayed the local corollary export. Missing cached mathlib artifacts were regenerated using the pinned checkout. The local corollary export matched the Linux digest. The source hashes for `ExactQuestion.lean` and `ExactResolution.lean` remain unchanged.
+
+### Separate statement comparison
+
+A separate agent wrote the following proposition from the original definitions without seeing the corollary file. This check uses the compiled output directory and the mathlib search path from the build. Run it in that directory with the same Lean installation and `LEAN_PATH`. Both examples passed. The first checks definitional equality, and the second uses the checked theorem at the independent type.
+
+~~~sh
+cat >Independent.lean <<'LEAN'
+import ExactQuestion
+import ExactProfile
+
+namespace ExactGauge
+
+def IndependentSigma : Prop :=
+  ∀ h : ℝ → ℝ, Gauge h → Summable (weight h) →
+    ∀ K : Set (ℝ × ℝ), Kakeya K →
+      ¬ ∃ E : ℕ → Set (ℝ × ℝ), (∀ x ∈ K, ∃ n, x ∈ E n) ∧ ∀ n, FiniteCost (E n) h
+
+end ExactGauge
+LEAN
+lean -DwarningAsError=true -o Independent.olean Independent.lean
+cat >Compare.lean <<'LEAN'
+import Independent
+import ExactSigma
+open ExactGauge
+example : IndependentSigma = SigmaClaim := rfl
+example : IndependentSigma := noSigmaFinite
+#print axioms ExactGauge.noSigmaFinite
+LEAN
+lean -DwarningAsError=true Compare.lean
+~~~
