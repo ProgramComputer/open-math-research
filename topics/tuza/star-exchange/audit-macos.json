@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "3218ef2e0da2dd202bdddce01ed6900b84d683a77a27c97620b223a3335a2bb2",
+  "declaration_count": 4716,
+  "reachable_declarations": 4716,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Tuza.star_resolution : Tuza.TwoStarClaim"
+}
