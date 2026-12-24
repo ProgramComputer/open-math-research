@@ -3,16 +3,34 @@
     "README.md"
   ],
   "records": {
-    "README.md": "5884da856dc4aaa881227699724355899b0a7463bfe7411c82d27aaac9c91fda",
-    "manuscript-review.md": "f35f3f06af38cc70b27568c8e955099820d15882c1ef76005bbffa3916342500"
+    "README.md": "7e23361fa532558b6f139475d9bcbfbb4b49a194dce951d5c1419502dc3eaa4d",
+    "verification.md": "c762b0dc05e4d71d040ec13410f84884bc02471d6e845862209b492aefb5985f",
+    "manuscript-review.md": "c31d93958fea3bb973cc6c6014b5a3113e0b1791a7047386cc45eb4516db4aba",
+    "proof.md": "bc3d024b1fe7784fc21d30da362b54e16d0b8a917a10d929a840cf5a15a793a7",
+    "literature.md": "855c4f67a3ea1b769e55b01c59ca24967b99821e42c6a52df50311b3caee2d80",
+    "sigma-review.md": "caa0a54ec357082c2f8ec81e2304ff600c29db95c29783accc15b50941d2703d",
+    "sigma-audit.json": "fa94883e3b184a7cd117878e0826b8cbae9a908b741fc2f25302d82db8297c9e",
+    "lean/ExactSigma.lean": "758f91b9b6e2cf0135a283a5d9d06eb25b07e5bd2bc05655620e259e74c360ab",
+    "lean/ExactResolution.lean": "60fe949c3e6b4644c4de5a97c3e5d0e9871cc079af8adf0616f537f131836854",
+    "lean/ExactQuestion.lean": "848feda1d21cfd7b64c61b09d7ebea7ee2dc1fcbf50c0ece3c51405d7df41e1c"
   },
   "required": [
     "ProgramComputer",
-    "2026"
+    "24 December 2026",
+    "The allocation principle",
+    "\\begin{lemma}[Incidence bound]",
+    "255(m+1)",
+    "9D+1\\le10D",
+    "\\begin{lemma}[Cost over one interval]",
+    "\\begin{corollary}",
+    "\\texttt{noSigmaFinite}"
   ],
-  "excluded": [],
+  "excluded": [
+    "(1+m)/2",
+    "320000000"
+  ],
   "files": {
-    "paper.tex": "1aa20d2df96fcc52d1d9ab5883d4abc5142dfd27531598c581ed33bd25076d29",
-    "paper.pdf": "75b651feb7852b2189df7abc812b92d6ab915a3eb45bec5d6afa74ded74f7002"
+    "paper.tex": "4570d594665a311301080123835105d7b26c94f219e6e9b1ed94c00219d8222a",
+    "paper.pdf": "645a2ea417e300e17208f0bb5b443227bfa0c95391fb04cce479832c5ef4a454"
   }
 }
