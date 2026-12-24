@@ -1,0 +1,19 @@
+# Review of the prescribed-edge extension
+
+24 December 2026. Independent agent-assisted review of `glue.md`.
+
+**Verdict.** The proposed proof passes. It gives Tuza’s inequality for the stated ordered exterior decompositions, and the simultaneous packing and cover conclusion for the specified nonadjacent terminals in tight graphs. The general conjecture remains open. I found no mathematical gap. There is no Lean or Rocq verification.
+
+**Reduction.** Process the pieces in reverse order. Each packing avoids the one possible edge shared with the earlier union, and all its packed spokes are removed from the available lists. Covers may overlap. Removing a fictitious completion edge from a cover leaves every real triangle of that piece covered. The edge and triangle coverage hypotheses account for all triangles except those through $uv$, handled once at the end. The earlier argument applies to the initial piece with the reduced lists. With $uv$ absent, any strict saving contradicts tightness, so no final unpaired exception occurs and the coupled packing and cover are optimal.
+
+**Small orders.** I checked each branch. At order five the chosen edges extend with $e$ to a four-cycle. The exceptional choice for list sizes four and three leaves a pair disjoint from the triple. Two remaining pairs either have union of size at most three or fit in opposite parts. At order six the parity triples leave the reserved matching free. For a full first list, the split leaves at most one extra spoke to buy per terminal. Otherwise the second list has size at most five and its smaller portion has size at most two. At order seven a list with no available edge has size at most two, with equality only for the forbidden pair. Selecting the third tip in the union when possible handles the double obstruction. At order eight the prescribed edges extend to a perfect matching left by deleting one point of the affine plane. At order nine the dropped line supplies a free pair distinct from $e$ whenever more than six spokes must be paid. In both cases the stated budgets suffice.
+
+**General orders.** The two matchings leave at most two unmatched incidences, including the coincident-pair case. For odd $m$ the table leaves at least three units after avoiding $e$. For even $m$ the two matchings form a union of paths and even cycles. The number of components of odd order is even. Alternating their larger color classes gives two equal sides, each of size at least three. One triangle inside each side avoids all matching edges and recovers four units, covering both the possible discarded triangle and the two unmatched spokes.
+
+**Reproduction.** Run `python3 glue_check.py` with assertions enabled. I used Python 3.13.5 and its standard library. The script constructs the witnesses and checks actual edge disjointness, avoidance of $e$, spoke inclusion, cost and triangle coverage. Classifying each vertex by membership in the two ordered lists, separately on the endpoints of $e$ and the other vertices, covers every instance up to relabeling. The counts for orders five through nine were 200, 350, 560, 840 and 1,200. All 3,150 tests passed. These finite checks supplement the written argument.
+
+**Clarifications.** In hypothesis 3 specify the graph with vertex set the endpoints of $F_i$ and edge set exactly $F_i$. Thus an edge absent from this piece counts as missing even if it exists elsewhere in $J$. In the balanced coloring step say “paths with an odd number of vertices, including isolated vertices” to avoid the convention that an odd path has an odd number of edges.
+
+## Editorial follow-up
+
+The [revised theorem and proof](glue.md) specify the edge set of each piece and count missing and shared pairs together. The balanced coloring step counts vertices on each path, including isolated vertices. The [finite checker](glue_check.py) is unchanged. See the [earlier review](report.md) for the initial piece and the final step.

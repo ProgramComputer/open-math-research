@@ -6,6 +6,8 @@ The [map of ten approaches](connections/README.md) gives reductions, obstruction
 
 [Mixed covers in overlapping layers](connections/topology/mixed/README.md) treat an exceptional matching complex with up to nineteen shared colors at each step and some dense families. [Modified matching chains](connections/topology/chains/README.md) allow all colors to be shared if each occurs at most three times across exceptional components. Each proof requires an exact marking and structural assumptions on all layers.
 
+[Two arbitrary terminal neighborhoods](two-terminals/README.md) are allowed above a diamond-free graph, with extensions to books and ordered overlaps. In a tight graph with nonadjacent terminals, one minimum cover contains every terminal edge used by one maximum packing.
+
 Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
 
 [Question R on vertex covers and rainbow matchings](rainbow-bound/README.md) has a negative answer. The formal disproof (🟩 Full · Lean 4.37.1) covers the abstract auxiliary question. Tuza’s original conjecture remains open because it permits additional cover choices.
