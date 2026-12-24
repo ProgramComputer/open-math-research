@@ -2,6 +2,8 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. The scope of each formal check is specified below.
 
+The [supported marking theorem](supported-marking/README.md) constructs a cover inside any maximum packing of a four-clique-free graph. Its size is at most $3k-a-r$, where $k$ is the packing size and $a,r$ count members with at least one and at least two pages, respectively. Lean verifies the estimate and the factor-two consequence when $a+r\ge k$.
+
 The [degree-seven deletion test](seven-core/README.md) extends the six-degeneracy theorem. In a first failure, the degree-seven vertices induce a matching and isolated vertices. Each has at least six neighbors of degree at least nine. The case of all seven-degenerate graphs remains open.
 
 [Six-degenerate graphs](six-degenerate/README.md) satisfy the factor-two inequality. In an edge-minimal failure without isolated vertices, deleting all degree-five vertices must leave a nonempty graph of minimum degree at least seven.

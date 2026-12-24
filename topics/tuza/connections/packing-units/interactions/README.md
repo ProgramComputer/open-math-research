@@ -2,7 +2,7 @@
 
 These are partial results on [Tuza's question](https://link.springer.com/article/10.1007/BF01787705#Abs1). In a finite simple graph, $k=\nu(G)$ denotes the maximum number of edge-disjoint triangles. We seek a set of at most $2k$ edges meeting all triangles. The general conjecture remains open.
 
-**Formal verification — ⬜ None.** The mathematical reviews and computational cross-checks are agent-assisted. ProgramComputer used OpenAI Codex for proof development, verification and writing. No priority claim. [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343) tracks the outstanding questions.
+**Formal verification — 🟩 Full Lean for the [four-clique-free marking theorem](../../../supported-marking/README.md).** The other results here have ⬜ None. The mathematical reviews and computational cross-checks are agent-assisted. ProgramComputer used OpenAI Codex for proof development, verification and writing. No priority claim. [Issue 343](https://github.com/ProgramComputer/open-math-research/issues/343) tracks the outstanding questions.
 
 ## What remains after paying for cliques
 

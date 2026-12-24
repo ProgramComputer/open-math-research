@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Triangle covers on a prescribed maximum packing\\
+in graphs without four-cliques}
+\author{ProgramComputer}
+\date{24 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix a maximum packing of $k$ edge-disjoint triangles in a finite
+simple graph without a four-clique. A page is a triangle with exactly
+one edge in the packing. Let $a$ count packed triangles that share
+an edge with a page, and let $r$ count those that do so with at least
+two pages. We construct a cover of all triangles using at most
+$3k-a-r$ edges of the given packing. Thus $a+r\ge k$ suffices for
+Tuza's inequality. The key choice occurs when an uncovered triangle
+uses edges of three packed triangles. We direct these edges and mark
+one of the two that enter the same vertex. Two marks on one packed
+triangle would yield a larger packing.
+\end{abstract}
+
+\section{The question and the bound}
+
+A \emph{packing} in a finite simple graph $G$ is a family of triangles
+with pairwise disjoint edge sets. A \emph{cover} is a set of graph edges
+meeting every triangle. Let $\nu(G)$ be the largest packing size and
+$\tau(G)$ the smallest cover size. Tuza asked whether a bound of $k$
+on the size of every packing implies the existence of a cover of size
+at most $2k$~\cite{tuza}. Taking $k=\nu(G)$ gives the equivalent
+inequality $\tau(G)\le 2\nu(G)$.
+
+Fix any maximum packing $P$, with $k=|P|$. Its \emph{support} $E(P)$
+is the union of the edge sets of its triangles. Color these edges blue
+and all other edges red. The blue edges meet every triangle of $G$, since a red triangle
+could be added to $P$. This gives a cover of size $3k$. How much can
+we save while keeping the cover inside $E(P)$?
+
+Each blue edge belongs to just one member of $P$, its \emph{owner}.
+A triangle meets an owner if they share an edge.
+A \emph{page} is a triangle with exactly one blue edge. We call this
+edge its \emph{base} and the remaining vertex its \emph{tip}. We assign
+the page to the owner of its base. The owner is \emph{active} if it
+has at least one page. Distinct pages need not be edge-disjoint.
+Write
+\[
+ a=|\{T\in P:T\text{ is active}\}|,\qquad
+ r=|\{T\in P:T\text{ has at least two pages}\}|.
+\]
+
+\begin{theorem}\label{th:cover}
+Suppose $G$ has no four-clique. For every maximum packing $P$ there
+is a cover $C\subseteq E(P)$ with
+\[
+ |C|\le 3k-a-r.
+\]
+In particular, if some maximum packing has $a+r\ge k$, then
+$\tau(G)\le 2\nu(G)$. If $a+r>k$, the inequality is strict.
+\end{theorem}
+
+\paragraph{Why the packing matters.}
+Join a vertex $c$ to all vertices of a path $1,2,3,4,5$.
+Every triangle consists of $c$ and a path edge, so packings correspond
+to matchings of the path. Write $T_i$ for the triangle on the $i$th
+path edge. Both $\{T_1,T_4\}$ and $\{T_1,T_3\}$ are maximum packings
+of size two. For the first, $T_2,T_3$ are pages of different owners
+and share the red edge from $c$ to vertex $3$. Thus $a=2$. For the second, $T_2$ uses
+two blue edges and only $T_4$ is a page, so $a=1$. Both have $r=0$.
+
+\paragraph{Idea of the proof.}
+Any cover inside $E(P)$ must include every base, since the base is
+its only way to meet the corresponding page. We show that each active
+owner has a unique base. Select these bases and all edges of inactive
+owners. Every remaining triangle meets two or three active owners.
+Replacing those owners by pages would make room for the triangle,
+unless two pages share an edge. Only one pair of owners can cause that collision,
+which forces both pages. We use this pair to choose edges that meet
+the remaining triangles. A second exchange shows that each owner
+with exactly one page contributes at most one additional edge.
+
+\section{Relation to earlier work}\label{sec:prior}
+
+The prescribed support is central to the question. Candidate T1 of
+AI Math Experiments~\cite{t1} assumes that every owner has pages on
+exactly one edge. After selecting the $k$ bases, it asks for at most
+$k$ other packed edges meeting every triangle that avoids the bases.
+It allows four-cliques. A partial result in~\cite{t1} gives the desired cover
+when the vertex opposite each base lies on no other owner.
+We allow those vertices to occur on other owners. When $a=k$, every cover inside the packing must include the $k$ bases,
+since they are the only blue edges of their pages. In the absence of a
+four-clique Theorem~\ref{th:cover} therefore leaves at most
+$(3k-k-r)-k=k-r$ further edges for T1.
+
+The following precedents locate the savings in Theorem~\ref{th:cover}.
+The proof below includes all the required exchanges.
+\begin{itemize}
+\item
+Chalermsook, Khuller, Sukprasert and Uniyal~\cite{cksu} study
+multitransversals and call pages singly attached triangles. Their Proposition~8 and Claim~9 describe
+the possible bases. Propositions~13 and~15 discuss shared tips for
+triangles meeting two and three owners. The TUZA-19 notes~\cite{multi}
+identify a $K_5$ exception to Proposition~13 as printed in the cited
+preprint. That configuration cannot occur here. The same notes give
+a separate proof that a triangle on three owners of type one, avoiding
+all three bases, forces two of those owners to have unique pages that
+share an edge. Type one means that pages occur on exactly one edge.
+\item
+The integral cover in~\cite{multi} has size $3k-2m+2p$, where $m$
+counts type-one owners with several pages and $p$ counts exceptional
+pairs on five-cliques. Here $p=0$ and, by Lemma~\ref{lem:base}, $m=r$.
+Our further saving is $a-r$, one edge for each owner with exactly
+one page.
+\item
+For graphs without four-cliques in which each edge lies on at most
+three triangles, Zhou~\cite[Lemma~5, proof]{zhou} counts owners with
+zero, one and two private faces as $a_0,a_1,a_2$. For the family of
+all triangles and a maximum packing these counts are $k-a,a-r,r$.
+His subtotal $3a_0+2a_1+a_2$ equals $3k-a-r$. He allows a further
+term for triangles meeting three owners. We include those triangles
+in the same budget and impose no bound on the number of triangles
+through an edge.
+\item
+In the proof of Theorem~B of~\cite{overlap}, a \emph{spoke} is a
+side of an active owner other than its base. When a triangle has
+two spokes and a red edge, that proof marks both spokes. Its marking
+rule also propagates through bases. Lemmas~4.1 and~4.2
+there force a unique page and exclude two marked spokes on one owner.
+The final selection in that theorem assumes at most three triangles
+through each packed edge. In a triangle on three active spokes,
+our rule uses the direction of one to decide which of the other
+two to mark.
+\end{itemize}
+
+The private-apex argument in~\cite{multi} already exchanges three
+owners for two witnesses and two pages when the three owners have
+distinct apices and page choices with the same tip, the closing edges
+of both witnesses are red and the partner bases are disjoint. Our
+exchange also moves the owners of blue connectors to their pages.
+Related exchanges occur in Vuong~\cite{vuong} and Peng and Wu~\cite{pw}. Their gates are edges of triangles in an auxiliary
+packing chosen through several optimizations. Their orientations run
+from base to apex. We work directly on the given $P$ and orient from
+apex to base. Peng and Wu also give a supported cover of size at most
+$2k$ under the separate hypothesis that two vertices meet every
+triangle of a graph without four-cliques~\cite[Theorem~1.2]{pw}.
+The numerical estimates for $\tau(G)$ in~\cite{vuong} and
+\cite[Theorem~1.1]{pw} do not prescribe the support of a cover.
+We make no priority claim.
+
+\section{The unique collision}
+
+Write $uv$ for an unordered edge and $uvw$ for a triangle. Two
+distinct owners have at most one vertex in common. We will repeatedly
+remove a set of owners and insert a larger family of triangles.
+To contradict maximum cardinality, it suffices to check that the
+inserted triangles are pairwise edge-disjoint and all their blue
+edges belong to the removed owners.
+
+\begin{lemma}\label{lem:base}
+All pages of an active owner have the same base. If the owner is
+$vzt$ and its base is $zt$, then the tip $x$ of any page $xzt$ is
+distinct from and nonadjacent to $v$.
+\end{lemma}
+\begin{proof}
+The tip lies outside the owner, since otherwise the page would have
+three blue edges. If two pages used different bases, then a shared
+edge would have to be red. Each red edge of either page joins its tip
+to a vertex of the owner. Thus sharing an edge would force equal tips.
+This common tip would be adjacent to all three vertices of the owner,
+giving a four-clique. The two pages are therefore edge-disjoint and
+could replace the owner, a contradiction. Finally $xv$ would complete
+a four-clique on $x,v,z,t$.
+\end{proof}
+
+With $zt$ as the base, call $v$ the \emph{apex} of $vzt$ and direct
+its remaining edges,
+called \emph{legs}, as $v\to z$ and $v\to t$.
+
+\begin{lemma}\label{lem:meet}
+Suppose two distinct active owners share a vertex $s$. The tip of
+each page of either owner lies outside the other owner. Two pages,
+one on each owner, share an edge exactly when their tips agree and
+$s$ lies on both bases.
+\end{lemma}
+\begin{proof}
+Let $x$ be the tip of the first page. If $s$ is the apex of its owner,
+then $xs$ is absent by Lemma~\ref{lem:base}. Otherwise $xs$ is red.
+Membership of $x$ in the other owner would make $xs$ blue. The same
+argument applies to the other tip. Thus the only possible common
+vertices of the pages are $s$, if on both bases, and a common tip.
+Together these vertices give a shared edge.
+\end{proof}
+
+Select the three edges of every inactive owner and the base of every
+active owner. Call a triangle \emph{residual} if it misses this
+selection. The colors and page sets continue to refer to the original
+packing.
+
+\begin{lemma}\label{lem:head}
+Every residual triangle contains a unique pair of legs directed into
+one vertex. Each of their owners has exactly one page, and these two
+pages have the same tip.
+\end{lemma}
+\begin{proof}
+There is no red triangle. With just one blue edge a triangle would
+be a page and would contain its selected base. Hence a residual
+triangle $J$ has two or three blue edges, all legs. Their owners are
+distinct, since two edges of one owner determine that owner and hence
+would put its base in $J$.
+
+Choose one page of each owner met by $J$. Each page misses $J$ in
+edges. Indeed its base was selected, and its tip is outside $J$ by
+Lemma~\ref{lem:base}, since $J$ contains the corresponding apex.
+If all chosen pages were pairwise edge-disjoint, we could replace
+the met owners by those pages and add $J$. Thus two chosen pages
+share an edge.
+
+Their owners share the vertex where the two legs in $J$ meet.
+Lemma~\ref{lem:meet} puts that vertex on both bases and identifies
+the two tips. Both legs therefore enter that vertex. A triangle with
+at most three directed edges has at most one vertex of indegree two,
+since the sum of its indegrees is at most three. Hence the colliding
+pair is fixed independently of our choices. Keep one of the two
+pages fixed and vary the other. Its tip must always agree with the
+fixed tip. The base and tip determine the page, so the owner has just
+one page. Interchanging the two owners gives the same conclusion for
+the other.
+\end{proof}
+
+\section{The marking rule and its cost}
+
+Let the pair of Lemma~\ref{lem:head} be $v\to z$ and $w\to z$.
+Call the third edge $vw$ of the residual triangle its \emph{connector}.
+Apply the following rule to every residual triangle, counting each
+marked edge only once.
+\[
+\begin{array}{c|c}
+  \text{connector} & \text{legs to mark}\\ \hline
+  vw\text{ red} & v\to z,\ w\to z\\
+  v\to w & v\to z\\
+  w\to v & w\to z
+\end{array}
+\]
+A blue connector is itself a leg. The rule marks the entering leg
+whose tail is also the tail of the connector. This choice ensures that
+if both legs of an owner were marked, any blue connectors witnessing
+the marks would point out of the same apex.
+
+\begin{lemma}\label{lem:marks}
+At most one leg of each active owner is marked.
+\end{lemma}
+\begin{proof}
+Suppose both legs of $vzt$ are marked. Take a witness for each mark,
+with the following notation.
+\[
+\begin{array}{c|c|c|c}
+ \text{witness} & \text{entering legs} & \text{partner owner}
+       &\text{partner page}\\ \hline
+ vzw & v\to z,\ w\to z & wzb & xzb\\
+ vtu & v\to t,\ u\to t & utd & xtd
+\end{array}
+\]
+The same $x$ occurs in both rows by Lemma~\ref{lem:head}, because
+the source owner $vzt$ has just one page $xzt$.
+
+\emph{The two witnesses and two partner pages.}
+The vertices $w,u$ differ, since a common value would complete a
+four-clique with $v,z,t$. Also $w\ne t$ and $u\ne z$, since neither
+witness contains the selected base $zt$. Thus the witnesses share
+only $v$. The three owners are distinct because their apices
+$v,w,u$ are distinct.
+
+The bases $zb$ and $td$ have no common vertex. The equalities $b=t$
+and $d=z$ would reuse the packed edge $zt$. If $b=d$, then $x,z,t,b$
+form a four-clique, using the two partner pages and $zt$.
+Consequently the partner pages share only $x$. They miss both
+witnesses in edges, since their bases are selected and $x$ is
+nonadjacent to $v$.
+
+\emph{Owners of the connectors.}
+Let $D$ be the set of distinct owners of the blue edges among $vw,vu$.
+Each has apex $v$ by the rule. It differs from $vzt$, whose only
+legs are $vz,vt$, and from both partners, whose apices differ from $v$.
+Choose one page of each member of $D$. Such a page omits $v$
+and has a selected base. It therefore misses both witnesses in edges,
+since any red edge of a witness contains $v$. Two distinct members
+of $D$ share their apex, so their pages cannot share an edge by
+Lemma~\ref{lem:meet}.
+
+Each chosen connector page contains $w$ or $u$ on its base.
+Neither vertex equals $x$ or is adjacent to $x$, by
+Lemma~\ref{lem:base} on the partners. Thus the connector page
+omits $x$. It cannot share a red edge with a partner page, since all
+red edges of the latter contain $x$. The blue bases are distinct as
+their owners are distinct.
+
+\emph{The exchange.}
+Remove $vzt,wzb,utd$ and the members of $D$. Insert
+\[
+              vzw,\qquad vtu,\qquad xzb,\qquad xtd
+\]
+and the chosen page of each member of $D$. The preceding checks give
+pairwise edge-disjointness. Every inserted blue edge is a leg or
+base of a removed owner. This replaces $3+|D|$ triangles by
+$4+|D|$, even when both connectors belong to a single owner.
+This contradicts the maximum cardinality of $P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:cover}]
+Add all marked legs to the initial selection. Every residual triangle
+contains a marked leg. By Lemma~\ref{lem:head} only the $a-r$
+owners with exactly one page can receive a mark, and by
+Lemma~\ref{lem:marks} each receives at most one. The selected edges
+all lie in $E(P)$ and their number is at most
+\[
+                3(k-a)+a+(a-r)=3k-a-r .
+\]
+Subtracting $2k$ from this upper bound gives $k-a-r$, as required.
+\end{proof}
+
+\section{Scope and verification}
+
+The threshold can hold even with inactive owners. Start with an
+edge and $q\ge3$ independent common neighbors of its endpoints.
+Take the disjoint union of this graph and one triangle. A maximum
+packing takes the isolated triangle and one of the $q$ triangles
+on the shared edge. Then $k=2$ and $a=r=1$, for arbitrarily large $q$.
+A graph
+consisting of a single triangle has $a=r=0$. The bound leaves open
+the general factor-two question for graphs without four-cliques.
+It also leaves open T1 with four-cliques and Tuza's unrestricted
+conjecture.
+
+The Lean proof starts with finite vertex sets and adjacency.
+In \texttt{lean/MarkingCover.lean}, the theorem
+\texttt{TuzaMarking.marking} proves $|C|+a+r\le3k$ together with
+support and coverage. The same file derives the subtraction form and
+both threshold implications. The file \texttt{lean/Specification.lean}
+states all three bounds for the same cover independently of the proof
+modules. The theorem \texttt{SupportedCover.verified} in
+\texttt{lean/Comparison.lean} proves that statement.
+See \texttt{verification.md} for build instructions and checks.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, writing, formalization
+and agent-assisted review. The rule for a blue connector arose during
+the review of an earlier argument giving $3k-a$. A separate
+agent-assisted review checked the stronger argument.
+
+\begin{thebibliography}{10}
+
+\bibitem{t1}
+AI Math Experiments,
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-18/notes/apex_type1_gate.md}{Pure type1 global bridge},
+candidate T1, opening paragraph, and
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-18/notes/criticality_private_tip_pk.md}{Intrinsic private-tip packing lemma},
+exact hypotheses and conclusion. TUZA-18 research notes, commit
+\texttt{c00eec628dfc} (2026).
+
+\bibitem{multi}
+AI Math Experiments,
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-19/notes/root_multi_private_integral_cover.md}{An integral cover bound from multi-page private bases},
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-19/notes/fresh_multi_private_two_singletons_refinement.md}{Base-free triples force an intersecting singleton pair},
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-19/notes/packing_routes_private_fibre_gate.md}{Private-apex fibres}, section on the four-for-three exchange, and
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-19/notes/root_cksu_order3_repair.md}{Exact $K_5$-pair correction and repaired third-integral cover construction}.
+TUZA-19 research notes, commit \texttt{c00eec628dfc} (2026).
+
+\bibitem{overlap}
+AI Math Experiments,
+\href{https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/papers/tuza-overlap-three/main.md}{Two cases of Tuza's triangle packing--covering conjecture under local multiplicity bounds}.
+Commit \texttt{c00eec628dfc} (2026), Theorem~B, Lemmas~2.1--2.2
+and 4.1--4.2, Sections~2 and~4, pp.~2 and 8--10.
+
+\bibitem{cksu}
+P. Chalermsook, S. Khuller, P. Sukprasert and S. Uniyal,
+Multi-transversals for triangles and the Tuza's conjecture.
+\emph{Proc.\ ACM--SIAM Symposium on Discrete Algorithms}
+(2020), 1955--1974, doi:10.1137/1.9781611975994.121.
+Numbering here follows
+\href{https://arxiv.org/pdf/2001.00257v2}{arXiv:2001.00257v2},
+3 February 2021, Sections~2.1, 3 and 4.1, pp.~6--7, 11 and 15--16.
+
+\bibitem{hkt}
+P. Haxell, A. Kostochka and S. Thomass\'e,
+\href{https://perso.ens-lyon.fr/stephan.thomasse/liste/packplanar.pdf}{Packing and covering triangles in $K_4$-free planar graphs}.
+\emph{Graphs and Combinatorics} \textbf{28} (2012), 653--662,
+doi:10.1007/s00373-011-1071-9.
+See references 11 and 12 in the authors' version of 21 April 2011.
+
+\bibitem{pw}
+Q. Peng and P. Wu,
+\href{https://github.com/zxcipo753/tuza-conjecture-improved-general-and-k4-free-bounds/blob/368f3f0e1cbffacecbdfbd7b4e011f8810858d07/tuza_conjecture_improved_general_and_k4_free_bounds.tex}{Triangle covers below eight thirds and covers supported on two-center packings}.
+Version 1.0.0, 10 December 2026, Theorems~1.1 and 1.2, pp.~1--2,
+and Lemmas~4.1 and 4.3, pp.~6--8.
+
+\bibitem{tuza}
+Z. Tuza, A conjecture on triangles of graphs.
+\emph{Graphs and Combinatorics} \textbf{6} (1990), 373--380,
+abstract, \href{https://api.crossref.org/works/10.1007/BF01787705}{doi:10.1007/BF01787705 (Crossref record)}.
+For the earlier statement at Eger in 1981, see~\cite{hkt},
+reference 11, which cites \emph{Finite and Infinite Sets},
+Colloquia Mathematica Societatis J\'anos Bolyai \textbf{37}
+(1984), p.~888.
+
+\bibitem{vuong}
+N. M. Vuong,
+\href{https://arxiv.org/pdf/2612.12882v1}{A third of the way from 3 to 2: An improved upper bound for Tuza's conjecture}.
+arXiv:2612.12882v1 (2026), Lemmas~4.1--4.3, pp.~11--12,
+and Section~6, pp.~16--18.
+
+\bibitem{zhou}
+H. Zhou,
+\href{https://github.com/denudatamour/tuza-book-three/blob/628ca7ac6e784e7208df7ef4f79888443fe62f18/paper/main.tex}{A uniform gap below two for triangle packings and edge transversals in $K_4$-free graphs of book size at most three}.
+Version 1.0.1, 20 November 2026, Section~4, Lemma~5, p.~4.
+
+\end{thebibliography}
+\end{document}

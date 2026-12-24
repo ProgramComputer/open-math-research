@@ -1,0 +1,46 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "886e1ec8ae0f4c4adb3d7ab5313cfe6fc6e5acdfe3b77bd1235afe889d4e4d1e",
+    "export.json": "6e419cae7e804bd92da73eab207c8ca0d61b5dababc67c4f56b3ac9daaa29036",
+    "lean/Comparison.lean": "7ae80411c1b9adcd657960d0b2881377a16e6a2ba2bf5a79ef21192cdfe98938",
+    "lean/MarkingAudit.lean": "c2f73d8b6a6d44c16347269a13708c54c9e31f682eff1c2279d47e1e303211ec",
+    "lean/MarkingCover.lean": "c42024266cc2ae25c1e0ad615a23272171a7464efb5f27d299f154f683ce3a17",
+    "lean/MarkingDouble.lean": "79b377280a10d01702ac298724c4c208dfe8dd4acd9cd3565b067800cb9ce263",
+    "lean/MarkingExchange.lean": "cbc62925b3b932c3f53951164110aa4d1c1a1a1760b612acf07e87a5b5528771",
+    "lean/MarkingPages.lean": "844bc6989413eb4e83110854e73c6862e39ee8ff8628a4275a2353ae491a2438",
+    "lean/MarkingResidual.lean": "8d01453f0549b095bd9a8ad323f657830c2f8331d8f17d7713164bff2277eac5",
+    "lean/MarkingRule.lean": "c9bba855504e2b524052540e84787b267f69931da8dfb45e20595a2fcfde8588",
+    "lean/MarkingStatement.lean": "0c6a648784424c6f937f519ee61e16c89edd85dcaadd90389f2e5a618e32ca2e",
+    "lean/Specification.lean": "f465430831cfcf4bce0df9789f8e8607e7c47a418fb98bca9ab0098778c37397",
+    "lean/check.sh": "fd9505d999d2342d85cc69613accb6d5ffb6baea69a1cc731e13662b56ac7464",
+    "lean/lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+    "review.md": "699a14546c589e619c93bccd53e7de83cc01622708b0a49a1a7df2bd0c33fb7f",
+    "sources.md": "b45c749e790a4d7b9502acfaed22c72117ce2bc7a841f984f76461ec40baa895",
+    "verification.md": "d54e7bffe609430c3dcc48b94509f1e9edd6d16326013ba2c9f673da7df9322b"
+  },
+  "required": [
+    "ProgramComputer",
+    "24 December 2026",
+    "3k-a-r",
+    "Tuza",
+    "marking",
+    "Lean",
+    "four-clique",
+    "T1",
+    "Zhou",
+    "Vuong",
+    "Chalermsook",
+    "AI Math Experiments"
+  ],
+  "excluded": [
+    "Tuza is proved",
+    "best known coefficient"
+  ],
+  "files": {
+    "paper.tex": "ba7b977c2f8209fddfac7cdb6cd52e08a7f0a5b7cbe6531784e938a8d98736b8",
+    "paper.pdf": "258d6c0bd05c353be4b8c064de6cacc03dd50194b19046c583bedbeb7142191e"
+  }
+}

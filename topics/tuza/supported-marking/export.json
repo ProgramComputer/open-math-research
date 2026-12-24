@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "73ea9ba4d799fb810fcb26908e0c9f50feeab7795793cac916676cf6b38a1ed1",
+  "declaration_count": 6087,
+  "reachable_declarations": 6087,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "SupportedCover.verified : SupportedCover.Claim"
+}
