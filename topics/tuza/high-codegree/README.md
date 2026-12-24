@@ -8,7 +8,9 @@ Under those bounds each triangle belongs to at most three four-cliques. Hence th
 
 Distinct five-cliques share at most one vertex in a minimal counterexample of maximum degree at most eleven and book number at most five. All eleven exterior incidence patterns of a six-clique missing one edge give reductions. [Five-clique intersection theorem](six-minus-edge/README.md)
 
-Every five-clique contains an edge in five triangles in a minimal counterexample under these bounds. The five-cliques can therefore be assigned distinct five-triangle edges. [Proof and finite verification](five-clique-saturated-edge/README.md)
+Under the same bounds each five-clique now contains at least four edges in five triangles. Distinct five-cliques share no edges, so their number is at most one quarter of the number of five-triangle edges. [Four-edge proof and verification](four-saturated/README.md)
+
+The first step forced at least one such edge per five-clique. [Proof and finite verification](five-clique-saturated-edge/README.md)
 
 For a single five-clique, a matching test characterizes the reductions obtained by packing clique triangles and exterior pages and buying both spokes of each packed page. It accepts 3,901 of the 5,725 possible contact patterns under the stated incidence bounds. [Criterion, obstructions and independent checks](five-clique-pages/README.md)
 

@@ -1,0 +1,37 @@
+name: Tuza four saturated edges per five-clique
+on:
+  pull_request:
+    paths:
+      - 'topics/tuza/high-codegree/four-saturated/**'
+      - 'topics/tuza/high-codegree/five-clique-saturated-edge/**'
+      - 'topics/tuza/high-codegree/five-clique-pages/**'
+      - '.github/workflows/tuza-four-saturated.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [prior, producer, independent]
+    defaults:
+      run:
+        working-directory: topics/tuza/high-codegree/four-saturated
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - if: matrix.check == 'prior'
+        run: |
+          python3 -B ../five-clique-pages/verify.py
+          python3 -B ../five-clique-saturated-edge/verify.py
+      - if: matrix.check == 'producer'
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tuza"
+          "$RUNNER_TEMP/tuza/bin/python" -m pip install numpy==2.5.5
+          "$RUNNER_TEMP/tuza/bin/python" -B verify.py
+      - if: matrix.check == 'independent'
+        run: python3 -B review/run.py
