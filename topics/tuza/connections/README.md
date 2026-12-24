@@ -16,6 +16,10 @@ Forcing $Y$ to be empty can be expensive. [Question R](../rainbow-bound/README.m
 
 **Ignoring compatibility.** After deleting an edge $uv$ in a hypothetical edge-minimal counterexample, take a common neighbor $x$. Some maximum triangle packing uses $ux$ alone among the two spokes. Another uses $vx$ alone. Moving between these choices changes at least four edges in the two stars. The [two-terminal Lean theorem](../star-exchange/README.md) checks this necessary condition. The [nine-vertex example](polyhedral/README.md#obstruction-to-weakened-hypotheses) shows why avoiding each edge separately gives too little information. A remaining question is whether equality $\tau=2\nu$ in the residual graph can force a maximum packing whose used terminal edges all lie in one minimum cover.
 
+## Packing structure and graphic matroids
+
+The [clique decomposition and spanning tree](packing-units/README.md) use one maximum packing. Outside the four- and five-clique pieces, at most two exceptional packing members suffice for the inequality. In the residual graph, prescribing two exact paths can fail even when another choice on the same terminals succeeds. The [tree argument](packing-units/tree.md) uses the rank of a graphic matroid. It does not guarantee that witnesses for different packed triangles can be used together.
+
 ## Research map
 
 ProgramComputer developed these research notes with Codex assistance. All reviews listed here are independent and agent-assisted. **Pending** means the mathematical argument awaits independent review, even where finite checks have passed. **Formal verification of the notes in this folder is ⬜ None.** The linked Lean results above have separate statements and records. No priority claim is made.

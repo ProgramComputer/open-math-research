@@ -30,3 +30,9 @@ jobs:
           "$RUNNER_TEMP/tuza-loss-local"
           c++ -std=c++17 -O3 termcheck/split.cpp -o "$RUNNER_TEMP/tuza-loss-split"
           "$RUNNER_TEMP/tuza-loss-split"
+      - name: Enumerate small maximum packings and test path choices
+        working-directory: topics/tuza/connections/packing-units
+        run: |
+          python3 -B check.py
+          c++ -O3 -std=c++17 seven.cpp -o "$RUNNER_TEMP/tuza-unit-check"
+          "$RUNNER_TEMP/tuza-unit-check"

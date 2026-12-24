@@ -44,3 +44,7 @@ The two scripts [nonmatching.py](coding/nonmatching.py) and [rectangles.py](prob
 ## Simultaneous boundary profiles
 
 Follow the [separate reproduction instructions](duality/losses/README.md#reproduce-the-exact-checks). The workflow runs the exact Python elimination, the matching enumeration and both independent C++ checks. The optional HiGHS comparison in the review is numerical.
+
+## Maximum packings and paths
+
+The [two exhaustive checks](packing-units/README.md#reproduce-the-finite-checks) enumerate maximum packings on all labeled six- and seven-vertex graphs. The second also checks the difference between a prescribed choice of paths and the existence of a compatible choice.
