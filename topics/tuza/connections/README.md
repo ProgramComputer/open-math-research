@@ -20,7 +20,7 @@ ProgramComputer developed these research notes with Codex assistance. All review
 
 | Area | Result or obstruction | Review |
 | --- | --- | --- |
-| [Topology](topology/README.md) | A matching complex handles shared colors. In the specified exceptional components one can reserve one or two edges when at most nine colors overlap at each step. [Larger reservations](topology/mixed/README.md) permit nineteen or a dense palette condition. | [First review](topology/review.md) and [extension review](topology/mixed/report.md) |
+| [Topology](topology/README.md) | A matching complex handles shared colors. In the specified exceptional components one can reserve one or two edges when at most nine colors overlap at each step. [Larger reservations](topology/mixed/README.md) permit nineteen or a dense palette condition. [Modified chains](topology/chains/README.md) permit every color to be shared at multiplicity at most three. | [First review](topology/review.md) and [extension review](topology/mixed/report.md), [chain review](topology/chains/report.md) |
 | [Matroids](../pseudoforest/README.md) | A triangle cover independent in the bicircular matroid suffices. The complete graph on seven vertices has no such cover. | [Reviewed](../pseudoforest/blind-review.md) |
 | [Integer polyhedra](polyhedral/README.md) | Projecting maximum packings onto two stars exposes a failure of symmetric exchange. A stronger condition couples the packing to a cover. | Pending beyond the separate two-terminal condition |
 | [Statistical mechanics](statistical/README.md) | A partition function comparison is equivalent to Tuza’s inequality. A stronger derivative comparison holds for books, although equal charges on the three edges fail. | Pending |

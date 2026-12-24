@@ -4,7 +4,7 @@
 
 The [map of ten approaches](connections/README.md) gives reductions, obstructions, independent reviews and open steps. [Reproduce the finite checks](connections/checks.md).
 
-[Mixed covers in overlapping layers](connections/topology/mixed/README.md) treat an exceptional matching complex with up to nineteen shared colors at each step and some dense families. The proof requires an exact marking and structural assumptions on all layers.
+[Mixed covers in overlapping layers](connections/topology/mixed/README.md) treat an exceptional matching complex with up to nineteen shared colors at each step and some dense families. [Modified matching chains](connections/topology/chains/README.md) allow all colors to be shared if each occurs at most three times across exceptional components. Each proof requires an exact marking and structural assumptions on all layers.
 
 Tuza’s inequality holds whenever some triangle edge cover has at most one cycle per connected component. The number of components, graph degrees and number of triangles on each edge are unrestricted. [Pseudoforest theorem, article and reviews](pseudoforest/README.md)
 

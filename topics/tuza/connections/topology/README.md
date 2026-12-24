@@ -4,7 +4,7 @@
 
 **Reviewed partial theorem.** [Independent agent-assisted review](review.md) covers the proof and the [finite calculation](verify.py). Lean and Rocq coverage is ⬜ None. No priority claim.
 
-The [five-edge reservation argument](mixed/README.md) raises the overlap threshold from nine to nineteen and treats some dense families. The small reservations below remain an alternative proof.
+The [five-edge reservation argument](mixed/README.md) raises the overlap threshold from nine to nineteen and treats some dense families. The [chain argument](chains/README.md) treats even complete overlap when each color occurs at most three times across the exceptional layers. The small reservations below remain an alternative proof.
 
 ## Claim and translation
 

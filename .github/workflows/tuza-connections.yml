@@ -19,3 +19,5 @@ jobs:
         run: |
           python3 -B replay.py
           python3 -B topology/mixed/verify.py
+          python3 -B topology/chains/verify.py
+          python3 -B topology/chains/check_cycles.py
