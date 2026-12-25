@@ -3,7 +3,8 @@
     "README.md"
   ],
   "records": {
-    "README.md": "05ec7d921e14e5fc85d490472b659fc606a0c19f63a8b2a5c35fcd8f3256fa42",
+    "README.md": "18513db2467e62ffa38cddbf2ea964439261aa9208c3510d3a776cf5149e368c",
+    "archive-review.md": "7d3ea421621c7f7af5ad41fa7ac8620b1847380dd9ba150ebdd13405590c26e5",
     "blind-review.md": "46cf8b0ee68c7d163b9fb78571281f5156e12086143fceace0bf1acb1b7a54ee",
     "export.json": "72aa33cf55f2bbc29ceec9bebefee281e9e287b7986debdfe26042f9f60f4c75",
     "lean/KBase.lean": "e96150b3bd8a05a2c01b00b6811cb9c61ea46d940b41a42486ecf22104dac1d7",
@@ -27,7 +28,7 @@
     "polynomial.json": "fb195906cf161c7d71b693177e5ae78b076d208fd83f2bbb29b0d28cf2cade26",
     "reader-review.md": "de308023ca5512fb2622df092a0331ffe9e0ae516ba6cf0858a36490e934bfa9",
     "statement.txt": "31fc7c3bd9f7a0b916cd5719e4120a3552acb376261e198d9c1e515dadcf323f",
-    "verification.md": "df27f50e2b7cb1cd10c3e3cdad276f31863264d4928aaf1fa3df67f5437447c1"
+    "verification.md": "9feb8294b0d8eab4c8e159cc37544e63da8446a27dcade8078bdc2c6633accc9"
   },
   "required": [
     "ProgramComputer",
