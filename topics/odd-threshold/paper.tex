@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cL}{L_{r,i,j}}
+\title{Finite history suffices for optimal\\ threshold factors at every odd order}
+\author{ProgramComputer}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can the best monotonicity threshold of an explicit general linear time integrator keep improving as more past values become available? We prove that for linear autonomous problems, at every fixed stage bound and odd order, the optimum stabilizes after finitely many steps of history. A division argument followed by a quadratic correction restores the full degree of a separating polynomial while preserving all stage inequalities. This makes strict separation robust under changes of the threshold even at unbounded integer lags.
+\end{abstract}
+
+\section{The question and the obstacle}
+
+For a linear autonomous differential equation, the threshold factor measures the time step allowed by an absolute monotonicity test, in units of the forward Euler step. A designer can increase the number of stages per step or retain more past solution values. With the stage budget fixed, the optimum over longer histories is nondecreasing and bounded. These facts leave open whether ever smaller improvements can continue indefinitely.
+
+Fix positive integers $s,k,p$. A history of length $k$ uses real stability polynomials $\psi_i$ of degree at most $s$, one for each lag $1\le i\le k$. The order conditions are
+\begin{equation}\label{order}
+ \sum_{i=1}^k e^{(k-i)z}\psi_i(z)=e^{kz}+O(z^{p+1})\qquad(z\to0).
+\end{equation}
+This compares the computed and exact values on the exponential test solution. At radius $r>0$ require every derivative of each $\psi_i$, including derivative zero, to be nonnegative on $[-r,0]$. Continuity permits including the left endpoint in the definition of~\cite[p.~23]{thesis}. Call a radius feasible if some tuple meets both requirements. Write $R_{s,k,p}$ for the supremum of feasible radii with zero adjoined. This gives Ketcheson's Definition 4.2.1~\cite[pp.~40--42]{thesis}. A common radius is bounded by the smallest individual radius and every smaller positive radius is allowed. Zero polynomials impose no restriction. The printed index ranges in (2.19), (4.8) and after (4.13c) omit row zero. We include consistency, the constant term of~\eqref{order}, as in (2.17) and (4.9a) of the thesis and the author's correction to the journal formulation~\cite{glm,err}.
+
+\begin{theorem}[Ketcheson's Conjecture 4.5.1]\label{main}
+For every $s\ge1$ and $p=2n+1$ with $n\ge0$, there is an integer $k_0\ge1$ such that
+\[
+ R_{s,k,p}=R_{s,k_0,p}\qquad\text{for all }k\ge k_0.
+\]
+\end{theorem}
+
+The conjecture appears in the dissertation~\cite[\S4.5.3, p.~48]{thesis}. The journal paper~\cite[\S2]{glm} gives the linear program and numerical evidence. For $s=1$, N\'emeth and Ketcheson~\cite[Theorem 6.1(i)]{nk} prove eventual constancy using dual polynomials for multistep methods. In that case $\psi_i(z)=\alpha_i+\beta_i z$ and the two sign tests are exactly $\beta_i\ge0$ and $\alpha_i-r\beta_i\ge0$. For $p=1$, the bound and its attainment are known for all $s$~\cite[\S2.5]{glm}~\cite[\S3, p.~754]{bresten}. We treat all $s$ and odd $p$ together.
+
+\paragraph{Strategy.}
+A vanishing weight at a distant lag can still contribute to a high moment. We avoid passing to a limit of feasible weights. Instead, if a positive radius fails for every history, we pass to a limit of polynomials that certify failure. This limit can lose strict inequalities and its highest coefficients. We first restore the degree, using oddness, then restore strict signs at finitely many lags. Full degree keeps the signs at large lags stable throughout the perturbation. Consequently a missed radius has a whole neighborhood of missed radii, which rules out a missed positive supremum.
+
+\section{One test polynomial for all histories}
+
+For fixed $r>0$ let $T_r f=f-f'/r$ on $\R[x]$ and put $\cL f=(T_r^j f)(i)$. The exponent means iteration, with $T_r^0$ the identity. Here $i$ is a positive integer and $0\le j\le s$. This operator represents the order conditions without explicit dependence on the final time $k$.
+
+\begin{lemma}[Moment formulation]\label{mom}
+A radius $r>0$ is feasible for history length $k$ if and only if there are weights $\gamma_{ij}\ge0$ for $1\le i\le k$, $0\le j\le s$ with
+\begin{equation}\label{test}
+ \sum_{i,j}\gamma_{ij}\cL f=f(0)\qquad(\deg f\le p).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Taylor expansion at $-r$ gives
+\[
+ \psi_i(z)=\sum_{j=0}^s\gamma_{ij}(1+z/r)^j,\qquad
+ \gamma_{ij}=\frac{r^j}{j!}\psi_i^{(j)}(-r).
+\]
+Nonnegative coefficients in this basis are necessary by evaluation at $-r$ and sufficient by differentiation on the interval. For $0\le m\le p$, the $m$th derivative at zero of $e^{(k-i)z}(1+z/r)^j$ equals
+\[
+ \sum_{\ell=0}^m\binom{m}{\ell}(k-i)^{m-\ell}r^{-\ell}
+   \prod_{b=0}^{\ell-1}(j-b)
+ =\cL\big((k-x)^m\big).
+\]
+Expanding $(1-r^{-1}d/dx)^j$ cancels the signs from differentiating $(k-x)^m$ and gives the same factorial products. Explicitly, for $0\le\ell\le m$,
+\[
+ \binom j\ell\prod_{b=0}^{\ell-1}(m-b)
+ =\binom m\ell\prod_{b=0}^{\ell-1}(j-b).
+\]
+Both sides equal $\ell!\binom m\ell\binom j\ell$, including zero for $\ell>j$. The empty product is one. The right side of~\eqref{order} has derivative $k^m$ at zero. The polynomials $(k-x)^m$ for $0\le m\le p$ form a basis, so these equations are equivalent to~\eqref{test} by linearity. This derives the assertion in both directions from the order equations of~\cite[(4.5)--(4.9), LP 1]{thesis}.
+\end{proof}
+
+With $f=1$ we obtain total mass one. With $f=x$ we obtain $r\sum\gamma_{ij}i=\sum\gamma_{ij}j$, hence $r\le s$. For example, when $p=1$, mass one at $(1,s)$ satisfies both tests at $r=s$. This gives $\psi_1(z)=(1+z/s)^s$, the $s$ successive Euler steps. For every order, zero padding in~\eqref{test} preserves feasibility for larger $k$.
+
+Call a polynomial $f$ with $f(0)=0$ a \emph{weak separator} if $\cL f\ge0$ for all $i\ge1$ and $0\le j\le s$. We specify the degree separately. Strict positive signs instead would contradict~\eqref{test} at once for a polynomial of degree at most $p$.
+
+\begin{lemma}[Separation on finite and infinite histories]\label{separate}
+Suppose $r>0$ fails for every finite history. For each $k\ge1$ there is a polynomial $f_k$ of degree at most $p$ vanishing at zero with $\cL f_k>0$ for $1\le i\le k$ and all $j$. There also exists a nonzero weak separator of degree at most $p$.
+\end{lemma}
+\begin{proof}
+Form the vectors $v_{ij}=(\cL(x^m))_{m=1}^p$. For the first $k$ lags their convex hull omits zero by Lemma~\ref{mom}. It is compact as the image of a finite probability simplex. Choose a point $u$ in it of smallest Euclidean norm. Differentiating the squared norm along the segment from $u$ to each $v_{ij}$ at its initial point gives
+$u\cdot v_{ij}\ge\|u\|^2>0$.
+Use the entries of $u$ as the coefficients of $x,\ldots,x^p$ and divide by the sum of their absolute values. This gives $f_k$. On the compact unit sphere for this coefficient norm, the weak constraints for the first $k$ lags define nested nonempty closed sets. Their intersection supplies the claimed nonzero polynomial.
+\end{proof}
+
+\section{Restoring degree without losing signs}
+
+Every nonzero weak separator $q$ has positive leading coefficient since $q(i)\ge0$ for all positive integers. Each $T_r^j q$ keeps the leading term, so all stage inequalities are strict for sufficiently large $i$. We need to keep this property when adding a small multiple of a polynomial of degree up to $p$. Even a tiny negative term of higher degree eventually dominates. We therefore raise the degree of the weak separator to $p$ first.
+
+The identity that controls changes of degree is
+\begin{equation}\label{prod}
+ T_r^{j+1}((x-a)g)=(x-a)T_r^{j+1}g-\frac{j+1}{r}T_r^j g
+ \qquad(j\ge0).
+\end{equation}
+For $j=0$ this is the product rule. Applying $T_r$ to both sides adds one more copy of $-T_r^{j+1}g/r$ to the correction term, proving the formula by induction.
+
+\begin{lemma}[Removing one factor]\label{divide}
+If $q$ is a nonzero weak separator of even degree, there is a weak separator of degree $\deg q-1$.
+\end{lemma}
+\begin{proof}
+Write $q=xh$. The polynomial $h$ has odd degree, positive leading coefficient and $h(1)\ge0$. It tends to $-\infty$ at $-\infty$, so it has a real root $a\le1$. Choose one strictly below $1$ if possible. Write $h=(x-a)u$ and $g=xu$. Removing the factor from $h$ preserves $g(0)=0$ even if $a=0$.
+
+At every integer $i>a$ with $i\ge1$, division by $i-a$ gives $g(i)\ge0$. Formula~\eqref{prod} gives
+\[
+ (i-a)L_{r,i,j+1}g=L_{r,i,j+1}q+\frac{j+1}{r}L_{r,i,j}g,
+\]
+so induction gives all signs up to $s$.
+
+The only possible exception is $i=a=1$. Then $h$ has no root below $1$, hence $h(x)<0$ there and $g(x)>0$ on $(0,1)$. Write $g=(x-1)^d b$ with $b(1)\ne0$. The left sign implies $(-1)^d b(1)>0$. At $1$ the first nonzero value of $T_r^j g$ occurs at $j=d$ and equals $(-1/r)^d d!\, b(1)>0$, by the binomial expansion of the operator. But~\eqref{prod} at $1$ gives $L_{r,1,j}g=-rL_{r,1,j+1}q/(j+1)\le0$ for $j<s$. Thus $d\ge s$, so through stage $s$ every value is zero or positive.
+\end{proof}
+
+A quadratic multiplier also occurs in the one-stage proof of N\'emeth and Ketcheson~\cite[Theorem 6.1, Step 3, p.~20]{nk}, where it compares different orders. Here we must preserve the signs at a fixed radius for every iterate through $s$. We choose the center first, then correct the finitely many inequalities that can still fail.
+
+\begin{lemma}[Adding two degrees]\label{lift}
+For every nonzero weak separator $g$ there is a weak separator of degree $\deg g+2$.
+\end{lemma}
+\begin{proof}
+Choose an integer $A\ge1$ so large that $L_{r,i,j}g>0$ whenever $i>A$, simultaneously for all stages. Multiplying by $x-A$ reverses the weak signs at every $i\le A$, by~\eqref{prod} and ordinary multiplication at stage zero. Multiplying twice therefore preserves these signs. Put $H=(x-A)^2g$. This polynomial vanishes at zero and has positive leading coefficient.
+
+Beyond $A$, only finitely many pairs can have $\cL H<0$, again by the leading term. For those pairs the denominator in $-\cL H/\cL g$ is strictly positive. Choose $B$ as the maximum of zero and these finitely many ratios. Then $H+Bg$ has all required signs, vanishes at zero and retains the leading term of $H$.
+\end{proof}
+
+If $p$ is odd, use Lemma~\ref{divide} when necessary to get odd degree, then Lemma~\ref{lift} repeatedly to reach $p$. This is the only parity restriction. The obstruction at even order is concrete. For $s=r=1$ the polynomial $x$ has weak signs. But for $q=ax^2+bx$ with $a>0$ we have $(T_1q)(1)=-a<0$. Thus the weak separator cannot always be replaced by one of degree two.
+
+\section{A single certificate near a missed radius}
+
+\begin{lemma}[Uniform exclusion]\label{exclude}
+Let $p$ be odd. If $r>0$ fails for every finite history, the same holds for every positive $t$ sufficiently close to $r$.
+\end{lemma}
+\begin{proof}
+By Lemmas~\ref{separate}--\ref{lift} choose a weak separator $G$ of degree $p$ with leading coefficient $c>0$. Fix $K\ge1$ so that $L_{r,i,j}G>0$ for every $i>K$ and all stages. Use the strict polynomial $f_K$ of Lemma~\ref{separate} for the first $K$ lags. We will perturb $G$ to $G+\epsilon f_K$.
+
+For each $j$, the expression
+\[
+ y^p\big[T_t^j(G+\epsilon f_K)\big](1/y)
+\]
+extends to a polynomial in $y$ with coefficients continuous in $(t,\epsilon)$ near $(r,0)$. Indeed differentiation never raises degree and the denominators are powers of $t$. At $(y,t,\epsilon)=(0,r,0)$ its value is $c$. Since the stages are finite in number, taking $y=1/i$ shows that some $N>K$ works for all of them. The perturbed values are positive for $i\ge N$ throughout a common neighborhood of $(r,0)$. Shrink the neighborhood to retain strict signs for the finite range $K<i<N$ by continuity.
+
+Now fix $\epsilon>0$ small enough that $(r,\epsilon)$ lies in this open neighborhood. At $t=r$ the first $K$ lags have strict signs too, since $G$ has weak signs there and $f_K$ has strict signs. A final use of continuity on this finite set gives one interval about $r$ on which all lags have strict signs. The perturbed polynomial still vanishes at zero. Its weighted average in~\eqref{test} would have to be both zero and strictly positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the supremum $r_*$ of zero and all positive radii feasible for some finite history. We have $0\le r_*\le s$. If $r_*=0$ every optimum is zero. Otherwise, if no history attains $r_*$, Lemma~\ref{exclude} excludes an interval immediately below it as well. This contradicts the definition of the positive supremum. Thus a finite history $k_0$ attains $r_*$. Zero padding gives the same value at every $k\ge k_0$.
+\end{proof}
+
+\paragraph{Scope.}
+The argument gives no numerical bound for the first stabilizing history. It proves equality of the optimal values without asserting uniqueness of the optimizers. It leaves the separate questions in Conjectures 4.5.2 and 4.5.3 of~\cite{thesis} untouched. It uses only linear autonomous order conditions and yields no performance estimate for nonlinear solvers.
+
+\newpage
+\section{Formal statements}
+The Lean statement \texttt{Threshold.PolyClaim} uses the coefficients of~\eqref{order} through degree $p$, including consistency, and the full derivative test on $(-r,0]$. Lean proves the equivalence with the nonnegative weights in LP~1. In the \texttt{Threshold} namespace, \texttt{polynomialStabilization} gives the conclusion for the polynomial formulation. The intermediate theorem \texttt{Threshold.stabilization} treats the LP formulation separately. See \texttt{verification.md} alongside the manuscript for build instructions and export checks, also linked from \href{https://github.com/ProgramComputer/open-math-research/issues/685}{the project record for this theorem}.
+
+\paragraph{Credits.}
+ProgramComputer directed the project. OpenAI Codex assisted with the argument, literature search, Lean development and writing. Separate agent reviewers assessed the anonymous manuscript. The verification record distinguishes these reviews from machine checks.
+
+\begin{thebibliography}{9}
+\bibitem{thesis}
+D.~I. Ketcheson, \emph{High Order Strong Stability Preserving Time Integrators and Numerical Wave Propagation Methods for Hyperbolic PDEs}, PhD dissertation, University of Washington, 2009.
+\href{https://faculty.washington.edu/rjl/students/ketcheson/thesis.pdf\#page=70}{Conjecture 4.5.1, p.~48}.
+
+\bibitem{glm}
+D.~I. Ketcheson, Computation of optimal monotonicity preserving general linear methods, \emph{Math. Comp.} \textbf{78} (2009), 1497--1513.
+\href{https://www.davidketcheson.info/assets/papers/2009_monotonicity-glms.pdf}{doi:10.1090/S0025-5718-09-02209-1}.
+
+\bibitem{err}
+D.~I. Ketcheson, \href{https://github.com/ketch/quarto-site/blob/46dda6148907188784015c68ed546adb857141c4/papers/2009_monotonicity-glms/index.qmd\#L14-L18}{Errata for the preceding article}, item 1, equations (12), (23) and the range after (24c).
+
+\bibitem{nk}
+A. N\'emeth and D.~I. Ketcheson, Existence and optimality of strong stability preserving linear multistep methods: a duality-based approach, \href{https://arxiv.org/abs/1504.03930v2}{arXiv:1504.03930v2}, 6 April 2016, pp.~19--21.
+\href{https://doi.org/10.48550/arXiv.1504.03930}{doi:10.48550/arXiv.1504.03930}.
+
+\bibitem{bresten}
+C. Bresten, S. Gottlieb, Z. Grant, D. Higgs, D.~I. Ketcheson and A. N\'emeth, Explicit strong stability preserving multistep Runge--Kutta methods, \emph{Math. Comp.} \textbf{86} (2017), 747--769.
+\href{https://www.davidketcheson.info/assets/papers/2017\_msrk.pdf}{doi:10.1090/mcom/3115}.
+\end{thebibliography}
+\end{document}
