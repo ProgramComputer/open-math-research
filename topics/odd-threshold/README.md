@@ -22,6 +22,8 @@ Németh and Ketcheson proved the one-stage case in [Theorem 6.1(i)](https://arxi
 
 🟩 Full · Lean 4.37.1 checks the original order equations and derivative signs on the entire interval.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25634183.svg)](https://doi.org/10.5281/zenodo.25634183)
+
 [Polynomial statement](lean/KPolynomial.lean#L40) · [Proof](lean/KTransfer.lean#L125) · [LP statement](lean/KQuestion.lean#L40) · [LP proof](lean/KSolution.lean#L35) · [Build, audits and review responses](verification.md)
 
 [Blind mathematical and formal review](blind-review.md) · [Independent manuscript review](reader-review.md). Both reviews were agent-assisted.
