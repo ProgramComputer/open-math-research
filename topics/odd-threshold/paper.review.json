@@ -1,0 +1,50 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "05ec7d921e14e5fc85d490472b659fc606a0c19f63a8b2a5c35fcd8f3256fa42",
+    "blind-review.md": "46cf8b0ee68c7d163b9fb78571281f5156e12086143fceace0bf1acb1b7a54ee",
+    "export.json": "72aa33cf55f2bbc29ceec9bebefee281e9e287b7986debdfe26042f9f60f4c75",
+    "lean/KBase.lean": "e96150b3bd8a05a2c01b00b6811cb9c61ea46d940b41a42486ecf22104dac1d7",
+    "lean/KBasis.lean": "2e4a5d3ef6d0e3d21158b7ac9a7d019944d33c99183da19ab8d50fcd0ca7cbaf",
+    "lean/KClose.lean": "be6ede59ea9e9eef11c3a98757727bde7485d0c4a4f24a8aeccce39e948bea31",
+    "lean/KDiv.lean": "8d4cef85f11b9c430a70731de2b9d55568d93f82338542462a464902d6d29971",
+    "lean/KLift.lean": "4536ca00f7e0dcd4a5237c838b8545e5586e569c9d6b12f68983808fa59d931b",
+    "lean/KLinear.lean": "84f9ee706ca968a302fb1b62da66a51141cc4e1ec55952aec844db783dfed0f9",
+    "lean/KOrder.lean": "35ee8342a79cdf4dcd9a757bef45fc4aad9da976c0a1faaf9b455505d09f5bbc",
+    "lean/KPerturb.lean": "48061d08a7fa066618e8ef80572877f70bb2f437bfe9259c7a6a5b311140e34c",
+    "lean/KPolynomial.lean": "3d8d839db9b8d5918a510733e7e660590d8218319f81327870cf0de9fc3ca45f",
+    "lean/KQuestion.lean": "e726c79f54293bc2f207e3fb03b607abc02f5a5d1f26abd518095aeae2584875",
+    "lean/KSep.lean": "c04e93e8883ed0bd858be1b93217a857c98e3e34523a65d4f1fe9929e193b385",
+    "lean/KSepGeometry.lean": "0226a89ec0c805aa16999a61943e7cd506f409d5085d2ee850938f292a9b7874",
+    "lean/KSolution.lean": "aec30f70cf832388b9176b23ae055c7c130fd422026fb610a55fd6a88a655441",
+    "lean/KTail.lean": "d23cfdd1f73f88607cb59c48bd062dc6b902991737d458c617bd8ff6b8a4a817",
+    "lean/KTransfer.lean": "706b6c917d02171aa2bbbcca5c28fbba7950faae097182c0ccd4cdb30d51c92e",
+    "lean/verify.sh": "657c1ba51308f7f2ffb1675c1f8f69f4bdbfd82fddd0e3e580ca88ddf2fa3557",
+    "literature.md": "d541e4c6f672e8eff2d5e0ba9869bc15af1dda3175d33e18e6cf8cd120621399",
+    "polynomial-statement.txt": "1f10037b84fca2230323bb8ebe5a317c00fd4fabf781a2cbe6166408e4d000b0",
+    "polynomial.json": "fb195906cf161c7d71b693177e5ae78b076d208fd83f2bbb29b0d28cf2cade26",
+    "reader-review.md": "de308023ca5512fb2622df092a0331ffe9e0ae516ba6cf0858a36490e934bfa9",
+    "statement.txt": "31fc7c3bd9f7a0b916cd5719e4120a3552acb376261e198d9c1e515dadcf323f",
+    "verification.md": "df27f50e2b7cb1cd10c3e3cdad276f31863264d4928aaf1fa3df67f5437447c1"
+  },
+  "required": [
+    "ProgramComputer",
+    "25 December 2026",
+    "Conjecture 4.5.1",
+    "\\begin{theorem}",
+    "polynomialStabilization",
+    "4.9a",
+    "N\\'emeth",
+    "Uniform exclusion"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "71df64f010787d0c0a084dad24ad28eab006600a53b623acfbcbf5bef007ae53",
+    "paper.pdf": "7b1870210df0d78d6d6d30889462b7731e855f2ba21ec998d02691cee67f3623"
+  }
+}
