@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** for the dimension-free gradient-norm disproof [`Stationarity.resolution`](lean/NResolution.lean). See the [formal question](lean/NQuestion.lean), [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25660411.svg)](https://doi.org/10.5281/zenodo.25660411)
+
 ## What the benchmark misses
 
 Can we tell from the worst-case gradient norm at the last iterate whether averaging will help? [Luner and Grimmer, §3.2.1, p. 12](https://arxiv.org/pdf/2402.12493v4#page=12) raise this question. The norm part of [Anonymous, Conjecture 1, p. 19](https://zenodo.org/records/25459872/files/gradient-descent-averaging-two-steps-0.1.0-candidate.pdf#page=19) proposes that exceeding the Huber benchmark suffices.
