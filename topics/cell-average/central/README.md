@@ -2,6 +2,8 @@
 
 **Partial theorem for [Cui, Ding and Wu, Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** For each $n\in\lbrace 5,7,9,11,13,15\rbrace $, some $\epsilon_n>0$ works for all $|\theta|<\epsilon_n$ and both total degrees $k=2n,2n+1$. A single square attains the optimum over nonnegative polynomials. No explicit lower bound on the interval width is proved. See the [original problem, notation and other ranges](../README.md).
 
+For every sufficiently large even half degree, [the modified rule gives the square bound](even-axis/limit.md) for **all** directional weights. The [axis estimates](even-axis/horizontal.md) handle two nearly canceling oscillations. The [interior estimates](even-axis/localize.md) reduce any other failure to the same radial tests as in odd half degrees. There is no explicit cutoff. See the [independent review and reproduction instructions](even-axis/review/README.md).
+
 For any fixed $\eta>0$, [the unequal-weight proof](aniso-odd/odd.md) covers all sufficiently large odd half degrees $n=\lfloor k/2\rfloor$ with $|\theta|\ge\eta$. Its [radial bound](aniso-odd/radial.md) uses a [numerical certificate](aniso-odd/certificate.md) with explicit error assumptions. See the [independent review and reproduction instructions](aniso-odd/review/review.md). The threshold here may depend on $\eta$.
 
 The [finite certificate](axis/finite/README.md) adds total degrees 34 and 35 at equal weights and in a neighborhood of them. It also bounds the two scaled distances of any interior obstruction in the odd, equal-weight deformation.
