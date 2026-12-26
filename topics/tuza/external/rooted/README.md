@@ -2,7 +2,7 @@
 
 26 December 2026. Agent-assisted mathematical review for [Tuza issue #343](https://github.com/ProgramComputer/open-math-research/issues/343).
 
-**Verdict.** I found no gap in Theorem 1, Lemma 2, the residual and rigidity assertions of Section 4, Theorem 3 or the orientation argument following it. The criterion proves Tuza’s inequality for graphs admitting a nonempty maximum packing with a common reachable member. The general conjecture remains open. The graph arguments are written proofs. The supplied Lean file concerns ten local lemmas. Its source inspection passed and the Linux replay is pending.
+**Verdict.** I found no gap in Theorem 1, Lemma 2, the residual and rigidity assertions of Section 4, Theorem 3 or the orientation argument following it. The criterion proves Tuza’s inequality for graphs admitting a nonempty maximum packing with a common reachable member. The general conjecture remains open. The graph arguments are written proofs. The supplied Lean file concerns ten local lemmas. Source inspection and the [Linux replay](https://github.com/ProgramComputer/open-math-research/actions/runs/51926579231) passed.
 
 I reviewed [Magicalliuning, *Rooted triangle packings, induced trees and an obstruction at two distinct edges*](https://gist.github.com/Magicalliuning/f869b3dcec423417e1a25ca7a3330675/1bf2df1bfe0d29d3dcf78bb575e9a44777417e8c#file-proof-md), revision `1bf2df1bfe0d29d3dcf78bb575e9a44777417e8c` of 12 December 2026. The author credits OpenAI Codex. This review checks the argument in that revision independently of its Lean file. It makes no priority claim.
 
@@ -98,3 +98,13 @@ The author specifies Linux and Lean 4.33.1 but supplies no Mathlib revision or L
 1. From this directory, use Bash, curl and Python 3 to run `bash check.sh --source-only`. The [audit script](check.sh) fetches the exact revision and checks three SHA-256 digests before inspecting the source. It checks the import, theorem names, axiom queries and shell syntax. This step passed on 26 December.
 2. For the full replay, use an isolated x86-64 Linux runner with the preceding tools, Git, a C toolchain, tar, zstd, GNU coreutils, network access and space for the Lean release and Mathlib cache. Run `bash check.sh`. The script verifies the compiler archive, Mathlib commit and dependency pins. It requests `lake exe cache get Mathlib.Tactic` and runs the author’s unchanged `bash verify.sh --local-only` in the Lake environment.
 3. Inspect the ten theorem types and axiom reports printed after importing the compiled module. The author’s gate accepts only axiom-free proofs or subsets of `propext`, `Classical.choice` and `Quot.sound`. A successful run should print `PASS 10 local Lean lemmas` and exit successfully after the import and dependency checks. This would establish only the local formal scope shown above.
+
+## Linux outcome
+
+The [26 December run](https://github.com/ProgramComputer/open-math-research/actions/runs/51926579231/job/160545820536) checked all pinned hashes, the ten local lemmas, the imported theorem types and the dependency commits. The axiom report from the compiled module agreed with the source build.
+
+- `RootedPacking.no_entry` used no axioms.
+- `cyclic_reduction`, `side_counts`, `even_path` and `distinct_ports` used `propext` and `Quot.sound`.
+- `survive`, `dirty_bound`, `two_exits`, `replace_two` and `residual` used `propext`, `Classical.choice` and `Quot.sound`.
+
+These are the ten local declarations listed above. The graph-level result rests on the written argument.
