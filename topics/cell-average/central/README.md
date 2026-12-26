@@ -1,6 +1,10 @@
 # Positive cubature near equal directional weights
 
-**Partial theorem for [Cui, Ding and Wu, Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** For each $n\in\lbrace 5,7,9,11,13,15\rbrace $, some $\epsilon_n>0$ works for all $|\theta|<\epsilon_n$ and both total degrees $k=2n,2n+1$. A single square attains the optimum over nonnegative polynomials. No explicit lower bound on the interval width is proved. See the [original problem, notation and other ranges](../README.md).
+**Current status.** The [proposed proof for all degrees and weights](../assembly/README.md) uses the continuation argument below, with a modified auxiliary polynomial for even half-degrees, under the [arithmetic assumptions](../assembly/audit.md). The [formal reduction](../lean/README.md) is partial. The earlier results below document the development of the constructions.
+
+## Earlier results
+
+**Partial theorem for [Cui, Ding and Wu, Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** For each $n\in\lbrace 5,7,9,11,13,15\rbrace$, some $\epsilon_n>0$ works for all $|\theta|<\epsilon_n$ and both total degrees $k=2n,2n+1$. A single square attains the optimum over nonnegative polynomials. No explicit lower bound on the interval width is proved. See the [original problem, notation and other ranges](../README.md).
 
 **All sufficiently large total degrees, uniformly in the directional weights.** Write $n=\lfloor k/2\rfloor$. For odd $n$, the [near-equality analysis](odd-close/near.md) and the unequal-weight argument below together exclude a first loss of positivity along every sequence with $n\to\infty$. See the [independent review](odd-close/review/review.md). Combining this with the even case leaves only finitely many degrees. The cutoff for odd half-degrees remains ineffective.
 

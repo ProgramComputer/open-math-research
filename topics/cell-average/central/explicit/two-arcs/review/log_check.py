@@ -65,7 +65,7 @@ def small(p, q):
 
 two_lo, two_hi = small(2, 1)
 worst = 0
-assert len(pairs) > 40000
+assert len(pairs) == 59620
 for line in pairs:
     x, y = map(float.fromhex, line.split())
     assert 2 <= x <= 19000
@@ -77,6 +77,6 @@ for line in pairs:
     r, s = y.as_integer_ratio()
     assert lo <= hi and S % s == 0
     worst = max(worst, r*(S//s)-lo, hi-r*(S//s))
-assert worst * 10**12 < S
+assert worst * 10**16 < 9*S
 print(len(pairs), "distinct binary64 inputs including extra boxes")
-print("absolute error bound", worst, "/", S, "< 1e-12")
+print("absolute error bound", worst, "/", S, "< 9e-16")

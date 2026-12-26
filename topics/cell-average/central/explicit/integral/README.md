@@ -2,7 +2,7 @@
 
 **Partial theorem.** In [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20), take total degree $k$ with $n=\lfloor k/2\rfloor$ **even** and $n\ge 2^{20}$. For every $-1\le\theta\le1$, the optimum over nonnegative polynomials on the square is attained by one square. This covers $k=2n$ and $2n+1$ for each such $n$. The earlier [asymptotic argument](../../even-axis/limit.md) did not specify a cutoff. This one uses a different auxiliary polynomial and a real projection.
 
-**Formal verification — ⬜ None.** ProgramComputer with OpenAI Codex. Both the [uniform comparison](../limitgap/review.md) and the [sign certificate](review.md) passed independent agent-assisted review. The computation assumes the arithmetic described in [sample accuracy](accuracy.md#3-propagation-through-the-sampled-formula). The theorem gives a sufficient cutoff. We do not claim it is sharp or that the construction is an efficient solver. See [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726) for the open ranges.
+**Formal verification — ⬜ None.** ProgramComputer with OpenAI Codex. Both the [uniform comparison](../limitgap/review.md) and the [sign certificate](review.md) passed independent agent-assisted review. The computation assumes the arithmetic described in [sample accuracy](accuracy.md#3-propagation-through-the-sampled-formula). The theorem gives a sufficient cutoff. We do not claim it is sharp or that the construction is an efficient solver. See [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726) for the current status.
 
 ## How the proof fits together
 
@@ -33,6 +33,6 @@ python3 -B plain.py 3 > direct.txt
 python3 -B review/check.py direct.txt
 ~~~
 
-The argument `3` sets the thread count for disjoint groups of rows. Expect the same bounds within rounding. The [independent review](review.md#reproduction) also gives 220 sample comparisons using a different fundamental matrix and quadrature rule. With `libm` Bessel functions available run `python3 -B review/samples.py`. The largest observed discrepancy was below $2.70\cdot10^{-6}$.
+The [ordered output](direct.txt) passed the checks above and the [stricter test for the odd tail](../../odd-exchange/odd-transfer/review/rational.py). Both losses are below $.134$. The argument `3` sets the thread count for disjoint groups of rows. Expect the same bounds within rounding. The [independent review](review.md#reproduction) also gives 220 sample comparisons using a different fundamental matrix and quadrature rule. With `libm` Bessel functions available run `python3 -B review/samples.py`. The largest observed discrepancy was below $2.70\cdot10^{-6}$.
 
 The review prompted an explicit rounding count for the concatenated dot products. See the [arithmetic record](accuracy.md). Both methods use the same radial formulas and fixed-point transfers.
