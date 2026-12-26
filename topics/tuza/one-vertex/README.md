@@ -46,7 +46,13 @@ The [independent agent-assisted review](extension-review.md) checked the revised
 
 ### A test on arbitrary matchings in a link
 
-Take a matching in any link of the smallest exceptional graph. Delete the matching, then discard all edges with neither endpoint on the matching. The remaining graph [requires at least as many vertices to cover its edges as there were matched pairs](weak-endpoint.md).
+**Strict endpoint theorem.** Choose any vertex of a [smallest exceptional graph](exposure.md) under the hereditary joint assertion. Take a nonempty matching $M$ in its link. Delete $M$ and discard all edges touching no endpoint of $M$. The remaining graph requires [a vertex cover](strict-endpoint.md) of size at least $|M|+1$, even if it still contains triangles.
+
+The [comparison with the twelve proposed supports](core-comparison.md) explains the earlier results of AI Math Experiments for the same core in a first failure. In particular, that work already gave pair avoidance, minimum degree five and an exclusion for links with two hubs. Shi proved the strict matching test for the first failure itself. The result here concerns the smaller graph with cover number $2\nu-1$. It does not exclude all such graphs.
+
+The proof uses the [five-clique exposure theorem](five-exposure.md) and the [classified remainder exclusion](no-classified-endpoint.md). It then [recovers the support](full-support.md), [excludes unavoidable edges](unavoidable-endpoint.md) and [rules out the last shapes](strict-endpoint.md). See the independent agent-assisted reviews of [exposures](exposure-review.md) and [strictness](strict-review.md). The latter records the correction when the center lies inside the remaining component. Run `python3 -B check_exposures.py` and `python3 -B check_strict.py` here with Python 3 and assertions enabled for the finite checks. No Lean or Rocq verification.
+
+**Earlier steps.** Take a matching in any link of the smallest exceptional graph. Delete the matching, then discard all edges with neither endpoint on the matching. The remaining graph [requires at least as many vertices to cover its edges as there were matched pairs](weak-endpoint.md).
 
 The cost is [strictly larger](residual-endpoint.md) for every nonempty matching in one link component that leaves that component triangle-free upon deletion. This includes every nonempty matching when the component was already triangle-free. [Two examples](endpoint-review.md) explain why checking only maximum matchings can miss a violation. The independent agent-assisted review caught a missing case when the support was a wheel and the link met only its rim. Section 5 now treats that case. Run `python3 -B check_endpoints.py` here with assertions enabled for the examples and finite checks. No Lean or Rocq proof.
 

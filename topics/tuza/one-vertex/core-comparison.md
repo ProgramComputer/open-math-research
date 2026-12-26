@@ -1,0 +1,26 @@
+# Comparison with the twelve proposed supports of AI Math Experiments
+
+26 December 2026. This note concerns the scope of the [strict endpoint theorem](strict-endpoint.md). It makes no priority or formal verification claim.
+
+AI Math Experiments, *Structural Results, Reductions, and Obstructions for Tuza’s Triangle Packing–Covering Conjecture*, 17 November 2026, [Chapter 7](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/papers/tuza-1-26-synthesis/manuscript.md#L398-L425), proposes the twelve-support statement $R_{12}$ for single-edge-resilient graphs at slack one. A graph is single-edge resilient if its packing number does not decrease on deleting any one edge. Slack one means $\tau=2\nu-1$, called near-tight here. Their [Chapter 8](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/papers/tuza-1-26-synthesis/manuscript.md#L429-L506) selects a smallest qualifying support $Q$ outside the twelve models inside a hypothetical first failure of the joint assertion. The report describes those investigations as AI-developed and internally reviewed.
+
+## 1. Which core is being studied?
+
+**Proposition 1.** Let $S$ be a nonempty single triangle component with $\tau(S)=2\nu(S)-1$. Assume the joint assertion on all its subgraphs, as holds for a proper subgraph of a first failure. The following conditions are equivalent.
+
+1. $S$ is single-edge resilient and is outside the twelve models of AI Math Experiments.
+2. $S$ is not the five-wheel and has $r(S)\le\nu(S)-2$, where $r$ is the maximum total rank of edge-disjoint four-cliques and five-cliques, of ranks one and two respectively.
+
+**Proof.** An edge in every maximum packing would leave a classified graph of packing number $\nu(S)-1$ upon deletion, by [Shi’s one-edge lemma](https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Sparse.tex#L2397-L2414). Its units already have total rank $\nu(S)-1$. Thus the second condition gives resilience.
+
+In the nine star models with a central four-clique, the attached units alone have total rank one short of the packing number. Indeed the packing number is at most one plus the sum of their ranks by assigning each triangle to one constituent clique. That bound is attained by avoiding the shared edge in each attached unit. For two five-cliques sharing one edge the packing number is four by the same argument, and one five-clique together with a four-clique avoiding the shared edge in the other gives rank three. The five-clique missing one edge has packing number two and contains a four-clique. The remaining model is the five-wheel. This proves that the second condition excludes all twelve models.
+
+Conversely $r(S)\le\nu(S)-1$, as every cover must pay at least twice the rank on the units. Under single-edge resilience and equality in this inequality, [the shape list in Lemma 5](bipartite-core.md) applies. A central four-clique with pairwise intersecting attachment edges gives one of the star models unless there are three attachment edges forming a triangle. In that case minimum covers of the attached units containing their shared edges already meet every central face. The resulting cost $2(\nu(S)-1)$ contradicts near-tightness. A central five-clique with one attachment gives two five-cliques, or a star model with the roles reversed. A five-clique missing one edge is itself on the list. This proves the converse. $\square$
+
+Thus within a fixed first failure, minimizing the exceptional graph by edge count gives the same candidates as their choice of $Q$. Indeed every classified component and every edge outside the triangle support can be dropped in this minimization, by additivity. The equivalence does not assert $R_{12}$ for arbitrary graphs.
+
+## 2. Earlier results and the endpoint condition
+
+Chapter 8 already reports avoidance of every pair by a maximum packing of $Q$, the cover and packing numbers after deleting any triangle, inclusion of every triangle in some minimum cover, minimum degree at least five and vertex cover number at least three in every link. In particular [Appendix B, BP066–BP068](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/papers/tuza-1-26-synthesis/manuscript.md#L8756-L9062) treats links $K_{2,t}$ with or without the edge joining the two hubs. [Lemma 2 of the support theorem](full-support.md) gives another proof of the case with that edge under the present hypotheses. These earlier conclusions are credited independently of the arguments used here.
+
+The [endpoint theorem](strict-endpoint.md) gives the stronger restriction that **every nonempty link matching** leaves more than its size in cover cost even when one charges only remaining edges touching the matched vertices. [Shi’s Lemma 2.3](https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Sparse.tex#L247-L271) establishes the corresponding statement for the first failure itself. Here it holds at the second minimum, where one unit of slack can leave a near-tight graph after a balanced reduction. Neither the selected triangle remainder nor a general near-tight graph is assumed to be this second minimum.
