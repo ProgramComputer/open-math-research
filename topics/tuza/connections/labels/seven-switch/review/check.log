@@ -1,0 +1,13 @@
+1 owners 1 orbits 1 systems
+2 owners 2 orbits 2 systems
+3 owners 5 orbits 9 systems
+4 owners 16 orbits 97 systems
+5 owners 56 orbits 2214 systems
+6 owners 282 orbits 89105 systems
+7 owners 1865 orbits 5593833 systems
+Counts by first successful test or exception [(0, 4552833), (1, 188190), (2, 675150), (3, 177660)]
+Exceptional orbits 45 bad prescriptions on representatives 328
+Minimum blocking sizes [(3, 2), (4, 271), (5, 55)]
+Row 22 prescription 36 04 12 13 25 58 68 blocked by (0, 4, 5)
+Row 22 prescription 36 47 12 13 25 58 68 blocked by (0, 3, 4)
+PASS

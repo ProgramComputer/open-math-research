@@ -9,4 +9,5 @@ do
   (cd "$(dirname "$task")" && python3 -B "$(basename "$task").py")
 done
 (cd transport && python3 -B verify.py | diff -u verify.log - && python3 -B review/check.py | diff -u review/check.log -)
+bash ../labels/seven-switch/check.sh
 echo PASS
