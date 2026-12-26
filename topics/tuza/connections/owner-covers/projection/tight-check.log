@@ -1,0 +1,7 @@
+triangle 3 3 3 3
+diamond-1 6 8 2 8
+diamond-2 9 13 1 13
+diamond-3 12 18 0 18
+Havel-1 9 13 1 13
+Havel-2 12 18 0 18
+triangle-dominated-six 12 18 0 18
