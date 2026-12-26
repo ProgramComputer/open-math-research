@@ -4,6 +4,8 @@
 
 **Formal verification — ⬜ None.** ProgramComputer used OpenAI Codex for research, exposition and independent agent-assisted reviews. These proofs combine mathematical arguments with exact computations. No priority claim.
 
+For all sufficiently large odd $n$, the [corner analysis](axis/README.md) proves the equal-weight case and hence a degree-dependent neighborhood of equal weights. It gives no explicit threshold.
+
 ## Why is the center different?
 
 Subtract the predicted boundary contribution from the area integral. A positive rule for this difference must put every node on the zeros of every maximizing square root. At equal directional weights and odd $n$, two independent polynomials maximize the boundary ratio. Their common zeros leave no freedom in the rule. Away from equal weights one polynomial drops out. The [perturbation proof](interior.md) supplies many positive rules and describes when the optimizer is unique.
