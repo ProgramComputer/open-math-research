@@ -24,6 +24,8 @@ Write $U=W(e_N)$ and let $U_1$ be the worst endpoint gap on the line.
 * [Sharp scalar crossings](saturation.md). Fix a prefix, a distinguished step $1+b>1$, and a suffix. Call the crossing sharp if the scalar witness crossing zero at this step attains $U$. A prefix interval and the suffix benchmark test characterize all such $b$. Only the smallest sharp value can still obstruct averaging above $B$. For the prefix $(3/2,7/4,3/4)$ the [finite-pair test](finite-gap.md) fails to imply the primitive condition, yet averaging improves the endpoint throughout its sharp range, including the smallest value. [Finite-pair review](finite-gap-review.md) and [interval review](saturation-review.md).
 * [Endpoint variation](dual/variation.md) and [terminal contact](dual/terminal.md). If averaging fails above $B$, each previous lifted value on an obstructing trajectory is strictly larger than the last one. All maximizers share a tight terminal interpolation constraint at the minimizer, and their gradient affine hulls contain zero.
 * [Every optimal affine output](dual/affine-output.md) has an explicit formula in terms of an optimal dual for the shorter history problem. If the endpoint minimizes worst-case error over **affine** combinations, each step obeys $h_i<2+\sum_{j<i}h_j$. The argument leaves open the corresponding question for convex combinations. The [independent review](dual/review.md) also treats sharp final crossings.
+* [Gradient runs](wedge/block-star.md). In a hypothetical obstruction, after eliminating flow out of the final site, some positive dual arc must join two distinct runs before the last run. This holds for all positive steps.
+* [Three contact gradients](wedge/three.md) and [one noncontact](wedge/noncontact.md). When all steps lie in $[1,2]$, any obstructing maximizer must use at least four distinct gradients, even if it revisits some of them. The [independent review](wedge/review.md) also gives a separate proposed geometric argument in one case.
 
 **Still open.** Can an endpoint maximizer above $B$ minimize the objective over its iterate hull at the smallest sharp crossing for another prefix? What if $U$ exceeds $B$ and every single-crossing witness? The scalar argument also leaves larger steps open on the line. These results concern the objective gap only.
 
@@ -40,6 +42,9 @@ Use Python 3.10 or later with assertions enabled. The following commands use onl
 | [`python3 -B check_finite_gap.py`](check_finite_gap.py) | Scaled weak and primitive residuals `11650` and `-290` |
 | [`python3 -B dual/check_affine.py`](dual/check_affine.py) | `Exact prefix tests 3600` |
 | [`python3 -B dual/check_review.py`](dual/check_review.py) | `Full quadratic probes and prefix tests (116, 13)` and the terminal kernel and certificate checks |
+| [`python3 -B wedge/check_rows.py`](wedge/check_rows.py) | Initial, strict, alternating and reduced identities pass |
+| [`python3 -B wedge/check_review.py`](wedge/check_review.py) | Includes 192 strict row tests and 56 block pivots |
+| [`python3 -B wedge/check_geometry.py`](wedge/check_geometry.py) | 790 geometries, 3160 benchmark tests and 3160 interpolable line maximizers |
 
 The [sharp-crossing checker](check_saturation.py) additionally needs SymPy 1.14.0. With `uv` available, run
 
