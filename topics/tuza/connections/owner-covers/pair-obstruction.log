@@ -1,0 +1,5 @@
+units ['pqsy', 'pqtx'] packed ['xtp', 'ysp', 'xab', 'xcd', 'yae', 'ycf'] demands ['abe', 'cdf']
+triangle count 26
+packing 6 cover 7
+matches (1, 1, 0) savings 6 required 8
+matches (2, 0, 0) savings 5 required 8

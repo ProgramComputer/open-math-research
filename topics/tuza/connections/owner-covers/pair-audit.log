@@ -1,0 +1,4 @@
+K4 packing/request tests 32
+K5 packing/request tests 960
+Cut fee 679 ordered triples, maximum per mark 80771/1179648 at (3, 3, 3)
+Joint fee 497419 ordered arrays, minimum slack/W 19/22176 at (edge, degree) [(0, 1), (1, 1), (2, 3)]

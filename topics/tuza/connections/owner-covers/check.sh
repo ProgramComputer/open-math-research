@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 -B -c 'import sys
+if sys.version_info < (3,10) or not __debug__: raise SystemExit("Use Python 3.10 or later with assertions enabled")'
+python3 -B fee.py | diff -u fee.log -
+python3 -B joint.py | diff -u joint.log -
+for test in pair-audit pair-obstruction pair-bipartite bipartite-review; do
+    python3 -B "$test.py" | diff -u "$test.log" -
+done
+echo PASS

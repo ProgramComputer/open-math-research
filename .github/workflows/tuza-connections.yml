@@ -76,3 +76,6 @@ jobs:
       - name: Check shared edges and the six-owner reduction
         working-directory: topics/tuza/connections/labels
         run: bash verify.sh
+      - name: Check cut costs and bipartite blocks of owner positions
+        working-directory: topics/tuza/connections/owner-covers
+        run: bash check.sh
