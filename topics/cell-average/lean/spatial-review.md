@@ -1,0 +1,30 @@
+# Independent review of the parity optimizer and spatial reduction
+
+26 December 2026. Agent-assisted review of the optimizer manuscript fragment and Lean sources, the Legendre and auxiliary modules, and the connection to the existing family theorem. I compared the target with Cui, Ding and Wu's [Conjecture 3.2, §3.7, printed p. 20](https://arxiv.org/pdf/2212.05045v1#page=20). I did not rebuild or replay the proofs.
+
+**Verdict.** The optimizer, the auxiliary equations and `CellAverage.via_spatial : SpatialTest` pass mathematical and source review. For $n=\lfloor k/2\rfloor\ge2$, the remaining hypothesis of the spatial reduction is `Exclusion n`. I found no circular reliance on the desired cell-average inequality.
+
+## Optimizer
+
+* `via_block_path` constructs the unique corner-normalized optimizer for $n>0$ and $0<u\le1$ within the block of polynomials of total degree at most $n$, of parity $n$ in $x$ and even in $y$. A trial with $D_n=P_{n+1}'$ makes the quotient set nonempty. Coefficient normalization keeps a nonzero limit. Passing to the limit in the equation with denominators cleared and using strict area positivity rules out a zero boundary denominator. The same compactness argument with varying $u$ gives continuity of the rate.
+* First variation uses nonnegativity on squares **in the block**. Every other test monomial pairs to zero by symmetry. This proves `annQ` against all polynomials of total degree at most $n$. The separate unrestricted theorem `via_square_corner` assumes `CornerCondition`. The block proof establishes its own corner property.
+* Write $a$ for `blockRate n u`, $c=(1+u)a$, $d=(1-u)a$ and $\kappa_j=(j+1)(j+2)/2$. The trial bound $c\kappa_n+d\le1$ gives $d\kappa_n<c\kappa_n<1$ for $0<u<1$. The product of the two tilted forms is positive definite by the trace bound and the Schur complement argument. On an optimizing square its value is $cd\thinspace q(1,1)^2$ by parity, so the corner cannot vanish.
+* At $u=1$ the horizontal slices all attain the trace bound. Their differences lose the leading $x$ coefficient by total degree. The strict lower-degree bound forces those differences to vanish. The endpoint proof supplies exact degree and excludes a corner zero. Stationarity makes the null space linear, so injectivity of corner evaluation on it gives uniqueness. Dividing by a nonzero limiting corner yields continuity of the normalized optimizer. Trial equality identifies $2a(1)\kappa_n=1$ and $q_1=D_n/\kappa_n$.
+
+## Auxiliary equation and correction
+
+The Legendre recurrence gives parity, normalization and orthogonality. The derivative reproduces the endpoint moments of its parity through exponent $j+1$ at index $j$. This last exponent is useful in `partial_telescope`. For odd $n$, the kernel differences cancel when the test's $x$ exponent is below the next even index. Otherwise the total-degree bound puts the $y$ exponent in the reproducing range. The shifted kernel term then cancels the corner correction on tests through degree $n-1$. For even $n$ every product has factor degree bounds summing to $n+1$. Tilted orthogonality kills one factor, and the three corner contributions cancel for every bend. Both constructions have total degree at most $n+1$.
+
+`auxiliary` has a range hypothesis. `block_range` proves it on the whole parameter interval. The odd kernel uses only indices below $n$ in $x$, avoiding the possible equality $c\kappa_n=1$ at $u=1$. For $n\ge2$, the indices $0,n-2$ in $x$ and $2$ in $y$ give positive factors $1-c$, $1-c\kappa_{n-2}$ and $1-6d$ in the bend denominator. The remaining factors are positive since $n\ge2$. Thus continuity in `NearAux` and `Bend` uses no division at a pole.
+
+For even $n=2m$, set $z=1/c$ and $t=d/c$. In [equation (1) of the horizontal estimate](../central/effective-even/horizontal.md), $M=\kappa_n$ and $C_{m-1}=\kappa_{n-2}$. Dividing $\delta,z-t,z-1,\zeta$ by $z$ gives $1-c\kappa_n,1-d,1-c,1-c\kappa_{n-2}$ respectively. Substituting $1/K=n(n-1)/((2n+1)(2n-1))$ gives exactly `bend`. This checks the formula. Identifying the written all-square optimum with the optimum in this block uses the separate [angular argument](../central/angular.md). The Lean reduction needs no such identification and imports no horizontal exclusion estimate.
+
+## Scope
+
+At $u=1$ the bend vanishes. `initial_aux` gives $P_{n+1}(y)+q_1(x)v(y)$ with $v=0$ for odd $n$ and $v=-y$ for even $n$. The exact leading coefficient condition comes from `via_block_end`. In `Spatial.lean`, `via_spatial` constructs `RowFamily` using the continuous block optimizer, `second`, and the block rate. Its sole use of the exclusion hypothesis supplies `RowFamily.exclude`. `via_family` then gives the initial nodes and invokes continuation.
+
+`Exclusion` asks that every common zero in the closed square at every $0<u<1$ be interior and have nonzero integrated divided-difference determinant. The quantifier over normalized block optimizers has a witness at each such $u$ by `via_block_path`. The Lean implication leaves this hypothesis open, including at points where the Jacobian might vanish.
+
+Under this hypothesis, the conclusion `OriginalOCAD.AtDegree` gives equality of the infima over nonnegative polynomials and squares and attainment by a nonzero square for all $-1\le\theta\le1$ at the specified total degree. It uses the paired edge means of [equation (3.20)](https://arxiv.org/pdf/2212.05045v1#page=12), assigns $+\infty$ at zero denominator as in [Lemma 3.20](https://arxiv.org/pdf/2212.05045v1#page=16) and includes odd degrees $2n+1$. The reduction leaves $k=1,2,3$ and the tensor-product space outside its scope. It does not prove the original conjecture unconditionally.
+
+**Readability.** The two-page optimizer fragment explains the role of the parity restriction, the separate endpoint treatment and the two normalizations. The rendered equations are legible. In the assembled paper the parity subspace should keep a distinct name from the full polynomial space, and the Legendre norm formula should have a reference or an earlier derivation.

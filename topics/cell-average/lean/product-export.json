@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "a69ba4b688a77e19b1d911c9d7bef1764c3c834184ee0476f4c3b7f03a3ae63d",
+  "declaration_count": 9790,
+  "reachable_declarations": 9790,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "CellAverage.via_product_pos : CellAverage.ProductPosTest"
+}

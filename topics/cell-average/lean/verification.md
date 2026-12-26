@@ -1,4 +1,4 @@
-# Verification of four cell-average reductions
+# Verification of five cell-average reductions
 
 **26 December 2026. Partial coverage of [Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** [CellAverage.reduction](Reduction.lean) proves [CellAverage.OpenReduction](OpenTest.lean). For each degree separately, the proposed rules at $0<u<1$ imply both the equality of the two infima and existence of a common nonzero square minimizer for every $-1\le\theta\le1$. The [intersection and continuation arguments](continuation.md) now provide those rules under explicit hypotheses. No unconditional construction for every degree and weight is claimed.
 
@@ -6,7 +6,7 @@
 
 The [independent specification](OriginalOCAD.lean) was written, compiled and hashed before comparison. Its author proved the [equivalence](CompareOCAD.lean) to the table formulation including all zero-denominator cases. See the [comparison record](statement-review.md). Another agent inspected the original 23 sources and the precise implication against the preprint in the [reduction review](reduction-review.md).
 
-I compiled the [75 pinned files](sources.sha256) with warnings as errors on macOS arm64 using cached dependencies. The local cache combines two sparse trees, one without Git metadata. I could verify the revision in the other tree. The clean Linux job below enforces the pin and checks for changes in each dependency.
+I compiled the [120 pinned files](sources.sha256) with warnings as errors on macOS arm64 using cached dependencies. The local cache combines two sparse trees, one without Git metadata. I could verify the revision in the other tree. The clean Linux job below enforces the pin and checks for changes in each dependency.
 
 | Component | Revision |
 |---|---|
@@ -23,6 +23,10 @@ The [statement export](statement.txt) matched the first 31,038,761 bytes of the 
 
 The [polynomial family test](FamilyTest.lean) replaces the initial list of nodes by conditions on one-dimensional polynomials. It uses exact degree in the first variable. The alternative `via_row_max` establishes the same starting assertion from square positivity. See the [proof](start-rank.md), [independent rank review](rank-review.md) and [independent starting-node review](start-review.md). Both reviews were agent-assisted. The 17 starting sources include `RowAudit.lean`, called `Audit.lean` in the review packet.
 
+## The specified polynomial family
+
+[SpatialTest](SpatialTest.lean) uses the rate restricted to a fixed parity and quantifies over all normalized optimizers there. [BlockPathTest](BlockPathTest.lean) supplies one such optimizer at every $0<u\le1$ and proves uniqueness. The test therefore cannot pass vacuously because the optimizer does not exist. [Spatial](Spatial.lean) constructs every field of [RowFamily](FamilyTest.lean) except the exclusions from these and the auxiliary lemmas. Its only extra input for $k\ge4$ is `Exclusion (k/2)`. See the [proof](spatial.md) and [agent-assisted independent review](spatial-review.md).
+
 ## Current audit totals
 
 Each row gives the checked theorem, its separate type, the matched statement prefix in bytes and two replay counts. Nanoda counted every declaration reachable from the target, including its type. The last column is the count reported by Lean4Lean.
@@ -38,8 +42,14 @@ Each row gives the checked theorem, its separate type, the matched statement pre
 | [via_row_bridge](RowBridge.lean) | [RowBridgeTest](RowBridgeTest.lean) | [29,755,414](bridge-statement.txt) | [10,501](bridge-export.json) | 9,639 |
 | [via_row_max](RowMax.lean) | [RowMaxTest](RowMaxTest.lean) | [29,756,492](max-statement.txt) | [10,513](max-export.json) | 9,651 |
 | [via_family](Family.lean) | [FamilyTest](FamilyTest.lean) | [30,333,404](family-statement.txt) | [12,133](family-export.json) | 11,211 |
+| [legendre_tilted](Tilted.lean) | [LegendreTest](LegendreData.lean) | [17,961,952](tilted-statement.txt) | [8,247](tilted-export.json) | 7,514 |
+| [scaled_test](Scaled.lean) | [ScaledTest](ScaledTest.lean) | [26,955,482](scaled-statement.txt) | [9,999](scaled-export.json) | 9,181 |
+| [auxiliary](AuxAnn.lean) | [AuxTest](AuxTest.lean) | [26,976,757](aux-statement.txt) | [8,372](aux-export.json) | 7,637 |
+| [via_product_pos](ProductStrict.lean) | [ProductPosTest](BlockTest.lean) | [24,205,993](product-statement.txt) | [9,790](product-export.json) | 8,965 |
+| [via_block_path](BlockPath.lean) | [BlockPathTest](BlockPathTest.lean) | [32,647,199](block-statement.txt) | [11,531](block-export.json) | 10,627 |
+| [via_spatial](Spatial.lean) | [SpatialTest](SpatialTest.lean) | [33,155,227](spatial-statement.txt) | [12,587](spatial-export.json) | 11,657 |
 
-All nine closures contained precisely the reachable declarations. Each separately exported statement matched the beginning of the proof export byte for byte. Lean, Nanoda and Lean4Lean accepted each export. In every audit the only axioms were `propext`, `Classical.choice` and `Quot.sound`. The printed axiom checks agreed. The local run used fresh project modules, the cached dependencies described above and the driver’s build and audit commands. It discarded intermediate exports after the checks to conserve disk space. The workflow retains those exports. Type identity does not establish that the proposed polynomial family meets the input conditions.
+All fifteen closures contained precisely the reachable declarations. Each separately exported statement matched the beginning of the proof export byte for byte. Lean, Nanoda and Lean4Lean accepted each export. In every audit the only axioms were `propext`, `Classical.choice` and `Quot.sound`. The printed axiom checks agreed. The local run used fresh project modules, the cached dependencies described above and the driver’s build and audit commands. It discarded intermediate exports after the checks to conserve disk space. The workflow retains those exports. Type identity does not establish the two geometric exclusions.
 
 ## Reproduce the check
 
@@ -49,10 +59,10 @@ Use Bash, Git, Python 3, `sha256sum`, the pinned Lean distribution and a C++ bui
 (cd topics/cell-average/lean && sha256sum -c sources.sha256)
 out="$(mktemp -d)/check"
 USE_MATHLIB_CACHE=1 bash topics/cell-average/lean/verify.sh "$out"
-for prefix in '' intersection- path- rank- roots- start- bridge- max- family-; do
+for prefix in '' intersection- path- rank- roots- start- bridge- max- family- tilted- scaled- aux- product- block- spatial-; do
   cmp "topics/cell-average/lean/${prefix}statement.txt" "$out/${prefix}statement.log"
   cmp "topics/cell-average/lean/${prefix}export.json" "$out/${prefix}summary.json"
 done
 ```
 
-The [driver](verify.sh) exports the specifications before their corresponding proofs. Expect nine `PASS` lines, each naming Lean, Nanoda and Lean4Lean. All 18 comparisons should exit silently with status zero on the pinned Linux build.
+The [driver](verify.sh) exports the specifications before their corresponding proofs. Expect fifteen `PASS` lines, each naming Lean, Nanoda and Lean4Lean. All 30 comparisons should exit silently with status zero on the pinned Linux build.

@@ -36,6 +36,19 @@ build FirstJet ShiftFree SplitDegree JointNull SplitRank SimpleRows FullLayer Si
 build RowFinite RowInterval RowOrthogonal RowRoots RowMoment RowCardinal RowPair
 build RowStart RowSkew RowBridge RowMax RowAudit
 build TailLogic NodeWeight SelectNodes CloseNode CloseAll OpenNodes Connected ContinueRule Family
+build LegendreData ScaledTest AuxTest MaxTest BlockTest BlockPathTest MaxEndTest SpatialTest
+"$tools/leanexport" LegendreData -- CellAverage.LegendreTest > tilted-statement.ndjson
+"$tools/leanexport" ScaledTest -- CellAverage.ScaledTest > scaled-statement.ndjson
+"$tools/leanexport" AuxTest -- CellAverage.AuxTest > aux-statement.ndjson
+"$tools/leanexport" BlockTest -- CellAverage.ProductPosTest > product-statement.ndjson
+"$tools/leanexport" BlockPathTest -- CellAverage.BlockPathTest > block-statement.ndjson
+"$tools/leanexport" SpatialTest -- CellAverage.SpatialTest > spatial-statement.ndjson
+build LegDegrees LegParity LegMoments Tilted DerTrial RowTrace Scaled
+build MaxRate MaxCompact MaxVariation MaxAttain MaxContinuity MaxCorner MaxAlong
+build BlockProject BlockRate BlockAttain BlockAlong ProductSchur ProductSlices ProductStrict
+build BlockBound MaxSlices MaxOnlyX BlockPath BlockRange
+build PairTensor Reproduce EdgeKernel CancelRow EvenAux AuxAnn
+build NearRow NearAux InitialAux Bend Spatial
 
 audit() {
   local mod="$1" theorem="$2" spec="$3" prefix="$4"
@@ -80,3 +93,9 @@ audit RowStart CellAverage.via_row_start CellAverage.RowStartTest "start-"
 audit RowBridge CellAverage.via_row_bridge CellAverage.RowBridgeTest "bridge-"
 audit RowMax CellAverage.via_row_max CellAverage.RowMaxTest "max-"
 audit Family CellAverage.via_family CellAverage.FamilyTest "family-"
+audit Tilted CellAverage.legendre_tilted CellAverage.LegendreTest "tilted-"
+audit Scaled CellAverage.scaled_test CellAverage.ScaledTest "scaled-"
+audit AuxAnn CellAverage.auxiliary CellAverage.AuxTest "aux-"
+audit ProductStrict CellAverage.via_product_pos CellAverage.ProductPosTest "product-"
+audit BlockPath CellAverage.via_block_path CellAverage.BlockPathTest "block-"
+audit Spatial CellAverage.via_spatial CellAverage.SpatialTest "spatial-"
