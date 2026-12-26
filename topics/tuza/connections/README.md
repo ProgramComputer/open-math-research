@@ -3,7 +3,7 @@
 **Research notes, 24 December 2026.** For a finite simple graph $G$, let $\nu(G)$ be the maximum number of edge-disjoint triangles and $\tau(G)$ the minimum number of edges that meet every triangle. [Zsolt Tuza’s conjecture](https://doi.org/10.1007/BF01787705) asks whether $\tau(G)\le 2\nu(G)$ for every $G$. It remains open. See [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343), the [source and literature screen](../eligibility.md) and the [Tuza index](../README.md).
 
 See also the [six further approaches and review map](frontiers/README.md), including the finite Ramsey bound, joint payments by exceptional owners and limits of local proofs.
-The [strict cover bound for type 3 exceptional owners](owner-covers/all-type-three.md) gives $\tau(G)\le2k+m-1$ whenever a maximum packing of size $k$ has a nonempty chosen family of type 3 exceptional owners and $m$ other exceptional owners. Thus Tuza holds when at most one exceptional owner is outside type 3. See the [exchanges and review records](owner-covers/README.md).
+For any nonempty choice among type 3 exceptional owners and type 2 exceptional owners with at least [two ordinary pages](owner-covers/multiple.md), the bound is $\tau(G)\le 2k+m-1$. Here $k$ is the maximum packing size and $m$ counts unchosen exceptional owners. Thus having at most one ineligible owner suffices for Tuza. An ordinary page has both its other edges unused by the packing. A [choice of cut](owner-covers/free-gain.md) gives additional savings.
 
 The [shared-edge and unique decomposition theorems](labels/README.md) give a cover bound for arbitrary numbers of small components after the two-owner purchases.
 

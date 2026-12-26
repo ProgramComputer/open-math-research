@@ -1,0 +1,10 @@
+type3 at apex {'choices': 4, 'layouts': 3, 'one extra': 10, 'units4': 24, 'units5': 107}
+type3 at head {'choices': 4, 'layouts': 3, 'one extra': 10, 'units4': 20, 'units5': 88}
+heads {'bare': 7, 'layouts': 7, 'units4': 14, 'units5': 63}
+chain {'bare': 3, 'layouts': 3, 'units4': 4, 'units5': 17}
+apices {'bare': 25, 'excluded five-cliques': 24, 'layouts': 55, 'tip switches': 44, 'units4': 30, 'units5': 125}
+one leg triple {'choices': 4, 'layouts': 3, 'mandatory opposites': 34, 'units4': 45, 'units5': 200}
+two leg triple acfbcg {'choices': 20, 'layouts': 7, 'units4': 68, 'units5': 306}
+two leg triple acfcbg {'choices': 8, 'layouts': 3, 'units4': 28, 'units5': 125}
+two leg triple cafbcg {'choices': 8, 'layouts': 3, 'one extra': 20, 'units4': 26, 'units5': 115}
+two leg triple cafcbg {'choices': 16, 'layouts': 9, 'one extra': 40, 'units4': 54, 'units5': 234}

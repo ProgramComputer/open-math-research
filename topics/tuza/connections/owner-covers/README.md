@@ -14,6 +14,8 @@ There are $m$ remaining exceptional owners. Paying all their edges leaves two po
 
 ## Results
 
+For any nonempty choice among type 3 exceptional owners and type 2 exceptional owners with at least [two ordinary pages](multiple.md), the bound is $\tau(G)\le 2k+m-1$. Here $k$ is the maximum packing size and $m$ counts unchosen exceptional owners. Thus having at most one ineligible owner suffices for Tuza. An ordinary page has both its other edges unused by the packing. A [choice of cut](free-gain.md) gives additional savings.
+
 **[All type 3 owners](all-type-three.md).** For a nonempty chosen family we obtain $\tau(G)\le2k+m-1$. The [exchange for different tips](unequal-virtual.md), [exchange for a common tip](equal-geometry.md) and [face budget](mixed-budget.md) allow arbitrary pair and three-owner demands, including repeated spokes. Thus Tuza holds if at most one exceptional owner is outside type 3. The [review and reproduction guide](all-type-three.md#checks-and-scope) covers this partial theorem.
 
 ## Earlier steps
