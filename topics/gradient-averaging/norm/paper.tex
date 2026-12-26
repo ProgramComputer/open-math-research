@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=0.9in,vmargin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Three gradient steps for which averaging strictly increases
+the worst-case gradient norm},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\W}{W_\infty}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\title{Three gradient steps for which averaging\\strictly increases the worst-case gradient norm}
+\author{ProgramComputer}
+\date{26 December 2026}
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a fixed average of gradient descent iterates improve the worst-case gradient norm whenever the last iterate exceeds the Huber benchmark? We give three steps between one and two for which the last iterate exceeds the benchmark and uniquely minimizes the worst-case norm among all fixed convex combinations. This disproves the gradient-norm part of the dimension-free averaging conjecture. An exact quadratic inequality shows that all runs above the benchmark have nearly constant gradients. For an average close to the last point, we translate the points used by the algorithm and prescribe a slightly smaller gradient at the new output. The translation saves enough initial radius that rescaling more than recovers the loss. The construction works in each fixed dimension at least three and extends to every longer run by adding short initial steps.
+\end{abstract}
+
+\section{Which point should gradient descent return?}
+
+After \(N\) updates one can return the last point or a weighted average of the \(N+1\) points visited. Either output can be formed without evaluating its gradient. We ask which output gives the better worst-case guarantee on stationarity when the weights must be fixed before seeing the instance.
+
+Fix \(L,R>0\). An instance consists of a differentiable convex function \(f\colon\mathbb R^d\to\mathbb R\) with \(L\)-Lipschitz gradient, a minimizer \(o\), and a point \(x_0\) with \(\norm{x_0-o}\le R\). All norms are Euclidean. Prescribe \(N\ge1\) positive steps \(h_0,\dots,h_{N-1}\) and set
+\[
+ x_{i+1}=x_i-\frac{h_i}{L}\nabla f(x_i),\qquad
+ z_\sigma=\sum_{i=0}^N\sigma_i x_i,\qquad
+ \Delta_N=\left\{\sigma\in\mathbb R^{N+1}_{\ge0}:\sum_{i=0}^N\sigma_i=1\right\}.
+\]
+For \(\sigma\in\Delta_N\) define
+\[
+ \W(\sigma)=\sup\frac{\norm{\nabla f(z_\sigma)}^2}{L^2R^2},
+ \qquad H(s)=\frac{1}{(1+s)^2},\qquad s=\sum_{j<N}h_j.
+\]
+The supremum ranges over all instances in all positive finite dimensions. Write \(W_d\) for the score in dimension \(d\) alone. These scores are finite since \(\nabla f(o)=0\) implies \(\norm{x_{i+1}-o}\le (1+h_i)\norm{x_i-o}\). Squaring the worst norm gives the same score after normalization.
+
+\paragraph{The question.}
+Write \(e_N\) for unit mass at \(N\). The gradient-norm part of Conjecture~1 of Anonymous~\cite[\S2, Table~2, p.~4 and \S15, p.~19]{anon} asks whether, for every such schedule,
+\begin{equation}\label{eq:question}
+ \inf_{\sigma\in\Delta_N}\W(\sigma)<\W(e_N)
+ \quad\Longleftrightarrow\quad
+ \W(e_N)>H(s).
+\end{equation}
+Luner and Grimmer~\cite[Theorem~3.2 and \S3.2.1, pp.~11--12]{lg} give the implication from left to right and raise the converse in the prose preceding Conjecture~3.3. Their displayed conjecture instead asks for a score strictly below \(H(s)\). Fithian, Niazadeh and Nuti~\cite[Appendix~C, Corollary~1 and Remark~1, p.~37]{fnn} refute that stronger comparison at one step and distinguish it from~\eqref{eq:question}.
+
+The unrefereed paper~\cite[Theorems~1 and~2]{anon} reports that~\eqref{eq:question} holds for one and two steps. It gives four steps for which the analogous statement fails on the line, though those steps admit an improving average in every dimension at least two. This distinction matters because a scalar example can give a lower bound on \(\W(e_N)\) while leaving room for a worse instance in a higher dimension.
+
+\begin{theorem}\label{thm:main}
+Take the three normalized steps
+\[
+ (h_0,h_1,h_2)=\left(\frac{14}{9},\frac{11}{6},\frac{978}{719}\right).
+\]
+Let \(W\) denote either \(\W\) or \(W_d\) for any one fixed \(d\ge3\). Set \(S=h_0+h_1+h_2\), \(D=1+S=74405/12942\), \(B=D^{-2}\), and \(U=W(e_3)\). Then
+\[
+ B<U<(1+3\cdot10^{-9})B,\qquad W(\sigma)>U
+ \quad\text{for every }\sigma\in\Delta_3\setminus\{e_3\}.
+\]
+In particular, the infimum on the left of~\eqref{eq:question} equals the last-iterate score, and only the last vertex attains it.
+\end{theorem}
+
+\paragraph{Why look so close to equality?}
+The Huber example below attains the benchmark with a constant gradient along the run. We looked for steps where the gradients stay closely aligned even on worse instances. We searched near a change in the numerically observed sharpness of the benchmark. With the first two steps as above, the search suggested a transition near \(h_2=1.36022133\). We chose \(978/719\approx1.36022253\). The relative excess in Theorem~\ref{thm:main} is below the \(10^{-5}\) threshold used to start the three-step search for better weights in~\cite[\S15, p.~19]{anon}. Our proof uses exact inequalities and requires no assumption about a transition.
+
+\paragraph{Proof strategy.}
+One trajectory above \(B\) settles only half the problem. We must compare each average with the actual supremum \(U\), which we do not compute. Section~\ref{sec:output} shows that the Huber function alone deals with averages sufficiently far from the last point. Sections~\ref{sec:finite} and~\ref{sec:cert} use smooth convex interpolation to prove \(U>B\) and control every trajectory above \(B\). Section~\ref{sec:near} then constructs a new instance for each remaining average. The gradient norm need not be convex along a segment. For example, the gradient of the Huber function on the positive half-line increases and then becomes constant. We therefore change the function along with the starting point. Its squared gradient norm at the output exceeds the original run’s squared final gradient norm by a factor depending only on the weights and steps. Section~\ref{sec:long} extends the proof to longer runs.
+
+\section{Measuring how far an average moves}\label{sec:output}
+
+We can take \(L=R=1\), \(o=0\) and \(f(0)=0\). Indeed, the substitution
+\[
+ F(y)=\frac{f(o+Ry)-f(o)}{LR^2},\qquad y_i=\frac{x_i-o}{R}
+\]
+preserves the steps, the weights and the normalized score. Conversely a normalized example gives one for any \(L,R\) by reversing the substitution.
+
+Write \(g_i=\nabla f(x_i)\) and \(s_i=\sum_{j<i}h_j\). A step contributes to \(x_i-x_N\) exactly when its index is at least \(i\). Thus
+\begin{equation}\label{eq:time}
+ \mu_j=\sum_{i=0}^j\sigma_i,\qquad
+ \tau=\sum_{j<N} h_j\mu_j=s-\sum_i\sigma_i s_i,\qquad
+ z_\sigma=x_N+p,\quad p=\sum_{j<N}h_j\mu_jg_j .
+\end{equation}
+The scalar \(\tau\) is the weighted mean of the remaining totals \(s-s_i\). Thus it depends only on the weights and the schedule. It lies in \([0,s]\) and vanishes only at \(e_N\). For example, placing mass \(\alpha\) at \(N-1\) and the rest at \(N\) gives \(\tau=\alpha h_{N-1}\) and \(p=\tau g_{N-1}\).
+
+\begin{lemma}[Huber lower bound]\label{lem:huber}
+For \(0\le t\le \tau\), every dimension admits an instance with
+\(\norm{\nabla f(z_\sigma)}^2=(1+s-t)^{-2}\).
+\end{lemma}
+\begin{proof}
+Use the scalar Huber function with threshold \(c=(1+s-t)^{-1}\),
+\[
+ F_c(x)=
+ \begin{cases}x^2/2 & |x|\le c,\\
+ c|x|-c^2/2 & |x|>c.
+ \end{cases}
+\]
+Its derivative clips \(x\) to \([-c,c]\), so the function is convex and its derivative is \(1\)-Lipschitz. Starting at \(1\), each iterate satisfies \(x_i\ge 1-cs_i\) because the derivative is at most \(c\). Thus \(z_\sigma\ge1-c(s-\tau)\ge c\), and its derivative equals \(c\). In higher dimensions use the first coordinate alone.
+\end{proof}
+
+Taking \(t=0\) gives the benchmark for every rule. In this case \(x_i=1-cs_i\ge c\) by induction, so the gradient is constant along the run. For the three steps we use a single larger slope \(c=(D-q)^{-1}\), where
+\begin{equation}\label{eq:q}
+ q=\frac{3}{40}.
+\end{equation}
+This handles all \(\tau\ge q\) once we prove \(U<(D-q)^{-2}\). For \(\tau\) tending to zero the Huber lower bound itself tends to \(B<U\). This is the reason for the second construction.
+
+\section{Finite data for smooth convex functions}\label{sec:finite}
+
+We need to prescribe gradients both at the points used for the updates and at the output. The following criterion is Taylor, Hendrickx and Glineur~\cite[Theorem~4 and Corollary~1, p.~10]{thg} at smoothness one and strong convexity zero. We include its proof to explain the coordinates that will let us move the output.
+
+\begin{lemma}[Interpolation]\label{lem:interp}
+A nonempty finite set of data \((x_i,g_i,f_i)\) in a Euclidean space, with scalar \(f_i\), is realized by a convex differentiable function with \(1\)-Lipschitz gradient if and only if
+\begin{equation}\label{eq:slack}
+ I_{ij}=f_i-f_j-\ip{g_j}{x_i-x_j}-\tfrac12\norm{g_i-g_j}^2\ge0
+ \qquad\text{for every ordered pair }(i,j).
+\end{equation}
+Use the lifted points \(y_i\), values \(u_i\) and negatives of the affine intercepts \(v_i\) given by
+\[
+ y_i=x_i-g_i,\qquad u_i=f_i-\tfrac12\norm{g_i}^2,\qquad
+ v_i=\ip{g_i}{y_i}-u_i .
+\]
+Then \(I_{ij}=\ip{g_i-g_j}{y_i}-v_i+v_j\).
+\end{lemma}
+
+\begin{proof}
+For necessity, subtract the linear function with slope \(g_j\) from \(f\), obtaining a function \(F\) minimized at \(x_j\). Integrating its gradient along a segment gives \(F(x+d)\le F(x)+\ip{\nabla F(x)}d+\norm d^2/2\), since the gradient changes by at most \(t\norm d\) at \(x+td\). Take \(x=x_i\), \(d=-(g_i-g_j)\) and use \(F(x_j)\le F(x_i+d)\). This proves~\eqref{eq:slack}.
+
+For sufficiency expand the formula for \(I_{ij}\) in the lifted coordinates. It says the \(i\)th affine function in
+\[
+ P(y)=\max_j\{\ip{g_j}{y}-v_j\}
+\]
+is active at \(y_i\), where \(P(y_i)=u_i\). Define
+\[
+ f(x)=\min_y\left(P(y)+\tfrac12\norm{x-y}^2\right).
+\]
+The objective is coercive and strictly convex. Write \(y(x)\) for its unique minimizer and \(a(x)=x-y(x)\). For any \(z\), compare the minimum with the value at \(y(x)+t(z-y(x))\). Convexity of \(P\), followed by division by \(t>0\) and passage to \(t\downarrow0\), gives
+\[
+ P(z)\ge P(y(x))+\ip{a(x)}{z-y(x)} .
+\]
+Apply this inequality in both directions between \(y(x)\) and \(y(x')\). Addition yields \(\ip{a(x)-a(x')}{y(x)-y(x')}\ge0\). Substituting \(y(x)=x-a(x)\) gives
+\(\norm{a(x)-a(x')}^2\le\ip{a(x)-a(x')}{x-x'}\), hence \(a\) is \(1\)-Lipschitz.
+
+At \(x'\), replacing \(P\) by its affine lower support at \(y(x)\) and minimizing the resulting quadratic gives a lower bound. Taking \(y=y(x)\) gives an upper bound. Together they yield
+\[
+ 0\le f(x')-f(x)-\ip{a(x)}{x'-x}\le\tfrac12\norm{x'-x}^2.
+\]
+Thus \(f\) is convex and differentiable with gradient \(a\). At \(x_i\), the active affine function of slope \(g_i\) gives a lower bound whose minimum occurs at \(y_i=x_i-g_i\). Equality there gives \(f(x_i)=f_i\) and \(a(x_i)=g_i\).
+\end{proof}
+
+We always include a minimizer site \(*\) with point, gradient and value zero. In particular \(I_{i*}=u_i\) and \(I_{*i}=v_i\). We can specify \(v_i\) instead of \(f_i\), recovering \(f_i=\ip{g_i}{y_i}-v_i+\norm{g_i}^2/2\). Multiplying points and gradients by a positive factor and values by its square preserves the comparisons and the gradient updates.
+
+\begin{lemma}[Monotonicity]\label{lem:mono}
+For steps \(0<h_i\le2\), the distances to the minimizer and the gradient norms are nonincreasing.
+\end{lemma}
+\begin{proof}
+Adding \(I_{ij}\) and \(I_{ji}\) gives
+\(\norm{g_i-g_j}^2\le\ip{g_i-g_j}{x_i-x_j}\).
+The choice \(j=*\) yields \(\ip{g_i}{x_i}\ge G_i\), where \(G_i=\norm{g_i}^2\). Hence
+\[
+ \norm{x_{i+1}}^2\le \norm{x_i}^2-h_i(2-h_i)G_i .
+\]
+For \(j=i+1\), the step identity gives \(h_i\ip{g_i-g_{i+1}}{g_i}\ge\norm{g_i-g_{i+1}}^2\). Therefore
+\[
+ G_i-G_{i+1}=2\ip{g_i-g_{i+1}}{g_i}-\norm{g_i-g_{i+1}}^2
+ \ge (2/h_i-1)\norm{g_i-g_{i+1}}^2.\qedhere
+\]
+\end{proof}
+
+\section{Two certificates at the three prescribed steps}\label{sec:cert}
+
+We first put the endpoint score strictly above \(B\). We then show that every trajectory in this narrow range has gradients close to one another. All arithmetic in this section is rational.
+
+\begin{lemma}[A trajectory above the benchmark]\label{lem:lower}
+For the steps of Theorem~\ref{thm:main}, \(U>B\).
+\end{lemma}
+\begin{proof}
+It is convenient to fix the final gradient at unit length and show that the initial radius can be strictly less than \(D\). Before rescaling, set \(x_3=g_3=(1,0,0)\), take \(A=25\cdot10^{14}\) and use the gradients below.
+\[
+\begin{array}{c|rrr}
+ i & \multicolumn{3}{c}{A g_i}\\ \hline
+ 0 &2499999823327036&1026989311000&-2137340022000\\
+ 1 &2499999866260813&-1337097656000&96377006500\\
+ 2 &2499999945779524&186553942000&-690686150500
+\end{array}
+\]
+Recover the other points backwards by \(x_i=x_{i+1}+h_i g_i\). Set \(v_i=0\) at every site. This fixes the function values and gives \(I_{ij}=\ip{g_i-g_j}{x_i-g_i}\).
+
+Here are details for checking signs despite the small margins. Set \(M=12942 A\), \(X_i=Mx_i\) and \(P_i=Ag_i\). Starting with \(X_3=12942 P_3\), add \(c_iP_i\) to \(X_{i+1}\) for \(i=2,1,0\), where \( (c_0,c_1,c_2)=(20132,23727,17604)\). Compute the integers
+\[
+ MA I_{ij}=\ip{P_i-P_j}{X_i-12942P_i}.
+\]
+For example \(X_2-12942P_2=X_3+4662P_2\). For \(i=0,1,2\), the floors of \(10^{15} I_{ij}\) are
+\[
+\begin{array}{c|rrrrr}
+ i\backslash j &0&1&2&3&*\\ \hline
+ 0&0&4&4&63952356&4749111317297880\\
+ 1&73265687&0&3&3&3193555790546305\\
+ 2&3&90979286&0&3&1360222523480892
+\end{array}
+\]
+The last and minimizer rows vanish since \(y_3=y_*=0\). All comparisons hold. The same integer coordinates give
+\begin{equation}\label{eq:radius}
+ \floor{10^{15}\big(D^2-\norm{x_0}^2\big)}
+ =\left\lfloor10^{15}\frac{(74405A)^2-\norm{X_0}^2}{M^2}\right\rfloor=790.
+\end{equation}
+Thus \(0<\norm{x_0}<D\), with positivity also following from Lemma~\ref{lem:mono} and \(\norm{x_3}=1\). By Lemma~\ref{lem:interp}, dilation by \(1/\norm{x_0}\) gives a feasible run with last squared norm \(1/\norm{x_0}^2>B\). We can add zero coordinates in every dimension \(d\ge3\).
+\end{proof}
+
+Write \(k=g_3\) and \(K=\norm k^2\). To bound the variation of the gradients, use the nonnegative quantity
+\begin{equation}\label{eq:energy}
+ E=G_0-K+\sum_{i<3}\norm{g_i-k}^2 .
+\end{equation}
+The term \(G_0-K\) controls the differences \(G_i-K\) by Lemma~\ref{lem:mono}. This will let us bound projections of \(g_i-k\) linearly in \(E\), more sharply than a bound of order \(\sqrt E\).
+
+\begin{lemma}[A uniform upper bound]\label{lem:upper}
+Put \(a=384003/10^{13}\) and \(\eps=1/500\). In every dimension, any run of the three steps satisfies
+\begin{equation}\label{eq:cap}
+ K+aE\le (B+a\eps)\norm{x_0}^2 .
+\end{equation}
+Consequently \(U\le B+a\eps\). On each admissible run with \(K>B\) one has \(E<\eps\).
+\end{lemma}
+\begin{proof}
+We want a bound on \(E\) even when \(K\) barely exceeds \(B\). A small positive \(a\) allows us to penalize variation in the gradients while keeping the upper bound on \(K\) close to \(B\). To certify~\eqref{eq:cap}, we write its right side minus its left side as a sum of nonnegative terms. The first is a weighted sum of interpolation slacks. We balance incoming and outgoing weights at each site so the intercepts cancel. In the order \(0,1,2,3,*\), take
+\[
+\begingroup
+\setlength{\arraycolsep}{3.5pt}
+\begin{array}{r@{\ }r}
+ 10^{13}\lambda={}&
+ \begin{pmatrix}
+ 0 &1095788801570&165864964308&82&0\\
+ 74&0&1877091209712&1749525889363&0\\
+ 426634185021&60&0&8038443213350&0\\
+ 44933280995&1473359131508&5138495515639&0&3478685390407\\
+ 790086299870&1057469166011&1283625708772&347504215754&0
+ \end{pmatrix}.
+\end{array}
+\endgroup
+\]
+For example the first row and first column both sum to \(1261653765960\) in these integer units. Subtracting all column sums from the corresponding row sums gives the zero vector. Thus it remains to prove nonnegativity of
+\begin{equation}\label{eq:residual}
+ Q=(B+a\eps)\norm{x_0}^2-K-aE
+    -\sum_{i,j}\lambda_{ij}\ip{g_i-g_j}{x_i-g_i}.
+\end{equation}
+
+Each coordinate contributes the same quadratic form in five scalars. In that coordinate write \(z=(x_0,g_0,g_1,g_2,g_3)\) and substitute
+\(x_i=x_0-\sum_{j<i}h_jg_j\) for \(0\le i\le3\), with \(x_*=g_*=0\). Call the resulting scalar form \(Q_1(z)\). To reproduce the check, let \(e_i\) denote the five unit vectors in this order and form the symmetric matrix
+\[
+ M_{ii}=Q_1(e_i),\qquad
+ M_{ij}=\tfrac12\big(Q_1(e_i+e_j)-Q_1(e_i)-Q_1(e_j)\big)
+ \quad(i\ne j).
+\]
+For instance \(M_{00}=B+a\eps\). For \(r=0,\dots,4\) take \(p_r=M_{rr}\) in the current matrix and replace the remaining block by
+\[
+ M_{ij}\ \longleftarrow\ M_{ij}-M_{ir}M_{rj}/p_r \qquad(i,j>r).
+\]
+Exact arithmetic, with the floors taken only for reporting, gives
+\[
+ \big(\floor{10^{12}p_r}\big)_{r=0}^4
+ =(30255097026,\ 1229269950,\ 45,\ 859,\ 35).
+\]
+Every pivot is positive. Each update removes the square
+\(p_r(z_r+\sum_{j>r}M_{rj}z_j/p_r)^2\) from the current form. Thus \(Q_1\) is nonnegative. Sum over coordinates and restore the nonnegative combination of slacks to obtain~\eqref{eq:cap}. The last two assertions follow from \(E\ge0\), \(a>0\) and \(\norm{x_0}\le1\).
+\end{proof}
+
+Two numerical comparisons now suffice to settle the endpoint bounds and the large values of \(\tau\). By substitution of the fractions in Lemma~\ref{lem:upper},
+\begin{equation}\label{eq:far}
+ a\eps D^2<3\cdot10^{-9},\qquad
+ B+a\eps<(D+10^{-14}-q)^{-2}\le(D-q)^{-2}<1/25 .
+\end{equation}
+The small allowance \(10^{-14}\) will be useful for longer runs. For \(\tau\ge q\), Lemma~\ref{lem:huber} with \(t=q\) now gives \(W(\sigma)\ge(D-q)^{-2}>U\).
+
+\section{Averages close to the last iterate}\label{sec:near}
+
+Suppose \(0<\tau<q\). We will use every trajectory whose endpoint has squared gradient norm above the benchmark. The following estimates explain why translation can save radius while preserving enough room in the interpolation inequalities.
+
+\begin{lemma}[Geometry above the benchmark]\label{lem:geometry}
+On an admissible three-step run with \(K>B\), one has \(\norm k<1/5\) and \(\ip{x_0}k\ge DK-\eps>0\). For \(i<3\) and \(j\le3\),
+\begin{align}
+ \norm{g_i}&<21/100,\qquad
+ \ip{x_0}{g_i}>1/D-\eps-\sqrt\eps>11/100,\label{eq:projection}\\
+ \ip{g_i-k}{g_j}&\le\eps/2,\qquad
+ \ip k{y_i-y_3}\ge K .\label{eq:lifted}
+\end{align}
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:far}, \(K<1/25\). Also \(G_i\le K+E<1/25+\eps<(21/100)^2\). Since \(G_i\ge K\), we have
+\[
+ \ip k{g_i}=\tfrac12(K+G_i-\norm{g_i-k}^2)
+ \ge K-\tfrac12\norm{g_i-k}^2>0
+\]
+using \(K>B>1/36\). Each \(h_i<2\), and \(\ip k{x_3}\ge K\). Consequently
+\[
+ \ip k{x_0}=\ip k{x_3}+\sum_{i<3}h_i\ip k{g_i}
+ \ge DK-\sum_{i<3}\norm{g_i-k}^2>1/D-\eps .
+\]
+Cauchy--Schwarz bounds the change from \(k\) to \(g_i\) in this last projection by \(\sqrt\eps\), which is less than \(9/200\). This proves~\eqref{eq:projection}. The first part of~\eqref{eq:lifted} follows from
+\[
+ 2\ip{g_i-k}{g_j}=G_i-K+\norm{g_j-k}^2-\norm{g_i-g_j}^2\le E .
+\]
+For the second part, the step equations give
+\[
+ \ip k{y_i-y_3}=K+(h_i-1)\ip k{g_i}+\sum_{i<j<3}h_j\ip k{g_j}\ge K .
+\]
+Here we use \(h_i>1\) and positivity of the gradient products.
+\end{proof}
+
+\subsection{Moving the query points}
+
+The next lemma expresses the geometric argument for any number of updates. We round the bounds in Lemma~\ref{lem:geometry} outwards, leaving room to add earlier points in Section~\ref{sec:long}.
+
+\begin{lemma}[Translation and dilation]\label{lem:repair}
+Consider a normalized run of \(N\) steps with \(k=g_N\), \(K=\norm k^2\), \(\norm k\le1/5\) and \(\ip{x_0}k\ge0\). Assume that for \(i<N\) and \(j\le N\),
+\begin{equation}\label{eq:hyp}
+ \begin{aligned}
+ \norm{g_i}&\le 0.22,&\qquad \ip{x_0}{g_i}&\ge 0.11,\\
+ \ip{g_i-k}{g_j}&\le 0.00101,& \ip k{y_i-y_N}&\ge 0.027 .
+ \end{aligned}
+\end{equation}
+All terminating decimals here are exact. For any fixed rule with \(0<\tau<q\), there is a normalized instance in the same dimension, with the same steps, whose output has squared gradient norm
+\begin{equation}\label{eq:gain}
+ \left(\frac{1-\tau/20}{1-\tau/10}\right)^2 K .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The algorithm needs gradients only at its \(N\) inputs, the sites \(0,\dots,N-1\). The final position is determined by those gradients. We may therefore prescribe one further gradient at the weighted output, leaving the gradient at the final position unconstrained.
+
+Recall \(p=z_\sigma-x_N\) from~\eqref{eq:time}. Translating the inputs by \(-p\) would move the output exactly to \(x_N\). The projection bound in~\eqref{eq:hyp} would save initial radius, but some reverse comparisons from the output back to the inputs could fail. To prevent this, move the output slightly farther along \(-k\) and reduce its gradient by the same vector displacement. This keeps its lifted point fixed. The reduction makes room in the forward comparisons, which we can share with the reverse ones by adjusting the intercepts.
+
+\paragraph{The new sites.}
+Set
+\[
+ \rho=1/20,\qquad r=1-\rho\tau,\qquad w=p+\rho\tau k .
+\]
+Translate each input point to \(x'_i=x_i-w\), keeping \(g'_i=g_i\). The resulting positions are \(x_i-w\) for all \(0\le i\le N\). In particular the final position is \(x_N-w\), whereas the weighted output is
+\[
+ z'=x_N+p-w=x_N-\rho\tau k .
+\]
+Label the output site \(z\) and prescribe \(g'_z=rk\). Then \(y'_z=z'-rk=y_N\). Keep the zero site unchanged.
+
+\paragraph{How much room is available?}
+The coefficients of the \(g_j\) in \(p\) are nonnegative and sum to \(\tau\). Using~\eqref{eq:hyp} and \(\norm k\le1/5\) gives
+\begin{align}
+ \norm w&\le(0.22+\rho/5)\tau\le\tau/4,\qquad
+ \ip k w\le \tau/20,\label{eq:shift}\\
+ \ip{g_i-k}w&\le (1+\rho)\,0.00101\,\tau .\label{eq:loss}
+\end{align}
+The loss in~\eqref{eq:loss} must fit within the gain from reducing the output gradient. We choose \(b=11/10000\) because it satisfies
+\begin{equation}\label{eq:choice}
+ (1+\rho)\,0.00101 < b < \rho(0.027-q/20).
+\end{equation}
+The choice \(\rho=1/20\) leaves this interval nonempty and keeps the decrease in gradient norm small enough to recover by rescaling.
+
+\paragraph{The new values.}
+Use intercepts
+\begin{equation}\label{eq:intercepts}
+ v'_z=r v_N,\qquad
+ v'_i=v_i-\ip{g_i-k}w+T,\qquad T=\rho\tau u_N+b\tau\quad(i<N).
+\end{equation}
+The term \(-\ip{g_i-k}w\) compensates for translation in comparisons between inputs. The common increase \(T\) gives \(b\tau\) to each reverse comparison after compensating for the decrease in the output's lifted value.
+
+We check every type of ordered pair in Lemma~\ref{lem:interp}. For inputs \(i,j\), the change \(-\ip{g_i-g_j}w\) from shifting \(y_i\) cancels the change in \(-v_i+v_j\). Thus \(I'_{ij}=I_{ij}\). For the output and an input, substitution in the two directions gives
+\begin{align*}
+ I'_{zi}-I_{Ni}
+ &=-\rho\tau\big(\ip k{y_N}-v_N\big)-\ip{g_i-k}w+T\\
+ &=b\tau-\ip{g_i-k}w,\\[2pt]
+ I'_{iz}-I_{iN}
+ &=\rho\tau\big(\ip k{y_i-w}-v_N\big)-T\\
+ &=\rho\tau\big(\ip k{y_i-y_N}-\ip k w\big)-b\tau .
+\end{align*}
+The first difference is positive by~\eqref{eq:loss} and the left inequality in~\eqref{eq:choice}. The second is positive by~\eqref{eq:hyp}, \eqref{eq:shift} and the right inequality in~\eqref{eq:choice}.
+
+It remains to check comparisons with the minimizer. At the output both \(u_N\) and \(v_N\) scale by \(r>0\). At an input, \eqref{eq:loss} implies \(v'_i\ge v_i+\rho\tau u_N\ge0\). Also \(I_{iN}\ge0\) gives
+\[
+ u_i\ge u_N+\ip k{y_i-y_N}\ge u_N+0.027 .
+\]
+Consequently
+\[
+ u'_i=u_i-\ip k w-T\ge r u_N+0.027-q/20-bq>0.
+\]
+This proves every required inequality. The interpolating function exists in the original space.
+
+\paragraph{Recovering the radius.}
+The projection bound gives \(\ip{x_0}w\ge0.11\tau\). By~\eqref{eq:shift},
+\[
+ \norm{x_0-w}^2\le1-0.22\tau+\tau^2/16
+ \le1-\tau/5\le (1-\tau/10)^2 .
+\]
+Dilate the sites and gradients by \(1/(1-\tau/10)\) and the values by its square. This keeps the start in the unit ball and takes \(rk\) to \(rk/(1-\tau/10)\). The output still uses the same weights, so its squared gradient norm is~\eqref{eq:gain}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:lower} and~\ref{lem:upper} with~\eqref{eq:far} prove both endpoint bounds. For \(\tau\ge q\) we already have strict inequality by Lemma~\ref{lem:huber}. For \(0<\tau<q\) consider all runs with \(K>B\). Their supremum is still \(U\), since \(U>B\). Each satisfies~\eqref{eq:hyp} by Lemma~\ref{lem:geometry} and \(K>B>1/36>0.027\). Lemma~\ref{lem:repair} therefore gives
+\[
+ W(\sigma)\ge\left(\frac{1-\tau/20}{1-\tau/10}\right)^2 U>U .
+\]
+The multiplier is the same for every run at these fixed weights. This argument requires no instance attaining the supremum. Both the construction and the comparison hold in any chosen dimension \(d\ge3\), as well as over all finite dimensions.
+\end{proof}
+
+\section{Additional initial steps}\label{sec:long}
+
+\begin{corollary}\label{cor:extension}
+For any \(N>3\), prepend \(N-3\) positive steps of total length \(\delta\le10^{-14}\) to the triple in Theorem~\ref{thm:main}. In every fixed dimension \(d\ge3\) and over all finite dimensions, the new endpoint score exceeds the new benchmark and is the unique minimum over all fixed averages.
+\end{corollary}
+\begin{proof}
+Retain \(S,D,B\) for the last three steps alone and write \(m=N-3\). We must control averages that put mass on the new positions, even if they use none of the original inputs.
+
+\paragraph{Lower bound.}
+In the unscaled data of Lemma~\ref{lem:lower}, call the first point \(x\) and its gradient \(g\). For each new index \(i<m\), insert the point \(x+t_i g\), where \(t_i=\sum_{j=i}^{m-1} h_j\). Give it gradient \(g\) and the same intercept as the old first input. The prefix now terminates at \(x\). Between new sites the slacks vanish. From an old site to a new one the slack is identical to that for the old first input as target. From a new site to any old target with gradient \(g_j\) it increases by \(t_i\ip{g-g_j}g\ge0\) by Lemma~\ref{lem:mono} and Cauchy--Schwarz. This includes the zero target.
+
+The data in Lemma~\ref{lem:lower} give
+\[
+ \floor{10^{15}\big(D^2-\norm{x+10^{-14}g}^2\big)}=675.
+\]
+This margin and~\eqref{eq:radius} explain the choice of the prefix length. Convexity of \(t\mapsto\norm{x+tg}^2\) gives \(\norm{x+\delta g}<D\) throughout the stated interval. Interpolate and rescale as before. Thus the full endpoint score \(U_N=W(e_N)\) still exceeds \(B\), which is larger than the new benchmark \((D+\delta)^{-2}\).
+
+\paragraph{Upper bound and large displacements.}
+Lemma~\ref{lem:mono} keeps the whole run in the unit ball. Lemma~\ref{lem:upper} applies to the tail starting at \(x_m\), so \(U_N\le B+a\eps\). Use~\eqref{eq:time} for the full schedule. For \(\tau\ge q\) choose \(t=q\) in Lemma~\ref{lem:huber} to obtain
+\[
+ W(\sigma)\ge(D+\delta-q)^{-2}>U_N
+\]
+by~\eqref{eq:far}.
+
+\paragraph{Small displacements.}
+Let \(k=g_N\) and restrict to \(K=\norm k^2>B\). Lemma~\ref{lem:geometry} applies to the last three steps. For any \(i\le N\) put \(\bar i=\max(i,m)\). Each gradient has norm at most one, so the prefix has path length at most \(\delta\). The gradient is \(1\)-Lipschitz. Hence
+\[
+ \norm{x_i-x_{\bar i}}\le\delta,\qquad
+ \norm{g_i-g_{\bar i}}\le\delta,\qquad
+ \norm{y_i-y_{\bar i}}\le2\delta .
+\]
+In particular \(\ip{x_0}k\ge DK-\eps-\delta>0\). For \(i<N\), \(j\le N\), the four bounds needed in~\eqref{eq:hyp} follow from
+\begin{align*}
+ \norm{g_i}&\le0.21+\delta<0.22,\\
+ \ip{x_0}{g_i}&>1/D-\eps-\sqrt\eps-2\delta>0.11,\\
+ \ip{g_i-k}{g_j}&\le\eps/2+3\delta<0.00101,\\
+ \ip k{y_i-y_N}&\ge K-2\delta>0.027 .
+\end{align*}
+For the projection onto the initial point, replacing \(x_0,g_i\) by \(x_m,g_{\bar i}\) costs at most \(\delta\) per factor. In the third line, replacing \(g_i\) costs at most \(\delta\norm{g_j}\), and replacing \(g_j\) costs at most \(\delta\norm{g_{\bar i}-k}\le 2\delta\). Lemma~\ref{lem:repair} now applies to all \(N\) inputs. Taking suprema as in the proof of Theorem~\ref{thm:main} proves strict inequality for \(0<\tau<q\).
+\end{proof}
+
+\section{Scope and verification}\label{sec:verification}
+
+The excess over the Huber benchmark alone cannot tell an algorithm designer when fixed averaging will improve the worst-case stationarity guarantee. The example uses three steps strictly below two. It leaves open a characterization of the schedules where averaging helps. This proof gives no counterexample in dimension two or for three steps on the line. The comparison concerns fixed weights and worst-case scores. It does not address weights chosen after observing the trajectory or performance on a particular application.
+
+\paragraph{Reproduction.}
+All input data and the arithmetic tests appear above. For the \href{https://github.com/ProgramComputer/open-math-research/issues/776}{repository project}, the folder \texttt{topics/gradient-averaging/norm/} contains the two certificates in \texttt{norm-lower.json} and \texttt{norm-upper.json}. With Python 3.10 or later and the standard library, run these commands from that directory.
+\begin{verbatim}
+python3 -B normcheck.py
+python3 -B review/independent.py .
+\end{verbatim}
+The first check uses rational elimination. It should report five positive pivots and a passing lower certificate. The second independently expands the quadratic form and computes leading minors by the determinant formula. Expect 20 ordered comparisons, 12 strict, five positive leading minors and a final \texttt{PASS}. No numerical optimizer is required.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Stationarity.resolution} proves the negation of~\eqref{eq:question} for unrestricted dimension. The fixed-dimension assertion and Corollary~\ref{cor:extension} are proved here on paper. The verification record gives the pinned dependencies, statement comparison and kernel checks.
+
+\paragraph{Credits.}
+ProgramComputer conducted this research with OpenAI Codex. The search for a transition in the Huber bound grew out of the separate \href{https://github.com/ProgramComputer/open-math-research/issues/693}{objective-gap investigation of 26 December 2026}. AI assistance included the schedule search, construction of both certificates, the translation argument, formalization work and manuscript preparation. A separate agent checked the mathematics and wrote the independent rational verifier.
+
+\begin{thebibliography}{9}
+\bibitem{anon}
+Anonymous, \emph{When averaging beats the last gradient iterate: exact answers for two steps and a one-dimensional obstruction}, unrefereed version 0.1.0-candidate, 20 December 2026.
+\href{https://doi.org/10.5281/zenodo.25459872}{doi:10.5281/zenodo.25459872}.
+\href{https://zenodo.org/records/25459872/files/gradient-descent-averaging-two-steps-0.1.0-candidate.pdf\#page=19}{Conjecture~1, p.~19}.
+
+\bibitem{fnn}
+E. Fithian, R. Niazadeh and P. Nuti,
+\emph{Solving Open Problems in Operations Research Using AI}, working draft, 3 June 2026.
+\href{https://pranavnuti.com/Solving_Open_Problems_in_Operations_Research_using_AI.pdf\#page=37}{Appendix~C, Problem~24, Corollary~1 and Remark~1, p.~37}.
+
+\bibitem{lg}
+A. Luner and B. Grimmer, On averaging and extrapolation for gradient descent,
+\emph{Mathematics of Operations Research} \textbf{51} (2026), 2158--2188.
+\href{https://api.crossref.org/works/10.1287/moor.2024.0449}{doi:10.1287/moor.2024.0449}.
+We use the wording and pagination of
+\href{https://arxiv.org/pdf/2402.12493v4\#page=12}{arXiv:2402.12493v4}, 28 May 2025.
+
+\bibitem{thg}
+A. B. Taylor, J. M. Hendrickx and F. Glineur,
+Smooth strongly convex interpolation and exact worst-case performance of first-order methods,
+\emph{Mathematical Programming} \textbf{161} (2017), 307--345.
+\href{https://api.crossref.org/works/10.1007/s10107-016-1009-3}{doi:10.1007/s10107-016-1009-3}.
+\href{https://arxiv.org/pdf/1502.05666v6\#page=10}{arXiv:1502.05666v6, Theorem~4 and Corollary~1, p.~10}.
+\end{thebibliography}
+\end{document}

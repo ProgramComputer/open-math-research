@@ -1,0 +1,65 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "8b28885b8a0aef81e705a23c0243bb2bd9b4133c27cb0247974279c7764b4897",
+    "blind-review.md": "4eb09a486b55093d524b5be5289f10b50ee2bbd309508864a29c86747d73bcfd",
+    "export.json": "c369be827bd4286b410fd583ceddc6c3e3fd91eebd489b9720f301548dd0ffe8",
+    "lean/NCore.lean": "183ff98c0de02e2d58e8a5904af0caff629a29aabd18ef7ce0b012e3c70884e8",
+    "lean/NData.lean": "78c3cf5b3aa54ad36ff6727d46ec3b801e12f80c5f0a5f172a371200cce4bc3d",
+    "lean/NFar.lean": "88e09657ff375ca66d4b87e3075e38d9d49a06faf6a32e5fbaa65aae5b0aea71",
+    "lean/NGeometry.lean": "69ae8e64f0d4aa13fb8641ff5f14a66b91e7deecb4993e772c861ba4361e98d9",
+    "lean/NGlobal.lean": "b87547e62d128bab66f255320bb905a8507bab40c4b6de9ca7e7d8bc945cd03b",
+    "lean/NHigh.lean": "c67da549f1698dcba2ed6a301117d31442fc61d1d42da33b0b9d6df05ac0dcf1",
+    "lean/NLower.lean": "afaa53a3b34fd265cd7ae516b7f49f532f0c0a4bba4fe2ba95e33069fd107168",
+    "lean/NNear.lean": "750e2e4200e31e1122b5e412a5f9fbe5334a28713a7543d361c9295b7b146f41",
+    "lean/NQuestion.lean": "d9a9bc59e8691e72612111e85c8265c0fbbb04d339a71e7d226b4a736b2947f6",
+    "lean/NRepair.lean": "badd83c41fa24a32414e8be53cc82befc649a75dd57e04f34fa644252f68bd48",
+    "lean/NResolution.lean": "a40fcff744701b9e6d15ed2269710ec097df297eac624d896951a75a964d5bef",
+    "lean/NScale.lean": "48a064e3c730d92062a63a36ebd6d6a27268685caf82013d6c9e181c041f5b99",
+    "lean/NShift.lean": "9a3bd85d095b2e68b1647605ce779a7a8a666645a0c6975d8cdf869de9dbe06c",
+    "lean/NTarget.lean": "63172ec305b04883babae359631dcfbc1abe1f905bebb47ddf3e3277f011f7ff",
+    "lean/NUpper.lean": "7521fd8490bbcd1e68f7e5e1cbc9683539e0a1fa83d9933bba0884fe88ff19ab",
+    "lean/verify.sh": "9b4a9338ba6fa8299d2752af32fb0001cbc39d84783dd48c3cf2ee0553661ce2",
+    "literature.md": "d43c23134598773a8fb7d7cae591f99b005078964d7189ed8aefc5c0e9b3df98",
+    "norm-lower.json": "b84cd78b6ab0b6dc869cf9cab939b8a91362b1d7fd35e1d4fbb7e930e218aa94",
+    "norm-upper.json": "23b83fe41469546390bb662fdd80a09d47c325f2e5d8a1df28ca9ce0d75074ed",
+    "normcheck.py": "b60ae4832e1b8c7fbf02ff171d6d16272eb2439e1280e5a380d13d025087f022",
+    "review/README.md": "17bf3de756c0de898f4bfe38b81ac88105654943dc8446f199106fa8d1d8427f",
+    "review/independent.py": "89001f01a8f76b95a9f94d604c50ecbd4e1597813a4af2c06daed6d8594a38c2",
+    "review/independent.txt": "0e8e2ff99d898f6d1c2c31baa5a63a9fbd4180abbffdb7d5957a1f95c7f0727a",
+    "statement.txt": "ed822b1395d1ee6d089afbc9fece1285cfda45bd3774d847fd001e6ffe5f7f8b",
+    "verification.md": "42a0aa309048b9e88f69caaab6c3db58bd0c7092c981bb9bc9494b301e77b977"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{eq:question}",
+    "\\label{thm:main}",
+    "\\label{cor:extension}",
+    "74405",
+    "12942",
+    "\\frac{14}{9}",
+    "\\frac{11}{6}",
+    "\\frac{978}{719}",
+    "Anonymous",
+    "Fithian",
+    "Nuti",
+    "Luner",
+    "Grimmer",
+    "Taylor",
+    "10.5281/zenodo.25459872",
+    "Stationarity.resolution",
+    "The fixed-dimension assertion",
+    "on paper",
+    "OpenAI Codex"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "05e1c50053f737b01b18a2f6751267baa2e3a94a15f536fe890f2649008f0a6a",
+    "paper.pdf": "626585a234711cf1ce452c187640037347b5ca072c8f83a8b63ebeabf17b2de0"
+  }
+}
