@@ -14,7 +14,9 @@ There are $m$ remaining exceptional owners. Paying all their edges leaves two po
 
 ## Results
 
-The [uniform pair theorem](uniform-guide.md) allows arbitrary repetitions of packed spokes and arbitrary four- and five-clique units. It gives $\tau(G)\le 2k+m$ when each chosen owner has at least two marks and its pair demands all use one position. See the [orientation exchange](oriented.md) and [independent review](oriented-review.md). This and the connector argument below handle different hypotheses.
+The [two-mark theorem](donor-guide.md) gives $\tau(G)\le 2k+m$ whenever every chosen owner has at least two marks. It allows arbitrary pair demands with connectors in $R$, arbitrary three-owner demands and arbitrary spoke repetitions. See the [geometry](donor-geometry.md), [cost calculation](donor-budget.md), [geometry review](donor-geometry-review.md) and [independent arithmetic audit](donor-recount.md). The treatment of one-mark owners below adds connectors outside $R$ and still needs a condition on repeated spokes.
+
+The earlier [uniform pair theorem](uniform-guide.md) allows arbitrary repetitions of packed spokes and arbitrary four- and five-clique units. It gives $\tau(G)\le 2k+m$ when each chosen owner has at least two marks and its pair demands all use one position. See the [orientation exchange](oriented.md) and [independent review](oriented-review.md). This and the connector argument below handle different hypotheses.
 
 A common vertex cut deals with all three-owner demands. Its cost depends on how often one packed face receives requests on different edges. The key fact is that the requests at one packed face are independent even when a single spoke serves many owners.
 
