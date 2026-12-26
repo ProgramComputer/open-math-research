@@ -12,6 +12,8 @@ $$
 
 **Formal verification** 🟩 Full · Lean 4.37.1 for Theorem 1. [Statement](lean/GQuestion.lean) · [Proof](lean/GComparison.lean) · [Rebuild and replay](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25646014.svg)](https://doi.org/10.5281/zenodo.25646014)
+
 ## Read and reproduce
 
 - [Manuscript PDF](paper.pdf) and [LaTeX source](paper.tex). The paper also proves uniqueness and equality of the least optimizing histories. These refinements and the worked third-order example are outside the formal claim. The general formula for that history is a separate question.
