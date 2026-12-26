@@ -69,3 +69,9 @@ python3 topics/two-stage-threshold/example.py
 ```
 
 Expect `PASS` for orders two and four. The [script](example.py) tests the signs by discriminants and endpoint values. It checks the five order-four moment identities by reducing the scaled residuals modulo the cubic. The root count, grid signs and upper certificates are justified in Sections 4–6 of the paper. No floating-point approximation is needed.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25646014](https://doi.org/10.5281/zenodo.25646014) contains all 26 checked Lean files from [commit 16c8f7a](https://github.com/ProgramComputer/open-math-research/commit/16c8f7a08b7d539ceb0bf439a08601be47ea59d7). The [research check](https://github.com/ProgramComputer/open-math-research/actions/runs/51888154668) and [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/51888633184) both reproduced the statement and proof hashes, axiom list and three kernel verdicts.
+
+The public ZIP has SHA-256 `279b2da2b5793638f91bc1f103f3fc0bb3a15f1db99edda76e4d92392e5b51b2`. The [independent archive review](archive-review.md) matched all 26 source files to the verified commit byte for byte. To check the archive, use the linked commit and the prerequisites above. Extract the ZIP into an empty directory, compare its 11 `G*.lean` files with `topics/two-stage-threshold/lean/` and its 15 `K*.lean` files with `topics/odd-threshold/lean/`, and follow [the clean build steps](#clean-build-and-kernel-replay) with a fresh output directory. The checkout supplies the build driver and pinned dependencies.
