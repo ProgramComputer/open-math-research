@@ -14,6 +14,7 @@ For any fixed $\eta>0$, [the unequal-weight proof](aniso-odd/odd.md) covers all 
 
 * The [continuous certificate](continuous/continuous.md) covers $10\le k\le33$. It also covers $k=8,9$ for $0<|\theta|<1$. See the [independent review](continuous/review.md).
 * The [odd half-degree argument](odd-exchange/exchange.md) covers both degrees $2n,2n+1$ for odd $17\le n\le31$. See the [independent comparisons](odd-exchange/review/README.md) and the [earlier equal-weight case](axis/finite/README.md).
+* The [full-square test](odd-exchange/full-square/sign.md) covers both total degrees for odd $33\le n\le255$ and every weight. The [review](odd-exchange/full-square/review.md) explains the extra interval needed to justify continuation from zero and includes reproduction instructions.
 * A new [auxiliary polynomial](effective-even/horizontal.md) excludes obstructions on the [horizontal](effective-even/finite.md) and [vertical](effective-even/vertical-finite.md) axes for every even $n\ge4$. The [interior certificate](even-interior/interior.md) completes both degrees $2n,2n+1$ for even $18\le n\le30$. See the reviews of the [axes](effective-even/review/README.md) and [interior](even-interior/review/review.md).
 
 **Formal verification — ⬜ None.** ProgramComputer used OpenAI Codex for research, exposition and independent agent-assisted reviews. The proofs include exact computations and numerical certificates with error bounds. No priority claim.
