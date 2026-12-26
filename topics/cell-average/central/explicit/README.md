@@ -1,0 +1,31 @@
+# Explicit localization of a possible failure in even half degree
+
+Supporting result for [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726). No Lean or Rocq verification.
+
+**Proposition.** In the even case of the [continuation argument](../path.md), take $n=2m\ge4$, $N=n+1$, $0<t\le1$ and the [effective bend](../effective-even/horizontal.md). At every simultaneous zero of $Q,G,W_e$ with $0<s,r<1$,
+
+$$
+\max(N\sqrt{1-s^2},N\sqrt{1-r^2})<1.16\cdot 2^{24}.
+$$
+
+Here $Q$ is a multiple of the extremizing polynomial, $G$ is the auxiliary node polynomial, and $W_e$ is the integrated determinant. Thus, uniformly in the weight, a first failure for large $n$ must lie near a corner of the square. This is a bound on the location of an obstruction. It gives no upper bound on the degrees still to check in the conjecture.
+
+**Proof.** For $1/4\le t\le1$, the [two projections](projection.md) give, at a triple, the identity $0=B_0+S_1+S_2$. Choose the order as in Section 2 there. The row radius $R$ and column radius $S$ are the two arguments of the maximum, with $S\le1.16R$. If $R\ge2^{24}$ the [leading term](heads.md) is greater than $.23$, whereas the [mixed sums](mixed.md) have combined magnitude below $.22$. This contradiction proves the result. The [small-weight argument](small.md) extends the exclusion to $0<t<1/4$, including the part of the path before the weight reaches the central range. Both estimates use the [normalized transfer inequality](transfer.md) to keep the losses small when moving between widely separated polynomial degrees. $\square$
+
+See the [independent agent-assisted review](review/review.md). Run `python3 -B review/checks.py` with Python 3 and assertions enabled for the rational checks of the numerical margins. The expected final line is `PASS`.
+
+## Additional checks
+
+Run the [regression test](check.py) with Python 3 and assertions enabled.
+
+~~~sh
+python3 -B check.py
+~~~
+
+Expect `Exact projection comparisons: 96`. The script computes both transferred expressions and the original projections on rational data. Away from the common nodes it retains the term with $g(r)/r-F$ in the transfer of the mixed columns and checks the difference from the original scalar after subtracting
+
+$$
+\rho(g(r)/r-F)\Phi(1)J(D_n).
+$$
+
+This term vanishes on the node equations. The samples test algebraic identities at arbitrary spectral shifts. They are not claims that the samples solve those equations. The proof of the bounds does not depend on this program.

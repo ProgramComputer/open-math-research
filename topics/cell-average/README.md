@@ -8,6 +8,8 @@ For every sufficiently large even half degree, [the modified rule gives the squa
 
 For any fixed $\eta>0$, [the unequal-weight proof](central/aniso-odd/odd.md) covers all sufficiently large odd half degrees $n=\lfloor k/2\rfloor$ with $|\theta|\ge\eta$. Its [radial bound](central/aniso-odd/radial.md) uses a [numerical certificate](central/aniso-odd/certificate.md) with explicit error assumptions. See the [independent review and reproduction instructions](central/aniso-odd/review/review.md). The threshold here may depend on $\eta$.
 
+For even $n=\lfloor k/2\rfloor$ a [uniform angular bound](central/explicit/README.md) confines large-degree obstructions of the modified continuation to the corners. It covers even the part of the path at small weights, where the earlier strip theorem uses a different construction. See the [independent review](central/explicit/review/review.md).
+
 For odd $n=2m-1$ a [uniform angular bound](central/odd-exchange/angular/uniform.md) restricts possible failures of the continuation to a fixed region at every weight. A [certified obstruction](central/odd-exchange/angular/obstruction.md) shows why a direct extension of the finite polynomial test breaks down away from the nodes. See the [independent review](central/odd-exchange/angular/review/README.md). The obstruction does not disprove the conjecture.
 
 **Explicit range.** Every weight is covered for $10\le k\le63$. The following steps use numerical certificates under the error and rounding assumptions in each proof.
