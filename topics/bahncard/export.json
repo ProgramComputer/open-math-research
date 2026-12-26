@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "8d796513644dbeabb9d0891f28708e132be1b2373ee705dbf6022fa4b1993e4c",
+  "declaration_count": 9352,
+  "reachable_declarations": 9352,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Card.decision : Card.DecisionClaim"
+}

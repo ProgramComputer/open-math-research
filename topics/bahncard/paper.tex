@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\CV}{\mathrm{CVaR}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\lev}{K_\lambda}
+\title{Bisection for risk-sensitive Bahncard\\and the bias of a fixed Euler mesh}
+\author{ProgramComputer}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A customer can pay once to reduce all future prices. How should the customer randomize the purchase time to control the mean bill in the worst fraction of outcomes? Himmelreich, Christianson and Wierman proposed finding the optimal competitive ratio by bisection on a system of delay equations. We prove convergence with exact integration and an explicit test for equality. A finite time horizon suffices to determine the sign of every trial. The proof writes the cost as a minimum over intervals of bill values and uses a monotone integral equation to compare trials even when their delay equations use different branches. With the paper's fixed Euler step, shrinking the bisection tolerance alone fails. Already for expected cost, two choices of the step at the switching time give strict bounds on opposite sides of the optimum.
+\end{abstract}
+
+\section{The question}
+
+Buying a permanent discount too late forgoes savings. Buying it just before demand ends can leave the customer with the purchase price and almost no savings. Randomization can spread that risk across possible end times. In a model of peak-aware energy scheduling, the analogous decision is when to incur a charge that buys access to cheaper energy~\cite[\S2.3]{hcw}. The question here concerns the worst duration, with risk measured over the customer's own randomization.
+
+\paragraph{Setting.}
+Use the infinite-validity Bahncard model in~\cite[\S\S2.1--2.2, pp.~242--243]{hcw}. The price is $C>0$, the discounted price per unit is $b=\beta\in(0,1)$ and the original price per unit is one. The adversary fixes a duration $T>0$. Put
+\[
+ d=1-b,\qquad t=dT/C,\qquad 0\le\delta<1,\qquad p=1-\delta.
+\]
+Thus $t=1$ is the point where a purchase at the start breaks even. A strategy draws a threshold $X\in[0,\infty]$ in normalized time. Its distribution function $F$ is continuous at finite arguments, nondecreasing, zero through zero and bounded by one. Any such function is allowed. One can take the first time it reaches a uniform level in $(0,1)$, using infinity for an unreached level. The missing mass of $F$ is the probability of never buying. The online and offline bills are
+\[
+ Z_T=\begin{cases} C(1+X)+bT & X\le t,\\ T & X>t,\end{cases}
+ \qquad O_T=\min(T,C+bT).
+\]
+Indeed, buying at $X$ costs $CX/d$ before purchase and $b(T-CX/d)$ after purchase in addition to $C$.
+
+For the bill CDF $D$, let $Q(u)=\inf\{z\ge0:D(z)\ge u\}$. The objective in~\cite[Definitions 2.1 and 2.3]{hcw} is to minimize
+\[
+ \sup_{T>0}\frac{\CV_\delta(Z_T)}{O_T},
+ \qquad \CV_\delta(Z_T)=\frac1p\int_\delta^1 Q(u)\,du.
+\]
+The last expression averages the most expensive fraction $p$ of bills. It can include part of an atom at $T$.
+
+\paragraph{Original question.}
+Himmelreich, Christianson and Wierman derive a differential system for an equal-ratio policy in Theorem~4.1 and Appendix~F of~\cite{hcw}. Theorem~4.1 assumes the optimal parameter and a valid CDF. On p.~247, below Figure~1, the authors conjecture that bisection recovers the optimal ratio. A trial that exceeds one is judged too high and a trial that decreases too low. They use Euler integration with step $0.01$. They explicitly leave open existence, uniqueness of the admissible parameter and monotonicity in the parameter.
+
+The expected-cost optimum goes back to Fleischer~\cite{fleischer}, as discussed in~\cite[p.~243]{hcw}. At $b=0$ the problem becomes continuous ski rental, for which Christianson, Sun, Low and Wierman analyze an inverse delay equation~\cite[Theorem~7]{ski}. The positive discount price here changes the problem. An optimal trial can retain positive mass at infinity and the delayed term can change branches repeatedly.
+
+\paragraph{Results.}
+Write the trial ratio as $\alpha=1+d\lambda$. This sends the original search interval $(1,2-b)$ to $(0,1)$ and preserves midpoints. The special level
+\[
+ \lev=1-bp\lambda
+\]
+will be the only possible final height of an admissible trial. For a first boundary test, follow the equations from zero until the CDF reaches one or its outgoing rate first becomes nonpositive. Section~\ref{sec:rates} specifies the rates at switches.
+
+\begin{theorem}[Exact bisection]\label{main}
+For every $b,p$ as above, there is a unique parameter $\lambda_*\in(0,1)$ giving an admissible all-time solution. Its ratio $1+d\lambda_*$ is optimal for every $C>0$. The corresponding policy attains that ratio at every $T>0$.
+Every interior trial reaches a first boundary in finite time. Its value there is
+\[
+ \begin{cases}
+  \text{strictly less than }\lev & \lambda<\lambda_*,\\
+  \lev & \lambda=\lambda_*,\\
+  1 & \lambda>\lambda_*.
+ \end{cases}
+\]
+These events give, respectively, a decrease on continuation, a permanent plateau and an overshoot. Bisection with an equality test brackets the optimum with ratio width at most $d\,2^{-k}$ after $k$ comparisons.
+\end{theorem}
+
+\begin{theorem}[Fixed mesh]\label{mesh}
+At $\delta=0$, take a forward Euler step $1/n$ for any positive integer $n$. Return the midpoint on an exact tie. Using the late rate for the step beginning at one gives a limiting bisection parameter $y$ strictly above $\lambda_*$. Using the early rate once more gives a limit $z$ strictly below it. Moreover $y-z<2/n$.
+\end{theorem}
+
+In particular, the fixed-mesh interpretation fails even in exact arithmetic. Section~\ref{sec:grid} gives an example at the stated mesh that never encounters a tie. We distinguish this question from the finite-horizon numerical residual in the companion notebook~\cite{code}.
+
+\paragraph{Idea of the proof.}
+Directly comparing the differential systems is difficult. The inverse at one time depends on the unknown distribution at another, and nearby trials need not use the same branch. Instead, consider all possible lower endpoints of the expensive part of the bill range. Equal cost means that every split costs at least the target and some split attains it. For each positive length this gives a lower bound on the current CDF value, increasing in the past. An attaining length gives equality. Thus the highest of the bounds determines the current value and preserves order. We solve this integral equation with two safeguards, keeping the largest value seen and capping it at one. Its terminal value can be compared with the decreasing level $\lev$ at a common finite time. A separate comparison at a first positive difference rules out every cheaper policy. Only then do we recover the differential system and analyze its discretization.
+
+\section{From bills to a scalar minimum}
+
+Write $x_+=\max(x,0)$ and introduce the primitives
+\[
+ J(t)=\int_0^t F(x)\,dx,\qquad
+ G(t)=\int_0^t\pos{F(x)-\delta}\,dx.
+\]
+Both vanish at negative arguments. Measure excess cost above the original bill in units of $C/p$ and set
+\[
+ A_F(t)=p(\CV_\delta(Z_T)-T)/C,\qquad
+ c=p(1-b\lambda),\qquad B_\lambda(t)=p\lambda\min(t,1)-c(t-1)_+ .
+\]
+Then $\lev=c+\delta$. The two pieces of $O_T$ give
+$\alpha O_T=T+CB_\lambda(t)/p$ by substitution.
+
+\begin{lemma}[Tail cost]\label{tail}
+For every strategy,
+\begin{align}
+ A_F(t)&=\int_{t-1}^t\min\{p,F(t)-F(x)\}\,dx-G(t-1)\label{int}\\
+ &=\min_{0\le a\le1} P_a(t;F),\qquad
+ P_a(t;F)=p(1-a)+aF(t)-J(t)+J(t-a)-G(t-1).\label{min}
+\end{align}
+Thus the competitive test at time $t$ is $A_F(t)\le B_\lambda(t)$.
+\end{lemma}
+\begin{proof}
+Take $M=T+C$, an upper bound on every bill. Integrate the indicator of $Q(u)\le z$ over $\delta<u<1$ and $0\le z\le M$. Since $Q(u)\le z$ is equivalent to $u\le D(z)$ there,
+\[
+ p(M-\CV_\delta(Z_T))=\int_0^M\pos{D(z)-\delta}\,dz.
+\]
+This calculation includes the probability of paying exactly $T$. Under $z=bT+C(1+x)$, the levels $T,M$ correspond to $t-1,t$. For $x\le t$, purchases with bill at most $z$ have probability $F(x)$. Nonpurchases add $1-F(t)$ precisely when $x\ge t-1$. Thus the integral divided by $C$ is
+\[
+ G(t-1)+\int_{t-1}^t\pos{p-F(t)+F(x)}\,dx .
+\]
+Subtract this from $p$ to obtain~\eqref{int}. On the unit interval the difference $F(t)-F(x)$ is nonincreasing in $x$. The pointwise minimum therefore uses $p$ on an initial interval and the difference on a final interval of some length $a$. Optimizing the split gives~\eqref{min}.
+\end{proof}
+
+For example, if $F(t)-F(t-1)<p$, the final interval has length one. Otherwise one may split at a point of height $F(t)-p$. At a flat portion there can be several choices, all of the same cost. Keeping the full minimum avoids choosing an inverse on such portions.
+
+\section{A monotone equation for all trials}
+
+For a positive length $a$, solving $P_a=B_\lambda$ for the present height gives
+\[
+ L_a(t;F)=p+\frac{B_\lambda(t)-p+J(t)-J(t-a)+G(t-1)}a,
+ \qquad P_a(t;F)-B_\lambda(t)=a(F(t)-L_a(t;F)).
+\]
+Thus equal cost calls for a maximum of the $L_a$. The two integrals on the right are increasing functions of the past. To keep the denominator safe we first impose $h\le a\le1$ for $0<h<1$. We will prove that one fixed $h$ works for every trial in $[0,1]$.
+
+Consider the running record
+\begin{equation}\label{record}
+ F(t)=(\mathcal R_\lambda F)(t)
+ :=\min\Big\{1,\max_{0\le s\le t,\ h\le a\le1} L_a(s;F)\Big\}
+ \quad(t\ge0).
+\end{equation}
+Set the output to zero at negative times. The record keeps rejected trials defined on the same time interval as all the others. A later argument will show where each trial first stops following the differential system.
+
+\begin{lemma}[Order and continuity]\label{compare}
+For $0\le\lambda\le1$ equation~\eqref{record} has a unique solution $F_\lambda$ in the strategy class. It increases weakly with $\lambda$ and depends continuously on $\lambda$ uniformly on each bounded time interval. Uniqueness also holds on initial segments.
+\end{lemma}
+\begin{proof}
+Allow bounded nondecreasing functions valued in $[0,1]$ and zero through zero, temporarily dropping continuity. The primitives remain continuous and the maximum exists by compactness. At zero $L_a=p-p/a\le0$ with equality for $a=1$. The operator preserves this class and pointwise order. Each $L_a$ has Lipschitz constant at most $3/a$ in time. Indeed $B_\lambda$ is 1-Lipschitz, the moving integral of $F$ changes by at most the displacement since $0\le F\le1$, and $G$ is 1-Lipschitz. The running maximum and cap therefore give a $3/h$-Lipschitz output.
+
+Take the pointwise supremum $U$ of all functions with $F\le\mathcal R_\lambda F$. These include zero. Monotonicity gives $U\le\mathcal R_\lambda U$ and then $\mathcal R_\lambda U\le\mathcal R_\lambda(\mathcal R_\lambda U)$. By the definition of $U$ this forces equality in the first inequality. Increasing $\lambda$ increases $B_\lambda$ weakly, so also increases this greatest solution weakly.
+
+For two solutions on $[0,N]$, put $E(t)=\max_{0\le s\le t}(F_{\lambda_1}(s)-F_{\lambda_2}(s))_+$. Compare the maxima using the same time and length. The intervals $[s-a,s]$ and $[0,s-1]$ have disjoint interiors, omitting the second for $s<1$. The positive part is increasing and 1-Lipschitz. Thus
+\[
+ h E(t)\le R+\int_0^t E(x)\,dx,\qquad R=(1+N)(\lambda_1-\lambda_2)_+ .
+\]
+Here $1+N$ bounds $p\min(s,1)+pb(s-1)_+$. For $v\le t\le v+h/2$ this yields
+$hE(t)\le R+NE(v)+(h/2)E(t)$.
+Iterating from $E(0)=0$ bounds $E(t)$ by a finite multiple of $R$. Exchange the paths for the opposite bound. This proves continuity and uniqueness.
+\end{proof}
+
+At any time $s$ up to and including the first hit of one, $F(s)\ge L_a(s;F)$ for every retained length. At the hit itself this follows by continuity. Call equality a \emph{contact} of length $a$. Every height of the record through the first hit is realized at some contact, since the maximum is attained. At the first hit the contact must be current.
+
+\begin{lemma}[No short active lengths]\label{length}
+Choose a positive integer $m$ with $mp/2\ge1$ and $0<h<(p/6)^m$. Until and including the first hit of one every contact has length greater than $h$. The minimum in~\eqref{min} is unchanged if restricted to $[h,1]$ throughout this interval.
+\end{lemma}
+\begin{proof}
+Write $F=F_\lambda$. At a contact the length minimizes $P_a$ on $[h,1]$. If $a<1$, its right derivative in length is nonnegative, so
+\begin{equation}\label{length-gap}
+ F(s)-F(s-a)\ge p .
+\end{equation}
+This also holds at $a=h$.
+
+For $j=1,\ldots,m$, put $r_j=(p/6)^{j-1}$. Up to height $jp/2$ every contact length is at least $r_j$, and the path is $3/r_j$-Lipschitz on this initial range. To see why the length assertion implies the Lipschitz assertion, take times $v<w$ there with $F(v)<F(w)$. The height $F(w)$ comes from a contact at $s\in(v,w]$. Comparing its $L_a$ with $L_a(v;F)\le F(v)$ gives $F(w)-F(v)\le 3(w-v)/r_j$. This estimate extends across zero by the zero extension.
+
+For $j=1$ condition~\eqref{length-gap} forces the length to be one. For the induction step take a contact below or at height $(j+1)p/2$ with $a<1$. By~\eqref{length-gap} there is $u\in[s-a,s]$ of height $F(s)-p/2$. This is at most $jp/2$ and exceeds $F(s-a)$ by at least $p/2$. The preceding Lipschitz estimate gives $p/2\le 3a/r_j$, or $a\ge r_{j+1}$. This proves both assertions by induction.
+
+In particular $F(s)-F(s-h)\le 3h/r_m<p$. The derivative of $P_a$ in length is $F(s)-F(s-a)-p<0$ for $0<a\le h$. Hence no smaller length improves the minimum.
+\end{proof}
+
+\section{When the record stops}\label{sec:stop}
+
+Fix $h$ as in Lemma~\ref{length} and $0<\lambda\le1$. For $t<1$, $L_a(t;F)$ increases strictly with time, since $B_\lambda$ does and the moving integral of a nondecreasing function cannot decrease. At $t\ge1$ the outgoing derivative at fixed length is
+\begin{equation}\label{contact-rate}
+ a\,\partial_t^+ L_a(t;F)=F(t)-F(t-a)-c+\pos{F(t-1)-\delta}.
+\end{equation}
+At a contact of length less than one this is positive by~\eqref{length-gap} and $p>c$. At length one the expression is $F(t)-\min(F(t-1),\delta)-c$. This suggests the stopping test
+\begin{equation}\label{quiet}
+ t\ge1,\qquad F(t)-\min(F(t-1),\delta)\le c.
+\end{equation}
+
+\begin{lemma}[Stopping and equality]\label{stop}
+If~\eqref{quiet} holds, the record stays constant from $t$ onward at a value at most $\lev$. Until the first such time or the first hit of one, the path increases strictly and $A_F=B_\lambda$. Equality holds at the first boundary as well.
+\end{lemma}
+\begin{proof}
+Condition~\eqref{quiet} implies $F(t)=y\le c+\delta=\lev<1$. Replace the future by $y$. At each time $u\ge t$ the unit gap is then at most $c<p$, since the delayed value cannot decrease. The minimum in~\eqref{min} is at length one. Equation~\eqref{contact-rate} gives $L_1'\le0$ on the continuation. Thus $L_1\le y$, so $P_a\ge P_1\ge B_\lambda$ and $L_a\le y$ for all retained lengths. The constant continuation satisfies~\eqref{record}. It is the actual path by uniqueness.
+
+Conversely, before the first boundary, each contact produces immediate growth by the strict derivative test above. If there were two equal heights at distinct times before that boundary, the earlier height would have been attained at a contact no later than the earlier time. Immediate growth contradicts equality. Hence every height before the boundary is a current contact. Lemma~\ref{length} now gives $A_F=B_\lambda$, and continuity extends this to the boundary.
+\end{proof}
+
+\begin{proposition}[A uniform horizon for the sign]\label{horizon}
+Fix an integer $N$ with $Np(1-b)>1$. By time $N$ the record has stopped by~\eqref{quiet} or $F(N)>\lev$. In the latter case it hits one in finite time.
+\end{proposition}
+\begin{proof}
+Suppose $F(N)\le\lev$ and no stop has occurred. At each integer $1\le j\le N$ the strict reverse of~\eqref{quiet} forces $F(j-1)<\delta$, since $\lev=c+\delta$. Each unit increment is then greater than $c\ge p(1-b)$. Summing gives $F(N)>1$, a contradiction.
+
+If $F(N)>\lev$, a stop anywhere is impossible by Lemma~\ref{stop} and monotonicity. From $N+1$ onward until a hit, $F(t-1)\ge F(N)>\lev>\delta$, so the unit gap is below $p$. The current contact has length one. By~\eqref{contact-rate},
+\[
+ F'=L_1'=F-\lev\ge F(N)-\lev>0 .
+\]
+The remaining time after $N+1$ is at most $1/(F(N)-\lev)$ if a hit is still needed.
+\end{proof}
+
+The horizon decides the sign. It need not bound the time to overshoot. For example, when $p=1$ a positive excess above $\lev$ at time one grows exponentially thereafter. The initial excess can be arbitrarily small.
+
+\section{Finding the root and proving optimality}
+
+\begin{proposition}[Admissible parameter]\label{root}
+The function $F_\lambda(N)-\lev$ is continuous and strictly increasing on $[0,1]$ with a unique zero $\lambda_*\in(0,1)$. The root path has $A_F=B_{\lambda_*}$ at every time.
+\end{proposition}
+\begin{proof}
+Lemma~\ref{compare} and the strict decrease of $\lev$ give both assertions about the function. At $\lambda=0$ the zero path solves~\eqref{record} since $B_0\le0$. At $\lambda=1$ the path must hit one by time one. Otherwise Lemma~\ref{stop} gives $A_F(1)=B_1(1)=p$, whereas the integrand in~\eqref{int} is strictly below $p$ near its right endpoint by continuity. The two endpoint signs give the unique root.
+
+By Proposition~\ref{horizon} its path stops at some $r\le N$ at height $K_{\lambda_*}$. At the stop~\eqref{quiet} forces $F(r-1)\ge\delta$. The record stays constant and $L_1$ now has zero derivative. Length one remains minimizing and $P_1=B_{\lambda_*}$ continues forever.
+\end{proof}
+
+For every interior trial, the sign of $F_\lambda(N)-\lev$ agrees with that of the first boundary value minus $\lev$. Indeed a stop freezes the value, while a hit can only occur in the positive case. Updating the lower endpoint at a negative sign, the upper endpoint at a positive sign and both at zero therefore preserves the bracket and at least halves its width.
+
+\begin{lemma}[Comparison with every policy]\label{optimal}
+No continuous strategy has a smaller competitive ratio than $1+d\lambda_*$.
+\end{lemma}
+\begin{proof}
+Put $\lambda=\lambda_*$ and $F=F_\lambda$. Suppose a strategy $H$ satisfies $A_H\le B_\mu$ everywhere with $\mu<\lambda$. We allow any number of crossings of the two CDFs, including crossings accumulating at zero.
+
+If $H-F$ is ever positive, choose a positive level $\eta<pb(\lambda-\mu)$ reached by this difference. At its first attainment $t>0$, for $t-1\le x\le t$ we have
+\[
+ H(t)-H(x)\ge F(t)-F(x).
+\]
+The integral in~\eqref{int} therefore cannot be smaller for $H$. The subtracted primitive increases by at most $\eta(t-1)_+$. This gives
+\[
+ A_H(t)\ge B_\lambda(t)-\eta(t-1)_+>B_\mu(t),
+\]
+since the difference of budgets is $p(\lambda-\mu)(\min(t,1)+b(t-1)_+)$.
+
+Otherwise $H\le F\le\lev$. Thus $(H-\delta)_+\le c$ and $A_H(t)\ge-c(t-1)$ for $t>1$. This exceeds $B_\mu(t)=p\mu-p(1-b\mu)(t-1)$ for large $t$ because $p(1-b\mu)>c$. Both cases contradict feasibility.
+\end{proof}
+
+\section{Equivalence with the delay equations}\label{sec:rates}
+
+We must still show that a solution of the original equations gives the same decision as the integral construction. A branch switch can create a corner. We specify both sides at those times.
+
+\paragraph{Rates.}
+Write $s=F(t-1)$. On an increasing segment, where the inverse is needed, let $u$ be the earlier time at height $F(t)-p$ and take $u=0$ at height zero. Write $a_*=t-u$. Substituting $\alpha=1+d\lambda$ in~\cite[Theorem~4.1, p.~247]{hcw} gives the following outgoing rates:
+\begin{equation}\label{rates}
+ F'_+(t)=
+ \begin{cases}
+ F(t)+p\lambda & 0\le t<1,\ F(t)<p,\\
+ p(1+\lambda)/a_* & 0\le t<1,\ F(t)\ge p,\\
+ F(t)-\lev & t\ge1,\ s>\delta,\\
+ F(t)-s-c & t\ge1,\ s\le\delta,\ F(t)-s\le p,\\
+ pb\lambda/a_* & t\ge1,\ s\le\delta,\ F(t)-s>p.
+ \end{cases}
+\end{equation}
+The last three lines correspond to (8)--(10) there. The early equation in the source includes $t=1$, and the first line there includes equality at $F(t)=p$. At a crossing these give the incoming rates. We use the equation for the interval on the right for an outgoing derivative. Requiring a two-sided derivative at every switch would in general be impossible. For instance, at $t<1$ with $F(t)=p$, the incoming rate is $p(1+\lambda)$ and the outgoing rate is $p(1+\lambda)/t$.
+
+\begin{lemma}[Equivalence up to the boundary]\label{equiv}
+Before the first boundary the record solves~\eqref{rates} and is strictly increasing. Conversely any continuous strictly increasing trial from zero satisfying~\eqref{rates} up to its first boundary agrees with the record there.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{stop}, before the boundary $F(t)$ is the maximum of the current $L_a(t;F)$ over $[h,1]$. At fixed length the outgoing derivative is
+\[
+ \frac{B'_{\lambda,+}(t)+F(t)-F(t-a)+\pos{s-\delta}}{a}.
+\]
+The derivative of the maximum is the largest such rate among active lengths. Indeed each current maximizer gives a lower bound on the outgoing difference quotient. For the upper bound take lengths maximizing at later times tending down to $t$. Any limit point is active by continuity and compactness. The fixed-length quotients tend uniformly to the displayed expression by continuity of the integrands and $a\ge h$. This proves the assertion, and incoming derivatives use the smallest active incoming rate.
+
+If the unit gap is below $p$, the only minimizing length is one. For a gap at least $p$, strict increase gives the unique length $a_*$ except at $F(t)=p$ with $t<1$, when every length in $[t,1]$ minimizes. In that exceptional case the largest outgoing rate uses length $t$ and the smallest incoming rate uses length one. For $t\ge1$ and $s>\delta$ the unit gap is below $p$ because $F(t)\le1$. For $s\le\delta$ a gap at most $p$ uses length one, and a larger gap gives numerator $p-c=pb\lambda$. These substitutions give all of~\eqref{rates}. At the root the constant continuation also satisfies the system, including when $s=\delta$.
+
+Conversely let $H$ be a strictly increasing trial. Apply the minimum version of the same difference-quotient argument to $P_a(t;H)$ on $[0,1]$. At a unique minimizing length the right derivative of $A_H$ is
+\[
+ aH'_+(t)-H(t)+H(t-a)-\pos{H(t-1)-\delta}.
+\]
+Here the difference quotient of $H$ at $t$ is multiplied by $a\in[0,1]$, so the convergence is still uniform in length. By~\eqref{rates} this derivative equals $B'_{\lambda,+}(t)$, including at later crossings of unit gap $p$. The only multiple-length exception away from the initial point can occur once before time one, at $H=p$. Continuity across this time and time one gives $A_H=B_\lambda$ throughout, since both start at zero. Indeed a continuous function with zero right derivative on an interval is constant. Subtract a positive multiple of time. On any closed subinterval a minimum before the right endpoint would contradict the negative right derivative. Apply the same argument to the negative function and let the multiple tend to zero.
+
+On any closed initial segment through the boundary, uniform continuity of $H$ makes $H(t)-H(t-h')<p$ for a sufficiently small $0<h'\le h$. Thus minimizing lengths can be restricted to $[h',1]$. The equality of costs and monotonicity imply~\eqref{record} with cutoff $h'$. By Lemma~\ref{length} the original record also solves this equation up to its first boundary. Uniqueness on the common segment gives agreement. The first boundary tests depend only on the paths up to the test time, so the boundaries coincide.
+\end{proof}
+
+\begin{lemma}[What the first boundary means]\label{out}
+Let $0<\lambda<1$ and let $r$ be the first boundary. A stop below $\lev$ forces an immediate decrease in the equations. A hit of one forces overshoot. At a stop at $\lev$ the solution continues constantly.
+\end{lemma}
+\begin{proof}
+All outgoing rates are positive before a hit or~\eqref{quiet}. Conversely a nonpositive rate below one is equivalent to~\eqref{quiet}, since that test implies a unit gap at most $c<p$. At a stop let $y=F(r)$. For a short interval beyond $r$ the gap stays below $p$ by continuity. The past one unit earlier is already known. Hence we must solve
+\[
+ Y'(v)=Y(v)-\min(F(v-1),\delta)-c,\qquad Y(r)=y.
+\]
+If $y=\lev$, the minimum is constantly $\delta$ from then on, and the constant continuation is the unique solution, successively on unit intervals. If $y<\lev$, put $g(v)=y-\min(F(v-1),\delta)-c$. Either $g(r)<0$ or $F(r-1)<\delta$ with $g(r)=0$. In the latter case strict increase immediately after $r-1$ gives $g(v)<0$ just to the right of $r$. In either case
+\[
+ Y(v)-y=e^v\int_r^v e^{-w}g(w)\,dw<0
+\]
+there, and $Y'=Y-y+g<0$.
+
+At a hit $F(r)=1$ the outgoing rate is strictly positive. To justify continuation past the allowable range, consider first $r\ge1$. If $F(r-1)\ge\delta$, the delayed value is strictly above $\delta$ immediately afterwards, so the equation is $Y'=Y-\lev$. If $F(r-1)<\delta$, the gap exceeds $p$ strictly and the inverse branch continues. For $r<1$ use the early inverse branch, including $p=1$ where its earlier point starts at zero.
+
+In either inverse case $F^{-1}(1-p)<r$. On compact subintervals of $[0,r)$ the earlier rates are bounded below by a positive constant. Indeed the early rates have a positive lower bound, the inverse rate after time one is at least $pb\lambda$ since $a_*\le1$, and the other late rates equal the continuous positive margin in the reverse of~\eqref{quiet}. The right derivative argument in Lemma~\ref{equiv} therefore gives a Lipschitz inverse near the earlier level, one-sided at zero. The denominator $v-F^{-1}(Y-p)$ stays bounded away from zero locally. The ordinary local existence and uniqueness theorem for a continuous right side locally Lipschitz in $Y$ applies, extending the inverse constantly below zero if needed. The derivative is positive, so the continuation immediately exceeds one.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Lemmas~\ref{equiv} and~\ref{out} identify the first boundary decisions with the two strict failures in the question, together with an equality test. A candidate global CDF cannot avoid both boundaries. Before either one its right derivative is positive, hence it increases strictly by the same minimum argument as in Lemma~\ref{equiv}. It must agree with the record until that record reaches a boundary, which occurs in finite time by Proposition~\ref{horizon}. Only the zero of Proposition~\ref{root} can yield a global solution. Lemma~\ref{optimal} proves optimality, and the sign argument after Proposition~\ref{root} gives the bracket. The uniqueness here is of the admissible parameter. We do not require uniqueness among all policies attaining the optimal worst-case ratio.
+\end{proof}
+
+\section{The Euler search at zero risk aversion}\label{sec:grid}
+
+The exact answer gives a way to test what happens when the bisection tolerance tends to zero but the forward step stays fixed. Set $p=1$. The root path has final level $K_{\lambda_*}=1-b\lambda_*$. Since the delayed minimum in~\eqref{quiet} is zero, the path must stop at one in normalized time. Otherwise the strict reverse of~\eqref{quiet} at time one would put the path above its final level. Before then $F'=F+\lambda_*$. Thus
+\[
+ F(t)=\lambda_*(e^t-1)\quad(0\le t\le1),\qquad
+ \lambda_*=(e-1+b)^{-1}.
+\]
+This recovers the expected-cost optimum $e/(e-1+b)$ in ratio units. It also illustrates the need to handle equality. At $b=3-e$ the first midpoint is exactly $\lambda_*=1/2$. Waiting only for a strict failure at that trial would never terminate.
+
+\begin{proof}[Proof of Theorem~\ref{mesh}]
+Let $q=1+1/n$ and write $j=n$ if the step at time one uses the late rate, $j=n+1$ if it uses the early rate. At $p=1$ the early rate until rejection is $F+\lambda$ and the late rate is $F-\lev$. The Euler iterates $g_i$ from zero therefore satisfy
+\[
+ g_i=(q^i-1)\lambda\quad(0\le i\le j),\qquad
+ g_{j+i}-\lev=q^i(g_j-\lev)\quad(i\ge0).
+\]
+The formulas may be continued algebraically after rejection. During the first phase the values increase strictly, so any early overshoot already implies $g_j>\lev$. A grid value exactly one is followed by an increase. From a negative difference at the switch, the next step decreases. A positive difference grows to force an overshoot in finite time. A tie gives the constant $\lev$. The grid search therefore brackets
+\[
+ y_j=\frac1{q^j-1+b}.
+\]
+Both roots are interior since $q^n\ge 2$ by the binomial theorem.
+
+For a direct comparison avoiding exponentials, put $x=\lambda_*$ and $Y=F+x$. On $0\le s<t\le1$ strict increase gives
+\[
+ (t-s)Y(s)<Y(t)-Y(s)=\int_s^t Y(v)\,dv<(t-s)Y(t).
+\]
+Apply the lower bound on $n$ equal intervals and the upper on $n+1$ equal intervals. In the upper bound rearrange using $(1-1/(n+1))^{-1}=q$. This yields
+\[
+ q^n x< Y(1)=1+(1-b)x <q^{n+1}x.
+\]
+Consequently $z=y_{n+1}<x<y_n=y$ and
+\[
+ n(y-z)=q^n yz=(1+(1-b)y)z<2.
+\]
+Multiplication by $d$ gives the corresponding ratio bound.
+\end{proof}
+
+\paragraph{A trial sequence with no ties.}
+For $n=100$ and $b=1/2$, the two limiting parameters are
+\[
+ \frac{100^j}{101^j-100^j/2},\qquad j=100,\ 101.
+\]
+Each denominator is greater than one and coprime to ten. Neither fraction can be a dyadic midpoint. Thus every trial terminates by a strict failure and both limits miss the optimum, irrespective of how ties are handled.
+
+\section{Scope and verification}
+
+The exact theorem concerns the equations with a boundary test. It gives a finite horizon for a mathematical sign decision. It does not give a rounding policy or a bound for the error made when integrating the general system numerically. The mesh theorem controls refinement at $\delta=0$. For positive risk aversion the corresponding issue remains. The notebook~\cite{code} uses inverse coordinates, a finite cutoff and a separate residual. Our fixed-mesh counterexample concerns the procedure described on p.~247 of~\cite{hcw}. The results concern the competitive model. They do not predict savings in a deployed energy system.
+
+In Lean 4, \texttt{Card.decision} combines the exact search, the strict grid bounds and the identity between integrated quantiles and the bill CDF formula. The formalization takes distribution functions as the strategy definition. Its integrals use lower sums. The exact claim covers existence of trials, the terminal signs for all such trials, the global attaining law, its comparison with every continuous strategy and convergence for every choice of trial signals. The grid claim uses the two explicit recursions at $p=1$. The theorem also proves uniqueness of the parameter among all global CDF solutions. Every continuous continuation satisfying the equations on an interval beyond a rejection must exhibit the corresponding strict failure in that interval. Local existence of these continuations, the uniform sampling interpretation and the illustrative tie calculations are arguments on paper. The formal bisection rule tests equality.
+
+\paragraph{Contributions.}
+ProgramComputer used OpenAI Codex for mathematical development, Lean formalization and manuscript preparation. Separate AI-assisted reviews examined the written argument and statement correspondence. The system, conditional optimality argument and proposed search are due to Himmelreich, Christianson and Wierman~\cite{hcw}.
+
+\begin{thebibliography}{9}
+\bibitem{ski}
+N. Christianson, B. Sun, S. Low and A. Wierman,
+\emph{Risk-sensitive online algorithms}, version of 24 May 2024,
+\href{https://arxiv.org/pdf/2405.09859v2\#page=10}{arXiv:2405.09859v2}, Theorem~7.
+
+\bibitem{fleischer}
+R. Fleischer, On the Bahncard problem,
+\emph{Theoretical Computer Science} \textbf{268} (2001), 161--174.
+\href{https://doi.org/10.1016/S0304-3975(00)00266-8}{doi:10.1016/S0304-3975(00)00266-8}.
+
+\bibitem{hcw}
+L. Himmelreich, N. Christianson and A. Wierman,
+Risk-sensitive peak-aware energy scheduling: competitive and learning-augmented algorithms,
+in \emph{Proceedings of the 17th ACM International Conference on Future and Sustainable Energy Systems}, 2026, pp.~240--271.
+\href{https://www.research-collection.ethz.ch/server/api/core/bitstreams/5d67d0c7-cb09-4eb6-921c-3e53d88f9379/content\#page=9}{Published text at ETH, p.~247}.
+doi:10.1145/3744255.3811739.
+
+\bibitem{code}
+\texttt{lkhml}, \emph{Risk-Sensitive Peak-Aware Energy Scheduling},
+\href{https://github.com/lkhml/Risk-Sensitive-Peak-Aware-Energy-Scheduling/blob/8a720ca95531ebf666423bb2e5a20f68e3761f80/solve_dde.nb\#L211-L245}{companion notebook \texttt{solve\_dde.nb}}, commit \texttt{8a720ca9}, lines 72--111, 129--191, 211--245 and 271--315.
+\end{thebibliography}
+\end{document}

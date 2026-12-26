@@ -1,0 +1,68 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "a7a127da3fddf3085bf78304ed119304074aff6cb87ee55a4d16b85fa9cbfb21",
+    "argument-review.md": "115a6f672132f601432fce20657c972f1dbe002b795fb2a77fa116551d819fad",
+    "blind-addendum.md": "f0e5890c5f5c2ffe7a32496cd20383b9ef81c70d7bb072ee0607f9c7cb3bca86",
+    "blind-review.md": "09716de0cd6e5bd386231ddbb6c4f5376d8f8f55cabcc31b9e9ee659d0b5c299",
+    "export.json": "a34f1a3e11b2bbbca46b7f27bdb849b649ed79a4ad3aeb8469ffe0001e6cc957",
+    "lean/BAdmissible.lean": "110d96f47e17cf547ad630c29acd4f2a4bb0d658c823da3eb178e906a5940435",
+    "lean/BArea.lean": "67be1812c8ab604d8dc082d51954b548f7a73bcf745766d520918ddc58bd7d74",
+    "lean/BBase.lean": "b7c628d3da3bf955cd75e73a8a94dba34a325d939e167368a05a0f58280a72d8",
+    "lean/BBill.lean": "ec5d73b3f7ce4cc91159312a48316618e9f2e5de502994ed3dd2a1ac374f9bb2",
+    "lean/BCompare.lean": "02365e6bd6ec5d282c7650f4ce18d574236fcf2a0e3c440e54f3912bcbaf2304",
+    "lean/BContact.lean": "c4395f268da95149618a6359e61a64adcee77fcf21d180132cb9b6a3c415a3a8",
+    "lean/BCut.lean": "e5dccb7ade33cc779198fa05e83153fe5cabd7ed1e66c0825c646a9651930597",
+    "lean/BDecision.lean": "d3e39efe3ea27809c842362dff41aae0a4f403148da6d039f0bc67a95e852a19",
+    "lean/BError.lean": "e8102c06ccdb6fccc25ed6c8b981b5ef5bec5bffce7dd131daed35892942dfa3",
+    "lean/BEulerClaim.lean": "e9ac8a80929a1267920de1d4b082e1f3e0ce5367a5ff0f373456cd5dfd44bef0",
+    "lean/BFailure.lean": "dc1365401ae9636f235066fd878870c7c1282fabec25d6520e13628087e8f39b",
+    "lean/BFreeze.lean": "0e095560214edfec8a30e8b9fb716e68925c9bf79cd34f9f302d12c0f4a87763",
+    "lean/BGrid.lean": "a06f52e011ea420ac8584f37a59da6236f0360a4a86d63e249213df77226156b",
+    "lean/BGrowth.lean": "60ba08c99a4f791c9bd77f4c6e07cb95da050b6f7665ccc714c9a60553017471",
+    "lean/BInverse.lean": "bee5091e5dde2c7d1872096d9dec85243eb8915484a887536de34470ddaeb25a",
+    "lean/BLength.lean": "afe8599441bd6fb3ef1a290b4b2e3503498d7469e8dbefe9f0207df6939e48ec",
+    "lean/BLower.lean": "80beb6c8a1bcce374f1945634eed2257e1a288bbbee5a5615480eba50f88dba2",
+    "lean/BPaper.lean": "d3e61b2ab657b8a6d42bc4d97e8f8304b269cfcb19b95beb3be12c119b5e00c8",
+    "lean/BPath.lean": "d88449b4e8cd7a43ec6ab5ebe39629c3c80682a51563c1c617f7501dfc2ee665",
+    "lean/BPivot.lean": "b3f44c3218c81c2c91292349a1579a3ff1c021d497bf3e9fd041cfdddb7642bc",
+    "lean/BQuantile.lean": "97b9b318ab7dda8220d6d650da07ec86b5b5798b2506093fb3b8cdb64381efa6",
+    "lean/BQuestion.lean": "d32bca8aa4d5c2ca81dd90b1ac532a433705a614c5c9cab4ee446b7456f4675b",
+    "lean/BRate.lean": "f19f5dfcdd6d702f4643e9c0f80da7b6678b97f3082382295e96597867d80e6f",
+    "lean/BRecord.lean": "771f0e01c59a086f081c2574abc2e614a774c92a77dc9bd97a72ebfb9ad58a41",
+    "lean/BResolution.lean": "278b90f79621b07141b3d41a1e6d66428edaa6cc5d87dcb92aafd0e153b3565a",
+    "lean/BRoot.lean": "6cc70d922d083cd2fa36c89221eec561788854419a66ddb52060cc62e12b3192",
+    "lean/BScale.lean": "218b98a54782c72cabcf263e5ed7aedb1152b560663207a6e17cb995fec2647d",
+    "lean/BSearch.lean": "adb78d4d8a45b494f18cebfdde022172551a6497bfd78f840dde8868c16d3f09",
+    "lean/BSteady.lean": "c855e3e80e89a00f6ebffbd74e777bd6a78646d2a7625c22e094bc5b69099140",
+    "lean/BTerminal.lean": "26f563d2d6885460eee7d8891b5b49865ff911b43aa076b5d2ed6d78487235ad",
+    "lean/BTilt.lean": "ba9f9b9c2fb83a959f91370e0994d7a6ab0961d0e5510244c16f77f5f5402c40",
+    "lean/BTrap.lean": "15cbb96677e9229a84b830b83ec9ec53374f0a8721e5d0cabe93a05305bf0dc6",
+    "lean/BUnique.lean": "c086d601c518647092feafb70fb81a84b6d8df2987ba5e75d600fd735214deab",
+    "lean/verify.sh": "d700e76b10133963133a1c714c0f4d90dca54c9fd51c36fe051e6706d2d862f5",
+    "literature.md": "8c0f1b2d5a10354c5723ed420d2c49dd20f342edfe1dfd1553aa1420d85cd5f2",
+    "scope-review.md": "9f1f26960ff01f4211d9fa95fb619a5632eac4c73898c8cd35289134b8c12aaa",
+    "statement.txt": "fcb2a64521e9f0761a17cac35ca629cd3c781c1bcaa834356aa55897a5c53d5e",
+    "verification.md": "1c7b543fe58dbea46c1a8a2e5d451f3725bb1a666969884464e714a4fba04c19"
+  },
+  "required": [
+    "ProgramComputer",
+    "26 December 2026",
+    "Euler",
+    "\\begin{theorem}",
+    "Card.decision",
+    "uniform horizon",
+    "Himmelreich",
+    "bisection"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "dce72bb89524e04059205ff06fb257a8c8ef84b6e30364e3ac84b7b94c8b0c49",
+    "paper.pdf": "f43c7db17eda2293aad9bf5b46385783748ad9afc615702d3c538b3f62e4743d"
+  }
+}
