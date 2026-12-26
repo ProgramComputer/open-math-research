@@ -76,3 +76,9 @@ The first script reported `PASS: 5160 instances, 20640 online runs`. The second 
 ## Manuscript
 
 The clean Tectonic build produced eight pages. The final inspection checked the typeset formulas, the six-slot trajectory table and the references. Automated DOI requests for the 2008 conference paper and the 2021 e-Energy paper returned HTTP 302 and 403 respectively. Crossref confirmed the [2008 metadata](https://api.crossref.org/works/10.1007/978-3-540-68552-4_15) and the [2021 metadata](https://api.crossref.org/works/10.1145/3447555.3464857), including the authors, titles and page ranges. The bibliography retains both DOI strings and links to the accessible papers.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25650474](https://doi.org/10.5281/zenodo.25650474) contains all 18 checked Lean files from [commit 9f35891](https://github.com/ProgramComputer/open-math-research/commit/9f35891b51514bc6d07fc027c9e453d9638c9a70). The [research check](https://github.com/ProgramComputer/open-math-research/actions/runs/51916188629) and [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/51916525195) both reproduced the statement and proof hashes, axiom list and three kernel verdicts.
+
+The public ZIP has SHA-256 `d50640ae317899b3f4c2973b0edefe6418fbfc3623ffc7252d736e515d98bc29`. The [independent archive review](archive-review.md) matched all 18 source files to the verified commit byte for byte. To check the archive, use the linked commit and the prerequisites above. Extract the ZIP into an empty directory, compare the 18 Lean files with the sources in `topics/lossy-peak-reduction/lean/`, and follow [the clean build steps](#clean-build-and-kernel-replay) with a fresh output directory. The checkout supplies the build driver and pinned dependencies.
