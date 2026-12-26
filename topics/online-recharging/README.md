@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** for [`Recharge.guarantees`](lean/RResolution.lean). See the [joint statement](lean/RClaims.lean), [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25651586.svg)](https://doi.org/10.5281/zenodo.25651586)
+
 ## What can a controller guarantee?
 
 A site observes net demand before each purchase. It knows an interval for each future demand but does not know the peak. A full battery can discharge or recharge during the billing window, with known power limits and charging losses. The online and offline controllers have the same device. We consider minimizing the final peak and maximizing the reduction from the original peak separately.
