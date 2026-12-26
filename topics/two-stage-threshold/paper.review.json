@@ -1,0 +1,44 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "d4ff2d1653d5ef6f4e2e70beae28b19dcbc9821858e9c1685e99dc8a614ce395",
+    "blind-review.md": "921fd0892dd9ac6c1cde2b4f499c69415300dcd8d503257ec5c352381639dfd9",
+    "example.py": "256a673151f82da17ac6aad766593ccea89ac636eaf5b43cba11e7420b7abfb2",
+    "export.json": "1148986a8c8c99fc523055d535e1a042bf14721d014a4ebbb319a38df5b22945",
+    "independent.md": "522cb98d0c6ce0d5def407301d989dd6b2d132b609af44a890a241a122bd3fcf",
+    "lean/GBoundary.lean": "aeb5dea6248275cc5f3e3548ef83c23a6ae22cecd84d8aea56e4a8093361f033",
+    "lean/GComparison.lean": "16f227385d3814aa90029b091710d208afdc43326ba973b1ad9f87407dc8017e",
+    "lean/GContact.lean": "fe2726362aa18d3f8ff634e0db3e1cb5360c4f62795021ccf993e97cde9814f9",
+    "lean/GCross.lean": "8ba9172df919ce8433e824337567f74e9db362b0b4ca7040ccdb79f13a2925a9",
+    "lean/GExplicit.lean": "3e178c89278a2d92837f61cfd795cb27cbea41a85e5a9c791909e36f0ad109da",
+    "lean/GImplicit.lean": "4516dc16d101b44b51412b9b1b5d6ad8b8200de9916a4f741621fd26606040eb",
+    "lean/GJump.lean": "2843568a13ad3e6fb351decf9807b3e496c80aed8f04f417d521d33defba52b7",
+    "lean/GMoment.lean": "628c0ffa608612b9cbf861aba94ee9059551b6e413f36f8d1a15dda5303ba47e",
+    "lean/GQuadrature.lean": "d6fb5b8e3e803ff851eec38d3063cfd0a175d181307b676537c0b9e88e976e00",
+    "lean/GQuestion.lean": "a58c1ec5c38860927a1b68193299d5cdefb04c983a60b034d5a59cf508539552",
+    "lean/GSum.lean": "31841ebb9f82e5ed1a1c504214881f49c04313f4e264a5e581fdf10fdc501ad9",
+    "lean/verify.sh": "f6a9728a1ff0575e75fb401832ef0e4c5cb9c435c2dd782dc629c2cfde26c562",
+    "literature.md": "23d9f5a9eb8984b67dafd123f738e0de8fbf600e1a09b18ac258f235c713c077",
+    "statement.txt": "f6cde75cbb2e586acbb7bd4fce026ca9f973b48849c518108b38aac1ea0d4877",
+    "verification.md": "9df577689dfbc505dbfa0bc63a4efc1acedb45c2666b2406578053f1e0e74a5f"
+  },
+  "required": [
+    "ProgramComputer",
+    "25 December 2026",
+    "Conjecture~4.5.2",
+    "\\begin{theorem}",
+    "TwoStageComparison",
+    "Ketcheson",
+    "A_p=B_{p+1}<B_{p-1}"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "e47f31c111a54a4efe05c64faa8a36dce2b4e07631e9a7772f5e2dfe2cd9c8d1",
+    "paper.pdf": "735aeee0c3faec370b866bea72a66c00e3cb9a2a8c774f7f8dd8b6392dbde0f2"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "ac05ffcf09ea1f76f0d876e16adad0ef81ac9d044edbfd21c7f0e6d07ceeb853",
+  "declaration_count": 18566,
+  "reachable_declarations": 18566,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Threshold.two_stage_comparison : Threshold.TwoStageComparison"
+}

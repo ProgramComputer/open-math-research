@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\PP}{\mathcal P}
+\title{Two-stage monotonicity thresholds and\\ implicit multistep coefficients}
+\author{ProgramComputer}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How large a time step can an explicit two-stage general linear method take if it may retain any finite number of past values? For methods of odd order $p$ applied to linear autonomous problems, we show that the optimal threshold factor equals the optimal strong stability preserving coefficient of an implicit linear multistep method of order $p+1$. For $p\ge3$ it is strictly smaller than the order-$p-1$ coefficient in Ketcheson's Conjecture~4.5.2. Both optima are attained. A single positive quadrature formula gives the two optimizers and a polynomial that excludes every larger step. The two formulas use exactly the same positive lags.
+\end{abstract}
+
+\section{The order in the comparison}
+
+Suppose a spatial discretization has a stability guarantee for a forward Euler step. A time integrator can extend the step by using extra evaluations or by retaining past solution values. In the linear autonomous setting a designer who can afford two stages can optimize a threshold factor for each length of history. Repeating that search at larger lengths does not certify global optimality. A second design problem allows one derivative at the new time level and asks for an optimal implicit multistep formula. We show how to solve both problems with a single certificate.
+
+Write $R_{2,k,p}$ for the optimal two-stage threshold factor with $k$ steps of history at order $p$, and $C^I_{1,k,d}$ for the optimal implicit multistep coefficient at order $d$. Both use constant steps and no downwinding. Set
+\[
+ A_p=\sup_{k\ge1} R_{2,k,p},\qquad B_d=\sup_{k\ge1} C^I_{1,k,d}.
+\]
+Section~\ref{models} gives the precise definitions. In his dissertation~\cite[\S4.5.3, p.~48]{thesis}, Ketcheson uses $p=2n+1$ and a history $k_0$ beyond which the threshold is constant. Conjecture~4.5.2 proposes
+\begin{equation}\label{original}
+ R_{2,k_0,2n+1}=\max_{k\ge1} C^I_{1,k,p-1}.
+\end{equation}
+The preceding conjecture supplies the meaning of $p$ and $k_0$. The author's later note~\cite{wiki} explicitly compares the same orders for odd $p$ at all sufficiently long histories. Positive implicit order requires $p\ge3$ in~\eqref{original}.
+
+\begin{theorem}\label{main}
+For every odd $p\ge1$, $A_p=B_{p+1}>0$. Both suprema are attained at every sufficiently large history. For every odd $p\ge3$,
+\[
+                   A_p=B_{p+1}<B_{p-1}.
+\]
+In particular \eqref{original} fails throughout its positive-order range.
+\end{theorem}
+
+The numerical tables suggest looking one order higher. For $(p,k)=(3,4)$ they give $1.243$ for the explicit problem and $2.000$ and $1.243$ for the two implicit orders. At $(5,9)$ the corresponding numbers are $0.905$, $1.243$ and $0.905$ \cite[Tables 4.3 and 5.2, pp.~47 and 58]{thesis}. The journal article~\cite[Tables 2 and 5]{glm} gives related data. These are rounded finite-history values. We make no inference about the intended index beyond the statements in~\cite{thesis,wiki}.
+
+N\'emeth and Ketcheson~\cite[Theorems 6.2 and 6.4]{nk} study stabilization and uniqueness on the implicit side. For even $d\ge4$ and large $k$, order nesting gives $B_d=C^I_{1,k,d}\le C^I_{1,k,d-1}$. Their bound (25) puts the latter strictly below $B_{d-2}$. The question here is the transfer between different classes of methods. We give a self-contained argument for both the transfer and strictness. Linear threshold factors serve as upper bounds in searches for nonlinear multistep Runge--Kutta methods~\cite[\S3]{bresten}. Our result does not establish nonlinear order conditions, internal-stage stability or a measured speedup.
+
+\paragraph{Why one more order?}
+A positive formula on the integer lags will integrate polynomials through degree $p+1$ against an exponential density. Its mass at zero supplies the implicit derivative. Multiplying the density and the weights by the lag removes zero, uses one degree and changes the exponential law into the law of a sum of two independent exponentials, after normalization. The two summands correspond to the two stages. The hard part is to exclude methods using a mixture of zero, one and two stages at different lags. The same quadrature gives a separating polynomial for all of them.
+
+We first translate both order conditions into polynomial identities. We then find a limiting grid spacing at which a nonzero polynomial nonnegative on the grid has zero moment. A parity argument and a count of pairwise sums prove that this polynomial uses the full available degree. Finally we use its roots to identify the optimizers and their least histories.
+
+\section{Two polynomial tests}\label{models}
+Write $\PP_j$ for real polynomials of degree at most $j$, $X$ for the identity polynomial, $D$ for differentiation and $T_t=I-D/t$ for $t>0$. Measure the lag backwards from the new time, so the stored values are at $1,\dots,k$. In both problems the optimum at fixed $k$ is the supremum of the feasible positive $t$, with zero adjoined. Extra lags can receive zero coefficients.
+
+\paragraph{Explicit general linear methods.}
+In the framework of \cite[(2.17), Definition 4.2.1 and LP 1]{thesis}, use $\psi_i\in\PP_2$ with
+\begin{equation}\label{order}
+ \sum_{i=1}^k e^{-iz}\psi_i(z)=1+O(z^{p+1}),\qquad z\to0.
+\end{equation}
+Here $i$ denotes a positive integer. Require every derivative of every $\psi_i$, including the polynomial itself, to be nonnegative on $(-t,0]$. The constant term of~\eqref{order} enforces consistency, as in \cite[item 1]{err}. Taylor expansion at $-t$ gives exactly $\psi_i(z)=\sum_{j=0}^2\gamma_{ij}(1+z/t)^j$ with $\gamma_{ij}\ge0$. Indeed the derivative signs extend to the endpoint by continuity, and these basis polynomials satisfy the required signs.
+
+Testing $T_t$ on $e^{-xz}$ in the variable $x$ multiplies that exponential by $1+z/t$. Comparing coefficients of $(-z)^a/a!$ in~\eqref{order} therefore gives the equivalent identities
+\begin{equation}\label{explicit}
+ \sum_{i=1}^k\sum_{j=0}^2 \gamma_{ij}(T_t^j f)(i)=f(0)
+ \qquad(f\in\PP_p).
+\end{equation}
+The test $f=1$ says the weights sum to one.
+
+\paragraph{Implicit linear multistep methods.}
+Let $b\ge0$ multiply the derivative at the new time. For $i>0$ require $\alpha_i\ge t\beta_i$ and $\beta_i\ge0$. The order conditions are
+\begin{equation}\label{implicit}
+ \sum_{i=1}^k\bigl(\alpha_i f(i)-\beta_i f'(i)\bigr)
+       =f(0)+b f'(0)\qquad(f\in\PP_d).
+\end{equation}
+To see the signs, test the usual formula
+$u_n=\sum_{i>0}\alpha_i u_{n-i}+\Delta t(\sum_{i>0}\beta_i u'_{n-i}+b u'_n)$
+on $u(t)=f((t_n-t)/\Delta t)$. This affine change of variable preserves the space of test polynomials. At $f=1$ we obtain $\sum\alpha_i=1$. The ratio bounds apply only to previous values, as in \cite[(5.2)--(5.3)]{thesis} and \cite[(7), (9)]{nk}. The index range in (5.4) of~\cite{thesis} extends to the new time, where there is no previous-value coefficient to bound $b$. We use the separate current derivative as in~\eqref{implicit}. The optimizer constructed below has $b>0$.
+
+\section{A positive moment functional on the grid}
+
+Fix a radius $r>0$. Set $T=T_r$, $U=T^{-1}$ and $L(F)=(UF)(0)$. The inverse is $\sum_{\ell\ge0}D^\ell/r^\ell$, a finite sum on each polynomial. It preserves degree and commutes with translations. Integration by parts gives
+\begin{equation}\label{exp}
+ L(F)=\int_0^\infty r e^{-rx} F(x)\,dx,\qquad
+ L(XF)=r^{-1}(U^2F)(0).
+\end{equation}
+For the first identity, write $F=T(UF)$. The integrand is the derivative of $-e^{-rx}(UF)(x)$. For the second, $T(Xq)=X Tq-q/r$ with $q=UF$ gives $U(XF)=XUF+U^2F/r$. In particular $L(1)=1$, $L(X)=1/r$, and $L$ is strictly positive on nonzero polynomials nonnegative on the whole half-line.
+
+Call a polynomial \emph{grid-nonnegative} if it is nonnegative on $\N=\{0,1,\dots\}$. We need $L$ to be nonnegative even on polynomials that dip below zero between nodes. A \emph{contact} is a nonzero grid-nonnegative polynomial $F$ with $L(F)=0$.
+
+\begin{lemma}[Boundary radius]\label{boundary}
+For $d\ge2$ there is an $r>0$ for which $L$ is nonnegative on all grid-nonnegative members of $\PP_d$ and has a contact in $\PP_d$.
+\end{lemma}
+\begin{proof}
+Pass to $y=rx$, so $T$ becomes $I-D_y$ and the nodes have spacing $r$. Minimize the spacing $s\in[0,2]$ admitting a polynomial $q\in\PP_d$ with coefficient $\ell^1$ norm one such that
+\[
+    q(0)\le0,\qquad (q-q')(is)\ge0\quad(i\in\N).
+\]
+At spacing zero impose the inequality on the whole nonnegative half-line. The admissible pairs form a compact set. To check closedness at zero, given spacings $s_j\to0$ and coefficientwise convergence, approximate each $y\ge0$ by its lower grid point when $s_j>0$. The polynomial values and derivative values converge at these bounded arguments. At positive spacing the inequalities are closed separately for each $i$.
+
+Spacing two works with $q=y^2$. Spacing zero is impossible by~\eqref{exp} at rate one applied to $q-q'$. Write $r$ for the positive minimum. If any feasible $q$ there had $q(0)<0$, add a small positive multiple of $(I-D_y)^{-1}(1+y^d)$. The value at zero stays negative and the transformed polynomial becomes strictly positive at all nodes with positive leading coefficient. It is positive on an entire tail. For spacings at least $r/2$ this tail handles all but finitely many indices uniformly. Continuity handles the remaining ones at a slightly smaller spacing. Renormalizing gives a contradiction.
+
+Hence equality holds at zero and strict negativity there is impossible. Return to $x$ by replacing $q(y)$ by $q(rx)$. Since $T$ is invertible and normalization is by a positive scalar, these are precisely the two conclusions of the lemma.
+\end{proof}
+
+\begin{lemma}[First contact]\label{parity}
+At the radius of Lemma~\ref{boundary}, the least degree $m$ of a contact is even. There is a contact $F=XH$ of this degree.
+\end{lemma}
+\begin{proof}
+A nonzero constant cannot be a contact. Choose a contact $F$ of degree $m\le d$. The polynomial $q=UF$ has $q(0)=0$ and $q(1)=L(F(X+1))\ge0$. If $F$ were nonnegative throughout $[0,1]$, then $(e^{-rx}q(x))'=-re^{-rx}F(x)\le0$ would force $q$ to vanish on the interval. Hence $F$ is negative somewhere in $(0,1)$.
+
+Choose a root $a\in[0,1)$ by continuity. Replacing $F$ by $XF/(X-a)$ preserves its degree and gives a zero at the origin. At positive integers $i$, the multiplier $i/(i-a)$ lies between zero and $1/(1-a)$. The replacement therefore lies between zero and $F/(1-a)$ on the grid. Applying positivity of $L$ to it and to the difference proves that it too is a contact.
+
+Write this contact as $XH$. The same interval argument gives $H(x)<0$ for some $x\in(0,1)$. If $m$ were odd, $H$ would have even degree and positive leading coefficient, the latter by its values at large integers. Thus $H$ would have a root $a<x$ by its sign far to the left. Now $X(H/(X-a))$ vanishes at zero even if $a=0$. At positive integers its multiplier relative to $XH$ is $1/(i-a)\le1/(1-a)$. The same domination argument produces a contact of smaller degree.
+\end{proof}
+
+\section{Why the first contact uses the full degree}
+
+A contact cuts the infinite grid down to its finitely many roots. The next step recovers a positive quadrature on those roots. The degree in this step is the degree of the contact itself, which is essential when the grid is unbounded.
+
+\begin{lemma}[Finite quadrature]\label{rule}
+Suppose $L$ is nonnegative on the grid-nonnegative members of $\PP_m$, and $F$ is a contact of degree $m\ge1$. There is a finite set $A\subset\N$ of roots of $F$ and weights $w_i>0$ such that
+\begin{equation}\label{quad}
+  L(P)=\sum_{i\in A} w_iP(i) \qquad(P\in\PP_m),\qquad
+  \sum_{i\in A}w_i=1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take a finite set of nodes containing zero and all grid roots of $F$. Consider the convex hull of their evaluation functionals on $\PP_m$. If $L$ is outside, choose the closest point $v$ to $L$ in that compact convex hull for a Euclidean inner product. For each point $u$ of the hull, comparison along the segment from $v$ to $u$ gives $\langle v-L,u-v\rangle\ge0$. Thus the linear form with normal $v-L$ is strictly larger there than at $L$. Such a form on the dual of $\PP_m$ is evaluation at some polynomial $P$. Since $L(1)=1$, subtracting the constant $L(P)$ gives $L(P)=0$ and $P>0$ on the finite set.
+
+Since $\deg P\le m$, adding $CF$ for sufficiently large $C>0$ produces a polynomial of degree $m$ with positive leading coefficient. It exceeds one on a tail. Increase $C$ further to make it positive at the finitely many remaining nodes outside the chosen set, where $F>0$. Thus $P+CF$ has a positive lower bound on the grid. Subtracting this bound and using positivity of $L$ contradicts $L(P+CF)=0$.
+
+Consequently $L$ belongs to the hull. In any convex representation each node with positive weight must be a root, by testing $F$. Discard all other nodes.
+\end{proof}
+
+\begin{lemma}[Two draws]\label{sumset}
+If \eqref{quad} holds with $m$ even, then $(U^2P)(0)>0$ for every nonzero grid-nonnegative $P\in\PP_m$.
+\end{lemma}
+\begin{proof}
+If $2|A|\le m$, then $\prod_{i\in A}(X-i)^2$ has zero quadrature value although its integral in~\eqref{exp} is positive. Hence $|A|\ge m/2+1$. The translates of $A$ by its smallest and largest elements meet at exactly one point. Thus $A+A$ has at least $2|A|-1\ge m+1$ elements. By translation invariance of $U$ and two applications of~\eqref{quad},
+\[
+ (U^2P)(0)=\sum_{i,j\in A}w_i w_j P(i+j).
+\]
+Every term is nonnegative and a nonzero polynomial of degree at most $m$ cannot vanish at all these distinct sums.
+\end{proof}
+
+\begin{lemma}[No spare degrees]\label{jump}
+If $d$ is even, the minimum in Lemma~\ref{parity} is $m=d$.
+\end{lemma}
+\begin{proof}
+Take $F=XH$ from that lemma. Applying Lemmas~\ref{rule} and~\ref{sumset} at degree $m$ gives $L(XF)=(U^2F)(0)/r>0$. If $m<d$, parity leaves at least two degrees. For every real $c$, positivity then gives
+\[
+ 0\le L((X-c)^2F)=L(X^2F)-2cL(XF),
+\]
+which fails as $c$ grows. This also proves $L(P)>0$ for every nonzero grid-nonnegative $P$ of degree less than $d$.
+\end{proof}
+
+\section{From one quadrature to both optima}\label{transfer}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $d=p+1$. Fix $r$, $F=XH$ and the quadrature of degree $d$ supplied by Lemmas~\ref{boundary}--\ref{jump}. Extend $w$ by zeros to the other nodes. Recall that $H(i)\ge0$ for every positive integer $i$. Both constructions below use the positive lags in $A$. There is at least one such lag since $\sum i w_i=L(X)=1/r$.
+
+\paragraph{Two feasible methods.}
+Put $\sigma=1-w_0>0$. For the implicit method take
+\begin{equation}\label{weights}
+   \alpha_i=w_i/\sigma,\qquad \beta_i=\alpha_i/r\quad(i>0),
+       \qquad b=w_0/(r\sigma).
+\end{equation}
+Indeed $\sum w_i (Tf)(i)=f(0)$ by~\eqref{quad}. Moving the zero term to the right and dividing by $\sigma$ gives~\eqref{implicit}.
+
+For the explicit method put $\gamma_{i2}=riw_i$ at positive lags and all other coefficients zero. For $f\in\PP_{d-1}$, the polynomial $X T^2 f$ has degree at most $d$, so
+\begin{equation}\label{reweight}
+  \sum_{i>0}riw_i(T^2 f)(i)=rL(XT^2 f)=(U^2T^2 f)(0)=f(0).
+\end{equation}
+This proves feasibility at $r$ by~\eqref{explicit}.
+
+
+\paragraph{Strict signs at every positive lag.}
+Put $q=UF$ and $g=U^2H$. Then
+\[
+ q(0)=0,\quad q'(0)=0,\quad g(0)=rL(F)=0.
+\]
+The derivative vanishes because $Tq=F$ and $F(0)=0$. For $i>0$, the polynomial $H(X+i)$ is grid-nonnegative, nonzero and of degree $d-1$. Lemma~\ref{jump} gives $(Tg)(i)=L(H(X+i))>0$. Hence
+\[
+ q(i)=L((X+i)H(X+i))\ \ge\ i(Tg)(i)>0 .
+\]
+Also $g(i)=(U^2(H(X+i)))(0)>0$ by Lemma~\ref{sumset}. Finally, $\sum w_i (Tg)(i)=g(0)=0$ forces $w_0>0$, since some positive lag has positive weight. In particular~\eqref{weights} uses a genuinely implicit derivative.
+
+\paragraph{No larger coefficient.}
+Suppose \eqref{implicit} holds at $t>r$ with arbitrary admissible coefficients. Test it on $q$. The right hand side is zero, and the left hand side is
+\[
+ \sum_{i>0}\bigl[(\alpha_i-r\beta_i)q(i)+r\beta_i F(i)\bigr].
+\]
+All terms are nonnegative. Since $\sum\alpha_i=1$, at least one $\alpha_i$ is positive, and then $\alpha_i-r\beta_i\ge(1-r/t)\alpha_i>0$. This is impossible.
+
+For~\eqref{explicit} test on $g\in\PP_{d-1}$. At each positive lag $g,Tg,T^2g$ have signs $+,+,\ge0$, respectively. For $t>r$,
+\[
+      T_t=(1-r/t)I+(r/t)T.
+\]
+Expanding both the first and second powers shows that $g,T_tg,T_t^2g$ are all strictly positive there. No nonnegative weights of total mass one can give $g(0)=0$. Thus $A_{d-1}=B_d=r$.
+
+\paragraph{Strict decrease.}
+For $d\ge4$ apply the same construction at $d-2$, giving radius $r'=B_{d-2}$. Order nesting gives $r'\ge r$. Equality would put a degree-$d-2$ contact at radius $r$, contrary to Lemma~\ref{jump}. The formulas can be padded by zeros. Thus for every sufficiently large common history $k$ the explicit order-$p$ value and the implicit order-$(p-1)$ value equal $r$ and $r'$, respectively. This also excludes the same-history comparison in~\cite{wiki}.
+\end{proof}
+
+\begin{corollary}[Optimizers and first histories]\label{unique}
+Up to padding by zeros, there is a unique optimal tuple of explicit stability polynomials and a unique optimal implicit formula at the corrected orders. Their least optimizing histories are both $\max A$.
+\end{corollary}
+\begin{proof}
+At $t=r$ the explicit test on $g$ forces every positive weight to have $j=2$ and $H(i)=0$. All such lags belong to a set of at most $d-1$ elements. As $T^2$ maps $\PP_{d-1}$ onto itself, \eqref{explicit} fixes every weight individually by interpolation on that set. Taylor expansion then fixes the stability polynomials.
+
+The implicit test on $q$ forces $\alpha_i=r\beta_i$ at every positive lag, and $\beta_i=0$ unless $F(i)=0$. Moving the $b$ term in~\eqref{implicit} gives a quadrature for $L$ with weights $\alpha_i/(1+rb)$ at positive lags and $rb/(1+rb)$ at zero. Indeed substitute $f=UP$ and use $f'(0)=r(f(0)-P(0))$. These weights are supported on the at most $d$ grid roots of $F$, so interpolation through degree $d$ fixes them as well. This recovers~\eqref{weights} and agrees with the implicit uniqueness result of~\cite[Theorem 6.4]{nk}.
+
+At fixed $k$, if either optimum is $r$, pass to a sequence of positive feasible radii tending to $r$ and bounded below by $r/2$. The explicit weights lie on a compact simplex. The implicit coefficients have $\sum\alpha_i=1$, $0\le\beta_i\le2\alpha_i/r$, and $0\le b=\sum(i\alpha_i-\beta_i)\le k$ by testing $X$. Each sequence thus has a convergent subsequence whose limit is feasible at $r$ by continuity. Uniqueness now excludes every history shorter than the largest active lag. Both constructions attain the optimum at that lag.
+\end{proof}
+
+The two optimizers even have the stated orders exactly. An extra explicit order would allow the test $U^2F$ in~\eqref{explicit}, giving zero on the left and a positive value on the right by Lemma~\ref{sumset}. An extra implicit order would make the associated quadrature exact on $XF$, whose moment is positive but whose node values all vanish.
+
+
+\section{An exact third-order example}\label{worked}
+
+At $d=2$, the equal weights at $0,1$ integrate through degree two at rate $2$. The contact is $X(X-1)$. At $d=4$ take
+\[
+ F=X(X-1)(X-3)(X-4),\qquad C(r)=6r^3-19r^2+24r-12.
+\]
+The adjacent pairs make $F$ nonnegative on the grid. Since $L(X^a)=a!/r^a$, we have $L(F)=-2C(r)/r^4$. The derivative of $C$ is positive by its negative discriminant. The values at $1$ and $3/2$ have opposite signs, so choose its unique root in that interval.
+
+For each node, apply $L$ to the cubic taking value one there and zero at the other three nodes. For example the cubic for node $4$ is $X(X-1)(X-3)/12$. The weights, multiplied by $12r^3$, are
+\[
+\begin{array}{c|l}
+0&-6+16r-19r^2+12r^3\\
+1&2(6-14r+12r^2)\\
+3&2(-6+10r-4r^2)\\
+4&6-8r+3r^2.
+\end{array}
+\]
+The first numerator is positive at one and has positive derivative. The second and fourth are positive quadratics with negative discriminants. The third is $4(r-1)(3-2r)>0$. Interpolation gives exactness through degree three, and $L(F)=0$ gives the fourth degree by subtracting a multiple of $F$.
+
+In both examples the quadrature proves grid positivity at its order, and the sumset argument applies. For a direct certificate of optimality, \eqref{weights} and \eqref{reweight} give the methods. For the upper tests in Section~\ref{transfer}, here $(Tg)(i)=\sum_j w_jH(i+j)>0$ because $H(i+\max A)>0$ at every positive $i$. Thus
+\[
+             A_3=B_4=r<3/2<2=B_2 .
+\]
+The least histories in the two examples are $1$ and $4$, the respective last active lags. It gives no general formula for this lag as a function of $p$. We leave the separate proposed square formula in~\cite{wiki} aside.
+
+\section{Formal scope}
+In the \texttt{Threshold} namespace, Lean checks \texttt{two\_stage\_comparison} against the separate specification \texttt{TwoStageComparison}. It uses the derivative test and the coefficients of~\eqref{order}, together with~\eqref{implicit} for all test polynomials. It proves Theorem~\ref{main}. Corollary~\ref{unique}, strict positivity of the current derivative coefficient, exactness of the orders and the worked example are additional paper results.
+
+Lean uses polynomial identities in place of integration. For the implicit upper bound it needs only $q(i)\ge0$. In a method at $t>r$, the zero sum in the test on $q$ forces $q(i)=0$ wherever $\alpha_i>0$, and $q'(i)=0$ wherever $\beta_i>0$. Write $q=X^\ell h$ with $h(0)\ne0$ and $\ell\ge2$. Division preserves these zero conditions at the positive lags. Thus the left sides of~\eqref{implicit} vanish on both $Xh$ and $h$. The former forces $b=0$, and the latter forces $h(0)=0$, a contradiction.
+
+\paragraph{Credits.}
+ProgramComputer directed the project. OpenAI Codex assisted with the argument, Lean development, literature checks and writing. Agent-assisted review supplied the support simplification and an independent reconstruction of the worked example. The verification record distinguishes mathematical review from kernel checks.
+
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{thesis}
+D.~I. Ketcheson, \emph{High Order Strong Stability Preserving Time Integrators and Numerical Wave Propagation Methods for Hyperbolic PDEs}, PhD dissertation, University of Washington, 2009.
+\href{https://faculty.washington.edu/rjl/students/ketcheson/thesis.pdf\#page=70}{Conjecture 4.5.2, p.~48}.
+
+\bibitem{wiki}
+D.~I. Ketcheson, \href{https://mathwiki.kaust.edu.sa/david/More\%20absolute\%20monotonicity\%20conjectures?revision=60b31fb40700086d4f7225810447091afa9e3bb4}{More absolute monotonicity conjectures}, KAUST MathWiki, revision of 19 May 2012.
+
+\bibitem{glm}
+D.~I. Ketcheson, Computation of optimal monotonicity preserving general linear methods, \emph{Math. Comp.} \textbf{78} (2009), 1497--1513.
+\href{https://www.davidketcheson.info/assets/papers/2009_monotonicity-glms.pdf}{doi:10.1090/S0025-5718-09-02209-1}.
+
+\bibitem{err}
+D.~I. Ketcheson, \href{https://github.com/ketch/quarto-site/blob/46dda6148907188784015c68ed546adb857141c4/papers/2009_monotonicity-glms/index.qmd\#L14-L18}{Errata for the preceding article}, item 1, equations (12), (23) and the range after (24c).
+
+\bibitem{nk}
+A. N\'emeth and D.~I. Ketcheson, Existence and optimality of strong stability preserving linear multistep methods: a duality-based approach, \href{https://arxiv.org/abs/1504.03930v2}{arXiv:1504.03930v2}, 6 April 2016, pp.~3--4 and 21--22.
+\href{https://doi.org/10.48550/arXiv.1504.03930}{doi:10.48550/arXiv.1504.03930}.
+
+\bibitem{bresten}
+C. Bresten, S. Gottlieb, Z. Grant, D. Higgs, D.~I. Ketcheson and A. N\'emeth, Explicit strong stability preserving multistep Runge--Kutta methods, \emph{Math. Comp.} \textbf{86} (2017), 747--769.
+\href{https://www.davidketcheson.info/assets/papers/2017\_msrk.pdf}{doi:10.1090/mcom/3115}.
+\end{thebibliography}
+\end{document}
