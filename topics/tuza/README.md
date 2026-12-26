@@ -6,6 +6,8 @@ The [finite Ramsey bound](ramsey-cover/README.md) extracts a triangle-free graph
 
 The [supported marking theorem](supported-marking/README.md) constructs a cover inside any maximum packing of a four-clique-free graph. Its size is at most $3k-a-r$, where $k$ is the packing size and $a,r$ count members with at least one and at least two pages, respectively. Lean verifies the estimate and the factor-two consequence when $a+r\ge k$.
 
+The [one-vertex theorem](one-vertex/README.md) permits an arbitrary extra vertex above a triangle-free graph and an independent set, subject to a local matching test with at most three exceptions among its neighbors in that set. It permits four-cliques.
+
 The [heavy-edge criterion](heavy-core/README.md) proves Tuza's inequality if the edges in at least three triangles form a five-degenerate graph. The whole graph may have arbitrarily large degeneracy. Two independent finite checks support the written proof. No formal proof.
 
 The [strict seven-degeneracy criterion](heavy-core/strict/README.md) gives $\tau\le2\nu-1$ for graphs with a triangle and no four-clique when the heavy edges form a seven-degenerate graph. It also constrains every triangle component left after an edge deletion in a first failure.
