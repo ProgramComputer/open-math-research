@@ -2,6 +2,8 @@
 
 Supporting result for [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726). No Lean or Rocq verification.
 
+**Explicit cutoff.** The [real radial certificate](integral/README.md) excludes the remaining interior triples when $N\ge 2^{20}$ and hence proves the square assertion for every even $n\ge2^{20}$ at all weights. It uses both of the supporting results below.
+
 **Updated bound.** For $N\ge9460$ the [sharper estimates](sharpen/README.md) put both radii strictly between 1 and 512 for all $0<t\le1$. This supersedes the following bound for large orders. The projection and transfer formulas below are still used in its proof.
 
 [Uniform comparison with a radial integral](limitgap/README.md) bounds the error of both normalized tests throughout this bounded region. At every $N\ge 2^{22}$ the error is below $.074$. See the [independent mathematical review and tests](limitgap/review.md). This step does not establish the sign of the integral.
