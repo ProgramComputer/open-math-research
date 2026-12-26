@@ -13,4 +13,6 @@ python3 -B stars/audit.py | diff -u stars/audit.log -
 python3 -B priority-audit.py | diff -u priority-audit.log -
 python3 -B block-check.py | diff -u block-check.log -
 python3 -B isolated-check.py | diff -u isolated-check.log -
+python3 -B slots.py | diff -u slots.log -
+python3 -B donor-check.py | diff -u donor-check.log -
 echo PASS
