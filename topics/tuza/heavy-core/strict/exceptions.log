@@ -1,0 +1,5 @@
+Short paths [(2, 3)] nonempty matchings excluded 198
+Short paths [(0, 1), (2, 3), (4, 5)] nonempty matchings excluded 690
+Length four [(2, 3)] at (2, 3) certificate passes
+Length four [(0, 1), (2, 3), (4, 5)] at (2, 3) certificate passes
+Length four [(0, 1), (2, 3), (4, 5)] at (0, 1) certificate passes

@@ -8,6 +8,8 @@ The [supported marking theorem](supported-marking/README.md) constructs a cover 
 
 The [heavy-edge criterion](heavy-core/README.md) proves Tuza's inequality if the edges in at least three triangles form a five-degenerate graph. The whole graph may have arbitrarily large degeneracy. Two independent finite checks support the written proof. No formal proof.
 
+The [strict seven-degeneracy criterion](heavy-core/strict/README.md) gives $\tau\le2\nu-1$ for graphs with a triangle and no four-clique when the heavy edges form a seven-degenerate graph. It also constrains every triangle component left after an edge deletion in a first failure.
+
 The [degree-seven deletion test](seven-core/README.md) extends the six-degeneracy theorem. In a first failure, the degree-seven vertices induce a matching and isolated vertices. Each has at least six neighbors of degree at least nine. The case of all seven-degenerate graphs remains open.
 
 [Six-degenerate graphs](six-degenerate/README.md) satisfy the factor-two inequality. In an edge-minimal failure without isolated vertices, deleting all degree-five vertices must leave a nonempty graph of minimum degree at least seven.
