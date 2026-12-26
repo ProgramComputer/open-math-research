@@ -22,6 +22,15 @@ The proof compares [two exact reductions](paired-links.md). In a first failure o
 
 Independent agent-assisted reviews cover the [matching argument](paired-review.md) and the [edge deletion rule and obstruction](peeling-review.md). To check the small separation examples, run `python3 -B check_peeling.py` here. The [expected counts](peeling.md#4-small-checks) cover both link types. No Lean or Rocq proof.
 
+## One initial pair and successive bipartite links
+
+Suppose two distinct vertices each have a bipartite link after deleting the other. Once both are gone, suppose we can empty the graph by deleting one vertex at a time with bipartite link in the current graph. Then [Tuza's inequality holds](pair-elimination.md), with equality exactly for four-clique triangle components. This allows the two initial bipartitions to disagree. It covers the [earlier obstruction](parity-obstruction.md).
+
+* Without the initial pair, [the classification one below equality](near-elimination.md) gives $\tau=2\nu-1$ exactly for nonempty triangle support consisting of triangles sharing an edge or a wheel on a five-cycle.
+* For any first failure and a pair as in the [simultaneous matching theorem](simultaneous.md), delete the two centers and any two edge-disjoint perfect matchings in their reduced links, one in each. The [remainder](paired-remainders.md) must be one below equality. No edge is used by every maximum packing of this remainder.
+
+The [independent agent-assisted review](remainders-review.md) includes a [reproducible enumeration](remainders-review.md#reproducible-finite-check) on seven labeled vertices. No Lean or Rocq verification. Iterating the pair rule would need further control of remainders one below equality.
+
 ## A triangle that all maximum packings must use edge by edge
 
 Consider a first failure of Ruilin Shi's [joint assertion](joint-local.md#1-marking-at-equality). For adjacent vertices $x,z$, suppose that the link of $x$ after deleting $z$ is bipartite. Suppose also that some maximum matching in it contains an edge whose two ends see $z$. Delete $x$ and the other matching edges to get $F$. The retained edge and $z$ give a triangle $S$.
