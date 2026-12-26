@@ -1,0 +1,4 @@
+Base {'both after unrestricted switch': 4, 'both virtual': 771, 'collisions at B': 340, 'collisions at E': 668, 'disjoint before unit changes': 5417, 'insertions': 6429, 'layouts': 899, 'root auxiliary': 109, 'same third terminal': 62, 'shared owner': 1}
+Reserve {'both virtual': 244, 'collisions at B': 48, 'collisions at E': 160, 'disjoint before unit changes': 1673, 'insertions': 1881, 'layouts': 264, 'root auxiliary': 33, 'same third terminal': 24, 'shared owner': 0}
+K4 {'joint freeing': 48, 'partner omission': 24, 'single losses': 36}
+K5 {'centered root': 120, 'complementary switches': 90, 'joint freeing': 540, 'single losses': 360, 'two disjoint avoidances': 60}

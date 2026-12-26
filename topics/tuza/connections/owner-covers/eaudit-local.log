@@ -1,0 +1,2 @@
+K 4 maximal-size packings 4 {'E switch': 24, 'J sees r': 120, 'P or N': 72, 'incident pair': 48, 'mandatory Jq': 48, 'neither root': 120, 'one conflict': 12, 'rooted E': 24, 'rooted E source B': 336}
+K 5 maximal-size packings 15 {'E switch': 720, 'J sees r': 1380, 'P or N': 780, 'centered remote pair': 30, 'disjoint root plus remote': 120, 'incident pair': 450, 'neither root': 1200, 'one conflict': 60, 'rooted E': 240, 'rooted E source B': 6420}

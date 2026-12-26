@@ -14,6 +14,10 @@ There are $m$ remaining exceptional owners. Paying all their edges leaves two po
 
 ## Results
 
+**[All type 3 owners](all-type-three.md).** For a nonempty chosen family we obtain $\tau(G)\le2k+m-1$. The [exchange for different tips](unequal-virtual.md), [exchange for a common tip](equal-geometry.md) and [face budget](mixed-budget.md) allow arbitrary pair and three-owner demands, including repeated spokes. Thus Tuza holds if at most one exceptional owner is outside type 3. The [review and reproduction guide](all-type-three.md#checks-and-scope) covers this partial theorem.
+
+## Earlier steps
+
 The [two-mark theorem](donor-guide.md) gives $\tau(G)\le 2k+m$ whenever every chosen owner has at least two marks. It allows arbitrary pair demands with connectors in $R$, arbitrary three-owner demands and arbitrary spoke repetitions. See the [geometry](donor-geometry.md), [cost calculation](donor-budget.md), [geometry review](donor-geometry-review.md) and [independent arithmetic audit](donor-recount.md). The treatment of one-mark owners below adds connectors outside $R$ and still needs a condition on repeated spokes.
 
 The earlier [uniform pair theorem](uniform-guide.md) allows arbitrary repetitions of packed spokes and arbitrary four- and five-clique units. It gives $\tau(G)\le 2k+m$ when each chosen owner has at least two marks and its pair demands all use one position. See the [orientation exchange](oriented.md) and [independent review](oriented-review.md). This and the connector argument below handle different hypotheses.
@@ -30,7 +34,7 @@ A common vertex cut deals with all three-owner demands. Its cost depends on how 
 * **[Five positions per label](stars/five.md).** Fix the localization witnesses and designate both indicated positions and both auxiliaries when present. If their opposite spokes are distinct and each label has at most five designated positions, $\tau(G)\le 2k+m$. This permits cycles of auxiliary dependencies. The proof uses [stars of positions](stars/omitted-stars.md) and lets each unmatched owner support one omission at either of its designated positions. See the [agent-assisted review](stars/review.md).
 * **[Bipartite graphs of positions](pair-bipartite.md).** If each demand has two designated positions of the same label, draw an edge between them. If each label's graph is bipartite, $\tau(G)\le2k+m-3a/800$, where $a$ counts owners with at least one designated position. This allows arbitrary repetitions at packed spokes. The proof also covers certain blocks of labels. If the bipartition keeps every group of positions requesting the same spoke together, the [group calculation](pair-two-groups.md) gives $\tau(G)\le2k+m-a/216$.
 
-The [two-by-two example](pair-review.md#boundary-of-the-argument) explains why the displayed matching estimate cannot simply be applied to larger repeated groups. The construction satisfies Tuza. The general case with only type 3 exceptional owners remains open, as do unrestricted interactions with owners of other types.
+The [two-by-two example](pair-review.md#boundary-of-the-argument) explains why the displayed matching estimate cannot simply be applied to larger repeated groups. The construction satisfies Tuza. The [type 3 theorem](all-type-three.md) handles this case without the matching estimate. The unrestricted interactions with other types remain open.
 
 ## Reproduction
 
