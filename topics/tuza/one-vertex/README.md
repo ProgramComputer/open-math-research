@@ -6,6 +6,14 @@
 
 Run `python3 -B check_marking.py` here using Python 3 with assertions enabled. The [checker](check_marking.py) compares the largest admissible group with direct subset tests on all 1,024 labeled five-vertex graphs. It also checks the separating example for 2, 3, 5 and 10 copies. Expect five `PASS` lines. The proof is independent of these examples.
 
+## Equality for successive groups
+
+[Theorem 1 and Corollary 2](joint-local.md) extend the marking condition to a first failure of the inequality **together with** the proposed classification of equality. In particular, if deleting unmarked groups exhausts the graph, then equality holds exactly when every triangle component is a four-clique. The inequality still follows if deleting one more edge or the edges of one triangle first makes the test succeed. See [the source comparison](sources.md) for Ruilin Shi’s joint assertion.
+
+The proof first handles [two bipartite links per base triangle](two-equality.md) using a [missing-spoke exchange](missing.md). The [independent agent-assisted review of this step](two-equality-review.md) passed. The text now defines terminal exchanges explicitly, records both numerical conclusions of Lemma 3, specifies the switch in Lemma 6 and distinguishes the cone before and after restoring a spoke. The [independent review of the general transfer](joint-local-review.md) also passed. The proof now separates the one-spoke classification tests from the two-spoke saving and uses the reviewer’s direct argument when there is no exception. The shorter transfer in that report is optional. No Lean or Rocq proof.
+
+Run `python3 -B two-audit-small.py` with Python 3.10 or later and assertions enabled. The [finite test](two-audit-small.py) checks 132,352 eight-vertex graphs meeting one of the two-link hypotheses, with 4,625 equality cases under the first hypothesis. It also exercises the local switches. Expect `PASS`. This checks examples of the intermediate theorem, while the general result rests on the written proof.
+
 ## Equality when one vertex meets every odd wheel
 
 If deleting $z$ leaves every neighborhood bipartite, then $\tau=2\nu$ exactly when every triangle component is a $K_4$. Two triangles are in the same component if they are connected by a chain of triangles sharing edges. [Theorem 1 and Corollary 2](equality.md) also give the inequality if one must delete, in addition to $z$, one edge or the three edges of one triangle. The equality conclusion does not extend to that case. For example, $K_5$ has $\tau=4$ and $\nu=2$, and deleting a vertex and one further edge suffices.
