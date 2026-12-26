@@ -44,6 +44,12 @@ Shi asks the question for the graph left after deleting a triangle in a first fa
 
 The [independent agent-assisted review](extension-review.md) checked the revised count allowing two five-cliques to share an edge. The isolated unit count now precedes Lemma 2. Run `python3 -B check_extensions.py` here with assertions enabled to reproduce the local checks. These tests do not reproduce Shi’s computational results. No Lean or Rocq proof.
 
+### Deleting any part of a star
+
+[Theorem 1](star-deletion.md) shows that deleting any nonempty set of edges incident with a single vertex of a [smallest exceptional graph](exposure.md) leaves slack $2\nu-\tau$ of at least two. In particular, deleting $d$ such edges costs at most $\lfloor(d-1)/2\rfloor$ packing triangles. See the [independent agent-assisted review](star-review.md). No Lean or Rocq proof.
+
+Run `python3 -B check_star.py` here with Python 3.10 or later and assertions enabled. Expect `PASS 793 matching tests`. The [checker](check_star.py) tests the local packing choices. The argument for arbitrary stars is on paper.
+
 ### A test on arbitrary matchings in a link
 
 **Strict endpoint theorem.** Choose any vertex of a [smallest exceptional graph](exposure.md) under the hereditary joint assertion. Take a nonempty matching $M$ in its link. Delete $M$ and discard all edges touching no endpoint of $M$. The remaining graph requires [a vertex cover](strict-endpoint.md) of size at least $|M|+1$, even if it still contains triangles.
