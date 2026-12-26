@@ -1,19 +1,12 @@
-# One vertex beyond an independent triangle transversal
+# Two extensions by one vertex
 
-**Reviewed partial theorem for [Tuza's conjecture](https://doi.org/10.1007/BF01787705).** Delete one vertex $z$ of a finite simple graph $G$. Suppose the remaining vertices split into a triangle-free induced graph on $A$ and an independent set $S$. For each neighbor $t$ of $z$ in $S$, consider the graph induced by the neighbors of $t$ in $A$. If all but at most three of these graphs are bipartite or have maximum degree at most two, then
+In both results $G$ is a finite simple graph. We delete a single vertex $z$, place a condition on $G-z$, then prove $\tau(G)\le2\nu(G)$ for the original graph with **arbitrary** neighbors of $z$. Here $\tau$ is the least number of edges meeting all triangles and $\nu$ is the largest number of edge-disjoint triangles.
 
-$$
-\tau(G)\le2\nu(G).
-$$
+* [An independent set meets every triangle of the deletion](protected.md). Equivalently the remaining vertices split into a triangle-free induced graph and an independent set. The supports of the independent neighbors of $z$ are unrestricted. See the [independent review](protected-review.md).
+* [Every neighborhood in the deletion is bipartite](odd-wheel.md). Equivalently $z$ belongs to every odd wheel of $G$. It can be a rim vertex or a center. See the [independent review](odd-wheel-review.md).
 
-Here $\tau$ is the minimum number of edges meeting all triangles and $\nu$ is the maximum number of edge-disjoint triangles. The exception count concerns only neighbors of $z$ in $S$. The theorem permits four-cliques, unbounded degree and arbitrarily many vertices in either part.
+The proof in each case compares the cover cost after restoring a deleted edge with the packing size when a different edge is deleted in its place. Equality in the bounds propagates both pieces of information through the next matching reduction.
 
-The difficulty is that adding $z$ can destroy the bipartite neighborhoods used in the usual matching proof. A failed reduction would leave equality in two smaller graphs that differ by just two edges at $z$. We exploit this simultaneous equality to force four distinct exceptions.
+**Formal verification.** ⬜ None. These are partial results on [Tuza's conjecture](https://doi.org/10.1007/BF01787705). The unrestricted question remains open in [issue 343](https://github.com/ProgramComputer/open-math-research/issues/343).
 
-1. [Reduction through Proposition 8](proof.md) constructs the two graphs. Target 1 there has no support hypothesis and remains open.
-2. [Theorem 9 and Lemmas 10–13](core.md) deal with bipartite supports.
-3. [Theorem 14 and Corollary 15](support.md) give a matching criterion and the stated consequence, including supports with odd cycles.
-
-See the [source comparison](sources.md), [independent mathematical review](review.md) and [issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). The general conjecture remains open.
-
-**Formal verification.** ⬜ None. This is a written proof.
+See the [scope and source comparisons](sources.md). The [earlier argument](restricted.md) required a local matching criterion and permitted at most three exceptions. The first theorem above supersedes that restriction.
