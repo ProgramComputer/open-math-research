@@ -8,4 +8,6 @@ python3 -B joint.py | diff -u joint.log -
 for test in pair-audit pair-obstruction pair-bipartite bipartite-review; do
     python3 -B "$test.py" | diff -u "$test.log" -
 done
+python3 -B stars/rows.py | diff -u stars/rows.log -
+python3 -B stars/audit.py | diff -u stars/audit.log -
 echo PASS

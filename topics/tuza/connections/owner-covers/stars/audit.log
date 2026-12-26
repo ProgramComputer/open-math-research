@@ -1,0 +1,8 @@
+vertices max_resources instances
+0 4 1
+1 4 5
+2 4 70
+3 4 2640
+4 4 248064
+5 2 540672
+PASS 791452
