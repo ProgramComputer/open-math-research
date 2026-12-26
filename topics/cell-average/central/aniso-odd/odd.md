@@ -4,7 +4,7 @@ Partial theorem for [Cui, Ding and Wu, Conjecture 3.2, p. 20](https://arxiv.org/
 
 **Theorem 1.** Let $0\le T<1$. For all sufficiently large odd $n=2m-1$, the [continuation construction](../path.md) gives a positive cubature through degree $2n+1$ with $n(n+1)$ distinct interior points for every $0\le t\le T$. In particular the conjecture holds on total degrees $2n,2n+1$ in the range $|\theta|\ge(1-T)/(1+T)$.
 
-The threshold can depend on $T$ and this argument gives no effective value. It leaves open sequences with $t\to1$. The equal-weight case has a [separate deformation](../deformation.md).
+The threshold can depend on $T$ and this argument gives no effective value. The [companion argument](../odd-close/near.md) handles sequences with $t\to1$. The equal-weight case has a [separate deformation](../deformation.md).
 
 The two polynomials defining the rule look different. After scaling near a corner, both acquire the same integral correction. Their pure terms become the derivative profile $f$ in the first variable and a weighted combination $G_t$ of derivative and value in the second. We first show that a possible loss of positivity must occur on this scale. Then we calculate its limiting determinant. The [radial argument](radial.md) rules out the resulting system.
 
