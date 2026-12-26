@@ -1,0 +1,12 @@
+degrees 1 1 blue 1 red 1
+degrees 1 2 blue 3/4 red 3/4
+degrees 1 3 blue 7/12 red 7/12
+degrees 2 2 blue 1/2 red 3/5
+degrees 2 3 blue 13/30 red 39/80
+degrees 3 3 blue 3/8 red 33/80
+degree 1 cost 79/192 independence coefficient 1/2
+degree 2 cost 181/480 independence coefficient 3/7
+degree 3 cost 227/640 independence coefficient 5/14
+difficult margin from four degree-two vertices 53/840
+local color options 8946 valid 433 conditional bit patterns 5178 attaining minimum 143
+with unselected contacts 86 with all-red triangles 41
