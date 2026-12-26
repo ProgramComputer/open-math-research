@@ -36,6 +36,14 @@ The [matching reduction](matching-core.md) also rules out every triangle-free co
 
 [Independent agent-assisted review and reproduction instructions](link-review.md) cover all five arguments. The text now specifies the selected component, the one-edge case, the meaning of an external edge and which remainder admits each payment. No Lean or Rocq proof.
 
+### Can two edges meet every maximum packing?
+
+In a smallest exceptional graph, [any two edges can be avoided simultaneously](no-blocking-pair.md). Also [every triangle belongs to a maximum packing](triangle-deficit.md), and its three edges occur together in some minimum triangle cover. The argument uses [a restriction on deleting three edges](removal.md).
+
+Shi asks the question for the graph left after deleting a triangle in a first failure of the joint assertion. That remainder need not be minimal for exceptionality. [If it has a blocking pair](shi-pair-core.md), deleting the pair still leaves an exceptional graph, conditional on the four cited inputs from Shi. The question in this setting remains open.
+
+The [independent agent-assisted review](extension-review.md) checked the revised count allowing two five-cliques to share an edge. The isolated unit count now precedes Lemma 2. Run `python3 -B check_extensions.py` here with assertions enabled to reproduce the local checks. These tests do not reproduce Shi’s computational results. No Lean or Rocq proof.
+
 The [independent agent-assisted review](core-review.md) explains the reduction to a star of attachments, incorporated in Lemma 5. It includes [reproducible local checks](core-review.md#reproducible-local-checks). No Lean or Rocq verification.
 
 ## One initial pair and successive bipartite links
