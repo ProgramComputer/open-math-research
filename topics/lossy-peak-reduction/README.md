@@ -4,6 +4,8 @@
 
 **Formal verification — 🟩 Full · Lean 4.37.1** for [the two rules](lean/BResolution.lean), [the power limits](lean/BPowerResolution.lean) and [two examples separating the conventions](lean/BFailures.lean). See the [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25650474.svg)](https://doi.org/10.5281/zenodo.25650474)
+
 ## The guarantee
 
 A site knows the number $n$ of slots and the maximum effective demand $D$ in advance. Individual demands, possibly negative after free supply, arrive one at a time. The battery starts full and has no terminal constraint. If the policy’s highest purchase is $R$ and the minimum offline peak is $R_*$, then
