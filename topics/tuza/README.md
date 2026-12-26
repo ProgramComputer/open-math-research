@@ -6,7 +6,7 @@ The [finite Ramsey bound](ramsey-cover/README.md) extracts a triangle-free graph
 
 The [supported marking theorem](supported-marking/README.md) constructs a cover inside any maximum packing of a four-clique-free graph. Its size is at most $3k-a-r$, where $k$ is the packing size and $a,r$ count members with at least one and at least two pages, respectively. Lean verifies the estimate and the factor-two consequence when $a+r\ge k$.
 
-The [odd-wheel marking theorem](one-vertex/README.md) constrains every minimal counterexample after deletion of any one vertex. It gives a sufficient test by successive vertex groups with changing exceptions. This includes both earlier one-vertex results.
+The [odd-wheel marking theorem](one-vertex/README.md) constrains every minimal counterexample after deletion of any one vertex. It gives a sufficient test by successive vertex groups with changing exceptions. The [further restrictions](one-vertex/README.md#further-restrictions-on-a-first-failure) compare links after deleting a second vertex or a common neighbor. They include a test in which the usable endpoint can change with the neighbor.
 
 The [heavy-edge criterion](heavy-core/README.md) proves Tuza's inequality if the edges in at least three triangles form a five-degenerate graph. The whole graph may have arbitrarily large degeneracy. Two independent finite checks support the written proof. No formal proof.
 

@@ -6,6 +6,29 @@
 
 Run `python3 -B check_marking.py` here using Python 3 with assertions enabled. The [checker](check_marking.py) compares the largest admissible group with direct subset tests on all 1,024 labeled five-vertex graphs. It also checks the separating example for 2, 3, 5 and 10 copies. Expect five `PASS` lines. The proof is independent of these examples.
 
+## Further restrictions on a first failure
+
+* [Common neighbors after two deletions](after-center.md). If $x$ has bipartite link after deleting $z$, then $xz$ must be an edge of any first failure. In the graph without $x,z$ the same marking process must reach every common neighbor. In particular the inequality holds if every link after those two deletions is bipartite and the link of $x$ after deleting just $z$ is bipartite. [Independent review](after-review.md).
+* [Changing links at both endpoints](activation.md). In $H=G-z$ consider edges whose endpoints both have nonbipartite links in $H$. If deleting any common neighbor makes both endpoint links bipartite, then Tuza’s inequality holds. [Independent review](activation-review.md).
+* [Changing just one link](asymmetric.md). For each such edge in $H$, require at most two common neighbors. For each of them, deleting that neighbor must make at least one endpoint link bipartite. Which endpoint works may depend on the deleted neighbor. This includes the preceding test by [Lemma A](activation.md). [Independent review](asymmetric-review.md).
+
+The reviews are agent-assisted. Only the examples use computations. The [52-vertex example](asymmetric.md#7-why-the-asymmetric-hypothesis-changes-the-test) distinguishes the last condition from the earlier tests. A [13-vertex illustration](asymmetric-review.md#a-small-illustration-of-why-the-endpoint-may-vary) explains why allowing the endpoint to vary matters.
+
+### Example checks
+
+Use Python 3.10 or newer with assertions enabled. No external packages are needed. Run from this directory.
+
+~~~sh
+python3 -B activation-test.py
+python3 -B asymmetric-test.py
+python3 -B checks/example.py
+python3 -B checks/expanded.py
+python3 -B checks/glued.py
+python3 -B checks/wheels.py
+~~~
+
+The [first check](activation-test.py) counts 376,949 profiles for 29 vertices. The [second](asymmetric-test.py) counts 1,384,659 weighted profiles at shared centers and 45 two-deletion tests on 52 vertices. The independent checks cover [five sizes of the two-deletion example](checks/example.py), [24,650 tests on expanded links](checks/expanded.py), [the 52-vertex graph](checks/glued.py) and [the 13-vertex illustration](checks/wheels.py). Expect positive minimum surpluses in the expanded and glued link tests. The last script reports all 13 exceptions checked.
+
 ## Earlier special cases
 
 In both results $G$ is a finite simple graph. We delete a single vertex $z$, place a condition on $G-z$, then prove $\tau(G)\le2\nu(G)$ for the original graph with **arbitrary** neighbors of $z$. Here $\tau$ is the least number of edges meeting all triangles and $\nu$ is the largest number of edge-disjoint triangles.
