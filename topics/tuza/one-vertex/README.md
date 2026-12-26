@@ -8,6 +8,8 @@ Run `python3 -B check_marking.py` here using Python 3 with assertions enabled. T
 
 ## Packing away from one vertex
 
+The [common head set theorem](apex/README.md) proves $\tau(G)\le2\nu(G)$ when every member of a maximum packing either lies in a set $U$ with pages on all three edges, or meets $U$ in a single edge with pages only on that edge and at least one such page. It allows unrelated page tips.
+
 The [unused-vertex theorem](apex/README.md) proves the inequality when some maximum packing misses a vertex with at least two neighbors in every packed triangle. Internal and external triangles can occur in the same packing. The proof uses local exchanges and a bipartite graph of the remaining demands.
 
 ## Equality for successive groups

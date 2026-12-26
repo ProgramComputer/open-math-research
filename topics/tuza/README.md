@@ -2,6 +2,8 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. The scope of each formal check is specified below.
 
+The [common head set theorem](one-vertex/apex/README.md) proves $\tau(G)\le2\nu(G)$ when every member of a maximum packing either lies in a set $U$ with pages on all three edges, or meets $U$ in a single edge with pages only on that edge and at least one such page. It allows unrelated page tips.
+
 The [unused-vertex theorem](one-vertex/apex/README.md) proves the factor two bound whenever one vertex lies outside a maximum packing and sees at least two vertices of each packed triangle. This permits triangles wholly inside its neighborhood.
 
 The [finite Ramsey bound](ramsey-cover/README.md) extracts a triangle-free graph from any rational fractional triangle cover. Lean checks this finite witness. On paper it gives a saving of optimal order $\sqrt{x\log x}$ relative to twice the fractional packing number $x$. Controlling the loss to integral packing remains open.
