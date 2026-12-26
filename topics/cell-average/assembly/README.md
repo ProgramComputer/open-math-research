@@ -2,7 +2,7 @@
 
 ProgramComputer with OpenAI Codex, 26 December 2026 UTC. [Research issue 726](https://github.com/ProgramComputer/open-math-research/issues/726).
 
-**Proposed computer-assisted proof, subject to the [arithmetic assumptions](audit.md).** The [independent assembly review](review.md) and the [arithmetic review](audit.md) describe their scope. **🟨 Partial Lean verification.** Lean verifies the [reduction](../lean/Reduction.lean) from rules on an open interval to the [original closed-interval objective](../lean/OriginalOCAD.lean). It also constructs the rules from the [intersection or path hypotheses](../lean/continuation.md). The construction of the polynomial family and verification of those hypotheses remain outside Lean. This page ties together the research arguments. Earlier statements about remaining degree ranges in the linked notes describe the state at that stage.
+**Proposed computer-assisted proof, subject to the [arithmetic assumptions](audit.md).** The [independent assembly review](review.md) and the [arithmetic review](audit.md) describe their scope. **🟨 Partial Lean verification.** Lean verifies the [reduction](../lean/Reduction.lean) from rules on an open interval to the [original closed-interval objective](../lean/OriginalOCAD.lean). It also constructs the rules from the [intersection or path hypotheses](../lean/continuation.md). A [further reduction](../lean/start-rank.md) removes the leading-form rank assumption and derives initial nodes from orthogonality. Constructing the family and proving the exclusions still require verification. This page ties together the research arguments. Earlier statements about remaining degree ranges in the linked notes describe the state at that stage.
 
 ## 1. The claim and proof outline
 

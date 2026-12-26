@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "e7f521aafc582c13227e0917fba1fb413aca409e3583af9a38b9bf7a34a9d7d5",
+  "declaration_count": 10513,
+  "reachable_declarations": 10513,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "CellAverage.via_row_max : CellAverage.RowMaxTest"
+}

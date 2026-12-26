@@ -1,3 +1,4 @@
+import SimpleRank
 import Intersections
 import MovingJac
 
@@ -19,7 +20,8 @@ def NodePath.data (g : NodePath n) (lo : 0 < u) (hi : u ≤ 1)
   corner := g.corner _ lo hi
   annQ := g.annQ _ lo hi
   annB := g.annB _ lo hi
-  regular := g.regular _ lo hi
+  regular := simple_rank n (g.q u) (g.b u) x y
+    ⟨g.positive,g.degreeQ _ lo hi,g.degreeB _ lo hi,h.distinct,h.zerosQ,h.zerosB,h.simple⟩
   distinct := h.distinct
   xCell j hj := (h.xCell j hj).le
   yCell j hj := (h.yCell j hj).le

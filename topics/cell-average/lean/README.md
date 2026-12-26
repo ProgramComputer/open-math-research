@@ -1,8 +1,9 @@
 # From common zeros to the closed square question
 
-**Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** Lean now checks three conditional routes to the original conclusion at **all** weights. None supplies all its input data for arbitrary degrees.
+**Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** Lean now checks four conditional routes to the original conclusion at **all** weights. None supplies all its input data for arbitrary degrees.
 
-* [Continuation](ContinueRule.lean) starts at $u=1$. It requires a continuous family with the stated moment and rank identities, an initial configuration, and two exclusions for $0<u<1$. See the [hypotheses and proof](continuation.md#3-propagation-from-one-end).
+* [Polynomial family](Family.lean) derives the starting nodes from [orthogonality](start-rank.md#2-how-to-start-at-one-side). At simple nodes it proves [the leading rank test](start-rank.md#1-why-simple-nodes-suffice-for-rank) automatically.
+* [Continuation](ContinueRule.lean) starts at $u=1$. It requires a continuous family with the stated degree and moment conditions, an initial configuration, and two exclusions for $0<u<1$. See the [hypotheses and proof](continuation.md#3-propagation-from-one-end).
 * [Intersections](Intersections.lean) constructs the integration weights from the [pointwise tests](continuation.md#2-a-test-at-one-parameter). It needs no continuity in the parameter.
 * [Open-weight reduction](Reduction.lean) accepts [even moments and a saturating square](OpenTest.lean) at each positive unequal weight. This last route also permits rules with a variable number of points.
 

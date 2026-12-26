@@ -1,0 +1,86 @@
+% Manuscript fragment. The parameter a is the coefficient used by NodePath.
+\subsection{Starting the continuation at one-sided data}
+
+Let $I$ be uniform probability integration on $[-1,1]$ and $E$ the mean
+of the endpoint values. In the original directional parameter $u$ the
+boundary functional at $u=1$ is $2E\otimes I$. Thus the residual with
+coefficient $a$ is $L=\mu\otimes I$, where $\mu=I-2aE$.
+
+At the initial parameter both choices of the auxiliary equation have
+the form $g(y)+f(x)v(y)$. The term involving $v$ vanishes on the
+vertical lines where $f$ vanishes. This simplification also applies
+to the determinant that tests the signs of the weights.
+
+\paragraph{Initial-node lemma.}
+Let $n\ge1$. Suppose $f$ has degree $n$ and
+$L(f(x)p(x,y))=0$ for all $p$ of total degree at most $n$.
+Suppose $g$ is nonzero of degree at most $n+1$ and orthogonal under
+$I$ to all polynomials of degree at most $n$. For any polynomial $v$
+of degree at most one put
+\[
+ q(x,y)=f(x),\qquad B(x,y)=g(y)+f(x)v(y).
+\]
+The common zeros form an $n$ by $(n+1)$ grid of distinct simple
+interior points. At each point the Jacobian $J$ and integrated
+divided-difference determinant $W$ satisfy $JW>0$.
+The conclusion also holds if we replace the degree assumption on $f$
+by $\deg f\le n$, $f(1)=1$, and $L(p^2)\ge0$ for every $p$ of total
+degree at most $n$.
+
+\paragraph{Proof.}
+Under the alternative assumptions, $\deg f<n$ would make $xf$
+an admissible test. But
+\[
+  L(f^2)-L((xf)^2)=I((1-x^2)f^2)>0 .
+\]
+Since $L(f^2)=0$, this would contradict $L((xf)^2)\ge0$.
+
+Testing with $p=x^i$ gives $\mu(x^i f)=0$ for $0\le i\le n$.
+We need one additional moment to remove the endpoint term.
+By symmetry $\mu(xf(x)f(-x))=0$. In the expansion of $xf(-x)$
+only the term of degree $n+1$ can contribute. Its coefficient is
+nonzero, so $\mu(x^{n+1}f)=0$. Subtracting moments two indices apart
+gives
+\[
+ I((1-x^2)x^i f)=0\qquad(0\le i<n).
+\]
+
+Suppose a nonzero polynomial $F$ of degree at most $m$ is orthogonal
+to lower degrees under a functional strictly positive on every
+nonzero polynomial of degree at most $2m-1$ nonnegative on $[-1,1]$.
+No nonzero polynomial $h$ of degree below $m$ can make $Fh$
+nonnegative on the interval. This sign test alone gives $m$ simple
+interior roots. For $m>0$ the two constant tests $1,-1$ force
+opposite signs, hence an interior root $s$. A repeated root would
+give the forbidden multiplier $F/(x-s)^2$. Dividing by $x-s$ preserves
+the sign test with $m$ decreased by one. Indeed, multiply any forbidden
+multiplier for the quotient by $x-s$ to obtain one for $F$.
+Induction proves the assertion, starting with nonzero constants.
+Both $I$ and the integral with density $1-x^2$ have the required
+positivity. Applying the assertion to $f$ and $g$ gives the grid.
+
+At a grid point $(s,r)$ write
+\[
+ Q(x)=\frac{f(x)}{x-s},\qquad H(y)=\frac{g(y)}{y-r}.
+\]
+The divided differences of $q$ are $Q$ and zero. The second divided
+difference of $B$, taken at $x=s$, is $H$. Thus the determinant is
+$Q(x)H(y)$ and
+\[
+ J=f'(s)g'(r),\qquad W=\mu(Q)I(H).
+\]
+Use $\mu((x-s)Qh)=0$ for $\deg h\le n$. Dividing $p(x)-p(s)$ by
+$x-s$ gives $\mu(Qp)=p(s)\mu(Q)$ through degree $n+1$ in $p$.
+Taking $p=(1-x^2)Q$ gives
+\[
+ (1-s^2) f'(s)\mu(Q)=I((1-x^2)Q^2)>0.
+\]
+The same argument with $g$, $I$ and $p=H$ gives
+$g'(r)I(H)=I(H^2)>0$. Multiplication proves $JW>0$.
+\hfill$\square$
+
+\paragraph{Why the degree condition matters.}
+Endpoint normalization and $a\ge0$ alone would allow $n=1$,
+$a=1/2$, $f=1$, $g(y)=3y^2-1$ and $v=0$. Then $I-E$ annihilates
+both $1$ and $x$, so the required annihilation of $fp$ holds for
+every linear $p$. Yet $f$ has no root.

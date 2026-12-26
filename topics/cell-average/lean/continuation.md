@@ -32,7 +32,7 @@ D_z=(d_xq)(d_yH)-(d_xH)(d_yq),\qquad
 J(z)=D_z(z),\qquad W(z)=L(D_z).
 $$
 
-Here $J$ is the Jacobian determinant of $(q,H)$. The polynomial $D_z$ detects whether another common zero coincides with $z$.
+Here $J$ is the Jacobian determinant of $(q,H)$. At any other common zero the determinant vanishes. At the point itself the test for simplicity is $J(z)\ne0$.
 
 ## 2. A test at one parameter
 
@@ -64,7 +64,7 @@ Apply $L$ to this basis. The multiples vanish and the other values give exactly 
 
 ## 3. Propagation from one end
 
-**Theorem 2 (continuation).** Suppose $a,q,H$ depend continuously on $0<u\le1$ in their coefficients, $a\ge0$, and the linear conditions hold throughout. Assume the following two tests.
+**Theorem 2 (continuation).** Suppose $a,q,H$ depend continuously on $0<u\le1$ in their coefficients, $a\ge0$, and the degree, corner and annihilation conditions hold throughout. The leading-form rank condition is unnecessary. Assume the following two tests.
 
 1. At $u=1$ there are $n(n+1)$ distinct common zeros in the open square with $J(z)W(z)>0$.
 2. For each $0<u<1$, every common zero in the closed square is interior and satisfies $W(z)\ne0$.
@@ -81,7 +81,7 @@ $$
 
 is a contraction on a sufficiently small closed ball about $z$. Indeed its derivative vanishes at the limiting center. The entries of the difference matrix for two points in the small square tend to zero as both points tend to $z$ and $v\to u$, by polynomial divided differences. Use the distance $|\Delta x|+|\Delta y|$ and bound the change in each coordinate by one quarter of this distance. This gives a common Lipschitz bound $1/2$. Continuity at the center bounds its displacement by half the radius, so the map preserves the ball. Its fixed point is a common zero. This is the [local persistence lemma](LocalNode.lean). Choose disjoint neighborhoods inside the open square, small enough to preserve the strict signs. The [simultaneous choice](OpenNodes.lean) uses only finitely many labels and pairs of labels.
 
-**Closedness.** Let good parameters tend to $u>0$. At $u=1$ use test 1 directly. Otherwise take a common subsequence so all the labeled points converge in the closed square. The limit points are common zeros and hence interior by test 2. At a good parameter Theorem 1 gives nonnegative weights summing to $L(1)=1-2a\le1$. Thus at each labeled point
+**Closedness.** Let good parameters tend to $u>0$. At $u=1$ use test 1 directly. Otherwise take a common subsequence so all the labeled points converge in the closed square. The limit points are common zeros and hence interior by test 2. At a good parameter [Lemma 1](start-rank.md#1-why-simple-nodes-suffice-for-rank) supplies the leading-form rank condition from the simple nodes alone. Theorem 1 then gives nonnegative weights summing to $L(1)=1-2a\le1$. Thus at each labeled point
 
 $$
 |W(z_i)|\le |J(z_i)|.
@@ -95,4 +95,4 @@ On each interval $[u,1]$ a nonempty relatively open and closed set containing 1 
 
 The [path specification](PathTest.lean) uses the original positive directional parameter $u$. In the [research argument](../assembly/README.md), $t=(1-u)/(1+u)$ starts at zero and $a=1/((1+u)z(t))$ where $z(t)$ is the optimum trace-to-area quotient on squares. Continuity at $u=0$ is unnecessary. The previous reduction treats this endpoint by a limit of normalized squares.
 
-One still has to supply the continuous family, the linear conditions, the starting configuration and the two exclusions for the intended range. The formal proof makes the top-rank hypothesis explicit. The [written rank results](../layers/README.md) and the [arithmetic and analytic exclusion arguments](../assembly/audit.md) are outside these Lean theorems. The small-order construction in squared coordinates can instead enter at the [original rule test](OpenTest.lean).
+One still has to construct the continuous family with the stated normalization, degree and annihilation conditions and prove the two exclusions. The [combined theorem](start-rank.md#3-combined-statement) accepts the initial polynomial forms and one-dimensional orthogonality in place of the starting nodes. The separate [layer approach](../layers/README.md) still uses a rank test without knowing the nodes. The [arithmetic and analytic exclusion arguments](../assembly/audit.md) remain outside these Lean theorems. The small-order construction in squared coordinates can instead enter at the [original rule test](OpenTest.lean).

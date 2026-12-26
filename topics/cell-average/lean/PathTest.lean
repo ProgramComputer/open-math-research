@@ -33,7 +33,6 @@ structure NodePath (n : ℕ) where
   corner : ∀ u, 0 < u → u ≤ 1 → val (q u) 1 1 = 1
   annQ : ∀ u, 0 < u → u ≤ 1 → ∀ p, Degree n p → residual u (a u) (product (q u) p) = 0
   annB : ∀ u, 0 < u → u ≤ 1 → ∀ p, Degree (n-1) p → residual u (a u) (product (b u) p) = 0
-  regular : ∀ u, 0 < u → u ≤ 1 → RegularTop n (q u) (b u)
   coefQ : ∀ w, Along (fun u => q u w)
   coefB : ∀ w, Along (fun u => b u w)
   rate : Along a

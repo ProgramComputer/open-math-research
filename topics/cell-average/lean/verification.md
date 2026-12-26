@@ -1,4 +1,4 @@
-# Verification of three cell-average reductions
+# Verification of four cell-average reductions
 
 **26 December 2026. Partial coverage of [Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** [CellAverage.reduction](Reduction.lean) proves [CellAverage.OpenReduction](OpenTest.lean). For each degree separately, the proposed rules at $0<u<1$ imply both the equality of the two infima and existence of a common nonzero square minimizer for every $-1\le\theta\le1$. The [intersection and continuation arguments](continuation.md) now provide those rules under explicit hypotheses. No unconditional construction for every degree and weight is claimed.
 
@@ -6,7 +6,7 @@
 
 The [independent specification](OriginalOCAD.lean) was written, compiled and hashed before comparison. Its author proved the [equivalence](CompareOCAD.lean) to the table formulation including all zero-denominator cases. See the [comparison record](statement-review.md). Another agent inspected the original 23 sources and the precise implication against the preprint in the [reduction review](reduction-review.md).
 
-I compiled the [47 pinned files](sources.sha256) with warnings as errors on macOS arm64 using cached dependencies. The local cache combines two sparse trees, one without Git metadata. I could verify the revision in the other tree. The clean Linux job below enforces the pin and checks for changes in each dependency.
+I compiled the [75 pinned files](sources.sha256) with warnings as errors on macOS arm64 using cached dependencies. The local cache combines two sparse trees, one without Git metadata. I could verify the revision in the other tree. The clean Linux job below enforces the pin and checks for changes in each dependency.
 
 | Component | Revision |
 |---|---|
@@ -17,16 +17,29 @@ I compiled the [47 pinned files](sources.sha256) with warnings as errors on macO
 
 The [statement export](statement.txt) matched the first 31,038,761 bytes of the proof export. The [closure audit](export.json) found the required type and 10,932 reachable declarations, with no extras. The only axioms were `propext`, `Classical.choice` and `Quot.sound`. The printed axiom reports for `OriginalOCAD.claim_iff`, `OriginalOCAD.totalDegreeQuestion_iff` and `CellAverage.reduction` agree. Nanoda reported 10,932 declarations checked with no errors. Lean’s kernel accepted the export, and Lean4Lean reported 10,042 declarations checked. These are the counts reported by the respective tools.
 
-## Extension to intersections and continuation
+## Intersections, rank and initial nodes
 
-The [independent agent-assisted review](path-review.md) passed. The proof now describes the sum of absolute coordinate differences used in the local contraction. The 24 additional modules use the same pins and leave the earlier 23 sources unchanged. The [pointwise specification](NodeTest.lean) and [path specification](PathTest.lean) give distinct sufficient hypotheses. Both target `OriginalOCAD.AtDegree` at every weight in the closed interval. Only the path test requires continuous input data. Both require the linear independence test on leading forms. The path test requires strict positivity at the starting nodes and nonvanishing of the integrated determinant at common zeros in the closed square for intermediate parameters. The pointwise test permits zero weights.
+[The earlier review](path-review.md) covers the [first path proof at 42d0a487](https://github.com/ProgramComputer/open-math-research/tree/42d0a487be8602709e9dddc004ac763dc5686839/topics/cell-average/lean) with a separate leading-rank assumption. That version reported 11,768 declarations for `via_path`. The current [path specification](PathTest.lean) omits the rank field. [NodeWeight](NodeWeight.lean) derives it where needed using [simple_rank](SimpleRank.lean). The [pointwise test](NodeTest.lean) retains the older explicit field. Its statement and proof exports are unchanged.
 
-| Checked implication | Separate statement prefix in bytes | Reachable declarations and Nanoda count | Lean4Lean count |
-|---|---:|---:|---:|
-| [CellAverage.via_intersections](Intersections.lean) of type [CellAverage.IntersectionTest](NodeTest.lean) | [32,472,518](intersection-statement.txt) | [11,603](intersection-export.json) | 10,696 |
-| [CellAverage.via_path](ContinueRule.lean) of type [CellAverage.PathTest](PathTest.lean) | [32,502,664](path-statement.txt) | [11,768](path-export.json) | 10,857 |
+The [polynomial family test](FamilyTest.lean) replaces the initial list of nodes by conditions on one-dimensional polynomials. It uses exact degree in the first variable. The alternative `via_row_max` establishes the same starting assertion from square positivity. See the [proof](start-rank.md), [independent rank review](rank-review.md) and [independent starting-node review](start-review.md). Both reviews were agent-assisted. The 17 starting sources include `RowAudit.lean`, called `Audit.lean` in the review packet.
 
-Both prefixes matched byte for byte. Each closed dependency export passed Lean's kernel, Nanoda and Lean4Lean. The closure checks found the stated type, no extra declarations and only `propext`, `Classical.choice` and `Quot.sound`. The printed axiom reports for `Intersection.rule`, `via_intersections`, `local_node`, `NodePath.continues` and `via_path` agree. The linked JSON records include the proof export hashes. The statement checks establish exact type identity. They do not prove the hypotheses or substitute for mathematical review.
+## Current audit totals
+
+Each row gives the checked theorem, its separate type, the matched statement prefix in bytes and two replay counts. Nanoda counted every declaration reachable from the target, including its type. The last column is the count reported by Lean4Lean.
+
+| Theorem | Specification | Prefix bytes | Nanoda | Lean4Lean |
+|---|---|---:|---:|---:|
+| [reduction](Reduction.lean) | [OpenReduction](OpenTest.lean) | [31,038,761](statement.txt) | [10,932](export.json) | 10,042 |
+| [via_intersections](Intersections.lean) | [IntersectionTest](NodeTest.lean) | [32,472,518](intersection-statement.txt) | [11,603](intersection-export.json) | 10,696 |
+| [via_path](ContinueRule.lean) | [PathTest](PathTest.lean) | [30,344,979](path-statement.txt) | [11,861](path-export.json) | 10,943 |
+| [simple_rank](SimpleRank.lean) | [RankTest](SimpleData.lean) | [20,209,207](rank-statement.txt) | [10,454](rank-export.json) | 9,608 |
+| [via_orthogonality](RowRoots.lean) | [OrthogonalRootTest](RowRootTest.lean) | [29,721,067](roots-statement.txt) | [9,418](roots-export.json) | 8,605 |
+| [via_row_start](RowStart.lean) | [RowStartTest](RowStartTest.lean) | [29,755,906](start-statement.txt) | [10,489](start-export.json) | 9,627 |
+| [via_row_bridge](RowBridge.lean) | [RowBridgeTest](RowBridgeTest.lean) | [29,755,414](bridge-statement.txt) | [10,501](bridge-export.json) | 9,639 |
+| [via_row_max](RowMax.lean) | [RowMaxTest](RowMaxTest.lean) | [29,756,492](max-statement.txt) | [10,513](max-export.json) | 9,651 |
+| [via_family](Family.lean) | [FamilyTest](FamilyTest.lean) | [30,333,404](family-statement.txt) | [12,133](family-export.json) | 11,211 |
+
+All nine closures contained precisely the reachable declarations. Each separately exported statement matched the beginning of the proof export byte for byte. Lean, Nanoda and Lean4Lean accepted each export. In every audit the only axioms were `propext`, `Classical.choice` and `Quot.sound`. The printed axiom checks agreed. The local run used fresh project modules, the cached dependencies described above and the driver’s build and audit commands. It discarded intermediate exports after the checks to conserve disk space. The workflow retains those exports. Type identity does not establish that the proposed polynomial family meets the input conditions.
 
 ## Reproduce the check
 
@@ -36,10 +49,10 @@ Use Bash, Git, Python 3, `sha256sum`, the pinned Lean distribution and a C++ bui
 (cd topics/cell-average/lean && sha256sum -c sources.sha256)
 out="$(mktemp -d)/check"
 USE_MATHLIB_CACHE=1 bash topics/cell-average/lean/verify.sh "$out"
-for prefix in '' intersection- path-; do
+for prefix in '' intersection- path- rank- roots- start- bridge- max- family-; do
   cmp "topics/cell-average/lean/${prefix}statement.txt" "$out/${prefix}statement.log"
   cmp "topics/cell-average/lean/${prefix}export.json" "$out/${prefix}summary.json"
 done
 ```
 
-The [driver](verify.sh) exports the specifications before their corresponding proofs. Expect three `PASS` lines for `CellAverage.reduction`, `CellAverage.via_intersections` and `CellAverage.via_path`, each naming Lean, Nanoda and Lean4Lean. The six comparisons should exit silently with status zero on the pinned Linux build.
+The [driver](verify.sh) exports the specifications before their corresponding proofs. Expect nine `PASS` lines, each naming Lean, Nanoda and Lean4Lean. All 18 comparisons should exit silently with status zero on the pinned Linux build.

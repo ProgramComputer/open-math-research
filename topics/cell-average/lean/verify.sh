@@ -25,7 +25,17 @@ build Coefficients Mass Normalized NearMoments Dominates DenseWeights
 build ClosedRule SwapRule Reduction
 build FiniteRank SpanTest DualBasis CardinalRule Constraints Lead Sylvester
 build Difference NodeDet Intersections MovingPoly MovingDet MovingJac LocalNode
-build TailLogic NodeWeight SelectNodes CloseNode CloseAll OpenNodes Connected ContinueRule
+build SimpleData RowPoly RowRootTest RowStartTest RowBridgeTest RowMaxTest FamilyTest
+"$tools/leanexport" SimpleData -- CellAverage.RankTest > rank-statement.ndjson
+"$tools/leanexport" RowRootTest -- CellAverage.OrthogonalRootTest > roots-statement.ndjson
+"$tools/leanexport" RowStartTest -- CellAverage.RowStartTest > start-statement.ndjson
+"$tools/leanexport" RowBridgeTest -- CellAverage.RowBridgeTest > bridge-statement.ndjson
+"$tools/leanexport" RowMaxTest -- CellAverage.RowMaxTest > max-statement.ndjson
+"$tools/leanexport" FamilyTest -- CellAverage.FamilyTest > family-statement.ndjson
+build FirstJet ShiftFree SplitDegree JointNull SplitRank SimpleRows FullLayer SimpleRank
+build RowFinite RowInterval RowOrthogonal RowRoots RowMoment RowCardinal RowPair
+build RowStart RowSkew RowBridge RowMax RowAudit
+build TailLogic NodeWeight SelectNodes CloseNode CloseAll OpenNodes Connected ContinueRule Family
 
 audit() {
   local mod="$1" theorem="$2" spec="$3" prefix="$4"
@@ -64,3 +74,9 @@ PYTHON
 audit Reduction CellAverage.reduction CellAverage.OpenReduction ""
 audit Intersections CellAverage.via_intersections CellAverage.IntersectionTest "intersection-"
 audit ContinueRule CellAverage.via_path CellAverage.PathTest "path-"
+audit SimpleRank CellAverage.simple_rank CellAverage.RankTest "rank-"
+audit RowRoots CellAverage.via_orthogonality CellAverage.OrthogonalRootTest "roots-"
+audit RowStart CellAverage.via_row_start CellAverage.RowStartTest "start-"
+audit RowBridge CellAverage.via_row_bridge CellAverage.RowBridgeTest "bridge-"
+audit RowMax CellAverage.via_row_max CellAverage.RowMaxTest "max-"
+audit Family CellAverage.via_family CellAverage.FamilyTest "family-"
