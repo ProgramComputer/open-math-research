@@ -1,0 +1,59 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "efb23fb3cd1d8d28d23919181ce94d2dbcf3f5100cf167f4028add99ee5b7b5b",
+    "blind-review.md": "fbac7daf343dea6390d6549c6b074d56c75ca08721a13ff6bbc404b1642feb3b",
+    "demo/README.md": "3498d1fef0d45cfdeff71cb3ccc5bab9c0cf2bedc2a988980dec84c6e4af567e",
+    "demo/exact.py": "b4a9ab4e0f1645c2d801ae5c6e72301a98a1f6c94ab0c1091c2ca979411b0c40",
+    "export.json": "4e70316deb29ebf2c28cc2ac2e3aa95b4263214fa52b245e47c80313f6702f92",
+    "independent.md": "999a811e8203f554a8d22ea0e4b6f7d7201d7af731d833fd0f753a269aef6fdd",
+    "lean/RAff.lean": "7f3a726df1746927c1e99be41f970b4c30875bb3184ca0f4400e026954315997",
+    "lean/RBalance.lean": "8d20394c675a9bad2679cfb12d5a21086c66590b07a0868f94b751e6398b754a",
+    "lean/RBase.lean": "27fecd27601f7b5e77226dcb9760a51c22e4a9c167dfc79aa4115669d0a31ebf",
+    "lean/RBox.lean": "f76c517b6ca1f483acc5f524191174fe29bb386b4e6bb7aa37d61b18056e8d99",
+    "lean/RClaims.lean": "528f09d1c59dfefe1ed03f72656f3e4bc7f3f7e75e69fecafc49992482ff772b",
+    "lean/RClip.lean": "0a5cf69e97bc6bfedc5d59612dd159be31cd3c9e2a5ce953f324b4e2d6da15d6",
+    "lean/RCuts.lean": "1f50861ff02b7e6b7e6d14fd6d59f67cb262868a6dae97eb664e847688e7702e",
+    "lean/RExact.lean": "0078a4af4fa41de826f52b7660c3e52362092178a869a8e06357c015f15f140e",
+    "lean/RField.lean": "7781f122f5cab48fce09ff7146b6eb036c30f8aee7ae822c6e986563d05f0438",
+    "lean/RHorizon.lean": "3bc5a4c995ca5ad113b27e9579a06fcb1a8385d0d4d5c65739f8a43ac961eb6a",
+    "lean/RLinear.lean": "20101b9f8265501e604fa5db0bcc8ecb55ac0751e5ec81740426095f321ae2ec",
+    "lean/RMean.lean": "0c2b8dd9eb72159fd7c29fbf498d35865ab34f211efc7ab3fc7280b73a69d344",
+    "lean/RPieces.lean": "5e5d20c484291abe3cf6dbee6e67704a6d17f7ca9bddb2121107fdb66512d628",
+    "lean/RPolicy.lean": "960beaae8e1ecc6771d526202db75787b56f11e7d3e874e26ef0e657020d8fd1",
+    "lean/RQuestion.lean": "2cb4f5c3e52489eddb6e1886e97f18469a2977a015b890ebdf7787d80e71d1eb",
+    "lean/RRandom.lean": "a2b8a0ab2f48d9e767e8d49950d562b257cdc5822dda37d789bcdabc6c23715d",
+    "lean/RRatio.lean": "deadd8aa09c14f00d9a41df73fcbcb991f5e65ccfebcd5c2bd64fdecb88ebec0",
+    "lean/RRational.lean": "01ca478ed56bb3de72c27fef6577eca1a4f37f318e5fc006c5855741b439e724",
+    "lean/RResolution.lean": "fb7dc8da520482893699842fae1496b3012c03cb2d53f545437acb2b61ce584f",
+    "lean/RSharp.lean": "f51e7b05cad545fe0903683ffc229d11baba51cd5e5e581fc84864fe4c7deb17",
+    "lean/RSharpPositive.lean": "ea581c5300a5e775be5ac3ab1f223961fec95563bcadfac558aa1dc883093a07",
+    "lean/RSplit.lean": "a84389f10379dbd13de411030165333a147824873f19f22d80e59de28a2db7a5",
+    "lean/RValue.lean": "ff6cbca3bcd22ed1b042387efcd66637ecd51f2f29db0557906359770a0bfb4b",
+    "lean/RWitness.lean": "271e9d40bb6020dd52a691373f956c76920b2276a56b7186ff516916460d8872",
+    "lean/verify.sh": "ef7a797001910bfeafd3674cd3ce93e3ce8c8a5cf95af035483e894b4f921c7a",
+    "literature.md": "4c3e6669a4348d679e8ee0b02f10d17c1511e2ec81e01cfc8b7fdedccb766065",
+    "statement.txt": "e12bf9473a0d750511f4b5bc92d183e3638228e5990c15ba3340888c7c88efe5",
+    "verification.md": "96e9cad3a040785c5c17935694ca874fddca862fc120fd5c09a5b896bc787798"
+  },
+  "required": [
+    "ProgramComputer",
+    "26 December 2026",
+    "power limits",
+    "\\begin{theorem}",
+    "Recharge.guarantees",
+    "Proposition",
+    "Mo, Lin",
+    "charging"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "a5f1267461909e2c5ff3c8dbda52338cea6bb6d0cccb29168c24d669e122aec1",
+    "paper.pdf": "6ee1175bc95559ac2daa6e2f563f01bbce9cdad0d8379508a4b97355e46a56a3"
+  }
+}

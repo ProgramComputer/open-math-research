@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\boxd}{\mathcal{D}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\capfun}{P}
+\newcommand{\pmin}{\pi_{\min}}
+\newcommand{\pred}{\pi_{\rm red}}
+\title{Optimal online peak control when storage\\ can recharge during the peak period}
+\author{ProgramComputer}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller observes demand one slot at a time. It can draw from a full battery or buy extra energy to replenish it, subject to conversion losses and power limits. Only bounds on future net demand are known. We determine the best competitive factor for minimizing peak purchases and, separately, for maximizing the reduction from the original peak. For each objective, one demand path with at most $T$ completions already forces the optimal factor over a horizon of $T$ slots. We give an attaining policy and a finite calculation of the factor. Both the path and the factor can be chosen rational for rational data. Randomization cannot help when performance is measured by the expected peak on each fixed input. We prove a sharp uniform bound of $T$ for both objectives and give an exact three-slot comparison of policies with and without charging.
+\end{abstract}
+
+\section{The question}
+
+A customer faces a charge based on the largest grid purchase during a billing window. If the battery cannot recharge, discharging it now leaves less energy for a later peak. Recharging introduces a second decision. Buying extra energy in a quiet slot can protect against a later spike, but that purchase itself counts toward the peak. How much can an online controller guarantee relative to a controller that sees the entire demand profile?
+
+Mo, Lin, Chen and Qin determine optimal competitive factors for two discharge-only problems. The first minimizes the peak purchase~\cite[Algorithm~1 and Theorems~1--2]{pdm}. The second maximizes the reduction in the peak~\cite[Algorithm~1 and Theorems~7 and~12]{prm}. The distinction matters. Saving half of what was possible can leave a very large multiple of the best final peak when that peak is close to zero. Conversely, buying only slightly more than the optimal peak can erase a small saving entirely.
+
+Both papers identify replenishment during the window as a further question~\cite[\S6]{pdm}, \cite[\S7]{prm}. A related preprint~\cite[\S6.4]{pmd} asks for online performance guarantees under charging and discharging. These are research questions with several possible storage models. Here both controllers may use the grid and local surplus to recharge. We specify the losses, power limits, information and comparison below. We charge only for the maximum purchase, with no separate penalty for total consumption or battery wear.
+
+\paragraph{What changes with charging.}
+We start from the optimistic completion used in the two discharge-only rules. After each observation, fill in every unknown slot with its smallest allowed demand. On this completed input a promised factor imposes a ceiling on today's purchase. Any controller respecting that factor must stay below this ceiling, since it cannot yet distinguish the completion from the eventual input. With recharging, the controller can use \emph{all} of this allowance to prepare for the future. Buying up to the ceiling keeps at least as much energy available as any competing rule subject to it. This observation replaces the single inventory constraint by tests on all time intervals.
+
+The difficulty is then to find the exact ceiling multiplier over a continuum of possible demand paths. A vanishing benchmark makes direct ratio maximization problematic. We first prove a uniform bound without dividing by the benchmark. It implies that all zero denominators in the subsequent finite calculation are harmless. A path on which a single test forces the largest multiplier supplies the whole lower bound.
+
+\paragraph{Prior bounds.}
+In the lossless model Bar-Noy, Johnson and Liu~\cite[\S4, Proposition~1]{waoa} give a factor-$T$ lower bound for peak minimization even when the peak is known and the battery starts charged. For reduction with a full bounded battery and unknown peak they give the sharp uniform factor $T$~\cite[\S4.1, Proposition~2 and the following paragraph]{waoa}. We use their increasing-demand construction with a positive shift. Knowing the peak in advance changes the guarantee to a harmonic factor in their model~\cite[\S4.2]{waoa}. Johnson et al.~\cite{loss} also study charging losses. Here the peak is unknown. We seek the sharp factor for \emph{each} device and demand box, which can be much smaller than $T$.
+
+Section~\ref{model} states the result. Section~\ref{policy} proves optimality at a given factor and handles randomization. Sections~\ref{horizon} and~\ref{finite} give the uniform estimate and the finite calculation. Section~\ref{example} illustrates the distinction between improving a controller and changing the offline benchmark.
+
+\section{Model and result}\label{model}
+
+There are $T\ge1$ equal slots. Write $\boxd=\prod_{i=1}^T[\ell_i,u_i]$ for a nonempty box of possible net demand paths, with finite real endpoints. Negative demand represents local surplus after meeting the load. The controller knows the box and device parameters. It observes $d_i$ before choosing the nonnegative grid purchase $q_i$. A deterministic controller is causal if it makes the same purchase at $i$ on paths agreeing through $i$.
+
+Storage starts full at $b_1=B\ge0$. The discharge limit is $L_i\ge0$. At most $U_i\ge0$ units of usable energy can enter storage in slot $i$, with charging efficiency $0<r_i\le1$. All limits are finite. Defining capacity in units that can be delivered to the load absorbs a fixed discharge efficiency into the parameters. For a shortfall $x=d_i-q_i$, put
+\[
+ F_i(x)=\max\{x,r_i x,-U_i\}.
+\]
+If $x\ge0$ the debit is $x$. A surplus of $-x$ makes $\min\{-r_i x,U_i\}$ units available. We require
+\begin{equation}\label{feas}
+ 0\le b_i\le B,\qquad q_i\ge0,\qquad d_i-q_i\le L_i,\qquad
+ b_{i+1}\le b_i-F_i(d_i-q_i).
+\end{equation}
+The state bounds include $b_{T+1}$. We allow curtailment and impose no terminal reserve. Section~\ref{policy} shows how to avoid purchases made solely to discard energy. Both controllers have the same constraints unless we explicitly compare different devices.
+
+Let $D(d)=\max(0,d_1,\ldots,d_T)$, let $R(q)=\max_i q_i$, and write $V(d)$ for the infimum of $R(q)$ over offline feasible purchases. Buying the positive part of demand suffices, so $0\le V\le D$. We will show that the infimum is attained. Fix one of the following comparisons, with $\pi\ge1$:
+\begin{align}
+ R &\le \pi V &&\text{(minimize peak)},\label{cost}\\
+ D-V &\le \pi(D-R) &&\text{(maximize reduction)}.\label{save}
+\end{align}
+These inequalities define the requirement even if the optimal peak or reduction is zero. In particular, we do not need the strict positivity of $V$ imposed in~\cite[Assumption~1]{pdm}. A factor is achievable if one causal rule meets the requirement and is feasible on every $d\in\boxd$. For a randomized controller use $\E R$ on each fixed input and require feasibility almost surely on that input. The law of the current purchase must agree on paths with the same observed prefix. In particular this holds for a causal controller using private random bits.
+
+For each $i$, let $d^{(i)}=(d_1,\ldots,d_i,\ell_{i+1},\ldots,\ell_T)$.
+Write $D_i=D(d^{(i)})$ and $V_i=V(d^{(i)})$. For a trial factor $\pi$ use the purchase
+\begin{equation}\label{rule}
+ \capfun_i(d;\pi)=
+ \begin{cases}
+ \pi V_i &\text{for~\eqref{cost}},\\
+ D_i-(D_i-V_i)/\pi &\text{for~\eqref{save}}.
+ \end{cases}
+\end{equation}
+Only the observed prefix enters this expression. The two objectives have separate policies and may have different optimal factors.
+
+\begin{theorem}\label{main}
+For either objective the following hold.
+\begin{enumerate}
+\item A factor $\pi\ge1$ is achievable if and only if the purchases~\eqref{rule} are feasible on every path. In that case they achieve it.
+\item The least achievable factor $\pi_*$ exists, lies in $[1,T]$ and is given by the finite maximum in~\eqref{value}. There is one path $d^*\in\boxd$ such that a factor is achievable if and only if one causal rule can meet the comparison and feasibility requirements on the $T$ paths $(d^*)^{(i)}$ alone.
+\item For rational parameters and endpoints, $\pi_*$ and a forcing path $d^*$ can be taken rational. The policy at $\pi_*$ makes rational purchases after rational observations.
+\item The achievable factors are unchanged by randomization, on the full box and on each such chain of completions. The uniform upper bound $T$ is sharp even with lossless storage. For peak minimization it cannot be reduced even if $V$ is strictly positive throughout the box.
+\end{enumerate}
+\end{theorem}
+
+\section{Why the largest permitted purchase works}\label{policy}
+
+\begin{lemma}[State comparison]\label{state}
+A feasible purchase vector remains feasible if purchases increase or demands decrease coordinatewise. For a prescribed feasible vector one can retain the largest possible charge after every slot by setting
+\begin{equation}\label{clip}
+ b_{i+1}=\min\{B,b_i-F_i(d_i-q_i)\}.
+\end{equation}
+The offline minimum is attained by the constant purchase $V(d)$.
+\end{lemma}
+
+\begin{proof}
+Each $F_i$ is nondecreasing. Hence the original states witness~\eqref{feas} after the indicated changes. Starting full, the states from~\eqref{clip} dominate any witnessing states by induction, so they are nonnegative. Any feasible vector with peak at most $v$ can be increased to the constant vector $v$. The values $v\in[0,D]$ for which that vector is feasible form a nonempty closed set. Indeed $D$ works, and the updates~\eqref{clip} are continuous in $v$, as are the expressions in the discharge limits. Thus the smallest such $v$ exists and equals $V(d)$.
+\end{proof}
+
+If the rule would buy energy that cannot be retained, replace $q_i$ by
+\[
+ \min\{q_i,\max(0,d_i+\min\{U_i,B-b_i\}/r_i)\}.
+\]
+When this changes the purchase, the remaining surplus still fills all the usable space allowed in the slot. The state~\eqref{clip} is unchanged, so future actions need no adjustment. When $U_i=0$ and demands are nonnegative, the resulting discharge is $(d_i-\capfun_i)_+$. With common demand bounds and the corresponding parameters these are exactly the discharge-only actions in Algorithm~1 of each of~\cite{pdm,prm}.
+
+\begin{lemma}[Forced caps]\label{forced}
+If a deterministic controller succeeds on all completions of one path $d$, then~\eqref{rule} is feasible on $d$. Conversely, wherever the rule is feasible it meets the comparison on that path.
+\end{lemma}
+
+\begin{proof}
+On $d^{(i)}$ either comparison bounds every purchase by the corresponding right side of~\eqref{rule}. In particular the controller's $i$th purchase on $d$ is bounded by that number, by causality. Its purchases on $d$ are feasible since $d^{(T)}=d$. Lemma~\ref{state} now gives feasibility of the caps.
+
+Conversely, $d^{(i)}\le d$ coordinatewise. By Lemma~\ref{state}, $V_i\le V$, and also $D_i\le D$. The reduction cap is $(1-1/\pi)D_i+V_i/\pi$, with both coefficients nonnegative. Hence neither type of cap exceeds the maximum permitted by its comparison on $d$. The rule is causal, so this proves the first assertion of Theorem~\ref{main} for deterministic policies.
+\end{proof}
+
+\begin{lemma}[Mean purchases]\label{mean}
+On any fixed input, a lottery over feasible purchases with integrable peak has feasible mean purchases, with peak at most the expected peak.
+\end{lemma}
+
+\begin{proof}
+All purchases are nonnegative and bounded by the peak. Choose the states~\eqref{clip}, which are measurable functions of the purchases and bounded by $B$. The final inequality in~\eqref{feas} is the conjunction of three affine inequalities, one per entry in the maximum defining $F_i$. Taking expectations in each proves feasibility for the means. Each mean purchase is at most the expected peak.
+\end{proof}
+
+Every finite competitive guarantee implies integrability of the peak on the inputs where it applies. For any fixed set of tested paths, mean purchases on those paths agree on shared prefixes by causality. They therefore define a deterministic rule there, extendible to other prefixes by assigning any fixed value. Feasibility outside the test set is unnecessary for the chain comparison. A deterministic rule is itself a degenerate lottery. Thus the two classes have the same achievable factors, extending the discharge-only reduction of~\cite[Proposition~2]{prm}.
+
+\section{A uniform bound before taking ratios}\label{horizon}
+
+The battery may overflow in a quiet slot. A test on cumulative consumption since the start misses that lost energy. Testing every interval accounts for each possible return to full charge.
+
+\begin{lemma}[Interval test]\label{interval}
+Nonnegative purchases satisfying $d_i-q_i\le L_i$ are feasible if and only if
+\begin{equation}\label{cut}
+ \sum_{i=s}^t F_i(d_i-q_i)\le B \qquad (1\le s\le t\le T).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Summing the balance bounds on the interval gives the upper bound $b_s-b_{t+1}\le B$. Conversely, run~\eqref{clip} provisionally without enforcing nonnegativity. The empty space $e_i=B-b_i$ starts at zero and satisfies
+\[
+ e_{i+1}=\max\{0,e_i+F_i(d_i-q_i)\}.
+\]
+Thus $e_{t+1}$ is the maximum of zero and all sums in~\eqref{cut} ending at $t$. Indeed, a nonempty suffix either starts at $t$ or extends a nonempty suffix ending at $t-1$. By~\eqref{cut}, $e_{t+1}\le B$ throughout, as required.
+\end{proof}
+
+\begin{proposition}[Horizon bound]\label{upper}
+The purchases~\eqref{rule} are feasible for $\pi=T$.
+\end{proposition}
+\begin{proof}
+Both caps are at least $V_i$. The feasible constant $V_i$ on the completion through $i$ gives
+\[
+ d_i-V_i\le \min(L_i,B),
+\]
+using the discharge constraint and the singleton interval, since $F_i(x)\ge x$. Hence the caps meet the discharge constraints.
+
+For reduction,
+\[
+ d_i-P_i=(d_i-D_i)(1-1/T)+(d_i-V_i)/T\le B/T .
+\]
+Since $F_i$ is nondecreasing and fixes nonnegative values, no slot uses more than $B/T$. This proves~\eqref{cut}.
+
+For peak minimization consider any interval. Delete trailing slots with nonpositive debits. This can only increase the sum. If the interval becomes empty we are done. Otherwise write $t$ for its new last slot and $v=V_t$. Compare with the constant purchase $v$, which is feasible on this interval because the completion agrees with $d$ through $t$. At the last slot $d_t>Tv$. Both debits are therefore on the unit-slope branch, and
+\[
+ F_t(d_t-P_t)-F_t(d_t-v)=-(T-1)v .
+\]
+Every earlier slot costs at most $v$ extra relative to the same comparator. In fact $F_i$ is nondecreasing and $1$-Lipschitz, being a maximum of affine functions with slopes in $[0,1]$. Hence
+\[
+ F_i(d_i-P_i)\le F_i(d_i)\le F_i(d_i-v)+v.
+\]
+There are at most $T-1$ earlier slots. The saving at the last positive debit pays for all of them. This proves~\eqref{cut} also for peak minimization.
+\end{proof}
+
+\begin{proposition}[Sharpness]\label{lower}
+For each objective the least factor can equal $T$ on the box $[1,T+1]^T$ with $r_i=1$ and $L_i=U_i=B$. Even imposing $V(d)>0$ for every input leaves $T$ as the sharp uniform bound for peak minimization.
+\end{proposition}
+\begin{proof}
+For peak minimization we adapt the zero-benchmark argument of~\cite[Proposition~1]{waoa} to positive demands and an unknown peak. Take $B=T$. On the all-ones path, zero purchases suffice offline. Thus any finite factor forces zero purchases through the first $T-1$ slots on the path ending in $T+1$ with all earlier demands one. At most one unit of charge remains. The last purchase is at least $T$, whereas buying one throughout is feasible offline.
+
+To avoid zero offline peaks take $B=T-\varepsilon$ with $0<\varepsilon<1$. Total balance gives $V\ge\varepsilon/T$ everywhere, with equality on the all-ones path by constant purchases. At factor $\pi$, each purchase before the spike is therefore at most $\pi\varepsilon/T$. Lower the final spike to $T+1-\varepsilon$. Buying one per slot on this path preserves all $B$ units until the last slot and covers the spike with a full discharge. Total demand on this path is $2T-\varepsilon$, so total purchases must reach $T$. The last purchase is at most $\pi$, whence
+\[
+ T\le \pi\bigl(1+(T-1)\varepsilon/T\bigr).
+\]
+Letting $\varepsilon$ decrease to zero excludes any smaller uniform factor.
+
+For reduction take $B=1$ and $d_i=i+1$. This shifts the construction of~\cite[Proposition~2]{waoa} by one. On the completion through slot $i$ the unique peak exceeds every other demand by at least one. The offline controller saves exactly one by discharging at that peak. Thus the online controller must discharge at least $1/\pi$ in every slot on $d$. There is no opportunity to recharge, so $T/\pi\le1$. Lemma~\ref{mean} gives the same lower bounds for randomized controllers.
+\end{proof}
+
+\section{The exact factor for a given device}\label{finite}
+
+\subsection{Linear tests}
+
+For each interval choose in each slot one pair
+\[
+ (a_i,c_i)\in\{(1,0),(r_i,0),(0,U_i)\}.
+\]
+Extend by zero outside the interval, and set $C=B+\sum_i c_i$. Maximizing $\sum_i(a_i x_i-c_i)$ over these choices gives the sum of the debits on the interval, since each slot can choose its own maximizing term. Thus~\eqref{cut} is equivalent to all linear tests
+\begin{equation}\label{test}
+ a\cdot(d-q)\le C.
+\end{equation}
+Add the discharge tests with $a$ the $i$th unit vector and $C=L_i$. All entries of $a$ and all budgets $C$ are nonnegative. Applying these tests to constant purchases gives
+\begin{equation}\label{offline}
+ V(d)=\max\left(\{0\}\cup
+ \left\{\frac{a\cdot d-C}{\sum_i a_i}:\ \sum_i a_i>0\right\}\right).
+\end{equation}
+A zero vector gives a vacuous test. Consequently each $V_i$ and $D_i$ is a maximum of finitely many affine functions of $d$.
+
+\begin{lemma}[One inequality per test]\label{ratio}
+Write $\mathbf V=(V_i)_{i=1}^T$ and $\mathbf D=(D_i)_{i=1}^T$. For each test~\eqref{test} define
+\[
+\begin{array}{c|cc}
+ & N(d)& Z(d)\\ \hline
+ \text{minimize peak} & a\cdot d-C & a\cdot\mathbf V\\
+ \text{maximize reduction} & a\cdot(\mathbf D-\mathbf V) & C+a\cdot(\mathbf D-d)
+\end{array}
+\]
+Then the rule passes this test exactly when $N(d)\le\pi Z(d)$. Moreover, $Z(d)\ge0$, and $Z(d)=0$ implies $N(d)\le0$.
+\end{lemma}
+\begin{proof}
+Substitute~\eqref{rule} in~\eqref{test}. For reduction, move $a\cdot(d-\mathbf D)$ to the right and multiply by $\pi>0$. Nonnegativity of $Z$ follows from $V_i\ge0$ and $D_i\ge d_i$. Proposition~\ref{upper} gives $N(d)\le T Z(d)$, including at zero.
+\end{proof}
+
+\subsection{A finite maximum and one forcing path}
+
+The finite calculation uses exact arithmetic and comparisons of real numbers. For rational data it uses only rational arithmetic and comparisons. For each $D_i$ and $V_i$, designate one affine expression that attains the maximum. Require it to be at least every other candidate. The intersection of all such inequalities and the box is a closed bounded polytope. Varying the designations covers the box, with overlaps allowed at ties. Let $\mathcal S$ be the union of the vertices of the nonempty polytopes.
+
+\begin{proposition}[Exact value]\label{optimal}
+For the chosen objective the least achievable factor is
+\begin{equation}\label{value}
+ \pi_*=\max\left(\{1\}\cup
+ \left\{\frac{N(x)}{Z(x)}:\ x\in\mathcal S,\ (a,C)\text{ a test},\ Z(x)>0\right\}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+On each polytope $N-\pi Z$ is affine for fixed $\pi$. Checking it at vertices suffices. To see this directly, take a maximizer, which exists by compactness. If its active constraint normals span fewer than $T$ dimensions, move in any nonzero direction orthogonal to them. Both signs are feasible locally, so the objective is constant on this line. Continue to an endpoint, which exists by boundedness. A new active normal there is independent of the previous ones, since it has nonzero inner product with the direction. Repeating gives a maximizer determined by $T$ independent equalities. This argument applies also to lower dimensional cells.
+
+By Lemma~\ref{ratio}, the zero denominators impose no restriction. All other tests are exactly the lower bounds in~\eqref{value}. Lemma~\ref{forced} proves necessity and sufficiency. Proposition~\ref{upper} bounds the maximum by $T$.
+
+If $\pi_*>1$, take a maximizing path $x$ in~\eqref{value}. Any rule succeeding on its completions forces feasibility of the caps on $x$ by Lemma~\ref{forced}, so it must pass the maximizing test. For every $\pi\ge\pi_*$, the rule already works on the entire box. When $\pi_*=1$ any path will do. This proves the assertion about a single chain.
+
+For rational data, the $T$ independent equalities have rational coefficients, so the vertex coordinates are rational. All remaining operations on the data and on rational observations preserve rationality, including the division by $\pi_*\ge1$ in~\eqref{rule}. Together with Lemma~\ref{mean} and Propositions~\ref{upper}--\ref{lower}, this finishes the proof of Theorem~\ref{main}.
+\end{proof}
+
+\subsection{Avoiding a subdivision}
+
+There is an alternative calculation using one linear-fractional program per interval test. Put $H=\max(0,u_1,\ldots,u_T)$. Keep $d\in\boxd$ as a variable. For each $i$ introduce $h_i,v_i\in[0,H]$ such that $h_i$ bounds all demands of $d^{(i)}$ from above and the constant purchase $v_i$ is feasible on $d^{(i)}$. Use separate state variables for each completion. The three affine balance constraints of~\eqref{feas} per slot make this a bounded polytope with $O(T^2)$ variables and inequalities. For fixed $d$, the least simultaneous choices are precisely $h_i=D_i$ and $v_i=V_i$.
+
+Replace $\mathbf D,\mathbf V$ in Lemma~\ref{ratio} by $h,v$. For every $\pi\ge1$ the expression $N-\pi Z$ can only decrease. The coefficient vectors of $h,v$ are $0,-\pi a$ for peak minimization and $(1-\pi)a,-a$ for reduction. Thus a violated test exists on this larger polytope exactly when it exists at the least choices. The denominator remains nonnegative, and the same reasoning at $\pi=T$ excludes a positive numerator at zero denominator. Maximize the revised $N/Z$ over positive denominators and include the floor of one. The vertex argument above still works, even if some vertices have zero denominator. Ignore tests with no positive denominator.
+
+The discharge tests already hold at factor one by the singleton comparison in Proposition~\ref{upper}. Thus at most $\sum_{j=1}^T(T-j+1)3^j$ programs suffice. If all $r_i=1$ and $U_i\ge B$, capping the gain at $U_i$ is redundant under~\eqref{clip}. Taking $F_i(x)=x$ leaves just $T(T+1)/2$ interval tests. We do not have a polynomial bound on the number of programs for general losses.
+
+\section{A three-slot example with losses}\label{example}
+
+Take $B=L_i=1$, $r_i=U_i=1/2$ and
+\[
+ d=(x,y,z)\in[2,3]\times[1,5/4]\times[1,3].
+\]
+The middle slot offers a chance to recharge, before the final demand is known. How much does this help? Keep the same offline battery in both rows below. In the second row only the online controller forgoes charging. Lemma~\ref{forced} still applies to this comparison, since buying more still preserves online feasibility.
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Online controller & Peak factor & Reduction factor & Forcing path\\
+\midrule
+May charge & $70/53$ & $39/22$ & $(2,5/4,11/4)$\\
+Cannot charge & $11/8$ & $2$ & $(2,1,8/3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance, the optimal guaranteed share of the offline saving rises from $1/2$ to $22/39$.
+
+\paragraph{Lower bounds.}
+On the first path $\mathbf D=(2,2,11/4)$ and $\mathbf V=(1,9/8,7/4)$. The first slot, the first two slots together and the last slot give the respective lower bounds. Each constant works on its completion. With a constant $7/4$ the battery loses $1/4$, recovers $1/4$ and discharges one. Taking $a=(1,1/2,1)$ and $C=1$ gives
+\[
+ 35/8\le\pi(53/16)\quad\text{for peak},\qquad
+ 39/16\le\pi(11/8)\quad\text{for reduction}.
+\]
+On the second path $\mathbf D=(2,2,8/3)$ and $\mathbf V=(1,1,5/3)$. The last completion permits a constant $5/3$ because the middle slot replaces the $1/3$ used in the first. Without online charging the test $a=(1,0,1)$, $C=1$ gives $\pi\ge 11/8$ and $\pi\ge 2$, respectively.
+
+\paragraph{Upper bounds for reduction.}
+Write $A=V_1$ and $W=V_2$. Throughout the box, $A=x-1$, $W\ge(x+y-1)/2$ and $D_2=x$. The first equality follows by buying $x-1$ on the first completion. The inequality follows by summing the first two balance constraints. Put $s=1/\pi$. Since $V_i\ge d_i-1$, each debit is at most $s$ and the first is exactly $s$. The middle surplus satisfies
+\[
+ P_2-y\ge(1-s/2)(x-y)-s/2 .
+\]
+For $s=22/39$ it is at least $10/39$ since $x-y\ge3/4$. The first debit frees $22/39$ units of space, and the charging limit is $1/2$. Both permit the gain of at least $5/39$, and $2s-5/39=1$ suffices. For $s=1/2$ the middle debit is zero without charging, so the end slots together use at most one.
+
+\paragraph{Upper bounds for peak.}
+For either listed factor $\pi$ we have $P_2=\pi W>y$, since $W\ge1$ and $\pi>5/4$. The first slot discharges since $\pi(x-1)<x$. The singleton bounds hold, so only an interval containing both end slots can fail, and then only with positive final debit. With online charging it suffices to check
+\begin{align*}
+ \pi(A+W/2+V_3) &\ge x+y/2+z-1,\\
+ \pi(A+V_3) &\ge x+z-3/2 .
+\end{align*}
+These account for conversion loss and the charge limit in the middle slot. For the second inequality use $A+V_3\ge\max(2,x+z-2)$, with the smallest margin at $x+z=4$. For the first use the lower bound on $W$ and
+\[
+ V_3\ge\max\left\{z-1,\frac{2x+y+2z-2}{5}\right\}
+\]
+from the last slot and the full test with middle coefficient $1/2$. The resulting margin is piecewise affine in $z$, with slopes $2\pi/5-1<0$ and $\pi-1>0$. Substitution at the crossing $z=(2x+y+3)/3$, even if outside the box, gives the lower bound
+\[
+ \frac{550(x-2)+40(5/4-y)}{636}\ge0.
+\]
+Without online charging one needs $\pi(A+V_3)\ge x+z-1$. The same crossing gives a margin of at least $(15x+3y-33)/24\ge0$. This proves both rows. The accompanying rational checker also enumerates the vertices of the subdivision for each comparison.
+
+\section{Scope and verification}
+
+The exact factors compare policies in a specified worst-case model. They are not estimates of a customer's bill. The analysis assumes an initially full store and known device parameters. If energy volume has a price, increasing a purchase up to the cap may worsen the objective. A joint peak and volume charge, degradation penalties and the design of faster algorithms for general lossy devices remain separate questions.
+
+\paragraph{Formal statement.}
+The accompanying Lean theorem \texttt{Recharge.guarantees} proves existence and attainment of the optimal deterministic factor, the rule and chain characterizations, the horizon and sharpness claims, rational witnesses and the mean comparison. It uses a finite set of test points obtained by cutting the box, retaining old points and adding intersections of segments with each cutting plane. This may retain more points than the vertex description~\eqref{value}. It checks the mean argument using positive normalized linear expectations on a space of integrable functions. The connection to ordinary probability, the optional trimming rule, the particular vertex and program descriptions, and the numerical example are given in prose. The verification record lists the exact hypotheses, dependencies and commands.
+
+\paragraph{Credits.}
+ProgramComputer directed the project. OpenAI Codex assisted with the mathematical argument, formalization, exact computations, writing and independent agent reviews.
+
+\begin{thebibliography}{9}
+\bibitem{waoa}
+A. Bar-Noy, M.~P. Johnson and O. Liu,
+Peak shaving through resource buffering,
+in \emph{Approximation and Online Algorithms}, WAOA 2008, LNCS 5426, 2009, pp.~147--159.
+\href{https://people.cs.pitt.edu/~kirk/cs3150spring2010/waoa08.pdf\#page=8}{Author version}, pp.~8--9.
+doi:10.1007/978-3-540-93980-1\_12.
+
+\bibitem{loss}
+M.~P. Johnson, A. Bar-Noy, O. Liu and Y. Feng,
+Energy peak shaving with local storage,
+\emph{Sustainable Computing: Informatics and Systems} \textbf{1} (2011), 177--188.
+\href{https://doi.org/10.1016/j.suscom.2011.05.001}{doi:10.1016/j.suscom.2011.05.001}.
+
+\bibitem{prm}
+Y. Mo, Q. Lin, M. Chen and S.-Z.~J. Qin,
+Optimal online algorithms for peak-demand reduction maximization with energy storage,
+in \emph{Proceedings of the Twelfth ACM International Conference on Future Energy Systems},
+2021, pp.~73--83.
+\href{https://www.mhchen.com/papers/online.PDRM.e-Energy.21.pdf\#page=10}{Author copy}, \S7, p.~82.
+doi:10.1145/3447555.3464857.
+
+\bibitem{pmd}
+Y. Mo, Q. Lin, M. Chen and S.-Z.~J. Qin,
+\emph{Optimal online peak minimization using energy storage},
+\href{https://arxiv.org/pdf/2103.00005v3\#page=15}{arXiv:2103.00005v3}, 2022, \S6.4, p.~15.
+
+\bibitem{pdm}
+Y. Mo, Q. Lin, M. Chen and S.~J. Qin,
+Real-time peak-demand minimization with energy storage using competitive ratio,
+\emph{Automatica} \textbf{184} (2026), 112687.
+\href{https://www.mhchen.com/papers/Online.PA.Storage.Automatica.26.pdf\#page=10}{Author manuscript}, dated 20 September 2026, \S6, p.~10.
+doi:10.1016/j.automatica.2025.112687.
+\end{thebibliography}
+\end{document}
