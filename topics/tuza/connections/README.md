@@ -2,6 +2,8 @@
 
 **Research notes, 24 December 2026.** For a finite simple graph $G$, let $\nu(G)$ be the maximum number of edge-disjoint triangles and $\tau(G)$ the minimum number of edges that meet every triangle. [Zsolt Tuza’s conjecture](https://doi.org/10.1007/BF01787705) asks whether $\tau(G)\le 2\nu(G)$ for every $G$. It remains open. See [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343), the [source and literature screen](../eligibility.md) and the [Tuza index](../README.md).
 
+The [five-color proof](fans/README.md) uses partial list edge coloring. It combines simultaneous recolorings and two independent-set estimates to remove a four-vertex path obstruction.
+
 See also the [six further approaches and review map](frontiers/README.md), including the finite Ramsey bound, joint payments by exceptional owners and limits of local proofs.
 The [triangle deletion theorem](exposure/README.md) gives a specific reduction for any edge-minimal strict failure. One can choose a triangle for which each edge can be avoided by some maximum packing using both other edges. After deleting this triangle the remaining triangles form a single component under edge-sharing, with at most one additional edge on no triangle. Deleting any triangle leaves at most three components counting each such edge separately.
 

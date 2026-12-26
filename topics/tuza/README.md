@@ -6,6 +6,8 @@ The [finite Ramsey bound](ramsey-cover/README.md) extracts a triangle-free graph
 
 The [supported marking theorem](supported-marking/README.md) constructs a cover inside any maximum packing of a four-clique-free graph. Its size is at most $3k-a-r$, where $k$ is the packing size and $a,r$ count members with at least one and at least two pages, respectively. Lean verifies the estimate and the factor-two consequence when $a+r\ge k$.
 
+The [five-color theorem](connections/fans/README.md) proves the factor-two bound when an independent set meets every triangle and each outside vertex has at most five neighbors in that set. A second local condition allows some larger lists. The unrestricted case remains open.
+
 The [heavy-edge criterion](heavy-core/README.md) proves Tuza's inequality if the edges in at least three triangles form a five-degenerate graph. The whole graph may have arbitrarily large degeneracy. Two independent finite checks support the written proof. No formal proof.
 
 The [degree-seven deletion test](seven-core/README.md) extends the six-degeneracy theorem. In a first failure, the degree-seven vertices induce a matching and isolated vertices. Each has at least six neighbors of degree at least nine. The case of all seven-degenerate graphs remains open.
