@@ -14,6 +14,14 @@ The proof first handles [two bipartite links per base triangle](two-equality.md)
 
 Run `python3 -B two-audit-small.py` with Python 3.10 or later and assertions enabled. The [finite test](two-audit-small.py) checks 132,352 eight-vertex graphs meeting one of the two-link hypotheses, with 4,625 equality cases under the first hypothesis. It also exercises the local switches. Expect `PASS`. This checks examples of the intermediate theorem, while the general result rests on the written proof.
 
+## Deleting an edge by inspecting two links
+
+At each endpoint of an edge, form the link after deleting the other endpoint. If their union is bipartite, delete the edge. The [edge deletion theorem](peeling.md) proves the joint assertion for every subgraph if the process removes all triangles. It also allows group deletions. The inequality alone still holds if one extra edge or one triangle must be removed first. Proposition 2 gives an infinite family where the edge rule succeeds and both the group rule and the single-link matching test stall.
+
+The proof compares [two exact reductions](paired-links.md). In a first failure of the joint assertion, two bipartite reduced links at an edge would have [edge-disjoint perfect matchings](simultaneous.md). No two minimum vertex covers of the links could together cover their common vertices. A [separate example](parity-obstruction.md) shows that for such incompatible covers one extra payment can be unavoidable for **every** packing confined to the two centers. Its global packing and covering numbers coincide.
+
+Independent agent-assisted reviews cover the [matching argument](paired-review.md) and the [edge deletion rule and obstruction](peeling-review.md). To check the small separation examples, run `python3 -B check_peeling.py` here. The [expected counts](peeling.md#4-small-checks) cover both link types. No Lean or Rocq proof.
+
 ## A triangle that all maximum packings must use edge by edge
 
 Consider a first failure of Ruilin Shi's [joint assertion](joint-local.md#1-marking-at-equality). For adjacent vertices $x,z$, suppose that the link of $x$ after deleting $z$ is bipartite. Suppose also that some maximum matching in it contains an edge whose two ends see $z$. Delete $x$ and the other matching edges to get $F$. The retained edge and $z$ give a triangle $S$.
