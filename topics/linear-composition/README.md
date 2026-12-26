@@ -4,6 +4,8 @@
 
 **Formal verification** 🟩 Full · Lean 4.37.1 checks the simultaneous counterexample at $m=0$ from the original function and operator conditions.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25644134.svg)](https://doi.org/10.5281/zenodo.25644134)
+
 Take one gradient step of length $25/18$ on $F(x)=g(Mx)$, starting within unit distance of a minimizer. Require $g$ to be $11/27$-strongly convex with $1$-Lipschitz gradient. Every scalar contraction $M=\alpha I$ in every dimension gives error at most $243/3200$. This is also the value predicted by the formula for symmetric contractions with spectrum in $[0,1]$.
 
 With $M=\mathrm{diag}(2/3,1)$ and $x_0=(12,5)/13$, put
