@@ -2,7 +2,9 @@
 
 Supporting result for [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726). No Lean or Rocq verification.
 
-**Proposition.** In the even case of the [continuation argument](../path.md), take $n=2m\ge4$, $N=n+1$, $0<t\le1$ and the [effective bend](../effective-even/horizontal.md). At every simultaneous zero of $Q,G,W_e$ with $0<s,r<1$,
+**Updated bound.** For $N\ge9460$ the [sharper estimates](sharpen/README.md) put both radii strictly between 1 and 512 for all $0<t\le1$. This supersedes the following bound for large orders. The projection and transfer formulas below are still used in its proof.
+
+**Original proposition.** In the even case of the [continuation argument](../path.md), take $n=2m\ge4$, $N=n+1$, $0<t\le1$ and the [effective bend](../effective-even/horizontal.md). At every simultaneous zero of $Q,G,W_e$ with $0<s,r<1$,
 
 $$
 \max(N\sqrt{1-s^2},N\sqrt{1-r^2})<1.16\cdot 2^{24}.
