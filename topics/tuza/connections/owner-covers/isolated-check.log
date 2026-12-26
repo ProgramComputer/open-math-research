@@ -1,0 +1,12 @@
+Unit cover tests 81
+Conditional face distributions 216
+Cross-unit comparison pairs 196
+Conditional stars 30 isolated margins 1/384 1/768
+Minimum omissions 1/4 7/16 9/16 43/64 95/128
+Targets before improved double selection 7/32 13/32 35/64 41/64 89/128 369/512 743/1024 367/512
+Block 2 minimum margin 1/192 at 2
+Block 3 minimum margin 0 at 3
+Block 4 minimum margin 5/192 at 1
+Block 5 minimum margin 1/384 at 1
+Block 6 minimum margin 43/3072 at 2
+PASS

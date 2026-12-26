@@ -11,4 +11,6 @@ done
 python3 -B stars/rows.py | diff -u stars/rows.log -
 python3 -B stars/audit.py | diff -u stars/audit.log -
 python3 -B priority-audit.py | diff -u priority-audit.log -
+python3 -B block-check.py | diff -u block-check.log -
+python3 -B isolated-check.py | diff -u isolated-check.log -
 echo PASS
