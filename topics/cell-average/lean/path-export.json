@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "b23fe505bc0c9c578571b2a3c188d501baed74fd5bf48ef546bd4ffff10a496f",
+  "declaration_count": 11768,
+  "reachable_declarations": 11768,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "CellAverage.via_path : CellAverage.PathTest"
+}

@@ -1,8 +1,12 @@
-# From open-weight rules to the closed square question
+# From common zeros to the closed square question
 
-**Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** The [checked theorem](Reduction.lean) is the [conditional reduction](OpenTest.lean) below. It transfers rules at positive unequal weights to the original conclusion at **all** weights. It does not construct the input rules.
+**Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** Lean now checks three conditional routes to the original conclusion at **all** weights. None supplies all its input data for arbitrary degrees.
 
-ProgramComputer with OpenAI Codex, 26 December 2026. See the [verification record](verification.md), [independent statement comparison](statement-review.md) and [source review](reduction-review.md).
+* [Continuation](ContinueRule.lean) starts at $u=1$. It requires a continuous family with the stated moment and rank identities, an initial configuration, and two exclusions for $0<u<1$. See the [hypotheses and proof](continuation.md#3-propagation-from-one-end).
+* [Intersections](Intersections.lean) constructs the integration weights from the [pointwise tests](continuation.md#2-a-test-at-one-parameter). It needs no continuity in the parameter.
+* [Open-weight reduction](Reduction.lean) accepts [even moments and a saturating square](OpenTest.lean) at each positive unequal weight. This last route also permits rules with a variable number of points.
+
+ProgramComputer with OpenAI Codex, 26 December 2026. See the [verification record](verification.md), [independent statement comparison](statement-review.md), [open-weight review](reduction-review.md) and [path review](path-review.md).
 
 ## What the formal theorem asks for
 

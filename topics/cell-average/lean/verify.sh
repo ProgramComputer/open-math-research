@@ -16,10 +16,16 @@ build() {
 }
 build OriginalOCAD CellQuestion OpenTest
 "$tools/leanexport" OpenTest -- CellAverage.OpenReduction > statement.ndjson
-build CellPoly Riemann MomentPositive CellTrace CompareOCAD
-build CellRule Cubature TableCompact CauchyRows ShiftMoments AreaDefinite
+build CellPoly TableCompact NodeTest PathTest
+"$tools/leanexport" NodeTest -- CellAverage.IntersectionTest > intersection-statement.ndjson
+"$tools/leanexport" PathTest -- CellAverage.PathTest > path-statement.ndjson
+build Riemann MomentPositive CellTrace CompareOCAD
+build CellRule Cubature CauchyRows ShiftMoments AreaDefinite
 build Coefficients Mass Normalized NearMoments Dominates DenseWeights
 build ClosedRule SwapRule Reduction
+build FiniteRank SpanTest DualBasis CardinalRule Constraints Lead Sylvester
+build Difference NodeDet Intersections MovingPoly MovingDet MovingJac LocalNode
+build TailLogic NodeWeight SelectNodes CloseNode CloseAll OpenNodes Connected ContinueRule
 
 audit() {
   local mod="$1" theorem="$2" spec="$3" prefix="$4"
@@ -56,3 +62,5 @@ PYTHON
   echo "PASS $theorem : $spec, Lean, Nanoda and Lean4Lean."
 }
 audit Reduction CellAverage.reduction CellAverage.OpenReduction ""
+audit Intersections CellAverage.via_intersections CellAverage.IntersectionTest "intersection-"
+audit ContinueRule CellAverage.via_path CellAverage.PathTest "path-"

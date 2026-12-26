@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "98df95d91a402d41f4f4a88182bc4b71ff61146e4c01ab8bd5e32be24186ca0b",
+  "declaration_count": 11603,
+  "reachable_declarations": 11603,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "CellAverage.via_intersections : CellAverage.IntersectionTest"
+}
