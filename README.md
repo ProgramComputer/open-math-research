@@ -12,6 +12,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Sharp last-iterate error for decreasing subgradient steps](topics/qg-last-iterate/README.md) | Proof of Conjecture A.3 under quadratic upper growth at every horizon | 🟩 Full · Lean 4.37.1 |
 | [Sharp last-iterate primal residual for ADMM with two relative curvatures](topics/admm-residual/README.md) | Proof of the conjectured bound for $N\ge4$ | 🟩 Full · Lean 4.37.1 |
 | [Sharp last-iterate dual objective bound for ADMM with two relative curvatures](topics/admm-dual/README.md) | Proof of the conjectured bound for $N\ge4$ | 🟩 Full · Lean 4.37.1 |
+| [A lower bound on the history of optimal two-stage methods](topics/two-stage-history/README.md) | Disproof of Ketcheson’s square prediction at every odd order from 511 onward | 🟩 Full · Lean 4.37.1 |
 | [Local–global precedence for single-machine scheduling with power costs](topics/power-order/README.md) | Proof of Conjecture 1 for all positive real exponents | 🟩 Full · Lean 4.37.1 |
 | [Worst demand splits for selfish routing with heterogeneous latencies](topics/heterogeneous-routing/README.md) | Proof of equal-demand maximality and characterization of all ties | 🟩 Full · Lean 4.37.1 |
 | [Weighted online matching without duration samples](topics/reusable-matching/README.md) | Proof of a uniform gain over half, even against the occupancy linear program | 🟩 Full · Lean 4.37.0 |
