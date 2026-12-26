@@ -44,6 +44,12 @@ Shi asks the question for the graph left after deleting a triangle in a first fa
 
 The [independent agent-assisted review](extension-review.md) checked the revised count allowing two five-cliques to share an edge. The isolated unit count now precedes Lemma 2. Run `python3 -B check_extensions.py` here with assertions enabled to reproduce the local checks. These tests do not reproduce Shi’s computational results. No Lean or Rocq proof.
 
+### A test on arbitrary matchings in a link
+
+Take a matching in any link of the smallest exceptional graph. Delete the matching, then discard all edges with neither endpoint on the matching. The remaining graph [requires at least as many vertices to cover its edges as there were matched pairs](weak-endpoint.md).
+
+The cost is [strictly larger](residual-endpoint.md) for every nonempty matching in one link component that leaves that component triangle-free upon deletion. This includes every nonempty matching when the component was already triangle-free. [Two examples](endpoint-review.md) explain why checking only maximum matchings can miss a violation. The independent agent-assisted review caught a missing case when the support was a wheel and the link met only its rim. Section 5 now treats that case. Run `python3 -B check_endpoints.py` here with assertions enabled for the examples and finite checks. No Lean or Rocq proof.
+
 The [independent agent-assisted review](core-review.md) explains the reduction to a star of attachments, incorporated in Lemma 5. It includes [reproducible local checks](core-review.md#reproducible-local-checks). No Lean or Rocq verification.
 
 ## One initial pair and successive bipartite links
