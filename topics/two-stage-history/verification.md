@@ -31,7 +31,7 @@ out="$(mktemp -d)/check"
 USE_MATHLIB_CACHE=1 bash topics/two-stage-history/lean/verify.sh "$out"
 ```
 
-Expect `PASS Threshold.two_stage_comparison`. [The driver](lean/verify.sh) uses `leanexport` to export the standalone specification before compiling the new proof modules. The specification must be an exact byte prefix of its theorem export. [The auditor](../../shared/lean/release-4.37.1/check.py) checks that the type is the specified proposition itself, that its definition occurs in the export and that the whole export is reachable. The driver checks the axiom lists and runs `leanchecker --from-export`, `nanoda_bin` with the [restricted configuration](../../shared/lean/release-4.37.1/nanoda.json), and `lean4lean --import` on the proof.
+Expect `PASS Threshold.history_obstruction : Threshold.HistoryObstruction, Lean, Nanoda and Lean4Lean.`. [The driver](lean/verify.sh) uses `leanexport` to export the standalone specification before compiling the new proof modules. The specification must be an exact byte prefix of its theorem export. [The auditor](../../shared/lean/release-4.37.1/check.py) checks that the type is the specified proposition itself, that its definition occurs in the export and that the whole export is reachable. The driver checks the axiom lists and runs `leanchecker --from-export`, `nanoda_bin` with the [restricted configuration](../../shared/lean/release-4.37.1/nanoda.json), and `lean4lean --import` on the proof.
 
 3. Compare the SHA-256 records and declaration counts. Expect two silent comparisons with exit status zero.
 
@@ -67,3 +67,9 @@ python3 topics/two-stage-history/independent.py
 ```
 
 Expect exact finite differences, a lower bound of 68,688 at $m=256$, and a final `PASS`. The program checks the Laguerre sums against monomial moments, then uses polynomial degree bounds and finite differences for the two inequalities. It does not test global optimality by numerical search.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25646621](https://doi.org/10.5281/zenodo.25646621) contains all 36 checked Lean files from [commit 3bbba2f](https://github.com/ProgramComputer/open-math-research/commit/3bbba2fea1b2706c318b3cb1ec526ab3b1cd0a01). The [research check](https://github.com/ProgramComputer/open-math-research/actions/runs/51893703406) and [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/51894014017) both reproduced the statement and proof hashes, axiom list and three kernel verdicts.
+
+The public ZIP has SHA-256 `dfdfea6a79b66098b0e151957e36c8f2fe09724b2b39e043cb7f89ec56c2a15b`. The [independent archive review](archive-review.md) matched all 36 source files to the verified commit byte for byte. To check the archive, use the linked commit and the prerequisites above. Extract the ZIP into an empty directory, compare its 10 `S*.lean` files with `topics/two-stage-history/lean/`, its 11 `G*.lean` files with `topics/two-stage-threshold/lean/` and its 15 `K*.lean` files with `topics/odd-threshold/lean/`, and follow [the clean build steps](#clean-build-and-kernel-replay) with a fresh output directory. The checkout supplies the build driver and pinned dependencies.

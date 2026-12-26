@@ -8,6 +8,8 @@ $$
 
 **Formal verification** 🟩 Full · Lean 4.37.1 for Theorem 1 and the disproof. [Statement](lean/SQuestion.lean) · [Proof](lean/SResolution.lean) · [Rebuild and replay](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25646621.svg)](https://doi.org/10.5281/zenodo.25646621)
+
 At every maximizing history $k$, the order equations give an integration rule whose nodes lie between $r$ and $kr$, where $r$ is the best radius. Two explicit polynomial tests force these endpoints far enough apart to rule out the proposed cutoff.
 
 The theorem excludes every history through the predicted length at every odd order from 511 onward. At order 511 it requires at least 68,267 steps. Retaining the exact quotients raises this to 68,688 on paper. This concerns the span of allowed lags. It gives no runtime estimate and leaves the first failure and exact minimum undetermined.
