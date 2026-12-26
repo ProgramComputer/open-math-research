@@ -48,3 +48,9 @@ The local macOS arm64 build used cached dependencies at these pins. The [indepen
 ## Independent review
 
 The [first mathematical review](independent.md) examined the argument independently before the reviewer developed the two sharpness modules and the mean comparison. The [blind review](blind-review.md) assesses the manuscript and the formal scope separately. Both reviews were agent-assisted.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25651586](https://doi.org/10.5281/zenodo.25651586) contains all 24 checked Lean files from [commit 72a2da9](https://github.com/ProgramComputer/open-math-research/commit/72a2da98b2fa574b9d562261b22ea0b25c172ee9). The [research check](https://github.com/ProgramComputer/open-math-research/actions/runs/51921548307) and [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/51921867485) both reproduced the statement and proof hashes, axiom list and three kernel verdicts.
+
+The public ZIP has SHA-256 `c7d796e8b7e7c4921fa455b42d0a46eec636153a325072d3a5ae8454abd9fa28`. The [independent archive review](archive-review.md) matched all 24 source files to the verified commit byte for byte. To check the archive, use the linked commit and the prerequisites above. Extract the ZIP into an empty directory, compare the 24 Lean files with the sources in `topics/online-recharging/lean/`, and follow [the clean build steps](#clean-build-and-kernel-replay) with a fresh output directory. The checkout supplies the build driver and pinned dependencies.

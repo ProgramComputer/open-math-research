@@ -3,7 +3,8 @@
     "README.md"
   ],
   "records": {
-    "README.md": "efb23fb3cd1d8d28d23919181ce94d2dbcf3f5100cf167f4028add99ee5b7b5b",
+    "README.md": "d2ba94a1bc50d576d2fa4a3dae4dfe2f6395f2972b191a1f1d2ad91e91318027",
+    "archive-review.md": "ca737fe16221e0df437c401c9091675c33997deb52ceaf5d1b6b9f9ef34a0755",
     "blind-review.md": "fbac7daf343dea6390d6549c6b074d56c75ca08721a13ff6bbc404b1642feb3b",
     "demo/README.md": "3498d1fef0d45cfdeff71cb3ccc5bab9c0cf2bedc2a988980dec84c6e4af567e",
     "demo/exact.py": "b4a9ab4e0f1645c2d801ae5c6e72301a98a1f6c94ab0c1091c2ca979411b0c40",
@@ -36,7 +37,7 @@
     "lean/verify.sh": "ef7a797001910bfeafd3674cd3ce93e3ce8c8a5cf95af035483e894b4f921c7a",
     "literature.md": "4c3e6669a4348d679e8ee0b02f10d17c1511e2ec81e01cfc8b7fdedccb766065",
     "statement.txt": "e12bf9473a0d750511f4b5bc92d183e3638228e5990c15ba3340888c7c88efe5",
-    "verification.md": "96e9cad3a040785c5c17935694ca874fddca862fc120fd5c09a5b896bc787798"
+    "verification.md": "d6cb602ddb65acf8ce815adff2c8afd068d0b6b7e9bc970322ed6c6ac317ddf1"
   },
   "required": [
     "ProgramComputer",
