@@ -1,0 +1,44 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "15f7a9aac21839333e5e60c29cac1bb550a1798186b2af4cc25d70f7a353e60a",
+    "blind-review.md": "0af166f3e2f4b9fa3d037be5af35e4dd4a972e31f139964e39d5cd561b99f12e",
+    "check.py": "538bf37ee328e61a0b05f45f0ca41cb07d0ae40f06f4115e091bb7168057aab3",
+    "export.json": "f6a290756bf2658037f36c7505281617e7d901301c1155baa8ff88e43b52b271",
+    "independent.md": "9a5c56d3bd5549b84436a6a7a7527565a6181c55865e3582fb66dc4ce1fe9c28",
+    "independent_check.py": "6395ed2b9262d54fff19a57df7d45f60b9b11d767d77c0b43100cab1a7a21d24",
+    "lean/LDots.lean": "4ccb48a79cde8cad876d6a8839036dec0ded86db00067fa4d2e0a130a0fed45f",
+    "lean/LInterpolation.lean": "d8025ceb47dac3cec6076b122b75dc9dc1ab63af1e000016dcd9ba52812a5f02",
+    "lean/LModel.lean": "b8c963babe023d16af4e924cb7e55eae9601548b77ff6272af09854493ddedee",
+    "lean/LParameters.lean": "625860ab181e3c8f5d6ead407d2b27d25d1e981a5e4c16e02318ac2c7458c3d9",
+    "lean/LQuestion.lean": "c314f0143df26930e3b3005e2fa3baf63e0b2c2f6660e72626c468d886f4a32c",
+    "lean/LScaling.lean": "1252e22e36a048c4d397ab8bf232d662137dde6573797502b7d0884a0db98056",
+    "lean/LSolution.lean": "886f771fa38717ab8c741c90995c3c34f993438818a84fc4c904ac584a7a37a3",
+    "lean/LSquares.lean": "972e4b46951c025b7652a4846bbd5047b8d3fb45450016fb9cfb030ae3f36811",
+    "lean/LWitness.lean": "8c87657060d96ba329f20de24fe443c9995414862c52de89b38d6a7b78e19d34",
+    "lean/verify.sh": "3cad9467ae785da68f060b10f9e004b1ad7cbd194fe010672a1b7cb2d69b4e69",
+    "literature.md": "54dd59d82c8fa4fc4133175f34924ac59c40dd0fd17fd7edc53b3f2aa342826f",
+    "statement.txt": "de0cdab78cdf59e41ba5c8d85365585432f282748ee8f1908b1afc8a4026f542",
+    "verification.md": "be811e9021757a3eaa4cdf48214feff057876221bf11b1e23be6ee16d1c20286"
+  },
+  "required": [
+    "ProgramComputer",
+    "25 December 2026",
+    "Conjecture 4.1",
+    "Conjecture 4.2",
+    "\\begin{theorem}",
+    "Composition.separation",
+    "Bousselmi",
+    "243/3200"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "4c02441569b5df574d45fb9a10b40144f8c0465b0061429655c1457a36bc6b3d",
+    "paper.pdf": "0d52835f7754cffeee71b354c476cba22c2219cc308163bdb13cc221227680aa"
+  }
+}

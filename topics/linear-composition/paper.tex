@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Two singular values beat every scalar scaling\\in one gradient step}
+\author{ProgramComputer}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For gradient descent on a strongly convex smooth function composed with a linear contraction, can a scalar multiple of the identity always realize the worst objective error?
+We give a two-dimensional counterexample to both versions of this reduction and to the proposed exact error formula in Conjectures 4.1 and 4.2 of Bousselmi, Hendrickx and Glineur.
+The contraction is symmetric and positive definite. A tilted line separates two regions of constant curvature. One step on this function exceeds the scalar maximum $243/3200$ by more than $6\cdot 10^{-5}$. We prove the scalar bound in every dimension by writing a combination of three supporting inequalities as a sum of two squares.
+\end{abstract}
+
+\section{When does one scale suffice?}
+Gradient methods often act on a function $F(x)=g(Mx)$.
+A sharp error guarantee for a fixed number of steps gives a way to compare step sizes.
+If the worst linear map $M$ can always be taken to be $\alpha I$, then optimizing over the operator reduces to choosing one effective step size for ordinary gradient descent on $g$.
+Bousselmi, Hendrickx and Glineur~\cite[Section 4.1.2]{bgh} proposed just such a reduction after numerical experiments. The question matters even when the difference is small. A predicted worst error used as a reference value must bound every feasible run.
+
+\paragraph{The question.}
+Work in real Euclidean spaces, with the normalization of~\cite[pp.~3044--3047]{bgh}.
+For $0<\mu\le1$, take a differentiable $g$ with gradient $G$ satisfying, for all $x,y$,
+\begin{equation}\label{eq:model}
+g(y)\ge g(x)+\ip{G(x)}{y-x}+\tfrac\mu2\norm{y-x}^2,
+\qquad \norm{G(y)-G(x)}\le\norm{y-x}.
+\end{equation}
+Allow either all linear maps with operator norm at most one, or symmetric maps with $mI\preceq M\preceq I$ for a fixed $0\le m\le1$.
+Write $w$ for the supremum, over the chosen class and starting data, of $F(x_N)-F(x_*)$, where $x_*$ minimizes $F$, $\norm{x_0-x_*}\le1$, and
+\[
+ x_{i+1}=x_i-hM^{\mathsf T}G(Mx_i),\qquad 0\le i<N.
+\]
+The step $h$ is fixed in $[0,2]$. We only need $N\ge1$ and $h>0$.
+
+Conjecture 4.1 of~\cite{bgh} says that in each class $w$ is unchanged on restricting to $M=\alpha I$. The first preprint~\cite[pp.~16--17]{early} also restricts $g$ to one dimension. The journal statement permits arbitrary dimension for $g$ even after restricting the operator.
+Conjecture 4.2 predicts in the symmetric class that
+\begin{equation}\label{eq:prediction}
+ w=\frac12\max\left\{
+ \frac{\mu b}{\mu-1+(1-\mu b h)^{-2N}},\ (1-h)^{2N}\right\},
+ \qquad b=\min\{1,\max\{m^2,h_0/h\}\}.
+\end{equation}
+Here $h_0$ is the unique root in $[0,1/\mu]$ of
+\[
+ (1-\mu)(1-\mu h_0)^{2N+1}=1-(2N+1)\mu h_0.
+\]
+The quantity $b$ is the square of the projection of $\sqrt{h_0/h}$ onto $[m,1]$. We avoid all singularities in the formula.
+
+\begin{theorem}\label{thm:gap}
+Take $N=1$, $\mu=11/27$, $h=25/18$ and $m=0$.
+Every scalar contraction in every dimension gives error at most $U=243/3200$.
+The right side of \eqref{eq:prediction} is $U$.
+A symmetric contraction in dimension two gives error
+\[
+ U+\frac{120519325547}{1894275102844800}.
+\]
+Thus both equalities of Conjecture 4.1 and the equality of Conjecture 4.2 fail.
+\end{theorem}
+
+\paragraph{Idea of the proof.}
+The two terms in \eqref{eq:prediction} suggest different ways to leave a large error.
+One coordinate can move slowly through a region of reduced curvature. Another can overshoot the minimizer on a unit quadratic.
+If the coordinates are independent, splitting a unit of squared starting distance only gives a weighted average of the two errors.
+Instead we tilt the boundary of the region of reduced curvature. The second coordinate then affects how far the first moves, and conversely. Section~\ref{sec:example} verifies this construction directly.
+
+Beating a formula alone would leave open the possibility that a more complicated function with $M=\alpha I$ does just as well.
+Section~\ref{sec:scalar} excludes every such function. It combines the direct comparison with a minimizer and a comparison through the starting point. The weights depend on the effective step. For large steps we deliberately use a weaker curvature bound to keep the two squares nonnegative.
+
+\section{A tilted change in curvature}\label{sec:example}
+Set
+\[
+ M=\begin{pmatrix}2/3&0\\0&1\end{pmatrix},\qquad
+ x_0=\tfrac1{13}(12,5),\qquad x_*=0.
+\]
+The eigenvalues put $M$ in both classes and $\norm{x_0}=1$.
+For $v=(18,1)$, let $z(y)=\max\{\ip{v}{y}-4,0\}$ and set
+\begin{equation}\label{eq:example}
+ g(y)=\tfrac12\norm{y}^2-\frac{8}{27\cdot325}z(y)^2 .
+\end{equation}
+The choice of parameters puts the two predicted errors within $83/259200$ of each other, as we verify below. The squared singular value $4/9$ is close to the predicted slow scale squared $243/550$. These choices keep the cost of splitting the initial distance small.
+The normal $v$ makes a small angle with the first axis.
+The coefficient is $(1-\mu)/(2\norm{v}^2)$, so on the active side the curvature along $v$ falls from $1$ to $\mu$.
+
+\begin{lemma}\label{lem:feasible}
+The function in \eqref{eq:example} satisfies \eqref{eq:model} globally and $0$ minimizes $g\circ M$.
+\end{lemma}
+\begin{proof}
+The function $s\mapsto\max\{s,0\}^2$ has derivative $2\max\{s,0\}$, including at zero. Hence
+\[
+ G(y)=y-\tfrac{16}{27} z(y)v/325.
+\]
+For $d=y-x$ the increasing, $1$-Lipschitz positive part gives
+$z(y)-z(x)=\theta\ip{v}{d}$ with $0\le\theta\le1$.
+If the inner product vanishes take $\theta=0$.
+Thus $G(y)-G(x)=(I-\tfrac{16}{27}\theta P_v)d$, where $P_v$ is orthogonal projection onto the line spanned by $v$.
+This operator has eigenvalues in $[11/27,1]$. It contracts norms and
+$\ip{G(y)-G(x)}{d}\ge\mu\norm{d}^2$.
+Applying this last inequality to $x$ and $x+sd$ and dividing by $s>0$ gives
+$\ip{G(x+sd)-G(x)}{d}\ge s\mu\norm{d}^2$.
+Integrating from $0$ to $1$ proves the support inequality. Since $G(0)=0$, that inequality also proves optimality.
+\end{proof}
+
+\begin{lemma}\label{lem:value}
+The data above give the claimed strict excess over \eqref{eq:prediction}.
+\end{lemma}
+\begin{proof}
+First $Mx_0=(8,5)/13$, so $z(Mx_0)=97/13$. Substituting into the gradient gives
+\begin{align*}
+ M^{\mathsf T}G(Mx_0)&=\left(\frac{9392}{38025},\frac{42323}{114075}\right),\\
+ x_1&=\left(\frac{7940}{13689},-\frac{10733}{82134}\right),
+ &z(Mx_1)&=\frac{232411}{82134}.
+\end{align*}
+Consequently
+\[
+ F(x_1)-F(0)=\frac12\left(\frac49 x_{1,1}^2+x_{1,2}^2\right)
+ -\frac{8z(Mx_1)^2}{27\cdot325}
+ =\frac{8997939684239}{118392193927800}.
+\]
+For the prediction put $u=1-\mu h_0\in[0,1]$.
+The root equation becomes $(4u-3)(4u^2+3u-18)=0$ after clearing denominators.
+The quadratic is negative throughout this interval. Thus $u=3/4$, $h_0=27/44$ and $b=243/550$.
+The two terms in \eqref{eq:prediction}, including the factor $1/2$, are $243/3200$ and $49/648$. Subtraction of the larger gives the excess in Theorem~\ref{thm:gap}.
+\end{proof}
+
+\section{A uniform bound for all scalings}\label{sec:scalar}
+When $M=\alpha I$ with $\alpha=0$, the error vanishes.
+For $0<|\alpha|\le1$, the point $\alpha x_*$ minimizes $g$ because the scaling is onto. Translate this point to zero and keep the name $g$ for the translated function. In particular $G(0)=0$ by differentiability.
+In the argument of $g$ write
+\[
+ t=h\alpha^2,\qquad x=\alpha(x_0-x_*),\qquad p=G(x),
+ \qquad y=x-tp,\qquad q=G(y).
+\]
+Our task is to bound $g(y)-g(0)$ with $\norm{x}^2\le t/h$ and $0<t\le25/18$.
+The use of $t$ accounts for both appearances of $\alpha$ in the step.
+
+\begin{lemma}[Two-point comparison]\label{lem:pair}
+For $0\le\kappa\le\mu$, take any two points $i,j$ and let $d=i-j$, $e=G(i)-G(j)$. Then
+\[
+ Q(i,j):=2(1-\kappa)\ip{G(j)}{d}+\norm{e}^2+\kappa\norm{d}^2-2\kappa\ip{e}{d}
+ \le 2(1-\kappa)(g(i)-g(j)).
+\]
+\end{lemma}
+\begin{proof}
+This is the needed direction of the interpolation inequality in~\cite[Eq.~(2.1)]{bgh}. To see it directly, compare the lower support at $j$ with the upper quadratic model at $i$ at the common point $i+s$. The latter follows by integrating $G$ along the segment and using its Lipschitz bound. Thus
+\[
+ g(j)+\ip{G(j)}{d+s}+\tfrac\kappa2\norm{d+s}^2
+ \le g(i)+\ip{G(i)}s+\tfrac12\norm{s}^2.
+\]
+Minimizing the difference between the right and left sides sets $s=-(e-\kappa d)/(1-\kappa)$, since $\kappa\le11/27<1$. This gives
+$2(g(i)-g(j))\ge 2\ip{G(j)}d+\kappa\norm d^2+\norm{e-\kappa d}^2/(1-\kappa)$.
+Clearing the denominator proves the inequality.
+\end{proof}
+
+
+\begin{lemma}[One step from two squares]\label{lem:squares}
+Let $A=1-\kappa t$, $a=A/(1+A)$ and $D=A^2+t(1+A)$.
+If $0\le\kappa\le\mu$ and $t\le 1+a$, then
+\[
+ g(y)-g(0)\le \frac{A^2}{2D}\norm{x}^2 .
+\]
+\end{lemma}
+\begin{proof}
+Here $A>0$ because $\mu h<1$, so $0<a<1$ and $D>0$.
+Compare $0$ to $y$ directly with weight $1-a$ and through $x$ with weight $a$. The intermediate values cancel. Lemma~\ref{lem:pair} gives
+\[
+ S:=aQ(0,x)+(1-a)Q(0,y)+aQ(x,y)
+ \le 2(1-\kappa)(g(0)-g(y)).
+\]
+To explain the choice of weight, the three comparisons have the forms
+\begin{align*}
+ Q(0,x)&=\norm p^2-2\ip p x+\kappa\norm x^2,\\
+ Q(0,y)&=\norm q^2-2\ip q y+\kappa\norm y^2,\\
+ Q(x,y)&=2(1-\kappa)t\ip q p+\norm{p-q}^2+
+ \kappa t^2\norm p^2-2\kappa t\ip{p-q}p.
+\end{align*}
+Completing the square in $q$ leaves the residual
+$q+(t-a)p-(1-a)x$. We want equality when the gradient is reduced by the factor $A$, so $q=Ap$, with $x=Dp$.
+These are the slow-step data in the example below.
+Vanishing of the residual requires $A+t-a=(1-a)D$, which holds for $a=A/(1+A)$.
+In fact substituting $y=x-tp$ and collecting terms gives
+\begin{align}
+ S+(1-\kappa)\frac{A^2}{D}\norm{x}^2
+ &=\left\|q+(t-a)p-\frac{x}{1+A}\right\|^2 \notag\\
+ &\quad+\frac{D(1+a-t)}{1+A}\left\|p-\frac{x}{D}\right\|^2.\label{eq:sos}
+\end{align}
+Both coefficients are nonnegative. Compare this lower bound on $S$ with the upper bound above and cancel $1-\kappa>0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+First try $\kappa=\mu$. If $t\le1+a$, Lemma~\ref{lem:squares} and $\norm{x}^2\le t/h$ give
+\[
+ g(y)-g(0)\le\frac{tA^2}{2hD}\le\frac{27}{256h}=\frac{243}{3200}.
+\]
+The second inequality follows from the factorization
+\[
+ 729(27D-128tA^2)=(27-8t)(44t-27)^2\ge0.
+\]
+If $t>1+a$, the coefficient of the second square in \eqref{eq:sos} would be negative.
+Now $1<t\le25/18<3/2$ and $(2-t)(1-\mu t)<t-1$.
+Solve $t=1+a$ for $\kappa$ to make the second coefficient vanish. This reduces the curvature parameter to
+\[
+ \kappa=\frac{3-2t}{t(2-t)}\in(0,\mu).
+\]
+Recomputing gives $A=(t-1)/(2-t)$, $a=t-1$ and $D=1/(2-t)^2$.
+The second square now has coefficient zero, and Lemma~\ref{lem:squares} yields
+\[
+ g(y)-g(0)\le\frac{(t-1)^2}{2}\norm{x}^2\le\frac{49}{648}<U.
+\]
+This proves the uniform bound. By Lemmas~\ref{lem:feasible} and~\ref{lem:value}, both full classes contain an example strictly above it.
+\end{proof}
+
+\paragraph{An extremal scaling.}
+The scalar ceiling is attained. Take $\alpha=\sqrt{243/550}$, $x_0=1$, $x_*=0$ and
+\[
+ f(s)=\tfrac12s^2-\tfrac8{27}\max\{s-11/32,0\}^2,\qquad
+ g(u)=\alpha^2 f(u/\alpha).
+\]
+As in Lemma~\ref{lem:feasible}, $f$ satisfies \eqref{eq:model} and $f'(0)=0$. Since $G(u)=\alpha f'(u/\alpha)$, the same bounds hold for $g$. Here $F(s)=g(\alpha s)=\alpha^2 f(s)$, $f'(1)=11/18$ and $t=h\alpha^2=27/44$. Thus $x_1=1-t f'(1)=5/8$, $f'(5/8)=11/24$ and $f(5/8)=11/64$. In the variables of Lemma~\ref{lem:squares}, $A=3/4$, $D=18/11$, $p=\alpha(11/18)$ and $q=Ap$. The error $\alpha^2(11/64)$ equals $U$.
+
+\section{Consequences and limits}
+The lower bound of~\cite[Theorem 4.3]{bgh} survives. The example rules out using it as an exact error guarantee in general. It does not determine the true worst value. In particular it gives no general replacement step rule. Kim's ordinary gradient descent result~\cite[Theorem 1.3]{kim} concerns a fixed smoothness and curvature pair. For a nonzero scalar it applies to $g$ with effective step $0<t<2$ and $0<\mu<1$. The obstacle here is the reduction to that scalar problem.
+
+The distinction is also relevant to the numerical study of spectral constraints in~\cite[Section 5.1]{spectral}. Our eigenvalues belong to $[0.6,1]$.
+For every $0\le m\le2/3$ the same example is feasible, and the admissible scalings form a subset of those already bounded. Thus the scaling equality still fails. This observation does not address the disjoint spectral intervals in that study.
+
+\paragraph{Formal verification.}
+The accompanying Lean statement \texttt{Composition.Counterexample} expresses the simultaneous strict separation at $m=0$ by existence of admissible data and a uniform bound on scalar runs. The proof is \texttt{Composition.separation}. It checks global function inequalities, differentiability of the witness, the adjoint and operator bounds, the gradient update, the scalar estimate, and the root and formula comparisons. The formal statement asks for strict inequalities. The paper gives the exact size of the excess. The additional illustration of scalar attainment and the extension to positive $m$ are on paper only.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the search, analysis, Lean development and writing. Independent agent-assisted reviews included a blind review of the anonymous argument and its formal scope.
+
+\begin{thebibliography}{9}
+\bibitem{bgh}
+N. Bousselmi, J. M. Hendrickx and F. Glineur.
+Interpolation conditions for linear operators and applications to performance estimation problems.
+\emph{SIAM Journal on Optimization} 34 (2024), 3033--3063.
+\href{https://research.dial.uclouvain.be/server/api/core/bitstreams/61e5c6e9-4fcc-4a40-9b61-7f1392ec693a/content}{doi:10.1137/23M1575391}.
+See Conjectures 4.1 and 4.2, pp.~3046--3047.
+\bibitem{early}
+N. Bousselmi, J. M. Hendrickx and F. Glineur.
+Interpolation conditions for linear operators and applications to performance estimation problems.
+\href{https://arxiv.org/abs/2302.08781v1}{arXiv:2302.08781v1}, 17 February 2023.
+\bibitem{kim}
+J. Kim.
+A proof of the exact convergence rate of gradient descent.
+\href{https://arxiv.org/abs/2412.04427v2}{arXiv:2412.04427v2}, 26 March 2025.
+\bibitem{spectral}
+N. Bousselmi, Z. Deng, J. Lu, F. Glineur and J. M. Hendrickx.
+On the convex interpolation for linear operators.
+\href{https://arxiv.org/abs/2511.16360v1}{arXiv:2511.16360v1}, 20 November 2025.
+\end{thebibliography}
+\end{document}
