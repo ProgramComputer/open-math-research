@@ -6,6 +6,8 @@ The [finite Ramsey bound](ramsey-cover/README.md) extracts a triangle-free graph
 
 The [supported marking theorem](supported-marking/README.md) constructs a cover inside any maximum packing of a four-clique-free graph. Its size is at most $3k-a-r$, where $k$ is the packing size and $a,r$ count members with at least one and at least two pages, respectively. Lean verifies the estimate and the factor-two consequence when $a+r\ge k$.
 
+The [distinguished triangle reduction](one-vertex/README.md#a-triangle-that-all-maximum-packings-must-use-edge-by-edge) uses a bipartite link and a matching edge seen by the exceptional vertex. In a first failure of the joint assertion, it forces three related graphs one below equality. Each has no single edge used by every maximum packing. The obstruction by pairs remains open.
+
 The [equality classification](one-vertex/README.md#equality-for-successive-groups) applies when successive deletions of unmarked groups exhaust the graph. This includes the [earlier case](one-vertex/equality.md) when some vertex meets every odd wheel. Equality holds exactly for four-clique triangle components. The inequality still holds if removing one additional edge or the edges of one additional triangle is necessary.
 
 The [odd-wheel marking theorem](one-vertex/README.md) constrains every minimal counterexample after deletion of any one vertex. It gives a sufficient test by successive vertex groups with changing exceptions. The [further restrictions](one-vertex/README.md#further-restrictions-on-a-first-failure) compare links after deleting a second vertex or a common neighbor. They include a test in which the usable endpoint can change with the neighbor.

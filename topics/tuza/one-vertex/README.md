@@ -14,6 +14,16 @@ The proof first handles [two bipartite links per base triangle](two-equality.md)
 
 Run `python3 -B two-audit-small.py` with Python 3.10 or later and assertions enabled. The [finite test](two-audit-small.py) checks 132,352 eight-vertex graphs meeting one of the two-link hypotheses, with 4,625 equality cases under the first hypothesis. It also exercises the local switches. Expect `PASS`. This checks examples of the intermediate theorem, while the general result rests on the written proof.
 
+## A triangle that all maximum packings must use edge by edge
+
+Consider a first failure of Ruilin Shi's [joint assertion](joint-local.md#1-marking-at-equality). For adjacent vertices $x,z$, suppose that the link of $x$ after deleting $z$ is bipartite. Suppose also that some maximum matching in it contains an edge whose two ends see $z$. Delete $x$ and the other matching edges to get $F$. The retained edge and $z$ give a triangle $S$.
+
+* In $F$, [each edge](markers.md) of $S$ is used by every maximum triangle packing. Deleting any one of them gives a graph $R$ with $\tau(R)=2\nu(R)-1$.
+* Any collection of edge-disjoint four- and five-cliques in $F$ can supply at most $\nu(F)-3$ packed triangles **inside** the cliques. The [rank proof](marker-cliques.md) uses a [covering lemma](clique-cover.md) for triangles outside the collection. In particular no edge belongs to every maximum packing of $R$. If two edges together meet every such packing, deleting both again gives a graph one below equality.
+* After deleting all three edges of $S$, if the packing number drops by just one and two triangle components remain unclassified, the [two-component argument](marker-pair.md) forces a pair of unavoidable edges with distant endpoints in one of them.
+
+These are conditional obstructions. They do not exclude all pairs or settle the joint assertion. The [first agent-assisted review](marker-review.md) found two faulty counts and a missing conflict in the initial rank proof. The revision uses the reviewer's four-clique replacement and a different argument for a single tip on the free bases. An [independent recheck](marker-recheck.md) passed. The revised proof separates the four inputs, defines forcing and explains the spare payment. In the two-component argument, Lemma 3 now states the proper-subgraph condition and the distance argument allows an absent terminal. No Lean or Rocq verification.
+
 ## Equality when one vertex meets every odd wheel
 
 If deleting $z$ leaves every neighborhood bipartite, then $\tau=2\nu$ exactly when every triangle component is a $K_4$. Two triangles are in the same component if they are connected by a chain of triangles sharing edges. [Theorem 1 and Corollary 2](equality.md) also give the inequality if one must delete, in addition to $z$, one edge or the three edges of one triangle. The equality conclusion does not extend to that case. For example, $K_5$ has $\tau=4$ and $\nu=2$, and deleting a vertex and one further edge suffices.
