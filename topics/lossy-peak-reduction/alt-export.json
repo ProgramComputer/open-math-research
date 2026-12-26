@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "7dbc5979c31128e4ba6d536c72ef71118e702ffb0a1bca2c42413ba817f4033a",
+  "declaration_count": 10809,
+  "reachable_declarations": 10809,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Shaving.alternative_failures : Shaving.AlternativeFailures"
+}

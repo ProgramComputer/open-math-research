@@ -1,0 +1,57 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "07541bef81375c4c3142f25125ba1c4c4ab8560fe4e096bb71e1ce8208964da3",
+    "alt-export.json": "0b8f0b686016724f16f016cd2037e5c252945b3fad93a4379954750f477afe24",
+    "alt-statement.txt": "6a0ffd52e89dd553d2a02449354b00b3b0a82671583122eb08d8acd5df5f51f2",
+    "blind-review.md": "544728059c45a2406c9884162087ee3eed9275a8b2d9ef4bfa0add0a2c9a2f80",
+    "companion-review.md": "70388c9e2e40bd1bfec040516d0235e128f7a82a31d7cf96d022735760f0b685",
+    "export.json": "9c1b31db308a01944f32319dcef8dce40ff5b2dd6d6bc01139c774633fc34381",
+    "independent.md": "2add43d87923c69e907c153117e6f6175449b8a475e96f40f16683dac6f0c87a",
+    "independent.py": "a6addb77844b58324462b38b4faf185c7dfe45c5f663437b0d51fdb0a4d6c59f",
+    "lean/BBase.lean": "170893cee4547ff32dd0b1ddaa5eb9327c3bc3f9a7c22fc202ef09f9bcfb04b4",
+    "lean/BBlock.lean": "2de4e4c8b285ca6d625c8d982cda4d508bc5675a32a21ac0d4f96e7af65f4fa8",
+    "lean/BFailures.lean": "b2cba2673528740dcf3d45cc70f815cfaec94d66478790a700c58471999814d8",
+    "lean/BHarmonic.lean": "286f719c3d840cd703d5f02a664c969db6b1b850a08a5e1bced1fc4e2f92dab2",
+    "lean/BOffline.lean": "f17eecfce013560b6f280c713dadfebbabcaed6f969d14d09de2c0244613bcb6",
+    "lean/BPower.lean": "98dfaf1ed7f1cd0629704728fe0eb52084636ce8884e3f0a2b12204048363267",
+    "lean/BPowerBlock.lean": "a401c56aa76c98c0ab9da5fd58423ad4794b5e21c8636be6e57f8e6c44337e03",
+    "lean/BPowerResolution.lean": "acc6262bef3673f6f7b46aca916aa1a5f41439473b79c09063019dc5c218fde1",
+    "lean/BPowerState.lean": "36f2ea91c680e1de566635797809b53e3a8195617d39ec7fae5ccb88826d9526",
+    "lean/BQuestion.lean": "6882ee5dd5fae0d4c0352137b99bace3e6b90206d01a5075f3875b9802af2e48",
+    "lean/BResolution.lean": "2122090d7c235ce4d80efd5a10355d457ba283301cb5282bec6a4a9a03829eb6",
+    "lean/BState.lean": "4c6ff3a0a41dfe146bd5b44b1f4b421b59bb3dee0f820fc0386781824460d874",
+    "lean/BSupport.lean": "6079b32232984343e2b14b4649067ea27c18d2c86febf748ebbcb659bd74d4cf",
+    "lean/BTrim.lean": "a335b00b8ec4ef24b1c3bd1689a8e2fbfa45625c8e86d3b22ab04b9951c26dd4",
+    "lean/BVariantBounds.lean": "0d298af4ca45c69e7e1832183657f824a731224706517ac67dc6d679e4a825f6",
+    "lean/BVariantTrace.lean": "876b7aae2cedec494d81cc2783977326f725afa40d6bbb68a94e368d096d133f",
+    "lean/BVariants.lean": "b102ab5d69fa9d5b9ee8267eedf302f8b13e6698820fde65704dc4e865075267",
+    "lean/BWeights.lean": "ad05b1df812075d92a5d0f5ec7d6af08aec234e6bd56be690dbef6355b0c1f7a",
+    "lean/verify.sh": "c7187920180c9984a61fd3359148925ea6b6133c36834f410fa38a2187ad2d9e",
+    "literature.md": "a0c07af23f31e156dd31552fe962fc3e5a0f73a7f7e47ee675303cae1e8ceaaf",
+    "power-export.json": "f5b0d69706a28340869e0f0b44fc4643d1fc014fe4406e2d7e84b430f56b04bf",
+    "power-statement.txt": "49981f8710d5185078e4a342e9f5422bc99f2ebf0523f452b30c133cc8351a1b",
+    "statement.txt": "a55626bd1b8f52ef3e5d570e6da82c1f7a014bf86b2b1e47c3a3bb4ca75953cf",
+    "verification.md": "7906974f17fa0cee8e9bdd898c2ef670bed5ac3cd1079cf8847f164bd5089799",
+    "verify_conventions.py": "72cef51698c810ede0daccf6a1fc80d9ac1240cbfbd3adb47e49b873306e0d5d"
+  },
+  "required": [
+    "ProgramComputer",
+    "26 December 2026",
+    "power limits",
+    "\\begin{theorem}",
+    "harmonic\\_guarantee",
+    "Johnson",
+    "alternative\\_failures"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "dce6216b9d57b16961f52d362a79e0d76e31cf71928bbfbe7d2c360a868e4ee5",
+    "paper.pdf": "b6ba86b5c5c63f42df0c3a44902e477c8e7ee46db3a08f7f3185302a6d5d989f"
+  }
+}
