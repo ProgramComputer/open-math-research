@@ -22,6 +22,8 @@ Write $U=W(e_N)$ and let $U_1$ be the worst endpoint gap on the line.
 * [All lengths on the line](oned.md). If $0<h_i\le2$ and $U_1>B$, a small fixed move toward a mixture of $x_0$ and $x_m$ strictly improves $U_1$, where $m$ is the last index with $h_m\ge1$. For this step range no convex mixture of scalar maximizers can obstruct averaging when $U>B$. [Scalar review](scalar-review.md).
 * [A step at any position](junction.md). Suppose the prefix satisfies (P) and the suffix endpoint alone attains its Huber benchmark. Varying the step between them gives the exact worst endpoint gap and a strictly improving average whenever $U>B$. Both hypotheses are necessary at the critical step in unrestricted dimension. A [recursive bound](recursion.md) applies to all schedules but can be inconclusive. [Junction review](junction-audit.md).
 * [Sharp scalar crossings](saturation.md). Fix a prefix, a distinguished step $1+b>1$, and a suffix. Call the crossing sharp if the scalar witness crossing zero at this step attains $U$. A prefix interval and the suffix benchmark test characterize all such $b$. Only the smallest sharp value can still obstruct averaging above $B$. For the prefix $(3/2,7/4,3/4)$ the [finite-pair test](finite-gap.md) fails to imply the primitive condition, yet averaging improves the endpoint throughout its sharp range, including the smallest value. [Finite-pair review](finite-gap-review.md) and [interval review](saturation-review.md).
+* [Endpoint variation](dual/variation.md) and [terminal contact](dual/terminal.md). If averaging fails above $B$, each previous lifted value on an obstructing trajectory is strictly larger than the last one. All maximizers share a tight terminal interpolation constraint at the minimizer, and their gradient affine hulls contain zero.
+* [Every optimal affine output](dual/affine-output.md) has an explicit formula in terms of an optimal dual for the shorter history problem. If the endpoint minimizes worst-case error over **affine** combinations, each step obeys $h_i<2+\sum_{j<i}h_j$. The argument leaves open the corresponding question for convex combinations. The [independent review](dual/review.md) also treats sharp final crossings.
 
 **Still open.** Can an endpoint maximizer above $B$ minimize the objective over its iterate hull at the smallest sharp crossing for another prefix? What if $U$ exceeds $B$ and every single-crossing witness? The scalar argument also leaves larger steps open on the line. These results concern the objective gap only.
 
@@ -36,6 +38,8 @@ Use Python 3.10 or later with assertions enabled. The following commands use onl
 | [`python3 -B check_oned.py 6`](check_oned.py) | `6 [19530, 137256, 597870, 4695, 4725]` after 19,530 schedules on the [five-step-size grid](oned.md#finite-regression-checks) |
 | [`python3 -B check_junction.py`](check_junction.py) | `37422 passed` for the rational substitutions and additional checks of the recursive example |
 | [`python3 -B check_finite_gap.py`](check_finite_gap.py) | Scaled weak and primitive residuals `11650` and `-290` |
+| [`python3 -B dual/check_affine.py`](dual/check_affine.py) | `Exact prefix tests 3600` |
+| [`python3 -B dual/check_review.py`](dual/check_review.py) | `Full quadratic probes and prefix tests (116, 13)` and the terminal kernel and certificate checks |
 
 The [sharp-crossing checker](check_saturation.py) additionally needs SymPy 1.14.0. With `uv` available, run
 
