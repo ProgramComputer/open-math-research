@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\HH}{H}
+\newcommand{\ga}{\mu}
+\title{Online peak reduction with lossy storage\\ and power limits}
+\author{ProgramComputer}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A site buys energy over $n$ slots. It knows its maximum net demand but learns the individual demands only as they occur. We prove that both threshold rules of Johnson, Bar-Noy, Liu and Feng achieve at least $1/H_n$ of the offline reduction in peak purchases, where $H_n$ is the $n$th harmonic number. Storage starts full and capacity applies to energy retained after conversion. Rule 2.b counts the current slot if storage starts it full. We test each interval using the actual marginal efficiencies on earlier slots and unit slope on the current slot. This turns the feasibility question into a harmonic inequality for fractional increments. The same proof covers varying efficiencies, concave charging and separate charge and discharge limits. Two examples show that the placement of the capacity limit and the timing of a reset can determine whether any finite competitive ratio holds.
+\end{abstract}
+
+\section{What can a controller promise?}
+
+Suppose a facility pays a charge proportional to its largest grid purchase in any billing slot. A battery can reduce that peak, but each discharge leaves less energy for the next high demand. At a low demand the controller can replenish the battery. Buying more to replenish it may itself set the peak. With losses, the cost of moving energy between two slots depends on which slot is used for charging.
+
+The algorithm knows the number of slots and the maximum effective demand $D$, but need not know when this maximum occurs. For a schedule of peak purchase $R$, its saving is $D-R$. A fraction of the best possible saving is informative even when storage can shave only a small part of the peak.
+
+Johnson, Bar-Noy, Liu and Feng~\cite{journal} conjectured in their abstract that their online competitiveness guarantee survives charging losses. Their July 2011 preprint~\cite{preprint} calls for an analytic proof in \S9, p.~30. The question for bounded storage concerns the two rules in Table~3, p.~19. Does each guarantee
+\begin{equation}\label{eq:guarantee}
+       H_n(D-R)\ \ge\ D-R_*,
+       \qquad H_n=\sum_{j=1}^n\frac{1}{j},
+\end{equation}
+where $R_*$ is the offline minimum peak? The earlier conference paper~\cite{wea} gives the rules and conditional results. The nonconvex program in Fig.~4 of~\cite{preprint} gave numerical evidence at selected horizons up to 100, without a global certificate.
+
+\paragraph{Idea of the proof.}
+With unit efficiency, one more slot in an average adds one to its denominator. With losses, the slope is different on the two sides of a balance between purchase and demand. Moreover, a slot may charge in the online trajectory and discharge in an offline comparison. We therefore use a lower bound on the offline withdrawal, with one freely chosen supporting line for each slot. For the earlier slots we use the slopes selected by the online trajectory. For the current slot we always use slope one. If the earlier slopes sum to $W$ and the current online slope is $w$, the resulting fraction is $w/(1+W)$. It is essential here that $w$ occurs only in the numerator. These fractions sum to at most a harmonic number.
+
+Section~\ref{sec:rules} specifies the physical convention and separates peak comparison from feasibility. Section~\ref{sec:proof} proves feasibility between visits to full charge. Section~\ref{sec:power} uses the intercepts of the supporting lines to handle power limits. Section~\ref{sec:conventions} gives examples where changing the convention destroys the guarantee.
+
+\section{The model and the two rules}\label{sec:rules}
+
+Slots are numbered $1,\ldots,n$ with $n\ge 1$. Let $d_i$ be demand after subtracting any free supply. It may be negative. The known maximum $D=\max_i d_i$ is positive. Capacity is $B\ge 0$ in units available for discharge. The initial charge is $b_1=B$ and no final charge is required. At slot $i$ the controller learns $d_i$ and the efficiency $0<r_i\le 1$. The original question has constant $r_i=r$.
+
+If the request is $q_i$, the signed withdrawal before capacity clipping is
+\[
+ F_i(d_i-q_i), \qquad F_i(v)=\max\{v,r_i v\}=v_+-r_i(-v)_+.
+\]
+Here $v_+=\max\{v,0\}$. For constant efficiency the two positive parts sum separately over an interval to the deficit $U$ and surplus $L$ of~\cite[\S6]{preprint}. For example, buying three units above demand with $r_i=2/3$ adds two units to storage if there is room. More generally the update is
+\begin{equation}\label{eq:balance}
+       b_{i+1}=\min\{B,b_i-F_i(d_i-q_i)\}.
+\end{equation}
+A negative state is forbidden. We allow both the algebraic convention of signed requests and the convention $q_i\ge0$ with curtailment of unusable surplus. The comparator uses the same convention. We even allow it to discard energy by taking a smaller nonnegative next state in~\eqref{eq:balance}.
+
+For $1\le a\le b\le n$ the generalized average $\mu(a,b)$ is the unique $u$ such that
+\begin{equation}\label{eq:ga}
+             \sum_{j=a}^b F_j(d_j-u)=B.
+\end{equation}
+The left side decreases continuously and strictly from $+\infty$ to $-\infty$. It is nonpositive at $D$, so $\mu(a,b)\le D$. This calculation concerns the total withdrawal. A single interval equation need not ensure feasibility at its intermediate slots.
+
+At the start of slot $i$ put $s_i=\max\{j\le i:b_j=B\}$. In particular $s_i=i$ if the battery is now full. The two targets of~\cite[Table 3 and Definitions 6.1--6.2]{preprint} are
+\begin{align}
+ T_i^{\mathrm{2.a}} &= D-\frac{D-\max_{1\le a\le b\le i}\mu(a,b)}{H_n},
+   \label{eq:all}\\
+ T_i^{\mathrm{2.b}} &= D-\frac{D-\mu(s_i,i)}{H_{n-s_i+1}}.
+   \label{eq:reset}
+\end{align}
+Each rule uses its own trajectory. Write $P(v)=v$ under signed requests and $P(v)=\max\{0,v\}$ otherwise. The plan is $p_i=P(T_i)$. To implement it, reduce purchases on overflow and buy any shortfall on underflow. Explicitly,
+\begin{equation}\label{eq:actual}
+ q_i=P\left(\max\left\{d_i-b_i,\,
+        \min\left\{T_i,d_i+(B-b_i)/r_i\right\}\right\}\right).
+\end{equation}
+The inner clipping avoids buying energy solely to discard it. If exports are forbidden and free supply alone overfills storage, the site buys zero and curtails the excess. The upper limit follows from the amount retained in~\eqref{eq:balance}. We discuss the printed pseudocode in Section~\ref{sec:conventions}.
+
+\begin{theorem}\label{thm:main}
+Neither rule requires a purchase above the plan to meet demand. Both achieve~\eqref{eq:guarantee}, with $R=\max_i q_i$, under either request convention.
+\end{theorem}
+
+\begin{lemma}[Offline comparison]\label{lem:offline}
+If an offline schedule of peak at most $R_0$ is feasible, then $\mu(a,b)\le R_0$ on every interval. For either rule $p_i\le D-(D-R_0)/H_n$.
+\end{lemma}
+
+\begin{proof}
+Let the offline requests and levels be $u_j$ and $\beta_j$. By monotonicity and the storage balance,
+\[
+  \sum_{j=a}^b F_j(d_j-R_0)
+  \le \sum_{j=a}^b F_j(d_j-u_j)
+  \le \beta_a-\beta_{b+1}\le B .
+\]
+This proves the claim for $\mu$. When $R_0\le D$, both numerators subtracted in~\eqref{eq:all} and~\eqref{eq:reset} are at least $D-R_0$, and neither divisor exceeds $H_n$. When $R_0>D$ both targets are at most $D$. Under nonnegative requests, $R_0\ge0$, so taking the maximum of a target and zero preserves the asserted bound.
+\end{proof}
+
+Thus only a shortage, $d_i-p_i>b_i$, can spoil the guarantee. A minimizing offline schedule exists. Buying $D$ throughout is feasible, so we can restrict offline purchases to $[d_i-B,D]$, intersected with $[0,\infty)$ if required. The constraints on these purchases and the levels in $[0,B]$ are closed. In fact we prove the comparison against every feasible schedule.
+
+\section{Feasibility of the plans}\label{sec:proof}
+
+We first prove a numerical estimate. It explains why a sequence of partial increases of a denominator costs no more than the same number of unit increases.
+
+\begin{lemma}[Fractional increments]\label{lem:increments}
+Let $a>0$ and $0\le w_i\le1$ for $1\le i\le m$. Then
+\begin{equation}\label{eq:fractional}
+ \sum_{i=1}^m\frac{w_i}{a+\sum_{j<i}w_j}
+ \le L_m(a),\qquad L_m(a)=\sum_{j=0}^{m-1}\frac1{a+j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Induct from $m=0$. For $m=k+1$ write $u=w_1$. Removing this increment and applying the induction hypothesis leaves the bound $u/a+L_k(a+u)$. For $x>0$,
+\[
+ \frac{1-u}{x}+\frac{u}{x+1}-\frac{1}{x+u}
+ =\frac{u(1-u)}{x(x+1)(x+u)}\ge0.
+\]
+Summing with $x=a+j$ bounds the previous expression by
+\[
+ (1-u)L_k(a)+u\bigl(1/a+L_k(a+1)\bigr)
+ \le L_{k+1}(a).
+\]
+\end{proof}
+
+Fix a slot at which we want to test feasibility. Go back to the most recent full start $s$, including the slot itself, and number the resulting block $1,\ldots,m$ locally. Within the block, write $d_i,r_i,F_i,p_i$ for the corresponding data and plans, without changing the global $D$. Put
+\[
+ x_i=D-d_i,\qquad y_i=D-\mu(s,s+i-1).
+\]
+The gaps $x_i$ are nonnegative. The numbers $y_i$ describe how far the interval test alone would let a constant request fall below $D$. Throughout this block both rules satisfy
+\begin{equation}\label{eq:plan}
+        H(D-p_i)\le y_i,\qquad H\ge H_m.
+\end{equation}
+Indeed, for 2.a the interval in $y_i$ occurs in the maximum defining the target and $H=H_n$. For 2.b the last full start stays at $s$ and $H=H_{n-s+1}$. Flooring a target at zero can only increase it.
+
+Let $w_i=1$ if $d_i\ge p_i$ and $w_i=r_i$ otherwise. The planned withdrawal is
+\begin{equation}\label{eq:debit}
+        \delta_i=F_i(d_i-p_i)=w_i(D-p_i-x_i).
+\end{equation}
+If the first plan calls for charging, it starts and ends full. Thus it could only be a one-slot block, and is safe. Otherwise $w_1=1$.
+
+\begin{lemma}[Budget for a block]\label{lem:budget}
+Suppose $x_i\ge0$, $w_i\in[0,1]$, $w_1=1$ and $C\ge0$. Write
+\[
+ W_i=\sum_{j\le i}w_j,\qquad A_i=C+\sum_{j\le i}w_jx_j,\qquad W_0=0,\quad A_0=C.
+\]
+If for every $1\le i\le m$
+\begin{equation}\label{eq:prefix}
+          (1+W_{i-1})y_i\le A_{i-1}+x_i,
+\end{equation}
+then $\sum_{i=1}^m w_i y_i\le H_m A_m$.
+\end{lemma}
+
+\begin{proof}
+Keep the first inequality $w_1y_1\le C+w_1x_1$ separate. For $i>1$, multiply~\eqref{eq:prefix} by $w_i/(1+W_{i-1})$. Use $A_{i-1}\le A_m$ for the first term and use $1+W_{i-1}\ge1$ to bound the second. This gives
+\[
+  w_i y_i\le \frac{w_i}{1+W_{i-1}} A_m+w_ix_i.
+\]
+The terms outside the fractions add up to exactly $A_m$, including $C$ from the first slot. The fractions for $i>1$ sum to at most $L_{m-1}(2)=H_m-1$ by Lemma~\ref{lem:increments}, since $W_1=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the block above and set $C=B$. The prefix test in~\eqref{eq:ga} gives
+\begin{equation}\label{eq:support}
+ B=\sum_{j\le i} F_j(y_i-x_j)
+ \ \ge\ \sum_{j<i}w_j(y_i-x_j)+(y_i-x_i).
+\end{equation}
+Indeed each earlier $w_j$ is one of the two slopes in the maximum defining $F_j$. For the last term use $F_i(v)\ge v$, even on a charging slot. This last choice gives exactly~\eqref{eq:prefix}.
+
+Combining Lemma~\ref{lem:budget} with~\eqref{eq:plan} and~\eqref{eq:debit} yields
+\[
+ H\sum_{i=1}^m\delta_i
+ \le \sum_{i=1}^m w_i y_i-H\sum_{i=1}^m w_i x_i
+ \le H A_m-H\sum_{i=1}^m w_i x_i=HB.
+\]
+Here $H\ge H_m$ and $A_m\ge0$.
+
+To see that this calculation applies to the physical trajectory, suppose the last slot is the first one with a shortage. Every earlier slot followed the plan except for trimming on overflow. Such trimming leaves~\eqref{eq:balance} unchanged. If the plan exceeds $d_i+(B-b_i)/r_i$, both the plan and the trimmed request fill the battery, even after applying $P$. Otherwise the request equals the plan when no shortage occurs. No slot strictly before the end of our block could have filled the battery, by the choice of $s$. Thus the last planned withdrawal would leave $B-\sum_i\delta_i\ge0$ before clipping, contradicting a shortage. We have proved $q_i\le p_i$ everywhere. Lemma~\ref{lem:offline} finishes the comparison.
+\end{proof}
+
+\paragraph{Sharpness.}
+The lower-bound argument of \cite[Proposition 4.3]{preprint} for a full battery also works with losses. Fix $0<B\le D$. For each $j\le n$, take $j$ demands equal to $D$ followed by zeros. An offline schedule saves $B/j$ by spending the initial energy evenly over those $j$ slots. A deterministic online policy promising a factor $K>0$ must therefore spend at least $B/(jK)$ in slot $j$ on the all-$D$ input, since its prefix is identical. There are no charging slots on that input under the guarantee. Summation gives $K\ge H_n$. This is a worst-case conclusion over the stated model. It does not quantify savings at a particular facility.
+
+\section{Charging and discharging limits}\label{sec:power}
+
+Section~9 of~\cite{preprint} proposes limits on charging and discharging speed. These matter even with a known peak. A short valley may give too little time to replenish the battery. Related work of Mo, Lin, Chen and Qin~\cite{mo} treats limited discharging from a fixed inventory. Here the store can recharge repeatedly.
+
+We now require nonnegative requests and allow unused energy to be curtailed. In slot $i$ let $L_i\ge0$ bound the discharge, so the controller must request at least $d_i-L_i$. The function $F_i$ still gives the signed withdrawal before clipping to available room. It may depend on the slot but is fixed independently of the storage level. Assume
+\begin{enumerate}
+\item $F_i(v)\ge v$ for all $v$, with equality for $v\ge0$,
+\item at each $v<0$ there are $0\le w\le1$ and $c\ge0$ such that
+\begin{equation}\label{eq:tangent}
+      F_i(v)=wv-c,\qquad F_i(u)\ge wu-c\quad\text{for all }u.
+\end{equation}
+\end{enumerate}
+For $v\ge0$ we may always use $w=1$, $c=0$. In particular every slot admits a supporting line at every input. Evaluating the lines at the opposite endpoints of $u<v$ gives $0\le F_i(v)-F_i(u)\le v-u$. These functions describe concave charging because $F_i$ is the supremum of its supporting lines and the charge retained from a surplus $x$ is $-F_i(-x)$.
+
+A useful example is
+\[
+      F_i(v)=\max\{v,r_i v,-U_i\},\qquad U_i\ge0.
+\]
+It limits the energy added per slot to $U_i$. On a surplus, use the active line of slope $r_i$ or the constant line $-U_i$. A fixed limit $P_i$ on gross charging input corresponds to $U_i=r_iP_i$. The room left in storage is still a separate constraint applied after conversion.
+
+A flat segment may destroy uniqueness in~\eqref{eq:ga}. Accordingly, take
+\[
+ \mu(a,b)=\inf\left\{u:\sum_{j=a}^{b} F_j(d_j-u)\le B\right\}.
+\]
+This set contains $D$ and is bounded below by $(\sum_{j=a}^b d_j-B)/(b-a+1)$ since $F_j(v)\ge v$. By continuity it contains its infimum.
+
+\begin{theorem}\label{thm:power}
+Suppose each $F_i$ and $L_i$ is available with $d_i$. Use the targets~\eqref{eq:all} and~\eqref{eq:reset} with this choice of $\mu$ and request
+\[
+       p_i=\max\{0,d_i-L_i,T_i\}.
+\]
+With~\eqref{eq:balance}, both policies are feasible and satisfy~\eqref{eq:guarantee} against offline schedules subject to the same limits.
+\end{theorem}
+
+\begin{proof}
+The proof of Lemma~\ref{lem:offline} uses only monotonicity and the interval test. The extra floor $d_i-L_i$ cannot harm the comparison. It is at most both $D$ and every feasible offline peak $R_0$, hence at most $D-(D-R_0)/H_n$. Inequality~\eqref{eq:plan} also persists.
+
+Take the same block as in Section~\ref{sec:proof}. Choose the supporting line at $v_i=d_i-p_i$, with parameters $w_i,c_i$. A strictly negative $v_1$ leaves the battery full since $F_1$ is nondecreasing and $F_1(0)=0$. This gives the safe singleton case. Otherwise take $w_1=1$.
+
+A supporting line now has an intercept. Account for all these intercepts at once by setting
+\[
+        C=B+\sum_{j=1}^m c_j.
+\]
+This is a budget for the proof and requires no lookahead by the controller. Since each $c_j\ge0$, the prefix bound becomes
+\[
+ B\ge\sum_{j\le i} F_j(y_i-x_j)
+ \ge\sum_{j<i}w_j(y_i-x_j)-\sum_{j<i}c_j+y_i-x_i.
+\]
+This implies~\eqref{eq:prefix} with the increased $C$. But now the actual withdrawals are $\delta_i=w_i(D-p_i-x_i)-c_i$. Lemma~\ref{lem:budget} gives
+\[
+ H\sum_i\delta_i
+ \le H\left(C+\sum_i w_i x_i\right)-H\sum_i w_i x_i-H\sum_i c_i
+ = HB .
+\]
+The intercepts cancel. As before there can be no earlier clipping within this block. Thus the plans are feasible. The quantities requested in this theorem can include surplus that is discarded. Reducing a purchase while preserving the same next level and respecting the discharge floor can only lower the peak.
+\end{proof}
+
+\section{Two conventions that change the answer}\label{sec:conventions}
+
+The generic charging line in \cite[\S5, p.~17]{preprint} retains the lossless expression $\min\{B-b_i,T_i-d_i\}$ on a charging slot. The definition of underflow and the prose on p.~18 require raising a purchase when $d_i-T_i>b_i$, although the displayed correction guard points the other way. We use that necessary correction. Theorem~6.3 and Fig.~4 use the retained charge in the balance. The figure shows no clipping. We apply the storage limit to that retained energy. Similarly, Definition~6.2 specifies the most recent full time. The earlier lossless Definition~4.1 uses the word \emph{prior}. The interval $[s,t]$ and length $n-s+1$ in Lemma~4.5 and the restart after overflow in the proof of Corollary~7.2 support counting the current full start. The following examples show why the distinction matters.
+
+\begin{proposition}\label{prop:examples}
+If gross input is capped at the empty space before multiplying by efficiency, both rules can have zero saving despite a strictly positive offline saving. Even with~\eqref{eq:balance}, using only strictly earlier full starts in 2.b can have the same effect.
+\end{proposition}
+
+\begin{proof}
+For the gross cap, a positive surplus $x$ adds $r\min\{B-b_i,x\}$ to the battery. Use
+\[
+ B=245,\qquad r=1/10,\qquad d=(2700,5,2700,265,2674,2700).
+\]
+At $u=2455$ the generalized average test on the first five slots gives
+\[
+  (F_i(d_i-u))_{i=1}^{5}=(245,-245,245,-219,219).
+\]
+The cumulative sums including the empty prefix are $0,245,0,245,26,245$.
+Hence no interval through slot five has sum greater than $245$. The first singleton and each odd prefix attain $245$. Thus 2.a uses average $2455$ throughout these slots. Rule 2.b uses it at the odd slots as long as the battery has not refilled. Since $H_6=49/20$, each such target is $2600$. The even targets are high enough to saturate the gross cap. Indeed $\mu\ge \min_i d_i-B=-240$ in every interval, so without a reset the target is at least $2700-2940/H_6=1500$.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Slot & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Initial usable energy &245&145&155&55&74&0\\
+Actual request &2600&105&2600&455&2600&2700\\
+Final usable energy &145&155&55&74&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The table follows successively. At slots 2 and 4 the input caps are $100$ and $190$, adding $10$ and $19$. Thus there is no new full start. Slot 5 uses the remaining $74$. At slot 6 both targets lie below $2700$, since $B>0$ makes every generalized average strictly smaller than $D$. Both rules must buy $2700$. The offline requests $(2650,5,2650,265,2650,2650)$ use only $174$ units and save $50$ without charging. This gross cap depends on the current state, unlike the slot limits in Theorem~\ref{thm:power}.
+
+For the second example take $B=2$, $r=1/2$ and $d=(1,8,8)$. Initialize $s_1=1$ and then set $s_i=\max\{j<i:b_j=B\}$. The first target is $8-9/H_3=34/11$ and the battery stays full. With $s_2=1$, the average of slots 1 and 2 is $13/3$, since
+\[
+ (8-13/3)-(13/3-1)/2=2 .
+\]
+Thus 2.b targets $8-(8-13/3)/H_3=6$, draining the entire battery. At the last slot it must buy $8$. Offline requests $(1,7,7)$ save one unit. With the inclusive reset the two high-slot purchases would instead be $20/3$ and $22/3$.
+\end{proof}
+
+\section{Scope and verification}
+
+The guarantee concerns the maximum purchase over one known horizon. It assumes a full initial battery, no prescribed terminal level and an exactly known maximum effective demand. We claim no competitive guarantee for total purchases or the cost under an actual tariff. Prediction error, self-discharge and charging curves that vary with the stored level require separate analysis.
+
+The accompanying Lean development treats the formulas and energy constraints directly. Its main declarations are in the namespace \texttt{Shaving}.
+\begin{center}
+\begin{tabular}{ll}
+Theorem~\ref{thm:main} & \texttt{harmonic\_guarantee}\\
+Theorem~\ref{thm:power} & \texttt{Power.power\_guarantee}\\
+Proposition~\ref{prop:examples} & \texttt{alternative\_failures}
+\end{tabular}
+\end{center}
+The supporting lemma \texttt{real\_buy} proves that actual purchases never exceed the plan. The formal comparisons range over all feasible schedules. The compactness observation and the contextual sharpness argument are on paper. The formal source, verification instructions and independent arithmetic checks accompany this paper in the same topic directory.
+
+\paragraph{Credits.}
+ProgramComputer directed this research with OpenAI Codex assistance in proof development, formalization, computation and writing. Separate agents reviewed the arguments. The two original algorithms and the conjecture are due to the authors of~\cite{wea,journal}.
+
+\begin{thebibliography}{9}
+\bibitem{journal}
+M.~P. Johnson, A. Bar-Noy, O. Liu and Y. Feng,
+Energy peak shaving with local storage,
+\emph{Sustainable Computing: Informatics and Systems} \textbf{1} (2011), 177--188.
+\href{https://doi.org/10.1016/j.suscom.2011.05.001}{doi:10.1016/j.suscom.2011.05.001}.
+
+\bibitem{preprint}
+M.~P. Johnson, A. Bar-Noy, O. Liu and Y. Feng,
+\emph{Energy peak shaving with local storage}, preprint dated 2 July 2011.
+CiteSeerX accession \texttt{9c2f0659f1fec5ff815c4e76bd849b3aa48b65e9}.
+Page and section references use this version of~\cite{journal}.
+
+\bibitem{wea}
+A. Bar-Noy, Y. Feng, M.~P. Johnson and O. Liu,
+When to reap and when to sow -- lowering peak usage with realistic batteries,
+in \emph{Experimental Algorithms}, LNCS 5038, 2008, pp.~194--207.
+\href{https://people.cs.pitt.edu/~kirk/cs3150spring2010/BarNoy1.pdf\#page=4}{Author version}, pp.~4--5 and 9--10, Theorem 5 and Corollary 3.
+doi:10.1007/978-3-540-68552-4\_15.
+
+\bibitem{mo}
+Y. Mo, Q. Lin, M. Chen and S.-Z.~J. Qin,
+Optimal online algorithms for peak-demand reduction maximization with energy storage,
+in \emph{Proceedings of the Twelfth ACM International Conference on Future Energy Systems},
+2021, pp.~73--83.
+\href{https://arxiv.org/pdf/2105.04728v1\#page=3}{arXiv:2105.04728v1}, \S3.
+doi:10.1145/3447555.3464857.
+\end{thebibliography}
+\end{document}

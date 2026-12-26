@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "9d06faede4b251e9a88552719242ecfa9365b75bc24e4f312f8be710f36060fc",
+  "declaration_count": 10507,
+  "reachable_declarations": 10507,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Shaving.harmonic_guarantee : Shaving.HarmonicGuarantee"
+}

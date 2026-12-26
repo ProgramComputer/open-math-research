@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "e87be3da724bcfe58c4d7425b7d9abcbd628f39fb265f1aa393f4899b6c657a3",
+  "declaration_count": 10381,
+  "reachable_declarations": 10381,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Shaving.Power.power_guarantee : Shaving.Power.PowerGuarantee"
+}
