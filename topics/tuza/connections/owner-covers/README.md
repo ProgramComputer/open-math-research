@@ -14,6 +14,8 @@ There are $m$ remaining exceptional owners. Paying all their edges leaves two po
 
 ## Results
 
+The [uniform pair theorem](uniform-guide.md) allows arbitrary repetitions of packed spokes and arbitrary four- and five-clique units. It gives $\tau(G)\le 2k+m$ when each chosen owner has at least two marks and its pair demands all use one position. See the [orientation exchange](oriented.md) and [independent review](oriented-review.md). This and the connector argument below handle different hypotheses.
+
 A common vertex cut deals with all three-owner demands. Its cost depends on how often one packed face receives requests on different edges. The key fact is that the requests at one packed face are independent even when a single spoke serves many owners.
 
 * **[Direct exchange for all one-mark owners](direct.md).** Treat the two unmarked positions at each one-mark owner as possible connectors. With arbitrary spoke repetitions, every other participating owner either uses just one position or has exactly two demands with a common connector. No demand joins two of the latter owners. This extends the [repeated-request bound](donors.md) to the enlarged system. The conclusion $\tau(G)\le2k+m$ still requires distinct retained spokes on each face receiving a preferred position. See [the collision repairs](collisions.md), [collaborative check](direct-review.md) and [independent review](direct-audit.md).
@@ -29,6 +31,8 @@ A common vertex cut deals with all three-owner demands. Its cost depends on how 
 The [two-by-two example](pair-review.md#boundary-of-the-argument) explains why the displayed matching estimate cannot simply be applied to larger repeated groups. The construction satisfies Tuza. The general case with only type 3 exceptional owners remains open, as do unrestricted interactions with owners of other types.
 
 ## Reproduction
+
+For the uniform pair theorem run an additional suite from this folder with Bash, diff and Python 3.10 or later. Run `bash uniform-check.sh` and expect `PASS uniform cover`. The [guide](uniform-guide.md#reproduction) describes the seven programs.
 
 Use Bash, diff and Python 3.10 or later with its standard library and assertions enabled. Run this command from the present directory.
 

@@ -1,0 +1,6 @@
+K4 {'absent B_r intersecting root conflict': 24, 'packings': 4, 'remote side conflict': 24, 'rooted B_r': 24, 'rooted E': 24, 'single conflict': 36}
+K5 {'absent B_r intersecting root conflict': 120, 'complementary changes': 90, 'disjoint root and remote': 120, 'meeting conflicts in K5': 120, 'packings': 15, 'rooted B_r': 240, 'rooted E': 240, 'single conflict': 360, 'two disjoint remote': 30}
+h=3 j=0 negative 17 of 267 minimum -6457/192000 at ((1, 0), (2, 0), (2, 0))
+h=3 j=1 negative 1 of 3116 minimum -313/240000 at ((1, 0), (3, 0), (3, 0))
+h=3 j=2 negative 0 of 9881 minimum 16991/240000 at ((2, 0), (2, 0), (3, 0))
+h=3 j=3 negative 525 of 9143 minimum -612309/4096000 at ((3, 0), (3, 0), (3, 0))

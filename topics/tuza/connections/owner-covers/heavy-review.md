@@ -1,0 +1,60 @@
+# Review of the degree bound for two preferred spokes
+
+25 December 2026. [Uniform cover and proof guide](uniform-guide.md).
+
+**Verdict.** The bound $144$ and the corollary with threshold $145$ pass independent agent-assisted mathematical review. The review covers the original draft of [the degree bound](heavy.md) with SHA-256 `79625e4ef4829b100da2274b76eab387c748c47ca972f741fe05d147be452fef`. It assumes a maximum packing in a finite simple graph and counts all pair demands in the chosen family of type 3 exceptional owners. The conclusion concerns every uniform owner **whose preferred spoke** is one of the two distinct edges on the packed face. It allows arbitrary repetitions on either spoke. It places no bound on owners having one of those edges as a nonpreferred spoke.
+
+I checked the definitions and the applications of the unit, tip, local packing and pair-exchange lemmas against the repository at commit `4f3c6424b7ac8fe31ef2bf5a5808611808073035`. The files for those lemmas and for localization agree with the versions at `64f5f7f99b152c7ff93c4c0a54852a640e7dfd79`. The only needed part of the forest argument is its local packing obstruction, which holds without a forest assumption. I checked the geometric implications below directly, since some of the cited applications also impose restrictions on the number of repeated spokes.
+
+## Incidences at the face
+
+All adjacencies below are in $R$. Two chosen owners at the same packed face cannot have the same outside vertex $z$. If their owner vertices on the face agree, their packed edges to $z$ agree. Otherwise distinct tips would give a triangle through $z$ and the packed edge between the tips. That edge belongs only to the original unit. Equal tips would give a pair demand through $z$ with equal tips, excluded by the first exchange. This proof also covers opposite orientations of the same spoke.
+
+Two distinct edges $xt,yu$ of the packed triangle have exactly one common endpoint. Thus precisely one of $x=y$, $x=u$, $t=y$, $t=u$ holds. In particular, if $t$ is in $W$, it is the endpoint of $M$ on the packed face of $U$, different from both $y$ and $u$. The other endpoint of $M$ is the fourth vertex of $U$. The two vertices $g,k$ are outside $U$, and $u$ is outside $W$.
+
+A useful consequence of tip uniqueness is that if one owner vertex belongs to a unit, its other two vertices lie outside every unit sharing an edge with that unit. Indeed they lie outside the first unit. If a second vertex were private in the other unit, either the first vertex belongs to the shared edge, making an owner edge residual, or the two vertices have both endpoints of the shared edge as common neighbors. This proves all the exterior-vertex assertions for $s,a,r,b$ at $U,W$, for $e$ at $W,U$, and for $d_i$ at all units through $L$.
+
+To see $e\notin\lbrace s,a \rbrace$ directly, suppose $e$ is a vertex of $X$. If $x=y$, the connector $be$ gives a second demand at $T$ using $by$, contradicting uniformity. If $x=u$, the edge $ex$ of $X$ has common neighbor $b$ outside $U$. Otherwise $x$ belongs to $M$ and $ex$ has common neighbor $k$ outside $U$. Both contradict the tip $t$ of $X$ being in $U$. Thus all five exterior vertices are distinct. In particular $X,T,Z$ are distinct, and $Y_i$ differs from both $T$ and $Z$ since $s$ belongs to neither. It differs from $X$ by definition.
+
+The third vertices $d_i$ distinguish the demands. The local packing obstruction applied on each side permits only one demand between two fixed chosen owners. Distinct $Y_i$ cannot request the same face since each has the exterior vertex $s$. Hence the units $V_i$ are distinct and intersect one another precisely in $L$. Their private pairs are disjoint, and the exterior-vertex assertion for $d_i$ now proves disjointness of the triples. It also follows from the private-parts lemma that the $v_i$ are pairwise nonadjacent.
+
+## Simultaneous fixed changes
+
+A unit through $w$ outside $J$ sharing an edge with $J$ makes its common endpoints exactly the neighbors of $w$ in $J$. The resulting triangle determines the unit, as distinct units intersect in at most two vertices. This justifies both uses of the outside vertex observation to select a page. The two candidate units for a page, when both exist, are distinct because the candidate exterior vertices lie in a single exceptional owner.
+
+At $C,N,W$ the separating vertices of $Z$ are $e,r,g$. Also $C$ and $N$ have no common vertex by the two different tips on $br$ and $er$. No unit through $be$ contains $t$. For $t\ne u$ the edge $bt$ is excluded by tip uniqueness on $by$ or by $t=y$. For $t=u$ the edge $et$ would give a second tip on $er$. Nor does such a unit contain $k$, since $bk$ would give a second tip on $br$.
+
+Consequently $A$ can avoid all shared edges with $C$ by the choice of $\alpha$. For $t\ne u$ the packed edge $tu$ belongs only to $U$. Thus $A,N$ are distinct, and any shared edge would contradict the private-parts lemma applied to $tu$. When $t=u$ the incident-pair rule suffices even for a single unit containing both requests, including a request originally unused. In this case $A$ shares no edge with $W$ because only $U$ through $t$ can do so. In the other cases, any needed avoidance between $A$ and $W$ can be assigned to $A$ at $t$. This gives no concurrent extra obligation on $A$.
+
+If $k$ is outside $A$ or $A$ is absent, choose $\beta$ to preclude an $A,B$ shared edge. If $k\in A$, then $t$ belongs to $M$. Now $rt$ is absent by tip uniqueness on $ry$, and $et$ is absent by tip uniqueness on $eg$. Thus $B$ differs from $A$, and any shared edge is at $k$. In fact no unit through either candidate $\beta k$ can contain $t$, by this same argument whenever $tk$ exists.
+
+The remaining assignments are compatible. Separation in $Z$ precludes a $B,W$ conflict. For $\beta=e$, separation also rules out $B,N$, while $B$ can avoid any $B,C$ shared edge at $e$ together with its request. For $\beta=r$, separation rules out $B,C$, and $ku$ is absent so $B$ differs from $N$. Give any shared edge at $r$ to $B$ to avoid, unless $k\in A$. In that case $B$ can avoid the shared edge with $A$ at $k$, and $N$ can avoid its shared edge with $B$ at $r$ because $t\ne u$. A coincidence $A=N$ can occur only for $t=u$, where the choice of $B$ already prevents a conflict.
+
+I also checked the unused requests as edges, even when no unit is changed for them. The edge $be$ cannot occur in $A,B,N,W$ by exclusion of $t,k$, the owner edge $br$, and exteriority. The edge $ru$ cannot occur in $C,B,W$, and in $A$ is possible only for $t=u$. The edge $\beta k$ cannot occur in $C,N,A,W$ by the exclusions above and exteriority. The edge $\alpha t$ cannot occur in $C,B,W$ and can occur in $N$ only for $t=u$. Both exceptions fall under the incident-pair rule. Packed requests are unique to their units. This checks all fixed changes, including the requirement that no edge be used twice by changed units.
+
+## Number of excluded indices
+
+1. The vertices in $U\cup W$ number six. Including five exterior vertices and at most three new vertices for each of the four additional units gives $23$. Disjointness of the triples bounds the number of indices lost by $23$.
+2. For a surviving index, $V_i$ meets the fixed vertex set exactly in $L$. No fixed changed unit contains $L$. For $W$ this follows from its intersection $M$ with $U$, for units through $s,a,r,b$ from separation, and for a unit through $ek$ from the missing adjacency of $k$ to the endpoint of $L$ outside $M$. None of the fixed inserted edges equals $L$. The two variable requests $ad_i,sv_i$ are separated from one another by $X$, and their units are separated from $V_i$ by $Y_i$. If unused, neither request can enter another variable change, by those same owner edges. Its new endpoint is outside the fixed set.
+3. A variable packing unit $D$ differs from every fixed unit because it contains $d_i$ or $v_i$ outside the fixed set. For each of the five fixed units away from $w$, at most one unit through $w$ can have a shared edge. Such a unit accounts for at most four indices at $a$ by degree, and at most one at $s$ by nonadjacency of the $v_i$. An unused fixed edge among $be,ru,\beta k$ takes the place of its absent unit in this count. It avoids both $s,a$, so the edge and $w$ determine at most one unit. This costs at most $5(4+1)=25$ indices. The edge $\alpha t$ needs no slot, since $D$ cannot contain $t$. Indeed $td_i$ would give a second common neighbor on $sd_i$, and $tv_i$ violates the private-parts lemma for $U,V_i$.
+4. For fixed units containing $w$, any shared edges with $D$ are at $w$ and initially unused. Only edges used by their new packings matter. A four-clique uses at most two at $w$. In a five-clique the original pair of packed triangles leaves either zero or two unused edges there. Distinct forbidden edges must come from different fixed units, since any two units share at most one edge. A pair of forbidden edges through $w$ determines at most one $D$. If $h_w$ fixed units contain $w$, there are at most $4\binom{h_w}{2}$ such units $D$. Each has at most two originally packed edges at $w$ because at least two are unused. At $s$ it still accounts for at most one index. The total is therefore at most
+
+$$
+4\left(2\binom{h_a}{2}+\binom{h_s}{2}\right)\le24.
+$$
+
+Here $h_a,h_s\le3$ because $W$ contains neither vertex and $C,N$ are disjoint. Also $h_a+h_s\le4$ because no unit contains both $s,a$. The largest weighted sum occurs at $(3,0)$ or $(3,1)$. As a separate arithmetic check I enumerated these integer pairs, and enumerated all four one-triangle packings of a four-clique and all fifteen two-triangle packings of a five-clique. The stated bounds on incident unused edges used by a change, and the ability to avoid each incident pair, hold throughout.
+
+Outside these $23+25+24=72$ excluded indices each changed variable unit need avoid at most its requested edge and one incident conflict. Original exceptional edges cannot occur in any of these units. On $X,Y_i,T,Z$ the two used owner edges are distinct within each owner. Among the residual edges, the two different packed edges of $U$ are distinct even if $x=y$, $x=u$, $t=y$ or $t=u$. The fixed exterior vertices and the private pair $g,k$ give no edge repetitions, including when $\beta=r$. The new residual edges use fresh vertices $d_i,f_i,v_i$. Thus six triangles replace five at unchanged size elsewhere. This contradicts maximum cardinality. Interchanging $s,a$ bounds the degree by $144$. Either competing spoke and any one of its uniform owners can be placed in the role of $X$.
+
+## Cover at threshold 145 and scope
+
+The second exchange forces any nonuniform participant to have a common connector and hence at most two demands. At threshold $145$ every chosen owner is uniform. Each requested unit is a four-clique by the first exchange. It sees a single distinct preferred spoke by the degree bound, so an opposite pair meets all its triangles and all repeated requests. All other units cost twice their packed triangle count. With $r$ denoting the number of chosen owners again, the expected total cost is bounded by
+
+$$
+2(k-r-m)+3m+r(1+2/2)=2k+m.
+$$
+
+The preferred positions cover every pair demand and, with their opposite spokes, the chosen owners and their pages. Each three-owner triangle has an uncut edge under every binary coloring. Such an edge is bought regardless of whether it is preferred. All other exceptional owners are paid in full. This proves the corollary by averaging, including the empty chosen family. It implies Tuza's bound under these hypotheses when $m=0$. A positive $m$ leaves a gap, and the unrestricted conjecture remains open. There is no Lean or Rocq verification here.
+
+The integrated text specifies whose preferred spoke is affected, distinguishes the local vertices $r,k$ from global counts and updates the links. The introductory example of two connectors describes a local obstacle to independent changes in two four-cliques. The proof does not require that configuration to extend to an actual maximum packing with competing preferred spokes.

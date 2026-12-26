@@ -1,0 +1,13 @@
+single 4 credit 33537/128000 slack 1537/128000
+single 5 credit 31187/128000 slack 5587/128000
+single 6 credit 700763/3072000 slack 62921/1024000
+single 7 credit 2043/12800 slack 1501/89600
+face 0 0 rows 147 minimum 0 at ((0, 0), (0, 0), (0, 0))
+face 1 0 rows 705 minimum 3944543/983040000 at ((1, 1), (0, 3), (0, 3))
+face 2 0 rows 812 minimum 562463/491520000 at ((1, 1), (1, 1), (0, 3))
+face 2 1 rows 4832 minimum 31213/1920000 at ((1, 0), (3, 0), (0, 5))
+face 2 2 rows 6319 minimum 25277/192000 at ((2, 0), (2, 0), (0, 5))
+face 3 0 rows 267 minimum 71429/2560000 at ((1, 1), (2, 0), (2, 0))
+face 3 1 rows 3116 minimum 1851/80000 at ((1, 0), (3, 0), (3, 0))
+face 3 2 rows 9881 minimum 1777677/10240000 at ((1, 2), (2, 0), (3, 0))
+face 3 3 rows 9143 minimum 33052669/10485760000 at ((1, 3), (3, 0), (3, 0))
