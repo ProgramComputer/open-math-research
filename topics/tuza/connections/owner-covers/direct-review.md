@@ -1,0 +1,77 @@
+# Review of the direct exchange and the role of spoke repetitions
+
+25 December 2026. Agent-assisted mathematical review for Tuza #343. No Lean or Rocq verification.
+
+**Verdict.** The [direct exchange](direct.md), including the [repairs for repeated spokes](collisions.md), passes. The structural conclusion about enlarged demands needs no restriction on repeated spokes. The cover applies when retained core spokes are distinct on each face that receives a preferred position. This condition places no restriction on one-mark owners’ spokes or on the other faces.
+
+I independently reviewed the original distinct-spoke proof. I then contributed to the repeated-spoke analysis, including the protection argument and the first two collision cases. I found the final repair independently with the two rows interchanged, then checked the supplied orientation. The extensions below are a collaborative check. I checked the revised statement and the transfer to the donor cut after those changes.
+
+## 1. Scope and earlier inputs
+
+Use the [packing setup](README.md#setup). Choose $r$ exceptional owners of type 3 in a fixed maximum packing of size $k$. Write $m$ for the number of other exceptional owners. Buy the unique marked position and its opposite spoke at each one-mark owner. On core owners, which have at least two marks, include all demands with a connector in the residual graph $R$ or an unbought edge of a one-mark owner. These latter edges are the virtual connectors. The claimed conclusion is $\tau(G)\le 2k+m$. For $m=0$ it gives the factor two under the applicable hypotheses. It leaves the general conjecture open.
+
+I checked which facts from [the earlier exchange](flip.md) still apply. The [local facts and pair exchanges](../frontiers/transport/proof.md) and [localization](../labels/localization/localization.md) concern the original packing. A pair with a one-mark participant uses its bought position. Any remaining three-owner triangle containing such an owner has two labeled core positions. Its one-mark participant can supply neither a label on the triangle nor both auxiliary labels outside it. This leaves localization case 1, giving opposite packed spokes in distinct four-cliques with the same label and distinct tips. Hence all remaining demands involving these owners are among the enlarged demands. No simultaneous change of the one-mark owners or persistence of units in a new packing is needed.
+
+## 2. The original exchange
+
+I used the notation of the direct proof. In this review adjacency always means adjacency in $R$. The [separation and incident-pair rules](../frontiers/transport/proof.md#local-facts) permit changing a unit only when it packs a required edge. Any required unused edge must still be avoided in every changed unit containing it.
+
+* **Demand edges.** The two labels at $X$ differ since the units through $a,b$ intersect only at $t$. Repetition of the second core edge would assign it both labels. The connectors are distinct by the contradiction hypothesis and cannot themselves be core edges. Thus the demand triangles are edge-disjoint.
+* **Protected unused edges.** For $D=gcw$ the replacement $gwv$ keeps $gw$ and uses $gv,wv$. The edge $wv$ is unused. A unit through $g$ misses $w$. Units through the other two vertices of $X$ miss $v$. The vertex $w$ is distinct from $s,t$ and adjacent to neither by uniqueness on $cw,gw$. Hence $wv$ is absent from $L$ and cannot be the label $ln$ in $M$. If it lies in $M$ it meets $fu$, so omitting their common vertex protects it while freeing $fu$. Interchanging rows proves the counterpart for $yv'$. Each of $L,M$ receives at most one such restriction.
+* **Repeated owners.** If $Y=Z$, the three new triangles $zac,zbe,abt$ replace two owners. The two incident pairs at $a,b$ are separate, each with distinct edges since $c,e$ and the replacement tips differ from $t$. The virtual owners, when both present, differ. If $D=E$, the connectors are $zc,ze$. The replacement $cev$ uses the two unused spokes of this owner. Each has the protection just checked for its row. The only terminal edges needed from the other pages are $as,bu$.
+* **Other changes.** For distinct $Y,Z$, freeing $ds,fu$ uses $pq,ln$, respectively. The private-parts rule gives $A\cap L=B\cap M=\varnothing$, so $L,M$ share no edge. Among units through $X$, only $B$ can share an edge with $L$, and only $A$ can share one with $M$. A required edge packed in $A$ at $a$ differs from $at$, so it meets $ln$ and both can be avoided. The same applies to $B$. At $z$ the two incident duties can be freed together unless they coincide. Every additional virtual owner removed contributes exactly one replacement page. Counting the two demands and two core pages gives one extra triangle.
+* **Ordinary connector collisions.** Two different ordinary connectors cannot coincide. If a core spoke $zs$ equals an ordinary connector $ze$ then $bs$ is a core edge with residual common neighbors $p,q$, impossible. For a collision of the ordinary connector $zv$ with the normal duty of $D=zcw$, the replacement $cwv$ keeps $cw$. Exactly one of $zv,cv$ is packed. Every unit containing $cv$ is separated from units through $z$ by $D$, through $a,d$ by $Y$ and through $b,f$ by $Z$. It misses $w$ because $cw$ is an owner edge. This protects even the unused member of the pair $zv,cv$. The five triangles listed in the direct proof therefore replace four owners.
+
+## 3. Relaxing distinctness away from retained slots
+
+There are two places to check when distinctness is removed.
+
+First, for distinct $D,E$ the edges $wv,yv'$ cannot coincide. In the same orientation, $w=y$ and $v=v'$. If $g=i$ the owners share $gw$. Otherwise $g,i$ have common residual neighbor $v\ne t$. In the reversed orientation, $w=v'$ and $y=v$. Then $g=i$ would make $gw$ both an owner edge and residual. For $g\ne i$, the triangles $giw,giy$ are ordinary pair demands through $gi$. Their other opposite spokes $cy,ew$ differ, so they are opposite the common label in distinct four-cliques. Their private vertices $y,w$ are adjacent by the alleged repeated spoke, contrary to the private-parts rule.
+
+Second, the two duties at $z$ can be equal spokes. Their owners share $z$ and the same tip $o$. Apart from $z$ their vertex sets are disjoint and have no residual edge between them, by the equal-tip exclusion for pairs. Nor can a chosen third owner supply a cross edge there, by the distinct-tip conclusion of localization. This last observation also rules out some vertex identifications. In particular $c=f$ in the mixed and double-virtual cases would put $ce$ in the chosen owner $Z$.
+
+### Two core owners at the shared spoke
+
+With $Y=zcd,Z=zef$ take $cdo,zfo$. A unit through $co$ is separated from units through $z,d$. If it meets $M$ in an edge, that edge contains $o$. Omitting $o$ there frees $fo$ too. The ordinary $ac$ and $co$ can be freed as an incident pair. At most one changed unit through $co$ is needed. A unit through $ac$ is never $A$ since $ct$ is absent. For virtual $ac$, units through $a,c$ are separated by $D$, and $w$ misses $o$ by uniqueness on $cw$. Thus $wv$ places no further condition on the change in $M$.
+
+For ordinary $be$, a unit through $be$ cannot share an edge with one through $co$ because $ce,bo$ are absent and $eo$ is present. If $E$ exists, the choice between $byv'$ and $eyv'$ uses two unused spokes, with no unit change at $b$. The vertex $y$ misses $o$ by uniqueness on $ey$. Neither $b$ nor $y$ can enter a unit through $co$. The vertex $e$ is outside all changed units. In particular $de$ is absent by equal tips, and $ae$ would force two labels on $ze$ via the pair $zae$. The supplement's extra check that $ev'$ differs from $wv$ is needed when both connectors are virtual. I verified both endpoint identifications.
+
+### A core owner and a one-mark owner
+
+Take $Y=zcd,E=zey$ with common tip $o$. The pages $zdo,eyo$ require $zo,eo$ separately. A unit containing $eo$ is separated from units through $z$ and those through $b,f$. It can share with $L$ only through $o$, so omitting $o$ in $L$ works. The edge $yo$ is unused and absent from $L$ since $yd$ is absent. A unit through an ordinary $ac$ cannot share an edge with one through $eo$ because $ce,ao$ are absent and $co$ is present.
+
+For a virtual $ac$, either $av$ or $cv$ is unused in addition to $wv$. Pick that page of $D$. The changes miss $a$ and $c$. In particular $bc$ would make $zc$ carry two labels, while $ct$ is absent, $c\ne f$ as explained above, and $c\ne u$ since $ce$ is absent. Thus $c$ is outside $M$. The earlier protection of $wv$ still works since $wo$ is absent. The new $eo$ cannot equal $wv$, since $o$ differs from both $w$ and $v$. The unused $cv$ differs from $yo$ because $c$ differs from $y,o$.
+
+### Two one-mark owners and the double obstruction
+
+Here $D=zcw,E=zey$ have common tip $o$. I independently obtained a repair switching the page at $Z$. The following is a check of the supplied repair switching the page at $Y$, using the unit names in the [supplement](collisions.md#the-double-obstruction).
+
+In the first plan a unit through $co$ is separated from units through $z,a,d$. It cannot share an edge with $M$, since neither $l$ nor $n$ is adjacent to $c$ by uniqueness on $ac$ and $s\notin A$. It misses $w,y$ since $cw$ is an owner edge and $cy$ is absent. A unit through $bu$ is different from $B$ since $u$ lies in $M$. Thus it has no other shared edge to protect. Also $o$ is absent from $L,M$. It misses the label endpoints since $ao,bo$ are absent, and it differs from the other vertices by distinct tips and the owner edges $cd,ef$. These facts protect the unused spokes even when $zo$ is packed and $co,eo$ are unused.
+
+The first plan can fail only if $co,bu$ are packed in distinct four-cliques $C,F$ with the same opposite edge. Indeed a shared edge incident to either required edge can be avoided together with that duty in its unit, and a five-clique can avoid any two edges. The reflected plan has the same test for $eo,as$ in $H,J$. With both obstructions the private-parts rule gives $os,ou$ absent, and $zo$ is unused.
+
+The proposed six triangles replace exactly $X,Y,Z,D,E$. I checked all the unit pairs for the required edges $eo,bu,ds,fu,cs$.
+
+* Among $H,F,L,M$, the pairs $H,F$, $H,M$ and $F,M$ are separated by $Z$. A label endpoint $p$ or $q$ in $H$ would be a common neighbor of $b,e$ different from $u$. Thus $H$ cannot share with $L$. Only $B$ through $b$ could share with $L$, and $F\ne B$. The units $L,M$ have no common edge.
+* A unit $K$ through $cs$ is separated from $L$ by $Y$, and misses $l,n$ by uniqueness on $ac$, excluding shared edges with $M$. Only $C$ through $c$ can share an edge with $F$ because the only neighbors of $c$ in $F$ are the two endpoints of their shared label. But $s$ is outside $C$ since $os$ is absent. Likewise only $J$ through $s$ can share with $H$, and $c$ is outside $J$ since $ac$ is an owner edge. When $cs$ is unused, no changed unit can take it. The units $F,H$ respectively miss $c,s$, and $L,M$ miss $c$.
+* The edges $zo,wo,yo$ are unused. Units $K,L$ through $s$ and $F,M$ through $u$ miss $o$. The unit $H$ through $e$ misses $z,y,w$ by the owner edges $ze,ey$ and the absence of $ew$. Hence none of those unused edges is consumed.
+
+These cases cover all additional equalities at $z$ up to interchanging rows. Each repair increases the packing by one, which proves the structural lemma without a multiplicity hypothesis.
+
+## 4. Passing to the cover
+
+With the structural lemma established, at most two positions of any core owner occur in enlarged demands. Indeed once two positions occur, all its demands have the same connector. The connector has one endpoint in the owner, and each of the two other vertices gives at most one triangle. Both positions are marked. Retain the required positions and complete the choice to two marks per core owner before making the cut.
+
+The [exclusion of adjacent nonuniform owners](isolated.md#1-nonuniform-owners-form-an-independent-set) uses three pairs of opposite labels and the distinct tips of two triangles on core owners. The [five-triangle replacement](two-cycle.md) never takes the common connector itself. Thus it also works for a virtual connector. In the [opposite-face lemma](isolated.md#2-independence-at-the-opposite-face), when $ad$ is virtual, a competitor at $x$ still gives the enlarged demand $axd$. A competitor at $t$ would give $adt$, an ordinary pair using the unmarked one-mark position $ad$, forbidden by the first exchange. The label-endpoint case is unchanged. The [unblocked-omission proof](blocks.md#2-unblocked-omissions) only needs connectors outside the core edge set and the inclusion of every enlarged demand using such a connector. It also uses the single occurrence of a nonuniform position and the same-label separations, which hold here.
+
+Consequently the [redirected cut](redirect.md) applies if the retained core spokes are distinct. No other spoke needs to be distinct. The one-mark owners pay separately for their own spokes, even if some of these are also bought by the unit covers. This upper bound on cost remains valid under repeated purchases.
+
+### Extra checks needed for the donor cut
+
+One can instead apply [the donor theorem](donors.md) when each face containing a preferred position has distinct retained core spokes. All references to preferred and nonuniform positions now use the enlarged demands. There are three further uses of ordinary connectors to inspect.
+
+1. In Section 2, separation fact 2 uses the opposite-face lemma, handled above. For fact 3 take the nonuniform position $ad$ and **virtual** connector $bd$. If a requester through $b$ meets the opposite face at $v$, the triangle $bdv$ uses $bd$ and the requesting owner's edge $bv$ with residual connector $dv$. The ordinary first exchange forbids an unmarked $bd$. At a label endpoint the original tip argument still applies. At $z$ with proposed tip $v$, the triangle $bdz$ now uses three chosen owners. The requester and the nonuniform owner would have equal tips, contradicting localization. The label-endpoint tip alternative is excluded as before. Facts 1 and 4 do not use the connector. The remaining conditional probability calculation concerns only the original units and cut bits.
+2. In Section 4, the forced owner edge $sx$ still comes from the second demand through the same connector $sd$. Thus a common preferred partner is still impossible. For preferred positions $ab,ac$ forming a demand with virtual $bc$, equal private vertices create adjacent nonuniform owners through the enlarged demand with connector $bc$. In the reversed orientation the edges $ct$ and $bc$ are chosen owner edges and $bt$ is residual. The ordinary pair $bct$ would use the unmarked virtual position $bc$, again impossible.
+3. In Section 5, the trees and conflicts use all enlarged demands, as above. An occurrence of a virtual connector as the third edge of another such triangle is included automatically. Omissions thus leave no virtual demand uncovered. No change to the [finite donor comparison](donor-check.py) or the [covariance calculation](donors-review.md) is required.
+
+Under the corresponding retention condition, the unit budget is $2(k-r-m)$, the chosen owners cost at most $2r$ in expectation and the other exceptional owners cost $3m$. This proves the asserted upper bound. I found no remaining mathematical gap in these checks. They do not imply that every graph admits the required retention.
