@@ -1,0 +1,30 @@
+# Positive cubature near equal directional weights
+
+**Partial theorem for [Cui, Ding and Wu, Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** For each $n\in\lbrace 5,7,9,11,13,15\rbrace $, some $\epsilon_n>0$ works for all $|\theta|<\epsilon_n$ and both total degrees $k=2n,2n+1$. A single square attains the optimum over nonnegative polynomials. No explicit lower bound on the interval width is proved. See the [original problem, notation and other ranges](../README.md).
+
+**Formal verification — ⬜ None.** ProgramComputer used OpenAI Codex for research, exposition and independent agent-assisted reviews. These proofs combine mathematical arguments with exact computations. No priority claim.
+
+## Why is the center different?
+
+Subtract the predicted boundary contribution from the area integral. A positive rule for this difference must put every node on the zeros of every maximizing square root. At equal directional weights and odd $n$, two independent polynomials maximize the boundary ratio. Their common zeros leave no freedom in the rule. Away from equal weights one polynomial drops out. The [perturbation proof](interior.md) supplies many positive rules and describes when the optimizer is unique.
+
+1. [Angular form](angular.md) identifies the maximizing blocks for every $n$ and parameter. It excludes exterior points on the side with greater weight.
+2. [The quotient criterion](criterion.md) reduces the odd, equal-weight case to one matrix and proves the six central cases by interval arithmetic. [Review and separate monomial computation](review.md) record a correction to a scalar estimate.
+3. [One parity block suffices](odd.md). [Splitting the double maximum](interior.md) proves the open neighborhoods. [Deforming the product rule](deformation.md) turns failure at equal weights into an earlier simultaneous zero of three polynomials. See the [joint review](paths-review.md).
+4. [A different continuation from one-sided boundary data](path.md) applies at both parities. It excludes all four sides and isolates one determinant at interior intersections. See the [independent review](path-review.md).
+5. [A negative weight at half degree 74](axis-even/axis.md) shows that the last continuation cannot work unchanged. The [second calculation](axis-even/review.md) independently confirms it. This obstruction concerns the chosen auxiliary polynomial. It does not exclude other integration rules.
+
+## Reproduction
+
+Use Python 3.10 or newer with the standard library and assertions enabled. Start here.
+
+~~~sh
+python3 -B infinity.py
+python3 -B quotient.py
+python3 -B audit_monomials.py
+python3 -B wall.py
+python3 -B axis-even/check_axis.py
+python3 -B axis-even/independent_axis.py
+~~~
+
+The two scalar checks cover indices 1 through 99. The quotient and independent monomial checks report 25, 49, 81, 121, 169 and 225 positive pivots. The axis checks certify opposite signs across a parameter interval and a negative forced weight at its right end. The proofs explain why these tests suffice for their respective conclusions.

@@ -4,6 +4,8 @@
 
 **Formal verification — ⬜ None.** This is a written proof with [independent agent-assisted review](strip-review.md). The review identified an earlier normalization error. The corrected proof passed review. ProgramComputer used OpenAI Codex for research, writing and checks. No priority claim.
 
+The [central cases](central/README.md) include open intervals around equal weights for both total degrees $2n,2n+1$ when $n$ is odd and $5\le n\le15$. The proof also explains a [failure of one proposed integration rule](central/axis-even/axis.md) at $n=74$. This is a limitation of that construction.
+
 ## The question
 
 On $[-1,1]^2$, let $C$ be area average. Let $X$ and $Y$ be the averages over the pairs of opposite edges at constant $x$ and constant $y$, respectively. For nonnegative $p$ of total degree at most $k$, minimize
