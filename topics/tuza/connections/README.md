@@ -3,7 +3,7 @@
 **Research notes, 24 December 2026.** For a finite simple graph $G$, let $\nu(G)$ be the maximum number of edge-disjoint triangles and $\tau(G)$ the minimum number of edges that meet every triangle. [Zsolt Tuza’s conjecture](https://doi.org/10.1007/BF01787705) asks whether $\tau(G)\le 2\nu(G)$ for every $G$. It remains open. See [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343), the [source and literature screen](../eligibility.md) and the [Tuza index](../README.md).
 
 See also the [six further approaches and review map](frontiers/README.md), including the finite Ramsey bound, joint payments by exceptional owners and limits of local proofs.
-The [cut and matching bounds for type 3 owners](owner-covers/README.md) allow arbitrarily many three-owner triangles when pair demands are sparse. A separate argument allows up to five designated positions per label when the requested spokes are distinct. A bipartite condition allows repeated requests.
+The [cut and matching bounds for type 3 owners](owner-covers/README.md) allow arbitrarily many three-owner triangles when pair demands are sparse. A priority rule also allows arbitrarily many pair demands when packed spokes are distinct and few spokes are unused. A separate argument allows up to five designated positions per label when the requested spokes are distinct. A bipartite condition allows repeated requests.
 
 The [shared-edge and unique decomposition theorems](labels/README.md) give a cover bound for arbitrary numbers of small components after the two-owner purchases.
 

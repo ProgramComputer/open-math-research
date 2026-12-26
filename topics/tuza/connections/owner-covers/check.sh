@@ -10,4 +10,5 @@ for test in pair-audit pair-obstruction pair-bipartite bipartite-review; do
 done
 python3 -B stars/rows.py | diff -u stars/rows.log -
 python3 -B stars/audit.py | diff -u stars/audit.log -
+python3 -B priority-audit.py | diff -u priority-audit.log -
 echo PASS

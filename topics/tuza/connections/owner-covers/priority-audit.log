@@ -1,0 +1,7 @@
+4 vertices, legal choices tested 32
+5 vertices, legal choices tested 96
+ordered arrays through eight marks 3003
+labeled graphs of preferred edges on six vertices 32768
+repeated packing 6 cuts modulo complementation 128
+singleton packing 7 cuts modulo complementation 32
+shared packing 14 cuts modulo complementation 512
