@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** for [`Card.decision`](lean/BResolution.lean). See the [statement](lean/BDecision.lean), [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25653462.svg)](https://doi.org/10.5281/zenodo.25653462)
+
 ## What the search can guarantee
 
 A customer can pay once for a permanent discount, without knowing when demand ends. For each possible duration, average the largest fraction $p=1-\delta$ of bills under the policy's own randomization. Compare this with the cheapest bill if the duration were known.
