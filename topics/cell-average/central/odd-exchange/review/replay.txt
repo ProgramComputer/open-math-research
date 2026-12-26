@@ -1,0 +1,18 @@
+PASS raw projection obstruction -1786041173/2048000000
+PASS 90 exact projected exchange tests
+PASS m=9 reversed=0 grid=157x117 boxes=171 tested=214 maxdepth=10 range=[0.3907348,5.985103] maxratio=10.871266
+PASS m=9 reversed=1 grid=157x117 boxes=217 tested=306 maxdepth=11 range=[0.363623,5.9002429] maxratio=10.8002695
+PASS m=10 reversed=0 grid=173x129 boxes=177 tested=226 maxdepth=10 range=[0.38910276,6.5046224] maxratio=10.8447796
+PASS m=10 reversed=1 grid=173x129 boxes=232 tested=336 maxdepth=12 range=[0.35108222,6.4015012] maxratio=10.8945374
+PASS m=11 reversed=0 grid=189x141 boxes=182 tested=236 maxdepth=10 range=[0.39057385,7.0262769] maxratio=10.8777041
+PASS m=11 reversed=1 grid=189x141 boxes=251 tested=374 maxdepth=12 range=[0.34388004,6.902584] maxratio=10.8888757
+PASS m=12 reversed=0 grid=205x153 boxes=185 tested=242 maxdepth=10 range=[0.39140059,7.5497293] maxratio=10.9172482
+PASS m=12 reversed=1 grid=205x153 boxes=268 tested=408 maxdepth=12 range=[0.32849722,7.4054905] maxratio=10.8489462
+PASS m=13 reversed=0 grid=221x165 boxes=191 tested=254 maxdepth=10 range=[0.39284578,8.07479] maxratio=10.8972459
+PASS m=13 reversed=1 grid=221x165 boxes=283 tested=438 maxdepth=13 range=[0.35803974,7.9079316] maxratio=10.9787451
+PASS m=14 reversed=0 grid=237x177 boxes=198 tested=268 maxdepth=11 range=[0.39690266,8.6012731] maxratio=10.8993221
+PASS m=14 reversed=1 grid=237x177 boxes=302 tested=476 maxdepth=13 range=[0.33574142,8.4117859] maxratio=10.9969379
+PASS m=15 reversed=0 grid=253x189 boxes=206 tested=284 maxdepth=11 range=[0.40967979,9.1290721] maxratio=10.7469423
+PASS m=15 reversed=1 grid=253x189 boxes=322 tested=516 maxdepth=13 range=[0.34736094,8.9150594] maxratio=10.8218102
+PASS m=16 reversed=0 grid=269x201 boxes=213 tested=298 maxdepth=11 range=[0.4107494,9.658072] maxratio=10.8831216
+PASS m=16 reversed=1 grid=269x201 boxes=337 tested=546 maxdepth=13 range=[0.37445541,9.419503] maxratio=10.8388308
