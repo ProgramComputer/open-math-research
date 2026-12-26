@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** for the dimension-free objective-gap disproof [`Average.resolution`](lean/GResolution.lean). See the [formal question](lean/GQuestion.lean), [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25659842.svg)](https://doi.org/10.5281/zenodo.25659842)
+
 ## The last iterate can be the unique best output above the benchmark
 
 If the worst objective gap at the last point of a gradient descent run exceeds the Huber lower bound, can a fixed convex average of the iterates do strictly better? This is the converse discussed by [Luner and Grimmer, §3.2.1, p. 12](https://arxiv.org/pdf/2402.12493v4#page=12) and the gap part of [Anonymous, §15, Conjecture 1, p. 19](https://zenodo.org/records/25459872/files/gradient-descent-averaging-two-steps-0.1.0-candidate.pdf#page=19).
