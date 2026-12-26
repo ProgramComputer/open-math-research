@@ -1,0 +1,65 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "dfba27327e8c264854b7438e81915acdcf11b4b0398bffa3395709ec37f01f38",
+    "blind-review.md": "086bb051e82822486a4f5ef52c6f7fafb7b4cf3362543b73c3ff8913d135d4d6",
+    "coordinates.json": "ea6aa1d4487a2f831c8ec4fd4ad573bc29b9524c3463e67acdc050009e285bd6",
+    "dual.json": "225c89afa3fbb1ea6a1914e783105f077e3b941c514aa51066e8f25a3a9c3f58",
+    "export.json": "98274a013d2f872e9243ff479e5b7615dbdc4ca9dcdcfa8b3a66e3d8ad23eb95",
+    "lean/GBase.lean": "bb6c5bdbabd98fb65646642449b0bb00f6133695d44a87e8eadef040f16c196f",
+    "lean/GBounds.lean": "de94fc57b1c1f2a460e0215cf67dcf408de19e7c59a5718dcc24877a5e6050be",
+    "lean/GDir0.lean": "c260af5ebc68ff942febb854411d4f81c123f8e53fbe886ec0b8df1ba6e97a8f",
+    "lean/GDir1.lean": "f53104c35d6cfd0c71a24141facbb7fdb2c37ff342b8015e6145877333aec5cc",
+    "lean/GDir2.lean": "6582c0554eed87b189cd807c062423bab4ff7ca66e5bdce4207a5ac885627a7f",
+    "lean/GDots.lean": "38e56c03fda3632cb94f59094efd25791f5095f9e6256d930ec709c0376aa0b1",
+    "lean/GExtend.lean": "5da743a51c1d6c543b57473bb7d7a3dd2a4706e97922c13209106f429fed4ee6",
+    "lean/GFinite.lean": "140db2925f098eb0e485ef55df8c6c40a0bda7a04b6d8099172facfdb9b4c990",
+    "lean/GInterpolation.lean": "bc4e3ef925fe769f26b985b445efd60745c3b1d15cd2cde2818762b0c64f4537",
+    "lean/GLower.lean": "408e942f503b137dd9907d2ebb0e19c80a444961ed676c4e13eb3eb1add0786e",
+    "lean/GMargins.lean": "28816e421104d6493ef6c7b543fc9420918acb6287a3b7b98bbd128505177103",
+    "lean/GModel.lean": "b6fedc3650df6cfedfafa5662564d35938482aa45c62fcd18e56a3bfb90ed6ad",
+    "lean/GQuestion.lean": "ddc269cb351dfed0730b0f737acfe1929220d98204e37c241b72e3ae3e4e8da1",
+    "lean/GResolution.lean": "873c472ff03b689d8c26e7e49157144dd448c590f6ac82999fbc443b200b0a3c",
+    "lean/GTarget.lean": "3baad0c938410e98288c10c72d7dac6fb53ac87b0ad363913a5ada1be61c82d8",
+    "lean/GUpper.lean": "3b9a3b7fc4b831020f05cf19a103592d9a9c6062fb03bfaa2fd464dbf901f368",
+    "lean/verify.sh": "688088fbb25dcf200c86da43b3ae5de7bad01bd9104bd69708ae1cca366d5e6a",
+    "literature.md": "f6be657d57451681de09a06dbfc26c4e7d08aaff5ee04108adc38cf88253bba2",
+    "review/check.py": "d78d0512980923dbd8a6de99473202b7c09802d839f7ebaca458c35713e285ea",
+    "review/review.md": "971c9ad14383350c1375847d2d3c05d6e5b2a8834e0378cb23b742ee417cf65d",
+    "statement.txt": "3333a626ee132016c083895673fc2fa8eacd8f331ecf9dca4b567c2d360ab4ba",
+    "verification.md": "082c3a32fda301edbf2af75f91f67722fed21077753ce8f4089c028268397b58",
+    "verify.py": "dbf74f5a9795404deb49061b580e144a23d8aa546904c44e06350620a8d3c7ba"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{eq:question}",
+    "\\label{thm:main}",
+    "\\label{cor:open}",
+    "1173",
+    "20093741",
+    "14/9",
+    "24/11",
+    "12/11",
+    "Anonymous",
+    "Fithian",
+    "Nuti",
+    "Luner",
+    "Grimmer",
+    "Taylor",
+    "10.5281/zenodo.25459872",
+    "Average.resolution",
+    "The fixed-dimension observation",
+    "on paper",
+    "OpenAI Codex"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "c35aaa681bdd0c46d280f65adea84f18d97a02426e45e2808d41b1055654d247",
+    "paper.pdf": "daa94329ad5638a4f4904ca78641ca745586715a93c517e86dbb27720182db32"
+  }
+}

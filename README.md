@@ -11,6 +11,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Optimal online peak control with on-peak recharging](topics/online-recharging/README.md) | Sharp factors and attaining policies for peak minimization and peak reduction without a peak forecast | 🟩 Full · Lean 4.37.1 |
 | [Bisection for risk-sensitive Bahncard](topics/bahncard/README.md) | Proof for exact integration with equality detection and disproof for the fixed Euler mesh | 🟩 Full · Lean 4.37.1 |
 | [Online peak reduction with lossy storage and power limits](topics/lossy-peak-reduction/README.md) | Proof of the harmonic guarantee for both policies with retained-energy capacity and inclusive resets | 🟩 Full · Lean 4.37.1 |
+| [Three gradient steps for which averaging strictly increases the worst-case gap](topics/gradient-averaging/README.md) | Disproof of the dimension-free objective-gap converse for fixed convex averages | 🟩 Full · Lean 4.37.1 |
 | [Two singular values beat every scaling in one gradient step](topics/linear-composition/README.md) | Disproof of both scaling reductions and the proposed exact error formula | 🟩 Full · Lean 4.37.1 |
 | [Sharp last-iterate error for decreasing subgradient steps](topics/qg-last-iterate/README.md) | Proof of Conjecture A.3 under quadratic upper growth at every horizon | 🟩 Full · Lean 4.37.1 |
 | [Sharp last-iterate primal residual for ADMM with two relative curvatures](topics/admm-residual/README.md) | Proof of the conjectured bound for $N\ge4$ | 🟩 Full · Lean 4.37.1 |

@@ -1,0 +1,307 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\W}{W_\infty}
+\newcommand{\A}{A_\infty}
+\title{Three gradient steps for which averaging\\strictly increases the worst-case gap}
+\author{ProgramComputer}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For smooth convex minimization, can a fixed average of gradient descent iterates improve the worst objective gap whenever the last iterate exceeds the Huber benchmark? We give three positive steps for which the last iterate exceeds that benchmark and is still the unique optimal output among fixed convex combinations. This disproves the objective-gap part of the dimension-free averaging conjecture. A three-dimensional example places the worst gap above a threshold. Three inequalities valid in every dimension then show that moving toward any earlier iterate increases the objective on every trajectory above the threshold. This avoids having to compute the exact worst case. The construction gives open sets of counterexamples at every length at least three.
+\end{abstract}
+
+\section{The choice of output}
+
+Gradient descent has already made its queries. Without another gradient evaluation, we can report the last point or a convex combination of all the points. For a guarantee fixed before we see the function, which choice minimizes the worst objective gap? A simple one-dimensional example sets a lower bound. If the last point meets this bound, the choice is settled. The question is whether a gap above the bound always leaves room for improvement.
+
+Let $N\ge1$ and $L,R>0$. An instance consists of a differentiable convex function $f$ on $\mathbb R^d$ with $L$-Lipschitz gradient, a minimizer $o$, and a starting point with $\norm{x_0-o}\le R$. All norms are Euclidean. Fix positive normalized steps $h_0,\dots,h_{N-1}$ and run
+\[
+ x_{i+1}=x_i-\frac{h_i}{L}\nabla f(x_i).
+\]
+Write $\Delta_N$ for nonnegative weights on $0,\ldots,N$ of sum one and $e_N$ for the last vertex. For $\sigma\in\Delta_N$, define
+\[
+ \A(\sigma)=\sup\left\{ f\left(\sum_{i=0}^N\sigma_i x_i\right)-f(o)\right\},
+ \qquad \W(\sigma)=\frac{2\A(\sigma)}{LR^2}.
+\]
+The supremum ranges over all instances in all positive finite dimensions. The weights may depend on the schedule but must work across this entire class.
+
+\paragraph{The benchmark.}
+Set $s=\sum_i h_i$ and $H(s)=1/(1+2s)$. At $L=R=1$, put $a=H(s)$ and use the Huber function
+\[
+ f(t)=\begin{cases}t^2/2& |t|\le a,\\ a|t|-a^2/2 & |t|>a.\end{cases}
+\]
+Its derivative clips $t$ to $[-a,a]$. Start at $x_0=1$. The candidate points $x_i=1-a\sum_{j<i}h_j$ satisfy $x_i\ge 1-sa=(1+s)a>a$. Their gradients equal $a$, so induction gives exactly these iterates. Thus $2f(x_N)=2a-(2s+1)a^2=a$. Every other average lies strictly to the right and costs more. Rescaling the function to $LR^2 f(t/R)$ gives the general lower bound. This explains why equality $\W(e_N)=H(s)$ rules out any improvement~\cite[Lemma~3.1 and Theorem~3.1]{lg}.
+
+\paragraph{The disputed converse.}
+The prose before Conjecture~3.3 in~\cite[\S3.2.1, p.~12]{lg} asks for a converse. Anonymous~\cite[\S2, p.~4 and \S15, Conjecture~1, p.~19]{anon} states the dimension-free version explicitly. For the objective gap it asserts
+\begin{equation}\label{eq:question}
+ \inf_{\sigma\in\Delta_N}\W(\sigma)<\W(e_N)
+ \quad\Longleftrightarrow\quad \W(e_N)>H(s).
+\end{equation}
+The display in Conjecture~3.3 of~\cite{lg} asks to beat the benchmark itself. Fithian, Niazadeh and Nuti~\cite[Appendix C, pp.~33--37]{fnn} refute that display and distinguish the actual endpoint question in Remark~1. We address~\eqref{eq:question}. The unrefereed paper~\cite[Theorem~1]{anon} reports a positive answer for one and two steps and gives numerical evidence for three. Its fixed-dimension gradient-norm example concerns a different score.
+
+\begin{theorem}\label{thm:main}
+Take $L=R=1$ and
+\[
+ h=(14/9,\ 24/11,\ 12/11)=(154,216,108)/99.
+\]
+Then $\W(e_3)\ge 2(1173/25000)>H(s)=99/1055$. For every $\sigma\in\Delta_3$,
+\begin{equation}\label{eq:main}
+ \W(\sigma)\ \ge\ \W(e_3)+\frac{80}{20093741}(1-\sigma_3).
+\end{equation}
+Thus the infimum in~\eqref{eq:question} equals the endpoint score, uniquely at $e_3$. The same conclusions hold if both suprema use a single fixed dimension $d\ge3$.
+\end{theorem}
+
+\paragraph{Why a lower example can suffice.}
+A function with a large final gap may still fall short of the worst case. Showing that averaging hurts on that function alone would leave a gap in the argument. Instead we ask how large the final gap can be if even one earlier point offers a nonpositive directional derivative. We bound this constrained gap three times, once per direction. A single example beats all three bounds. Every sufficiently bad endpoint therefore has a supporting plane that rises toward every earlier point.
+
+The search targeted schedules near a change from equality to strict excess in the Huber bound. For the first two steps above, numerical tests suggested a transition near a third step of $1.0924$. Choosing $12/11$ just below it led to the rational certificates below. Neither a numerical optimum nor the location of this transition enters the proof.
+
+\section{A comparison that needs no maximizer}
+
+Work at $L=R=1$ and translate $o$ to zero. Put $Y=f(x_N)-f(0)$, $U=\A(e_N)$ and $a_k=\ip{\nabla f(x_N)}{x_k-x_N}$ for $k<N$. These derivatives measure the first-order change from shifting mass off the last point.
+
+\begin{lemma}\label{lem:comparison}
+Suppose some instance has $Y=P$ and there are constants $C<P$ and $\gamma_k>0$ such that every instance satisfies
+\begin{equation}\label{eq:directions}
+ Y\le C+\gamma_k a_k \qquad (0\le k<N).
+\end{equation}
+Then $\A(\sigma)\ge U+(1-\sigma_N)(P-C)/\max_k\gamma_k$.
+\end{lemma}
+\begin{proof}
+All scores are finite. Indeed $\nabla f(0)=0$ gives $\norm{\nabla f(x)}\le\norm{x}$. Each step increases the radius by at most a factor $1+h_i$ and a convex average stays in the resulting ball. Integrating the gradient along a radius gives $f(z)-f(0)\le\norm{z}^2/2$.
+
+In computing $U$ we may restrict to $Y\ge P$, since this set contains an instance at $P$. On every such instance,~\eqref{eq:directions} gives $a_k\ge(P-C)/\max_j\gamma_j$. The tangent at the endpoint gives
+\begin{equation}\label{eq:support}
+ f\left(\sum_i\sigma_i x_i\right)-f(0)
+ \ \ge\ Y+\sum_{k<N}\sigma_k a_k .
+\end{equation}
+Take the supremum over the restricted instances. This step requires only the defining property of the supremum.
+\end{proof}
+
+\section{A trajectory above the threshold}
+
+We need a global smooth convex function with prescribed values and gradients. Here is the finite interpolation criterion of Taylor, Hendrickx and Glineur~\cite[Theorem~4]{thg} at strong convexity zero and smoothness one. We give the argument to specify the signs used in both certificates.
+
+\begin{lemma}\label{lem:interpolation}
+For finitely many sites $(x_i,g_i,v_i)$ in a Euclidean space with scalar values $v_i$, define
+\[
+ Q_{ij}=\ip{g_j}{x_i-x_j}+\tfrac12\norm{g_i-g_j}^2,
+ \qquad S_{ij}=v_i-v_j-Q_{ij}.
+\]
+A differentiable convex function with $1$-Lipschitz gradient realizes the data $f(x_i)=v_i$, $\nabla f(x_i)=g_i$ if and only if $S_{ij}\ge0$ for every ordered pair.
+\end{lemma}
+\begin{proof}
+For necessity subtract the tangent slope at $x_j$. The function $q(x)=f(x)-\ip{g_j}{x}$ is minimized at $x_j$. Integrating along a segment gives $q(x+d)\le q(x)+\ip{\nabla q(x)}{d}+\norm{d}^2/2$ because the gradient changes by at most $t\norm{d}$ at $x+td$. Thus
+\[
+ q(x_j)\le q(x_i-\nabla q(x_i))\le q(x_i)-\tfrac12\norm{g_i-g_j}^2.
+\]
+Rearrangement gives $S_{ij}\ge0$.
+
+For sufficiency we can take a nonempty list. For each prospective slope $p$ put
+\[
+ \phi_x(p)=\min_i\left\{v_i+\ip{p}{x-x_i}-\tfrac12\norm{p-g_i}^2\right\},
+ \qquad f(x)=\max_p\phi_x(p).
+\]
+The function $\phi_x(p)+\norm{p}^2/2$ is concave as a minimum of affine functions. Thus $\phi_x$ is $1$-strongly concave. It is continuous and tends to $-\infty$ at infinity, so it has a unique maximizer $p_x$. Strong concavity gives
+\[
+ \phi_x(p_x)-\phi_x(p)\ge\tfrac12\norm{p_x-p}^2.
+\]
+Indeed, compare the maximum with the value at $(1-t)p_x+tp$, divide the strong concavity inequality by $t>0$ and let $t$ decrease to zero. Use this bound at $x$ with $p=p_y$ and at $y$ with $p=p_x$. Since $\phi_y(p)-\phi_x(p)=\ip{p}{y-x}$, addition gives
+\[
+ \norm{p_y-p_x}^2\le\ip{p_y-p_x}{y-x}.
+\]
+Hence $p_x$ is $1$-Lipschitz in $x$. The maximum defining $f$ is a supremum of affine functions of $x$, so $f$ is convex. Evaluating at each other's slopes yields
+\[
+ 0\le f(y)-f(x)-\ip{p_x}{y-x}
+ \le\ip{p_y-p_x}{y-x}\le\norm{y-x}^2.
+\]
+Consequently $\nabla f(x)=p_x$. Finally, the $i$th term bounds $\phi_{x_i}(p)$ above by $v_i-\norm{p-g_i}^2/2$, while $S_{ji}\ge0$ for all $j$ ensures $\phi_{x_i}(g_i)=v_i$. This realizes the data.
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+At the steps of Theorem~\ref{thm:main} there is a three-dimensional instance with
+\[
+ P=Y=\frac{1173}{25000},\qquad
+ C=\frac{H(s)}2=\frac{99}{2110},\qquad
+ P-C=\frac{3}{5275000}.
+\]
+\end{lemma}
+\begin{proof}
+Set $D=10^7$, $x_0=(1,0,0)$ and $x_{i+1}=x_i-h_i g_i$ for $i=0,1,2$. Take $x_4=0$ as the minimizer site, separate from the four iterates. The following table specifies all the data.
+\[
+\begin{array}{c|rrr|r}
+ i & \multicolumn{3}{c|}{Dg_i} & Dv_i\\ \hline
+ 0 &1750396 &2564978 &0 &1268244\\
+ 1 &546933 &-1305645 &802560 &786560\\
+ 2 &1024633 &230756 &-330237 &594249\\
+ 3 &887827 &-46729 &-549383 &469200\\
+ 4 &0 &0 &0 &0
+\end{array}
+\]
+Here is a short integer check. Write $X_i=99D x_i$, $G_i=Dg_i$, $V_i=Dv_i$. For example, $X_1=(720439016,-395006612,0)$ follows by subtracting $154G_0$ from $X_0$. Compute
+\[
+ 198D^2 S_{ij} =
+ 198D(V_i-V_j)-2\ip{G_j}{X_i-X_j}-99\norm{G_i-G_j}^2.
+\]
+For each row, the minimum over $j\ne i$ and an attaining index are
+\[
+\begin{array}{c|rrrrr}
+ i&0&1&2&3&4\\ \hline
+ j&1&2&0&2&0\\
+ \text{minimum}&6873269634&7501625442&7891132078&3201115581&4128567300
+\end{array}
+\]
+All are positive. Lemma~\ref{lem:interpolation} supplies a function realizing the prescribed run. Since $g_4=0$, convexity makes the origin a minimizer. The value $v_3-v_4$ proves the claim.
+\end{proof}
+
+\section{Three inequalities in arbitrary dimension}
+
+The next step controls all trajectories using the same interpolation inequalities. The matrix size will count vector variables, independently of the dimension of those vectors.
+
+\begin{lemma}\label{lem:upper}
+Let $x_4=0$, $v_i=f(x_i)$ and $g_i=\nabla f(x_i)$ for any admissible run at the three stated steps with minimizer zero. For $k=0,1,2$,
+\[
+ Y\le C\norm{x_0}^2+\gamma_k\ip{g_3}{x_k-x_3},\qquad
+ (\gamma_0,\gamma_1,\gamma_2)=\frac1D(36619,2571,2856930),
+\]
+where $D=10^7$ and $C=99/2110$.
+\end{lemma}
+\begin{proof}
+A nonnegative combination of the $S_{ij}$ can cancel all the function values except $v_4-v_3=-Y$. Think of the coefficient of $S_{ij}$ as flow from $i$ to $j$. We need net outflow one at the minimizer and net inflow one at the last iterate. We choose a separate flow for each direction to ensure that the remaining quadratic form is positive.
+
+For column $k$, take weights $\lambda_{ij}$ given by the entries below divided by $D$. Unlisted entries vanish.
+\[
+\begin{array}{cc|rrr}
+ i&j&k=0&k=1&k=2\\ \hline
+ 0&1&1975576&1965874&1626491\\
+ 0&2&0&18953&163415\\
+ 1&2&2248536&2230024&1973520\\
+ 1&3&2788936&2804317&2442318\\
+ 2&0&608822&615235&446930\\
+ 2&3&4423320&4342604&4607561\\
+ 4&0&1366754&1369592&1342976\\
+ 4&1&3061896&3068467&2789347\\
+ 4&2&2783606&2708862&2917556\\
+ 4&3&2787744&2853079&2950121
+\end{array}
+\]
+For example, at site $0$ in column $0$ the incoming numerator is $608822+1366754=1975576$. Subtraction at each site gives the net outflow vector $(0,0,0,-1,1)$ for each column. It follows that
+\begin{align*}
+ C\norm{x_0}^2+\gamma_k a_k-Y
+ &=\sum_{ij}\lambda_{ij} S_{ij}+q_k,\\
+ q_k&=C\norm{x_0}^2+\gamma_k\ip{g_3}{x_k-x_3}
+                +\sum_{ij}\lambda_{ij}Q_{ij}.
+\end{align*}
+The first sum is nonnegative by Lemma~\ref{lem:interpolation}. We check $q_k$ one Euclidean coordinate at a time. In a single coordinate let $z=(x_0,g_0,g_1,g_2,g_3)$ denote the five scalars. Substitute
+\[
+ x_i=x_0-\sum_{t<i}h_tg_t\quad (0\le i\le3),\qquad x_4=g_4=0 .
+\]
+This gives a scalar quadratic form $q_k(z)=z^\top M z$.
+
+Here are exact instructions for reproducing the positivity check. Use the five unit vectors $u_r$ in the stated order. Initialize $M_{rr}=q_k(u_r)$ and
+\[
+ M_{rt}=M_{tr}=\frac{q_k(u_r+u_t)-q_k(u_r)-q_k(u_t)}2\quad(r<t).
+\]
+For example, $M_{00}=C$ and $M_{01}=-\lambda_{40}/2$ because only the term $Q_{40}$ contributes $x_0g_0$. For $r=0,\ldots,4$ take $p_r=M_{rr}$ in the current matrix and replace its trailing block by
+\[
+ M_{ij}\ \longleftarrow\ M_{ij}-M_{ir}M_{rj}/p_r \quad(i,j>r).
+\]
+Exact rational arithmetic gives the following integers $\lfloor 10^8p_r\rfloor$. No rounding is used in the recurrence.
+\[
+\begin{array}{c|rrrrr}
+ k\backslash r &0&1&2&3&4\\ \hline
+ 0&4691943&331875&24680&534995&15363\\
+ 1&4691943&283249&84&1440&40\\
+ 2&4691943&1336807&1282546&2447185&502334
+\end{array}
+\]
+All pivots are positive. Each update removes the square $p_r(z_r+\sum_{j>r}M_{rj}z_j/p_r)^2$ from the remaining form. Thus the matrix is positive definite for each $k$. Summing the nonnegative forms over coordinates proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Since $\norm{x_0}\le1$, Lemma~\ref{lem:upper} gives~\eqref{eq:directions}. Lemma~\ref{lem:lower} gives $U\ge P>C$. By Lemma~\ref{lem:comparison}, the unnormalized penalty per unit of earlier mass is at least
+\[
+ \frac{P-C}{\max_k\gamma_k}
+ =\frac{3}{5275000}\frac{10^7}{2856930}=\frac{40}{20093741}.
+\]
+Multiplying by two gives~\eqref{eq:main}. Every other simplex vector has $\sigma_3<1$. For any fixed $d\ge3$ use the lower function on the first three coordinates and set the other starting coordinates to zero. The upper inequalities already hold in that dimension.
+\end{proof}
+
+\section{Longer runs}
+
+The strict signs let us perturb the three steps. We can also insert a short initial part. The main issue is that averaging may now use any point of this initial part. We control those extra directions by keeping the new points close to the start of the last three steps.
+
+\begin{corollary}\label{cor:open}
+For each $N\ge3$, a nonempty open set of positive schedules of length $N$ violates~\eqref{eq:question} at $L=R=1$. On this set the endpoint uniquely minimizes the worst gap. The conclusion holds both for unrestricted dimension and separately for every fixed $d\ge3$.
+\end{corollary}
+\begin{proof}
+Keep $P,C$, the gradients and values in Lemma~\ref{lem:lower}, and the multipliers in Lemma~\ref{lem:upper} fixed. Recompute the last three updates for a nearby triple $h'$ of positive steps below three. All off-diagonal slacks in the lower construction remain positive by continuity. A realizing function, which may depend on $h'$, still gives gap $P$ from the stated unit start. The three matrices in the upper argument vary continuously and retain positive pivots on a sufficiently small neighborhood. The flow equations are unchanged. Thus the same upper bounds apply to any run of this triple. Shrink the neighborhood so that
+\[
+ (2+4\textstyle\sum_i h'_i)^{-1}<C+10^{-7}.
+\]
+
+Prepend $N-3$ arbitrary positive steps of total length $T<10^{-11}$, with $T=0$ if $N=3$. On any instance with minimizer zero, adding the interpolation inequalities between $x$ and zero gives $\ip{x}{\nabla f(x)}\ge\norm{\nabla f(x)}^2$. A step of length $t\le2$ therefore satisfies
+\[
+ \norm{x-t\nabla f(x)}^2\le\norm{x}^2-t(2-t)\norm{\nabla f(x)}^2.
+\]
+The prefix stays in the unit ball. Its path length is at most $T$, since every gradient there has norm at most one. Write $y$ for its endpoint, the start of the final triple.
+
+Use the realizing function for $h'$ and start the full run at the original unit point. Relative to running the triple alone, the input changes by at most $T$. Each of the last three update maps is at most $4$-Lipschitz and fixes zero. Thus the two endpoints are within $64T$ and both have norm at most $64$. The gradient has norm at most $64$ throughout the segment joining them. The full run attains a gap at least
+\[
+ P-4096T>C+5\cdot10^{-7}.
+\]
+This exceeds the new benchmark in gap units, since prepending steps decreases that benchmark.
+
+We can now restrict the endpoint supremum to gaps $Y\ge C+5\cdot10^{-7}$. On every such trajectory the three directional derivatives for the final triple, including the one toward $y$, are at least $5\cdot10^{-7}/\max_k\gamma_k$. For every earlier prefix point $z$ we have $\norm{z-y}\le T$ and $\norm{\nabla f(x_N)}\le64$. Hence
+\[
+ \ip{\nabla f(x_N)}{z-x_N}
+ \ge \frac{5\cdot10^{-7}}{\max_k\gamma_k}-64T>10^{-6}.
+\]
+The final three directions also exceed $10^{-6}$. Equation~\eqref{eq:support} proves a strict penalty for every nontrivial average. The prefix and triple conditions are open and allow positive steps for every stated length.
+\end{proof}
+
+\section{Scope and verification}
+
+Theorem~\ref{thm:main} rules out the benchmark as a sufficient test for the benefit of averaging. It leaves open what additional test would characterize that benefit. The middle step exceeds two. Our argument gives no answer for schedules restricted to steps at most two, for the objective gap in dimensions one and two, or for the dimension-free gradient-norm question. It compares worst-case guarantees for fixed weights. It makes no claim about empirical training performance or an output chosen after inspecting the run.
+
+The tables suffice to reproduce the calculation. The accompanying files \texttt{coordinates.json} and \texttt{dual.json} encode the same integers. Run \texttt{python3 -B verify.py} for rational elimination and \texttt{python3 -B review/check.py} for a separate check by leading minors. Use Python 3.10 or later with the standard library. Expect 20 strict off-diagonal inequalities and five positive pivots or leading minors per direction. The Lean theorem \texttt{Average.resolution} in \texttt{lean/GResolution.lean} derives the negation of the unrestricted-dimension gap claim from the definitions. It includes the construction of a global smooth convex function. The fixed-dimension observation and Corollary~\ref{cor:open} are proved here on paper.
+
+\paragraph{Credits.}
+ProgramComputer conducted this work with OpenAI Codex. AI assistance included the schedule search, construction and reduction of the certificates, derivation of the proof, Lean formalization, manuscript drafting and independent agent-assisted checks.
+
+\begin{thebibliography}{9}
+\bibitem{anon}
+Anonymous, \emph{When averaging beats the last gradient iterate: exact answers for two steps and a one-dimensional obstruction}, unrefereed version 0.1.0-candidate, 20 December 2026.
+\href{https://zenodo.org/records/25459872/files/gradient-descent-averaging-two-steps-0.1.0-candidate.pdf\#page=19}{Conjecture~1, p.~19}.
+doi:10.5281/zenodo.25459872.
+
+\bibitem{fnn}
+E. Fithian, R. Niazadeh and P. Nuti,
+\emph{Solving Open Problems in Operations Research Using AI},
+working draft, 3 June 2026.
+\href{https://pranavnuti.com/Solving_Open_Problems_in_Operations_Research_using_AI.pdf\#page=37}{Appendix C, Problem 24, Corollary~1 and Remark~1}.
+
+\bibitem{lg}
+A. Luner and B. Grimmer, On averaging and extrapolation for gradient descent, \emph{Mathematics of Operations Research} \textbf{51} (2026), 2158--2188.
+doi:10.1287/moor.2024.0449.
+We use the wording and pagination of
+\href{https://arxiv.org/pdf/2402.12493v4\#page=12}{arXiv:2402.12493v4}, 28 May 2025.
+
+\bibitem{thg}
+A. B. Taylor, J. M. Hendrickx and F. Glineur,
+Smooth strongly convex interpolation and exact worst-case performance of first-order methods,
+\emph{Mathematical Programming} \textbf{161} (2017), 307--345.
+doi:10.1007/s10107-016-1009-3.
+\href{https://arxiv.org/pdf/1502.05666v6\#page=10}{arXiv:1502.05666v6, Theorem~4, p.~10}.
+\end{thebibliography}
+\end{document}
