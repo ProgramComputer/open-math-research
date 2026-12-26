@@ -1,0 +1,5 @@
+two routes, packing after deletions [3, 3, 3, 3, 3, 3, 3, 2]
+width 4 depth 1 owners 17 pageless 9 triangles 81 tests 187565 last leg moves 3
+width 7 depth 5 owners 85 pageless 71 triangles 631 tests 0 last leg moves 7
+width 4 depth 200 owners 1609 pageless 1601 triangles 8041 tests 0 last leg moves 202
+mixed vertices 17 edges 40 triangles 29 packing 7 h 1

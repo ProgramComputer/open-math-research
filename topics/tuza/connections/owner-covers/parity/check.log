@@ -1,0 +1,5 @@
+pointwise coverage versus parity identities 4368
+linear systems 5489 passing with full support 498
+cost balances and marginal tests 171
+spine r=4 pair law fair, triple choices failing marginal test 7
+mixed example leg forms [7, 7] with hinge form 6

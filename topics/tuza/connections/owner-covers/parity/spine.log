@@ -1,0 +1,10 @@
+r=4 packing 7 leg masks 16384 covers 2384 least total and spine 5 5
+r 4 edges 34 triangles 24 maximum marginal 5/9
+r 6 edges 44 triangles 30 maximum marginal 6/11
+r 8 edges 54 triangles 36 maximum marginal 7/13
+r 10 edges 64 triangles 42 maximum marginal 8/15
+r 12 edges 74 triangles 48 maximum marginal 9/17
+r 14 edges 84 triangles 54 maximum marginal 10/19
+r 16 edges 94 triangles 60 maximum marginal 11/21
+r 18 edges 104 triangles 66 maximum marginal 12/23
+r 20 edges 114 triangles 72 maximum marginal 13/25

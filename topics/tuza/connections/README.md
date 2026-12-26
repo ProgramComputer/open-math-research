@@ -5,6 +5,8 @@
 See also the [six further approaches and review map](frontiers/README.md), including the finite Ramsey bound, joint payments by exceptional owners and limits of local proofs.
 Choose any nonempty family of type 3 exceptional owners and type 2 exceptional owners having [two ordinary pages](owner-covers/multiple.md) or [at least nine pairwise nonadjacent tips](owner-covers/stars.md). Then $\tau(G)\le 2k+m-1$, where $k$ is the maximum packing size and $m$ counts unchosen exceptional owners. Thus at most one ineligible owner suffices for Tuza. An ordinary page has both its other edges unused by the packing. The independent tips can all lie in one star. In any counterexample every maximum packing needs at least two exceptional owners with at most 16 tips each, counting pageless owners as having zero tips. A [choice of cut](owner-covers/free-gain.md) gives additional savings.
 
+The [ordered](owner-covers/layers.md) and [cyclic](owner-covers/cyclic.md) packing changes can also handle owners with no residual pages. With suitable routes at every owner, even when the routes form cycles, the designated bases alone give $\tau=\nu$. There is no general guarantee that the required routes exist. A [tree example](owner-covers/parity/README.md) rules out a stronger probability requirement for paying the remaining edges.
+
 The [shared-edge and unique decomposition theorems](labels/README.md) give a cover bound for arbitrary numbers of small components after the two-owner purchases.
 
 

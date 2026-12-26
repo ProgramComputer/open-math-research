@@ -1,0 +1,4 @@
+K 4 packings 4 request costs [((1, 1, 2), 12), ((2, 1, 2), 24), ((2, 2, 2), 12)]
+K 5 packings 15 request costs [((1, 1, 2), 90), ((2, 1, 2), 240), ((2, 2, 2), 30), ((2, 2, 3), 120)]
+Two options [3, 3, 3, 3, 3, 3, 3, 2]
+Mixed vertices 17 edges 40 triangles / packing / cover (29, 7, 10) h 1

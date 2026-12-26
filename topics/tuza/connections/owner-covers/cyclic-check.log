@@ -1,0 +1,11 @@
+prime 3 owners 27 triangles 135 options 4 load 2
+prime 5 owners 125 triangles 1125 options 8 load 4
+prime 7 owners 343 triangles 4459 options 12 load 6
+prime 11 owners 1331 triangles 27951 options 20 load 10
+incidences 3 5 load-feasible 180 after losses 14580
+incidences 4 6 load-feasible 1860 after losses 602640
+closure size 1 tests 2
+closure size 2 tests 27
+closure size 3 tests 448
+closure size 4 tests 9375
+closure size 5 tests 241056
