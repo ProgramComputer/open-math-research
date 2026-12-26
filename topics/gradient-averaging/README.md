@@ -26,8 +26,10 @@ Write $U=W(e_N)$ and let $U_1$ be the worst endpoint gap on the line.
 * [Every optimal affine output](dual/affine-output.md) has an explicit formula in terms of an optimal dual for the shorter history problem. If the endpoint minimizes worst-case error over **affine** combinations, each step obeys $h_i<2+\sum_{j<i}h_j$. The argument leaves open the corresponding question for convex combinations. The [independent review](dual/review.md) also treats sharp final crossings.
 * [Gradient runs](wedge/block-star.md). In a hypothetical obstruction, after eliminating flow out of the final site, some positive dual arc must join two distinct runs before the last run. This holds for all positive steps.
 * [Three contact gradients](wedge/three.md) and [one noncontact](wedge/noncontact.md). When all steps lie in $[1,2]$, any obstructing maximizer must use at least four distinct gradients, even if it revisits some of them. The [independent review](wedge/review.md) also gives a separate proposed geometric argument in one case.
+* [Explicit averaging weights](oscillation/direct.md). Suppose all steps lie in $[1,2]$, $S=\sum_i h_i\ge128$ and $m>0$ solves $m^2=(1+1/20000)S+m$. If $U\ge1/(2m^2)$, a fixed convex average improves on the last iterate. One branch of the proof gives an unconditional improvement by constructing a difficult endpoint instance from oscillating coordinates. The [independent review](oscillation/direct-review.md) gives its objective function.
+* [Terminal demand](oscillation/general-mass.md). In the same step range, for any length, suppose an obstruction has a history certificate with vanishing initial coefficient $d=0$. Its normalized demand must lie sufficiently far from the last iterate on average. For [demand only at the last history site](oscillation/last-mass.md), $1+\sum_{i<N-1}h_i<1024$. See the [independent review](oscillation/mass-review.md).
 
-**Still open.** Can an endpoint maximizer above $B$ minimize the objective over its iterate hull at the smallest sharp crossing for another prefix? What if $U$ exceeds $B$ and every single-crossing witness? The scalar argument also leaves larger steps open on the line. These results concern the objective gap only.
+**Still open.** The explicit threshold leaves a gap above $B$ even for steps between one and two. Can an endpoint maximizer above $B$ minimize the objective over its iterate hull at the smallest sharp crossing for another prefix? What if $U$ exceeds $B$ and every single-crossing witness? The scalar argument also leaves larger steps open on the line. These results concern the objective gap only.
 
 ## Reproduce the checks
 
@@ -45,6 +47,11 @@ Use Python 3.10 or later with assertions enabled. The following commands use onl
 | [`python3 -B wedge/check_rows.py`](wedge/check_rows.py) | Initial, strict, alternating and reduced identities pass |
 | [`python3 -B wedge/check_review.py`](wedge/check_review.py) | Includes 192 strict row tests and 56 block pivots |
 | [`python3 -B wedge/check_geometry.py`](wedge/check_geometry.py) | 790 geometries, 3160 benchmark tests and 3160 interpolable line maximizers |
+| [`python3 -B oscillation/check_direct.py`](oscillation/check_direct.py) | 2006 ordered interpolation comparisons and 20 distance identities |
+| [`python3 -B oscillation/check_projection.py`](oscillation/check_projection.py) | 36048 support tests on 76 schedules and 18 residual identities |
+| [`python3 -B oscillation/check.py`](oscillation/check.py) | 80 dual and distance tests |
+| [`python3 -B oscillation/check_general.py`](oscillation/check_general.py) | 54 rational probes |
+| [`python3 -B oscillation/check_review.py`](oscillation/check_review.py) | 16662 reverse-arc checks and 132 endpoint tests |
 
 The [sharp-crossing checker](check_saturation.py) additionally needs SymPy 1.14.0. With `uv` available, run
 
