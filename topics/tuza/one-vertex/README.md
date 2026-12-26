@@ -28,6 +28,14 @@ Delete at most one edge of a graph. Then successively remove vertices whose curr
 
 In a first failure of the joint assertion, deleting any triangle leaves a subgraph with $\tau=2\nu-1$ and $\nu\ge3$. Packing inside edge-disjoint four-cliques and five-cliques supplies at most $\nu-2$ triangles in this subgraph. The [bipartite link reduction](bipartite-core.md) and [extension to components and odd cycles](cycles.md) let us choose the subgraph so that each link component contains an odd cycle and is itself no cycle of length at least five. The existence of such an obstruction remains open.
 
+### What a smallest exceptional graph would require
+
+In a smallest exceptional graph under the hereditary joint assertion, [every link component has at least five vertices](small-components.md). The argument first shows that [at least three edges of any four-clique or five-clique must lie on outside triangles](exposure.md). It then excludes [triangular components](triangle-component.md), [complete components of order four](four-component.md) and the other connected cases on four vertices.
+
+The [matching reduction](matching-core.md) also rules out every triangle-free component with a perfect matching whose deletion leaves a bipartite graph, including every triangle-free cubic component with a proper three-edge-coloring. This restriction applies to the chosen component even if a different component of the same link contains triangles.
+
+[Independent agent-assisted review and reproduction instructions](link-review.md) cover all five arguments. The text now specifies the selected component, the one-edge case, the meaning of an external edge and which remainder admits each payment. No Lean or Rocq proof.
+
 The [independent agent-assisted review](core-review.md) explains the reduction to a star of attachments, incorporated in Lemma 5. It includes [reproducible local checks](core-review.md#reproducible-local-checks). No Lean or Rocq verification.
 
 ## One initial pair and successive bipartite links

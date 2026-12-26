@@ -1,0 +1,70 @@
+# Independent review of link components and exposed edges
+
+Agent-assisted mathematical and readability review for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343), 26 December 2026. I read the arguments separately from their computational checks and wrote the two tests below. The SHA-256 prefixes identify the drafts reviewed.
+
+| Draft | Prefix |
+|---|---|
+| [Matching reduction](matching-core.md) | `430d5e4d95a8` |
+| [Exposed edges](exposure.md) | `a0c173eea1a7` |
+| [Triangle component of a link](triangle-component.md) | `bae3499aae7d` |
+| [Complete component of order four](four-component.md) | `9d4dba76399f` |
+| [Other components of order four](small-components.md) | `11e8778f1277` |
+
+**Verdict.** The stated results follow under the hereditary joint assertion. In particular every link component in a smallest exceptional graph has at least five vertices. The matching theorem also applies to exceptional graphs without minimality. These are conditional structural results. The existence of an exceptional graph and Tuza's general conjecture remain open in this argument. I found no substantive gap. I made no priority assessment or Lean or Rocq check.
+
+## Assumptions and classification
+
+Suppose the deleted edges support a packing of $s$ triangles, and a triangle cover of the remainder $B$ extends to one of $W$ at cost $c$. Then
+
+$$
+2h-1-c\le\tau(B)\le 2\nu(B)\le 2(h-s),\qquad h=\nu(W).
+$$
+
+The middle inequality needs the joint assertion for the smaller graph. Cost $2s-1$ forces classification. At cost $2s$, a near-tight remainder leaves no room for a repeated cover edge. Every triangle at the center of a link uses two spokes into a single connected component. Thus keeping other components of the link cannot create a missing payment or a conflict with the appended triangles.
+
+I checked [Shi's one-edge lemma and its hypotheses](https://github.com/shiruilin2026/tuza-conjecture/blob/1a37944d654785dbfb68e5c51976d264e706f6dd/Tuza_Sparse.tex#L2375-L2413). Deletion of an unavoidable edge in a near-tight graph forces classification by the same inequalities. In the resulting graph each clique component meets at most one edge across all two-edge paths joining the deleted endpoints. This permits simultaneous minimum covers meeting all the paths that touch components. At least one path must remain with both edges outside triangle support.
+
+I compared [the shape list in the proof of Lemma 5](bipartite-core.md) with [the original classification argument](paired-rank.md#2-the-possible-central-graphs). Rank one short and the absence of an unavoidable edge suffice for the pairwise conflict argument. When a pair of external triangles has opposite contacts in a unit, distinct tips would make its two opposite edges a cover of all external triangles. A common tip yields the five-clique with a single attachment. In the pairwise edge-intersecting case the argument gives a five-clique missing an edge or a central four-clique. The condition on deleting a packed triangle is absent here, so one must keep nonempty stars of attachments on that four-clique. Three contacts forming a triangle already meet every central face and could be paid in the three separate units, contradicting near-tightness. The list used in the drafts accounts for these distinctions.
+
+## Matching reduction
+
+* If $\mu(K)=m-1$, each member touched by the chosen minimum vertex cover $C$ needs a free option. Unit covers may be chosen afresh for this test on one member. For a link edge joining two matched vertices, an option on the member at the other end can be used together with the free option. Their tips can coincide because the bases are disjoint and neither tip lies in the link component. This explains why every edge of $K$ touches a member without options. The neighbors of the vertex dropped from $C$ lie on distinct such members by triangle-freeness. Replacing their payments by spokes covers both the dropped obligations and the bases at $y$. The saving is exactly one.
+* If $\mu(K)=m$ and $B$ is classified, an option could be appended to the second matching and the unit packings. In its absence the $2m-2$ vertex cover works for $m\ge3$. If both ends of a matching edge have unmatched neighbors, equal neighbors give a triangle and distinct ones give an augmenting path. Among three selected endpoints two must be nonadjacent. For $m=2$ a nonbipartite connected triangle-free link component has to be a five-cycle, since any additional edge could be matched with two edges of the cycle. The [cycle argument](cycles.md) applies.
+* In a near-tight $B$ the cover of $K$ touching a given member of $M$ may depend on that member. For each fixed minimum cover of $B$ there is a second matching avoiding that cover. The argument gives no guarantee that all its edges lie on triangle support. The proof correctly keeps only its supported part $N'$ in the packing test.
+* For an unavoidable edge $g$, a free page avoided by a second matching must meet every option in a mark. It has at most two vertices in the link component. Thus the two different bases use different vertices there and all options have the same tip. Paying $g$ rules out either required mark as $g$. Once $g$ is the link edge, avoiding it avoids every free page, and the common tip gives uniqueness. In the alternative case each free page forces an edge of every second matching. Those forced edges share an endpoint of $g$ and differ from $g$, again giving uniqueness. In both cases the other pages can be covered simultaneously in the units.
+* In the rank-one-short case with $N'$ empty, a mark on the central clique puts its tip there. Any mark in an attachment then touches its attachment edge. Without a central mark at most two attachments can require avoiding their shared edges centrally. These edges meet. For $N'$ a singleton, maximality gives a touching base, and its other endpoint misses the far end of the singleton by triangle-freeness. These are precisely the local hypotheses needed for the three packing choices in the core proof. In the five-clique missing an edge there is always a base different from that missing edge.
+* In the five-wheel case, a base with both endpoints in the wheel has all possible wheel options met by one minimum cover. With one endpoint outside, the tips in the wheel must be independent. The only surviving family uses both rim neighbors as tips, leaving too few rim vertices in the link for two disjoint rim edges. The forced spoke in the nonempty case removes the two faces that could use either mark.
+
+## Exposure and links containing triangles
+
+**Exposed edges.** Retaining a triangle-free set $S$ of exposed edges leaves each on triangle support and puts at most one in any clique of the smaller graph. For a classified remainder the rank calculation or the two shared payments give the contradiction. In a near-tight remainder every edge in $S$ must be absent from all minimum covers, yet every maximum-rank collection must meet $S$ once the wheel is excluded. If an unavoidable edge exists, the collection left by deleting it avoids $S$. The same holds for all attachments together when there are at least two. For two cliques sharing one edge, taking a five-clique in full and dropping or reducing the other gives the required rank and avoids $S$. For two four-cliques, the common endpoint of the two retained edges lies on the shared edge. Its other endpoint is outside the original clique and exposes the edge between the two remaining endpoints. This forces a triangle in $S$. For the opposite pair in Corollary 2, retaining only one edge is valid because the other is paid in the specified minimum cover of the original four-clique. A singleton cannot meet both four-cliques off their intersection.
+
+**Triangle link component.** Two new exposures at $a$ give two tips adjacent to $b$ in the remainder, so their mutual edge is already exposed. For a unit of the classified graph after removing $g$, the resulting external triangle must use $g$. This fixes the same edge $ap$ in every such unit, proving uniqueness. The support of $ac$ then puts $c$ in that unit, and paying $g,ac$ rules out $c=p$. In the attachment case the external triangle lies in the central clique. A second attachment would have to share both $a$ and a central vertex with the first. In the wheel case the rim order in the proof gives the stated three-edge wheel cover. I checked the additional-tip augmentations and final covers directly.
+
+**Complete component of order four.** The union of the deleted matching and any matching of the retained cycle extends to a four-cycle on the four link vertices. Thus two adjacent retained edges must be exposed. If the full cycle is supported, none of the listed shapes contains the induced cycle. Paying $g$ and all retained edges in the units leaves at most a star unpaid, hence two adjacent edges paid. With $cd$ unexposed, the cover consisting of the triple $abc$ and the edge $yd$ proves that $ac$ cannot be paid in advance. Relabeling handles the other choices. In the unavoidable case, the two tips $s,t$ of $ab$ from a unit cannot be $y$ since that unit contains $a$. Hence $bs,bt$ survive in $B$. The external triangle $bst$ would force $g$ to touch $b$. The final two-clique packing avoids the required marks and the vertex $d$ lies outside both cliques.
+
+**Remaining components.** Every edge of a smallest exceptional graph belongs to a triangle, excluding isolated link vertices. A connected nonbipartite graph of order at most four contains a triangle. A fourth vertex has one, two or three neighbors on it, exhausting the cases. For a pendant edge the three payments force classification. For a missing edge the distinction between unsupported and unavailable edges matters. If an unavoidable edge exists, each unavailable path edge lies on a triangle through it. Since the path is induced and triangle-free, the unavoidable edge can then have only one endpoint on the path. Every unavailable path edge must contain that endpoint. In two cliques their shared edge would have to be the middle edge of the path, forcing a missing chord. Adjacent unavailable edges instead give a common neighbor outside the path. Applying the test to both matchings leaves two choices of external edges among the four end candidates, interchanged by $a,b$. The common-neighbor test then excludes an external middle edge. The three final payments include both external edges, and deleting the whole five-vertex graph frees the four-clique for the rank contradiction.
+
+## Reproducible checks
+
+Use Python 3.9 or later with its standard library and assertions enabled. I ran these commands from the folder containing both scripts with Python 3.13.5.
+
+```sh
+python3 check_links.py
+python3 check_reductions.py
+```
+
+Both commands should exit successfully. The following counts summarize the runs.
+
+* [Shape checks](check_links.py) optimize triangle packings, triangle edge covers and clique rank independently. I checked 1,088 edge subsets of the two unit sizes and 17 shapes, counting the ordered attachment sizes separately. Of 306 subsets of unpayable edges, all 225 meeting every maximum-rank collection belonged to two four-cliques with one common edge. The checker tested 7,093 triangle-free projections, 5,174 placements with no supported second edge and 22,744 local avoidance tests for a supported edge. It searched all minimum covers for a suitable remaining star. It also checked 11,071 path projections and another 185 in the wheel, allowing arbitrary path vertices off the component. The wheel tests included 108 matching projections and 1,305 tip families. The tests allow some placements that need not occur in a graph satisfying the hypotheses.
+* [Local reductions](check_reductions.py) check explicit packings and payments, 27 exposure patterns for the complete link and two surviving patterns for the missing-edge link. The matching check enumerates all connected triangle-free graphs of orders four through seven with a prescribed maximum matching of size at least two, relabeled in consecutive pairs. It tested 5,778 inputs and 1,092 saved-cover choices, including 96 for nonbipartite links. The counts refer to labeled inputs and choices, without quotienting by automorphisms.
+
+The tests check local implications. They do not establish the classification or replace the arguments for arbitrary order.
+
+## Readability
+
+The single unit of slack in the cover budget explains how the different cases fit together. Giving the displayed budget above once, and defining an option, its tip and its two marks again in the matching proof, would help a reader use the notes separately. I suggest three further clarifications.
+
+* Cite [Puleo, Definitions 4.1–4.2 and Lemma 4.4](https://arxiv.org/pdf/1308.2211v3#page=9) at the initial matching comparison. For the perfect-matching consequence, cite [the bipartite component reduction](cycles.md) for a single edge. The new theorem assumes $m\ge2$. In the final scope sentence say that **the chosen component** must be triangle-free. Other components of the same link may contain triangles.
+* To illustrate the need to allow $N'$ to be smaller than $N$, first explain why the earlier argument cannot automatically be reapplied to $N$. For instance, take $M=\lbrace 01,23,45,67\rbrace$, $N=\lbrace 17,25,34,68\rbrace$ and add $28,37,48,56$ to their union on vertices $0$ through $8$. The resulting link is triangle-free. After deleting $M$, the two parts $\lbrace 1,3,5,8\rbrace$ and $\lbrace 2,4,6,7\rbrace$, ignoring isolated vertex $0$, are minimum vertex covers that together touch all members of $M$. Deleting $N$ leaves an edge and a seven-cycle, with vertex cover number five and matching number four. This example concerns the link hypotheses alone.
+* In the missing-edge link proof write that an external edge has a triangle **whose third vertex lies outside the five vertices**. Name the two remainders separately when switching matchings. The status of a retained edge as unavailable is relative to the specified remainder.
