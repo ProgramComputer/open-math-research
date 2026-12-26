@@ -8,6 +8,8 @@ For every sufficiently large even half degree, [the modified rule gives the squa
 
 For any fixed $\eta>0$, [the unequal-weight proof](central/aniso-odd/odd.md) covers all sufficiently large odd half degrees $n=\lfloor k/2\rfloor$ with $|\theta|\ge\eta$. Its [radial bound](central/aniso-odd/radial.md) uses a [numerical certificate](central/aniso-odd/certificate.md) with explicit error assumptions. See the [independent review and reproduction instructions](central/aniso-odd/review/review.md). The threshold here may depend on $\eta$.
 
+For even $n\ge4$ a different choice of the [auxiliary polynomial](central/effective-even/horizontal.md) excludes every obstruction on the [horizontal](central/effective-even/finite.md) and [vertical](central/effective-even/vertical-finite.md) axes. The [independent review](central/effective-even/review/README.md) includes the analytic estimates and the two integer calculations. This reduces the remaining even cases to points off the axes for that choice.
+
 The [odd half-degree certificate](central/odd-exchange/exchange.md) covers all weights in each pair of total degrees $4m-2,4m-1$ for $9\le m\le16$. It extends the full range through degree 35, then covers alternate pairs through degree 63. See the [independent review and exact comparisons](central/odd-exchange/review/README.md).
 
 The earlier [finite certificate](central/axis/finite/README.md) covers total degrees 34 and 35 at equal weights and in a neighborhood of them. It also bounds the two scaled distances of any interior obstruction in the odd, equal-weight deformation.
