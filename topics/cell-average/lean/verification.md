@@ -1,4 +1,4 @@
-# Verification of five cell-average reductions
+# Verification of six cell-average reductions
 
 **26 December 2026. Partial coverage of [Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** [CellAverage.reduction](Reduction.lean) proves [CellAverage.OpenReduction](OpenTest.lean). For each degree separately, the proposed rules at $0<u<1$ imply both the equality of the two infima and existence of a common nonzero square minimizer for every $-1\le\theta\le1$. The [intersection and continuation arguments](continuation.md) now provide those rules under explicit hypotheses. No unconditional construction for every degree and weight is claimed.
 
@@ -6,7 +6,7 @@
 
 The [independent specification](OriginalOCAD.lean) was written, compiled and hashed before comparison. Its author proved the [equivalence](CompareOCAD.lean) to the table formulation including all zero-denominator cases. See the [comparison record](statement-review.md). Another agent inspected the original 23 sources and the precise implication against the preprint in the [reduction review](reduction-review.md).
 
-I compiled the [120 pinned files](sources.sha256) with warnings as errors on macOS arm64 using cached dependencies. The local cache combines two sparse trees, one without Git metadata. I could verify the revision in the other tree. The clean Linux job below enforces the pin and checks for changes in each dependency.
+I compiled the [183 pinned files](sources.sha256) with warnings as errors on macOS arm64 using cached dependencies. The local cache combines two sparse trees, one without Git metadata. I could verify the revision in the other tree. The clean Linux job below enforces the pin and checks for changes in each dependency.
 
 | Component | Revision |
 |---|---|
@@ -26,6 +26,12 @@ The [polynomial family test](FamilyTest.lean) replaces the initial list of nodes
 ## The specified polynomial family
 
 [SpatialTest](SpatialTest.lean) uses the rate restricted to a fixed parity and quantifies over all normalized optimizers there. [BlockPathTest](BlockPathTest.lean) supplies one such optimizer at every $0<u\le1$ and proves uniqueness. The test therefore cannot pass vacuously because the optimizer does not exist. [Spatial](Spatial.lean) constructs every field of [RowFamily](FamilyTest.lean) except the exclusions from these and the auxiliary lemmas. Its only extra input for $k\ge4$ is `Exclusion (k/2)`. See the [proof](spatial.md) and [agent-assisted independent review](spatial-review.md).
+
+## All boundary cases
+
+The [side proofs](../sides/README.md) remove the boundary hypothesis for every degree $k\ge4$. The [vertical theorem](VerticalResult.lean) supplies its own [derivative bound](WaveResult.lean). The [interior reduction](Interior.lean) then combines both [odd](OddSide.lean) and [even](EvenSide.lean) horizontal estimates. In [the separate statement](InteriorTest.lean) the only remaining condition concerns the residual at interior common zeros. The audits include the kernel and scalar formulas, both summation certificates, and the side estimates. Neither the Python certificate checks nor the angular proof are premises.
+
+The [vertical review](../sides/side-review.md) and [horizontal review](../sides/horizontal-review.md) are independent agent-assisted assessments of the mathematics and Lean scope. The local kernel runs were separate from those reviews.
 
 ## Current audit totals
 
@@ -48,8 +54,19 @@ Each row gives the checked theorem, its separate type, the matched statement pre
 | [via_product_pos](ProductStrict.lean) | [ProductPosTest](BlockTest.lean) | [24,205,993](product-statement.txt) | [9,790](product-export.json) | 8,965 |
 | [via_block_path](BlockPath.lean) | [BlockPathTest](BlockPathTest.lean) | [32,647,199](block-statement.txt) | [11,531](block-export.json) | 10,627 |
 | [via_spatial](Spatial.lean) | [SpatialTest](SpatialTest.lean) | [33,155,227](spatial-statement.txt) | [12,587](spatial-export.json) | 11,657 |
+| [via_q_kernel](QKernel.lean) | [QKernelTest](QKernelTest.lean) | [33,395,443](q-kernel-statement.txt) | [11,610](q-kernel-export.json) | 10,706 |
+| [via_q_rate](QRate.lean) | [QRateTest](QRateTest.lean) | [33,366,706](q-rate-statement.txt) | [11,638](q-rate-export.json) | 10,734 |
+| [via_sides](Sides.lean) | [SidesTest](SidesTest.lean) | [33,387,111](sides-statement.txt) | [11,661](sides-export.json) | 10,757 |
+| [via_sides_bound](SidesBound.lean) | [SidesBoundTest](SidesBoundTest.lean) | [26,949,694](side-bounds-statement.txt) | [8,181](side-bounds-export.json) | 7,454 |
+| [via_side_end](SideEnd.lean) | [SideEndTest](SideEndTest.lean) | [26,936,575](side-end-statement.txt) | [8,232](side-end-export.json) | 7,503 |
+| [vertical](VerticalResult.lean) | [VerticalTest](VerticalTest.lean) | [32,635,805](vertical-statement.txt) | [12,076](vertical-export.json) | 11,167 |
+| [wave_bound](WaveResult.lean) | [WaveBound](WaveBound.lean) | [29,682,552](wave-statement.txt) | [10,744](wave-export.json) | 9,892 |
+| [via_v_sum](VSum.lean) | [VSumTest](VSumTest.lean) | [27,696,005](vsum-statement.txt) | [9,239](vsum-export.json) | 8,439 |
+| [via_interior](Interior.lean) | [InteriorTest](InteriorTest.lean) | [33,154,781](interior-statement.txt) | [13,117](interior-export.json) | 12,182 |
+| [even_side](EvenSide.lean) | [EvenSideTest](EvenSideTest.lean) | [29,691,985](even-side-statement.txt) | [10,108](even-side-export.json) | 9,286 |
+| [odd_side](OddSide.lean) | [OddSideTest](OddSideTest.lean) | [29,702,977](odd-side-statement.txt) | [10,995](odd-side-export.json) | 10,140 |
 
-All fifteen closures contained precisely the reachable declarations. Each separately exported statement matched the beginning of the proof export byte for byte. Lean, Nanoda and Lean4Lean accepted each export. In every audit the only axioms were `propext`, `Classical.choice` and `Quot.sound`. The printed axiom checks agreed. The local run used fresh project modules, the cached dependencies described above and the driver’s build and audit commands. It discarded intermediate exports after the checks to conserve disk space. The workflow retains those exports. Type identity does not establish the two geometric exclusions.
+All 26 closures contained precisely the reachable declarations. Each separately exported statement matched the beginning of the proof export byte for byte. Lean, Nanoda and Lean4Lean accepted each export. In every audit the only axioms were `propext`, `Classical.choice` and `Quot.sound`. The printed axiom checks agreed. The local run used fresh project modules, the cached dependencies described above and the driver’s build and audit commands. It discarded intermediate exports after the checks to conserve disk space. The workflow retains those exports. Type identity does not establish nonvanishing at interior common zeros.
 
 ## Reproduce the check
 
@@ -59,10 +76,10 @@ Use Bash, Git, Python 3, `sha256sum`, the pinned Lean distribution and a C++ bui
 (cd topics/cell-average/lean && sha256sum -c sources.sha256)
 out="$(mktemp -d)/check"
 USE_MATHLIB_CACHE=1 bash topics/cell-average/lean/verify.sh "$out"
-for prefix in '' intersection- path- rank- roots- start- bridge- max- family- tilted- scaled- aux- product- block- spatial-; do
+for prefix in '' intersection- path- rank- roots- start- bridge- max- family- tilted- scaled- aux- product- block- spatial- q-kernel- q-rate- sides- side-bounds- side-end- vertical- wave- vsum- interior- even-side- odd-side-; do
   cmp "topics/cell-average/lean/${prefix}statement.txt" "$out/${prefix}statement.log"
   cmp "topics/cell-average/lean/${prefix}export.json" "$out/${prefix}summary.json"
 done
 ```
 
-The [driver](verify.sh) exports the specifications before their corresponding proofs. Expect fifteen `PASS` lines, each naming Lean, Nanoda and Lean4Lean. All 30 comparisons should exit silently with status zero on the pinned Linux build.
+The [driver](verify.sh) exports the specifications before their corresponding proofs. Expect 26 `PASS` lines, each naming Lean, Nanoda and Lean4Lean. All 52 comparisons should exit silently with status zero on the pinned Linux build.

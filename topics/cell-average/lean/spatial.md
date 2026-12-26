@@ -20,7 +20,7 @@ $$
 
 Then at degree $k$ both original infima coincide and have a common nonzero square minimizer for every $-1\le\theta\le1$. We need no prescribed root count or labeling of the nodes.
 
-Both exclusions remain hypotheses. Global optimality across symmetry classes is a consequence of the resulting rule. We do not need it when choosing $q$.
+Both exclusions are hypotheses of this theorem. The [boundary theorem](../sides/README.md) now supplies the first. Global optimality across symmetry classes is a consequence of the resulting rule. We do not need it when choosing $q$.
 
 ## 2. One-dimensional ingredients
 

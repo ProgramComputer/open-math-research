@@ -47,7 +47,7 @@ jobs:
         run: |
           cmp topics/cell-average/lean/export.json "$RUNNER_TEMP/cell-average-check/summary.json"
           cmp topics/cell-average/lean/statement.txt "$RUNNER_TEMP/cell-average-check/statement.log"
-          for prefix in intersection- path- rank- roots- start- bridge- max- family- tilted- scaled- aux- product- block- spatial-; do
+          for prefix in intersection- path- rank- roots- start- bridge- max- family- tilted- scaled- aux- product- block- spatial- q-kernel- q-rate- sides- side-bounds- side-end- vertical- wave- vsum- interior- even-side- odd-side-; do
             cmp "topics/cell-average/lean/${prefix}export.json" "$RUNNER_TEMP/cell-average-check/${prefix}summary.json"
             cmp "topics/cell-average/lean/${prefix}statement.txt" "$RUNNER_TEMP/cell-average-check/${prefix}statement.log"
           done

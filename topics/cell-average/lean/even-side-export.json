@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "b9b0bb5369cb5f9615a3fe2fb4fe9b99a9bdf1d23b61f212ca5b2a91b1a785b3",
+  "declaration_count": 10108,
+  "reachable_declarations": 10108,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "CellAverage.even_side : CellAverage.EvenSideTest"
+}

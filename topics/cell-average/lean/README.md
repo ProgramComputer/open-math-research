@@ -1,7 +1,8 @@
 # From common zeros to the closed square question
 
-**Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** Lean now checks five conditional routes to the original conclusion at **all** weights. None supplies all its input data for arbitrary degrees.
+**Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** Lean now checks six conditional routes to the original conclusion at **all** weights. None supplies all its input data for arbitrary degrees.
 
+* [Interior test](Interior.lean) uses the [boundary theorem](../sides/README.md) to leave just the [nonzero residual condition](InteriorTest.lean) for $k\ge4$.
 * [Spatial test](Spatial.lean) constructs [the two polynomials](spatial.md) for $k\ge4$ and reduces the problem to [two exclusions](SpatialTest.lean) when $0<u<1$. See the [optimizer and spatial review](spatial-review.md).
 * [Polynomial family](Family.lean) derives the starting nodes from [orthogonality](start-rank.md#2-how-to-start-at-one-side). At simple nodes it proves [the leading rank test](start-rank.md#1-why-simple-nodes-suffice-for-rank) automatically.
 * [Continuation](ContinueRule.lean) starts at $u=1$. It requires a continuous family with the stated degree and moment conditions, an initial configuration, and two exclusions for $0<u<1$. See the [hypotheses and proof](continuation.md#3-propagation-from-one-end).

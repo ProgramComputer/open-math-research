@@ -49,6 +49,26 @@ build BlockProject BlockRate BlockAttain BlockAlong ProductSchur ProductSlices P
 build BlockBound MaxSlices MaxOnlyX BlockPath BlockRange
 build PairTensor Reproduce EdgeKernel CancelRow EvenAux AuxAnn
 build NearRow NearAux InitialAux Bend Spatial
+build WaveBound QKernelTest QRateTest SidesTest SidesBoundTest SideEndTest VerticalTest VSumTest
+build InteriorTest EvenSideTest OddSideTest
+"$tools/leanexport" QKernelTest -- CellAverage.QKernelTest > q-kernel-statement.ndjson
+"$tools/leanexport" QRateTest -- CellAverage.QRateTest > q-rate-statement.ndjson
+"$tools/leanexport" SidesTest -- CellAverage.SidesTest > sides-statement.ndjson
+"$tools/leanexport" SidesBoundTest -- CellAverage.SidesBoundTest > side-bounds-statement.ndjson
+"$tools/leanexport" SideEndTest -- CellAverage.SideEndTest > side-end-statement.ndjson
+"$tools/leanexport" VerticalTest -- CellAverage.VerticalTest > vertical-statement.ndjson
+"$tools/leanexport" WaveBound -- CellAverage.WaveBound > wave-statement.ndjson
+"$tools/leanexport" VSumTest -- CellAverage.VSumTest > vsum-statement.ndjson
+"$tools/leanexport" InteriorTest -- CellAverage.InteriorTest > interior-statement.ndjson
+"$tools/leanexport" EvenSideTest -- CellAverage.EvenSideTest > even-side-statement.ndjson
+"$tools/leanexport" OddSideTest -- CellAverage.OddSideTest > odd-side-statement.ndjson
+build QValue QReproduce QPair QKernel QIncrement QRate
+build SideSum SideFraction Sides SidePole SideFactors SidesBound SideLast SideFirst SideEnd
+build WaveEquation DerivRows ChangeRows RowVariation ScaleWave WaveEnergy WaveTaylor
+build SeriesTail SeriesTerms FixedSign FiveSix ShortWave WaveInterval WaveLimit WaveResult
+build VFormula VEvenCert VOddCert VStep VCompare VTelescope VSum VLower VWeight Vertical VerticalResult
+build OddEdge OddLoss OddSide
+build LegUpper LegStrict TiltedStrict EdgeValue BendSize BendUnit EvenSide Interior
 
 audit() {
   local mod="$1" theorem="$2" spec="$3" prefix="$4"
@@ -99,3 +119,14 @@ audit AuxAnn CellAverage.auxiliary CellAverage.AuxTest "aux-"
 audit ProductStrict CellAverage.via_product_pos CellAverage.ProductPosTest "product-"
 audit BlockPath CellAverage.via_block_path CellAverage.BlockPathTest "block-"
 audit Spatial CellAverage.via_spatial CellAverage.SpatialTest "spatial-"
+audit QKernel CellAverage.via_q_kernel CellAverage.QKernelTest "q-kernel-"
+audit QRate CellAverage.via_q_rate CellAverage.QRateTest "q-rate-"
+audit Sides CellAverage.via_sides CellAverage.SidesTest "sides-"
+audit SidesBound CellAverage.via_sides_bound CellAverage.SidesBoundTest "side-bounds-"
+audit SideEnd CellAverage.via_side_end CellAverage.SideEndTest "side-end-"
+audit VerticalResult CellAverage.vertical CellAverage.VerticalTest "vertical-"
+audit WaveResult CellAverage.wave_bound CellAverage.WaveBound "wave-"
+audit VSum CellAverage.via_v_sum CellAverage.VSumTest "vsum-"
+audit Interior CellAverage.via_interior CellAverage.InteriorTest "interior-"
+audit EvenSide CellAverage.even_side CellAverage.EvenSideTest "even-side-"
+audit OddSide CellAverage.odd_side CellAverage.OddSideTest "odd-side-"
