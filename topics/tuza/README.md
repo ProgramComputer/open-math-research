@@ -6,6 +6,8 @@ The [finite Ramsey bound](ramsey-cover/README.md) extracts a triangle-free graph
 
 The [supported marking theorem](supported-marking/README.md) constructs a cover inside any maximum packing of a four-clique-free graph. Its size is at most $3k-a-r$, where $k$ is the packing size and $a,r$ count members with at least one and at least two pages, respectively. Lean verifies the estimate and the factor-two consequence when $a+r\ge k$.
 
+The [one-edge criterion](one-vertex/README.md#deleting-one-edge-before-a-vertex-order) gives the inequality and classifies equality if an initial edge deletion followed by bipartite-link vertex deletions leaves packing number at most two in each triangle component.
+
 The [initial pair theorem](one-vertex/README.md#one-initial-pair-and-successive-bipartite-links) permits two vertices whose links become bipartite after deleting each other, followed by successive single vertices with bipartite links. The first two bipartitions may disagree. A classification of graphs one below equality under the single-vertex rule supplies the extra step.
 
 The [two-link deletion rule](one-vertex/README.md#deleting-an-edge-by-inspecting-two-links) tests the union of the links at the endpoints of an edge after each omits the other. If deleting edges with bipartite union removes all triangles, every subgraph satisfies the inequality and its equality cases are classified. An infinite family separates this rule from one-center tests. Another family shows why restricting the packing to these two centers can cost one cover edge too many.

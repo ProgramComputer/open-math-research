@@ -22,6 +22,14 @@ The proof compares [two exact reductions](paired-links.md). In a first failure o
 
 Independent agent-assisted reviews cover the [matching argument](paired-review.md) and the [edge deletion rule and obstruction](peeling-review.md). To check the small separation examples, run `python3 -B check_peeling.py` here. The [expected counts](peeling.md#4-small-checks) cover both link types. No Lean or Rocq proof.
 
+## Deleting one edge before a vertex order
+
+Delete at most one edge of a graph. Then successively remove vertices whose current links are bipartite. If every remaining triangle component has packing number at most two, [Corollary 2](first-core.md#2-one-edge-before-a-vertex-order) gives Tuza's inequality in the original graph, with equality exactly when every triangle component is a four-clique or a five-clique. This includes the initial pair criterion below.
+
+In a first failure of the joint assertion, deleting any triangle leaves a subgraph with $\tau=2\nu-1$ and $\nu\ge3$. Packing inside edge-disjoint four-cliques and five-cliques supplies at most $\nu-2$ triangles in this subgraph. The [bipartite link reduction](bipartite-core.md) and [extension to components and odd cycles](cycles.md) let us choose the subgraph so that each link component contains an odd cycle and is itself no cycle of length at least five. The existence of such an obstruction remains open.
+
+The [independent agent-assisted review](core-review.md) explains the reduction to a star of attachments, incorporated in Lemma 5. It includes [reproducible local checks](core-review.md#reproducible-local-checks). No Lean or Rocq verification.
+
 ## One initial pair and successive bipartite links
 
 Suppose two distinct vertices each have a bipartite link after deleting the other. Once both are gone, suppose we can empty the graph by deleting one vertex at a time with bipartite link in the current graph. Then [Tuza's inequality holds](pair-elimination.md), with equality exactly for four-clique triangle components. This allows the two initial bipartitions to disagree. It covers the [earlier obstruction](parity-obstruction.md).
