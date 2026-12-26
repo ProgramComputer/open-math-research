@@ -14,6 +14,8 @@ There are $m$ remaining exceptional owners. Paying all their edges leaves two po
 
 ## Results
 
+[Exterior packings at sealed four-cliques](projection/README.md) use a different decomposition. Suppose a maximum packing of $b>0$ triangles avoids all faces of $p$ edge-disjoint four-cliques with sealed opposite diagonals. Then $22p<15b$. The stronger bound $3p\le2b$ follows under several additional conditions. With the specified extra edge coverage this gives strict Tuza.
+
 The [star review](stars-review.md) checks how to protect a center edge. The [star example and test](stars.md#example-and-local-checks) explain why losing both center edges is fatal for this exchange. The [component proof](many-tips.md) first handles distinct components and allows every page to have both sides packed. The [independent review](tips-review.md) checks the packed-side exchanges. The [example and local tests](many-tips.md#example-and-local-checks) include a maximum packing of size 19 in which the single exceptional owner has no ordinary page.
 
 The [even cut theorem](parity.md) gives a strict bound $2\tau(G)<|B|+\alpha(K)$ for nonempty $B$ under a contact load bound and a condition on how alternating four-cliques intersect. The [maximum packing examples](exact-support.md) show that removing the intersection hypothesis can cost an additional $(1/2+o(1))\alpha(K)$, even when every optimal packing has the same support. These examples have $\tau/\nu\to3/2$. See the [parity review](parity-review.md), [graph review](exact-graph-review.md) and [probability review](exact-probability-review.md).

@@ -1,6 +1,6 @@
 # Strictness in the sealed-square packing bound
 
-Draft, 26 December 2026 UTC. This proposed supplement uses the notation and hypotheses of [Theorem 1](obstruction.md). No independent review or formal verification yet.
+26 December 2026 UTC. This supplement uses the notation and hypotheses of [Theorem 1](obstruction.md). No formal verification. [Independent review](obstruction-review.md).
 
 **Theorem 4.** If $b>0$ then $22p<15b$.
 

@@ -1,6 +1,6 @@
 # How many sealed squares allow a maximum exterior packing?
 
-Draft, 26 December 2026 UTC. Proposed structural theorem for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). No formal verification or priority claim. The [first review](square-review.md) identified the matching argument behind Lemma 2 and excluded the threshold of the earlier cover calculation. The weighted simultaneous additions in Lemma 3 sharpen the resulting packing bound.
+26 December 2026 UTC. Structural theorem for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). No formal verification or priority claim. The [first review](square-review.md) identified the matching argument behind Lemma 2 and excluded the threshold of the earlier cover calculation. The weighted simultaneous additions in Lemma 3 sharpen the resulting packing bound. [Independent review](obstruction-review.md).
 
 ## 1. Statement and basic geometry
 

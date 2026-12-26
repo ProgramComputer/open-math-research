@@ -1,6 +1,6 @@
 # Allowing arbitrary overlaps of the exceptional arrays
 
-Draft, 26 December 2026 UTC. Proposed extension for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343), pending independent review. No formal verification or priority claim.
+26 December 2026 UTC. Extension for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). No formal verification or priority claim. [Independent review](overlap-review.md).
 
 ## 1. Statement
 
@@ -16,7 +16,7 @@ The proof compares two ways of paying for interactions between arrays. Matching 
 
 We include the argument suggested in [the independent review of the array lemma](arrays-review.md#further-observations-from-this-review).
 
-In the twelve-vertex array of one exceptional component, at most one column can be an owner of $P$. Otherwise take two packed columns with indices $k,l$. Remove these two owners and the two rows whose indices are outside $\{k,l\}$. Keep the rows with indices $k,l$. Except for the square on the two retained rows, each square loses at least one row side and at least one column side. This gives five faces to replace four triangles.
+In the twelve-vertex array of one exceptional component, at most one column can be an owner of $P$. Otherwise take two packed columns with indices $k,l$. Remove these two owners and the two rows whose indices are outside $\lbrace k,l\rbrace $. Keep the rows with indices $k,l$. Except for the square on the two retained rows, each square loses at least one row side and at least one column side. This gives five faces to replace four triangles.
 
 No two arrays share two squares. Suppose they share two intersecting squares. The row of the second array containing the common vertex uses two sides of the first array. These are column sides because the row owners of the two arrays differ. Thus this row is an entire column of the first array. Each of the three other rows of the second array has a side in the first array, through the square it shares with this row. The square joining any two of these three other rows contains two distinct vertices of the first array. By [the induced-array property](arrays.md#2-the-induced-graph-on-twelve-vertices) it must belong to the first array as well. Hence all six squares are shared and more than one column is an owner, a contradiction. If the shared squares are disjoint, a third square of the second array meets both and must also belong to the first. This reduces to the preceding case.
 

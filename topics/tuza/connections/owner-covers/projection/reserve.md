@@ -1,6 +1,6 @@
 # Reserving a single array side in each tree
 
-Draft, 26 December 2026 UTC. Proposed extension of [Theorem 5](arrays.md) for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343), pending independent review. No formal verification or priority claim.
+26 December 2026 UTC. Extension of [Theorem 5](arrays.md) for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). No formal verification or priority claim. [Independent review](extensions-review.md).
 
 ## 1. Statement
 

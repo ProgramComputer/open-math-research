@@ -1,6 +1,6 @@
 # Exterior packings at edge-disjoint four-cliques
 
-26 December 2026 UTC. Proposed partial result on Tuza's inequality, pending review. No formal verification or priority claim.
+26 December 2026 UTC. **Superseded.** The cover criterion here has no nonempty examples. See the [packing bound](obstruction.md) and [current results](README.md). [Independent review](square-review.md).
 
 Use a family of $p$ four-cliques with pairwise disjoint edge sets in a finite simple graph $G$. In each choose two opposite edges as diagonals. Assume both are sealed, meaning that every triangle on either diagonal is inside that same four-clique. Call these cliques squares and their four other edges sides. Triangles outside all squares are exterior. Different squares can share a vertex.
 

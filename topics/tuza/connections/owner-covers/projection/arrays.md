@@ -1,6 +1,6 @@
 # A stronger bound from the four-by-four array
 
-Draft, 26 December 2026 UTC. Proposed extension of [the exterior packing bound](obstruction.md), pending review. No Lean or Rocq proof or priority claim.
+26 December 2026 UTC. Extension of [the exterior packing bound](obstruction.md). No Lean or Rocq proof or priority claim. [Independent review](arrays-review.md).
 
 ## 1. The bound
 
@@ -42,7 +42,7 @@ Empty positions on a column that is not itself an owner need no special rule. We
 
 ## 4. Finite calculation and conclusion
 
-The square labeled by the unordered pair $e=\{k,l\}$ uses columns $k,l$ and the complementary rows. Let $O$ be the occupied positions $(e,k)$, where $k\in e$. With $R$ and $C$ the chosen rows and eligible columns, respectively, subtract one from $|R|+|C|$ for every $e$ satisfying at least one of the following conditions.
+The square labeled by the unordered pair $e=\lbrace k,l\rbrace$ uses columns $k,l$ and the complementary rows. Let $O$ be the occupied positions $(e,k)$, where $k\in e$. With $R$ and $C$ the chosen rows and eligible columns, respectively, subtract one from $|R|+|C|$ for every $e$ satisfying at least one of the following conditions.
 
 * Both row indices outside $e$ belong to $R$.
 * For each $k\in e$ we have either $(e,k)\in O$ or $k\in C$.

@@ -1,6 +1,6 @@
 # Equality in the matching extension forces the two-thirds bound
 
-Draft, 26 December 2026 UTC. Proposed structural theorem for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343), pending independent review. No formal verification or priority claim.
+26 December 2026 UTC. Structural theorem for [Tuza issue 343](https://github.com/ProgramComputer/open-math-research/issues/343). No formal verification or priority claim. [Independent review](extensions-review.md).
 
 ## 1. Statement
 

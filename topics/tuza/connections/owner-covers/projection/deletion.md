@@ -1,6 +1,6 @@
 # Choosing links before applying a triangle-free independence bound
 
-Draft, 26 December 2026 UTC. Proposed extension of [the sealed-square packing bound](obstruction.md), pending review. No formal proof or priority claim.
+26 December 2026 UTC. Extension of [the sealed-square packing bound](obstruction.md). No formal proof or priority claim. [Independent review](extensions-review.md).
 
 ## 1. The criterion
 
