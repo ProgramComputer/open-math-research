@@ -6,6 +6,12 @@
 
 Run `python3 -B check_marking.py` here using Python 3 with assertions enabled. The [checker](check_marking.py) compares the largest admissible group with direct subset tests on all 1,024 labeled five-vertex graphs. It also checks the separating example for 2, 3, 5 and 10 copies. Expect five `PASS` lines. The proof is independent of these examples.
 
+## Equality when one vertex meets every odd wheel
+
+If deleting $z$ leaves every neighborhood bipartite, then $\tau=2\nu$ exactly when every triangle component is a $K_4$. Two triangles are in the same component if they are connected by a chain of triangles sharing edges. [Theorem 1 and Corollary 2](equality.md) also give the inequality if one must delete, in addition to $z$, one edge or the three edges of one triangle. The equality conclusion does not extend to that case. For example, $K_5$ has $\tau=4$ and $\nu=2$, and deleting a vertex and one further edge suffices.
+
+The [independent agent-assisted review](equality-review.md) passed. The revised proof specifies which remainders use the even-cover argument, separates the two uses of Lemma 4, clarifies the restoration in Lemma 8 and includes the reviewer’s endpoint examples. No Lean or Rocq verification. Run `python3 -B equal-audit-small.py` here with Python 3.10 or newer, assertions enabled. The [independent test](equal-audit-small.py) checks all $2^{21}$ labeled graphs on seven vertices at a fixed exceptional vertex. Expect 14,150 equality graphs containing a triangle under the first hypothesis, then `PASS` after the local exchange checks.
+
 ## Further restrictions on a first failure
 
 * [Common neighbors after two deletions](after-center.md). If $x$ has bipartite link after deleting $z$, then $xz$ must be an edge of any first failure. In the graph without $x,z$ the same marking process must reach every common neighbor. In particular the inequality holds if every link after those two deletions is bipartite and the link of $x$ after deleting just $z$ is bipartite. [Independent review](after-review.md).
