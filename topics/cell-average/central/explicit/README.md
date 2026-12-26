@@ -4,6 +4,8 @@ Supporting result for [issue 726](https://github.com/ProgramComputer/open-math-r
 
 **Updated bound.** For $N\ge9460$ the [sharper estimates](sharpen/README.md) put both radii strictly between 1 and 512 for all $0<t\le1$. This supersedes the following bound for large orders. The projection and transfer formulas below are still used in its proof.
 
+[Uniform comparison with a radial integral](limitgap/README.md) bounds the error of both normalized tests throughout this bounded region. At every $N\ge 2^{22}$ the error is below $.074$. See the [independent mathematical review and tests](limitgap/review.md). This step does not establish the sign of the integral.
+
 [Interpolation in the order](compact/analytic.md) bounds the error between sampled odd values of $N$ at fixed scaled angles, weight and spectral shift. It reduces the number of orders to sample on each doubling interval. This does not certify signs at the sample orders or interpolate the spectral root. See the [independent review of the interpolation theorem](compact/review/review.md).
 
 **Original proposition.** In the even case of the [continuation argument](../path.md), take $n=2m\ge4$, $N=n+1$, $0<t\le1$ and the [effective bend](../effective-even/horizontal.md). At every simultaneous zero of $Q,G,W_e$ with $0<s,r<1$,
