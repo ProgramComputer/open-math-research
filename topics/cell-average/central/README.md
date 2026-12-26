@@ -2,6 +2,8 @@
 
 **Partial theorem for [Cui, Ding and Wu, Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** For each $n\in\lbrace 5,7,9,11,13,15\rbrace $, some $\epsilon_n>0$ works for all $|\theta|<\epsilon_n$ and both total degrees $k=2n,2n+1$. A single square attains the optimum over nonnegative polynomials. No explicit lower bound on the interval width is proved. See the [original problem, notation and other ranges](../README.md).
 
+The [finite certificate](axis/finite/README.md) adds total degrees 34 and 35 at equal weights and in a neighborhood of them. It also bounds the two scaled distances of any interior obstruction in the odd, equal-weight deformation.
+
 [The continuous certificate](continuous/continuous.md) covers every directional weight in total degrees 10–33. In degrees 8 and 9 it covers $0<|\theta|<1$. See the [independent review](continuous/review.md) and its second residual calculation. The certificate uses Python and NumPy.
 
 **Formal verification — ⬜ None.** ProgramComputer used OpenAI Codex for research, exposition and independent agent-assisted reviews. These proofs combine mathematical arguments with exact computations. No priority claim.

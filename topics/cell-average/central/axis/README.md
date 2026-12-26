@@ -2,6 +2,8 @@
 
 **Partial theorem.** For all sufficiently large $m$, set $n=2m-1$. A square attains the optimal cell-average bound in [Cui, Ding and Wu's Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20) for total degrees $2n,2n+1$ and $\theta=0$. The [perturbation result](../interior.md) gives an open interval of directional weights about zero for each such $m$ separately. There is no effective cutoff or uniform interval width here. The [full question](../../README.md) remains open.
 
+The [finite certificate](finite/README.md) adds total degrees 34 and 35 at equal weights and in a neighborhood of them. It also bounds the two scaled distances of any interior obstruction in the odd, equal-weight deformation.
+
 **Formal verification — ⬜ None.** ProgramComputer used OpenAI Codex for the mathematical analysis, computations and independent agent-assisted reviews. The proof includes a continuous interpolation certificate with explicit error bounds and stated assumptions about binary64 arithmetic. No priority claim.
 
 ## Why only a corner can matter
