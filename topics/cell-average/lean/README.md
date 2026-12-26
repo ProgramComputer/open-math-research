@@ -2,6 +2,7 @@
 
 **Partial Lean verification of [Cui, Ding and Wu’s Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20).** Lean now checks six conditional routes to the original conclusion at **all** weights. None supplies all its input data for arbitrary degrees.
 
+* [All total degrees](Obstruction.lean) reduces [the original statement](OriginalOCAD.lean) to absence of [one interior obstruction](ObstructionTest.lean). This uses [the small rules](SmallRules.lean) below degree four. See the [review](ob-review.md).
 * [Interior test](Interior.lean) uses the [boundary theorem](../sides/README.md) to leave just the [nonzero residual condition](InteriorTest.lean) for $k\ge4$.
 * [Spatial test](Spatial.lean) constructs [the two polynomials](spatial.md) for $k\ge4$ and reduces the problem to [two exclusions](SpatialTest.lean) when $0<u<1$. See the [optimizer and spatial review](spatial-review.md).
 * [Polynomial family](Family.lean) derives the starting nodes from [orthogonality](start-rank.md#2-how-to-start-at-one-side). At simple nodes it proves [the leading rank test](start-rank.md#1-why-simple-nodes-suffice-for-rank) automatically.

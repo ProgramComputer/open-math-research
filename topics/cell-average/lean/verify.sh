@@ -50,7 +50,7 @@ build BlockBound MaxSlices MaxOnlyX BlockPath BlockRange
 build PairTensor Reproduce EdgeKernel CancelRow EvenAux AuxAnn
 build NearRow NearAux InitialAux Bend Spatial
 build WaveBound QKernelTest QRateTest SidesTest SidesBoundTest SideEndTest VerticalTest VSumTest
-build InteriorTest EvenSideTest OddSideTest
+build InteriorTest EvenSideTest OddSideTest ObstructionTest
 "$tools/leanexport" QKernelTest -- CellAverage.QKernelTest > q-kernel-statement.ndjson
 "$tools/leanexport" QRateTest -- CellAverage.QRateTest > q-rate-statement.ndjson
 "$tools/leanexport" SidesTest -- CellAverage.SidesTest > sides-statement.ndjson
@@ -62,6 +62,7 @@ build InteriorTest EvenSideTest OddSideTest
 "$tools/leanexport" InteriorTest -- CellAverage.InteriorTest > interior-statement.ndjson
 "$tools/leanexport" EvenSideTest -- CellAverage.EvenSideTest > even-side-statement.ndjson
 "$tools/leanexport" OddSideTest -- CellAverage.OddSideTest > odd-side-statement.ndjson
+"$tools/leanexport" ObstructionTest -- CellAverage.ObstructionTest > obstruction-statement.ndjson
 build QValue QReproduce QPair QKernel QIncrement QRate
 build SideSum SideFraction Sides SidePole SideFactors SidesBound SideLast SideFirst SideEnd
 build WaveEquation DerivRows ChangeRows RowVariation ScaleWave WaveEnergy WaveTaylor
@@ -69,6 +70,7 @@ build SeriesTail SeriesTerms FixedSign FiveSix ShortWave WaveInterval WaveLimit 
 build VFormula VEvenCert VOddCert VStep VCompare VTelescope VSum VLower VWeight Vertical VerticalResult
 build OddEdge OddLoss OddSide
 build LegUpper LegStrict TiltedStrict EdgeValue BendSize BendUnit EvenSide Interior
+build SmallRules Obstruction
 
 audit() {
   local mod="$1" theorem="$2" spec="$3" prefix="$4"
@@ -130,3 +132,4 @@ audit VSum CellAverage.via_v_sum CellAverage.VSumTest "vsum-"
 audit Interior CellAverage.via_interior CellAverage.InteriorTest "interior-"
 audit EvenSide CellAverage.even_side CellAverage.EvenSideTest "even-side-"
 audit OddSide CellAverage.odd_side CellAverage.OddSideTest "odd-side-"
+audit Obstruction CellAverage.via_obstruction CellAverage.ObstructionTest "obstruction-"
