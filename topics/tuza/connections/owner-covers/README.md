@@ -1,4 +1,4 @@
-# Covering demands of type 3 owners in a maximum triangle packing
+# Covering demands of exceptional owners in a maximum triangle packing
 
 **Partial results for [Tuza’s conjecture](https://doi.org/10.1007/BF01787705).** In a finite simple graph $G$ let $k=\nu(G)$ be the maximum number of edge-disjoint triangles. Let $\tau(G)$ be the least number of edges meeting all triangles. Tuza asks whether $\tau(G)\le2k$ always. The unrestricted question remains open in [issue 343](https://github.com/ProgramComputer/open-math-research/issues/343).
 
@@ -14,7 +14,9 @@ There are $m$ remaining exceptional owners. Paying all their edges leaves two po
 
 ## Results
 
-For any nonempty choice among type 3 exceptional owners and type 2 exceptional owners with at least [two ordinary pages](multiple.md), the bound is $\tau(G)\le 2k+m-1$. Here $k$ is the maximum packing size and $m$ counts unchosen exceptional owners. Thus having at most one ineligible owner suffices for Tuza. An ordinary page has both its other edges unused by the packing. A [choice of cut](free-gain.md) gives additional savings.
+The [independent review](tips-review.md) checks the packed-side exchanges. The [example and local tests](many-tips.md#example-and-local-checks) include a maximum packing of size 19 in which the single exceptional owner has no ordinary page.
+
+Choose any nonempty family of type 3 exceptional owners and type 2 exceptional owners having [two ordinary pages](multiple.md) or [at least nine connected components on their tips](many-tips.md). Then $\tau(G)\le 2k+m-1$, where $k$ is the maximum packing size and $m$ counts unchosen exceptional owners. Thus at most one ineligible owner suffices for Tuza. An ordinary page has both its other edges unused by the packing. The component condition allows every page to have both sides packed. A [choice of cut](free-gain.md) gives additional savings.
 
 **[All type 3 owners](all-type-three.md).** For a nonempty chosen family we obtain $\tau(G)\le2k+m-1$. The [exchange for different tips](unequal-virtual.md), [exchange for a common tip](equal-geometry.md) and [face budget](mixed-budget.md) allow arbitrary pair and three-owner demands, including repeated spokes. Thus Tuza holds if at most one exceptional owner is outside type 3. The [review and reproduction guide](all-type-three.md#checks-and-scope) covers this partial theorem.
 
