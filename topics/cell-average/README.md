@@ -1,12 +1,14 @@
 # When does a square give the sharp cell-average bound?
 
-**Partial theorem, 26 December 2026 UTC.** In [Cui, Ding and Wu's Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20), a single square attains the optimum for every total degree and every $|\theta|\ge3/5$ in the allowed interval $[-1,1]$. The proof constructs a positive integration rule on the square. The general case remains open in [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726).
+**Research status, 26 December 2026 UTC.** In [Cui, Ding and Wu's Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20), a single square attains the optimum for every total degree and every $|\theta|\ge3/5$ in the allowed interval $[-1,1]$. The proof constructs a positive integration rule on the square. The remaining weight range now has a proposed proof across the degree ranges below, subject to the stated arithmetic assumptions. Verification continues in [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726).
 
 **🟨 Partial Lean verification.** The [open-weight reduction](lean/README.md) derives both original infima and attainment on the whole parameter interval from explicit even moment equations and a saturating square at $0<u<1$. See the [verification record](lean/verification.md) for the statement comparison, axiom audit and kernel replays. Constructing the input rules remains outside the formal proof.
 
 **All sufficiently large total degrees, uniformly in the directional weights.** Write $n=\lfloor k/2\rfloor$. For odd $n$, the [near-equality analysis](central/odd-close/near.md) and the unequal-weight argument below together exclude a first loss of positivity along every sequence with $n\to\infty$. See the [independent review](central/odd-close/review/review.md). Combining this with the even case leaves only finitely many degrees. The two explicit cutoffs below make that finite reduction effective under the stated arithmetic assumptions.
 
 **Every odd half-degree from five.** Under the arithmetic assumptions of the certificates, a square attains the optimum at all weights for both total degrees $2n,2n+1$ whenever $n\ge5$ is odd. The [intermediate-order proof](central/odd-exchange/finite-orders/compact/compact.md) joins the [full-square test](central/odd-exchange/full-square/sign.md) to the [large-order bound](central/odd-exchange/odd-transfer/README.md) at $n=8191$. The [independent review of the intermediate orders](central/odd-exchange/finite-orders/review/README.md) covers the two exterior checks, compact sign test and rounding allowances. See the explicit range below for the small orders.
+
+**Even half-degrees from 32 through 254.** The [two-projection test](central/explicit/finite-angle/argument.md) applies in the whole interval of weights. Its [independent review](central/explicit/finite-angle/review/README.md) checks the argument and numerical assumptions. With the smaller cases below this reaches the start of the two-arc test at $n=256$. None of these numerical certificates has been formalized.
 
 **Explicit even cutoff.** For every even $n\ge9460$ and every directional weight, [a single square attains the optimum](central/explicit/angle/README.md). The [angle-dependent comparison](central/explicit/angle/review.md) lowers the earlier [cutoff](central/explicit/integral/README.md) of $2^{20}$ using the same [integral certificate](central/explicit/integral/radial.md). The [independent recheck](central/explicit/angle/report.md) covers the corrected estimates and integer intervals. The integral certificate retains its arithmetic assumptions. The next argument reaches $n=256$.
 
@@ -20,14 +22,14 @@ For even $n=\lfloor k/2\rfloor$ a [uniform angular bound](central/explicit/READM
 
 For odd $n=2m-1$ a [uniform angular bound](central/odd-exchange/angular/uniform.md) restricts possible failures of the continuation to a fixed region at every weight. A [certified obstruction](central/odd-exchange/angular/obstruction.md) shows why a direct extension of the finite polynomial test breaks down away from the nodes. See the [independent review](central/odd-exchange/angular/review/README.md). The obstruction does not disprove the conjecture.
 
-**Explicit range.** Every weight is covered for $10\le k\le63$. The following steps use numerical certificates under the error and rounding assumptions in each proof.
+**Small degrees.** Every weight is covered for $10\le k\le63$. The following steps use numerical certificates under the error and rounding assumptions in each proof.
 
 * The [continuous certificate](central/continuous/continuous.md) covers $10\le k\le33$. It also covers $k=8,9$ for $0<|\theta|<1$. See the [independent review](central/continuous/review.md).
 * The [odd half-degree argument](central/odd-exchange/exchange.md) covers both degrees $2n,2n+1$ for odd $17\le n\le31$. See the [independent comparisons](central/odd-exchange/review/README.md) and the [earlier equal-weight case](central/axis/finite/README.md).
 * The [full-square test](central/odd-exchange/full-square/sign.md) covers both total degrees for odd $33\le n\le255$ and every weight. The [review](central/odd-exchange/full-square/review.md) explains the extra interval needed to justify continuation from zero and includes reproduction instructions.
 * A new [auxiliary polynomial](central/effective-even/horizontal.md) excludes obstructions on the [horizontal](central/effective-even/finite.md) and [vertical](central/effective-even/vertical-finite.md) axes for every even $n\ge4$. The [interior certificate](central/even-interior/interior.md) completes both degrees $2n,2n+1$ for even $18\le n\le30$. See the reviews of the [axes](central/effective-even/review/README.md) and [interior](central/even-interior/review/review.md).
 
-**Formal verification — ⬜ None.** This is a written proof with [independent agent-assisted review](strip-review.md). The review identified an earlier normalization error. The corrected proof passed review. ProgramComputer used OpenAI Codex for research, writing and checks. No priority claim.
+**The original strip result.** The construction for $|\theta|\ge3/5$ has [independent agent-assisted review](strip-review.md). The review identified an earlier normalization error. The corrected proof passed review. ProgramComputer used OpenAI Codex for research, writing and checks. No priority claim.
 
 The [central cases](central/README.md) include open intervals around equal weights for both total degrees $2n,2n+1$ when $n$ is odd and $5\le n\le15$. The [asymptotic result](central/axis/README.md) covers all sufficiently large odd half degrees at equal weights and in a separate neighborhood for each such degree. The proof also explains a [failure of one proposed integration rule](central/axis-even/axis.md) at $n=74$. This is a limitation of that construction. A [modified rule](central/bend/bend.md) gives positive weights at this same parameter.
 
@@ -49,7 +51,7 @@ The authors use the resulting integration rules to certify time-step restriction
 * The [two obstructions](structural.md) exclude the degree-truncated box preordering and a family of sign-averaged polynomials with at most one negative coefficient, at every anisotropy. See the [independent review](review.md).
 * The [radial tests](radial.md) restrict the highest homogeneous part of potential counterexamples and explain why a ray-by-ray proof can fail.
 
-The remaining difficulty is to represent the residual at intermediate directional weights. Some horizontal slices of the proposed critical polynomial may lack enough real zeros for the first construction. Failure of that construction does not disprove the conjecture.
+The original strip argument alone does not represent the residual at every intermediate directional weight. Some horizontal slices of the proposed critical polynomial may lack enough real zeros for the first construction. Failure of that construction does not disprove the conjecture.
 
 ## Reproduction
 
