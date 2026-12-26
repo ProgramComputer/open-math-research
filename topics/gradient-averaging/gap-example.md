@@ -71,14 +71,12 @@ $$
 
 Prescribe $g_2=g_3=k$. The updates yield $x_1=(-4/5,0)$, $x_2=(3/20,-133/200)$ and $x_3=(3/100,-97/200)$. For $y_i=x_i-g_i$, the rows of the following matrix give $4000$ times the products against $g_0,g_1,k$.
 
-$$
-\begin{pmatrix}
-0&0&0\\
--1200&110&90\\
-200&-821&329\\
--280&-329&173
-\end{pmatrix}.
-$$
+| $i$ | $g_0$ | $g_1$ | $k$ |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 |
+| 1 | $-1200$ | 110 | 90 |
+| 2 | 200 | $-821$ | 329 |
+| 3 | $-280$ | $-329$ | 173 |
 
 In each row the prescribed gradient attains the maximum, including comparison with zero. Thus $f_C(x_3)=173/4000+\Vert k\Vert ^2/2=119/2000$. The example embeds into every higher dimension by ignoring the extra coordinates.
 
@@ -94,35 +92,31 @@ We bound the right side by $7\Vert x_0\Vert ^2/125$. This will also bound $V$ be
 
 For the four sites and the minimizer, write $u_i=f_i-\Vert g_i\Vert ^2/2$, $y_i=x_i-g_i$ and $I_{ij}=u_i-u_j-\langle g_j,y_i-y_j\rangle$. The inequality $I_{ij}\ge0$ follows by subtracting the supporting affine function at $x_j$ from $f$ and applying one unit descent step to the resulting nonnegative function at $x_i$. In particular this proof imposes no dimension or interpolation sufficiency requirement.
 
-Use the nonnegative multiplier array $\lambda$, whose rows are indexed by $0,1,2,3,*$ and columns by $0,1,2,3$.
+Use the nonnegative multiplier array $\lambda$, whose rows are indexed by $0,1,2,3,\star$ and columns by $0,1,2,3$.
 
-$$
-250\lambda= \begin{pmatrix}
-0&20&14&20\\
-0&0&9&72\\
-3&0&0&127\\
-0&0&61&0\\
-51&61&46&92
-\end{pmatrix}.
-$$
+| $250\lambda$ | 0 | 1 | 2 | 3 |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 20 | 14 | 20 |
+| 1 | 0 | 0 | 9 | 72 |
+| 2 | 3 | 0 | 0 | 127 |
+| 3 | 0 | 0 | 61 | 0 |
+| $\star$ | 51 | 61 | 46 | 92 |
 
-The incoming total minus outgoing total is one at site $3$, zero at each earlier site, and minus one at $*$. Thus all sampled values cancel in the next identity. For $b=(x_0,g_0,g_1,g_2,k)$, expansion gives
+The incoming total minus outgoing total is one at site $3$, zero at each earlier site, and minus one at $\star$. Thus all sampled values cancel in the next identity. For $b=(x_0,g_0,g_1,g_2,k)$, expansion gives
 
 $$
 \frac7{125}\Vert x_0\Vert ^2-f_3-\frac1{10}\langle k,d\rangle-\frac1{200}\Vert d\Vert ^2 -\sum_{ij}\lambda_{ij} I_{ij} =\frac1{20000}\sum_{a,b'} M_{a b'}\langle b_a,b_{b'}\rangle,
 $$
 
-where
+where the indices of $M$ follow the order in $b$.
 
-$$
-M=\begin{pmatrix}
-1120&-2040&-2440&-1840&-3680\\
--2040&3888&4804&3640&7264\\
--2440&4804&6119&4656&9204\\
--1840&3640&4656&4400&6208\\
--3680&7264&9204&6208&14880
-\end{pmatrix}.
-$$
+| $M$ | $x_0$ | $g_0$ | $g_1$ | $g_2$ | $k$ |
+| --- | --- | --- | --- | --- | --- |
+| $x_0$ | 1120 | $-2040$ | $-2440$ | $-1840$ | $-3680$ |
+| $g_0$ | $-2040$ | 3888 | 4804 | 3640 | 7264 |
+| $g_1$ | $-2440$ | 4804 | 6119 | 4656 | 9204 |
+| $g_2$ | $-1840$ | 3640 | 4656 | 4400 | 6208 |
+| $k$ | $-3680$ | 7264 | 9204 | 6208 | 14880 |
 
 One way to check the expansion is to replace $-f_3-\sum\lambda_{ij} I_{ij}$ by $-\Vert k\Vert ^2/2+\sum\lambda_{ij}\langle g_j,y_i-y_j\rangle$ using the balances. The leading principal minors of $M$ are
 
@@ -134,27 +128,23 @@ They are positive, so the quadratic is nonnegative coordinate by coordinate. Res
 
 ## 4. Why the scalar benchmark cannot replace the endpoint supremum
 
-Use the same construction $f_C$ as in §2, now with vectors $x_0,g_0,g_1,k$ having Gram matrix
+Use the same construction $f_C$ as in §2. The table gives the Gram matrix of $x_0,g_0,g_1,k$ after multiplication by $10000$.
 
-$$
-\frac{1}{10000}\begin{pmatrix}
-10000&3122&-373&832\\
-3122&2440&-1049&157\\
--373&-1049&877&-81\\
-832&157&-81&134
-\end{pmatrix}.
-$$
+| $10000$ times the Gram matrix | $x_0$ | $g_0$ | $g_1$ | $k$ |
+| --- | --- | --- | --- | --- |
+| $x_0$ | 10000 | 3122 | $-373$ | 832 |
+| $g_0$ | 3122 | 2440 | $-1049$ | 157 |
+| $g_1$ | $-373$ | $-1049$ | 877 | $-81$ |
+| $k$ | 832 | 157 | $-81$ | 134 |
 
-Before division its leading principal minors are $10000,14653116,3950431560,32438800929$, so these vectors exist. Use $C=\mathrm{conv}\lbrace 0,g_0,g_1,k\rbrace$ and $g_2=g_3=k$. The prescribed updates give the following products of $y_i$ against $g_0,g_1,k$, in units of $1/100000$.
+Before division by $10000$ its leading principal minors are $10000,14653116,3950431560,32438800929$, so these vectors exist. Use $C=\mathrm{conv}\lbrace 0,g_0,g_1,k\rbrace$ and $g_2=g_3=k$. The prescribed updates give the following products of $y_i$ against $g_0,g_1,k$, in units of $1/100000$.
 
-$$
-\begin{pmatrix}
-6820&6760&6750\\
--2210&6382&6304\\
-5661&-701&5693\\
-3777&271&4085
-\end{pmatrix}.
-$$
+| $i$ | $g_0$ | $g_1$ | $k$ |
+| --- | --- | --- | --- |
+| 0 | 6820 | 6760 | 6750 |
+| 1 | $-2210$ | 6382 | 6304 |
+| 2 | 5661 | $-701$ | 5693 |
+| 3 | 3777 | 271 | 4085 |
 
 The assigned gradients attain the positive row maxima. The same Gram matrix gives
 

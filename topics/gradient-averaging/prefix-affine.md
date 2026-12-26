@@ -32,14 +32,11 @@ $$
 J=f(x)-F-t\langle v,g\rangle-\tfrac12\Vert g-v\Vert ^2, \quad U=\langle g,x\rangle-f(x)-\tfrac12\Vert g\Vert ^2, \quad V=\langle v,x-tg\rangle-F-\tfrac12\Vert v\Vert ^2.
 $$
 
-Set $Q=r+2t+1$, $A=r(r+2)$ and $B_0=r(t-1)+Qt$. We choose $\lambda=(A+B_0)/(Q-1)$ to eliminate the remaining term in $\langle g-v,v\rangle$ after completing the square in $x$. In detail,
+Set $Q=r+2t+1$, $A=r(r+2)$ and $B_0=r(t-1)+Qt$. We choose $\lambda=(A+B_0)/(Q-1)$ to eliminate the remaining term in $\langle g-v,v\rangle$ after completing the square in $x$. Write $S=2(r+\lambda)J+2\lambda U+2(Q-\lambda)V$. The identity is
 
 $$
-\begin{aligned}
-&\Vert x\Vert ^2+2r f(x)+r(r+1)\Vert g\Vert ^2-(2+4r+4t)F\\
-&\quad=2(r+\lambda)J+2\lambda U+2(Q-\lambda)V\\
-&\qquad+\Vert x-\lambda g-(Q-\lambda)v\Vert ^2 +(A+2\lambda-\lambda^2)\Vert g-v\Vert ^2.
-\end{aligned}
+\Vert x\Vert ^2+2r f(x)+r(r+1)\Vert g\Vert ^2-(2+4r+4t)F
+=S+\Vert x-\lambda g-(Q-\lambda)v\Vert ^2 +(A+2\lambda-\lambda^2)\Vert g-v\Vert ^2.
 $$
 
 To verify the expansion, the coefficient of $\Vert g\Vert ^2$ after removing the slacks and the square in $x$ is $A+2\lambda-\lambda^2$. Half the mixed coefficient in $g,v$ is $B_0-\lambda-Q\lambda+\lambda^2$. These are negatives because $(Q-1)\lambda=A+B_0$. The three residual coefficients sum to zero when $g=v$.

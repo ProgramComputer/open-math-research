@@ -39,11 +39,17 @@ The first formula also defines $X_N$. Let $A_{ij}$ be the symmetric part of $G_j
 **Proposition 2.** For the simplex or all affine weights the value in Proposition 1 is the minimum of $t$ over $\sigma\in S$, probability vectors $b$, $t\ge0$ and nonnegative numbers $\lambda_{ij}$ on distinct history sites, subject to
 
 $$
-\sum_i\lambda_{ij}-\sum_i\lambda_{ji}=b_j-\mathbf{1}_{j=\star}, \qquad \begin{pmatrix}
-t EE^{\mathsf T}+\sum_{i,j}\lambda_{ij} A_{ij} & c\\
-c^{\mathsf T} & 2
-\end{pmatrix}\succeq0.
+\sum_i\lambda_{ij}-\sum_i\lambda_{ji}=b_j-\mathbf{1}_{j=\star},
+\qquad
+\mathcal M\succeq0.
 $$
+
+Here $\mathcal M$ is the symmetric block matrix with the following entries.
+
+| Block | First column | Last column |
+| --- | --- | --- |
+| First row | $t EE^{\mathsf T}+\sum_{i,j}\lambda_{ij} A_{ij}$ | $c$ |
+| Last row | $c^{\mathsf T}$ | $2$ |
 
 **Proof.** The flow balances give $\sum_i b_i u_i\le-\sum_{i,j}\lambda_{ij}\langle A_{ij},M\rangle$. By the Schur complement the matrix constraint bounds $Q$ by $t E^{\mathsf T} M E\le t$. Conversely for fixed $\sigma,b$ these conditions are exactly the dual of maximizing $Q$ over $K$. The free $u$ variables impose the balances, with the equation at $\star$ following by summation. The radius constraint gives the multiplier $t$. The strict history in Proposition 1 verifies primal Slater, so the dual attains equality. All entries of this lifted matrix are affine in the unknowns.
 
