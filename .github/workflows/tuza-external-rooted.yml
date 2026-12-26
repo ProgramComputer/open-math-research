@@ -1,0 +1,23 @@
+name: Tuza external rooted packing lemmas
+on:
+  pull_request:
+    branches: [research]
+    paths:
+      - 'topics/tuza/external/rooted/**'
+      - '.github/workflows/tuza-external-rooted.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Test the local cover constructions on all six-vertex graphs
+        working-directory: topics/tuza/external/rooted
+        run: python3 -B check_examples.py
+      - name: Rebuild and inspect the ten local lemmas
+        working-directory: topics/tuza/external/rooted
+        run: bash check.sh
