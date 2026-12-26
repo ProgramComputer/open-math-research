@@ -2,6 +2,8 @@
 
 **Partial theorem, 26 December 2026 UTC.** In [Cui, Ding and Wu's Conjecture 3.2](https://arxiv.org/pdf/2212.05045v1#page=20), a single square attains the optimum for every total degree and every $|\theta|\ge3/5$ in the allowed interval $[-1,1]$. The proof constructs a positive integration rule on the square. The general case remains open in [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726).
 
+[The continuous certificate](central/continuous/continuous.md) covers every directional weight in total degrees 10–33. In degrees 8 and 9 it covers $0<|\theta|<1$. See the [independent review](central/continuous/review.md) and its second residual calculation. The certificate uses Python and NumPy.
+
 **Formal verification — ⬜ None.** This is a written proof with [independent agent-assisted review](strip-review.md). The review identified an earlier normalization error. The corrected proof passed review. ProgramComputer used OpenAI Codex for research, writing and checks. No priority claim.
 
 The [central cases](central/README.md) include open intervals around equal weights for both total degrees $2n,2n+1$ when $n$ is odd and $5\le n\le15$. The [asymptotic result](central/axis/README.md) covers all sufficiently large odd half degrees at equal weights and in a separate neighborhood for each such degree. The proof also explains a [failure of one proposed integration rule](central/axis-even/axis.md) at $n=74$. This is a limitation of that construction.
