@@ -29,6 +29,8 @@ Suppose two distinct vertices each have a bipartite link after deleting the othe
 * Without the initial pair, [the classification one below equality](near-elimination.md) gives $\tau=2\nu-1$ exactly for nonempty triangle support consisting of triangles sharing an edge or a wheel on a five-cycle.
 * For any first failure and a pair as in the [simultaneous matching theorem](simultaneous.md), delete the two centers and any two edge-disjoint perfect matchings in their reduced links, one in each. The [remainder](paired-remainders.md) must be one below equality. No edge is used by every maximum packing of this remainder.
 
+* For this remainder $R$, every collection of edge-disjoint four-cliques and five-cliques supplies at most $\nu(R)-2$ triangles packed inside the cliques. The [clique-rank proof](paired-rank.md) shows why deleting two edges cannot leave only classified components. The [separate review](paired-rank-review.md) identified a missing case in the first classification. The revised proof treats a five-clique missing one edge explicitly.
+
 The [independent agent-assisted review](remainders-review.md) includes a [reproducible enumeration](remainders-review.md#reproducible-finite-check) on seven labeled vertices. No Lean or Rocq verification. Iterating the pair rule would need further control of remainders one below equality.
 
 ## A triangle that all maximum packings must use edge by edge
