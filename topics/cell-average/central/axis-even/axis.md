@@ -1,4 +1,4 @@
-# A simple axis intersection forces a negative weight at half degree 74
+# A simple axis intersection forces a negative weight at half degree 74 A [modified rule](../bend/bend.md) gives positive weights at this same parameter.
 
 Reviewed obstruction to the even auxiliary polynomial in [the continuation argument](../path.md) for [issue 726](https://github.com/ProgramComputer/open-math-research/issues/726). 26 December 2026 UTC. See the [review](review.md). No Lean or Rocq verification.
 

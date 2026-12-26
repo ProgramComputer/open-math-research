@@ -17,6 +17,7 @@ Subtract the predicted boundary contribution from the area integral. A positive 
 3. [One parity block suffices](odd.md). [Splitting the double maximum](interior.md) proves the open neighborhoods. [Deforming the product rule](deformation.md) turns failure at equal weights into an earlier simultaneous zero of three polynomials. See the [joint review](paths-review.md).
 4. [A different continuation from one-sided boundary data](path.md) applies at both parities. It excludes all four sides and isolates one determinant at interior intersections. See the [independent review](path-review.md).
 5. [A negative weight at half degree 74](axis-even/axis.md) shows that the last continuation cannot work unchanged. The [second calculation](axis-even/review.md) independently confirms it. This obstruction concerns the chosen auxiliary polynomial. It does not exclude other integration rules.
+6. [A modified auxiliary polynomial](bend/bend.md) restores positivity at the same parameter. The [independent review](bend/review.md) checks all 5,550 nodes by a different integration formula.
 
 ## Reproduction
 

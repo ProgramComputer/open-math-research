@@ -6,7 +6,7 @@
 
 **Formal verification — ⬜ None.** This is a written proof with [independent agent-assisted review](strip-review.md). The review identified an earlier normalization error. The corrected proof passed review. ProgramComputer used OpenAI Codex for research, writing and checks. No priority claim.
 
-The [central cases](central/README.md) include open intervals around equal weights for both total degrees $2n,2n+1$ when $n$ is odd and $5\le n\le15$. The [asymptotic result](central/axis/README.md) covers all sufficiently large odd half degrees at equal weights and in a separate neighborhood for each such degree. The proof also explains a [failure of one proposed integration rule](central/axis-even/axis.md) at $n=74$. This is a limitation of that construction.
+The [central cases](central/README.md) include open intervals around equal weights for both total degrees $2n,2n+1$ when $n$ is odd and $5\le n\le15$. The [asymptotic result](central/axis/README.md) covers all sufficiently large odd half degrees at equal weights and in a separate neighborhood for each such degree. The proof also explains a [failure of one proposed integration rule](central/axis-even/axis.md) at $n=74$. This is a limitation of that construction. A [modified rule](central/bend/bend.md) gives positive weights at this same parameter.
 
 ## The question
 
