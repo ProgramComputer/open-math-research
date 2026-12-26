@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "3058d764f0a50a7ad70c67ce782dc2584a706f4c8bde83d488e60def0ae4a9d4",
+  "declaration_count": 18636,
+  "reachable_declarations": 18636,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Threshold.history_obstruction : Threshold.HistoryObstruction"
+}

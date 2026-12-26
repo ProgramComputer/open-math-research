@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\E}{\mathcal E}
+\newcommand{\dd}{\mathrm d}
+\title{How far back must an optimal two-stage\\ time integrator look?}
+\author{ProgramComputer}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ketcheson proposed that for odd order $2m-1$, a history of $m^2$ steps first attains the optimal two-stage monotonicity threshold. We prove that every maximizing history has length greater than $25m^2/24$ for $m\ge256$. At the maximum, the order conditions yield a positive quadrature formula for the weight $y e^{-y}$ on a scaled set of integer lags. Two explicit test polynomials force its extreme nodes far enough apart to exclude the proposed history. The extreme zeros of a Laguerre polynomial give a stronger asymptotic bound.
+\end{abstract}
+
+\section{The stopping question}
+
+Suppose that a time integrator can use two stages and combine values from the last $k$ steps. How large should $k$ be when searching for the largest time step consistent with a prescribed order and monotonicity requirement? Even when the optimal threshold stops growing at a finite $k$, a short table of nearly equal values does not identify the first maximizer.
+
+We work with explicit general linear methods on linear autonomous equations, with constant step size and without downwinding. Let $R_{2,k,p}$ be the optimal threshold factor at order at least $p$, as defined below. The history counts the largest allowed lag, including any intervening unused lags. For positive odd $p$, put
+\[
+ k_0(2,p)=\min\{k\ge1:R_{2,k,p}=\max_{\ell\ge1} R_{2,\ell,p}\}.
+\]
+The maximum exists by the companion comparison theorem~\cite[Theorem 1]{comparison}. In the paragraph beginning ``Furthermore'' in his note of 19 May 2012, Ketcheson~\cite{wiki} proposed $k_0(2,2m-1)=m^2$ for all positive integers $m$. The preceding comparison with an implicit coefficient is a separate question. The square prediction is consistent with the small orders in \cite[Table 2]{glm}. The note also warns that numerical calculations can disagree with the conjectures.
+
+\begin{theorem}\label{main}
+For every integer $m\ge256$,
+\[
+                      k_0(2,2m-1)>\frac{25}{24}m^2 .
+\]
+\end{theorem}
+
+For instance, at order $511$ the prediction gives $65\,536$ steps. The theorem requires at least $68\,267$. Section~\ref{proof} gives a stronger lower bound at this order. We do not determine the first failure or an upper bound on the least history.
+
+The linear threshold is used to bound the strong stability preserving coefficient of nonlinear methods in searches such as \cite[\S3]{bresten}. A history cap of $m^2$ excludes every maximizer of the linear problem at these high orders. This result gives no runtime estimate or guarantee of nonlinear order. A lag span also need not equal the number of nonzero coefficients.
+
+\paragraph{Why a quadratic scale?}
+At an optimum of radius $r$, the order equations can be read as an integration rule whose nodes lie between $r$ and $kr$. We can therefore test how far the nodes must extend in each direction. One test will force $r$ below a constant times $1/m$. Another will force $kr$ above a constant times $m$. In their ratio the unknown radius cancels. The critical point is that the second constant exceeds the first.
+
+Section~\ref{quad} gives the integration rule for \emph{every} maximizing history. Section~\ref{forms} turns the endpoint tests into sums of squares of coefficients and of consecutive differences. A slowly varying sequence and an alternating sequence then prove Theorem~\ref{main} in Section~\ref{proof}. Section~\ref{zeros} optimizes the endpoint tests using classical orthogonal polynomials.
+
+\section{From optimal histories to quadrature}\label{quad}
+
+Write $\PP_a$ for polynomials over the reals of degree at most $a$. At fixed $k$ and $p$ a radius $t>0$ is feasible if there are polynomials $\psi_1,\ldots,\psi_k\in\PP_2$ with every derivative, including order zero, nonnegative on $(-t,0]$, and
+\begin{equation}\label{order}
+             \sum_{i=1}^k e^{-iz}\psi_i(z)=1+O(z^{p+1})
+             \qquad(z\to0).
+\end{equation}
+Here $i$ is an integer lag. The objective $R_{2,k,p}$ is the supremum of these radii with zero adjoined. This is the convention of \cite[\S2.4 and Definition 4.2.1]{thesis}, with the constant condition in~\eqref{order} as specified in \cite[item 1]{err}.
+
+Let $T_t=I-t^{-1}\dd/\dd x$ on polynomials in the lag variable $x$. By continuity the derivative conditions extend to $-t$. Taylor expansion there gives $\psi_i(z)=\sum_{j=0}^2\gamma_{ij}(1+z/t)^j$ with all $\gamma_{ij}\ge0$. Conversely every such expansion satisfies the sign conditions. Since $T_t e^{-xz}=(1+z/t)e^{-xz}$, comparison of the coefficients of $(-z)^a/a!$ in~\eqref{order} gives the equivalent test
+\begin{equation}\label{cells}
+ \sum_{i=1}^k\sum_{j=0}^2\gamma_{ij}(T_t^j f)(i)=f(0)
+                           \qquad(f\in\PP_p).
+\end{equation}
+Taking $f=1$ makes the coefficients a probability vector.
+
+\begin{lemma}[The same weight at every maximizing history]\label{rule}
+Let $p=2m-1$, $m\ge1$, and $r=\max_{\ell\ge1}R_{2,\ell,p}$. Then $r>0$. Whenever $R_{2,k,p}=r$, there are $\lambda_i\ge0$ such that
+\begin{equation}\label{gamma}
+    \sum_{i=1}^k\lambda_i P(ri)
+    =\int_0^\infty P(y)y e^{-y}\,\dd y
+    \qquad(P\in\PP_{2m-1}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use precisely the following facts from the companion theorem~\cite[Theorem 1, \S\S3--5]{comparison}. For the even degree $d=p+1=2m\ge2$, the maximum $r$ is positive and attained at finite history. With $T=T_r$, there is a polynomial $g\in\PP_{d-1}$ satisfying
+\begin{equation}\label{sign}
+ g(0)=0,\qquad g(i)>0,\quad (Tg)(i)>0,\quad (T^2g)(i)\ge0
+                         \quad(i=1,2,\ldots).
+\end{equation}
+To identify the strict signs in this use of the theorem, write $U=T^{-1}$. The inverse exists because differentiation lowers degree. The contact polynomial from the companion proof is $xH(x)$ of degree $d$, with $H(i)\ge0$ for positive integers $i$ and $(U(xH))(0)=0$. Set $g=U^2 H$. The identity $U(xH)=xUH+U^2H/r$ gives $g(0)=0$. On the grid of nonnegative integers, $H(x+i)$ is nonnegative and nonzero as a polynomial. Its degree is less than $d$. The no-spare-degrees and two-draws lemmas in \cite[\S4]{comparison} give strict positivity at zero after one and two applications of $U$, respectively. Translation commutes with $U$, which proves~\eqref{sign}.
+
+We must handle ties of the suprema, even if no formula at the shorter history has yet been specified. At a fixed maximizing $k$, take feasible $t$ tending to $r$. The probability vectors in~\eqref{cells} have a convergent subsequence. Pass to the limit for the $p+1$ monomials, using continuity at $r>0$. The limiting vector satisfies~\eqref{cells} at $r$. Testing $g$ shows that every coefficient with $j=0$ or $1$ vanishes, since each term is nonnegative and the sum is zero.
+
+Set $\lambda_i=\gamma_{i2}$ and test $f=U^2(P(r x))$. The inverse preserves the degree bound. For any polynomial $q$,
+\[
+      (Uq)(x)=\int_0^\infty q(x+u/r)e^{-u}\,\dd u .
+\]
+Integration by parts shows that applying $T$ to the right side gives $q(x)$. Applying the formula twice at zero integrates $P(u+v)e^{-u-v}$ over $u,v\ge0$. This integral is absolutely convergent. At fixed $y=u+v$ the inner integral over $0\le u\le y$ contributes the factor $y$. This proves~\eqref{gamma}.
+\end{proof}
+
+\section{Two tests for the endpoints}\label{forms}
+
+Write $\E(P)$ for the integral on the right of~\eqref{gamma}. For any nonzero $q\in\PP_{m-1}$ define
+\[
+                        Q(q)=\frac{\E(yq^2)}{\E(q^2)} .
+\]
+The denominator is positive since the density is positive on $(0,\infty)$. If $k$ is any maximizing history, then
+\begin{equation}\label{ray}
+                       r\le Q(q)\le kr .
+\end{equation}
+Indeed, the polynomials $(y-r)q^2$ and $(kr-y)q^2$ have degree at most $2m-1$ and are nonnegative at every node of~\eqref{gamma}. This is a one-variable moment bound of the kind studied in \cite[\S3]{lass}. Its role here is to constrain a history through two endpoints linked by the same unknown scale.
+
+We want one small quotient and one large quotient. In the monomial basis, the entries of the moment matrices grow factorially. The Laguerre basis turns the small quotient into a question about slowly varying coefficients. It also suggests how to choose the other extreme.
+
+\begin{lemma}[First differences]\label{diff}
+Let $L_i=L_i^{(1)}$ be the Laguerre polynomials of parameter one. For
+$q=\sum_{i=0}^{m-1}c_iL_i$ set $c_m=0$. Then
+\begin{align}
+ S(c)&:=\E(q^2)=\sum_{i=0}^{m-1}(i+1)c_i^2,\label{size}\\
+ D(c)&:=\E(yq^2)=\sum_{i=0}^{m-1}(i+1)(i+2)(c_i-c_{i+1})^2.\label{step}
+\end{align}
+\end{lemma}
+\begin{proof}
+We give the normalization and calculation. Rodrigues' formula gives
+\[
+ L_i(y)=\frac{e^y}{i!\,y}\frac{\dd^i}{\dd y^i}(e^{-y}y^{i+1})
+       =\sum_{j=0}^i\binom{i+1}{j+1}\frac{(-y)^j}{j!},
+\]
+in the convention of \cite[Table 18.3.1]{dlmf}. Integrating by parts $i$ times gives
+\[
+ \E(L_i P)=\frac{(-1)^i}{i!}\int_0^\infty P^{(i)}(y)e^{-y}y^{i+1}\,\dd y .
+\]
+The derivatives through order $i-1$ of $e^{-y}y^{i+1}$ vanish at both ends. The integral is zero when $\deg P<i$. For $P=L_i$ it gives $(i+1)!/i!=i+1$, proving~\eqref{size}.
+
+In the expansion of $yL_i$, only indices $i+1,i,i-1$ can occur. For $j<i-1$, move the factor $y$ to $L_j$ and use orthogonality. Comparing the leading coefficients gives $-(i+1)$ at index $i+1$. Comparing the terms of degree $i$ gives $(i+1)(i+2)-i(i+1)=2(i+1)$ at index $i$. Symmetry gives $\E(y L_i L_{i-1})=-i(i+1)$ for $i\ge1$. Thus
+\[
+    \E(yq^2)=\sum_{i=0}^{m-1}2(i+1)^2c_i^2
+                 -2\sum_{i=0}^{m-2}(i+1)(i+2)c_i c_{i+1}.
+\]
+Since $i(i+1)+(i+1)(i+2)=2(i+1)^2$, this is~\eqref{step}. In particular the last difference to $c_m=0$ must be included.
+\end{proof}
+
+\section{Two explicit coefficient sequences}\label{proof}
+
+For a small quotient we want small differences throughout the range, including the last difference. A linear taper $m-i$ gives a quotient asymptotic to $4/m$, leaving no margin against an upper endpoint of order $4m$. Multiplying by a second linear factor reduces the constant.
+For a large quotient we want differences almost twice the coefficient size, concentrated where the weights in~\eqref{step} are largest. We alternate signs near the upper end and taper both ends of this short sequence. The length twelve below suffices to separate two rational constants. We do not optimize it.
+
+\begin{lemma}\label{trials}
+For every $m\ge256$ there are nonzero $q_a,q_b\in\PP_{m-1}$ such that
+\[
+             Q(q_a)<\frac{48}{13m},
+             \qquad Q(q_b)>\frac{50m}{13}.
+\]
+\end{lemma}
+\begin{proof}
+For the first test choose $a_i=(m-i)(2m-i)$, $0\le i\le m$, and let $q_a$ have these coefficients in Lemma~\ref{diff}. Since $a_i-a_{i+1}=3m-2i-1$, summing gives
+\begin{align*}
+ 60S(a)&=m(m+1)(13m^4+49m^3+51m^2+9m-2),\\
+ 60D(a)&=m(m+1)(m+2)(48m^2+36m-4).
+\end{align*}
+One way to check both sums is to expand the summands $(i+1)(m-i)^2(2m-i)^2$ and $(i+1)(i+2)(3m-2i-1)^2$ in powers of $i$. With $P_j=\sum_{i=0}^{m-1}i^j$ and $P_0=m$, use
+\[
+  (j+1)P_j=m^{j+1}-\sum_{u=0}^{j-1}\binom{j+1}{u}P_u
+       \qquad (1\le j\le5)
+\]
+by telescoping $(i+1)^{j+1}-i^{j+1}$. The leading terms give the constant $48/13$. More precisely,
+\[
+   60(48S(a)-13mD(a))
+      =m(m+1)(636m^3+1564m^2+536m-96)>0.
+\]
+This gives the first bound since $a_0\ne0$.
+
+For the second test, set $n=m-12$, $v_j=j(12-j)$ for $0\le j\le12$, and take
+\[
+ b_i=0\quad (0\le i<n),\qquad b_{n+j}=(-1)^{n+j}v_j\quad(0\le j\le12).
+\]
+Here $v_0=v_{12}=0$ and $v_1>0$. The first difference at $n+j$ has square $(v_j+v_{j+1})^2$. To display the arithmetic, put $u_j=j+1$ and $d_j=v_j+v_{j+1}$. The sums over $0\le j<12$ are
+\[
+\begin{array}{c|rrr}
+  &\sum f_j&\sum u_j f_j&\sum u_j^2 f_j\\\hline
+  f_j=v_j^2 &8294&58058&\text{unused}\\
+  f_j=d_j^2 &32604&211926&1544114
+\end{array}
+\]
+Thus $S(b)=\sum (n+u_j)v_j^2=8294(m-5)$, and
+\[
+  D(b)=\sum (n+u_j)(n+u_j+1)d_j^2=32604m^2-326040m+973544.
+\]
+Writing $z=m-256\ge0$ gives
+\[
+             13D(b)-50mS(b)=9152z^2+2520804z+58196424>0.
+\]
+This gives the second bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply~\eqref{ray} at any maximizing $k$ to both polynomials in Lemma~\ref{trials}. Since $r>0$,
+\[
+                k\ge\frac{Q(q_b)}{Q(q_a)}>
+           \frac{50m/13}{48/(13m)}=\frac{25}{24}m^2.
+\]
+This holds in particular at the least maximizing history.
+\end{proof}
+
+\paragraph{Order 511.}
+At $m=256$ the unsimplified comparison is stronger. The exact quotients are $630988/43922483$ and $7182668/7279$, respectively. Their ratio is $78870153281161/1148240413$, strictly between $68\,687$ and $68\,688$. Integrality therefore forces $k\ge68\,688$.
+
+
+\section{Extreme zeros and the asymptotic obstruction}\label{zeros}
+
+The trial sequences let us work with rational constants at explicit orders. The classical theory of Laguerre zeros gives another useful consequence of the same endpoint test.
+
+\begin{corollary}\label{asym}
+Write $x_{m,1}<\cdots<x_{m,m}$ for the zeros of $L_m^{(1)}$ and $j_{1,1}$ for the first positive zero of the Bessel function $J_1$. Then
+\[
+ k_0(2,2m-1)\ge\frac{x_{m,m}}{x_{m,1}}
+ \quad(m\ge1),\qquad
+ \liminf_{m\to\infty}\frac{k_0(2,2m-1)}{m^2}
+ \ge\frac{16}{j_{1,1}^2}>\frac{16}{15}.
+\]
+\end{corollary}
+
+\begin{proof}
+Orthogonality to $\PP_{m-1}$ forces $m$ sign changes in $(0,\infty)$. Otherwise the product of the linear factors at the sign changes would have degree below $m$ and its product with $L_m$ would have a constant sign and nonzero integral. For any zero $a$, set $q=L_m/(y-a)$. Its degree is $m-1$, so $\E((y-a)q^2)=\E(L_m q)=0$. Thus $Q(q)=a$. Applying~\eqref{ray} to the first and last zero yields the ratio bound.
+
+These tests also give the exact extreme values of $Q$. The $m$ polynomials $q_a=L_m/(y-a)$ are independent by evaluation at the simple roots, so they span $\PP_{m-1}$. For $a\ne b$, orthogonality gives
+\[
+    a\E(q_a q_b)=\E(yq_a q_b)=b\E(q_a q_b).
+\]
+Both cross terms vanish. In this basis every quotient is a weighted average of the roots, with weights proportional to the squared coefficients times $\E(q_a^2)$.
+
+For parameter one and fixed zero index one the scaling in \cite[(18.15.17)]{dlmf} is $\nu=4m+4$. The asymptotic equality following (18.16.11) there and the expansion (18.16.14) with fixed index one give
+\[
+  x_{m,1}\sim j_{1,1}^2/\nu,\qquad
+  x_{m,m}=\nu+O(\nu^{1/3}).
+\]
+Division gives the claimed limit inferior bound. To check strictness without a decimal approximation, put $z=\sqrt{15}$. The series in \cite[(10.2.2)]{dlmf} gives
+\[
+ \frac{2J_1(z)}{z}=
+ \sum_{j\ge0}\frac{(-15/4)^j}{j!(j+1)!}
+ <\sum_{j=0}^4\frac{(-15/4)^j}{j!(j+1)!}=-\frac{11}{16384}.
+\]
+The next term is negative and the absolute ratio $15/[4(j+1)(j+2)]$ is below one for $j\ge1$. Since $2J_1(z)/z$ tends to one at zero, $j_{1,1}<\sqrt{15}$.
+\end{proof}
+
+The ratio is a necessary condition. It uses only the two endpoints of the allowed node set, discarding the spacing between its points. Determining how the integer grid constrains the first maximizing history beyond this test remains open. The companion result~\cite[Corollary 7]{comparison} identifies the same least history for optimal implicit linear multistep methods of order $2m$. Thus the lower bounds also apply to that class.
+
+\section{Verification and credits}
+The Lean theorem \texttt{Threshold.history\_obstruction} checks Theorem~\ref{main} and the failure of the universal prediction from the polynomial definition. It derives the two moments algebraically, using $U$ and an adjoint recurrence in place of integration. The companion lemmas are included in the checked dependencies. The example at order 511, Corollary~\ref{asym} and the transfer to implicit histories are additional paper conclusions. The accompanying independent arithmetic check recovers both trial sums and the example directly.
+
+ProgramComputer used OpenAI Codex for the argument, writing and formalization. Separate agent-assisted reviews covered the mathematics, formal scope and exposition.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{3pt}
+\bibitem{comparison}
+ProgramComputer, \emph{Two-stage monotonicity thresholds and implicit multistep coefficients}, 25 December 2026.
+\href{https://github.com/ProgramComputer/open-math-research/blob/16c8f7a08b7d539ceb0bf439a08601be47ea59d7/topics/two-stage-threshold/paper.pdf}{Manuscript}, Theorem 1, Sections 3--5.
+\href{https://doi.org/10.5281/zenodo.25646014}{Lean sources, doi:10.5281/zenodo.25646014}.
+
+\bibitem{dlmf}
+F.~W.~J. Olver et al., eds., \emph{NIST Digital Library of Mathematical Functions}, release 1.2.9, 15 December 2026.
+\href{https://dlmf.nist.gov/18.3\#T1}{Table 18.3.1},
+\href{https://dlmf.nist.gov/18.15.E17}{(18.15.17)},
+\href{https://dlmf.nist.gov/18.16\#iv}{\S18.16(iv)} and
+\href{https://dlmf.nist.gov/10.2.E2}{(10.2.2)}.
+
+\bibitem{lass}
+J. Lasserre, Bounding the support of a measure from its marginal moments, \emph{Proc. Amer. Math. Soc.} \textbf{139} (2011), 3375--3382.
+\href{https://arxiv.org/pdf/1011.0138v1\#page=5}{Preprint, Theorem 3.3}.
+\mbox{doi:10.1090/S0002-9939-2011-10865-7}.
+\bibitem{thesis}
+D.~I. Ketcheson, \emph{High Order Strong Stability Preserving Time Integrators and Numerical Wave Propagation Methods for Hyperbolic PDEs}, PhD dissertation, University of Washington, 2009.
+\href{https://faculty.washington.edu/rjl/students/ketcheson/thesis.pdf\#page=62}{Definition 4.2.1, pp.~40--41}.
+
+\bibitem{wiki}
+D.~I. Ketcheson, \href{https://mathwiki.kaust.edu.sa/david/More\%20absolute\%20monotonicity\%20conjectures?revision=60b31fb40700086d4f7225810447091afa9e3bb4}{More absolute monotonicity conjectures}, KAUST MathWiki, revision of 19 May 2012.
+
+\bibitem{glm}
+D.~I. Ketcheson, Computation of optimal monotonicity preserving general linear methods, \emph{Math. Comp.} \textbf{78} (2009), 1497--1513.
+\href{https://www.davidketcheson.info/assets/papers/2009_monotonicity-glms.pdf}{doi:10.1090/S0025-5718-09-02209-1}.
+
+\bibitem{err}
+D.~I. Ketcheson, \href{https://github.com/ketch/quarto-site/blob/46dda6148907188784015c68ed546adb857141c4/papers/2009_monotonicity-glms/index.qmd\#L14-L18}{Errata for the preceding article}, item 1, equations (12), (23) and the range after (24c).
+
+\bibitem{bresten}
+C. Bresten, S. Gottlieb, Z. Grant, D. Higgs, D.~I. Ketcheson and A. N\'emeth, Explicit strong stability preserving multistep Runge--Kutta methods, \emph{Math. Comp.} \textbf{86} (2017), 747--769.
+\href{https://www.davidketcheson.info/assets/papers/2017\_msrk.pdf}{doi:10.1090/mcom/3115}.
+\end{thebibliography}
+\end{document}
