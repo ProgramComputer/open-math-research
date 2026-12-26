@@ -1,4 +1,12 @@
-# Two extensions by one vertex
+# Deletion groups for Tuza’s inequality
+
+**Local theorem.** In any minimal counterexample, delete any one vertex. Mark the centers of odd wheels in what remains. Repeatedly mark the last vertex of a triangle with two marked vertices. [Theorem 1](marking.md) shows that every vertex must become marked. [Independent agent-assisted review](marking-review.md) passed.
+
+[Corollaries 9 and 10](marking.md#5-iterating-the-local-condition) give a polynomial-time sufficient test for Tuza’s inequality. Delete the unmarked group in the original graph and repeat, possibly changing the exceptional vertex. If the groups exhaust the graph, the inequality holds. In particular, one exceptional vertex suffices if every triangle in the remaining graph has two or more vertices with bipartite neighborhoods there.
+
+Run `python3 -B check_marking.py` here using Python 3 with assertions enabled. The [checker](check_marking.py) compares the largest admissible group with direct subset tests on all 1,024 labeled five-vertex graphs. It also checks the separating example for 2, 3, 5 and 10 copies. Expect five `PASS` lines. The proof is independent of these examples.
+
+## Earlier special cases
 
 In both results $G$ is a finite simple graph. We delete a single vertex $z$, place a condition on $G-z$, then prove $\tau(G)\le2\nu(G)$ for the original graph with **arbitrary** neighbors of $z$. Here $\tau$ is the least number of edges meeting all triangles and $\nu$ is the largest number of edge-disjoint triangles.
 
