@@ -6,6 +6,10 @@
 
 Run `python3 -B check_marking.py` here using Python 3 with assertions enabled. The [checker](check_marking.py) compares the largest admissible group with direct subset tests on all 1,024 labeled five-vertex graphs. It also checks the separating example for 2, 3, 5 and 10 copies. Expect five `PASS` lines. The proof is independent of these examples.
 
+## Packing away from one vertex
+
+The [unused-vertex theorem](apex/README.md) proves the inequality when some maximum packing misses a vertex with at least two neighbors in every packed triangle. Internal and external triangles can occur in the same packing. The proof uses local exchanges and a bipartite graph of the remaining demands.
+
 ## Equality for successive groups
 
 [Theorem 1 and Corollary 2](joint-local.md) extend the marking condition to a first failure of the inequality **together with** the proposed classification of equality. In particular, if deleting unmarked groups exhausts the graph, then equality holds exactly when every triangle component is a four-clique. The inequality still follows if deleting one more edge or the edges of one triangle first makes the test succeed. See [the source comparison](sources.md) for Ruilin Shi’s joint assertion.
