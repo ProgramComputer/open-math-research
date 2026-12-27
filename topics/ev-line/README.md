@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** for the line-network disproof [`EV.resolution`](lean/EResolution.lean). See the [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25691081.svg)](https://doi.org/10.5281/zenodo.25691081)
+
 On a line with three charging stations and one vehicle class, the number of uncharged vehicles rises at **every** station. At the last station, the unique optimal rate per vehicle rises by about 27.3% relative to its original value.
 
 | Vehicle counts in path order | Station 1 rate | Station 2 rate | Station 3 rate |
