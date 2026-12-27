@@ -1,0 +1,50 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "c12dba399cee63bffd1d149464604326dff422e72db0a267c541604a9db9ea53",
+    "blind-review.md": "3804b3ffcf0701add7f0ffcd8426dd65b21bdb73f626a81c13be67fee38cd790",
+    "export.json": "593a6b447efc0798b1094051245be0a99e179441393082caefe7357cdacb1e23",
+    "lean/EDeriv.lean": "015387e924d8726e30e93107776ca04a59b7ea25e79c204641e392565332bb2b",
+    "lean/EQuestion.lean": "a02d215ab5107e881d5e0682736d7060ce0a70f99f630d52dd642864bfec9e58",
+    "lean/EResolution.lean": "83660a854ad508a6e46a004a00471c2f92a34e64c61a5450b8024c4391ba1143",
+    "lean/ERoot.lean": "b48bf485f56ddb5862477dde1ac8a034f39d439e4fc0def92dbf7023169dfe14",
+    "lean/ESupport.lean": "981c871a40ac684c6995687c5fa9da2ef67c4019e7fcc7828ee3d845ccb5752a",
+    "lean/verify.sh": "9c7203d8686cbc63f65cacd9fb012850fb9a54e7ecdc90dd2c514524d642d284",
+    "literature.md": "34346d10f442a26a3d0579b841887f1d85a410b38f75739009434967e15f4126",
+    "review/reconstruction.md": "bd47b0015192ae118fc8df8a8544b0ab9d5e29a5619fc4600a7ee1508dd350c1",
+    "review/reproduce.py": "0ac1feb354ac4dfe1677a16c3f2bff50da5edb432a3f39a386fe22690d6319fd",
+    "statement.txt": "8e9285ddd6fe7f06091b2419dffa214f0e42920f3c5973e55542752d7304d11e",
+    "verification.md": "4c5dd25861d831e41fc107c487baf662ac78fb54541a90aca87227e5d8db1541",
+    "verify.py": "34714349ae79c5940eef651e15b17c3fc96ab8abb2993c8efd777c4a55f8b79d"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{eq:question}",
+    "\\label{thm:main}",
+    "\\label{cor:family}",
+    "1560",
+    "144/121",
+    "256/169",
+    "1936",
+    "1521",
+    "Aveklouris",
+    "Vlasiou",
+    "Zwart",
+    "10.1287/stsy.2021.0084",
+    "2004.05637v1",
+    "EV.resolution",
+    "common voltage floor",
+    "on paper only",
+    "OpenAI Codex"
+  ],
+  "excluded": [
+    "unproved conjecture",
+    "verification pending"
+  ],
+  "files": {
+    "paper.tex": "03e5d6c7e32a2a4f39733eef11d97fb7e88806003fae23595821da3ea2d9e0df",
+    "paper.pdf": "5198e6ec7e5f96a1214b49aaf90dbff9743cf3b0082ffd566c81d64c96ba0d5b"
+  }
+}
