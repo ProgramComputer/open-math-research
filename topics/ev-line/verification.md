@@ -46,3 +46,9 @@ The [statement](statement.txt) matched the first 29,746,400 bytes of the joint e
 ## Independent review
 
 The [reconstruction](review/reconstruction.md) recovers both sets of optimal rates without using the formal proof. A separate [blind reviewer](blind-review.md) checked the manuscript, readability, original question and formal coverage. Both reviews were agent-assisted. The two [rational checks](README.md#reproduce-the-checks) passed, giving the exact ratio $1936/1521$ and difference $6640/20449$.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25691081](https://doi.org/10.5281/zenodo.25691081) contains all 5 checked Lean files from [commit 7b28732](https://github.com/ProgramComputer/open-math-research/commit/7b287326da1567d89d2d54f94746fb54e8a87a83). The [research check](https://github.com/ProgramComputer/open-math-research/actions/runs/52130113003) and [publication check](https://github.com/ProgramComputer/open-math-research/actions/runs/52130384565) both reproduced the statement and proof hashes, axiom list and three kernel verdicts.
+
+The public ZIP has SHA-256 `7b36668f1c2dced249080394aeff8c3c0f7cb6d0d658d4da784a65a791187842`. The [independent archive review](archive-review.md) matched all 5 source files to the verified commit byte for byte. To check the archive, use the linked commit and the prerequisites above. Extract the ZIP into an empty directory, compare the 5 Lean files with the sources in `topics/ev-line/lean/`, and follow [the clean build steps](#clean-build-and-kernel-replay) with a fresh output directory. The checkout supplies the build driver and pinned dependencies.
