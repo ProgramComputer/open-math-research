@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Adding electric vehicles can increase the optimal\\charging rate per vehicle on a line}
+\author{ProgramComputer}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Does a busier line feeder always supply weakly less power to each uncharged vehicle under utility maximization? We disprove the conjecture of Aveklouris, Vlasiou and Zwart for their simplified AC model with station-specific voltage limits. On a path with three charging stations, the population grows at every station. At the last station the unique optimal rate per vehicle rises by more than a quarter. Two supporting inequalities certify the optima even in the conic relaxation. We also give examples with arbitrarily small relative voltage drops and with proportional fairness.
+\end{abstract}
+
+\section{The comparison question}
+
+A comparison between two charging populations could replace a second optimization by a bound. If every station gets busier, one might expect the power per vehicle to fall everywhere. Aveklouris, Vlasiou and Zwart use this property as a hypothesis in a convergence argument for a stochastic charging model \cite[Proposition 6.2]{fluid}. We study the deterministic allocation step.
+
+Write $p_{ij}(z)$ for the power per uncharged vehicle at station $i$ in class $j$ when the population vector is $z$. For a path starting at the feeder, the conjecture \cite[Definition 6.1 and following paragraph, p.~12, and \S6.1, p.~13]{fluid} asks whether, under the simplified AC equations,
+\begin{equation}\label{eq:question}
+ 0<y\le z \quad\Longrightarrow\quad p_{ij}(y)\ge p_{ij}(z)
+ \quad\text{for every }i,j.
+\end{equation}
+Inequalities between vectors are componentwise. The model permits a different lower voltage limit at each station \cite[(2.5), p.~5]{fluid}.
+
+\begin{theorem}\label{thm:main}
+On the path $0$--$1$--$2$--$3$ with feeder $0$, one class and common utility $u(p)=2\sqrt p$, there is a fixed network for which
+\[
+\begin{array}{c|rrr}
+\text{population}&p_1&p_2&p_3\\\hline
+ y=(24,1560,484)&9&9/4&144/121\\
+ z=(147,1764,507)&144/49&16/9&256/169
+\end{array}
+\]
+are the unique optimal rates in both the rank-one problem and its relaxation.
+Thus \eqref{eq:question} fails even with all counts strictly increasing.
+\end{theorem}
+
+The key is to keep the first and last voltages at their respective minima. Raising the middle voltage then increases the load that can be delivered at \emph{both} ends. To show that the optimizer actually makes this trade, we first price the station loads so that each proposed profile maximizes their weighted sum. We then choose the populations so that the marginal utilities agree with those prices up to a common factor. This reverses the usual order of the optimization and gives an exact certificate.
+
+\paragraph{Earlier work and scope.}
+A broader AC question appears in the first preprint of \cite[Definition 2, p.~5]{sharing}. The later version retains the definition. Aveklouris \cite[Chapter 5, p.~135 and \S5.12]{thesis} asks the line question and treats two load nodes. The example in \cite[\S6.1]{fluid} has a fork. Our third load lies on the same path as the other two. The journal article \cite[pp.~154--156]{journal} retains the model but omits the line conjecture. Its Lipschitz question is separate. We do not impose the common floor used in Chapter 6 of \cite[p.~176]{thesis}. Our disproof leaves that restriction undecided.
+
+\section{From line losses to station loads}
+
+In \cite[(2.1)--(2.6)]{fluid} take resistance and reactance one on each edge. For a population $n$ and rates $p$ write $L_i=n_i p_i$. Maximize
+\[
+ F_n(p)=\sum_{i=1}^3 n_i u(p_i),\qquad 0\le p_i\le10,\quad L_i\le4000.
+\]
+Each station has 2000 parking spaces. The utility is strictly increasing and strictly concave on $[0,\infty)$. Its derivatives on $(0,\infty)$ are $1/\sqrt p$ and $-1/(2p^{3/2})$, with the first tending to infinity at zero.
+
+Write $d_i$ for squared voltage and $x_i$ for the off-diagonal entry on edge $(i-1,i)$. Fix $d_0=238^2$. Impose the bounds
+\[
+ (216^2,192^2,192^2)\le (d_1,d_2,d_3)\le (238^2,238^2,238^2).
+\]
+The relaxation requires $x_i^2\le d_{i-1}d_i$, equivalent to positive semidefiniteness since both diagonals are positive. Rank one requires equality. Both the active and reactive loss on edge $i$ are
+$\ell_i=(d_{i-1}-2x_i+d_i)/2$. Consequently the balance at the receiving end of edge $i$ is
+\begin{equation}\label{eq:balance}
+ x_i-d_i=\sum_{j=i}^3 L_j+2\sum_{j=i+1}^3\ell_j .
+\end{equation}
+The incoming edge lies outside the subtree. Subtract the next equation from each of the first two and keep the last. This reversible operation gives
+\begin{equation}\label{eq:loads}
+ L_1=x_1-2d_1+x_2,\qquad
+ L_2=x_2-2d_2+x_3,\qquad L_3=x_3-d_3 .
+\end{equation}
+
+For a positive voltage vector $V=(U,a,b,c)$, set $d_i=V_i^2$ and $x_i=V_{i-1}V_i$. Then
+\begin{equation}\label{eq:volt}
+ L=(a(U-2a+b),\ b(a-2b+c),\ c(b-c)).
+\end{equation}
+In particular $U=238$, $a=216$, $c=192$ and $b=195,196$ give respectively
+\[
+ L^y=(216,3510,576),\qquad L^z=(432,3136,768).
+\]
+Division by the counts gives the rates in Theorem~\ref{thm:main}. All caps hold. These profiles have rank one, with the same two voltage floors active.
+
+\section{Two global certificates}
+
+\begin{lemma}[Supporting prices]\label{lem:support}
+Take a feasible profile as in \eqref{eq:volt} with $a^2,c^2$ at their lower bounds. For positive prices $A,B,C$, define
+\begin{align*}
+ D_1&= AU+(A+B)b-4Aa,\\
+ D_2&=(A+B)a+(B+C)c-4Bb,\\
+ D_3&=(B+C)b-2Cc.
+\end{align*}
+If $D_1,D_3\le0$ and $D_2=0$, this profile maximizes $A L_1+B L_2+C L_3$ over all relaxed feasible points.
+\end{lemma}
+\begin{proof}
+For any competing diagonal entries $d'_{i-1},d'_i$ and cross entry $x'_i$,
+\[
+ 2V_{i-1}V_i x'_i\le V_i^2d'_{i-1}+V_{i-1}^2d'_i .
+\]
+Indeed the arithmetic--geometric mean inequality gives the bound using $(x'_i)^2\le d'_{i-1}d'_i$. The chosen profile attains equality. In the priced sum from \eqref{eq:loads}, the coefficients of the three cross entries are $A,A+B,B+C$. They are positive, so we may bound each entry from above. For example, the coefficient of $d'_1$ becomes
+$AU/(2a)+(A+B)b/(2a)-2A=D_1/(2a)$.
+Collecting all three coefficients and subtracting the value at the chosen profile bounds the gain by
+\[
+ \frac{D_1}{2a}(d'_1-a^2)+\frac{D_2}{2b}(d'_2-b^2)
+    +\frac{D_3}{2c}(d'_3-c^2).
+\]
+The feeder term cancels. The first and last differences are nonnegative, and the middle coefficient vanishes. The gain is at most zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First choose $B,C$ and solve $D_2=0$, so $A=(4Bb-(B+C)c)/a-B$. The following two integer rows verify the hypotheses of Lemma~\ref{lem:support}.
+\[
+\begin{array}{c|rrr|rrr}
+ b&A&B&C&D_1&D_2&D_3\\\hline
+ 195&16&32&44&-656&0&-2076\\
+ 196&28&36&39&-4984&0&-276
+\end{array}
+\]
+For a price $k$ in a row the corresponding rate is $p=(48/k)^2$. The common factor $48$ makes all six counts $n_i=L_i(k/48)^2$ integral and keeps them below the parking limits. Thus $u'(p)=k/48$. More explicitly, for any competing rate $q\ge0$,
+\[
+ k(q-p)-48\bigl(u(q)-u(p)\bigr)=k(\sqrt q-\sqrt p)^2.
+\]
+Multiply by the corresponding population and sum. The priced load gain is nonpositive by the lemma. So is the utility gain, with equality possible only if every rate agrees. The two profiles are rank-one feasible, so the comparison applies to both programs. Finally
+\[
+ \frac{p_3(z)}{p_3(y)}=\left(\frac{44}{39}\right)^2=\frac{1936}{1521}>\frac54 .
+\]
+\end{proof}
+
+
+\section{How small can the voltage drops be?}
+
+The two active floors are essential to our certificate. A large fractional separation between them is unnecessary. The same prices also show why changing the fairness objective need not restore monotonicity.
+
+\begin{corollary}\label{cor:family}
+For either $u(p)=2\sqrt p$ or proportional fairness $u(p)=\log p$ on positive rates, there are counterexamples to \eqref{eq:question} with a strict reversal at station 3 and arbitrarily small relative voltage drops. In each example the populations are integral and increase strictly at all three stations.
+\end{corollary}
+\begin{proof}
+Take any integer $t\ge192$. Set $U=t+46$, $a=t+24$ and $c=t$. Use lower limits $(a^2,c^2,c^2)$ and upper limits $U^2$. Write $b=t+j$ and use the following two profiles. The prices solve $D_2=0$ for $A$.
+\[
+\begin{array}{c|ccc|ccc}
+j&A&B&C&L_1&L_2&L_3\\\hline
+3&20-864/a&32&44&a&18(t+3)&3t\\
+4&33-1080/a&36&39&2a&16(t+4)&4t
+\end{array}
+\]
+For each row $A\ge B/2$. Hence $D_1=B(t+j)-A(2t+50-j)<0$ since $3j<50$. Also $D_3=(B-C)t+(B+C)j$ is negative at $192$ and decreases thereafter.
+
+Scale the three prices by the same $a$ to obtain positive integers $k_i$. For square-root utility take $m=2$, and for log utility take $m=1$. Set $p_i=k_i^{-m}$ and $n_i=L_i k_i^m$. Each population is integral and $u'(p_i)=k_i$. Choose common parking and load limits above both rows of demands and a rate cap of two. Lemma~\ref{lem:support} and the strict tangent inequality for each utility prove optimality and uniqueness as before. For the logarithm a zero rate has value $-\infty$.
+
+At the first station both the price and load increase, since $13-216/a>0$. At the second station $16\cdot36=18\cdot32$ and $t+4>t+3$, so the count increases for $m=1$ and hence for $m=2$. At the last station $4\cdot39^m>3\cdot44^m$ for both exponents. Yet the price there falls and the rate rises by the factor $(44/39)^m$. Finally $(U-c)/U=46/(t+46)$ tends to zero.
+\end{proof}
+
+\section{Scope and verification}
+
+The comparison fails for a deterministic optimization under the simplified AC equations. It does not follow that the fluid limit fails to converge. No assertion is made about general AC power flow, field performance or a common voltage floor. The family changes network data and counts with $t$.
+
+For the exact witness in Theorem~\ref{thm:main}, the Lean theorem \texttt{EV.resolution} proves the existence of a violation directly from the balance, rank, utility and optimization conditions. The formal comparison includes every real feasible competitor. Corollary~\ref{cor:family} is proved on paper only. The accompanying package includes \texttt{lean/verify.sh} for the formal proof and \texttt{verify.py} for rational checks of the tables.
+
+\paragraph{Credits.}
+ProgramComputer conducted this work with OpenAI Codex. AI assistance included literature searches, inverse design of the examples, proof development, Lean formalization, manuscript preparation and independent agent-assisted review.
+
+\begin{thebibliography}{9}
+\bibitem{sharing}
+A. Aveklouris, M. Vlasiou and B. Zwart, \emph{A stochastic resource-sharing network for electric vehicle charging}.
+\href{https://arxiv.org/pdf/1711.05561v1\#page=5}{Version 1}, 15 November 2017, p.~5.
+See also \href{https://arxiv.org/pdf/1711.05561v3\#page=5}{version 3}, 16 January 2019.
+doi:10.1109/TCNS.2019.2915651.
+
+\bibitem{thesis}
+A. Aveklouris, \emph{Layered stochastic networks with limited resources},
+PhD dissertation, Eindhoven University of Technology, 28 January 2020.
+\href{https://pure.tue.nl/ws/portalfiles/portal/145233555/20200128_Aveklouris.pdf\#page=146}{Chapter 5, Definition 5.6.1 and following paragraph}, p.~135.
+
+\bibitem{fluid}
+A. Aveklouris, M. Vlasiou and B. Zwart, \emph{A fluid model of an electric vehicle charging network}, arXiv:2004.05637v1, submitted 12 April 2020.
+\href{https://arxiv.org/pdf/2004.05637v1\#page=5}{Equations (2.1)--(2.7)}, pp.~5--6, and
+\href{https://arxiv.org/pdf/2004.05637v1\#page=12}{Definition 6.1 and conjecture}, pp.~12--13.
+doi:10.48550/arXiv.2004.05637.
+
+\bibitem{journal}
+A. Aveklouris, M. Vlasiou and B. Zwart, \emph{A fluid model of an electric vehicle charging network},
+\emph{Stochastic Systems} \textbf{12} (2022), 151--180.
+\href{https://ris.utwente.nl/ws/portalfiles/portal/283186164/stsy.2021.0084.pdf\#page=6}{Model on pp.~154--156}.
+doi:10.1287/stsy.2021.0084.
+\end{thebibliography}
+\end{document}
