@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{A sharp square-root response in electric vehicle\\charging under AC constraints}
+\author{ProgramComputer}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aveklouris, Vlasiou and Zwart asked whether the optimal aggregate charging power is locally Lipschitz in the vehicle populations in their simplified AC model. We give a negative answer on a tree with four charging stations, one vehicle class and strictly concave square-root utility. Two population paths agree to first order, yet their unique optimal powers separate linearly. Supporting linear functionals certify both optima even in the conic relaxation. We also prove a matching local H\"older bound of exponent $1/2$ for square-root utility over a general convex capacity region with population-dependent caps.
+\end{abstract}
+
+\section{The sensitivity question}
+A fluid model treats the number of vehicles awaiting charge at each station as a real variable. A bound on how much a small input error can change optimal power would let one control the difference between two evolving systems. Aveklouris, Vlasiou and Zwart use such a bound in their uniqueness argument for the linearized model. For their simplified AC model, they prove continuity and ask whether one can dispense with an additional multiplier hypothesis in a Lipschitz estimate \cite[\S3, p.~158, after Lemma~3.1]{journal}.
+
+Write $\Lambda(z)$ for the vector of optimal aggregate powers at population $z$. At each strictly positive $z_*$, the question is whether there exist $K,\delta>0$ such that
+\begin{equation}\label{eq:question}
+ \norm{\Lambda(y)-\Lambda(z)}_1 \le K\norm{y-z}_1
+ \quad\text{if }\norm{y-z_*}_1,\norm{z-z_*}_1<\delta .
+\end{equation}
+The two inputs can both move. This distinction is essential. Even a bound with one input fixed at $z_*$ would not imply \eqref{eq:question}. All norms in a fixed finite dimension give the same local property.
+
+\begin{theorem}\label{thm:main}
+For the network in Section~\ref{sec:fork}, \eqref{eq:question} fails at
+$z_*=(9/2,20,324/25,324/25)$. The optimizers at the two populations in each violating pair have rank-one voltage witnesses and are unique in aggregate power even in the relaxed problem~(2.7) of \cite{journal}.
+\end{theorem}
+
+\paragraph{Idea.}
+The two leaves of a fork can exchange power to first order while their total changes only to second order. Put the two upstream buses at their voltage floors and charge their vehicles at the maximum rate. The same limiting allocation then admits different supporting prices. We use this freedom to change how many vehicles must be present to induce a given exchange. Matching the first derivatives of the two population paths cancels their leading difference without cancelling the power exchange. This is the two-path mechanism familiar from Robinson's parametric optimization example \cite[Example~3.1]{regularity}. Here we realize it with fixed electrical data and the populations as the only parameters.
+
+The journal permits a nonincreasing resistance-to-reactance ratio along each path. The earlier thesis \cite[pp.~128--129]{thesis} and preprint \cite[pp.~7--8]{preprint} assume a constant ratio in their continuity sections. Our example leaves the constant-ratio question open. Our conclusion concerns the allocation estimate. It does not establish nonuniqueness of a fluid trajectory.
+
+\section{A fork and its feasible powers}\label{sec:fork}
+Use buses $0,1,2,3,4$ and edges $01,12,23,24$. Bus 0 is the feeder. Every resistance is one. Reactance is $1/2$ on $01$ and one elsewhere. The ratios on both paths are $2,1,1$. The feeder voltage magnitude is 18. At the four other buses the minimum magnitudes are $14,10,8,8$ and the maximum is 18. Each has 100 parking spaces and power limit 100. The per-vehicle limit is one. For our single class take $u(p)=2\sqrt p$. It is continuous at zero, strictly increasing and strictly concave, with derivatives $1/\sqrt p$ and $-1/(2p^{3/2})$ for $p>0$. Its marginal utility tends to infinity at zero.
+
+Here are the equations from \cite[\S2.4, (2.1)--(2.7)]{journal} in these data. At positive $z$ maximize
+\[
+ F_z(X)=\sum_{i=1}^4 z_i u(X_i/z_i)=2\sum_{i=1}^4\sqrt{z_i X_i},
+ \qquad 0\le X_i\le \min(z_i,100).
+\]
+Write $D_i$ for the squared voltages and $E_{ij}$ for the edge entries. Set $D_0=324$ and impose the squared voltage limits. In the relaxation $E_{ij}^2\le D_iD_j$. Equality gives the rank-one condition because the diagonals are positive.
+
+On each edge below bus 1, both active and reactive loss equal
+$H_{ij}=(D_i-2E_{ij}+D_j)/2$. Put $H=H_{23}+H_{24}$. The balances are
+\begin{align}
+ E_{01}-D_1&=X_1+X_2+X_3+X_4+\tfrac32(H_{12}+H),\label{eq:flow}\\
+ E_{12}-D_2&=X_2+X_3+X_4+2H,\nonumber\\
+ E_{2i}-D_i&=X_i\qquad(i=3,4).\nonumber
+\end{align}
+The factor $3/2$ adds the active loss and half the reactive loss. Each equation uses losses strictly below its receiving bus.
+
+\begin{lemma}[Power exchange]\label{lem:loads}
+For $|s|\le 1/100$ take voltages $(18,14,10,9+4s,9-4s)$ and their pairwise products on edges. The balances give
+\[
+ X(s)=(9/2+8s^2,20,L(s),L(-s)),\qquad L(s)=9-32s-16s^2 .
+\]
+\end{lemma}
+\begin{proof}
+The leaf with voltage $9+4s$ draws $(9+4s)(1-4s)$. Also $H_{12}=8$ and $H=1+16s^2$. Thus $X_2=40-(18-32s^2)-2H=20$, and
+$X_1=56-20-(18-32s^2)-3(9+16s^2)/2$. The voltages meet the limits.
+\end{proof}
+
+\section{Certifying the exchange}
+A supporting price $k_i$ bounds the utility gain at bus $i$ by $k_i$ times its change in power. For an interior allocation the price must be $\sqrt{z_i/X_i}$. We therefore select prices first and then set $z_i=X_i k_i^2$. At a capped bus $X_i=z_i$ the marginal utility is one and the power can only decrease. Any price at most one then gives the same upper bound.
+
+The free price parameter $f$ lets us change the slope of the population path. As the two signs in Lemma~\ref{lem:price} below show, both voltage floors have strictly negative coefficients at $s=0$ precisely when $4/51<f<11/116$. We choose two simple rationals inside this interval which also keep the upstream prices below one.
+
+For $f\in\{9/100,17/200\}$ put
+\begin{align*}
+ A&=\tfrac65\,4f(1-s^2), & B&=\tfrac65\,\tfrac{4+f}{5}(1-s^2),\\
+ C(s)&=\tfrac65(1-s)(1+fs), & N_f(s)&=L(s)C(s)^2 .
+\end{align*}
+Write $k=(A,B,C(s),C(-s))$ and
+$Z_f(s)=(9/2+8s^2,20,N_f(s),N_f(-s))$.
+For $|s|\le 1/100$, $0<A,B<1$, $1<C(\pm s)<2$ and $0<L(\pm s)<10$, so all populations lie strictly between 0 and 100. Lemma~\ref{lem:loads} gives feasibility.
+
+\begin{lemma}[Support on the whole relaxed region]\label{lem:price}
+For either choice of $f$ and every $|s|\le 1/100$, every feasible $Y$ at $Z_f(s)$ satisfies $k\cdot Y\le k\cdot X(s)$.
+\end{lemma}
+\begin{proof}
+Let $v_3=9+4s$, $v_4=9-4s$ and $P_i=k_i-A/4$ for $i=3,4$. Eliminate the powers in $k\cdot Y$ by \eqref{eq:flow}, using the competitor's voltage entries. This gives
+\begin{align*}
+ k\cdot Y={}& A(E_{01}-7D_1/4)+(B+A/2)E_{12}-3(B-A/4)D_2\\
+ &+\sum_{i=3,4}[(k_i+B-A/2)E_{2i}-P_iD_i].
+\end{align*}
+For any positive reference voltages $a,b$, the determinant inequality implies
+$2abE_{ij}\le b^2 D_i+a^2 D_j$ by the arithmetic-geometric mean inequality. Equality holds at the proposed profile when $a,b$ are its endpoint voltages. Apply this inequality to the four positive edge coefficients. We chose the prices to make
+\[
+ k_i+B-A/2=(v_i/5)P_i,\qquad P_i>0 .
+\]
+Indeed $P_3=\tfrac65(1-f)(1-s)$ and $P_4=\tfrac65(1-f)(1+s)$. Thus each leaf contributes at most $v_i^2 P_iD_2/100$. The coefficients of $D_3,D_4$ cancel, as they must because neither leaf is at a floor.
+
+After subtracting the value at the proposed profile, the upper bound is
+$g_1(D_1-196)+g_2(D_2-100)$ with
+\begin{align*}
+ g_1&=\tfrac{18}{28}A+\tfrac{10}{28}(B+A/2)-\tfrac74 A
+      =(5B-13A)/14,\\
+ g_2&=\tfrac{14}{20}(B+A/2)+\tfrac{v_3^2 P_3+v_4^2 P_4}{100}-3(B-A/4).
+\end{align*}
+Both coefficients are negative. For the first use $5B-13A=\tfrac65(4-51f)(1-s^2)$. For the second, $v_3^2P_3+v_4^2P_4=\tfrac65(1-f)(162-112s^2)$. Substitution gives
+\[
+ g_2=\tfrac65\big[(-22+232f)/100+(72-282f)s^2/100\big].
+\]
+The constant inside the brackets is at most $-7/625$, and the correction is at most $1/10000$. Both diagonal differences are nonnegative. This proves the bound.
+\end{proof}
+
+\begin{corollary}\label{cor:unique}
+$\Lambda(Z_f(s))=X(s)$ in both programs.
+\end{corollary}
+\begin{proof}
+The supporting prices bound the total gain by $k\cdot(Y-X(s))\le0$. Strict concavity makes this strict whenever a coordinate differs. The proposed profile has rank one on every edge.
+\end{proof}
+
+\section{Matching the populations}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At $s=0$ both populations are $z_*$. Multiplying the leaf power by the squared price gives
+\[
+ N_f(s)=\tfrac{36}{25}\big[9-(50-18f)s+O(s^2)\big].
+\]
+Indeed, $L'(0)=-32$ and the derivative of $(1-s)^2(1+fs)^2$ at zero is $-2+2f$. The two slope factors are $48.38$ and $48.47$. Put
+\[
+ \rho=\frac{4838}{4847},\qquad y(t)=Z_{9/100}(t),\qquad
+ z(t)=Z_{17/200}(\rho t).
+\]
+For $0<t\le1/100$ the populations differ at bus~1 by $8(1-\rho^2)t^2>0$. They agree at bus~2. The slope ratio cancels the linear terms at both leaves, so $\norm{y(t)-z(t)}_1=O(t^2)$, with a uniform constant since the formulas are polynomials.
+
+By Corollary~\ref{cor:unique} the power difference is $X(t)-X(\rho t)$. Subtracting the third coordinate from the fourth cancels the quadratic terms, so
+\[
+ \norm{X(t)-X(\rho t)}_1\ge64(1-\rho)t>t/10 .
+\]
+Thus the ratio in \eqref{eq:question} is unbounded in every neighborhood of $z_*$. More generally no two-point H\"older bound of exponent $\alpha>1/2$ holds there, since $t^{2\alpha}=o(t)$.
+\end{proof}
+
+\paragraph{The additional hypothesis in the literature.}
+The support calculation has positive edge coefficients even at the center. The full hypothesis of \cite[Lemma~3.1(ii)]{journal} asks for positive determinant multipliers at \emph{every} positive population. To see why it cannot apply here, start at voltages $(18,15,13,25/2,25/2)$. The loads from \eqref{eq:flow} are $(129/8,13,25/4,25/4)$. Decrease all four edge products slightly, keeping the diagonals fixed, and recompute the loads. They remain positive and below 100, and all four determinant inequalities become strict. Take these new loads as the population. All caps are attained, so this is an optimum of (2.7). This auxiliary optimum has slack edge blocks. It illustrates why the assertion on p.~156 of \cite{journal} about exactness of the relaxation should not be used to infer that every optimal voltage witness must have rank one when charging caps bind. The proof of Theorem~\ref{thm:main} exhibits rank-one witnesses directly.
+
+Positive determinant multipliers at a different optimum for the auxiliary population are impossible as well. The supporting plane to each active determinant constraint is strict at a positive definite block. Indeed the gradient of the negative determinant pairs with a displacement to a positive definite matrix $P$ as $-\mathrm{tr}(\mathrm{adj}(W)P)<0$, since an active edge block $W$ has a nonzero positive semidefinite adjugate and determinant zero. The first-order optimality equations with such a multiplier would therefore give a strict loss at the constructed optimum.
+
+\section{The matching exponent}
+The cancellation above raises a natural question. Can the response be even less regular? For the square-root objective in the relaxed model, one can always recover exponent $1/2$ on the positive orthant.
+
+\begin{theorem}\label{thm:upper}
+Let $Q\subset[0,M]^n$ be compact and convex with $0\in Q$, $M>0$. For $z>0$ maximize $F_z(X)=2\sum_i\sqrt{z_iX_i}$ on $Q$ subject to $X_i\le c_i z_i$, for fixed $c_i>0$. The unique maximizer is locally H\"older continuous of exponent $1/2$.
+\end{theorem}
+\begin{proof}
+Existence follows from compactness and uniqueness from strict concavity. Fix a box $0<m\le z_i,w_i\le b$. Write $X,Y$ for the respective optimizers and $d=\norm{z-w}_\infty<m$. Scaling by $r=1-d/m$ sends each feasible set into the other. Indeed $rw_i\le w_i-d\le z_i$, and scaling toward zero preserves $Q$.
+
+The second derivative in coordinate $i$ is $-\sqrt{z_i}/(2X_i^{3/2})$ at positive arguments. Thus $F_z$ is strongly concave with constant $\mu=\sqrt m/(2M^{3/2})$, by continuity also at zero. Applying the midpoint inequality to $X,rY$ and using optimality yields
+\[
+ \frac{\mu}{4}\norm{X-rY}_2^2\le F_z(X)-F_z(rY).
+\]
+Add the analogous inequality for $Y,rX$. Since $F_z(rY)=\sqrt r F_z(Y)$, the right side of the sum is at most
+\[
+ |F_z(X)-F_w(X)|+|F_z(Y)-F_w(Y)|
+ +(1-\sqrt r)\big(F_z(Y)+F_w(X)\big).
+\]
+This is at most $2n\sqrt{M/m}\,d+4n\sqrt{bM}\,d/m$, using $|\sqrt{z_i}-\sqrt{w_i}|\le d/(2\sqrt m)$ and $1-\sqrt r\le d/m$. Hence $\norm{X-rY}_2=O(\sqrt d)$. The remaining distance $\norm{rY-Y}_2$ is at most $\sqrt n M d/m$.
+\end{proof}
+
+For (2.7), project the relaxed region without the population caps onto the loads. Station limits bound the loads. Voltage bounds and the edge determinant inequalities bound all matrix entries, so the projected set is compact. The linear and positive semidefinite constraints give convexity, and constant feeder voltage realizes zero. Theorem~\ref{thm:upper} therefore applies to this network. Together the two theorems give the sharp local exponent at $z_*$ for the relaxed optimizer.
+
+\section{Verification and scope}
+The Lean theorem \texttt{Sens.resolution} proves Theorem~\ref{thm:main} over the reals from the balance, feasibility and utility conditions. It uses the explicit bounds $\norm{y(t)-z(t)}_1\le2010t^2$ and $\norm{\Lambda(y(t))-\Lambda(z(t))}_1>t/10$. The exponent extension and Theorem~\ref{thm:upper} are on paper only. The accompanying files \texttt{lean/verify.sh} and \texttt{review/reproduce.py} check the formal proof and an independent rational reconstruction, respectively. The example is a mathematical sensitivity test. It makes no prediction about the prevalence of such operating conditions.
+
+\paragraph{Credits.}
+ProgramComputer conducted this work with OpenAI Codex. AI assistance included source searches, construction, mathematical analysis, Lean formalization, manuscript preparation and independent agent-assisted review.
+
+\begin{thebibliography}{9}
+\bibitem{thesis}
+A. Aveklouris, \emph{Layered stochastic networks with limited resources},
+PhD thesis, Eindhoven University of Technology, 28 January 2020.
+\href{https://pure.tue.nl/ws/portalfiles/portal/145233555/20200128_Aveklouris.pdf\#page=139}{Chapter 5, \S5.3}, pp.~128--129.
+\bibitem{preprint}
+A. Aveklouris, M. Vlasiou and B. Zwart, \emph{A fluid model of an electric vehicle charging network}, 12 April 2020.
+\href{https://arxiv.org/pdf/2004.05637v1\#page=7}{arXiv:2004.05637v1, \S3}, pp.~7--8.
+\bibitem{journal}
+A. Aveklouris, M. Vlasiou and B. Zwart, \emph{A fluid model of an electric vehicle charging network},
+\emph{Stochastic Systems} \textbf{12} (2022), 151--180.
+\href{https://ris.utwente.nl/ws/portalfiles/portal/283186164/stsy.2021.0084.pdf\#page=9}{Conjecture following Lemma~3.1, p.~158}. doi:10.1287/stsy.2021.0084.
+\bibitem{regularity}
+P. Mestres, A. Allibhoy and J. Cort\'es, \emph{Regularity properties of optimization-based controllers}, 6 August 2024.
+\href{https://arxiv.org/pdf/2311.13167v5\#page=9}{arXiv:2311.13167v5, Example~3.1}.
+\end{thebibliography}
+\end{document}
