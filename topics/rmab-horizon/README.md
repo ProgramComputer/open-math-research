@@ -4,6 +4,8 @@
 
 **Formal verification** 🟩 Full · Lean 4.37.1. [Statement](lean/BClaim.lean), [proof](lean/BResolution.lean) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25733458.svg)](https://doi.org/10.5281/zenodo.25733458)
+
 [Paper and proof (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Review](blind-review.md) · [Literature](literature.md) · [Issue #824](https://github.com/ProgramComputer/open-math-research/issues/824)
 
 ## Why the horizon cannot work
