@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "da126a308ae6ef1ea569f18201ff4a2dc22e77e184cabf7c90248366e58afd40",
+  "declaration_count": 8375,
+  "reachable_declarations": 8375,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Bandit.resolution : Bandit.Counterexample"
+}
