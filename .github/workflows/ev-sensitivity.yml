@@ -1,0 +1,58 @@
+name: AC charging sensitivity
+on:
+  pull_request:
+    branches: [research, main]
+    paths:
+      - 'topics/ev-line/lean/EQuestion.lean'
+      - 'topics/ev-line/lean/ERoot.lean'
+      - 'topics/ev-line/lean/EDeriv.lean'
+      - 'shared/lean/release-4.37.1/**'
+      - 'shared/lean/publication/audit_export.py'
+      - 'topics/ev-sensitivity/lean/**'
+      - 'topics/ev-sensitivity/verify.py'
+      - 'topics/ev-sensitivity/review/reproduce.py'
+      - 'topics/ev-sensitivity/*export.json'
+      - 'topics/ev-sensitivity/*statement.txt'
+      - '.github/workflows/ev-sensitivity.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Check the two paths by exact arithmetic
+        working-directory: topics/ev-sensitivity
+        run: |
+          python3 -B verify.py
+          python3 -B review/reproduce.py
+      - name: Install pinned stable Lean and its independent checker
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl --fail --location --retry 3 -o lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo 'dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  lean.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build the statement, prove it and replay the closed export
+        env:
+          LEAN_NUM_THREADS: 4
+          USE_MATHLIB_CACHE: "1"
+        run: |
+          bash topics/ev-sensitivity/lean/verify.sh "$RUNNER_TEMP/ev-sensitivity-check"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ev-sensitivity-audit
+          path: |
+            ${{ runner.temp }}/ev-sensitivity-check/*.txt
+            ${{ runner.temp }}/ev-sensitivity-check/*.log
+            ${{ runner.temp }}/ev-sensitivity-check/*summary.json
+            ${{ runner.temp }}/ev-sensitivity-check/*solution.ndjson
+
+      - name: Compare the Linux theorem, statement, axioms and exact export hashes
+        run: |
+          cmp topics/ev-sensitivity/export.json "$RUNNER_TEMP/ev-sensitivity-check/summary.json"
+          cmp topics/ev-sensitivity/statement.txt "$RUNNER_TEMP/ev-sensitivity-check/statement.log"

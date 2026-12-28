@@ -21,6 +21,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Local–global precedence for single-machine scheduling with power costs](topics/power-order/README.md) | Proof of Conjecture 1 for all positive real exponents | 🟩 Full · Lean 4.37.1 |
 | [Worst demand splits for selfish routing with heterogeneous latencies](topics/heterogeneous-routing/README.md) | Proof of equal-demand maximality and characterization of all ties | 🟩 Full · Lean 4.37.1 |
 | [Weighted online matching without duration samples](topics/reusable-matching/README.md) | Proof of a uniform gain over half, even against the occupancy linear program | 🟩 Full · Lean 4.37.0 |
+| [Optimal AC charging power can fail to be locally Lipschitz](topics/ev-sensitivity/README.md) | Disproof of the aggregate allocation conjecture on a four-station tree | 🟩 Full · Lean 4.37.1 |
 | [Adding vehicles can increase the charging rate per vehicle on a line](topics/ev-line/README.md) | Disproof of AC allocation monotonicity with station-specific voltage limits | 🟩 Full · Lean 4.37.1 |
 | [Plant optimality in offset-free economic MPC](topics/plant-optimality/README.md) | Disproof of Conjecture 2 of Faulwasser and Pannocchia by identical runs with arbitrarily large losses | 🟩 Full · Lean 4.37.0 |
 | [Uniform noise gains for nonlinear predictive control](topics/uniform-mpc/README.md) | Disproof for unrestricted ambient estimates, proof on the stated domain even with varying horizons | 🟩 Full · Lean 4.37.0 |
