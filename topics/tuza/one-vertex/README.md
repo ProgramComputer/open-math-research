@@ -1,5 +1,7 @@
 # Deletion groups for Tuza’s inequality
 
+The [matching transfer results](transfer/README.md) give sufficient conditions for a factor-two cover after adding a vertex and restoring a matching. They also give a twenty-triangle packing where a linear test fails but a direct choice of edges succeeds. These are reviewed partial results without formal verification.
+
 **Local theorem.** In any minimal counterexample, delete any one vertex. Mark the centers of odd wheels in what remains. Repeatedly mark the last vertex of a triangle with two marked vertices. [Theorem 1](marking.md) shows that every vertex must become marked. [Independent agent-assisted review](marking-review.md) passed.
 
 [Corollaries 9 and 10](marking.md#5-iterating-the-local-condition) give a polynomial-time sufficient test for Tuza’s inequality. Delete the unmarked group in the original graph and repeat, possibly changing the exceptional vertex. If the groups exhaust the graph, the inequality holds. In particular, one exceptional vertex suffices if every triangle in the remaining graph has two or more vertices with bipartite neighborhoods there.

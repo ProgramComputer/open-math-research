@@ -1,0 +1,6 @@
+F 20 9 Tbf NZc RSa TWd KNi LQh LYb PSg Tae
+F-M 15 9 Lbh Nci Rae Sag Tad Tbe Tcf Ybf Zcd
+K 24 9 aex Tbf RSa LYb Nci Tad Zcd bhx cfx
+G 29 12 Tbf cdx bex KNi LQh LYb NZc PSg RSa TWd Tae agx
+incidence matching 10
+cover 16 KN LQ LY NZ PS RS TW ad ae ag be bf bh cd cf ci

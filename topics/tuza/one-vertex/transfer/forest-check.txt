@@ -1,0 +1,8 @@
+n maximum-families theorem-families contacts free-leg alternate head-triangle deficit-parts deficit-size>=3 max-deficit-size
+1 2 2 0 0 0 0 0 0 0
+2 5 5 0 0 0 0 0 0 0
+3 20 20 0 0 0 0 0 0 0
+4 138 138 6 6 4 0 0 0 0
+5 1608 1608 186 180 147 0 6 0 2
+6 31646 31458 6834 6462 6034 246 330 0 2
+7 1058562 1036520 356062 330280 341810 33582 20676 1440 4

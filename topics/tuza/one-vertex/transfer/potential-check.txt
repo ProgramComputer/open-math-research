@@ -1,0 +1,4 @@
+r q edges(F) triangles(F) triangles(K) triangles(G) all-bases switched
+1 84 337 201 252 285 133 121
+2 114 472 276 342 390 196 166
+13 444 1957 1101 1332 1545 889 661

@@ -1,0 +1,50 @@
+# Moving a triangle cover across a matching
+
+**Partial theorems for [Tuza's conjecture](https://github.com/ProgramComputer/open-math-research/issues/343).** ⬜ None · No Lean or Rocq proof. These research notes give sufficient conditions and obstructions to particular methods. The general transfer and the factor-two conjecture remain open here.
+
+## What has to be transferred?
+
+Write $\nu$ for the maximum number of edge-disjoint triangles and $\tau$ for the fewest edges meeting all triangles. In the [stronger question in TUZA-29](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-29/B/transfer/question.md#L17), let $F$ be a finite simple graph, $M$ a matching outside a set $U$ of heads, and $x$ a new vertex adjacent exactly to $U$. Suppose removing $M$ preserves the packing number $q$, and every maximum packing in $F-M$ uses all head edges. Must $\tau(F+xU)\le2q$? Buying the spokes back to the matching endpoints gives the reason for the question in the original reduction.
+
+Here we require a maximum packing in $F-M$ with exactly two heads per triangle. Each such triangle has a head edge called its base, and two legs to an exterior vertex. We call this triangle the owner of its edges. The challenge is to pay for all one-head triangles, called contacts, along with the triangles on the bases. Keeping every base can cost too much, as the [two odd cycles](rows.md) illustrate.
+
+## Which hypotheses suffice?
+
+| Result | What it permits | Review |
+|---|---|---|
+| [A forest of contact labels](forest.md) | Arbitrary head graph when each owner sees at most one exterior contact label outside the matching. A more general two-label test is in the note. | [Proof and finite checks](forest-review.md) |
+| [Switching according to the boundary](potential-scope.md) | Independent active heads, with triangles among heads allowed, whenever a suitable set of bases can switch to legs. The [weight criterion](potential.md) gives a sufficient linear test. | [Proof and scope](potential-review.md) |
+| [Ordering the active heads](ordered.md) | Triangle-free heads, independent active heads and no packing gain from adjoining the new vertex after deleting the matching. Under these assumptions the result includes every instance with at most two active heads and larger systems satisfying a local order test. | [Proof and 354 chains](ordered-review.md) |
+| [Repairing the matching one tip at a time](terminal.md) | Under the same packing and independence assumptions, no order is needed when the specified reachable directed cycles are absent. This is the underlying matching argument. | [Proof and matching checks](terminal-review.md) |
+
+A head is active when it occurs on a contact outside the matching. The [nine-owner cycle](terminal.md#the-proposed-incidence-bound-can-fail-on-a-directed-cycle) defeats the original matching lift. The ordered construction covers it. The [separating family](potential.md#4-a-family-separating-the-criteria) defeats both simple orders and requires an unbounded extra cost if all bases are kept. The linear test succeeds there. Finally, the [four-swap grid](grid.md) defeats the linear test while admitting a direct choice of switches. See the [grid review](grid-review.md).
+
+The next question is whether the more flexible switch set exists whenever the packing after deleting the matching still cannot gain at the new vertex, the heads are triangle-free and the active heads are independent. A negative answer would concern this method. A positive answer would eliminate both ordering and weight assumptions in that case.
+
+## Reproduction
+
+Use a C++17 compiler, Python 3.10 or later, Bash and diff. Keep assertions enabled. Run these commands from this directory. The five comparisons should print no differences.
+
+~~~sh
+out="$(mktemp -d)"
+c++ -O3 -std=c++17 forest-check.cpp -o "$out/forest"
+"$out/forest" | diff -u forest-check.txt -
+python3 -B cycle.py | diff -u cycle.txt -
+python3 -B potential-check.py | diff -u potential-check.txt -
+python3 -B grid.py | diff -u grid.txt -
+python3 -B grid-pairs.py | diff -u grid-pairs.txt -
+~~~
+
+The forest test covers all labeled graphs through seven old vertices up to relabeling the heads. The [terminal](terminal-review.md#positive-stress-test) and [ordered](ordered-review.md) reports include runnable supplemental tests. The family checker verifies constructions and structural hypotheses at three sizes. Its general packing bounds are proved on paper. The two grid checks use different exact enumerations.
+
+## Sources and attribution
+
+ProgramComputer with OpenAI Codex. All reviews were agent-assisted. The links above credit the original transfer question. See [Tuza's paper](https://doi.org/10.1007/BF01787705) for the general conjecture and [issue #343](https://github.com/ProgramComputer/open-math-research/issues/343) for the eligibility record and current external results. The [49/20 preprint](https://hexagonmath.org/pdf/2612.07236v1) reports a different general bound. Independent verification of that bound remains pending.
+
+The [forest review](forest-review.md#source-check) records the first search on 28 December 2026. Later checks included the public TUZA-29 transfer directory, GitHub code search for “TUZA-29” with “matching transfer”, indexed searches for “Tuza matching transfer heads triangle packing” and “Tuza conjecture proof 2026 triangle packing solved”, and a direct X Latest search in Chrome. The latter explicitly returned no results for the following query.
+
+~~~text
+("Tuza’s conjecture" OR "Tuza conjecture" OR "triangle packing") (proof OR solved OR counterexample) since:2026-12-23
+~~~
+
+The search found no complete resolution. Indexing and date limits preclude a priority claim.
