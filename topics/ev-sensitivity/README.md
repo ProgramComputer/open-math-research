@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** for the disproof in [Theorem 1](paper.pdf#page=1). See [`Sens.resolution`](lean/LResolution.lean), the [verification record](verification.md) and [build instructions](verification.md#clean-build-and-kernel-replay).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25721152.svg)](https://doi.org/10.5281/zenodo.25721152)
+
 On a fixed four-station tree, two nearby populations can differ by order $t^2$ while the unique optimal aggregate powers differ by order $t$. No finite multiplier bounds the response throughout a neighborhood of the positive population $(9/2,20,324/25,324/25)$.
 
 This disproves the [conjecture following Lemma 3.1 on p. 158](https://ris.utwente.nl/ws/portalfiles/portal/283186164/stsy.2021.0084.pdf#page=9) of Aveklouris, Vlasiou and Zwart. In the simplified AC model, the two leaf stations exchange power. The upstream voltage floors allow two choices of supporting prices that cancel the first-order change in the **difference between the two inputs**. Both allocations have rank-one witnesses and are unique in aggregate power even in the conic relaxation.
