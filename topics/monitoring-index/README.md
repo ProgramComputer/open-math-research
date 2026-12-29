@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof of the universal C-type conjecture by a quadratic three-state example. The target is [Chen, Liew and Shao, §VII.B, p. 16, final paragraph](https://arxiv.org/pdf/2102.06384v2#page=16), after the binary theorem.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25738319.svg)](https://doi.org/10.5281/zenodo.25738319)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 A higher observation price can justify an earlier update. In this example, observing one slot sooner makes the monitor much less likely to see the state that calls for an immediate follow-up. The average rate of observation falls.
