@@ -14,6 +14,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Bisection for risk-sensitive Bahncard](topics/bahncard/README.md) | Proof for exact integration with equality detection and disproof for the fixed Euler mesh | 🟩 Full · Lean 4.37.1 |
 | [Online peak reduction with lossy storage and power limits](topics/lossy-peak-reduction/README.md) | Proof of the harmonic guarantee for both policies with retained-energy capacity and inclusive resets | 🟩 Full · Lean 4.37.1 |
 | [The Gaussian KG-index can abandon an improving arm](topics/gaussian-kg/README.md) | Disproof of index consistency and the relative bonus bound | 🟩 Full · Lean 4.37.1 |
+| [Greedy battery dispatch can strictly increase the optimal vehicle queue](topics/charging-queue/README.md) | Disproof with both optima attained | 🟩 Full · Lean 4.37.1 |
 | [Sending the larger Gaussian reading can be suboptimal](topics/gaussian-scheduling/README.md) | Disproof of global optimality for one common receiver | 🟩 Full · Lean 4.37.1 |
 | [A fixed restless bandit where longer planning cannot recover the optimum](topics/rmab-homogeneous/README.md) | Disproof of the COLT 2025 relaxation guarantee and a uniform loss to a feasible policy at zero terminal price | 🟩 Full · Lean 4.37.1 |
 | [Fixed action sequences cannot certify a uniform restless bandit horizon](topics/rmab-horizon/README.md) | Alternative disproof of Conjecture 1 after EDGE-Public, also ruling out the segmented bound | 🟩 Full · Lean 4.37.1 |
