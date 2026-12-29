@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Check the finite rational sums
+        run: python3 -B topics/gaussian-scheduling/review/compare.py
       - name: Install pinned stable Lean and its independent checker
         working-directory: ${{ runner.temp }}
         run: |
@@ -41,3 +43,7 @@ jobs:
             ${{ runner.temp }}/gaussian-scheduling-check/*.txt
             ${{ runner.temp }}/gaussian-scheduling-check/*.log
             ${{ runner.temp }}/gaussian-scheduling-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/gaussian-scheduling/export.json "$RUNNER_TEMP/gaussian-scheduling-check/summary.json"
+          cmp topics/gaussian-scheduling/statement.txt "$RUNNER_TEMP/gaussian-scheduling-check/statement.log"

@@ -1,4 +1,4 @@
-"""Rational bounds on the change in Gaussian risk, Proposition 5.
+"""Rational bounds on the change in Gaussian risk, Proposition 6.
 
 The integrals are over the positive quadrant of the modified square.
 No floating-point constants or external libraries are used.

@@ -1,6 +1,6 @@
 # Using the packet index to improve Gaussian sensor scheduling
 
-Proposed disproof of [Vasconcelos and Mitra, Remark 3](https://mullervasconcelos.github.io/Resources/ODSS.pdf#page=4). See [sources and scope](literature.md). Review pending.
+Disproof of [Vasconcelos and Mitra, Remark 3](https://mullervasconcelos.github.io/Resources/ODSS.pdf#page=4). See [sources and scope](literature.md). [Independent review](blind-review.md) · [Checked Lean proof](lean/GaussianResolution.lean).
 
 Let $X,Y$ be independent standard normal readings. The packet consists of a sensor index and its unmodified reading. The max rule sends the larger absolute reading, breaking ties in favor of the first, and the receiver sets the missing value to zero. This gives squared error $\min(x^2,y^2)$.
 

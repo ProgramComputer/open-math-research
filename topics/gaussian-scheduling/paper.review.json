@@ -1,0 +1,58 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "641dd5018c569158f853bc4a7fde0ee1d63247f4a13c16b5f939caff08f47a35",
+    "blind-review.md": "24dada918df2e0f542abaa08d41b8e27e233a3b2e3d0fa82eba920008e574ef4",
+    "export.json": "1d36205ccf6abb61e9c9b285b7b83476571fc01bcb952a6d27e2adf11ddc427e",
+    "lean/GaussianClaim.lean": "24e174396d6dcf91423fc2b85e36b612b449fe02d285c58ae545737de0c59767",
+    "lean/GaussianComparison.lean": "117526d6deeac8c49f8ef4ccf6c4d5604725bc973a3382c12edadfdfbb72d14b",
+    "lean/GaussianIntegrability.lean": "32884e0f169f672ab21dd8b86e0fe1fedd31721dcbea9c2ea254c3a0637f7558",
+    "lean/GaussianMoments.lean": "7e60b128a90d25b69508faa9251f7ff7dd9f4134293cecd454cf3af162133252",
+    "lean/GaussianPolicy.lean": "967e009b9e69731cd7a278d08c55aea86fdc2cf1c37eea18bb01946c3920f357",
+    "lean/GaussianResolution.lean": "1340201076f047a7906a9445796ed68edff66a785be5db2a5c47bb704876d957",
+    "lean/verify.sh": "155e0943e5e40b56ee1414b77fb939966c4dba3fbe138a1ad7f14a37d6f5cde4",
+    "literature.md": "a024fbd08e1c75367b51b980f86d936c4bb41661f7e94783dade620370c1aba9",
+    "proof.md": "07afe724e2b4d1cdbf07550dd5ae2eec37c35975c69a43a1065c9145ae4d566b",
+    "review/compare.py": "1422f0f27d3a50b7ce54dbc981873718adf2ed55f7a5f0f27965924b8d9928c7",
+    "square-screen.md": "af2726d463d82033fe3e1e1ecf40feb4730e11e5b428681a3b0c4ef7fd0f8fab",
+    "statement-comparison.md": "81eb01317c93ab86f6260586a1e068b644e28dd841c094e9a07da03f92b32a32",
+    "statement.txt": "ff5a1162ba68e6579d0b3b27ff5f3efe0d80a0164a015f1007e9736b39c53c03",
+    "verification.md": "2454fa5c0d79e97c9b1482112ac4c39d3e9e19350ae81d43623bc5d4abedf142"
+  },
+  "files": {
+    "paper.pdf": "6efcc038772fa65fa4489aba2b4a34eac9e4751e1ddd4d1ad94387f25498fba7",
+    "paper.tex": "6c119088c330a30e82d8309eedef6032439404c5888fc0d0d09b3c1f0854d42f"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "\\label{thm:local}",
+    "\\label{thm:sharp}",
+    "\\label{prop:cost}",
+    "\\label{lem:swap}",
+    "\\label{lem:max}",
+    "Boda and Narayan",
+    "Vasconcelos and Zhang",
+    "Remark 3",
+    "0.3022",
+    "OpenAI Codex",
+    "Sensor.resolution",
+    "Sensor.Claim",
+    "are paper results",
+    "2405.10892v1",
+    "1804.01709v1",
+    "10.1109/TCNS.2019.2900864",
+    "10.1109/TIT.2016.2633256",
+    "10.1109/IEEECONF60004.2024.10943108",
+    "global optimality conjecture",
+    "pair",
+    "One packet"
+  ],
+  "excluded": [
+    "verification pending",
+    "first disproof",
+    "globally optimal Gaussian policy is known"
+  ]
+}

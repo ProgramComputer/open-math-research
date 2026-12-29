@@ -58,3 +58,25 @@ The final code query returned a bibliographic dataset hit. All other GitHub quer
 ~~~
 
 Public search and citation indexes have gaps. I relied on the dated public preprints for the related technical comparisons and did not inspect every proceedings version or all citing papers in full. This screen establishes no priority claim.
+
+## Second check before publication, 29 December 2026 UTC
+
+The [uniform-square screen](square-screen.md) identifies the earlier binary parity sampler of Boda and Narayan. An alphaXiv search on Vasconcelos, max-scheduling, Neuroscheduling, remote estimation and sampling rate distortion also returned their [2016 preprint](https://arxiv.org/abs/1607.04143) and the [2024 numerical work](https://arxiv.org/abs/2405.10892).
+
+These GitHub queries returned empty lists. The issue searches excluded this repository.
+
+~~~text
+issues: "Vasconcelos" "max scheduling" "estimator"
+issues: "1804.01709" "optimality"
+code: "Vasconcelos" "Gaussian" "max-scheduling"
+code: "uniform" "Neuroscheduling" "estimator"
+~~~
+
+The following two direct X Latest searches in Chrome both displayed “No results”.
+
+~~~text
+("max-scheduling" OR "neuroscheduling" OR "1804.01709" OR "Observation-driven scheduling") ("remote estimation" OR "Mitra" OR "Gaussian" OR "Vasconcelos")
+("sampling rate distortion" OR "sensor scheduling") ("uniform square" OR "parity sampler" OR "uniform sources")
+~~~
+
+No earlier rigorous resolution of the original Gaussian question was identified in these searches. The explicit sampling idea and empirical evidence are prior work.
