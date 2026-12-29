@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof, including arbitrary tie choices and a processor-dependent additive constant.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25743395.svg)](https://doi.org/10.5281/zenodo.25743395)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 For parallel jobs with a unit overhead per additional processor, the Earliest Completion Time rule minimizes the finish time of each job in order. [Havill, Mao and Dimitrov, §3, p. 395 and §6](https://www.cs.wm.edu/~wxmaox/C19.pdf#page=3) and [Dutton and Mao, abstract, p. 136](https://actapress.com/Abstract.aspx?paperId=31967) proposed $30/13$ as its limiting competitive ratio. See the [precise model in §2](https://www.cs.wm.edu/~wxmaox/C27.pdf#page=2).
