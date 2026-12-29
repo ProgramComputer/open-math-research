@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the negative answer to the fixed-machine question of [Epstein and van Stee, §§4.2 and 5, p. 17](https://math.haifa.ac.il/lea/flow.pdf#page=17).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25742027.svg)](https://doi.org/10.5281/zenodo.25742027)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Jobs arrive over time and reveal their processing times on arrival. A machine cannot interrupt a job once it starts. No fixed number $m\ge1$ of online machines suffices to match the total completion time of one offline machine on all inputs.
