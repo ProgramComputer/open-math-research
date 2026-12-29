@@ -43,3 +43,9 @@ Lean's kernel accepted the export. Nanoda checked 9,318 declarations with no err
 ## Review and reproduction
 
 A fresh [blind reviewer](blind-review.md) read the anonymized argument before comparing the Lean source with the original claim and also assessed the manuscript. This was agent-assisted review. The coordinator separately checked the build logs, statement comparison, scope and rendered PDF. The research and publication workflows compare the regenerated export audit and statement digest with the two reference files.
+
+## Publication and proof archive
+
+The [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/52467526268) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/52467841264) reproduced the statement export, proof digest, dependency audit and all three kernel outcomes. The released sources correspond to [commit 60287754](https://github.com/ProgramComputer/open-math-research/commit/60287754c4e5ce199e900d1339894f8b76c5140f).
+
+[Zenodo DOI 10.5281/zenodo.25743395](https://doi.org/10.5281/zenodo.25743395) archives the 7 Lean modules. The downloaded public ZIP contained exactly the local proof dependencies including the top theorem. Each file matched the published commit byte for byte. The archive SHA-256 is `4b8eb9ff08ddc316dcb3c1e1820fdb30f0a8ee489e815e267be9698c5b1f0123`. Use the pinned tools and commands above at that commit to rebuild the proof.
