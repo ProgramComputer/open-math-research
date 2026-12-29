@@ -45,3 +45,9 @@ The [statement export](statement.txt) matched the first 180,512,470 bytes of the
 Lean's own kernel accepted the proof. Nanoda checked 48,197 declarations with no errors. Lean4Lean accepted the export and reported 46,218 declarations under its counting convention. There were no additional axioms.
 
 The [blind review](blind-review.md) checked the anonymized manuscript and then compared the formal statement and proof with the source. The reviewer independently reconstructed the quantitative bound. The review was agent-assisted. The coordinator checked the rendered six-page PDF and the citation links. The research and publication workflows compare the final exports with both reference files.
+
+## Publication and proof archive
+
+The [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/52433130065) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/52433633211) reproduced the statement export, full export digest, axiom report and all three kernel outcomes. The released sources correspond to [commit ccdb36fd](https://github.com/ProgramComputer/open-math-research/commit/ccdb36fd50b408d553acf96ab0b0ad1f8a430b79).
+
+[Zenodo DOI 10.5281/zenodo.25736322](https://doi.org/10.5281/zenodo.25736322) archives the six Lean modules. An independent agent downloaded the public ZIP, checked the local import closure and compared every module byte for byte with the published commit. The archive SHA-256 is `8b076453ff504b71d49862065f1338f585ae945189113c4575ccca7e34610ea0`. To rebuild, use the pinned tools at that commit and the commands above.

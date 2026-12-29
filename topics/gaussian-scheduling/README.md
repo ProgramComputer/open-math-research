@@ -4,6 +4,8 @@
 
 **Formal verification** 🟩 Full · Lean 4.37.1 for the strict Gaussian counterexample. [Statement](lean/GaussianClaim.lean) · [Proof](lean/GaussianResolution.lean) · [Rebuild and replay](verification.md#clean-build-and-kernel-replay)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25736322.svg)](https://doi.org/10.5281/zenodo.25736322)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Short proof](proof.md) · [Blind review](blind-review.md) · [Sources](literature.md) · [Issue 839](https://github.com/ProgramComputer/open-math-research/issues/839)
 
 ## How one packet reveals the missing sign
