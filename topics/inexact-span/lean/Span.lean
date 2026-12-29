@@ -9,12 +9,11 @@ lemma follows_tail (hs : ∀ x n, Tail e (x-x₀) n → Tail e (g x) (n+1))
     {x : ℕ → E d} (hf : Follows N x₀ g x) (n : ℕ) (hn : n ≤ N) :
     Tail e (x n - x₀) n := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     by_cases h : n = 0
     · subst n
       intro i _
-      rw [hf.1, sub_self]
-      rfl
+      simp [hf.1]
     have hm := hf.2 n (Nat.pos_of_ne_zero h) hn
     refine Submodule.span_induction (p := fun z _ => Tail e z n) ?_ ?_ ?_ ?_ hm
     · rintro z ⟨j,hj,rfl⟩ i hi
