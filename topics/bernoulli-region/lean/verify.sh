@@ -25,4 +25,7 @@ build BasicTilt || rc=1
 build Cap || rc=1
 build SignAlgebra || rc=1
 build TiltInverse || rc=1
+build Ramp || rc=1
+build Bend || rc=1
+build Sign || rc=1
 exit "$rc"

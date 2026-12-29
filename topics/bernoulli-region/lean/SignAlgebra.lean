@@ -45,11 +45,11 @@ theorem J_exp (hs : 0 < s) : J s = 2 * s / (exp (2 * s) - 1) := by
   have hj : J s = s * (cosh s - sinh s) / sinh s := by
     unfold J X L
     field_simp
-    <;> ring
+    ring
   rw [hj, cosh_sub_sinh, div_eq_div_iff hh.ne' he.ne', sinh_eq, exp_neg,
     show exp (2 * s) = exp s * exp s by rw [two_mul, exp_add]]
   field_simp
-  <;> ring
+  ring
 
 theorem Q_exp (hs : 0 < s) : Q s = J s ^ 2 * exp (2 * s) := by
   have he : 0 < exp (2 * s) - 1 := sub_pos.mpr (one_lt_exp_iff.mpr (by positivity))
@@ -74,7 +74,7 @@ theorem Z_height (p q : ℝ) (hs : 0 < s) :
   rw [Q_exp hs, J_exp hs, K_exp p q hs]
   unfold Z factor
   field_simp
-  <;> ring
+  ring
 
 private theorem factor_deriv (p t : ℝ) : HasDerivAt (factor p) (p * exp t) t :=
   ((hasDerivAt_exp t).const_mul p).const_add (1 - p)
@@ -94,7 +94,7 @@ private theorem raw_deriv {t : ℝ} (ht : 0 < t) (hf : 0 < factor p t * factor q
     (h₁.fun_sub (hasDerivAt_const_mul (x := t) (p + q))).fun_div h₂ (pow_ne_zero _ ht.ne')
   rw [hg.deriv]
   field_simp
-  <;> ring
+  ring
 
 set_option maxHeartbeats 1200000 in
 private theorem centered_deriv (hs : 0 < s)
@@ -104,8 +104,8 @@ private theorem centered_deriv (hs : 0 < s)
   have he : 0 < exp (2 * s) - 1 := sub_pos.mpr (one_lt_exp_iff.mpr (by positivity))
   rw [raw_deriv (by positivity) hf, K_exp p q hs, Z, log_div hf.ne' (exp_pos _).ne', log_exp]
   field_simp
-  <;> unfold factor
-  <;> ring
+  unfold factor
+  ring
 
 theorem sign_iff (hp : 0 < p) (hp' : p < 1) (hq : 0 < q) (hq' : q < 1)
     (hs : 0 < s) (ht : 2 * s < mode p q) :
