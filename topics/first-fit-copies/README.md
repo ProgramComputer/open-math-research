@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof at two copies and 30 distinct items.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25743699.svg)](https://doi.org/10.5281/zenodo.25743699)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 [Baghel and Segal-Halevi, §4.1, p. 8](https://arxiv.org/pdf/2311.16742v1#page=8) and [Baghel, Ravsky and Segal-Halevi, §5.1, p. 491](https://www.cwi.nl/documents/199841/proceedings.pdf#page=497) proposed $11/8$ as the absolute First Fit ratio when a list repeats. See the [published paper](https://doi.org/10.1007/978-3-031-71033-9_27) and [2026 restatement](https://arxiv.org/pdf/2605.12812v1#page=15).
