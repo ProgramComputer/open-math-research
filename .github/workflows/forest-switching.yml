@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/forest-switching-check/*.txt
             ${{ runner.temp }}/forest-switching-check/*.log
             ${{ runner.temp }}/forest-switching-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/forest-switching/export.json "$RUNNER_TEMP/forest-switching-check/summary.json"
+          cmp topics/forest-switching/statement.txt "$RUNNER_TEMP/forest-switching-check/statement.log"
