@@ -74,7 +74,7 @@ lemma lowRegular : Regular lowRule := by
   unfold lowRule
   split
   · rename_i hs
-    rcases hs with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [A,A2,A3,C,C2,C3] at l u
+    rcases hs with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [A,A2,A3,C,C2,C3] at l <;> norm_num [A,A2,A3,C,C2,C3] at u
   · rfl
 
 lemma lowAtA : lowRule A = false := by
@@ -116,7 +116,7 @@ lemma lowReady (b : Vec) : ready lowRule 3 b := by
   · exact Or.inl (by unfold lowRule; rw [ite_eq_right hx])
 
 lemma lowAUp : lower lowPrice lowUpper lowBias lowRule 3 A = lowBias.x := by
-  simp [lower,stop,lowAtA,lowAtA2,lowAtA3,lowAtA4,moveA2,moveA3,moveA4]
+  simp [lower,stop,lowAtA,lowAtA2,lowAtA3,moveA2,moveA3,moveA4]
   norm_num [lowPrice,lowUpper,lowBias,A,A2,A3,A4,H,dot]
 
 lemma lowADown (π : Policy) :
@@ -129,7 +129,7 @@ lemma lowATail : 0 ≤ drift lowLower lowShift (row4 A) := by
   norm_num [lowLower,lowShift,A4,A5,H,dot]
 
 lemma lowBUp : lower lowPrice lowUpper lowBias lowRule 3 B = lowBias.y := by
-  simp [lower,stop,lowAtB]
+  simp [lower,lowAtB]
   norm_num [lowPrice,lowUpper,lowBias,B,H,dot]
 
 lemma lowBDown (π : Policy) :
@@ -142,7 +142,7 @@ lemma lowBTail : 0 ≤ drift lowLower lowShift (row4 B) := by
   norm_num [lowLower,lowShift,B4,B5,H,dot]
 
 lemma lowCUp : lower lowPrice lowUpper lowBias lowRule 3 C = lowBias.z := by
-  simp [lower,stop,lowAtC,lowAtC2,lowAtC3,lowAtC4,moveC2,moveC3,moveC4]
+  simp [lower,stop,lowAtC,lowAtC2,lowAtC3,moveC2,moveC3,moveC4]
   norm_num [lowPrice,lowUpper,lowBias,C,C2,C3,C4,H,dot]
 
 lemma lowCDown (π : Policy) (bad : π focus ≠ false) :
@@ -182,7 +182,7 @@ lemma highRegular : Regular highRule := by
   unfold highRule
   split
   · rename_i hs
-    rcases hs with rfl | rfl | rfl | rfl | rfl <;> norm_num [A,A2,A3,C,C2] at l u
+    rcases hs with rfl | rfl | rfl | rfl | rfl <;> norm_num [A,A2,A3,C,C2] at l <;> norm_num [A,A2,A3,C,C2] at u
   · rfl
 
 lemma highAtA : highRule A = false := by
@@ -223,7 +223,7 @@ lemma highReady (b : Vec) : ready highRule 3 b := by
   · exact Or.inl (by unfold highRule; rw [ite_eq_right hx])
 
 lemma highAUp : lower highPrice highUpper highBias highRule 3 A = highBias.x := by
-  simp [lower,stop,highAtA,highAtA2,highAtA3,highAtA4,moveA2,moveA3,moveA4]
+  simp [lower,stop,highAtA,highAtA2,highAtA3,moveA2,moveA3,moveA4]
   norm_num [highPrice,highUpper,highBias,A,A2,A3,A4,H,dot]
 
 lemma highADown (π : Policy) :
@@ -236,7 +236,7 @@ lemma highATail : 0 ≤ drift highLower highShift (row4 A) := by
   norm_num [highLower,highShift,A4,A5,H,dot]
 
 lemma highBUp : lower highPrice highUpper highBias highRule 3 B = highBias.y := by
-  simp [lower,stop,highAtB]
+  simp [lower,highAtB]
   norm_num [highPrice,highUpper,highBias,B,H,dot]
 
 lemma highBDown (π : Policy) :
@@ -249,7 +249,7 @@ lemma highBTail : 0 ≤ drift highLower highShift (row4 B) := by
   norm_num [highLower,highShift,B4,B5,H,dot]
 
 lemma highCUp : lower highPrice highUpper highBias highRule 3 C = highBias.z := by
-  simp [lower,stop,highAtC,highAtC2,highAtC3,moveC2,moveC3]
+  simp [lower,highAtC,highAtC2,highAtC3,moveC2,moveC3]
   norm_num [highPrice,highUpper,highBias,C,C2,C3,H,dot]
 
 lemma highCDown (π : Policy) (bad : π focus ≠ true) :
