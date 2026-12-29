@@ -48,7 +48,15 @@ A second build compiled all seven modules in an empty output directory. The unco
 
 ## Independent review
 
-The [blind mathematical and readability review](blind-review.md) checked the anonymous paper first and then the formal scope. The [independent reconstruction](review/reconstruction.md) verified the dynamics and gave a second bound by conditioning on the next live set. Both reviews and the separate statement review were agent-assisted. The [rational checks](review/reproduce.py) are independent finite tests. The five-page PDF was rebuilt with Tectonic and each page inspected after rendering with Poppler.
+The [blind mathematical and readability review](blind-review.md) checked the anonymous paper first and then the formal scope. The [independent reconstruction](review/reconstruction.md) verified the dynamics and gave a second bound by conditioning on the next live set. Both reviews and the separate statement review were agent-assisted. The [rational checks](review/reproduce.py) are independent finite tests. The original five-page PDF was rebuilt with Tectonic and each page inspected after rendering with Poppler.
+
+## Attribution correction, 29 December 2026 UTC
+
+[EDGE-Public, manuscript dated 25 November 2026](https://github.com/LUOLINGc325/EDGE-Public/blob/e0d6e46dfac3c180f3fc95bdf736907bf8f8a02f/papers/heterogeneous-rmab-uniform-horizon/paper.en.md), overview §5 and Part III, Theorems 4.1 and 6.2, already disproved the uniform horizon in (15). The [independent agent-assisted review](review/external-review.md) checked that proof and derived the failure of (21) from its bound for every policy. The [corrected literature record](literature.md#earlier-disproof) distinguishes the two examples.
+
+The Lean theorem and the archived sources below concern ProgramComputer's three-state example with a half budget and a zero multiplier. The correction changes attribution in the documentation and manuscript. It leaves the theorem, proof files, verification results and version-specific DOI unchanged. The earlier EDGE-Public proof has a mathematical review only.
+
+The revised five-page manuscript passed a clean Tectonic 0.17.0 rebuild with the [manuscript checker](../../shared/manuscripts/check.py). The rebuilt PDF matched the revised copy byte for byte. All five citation and verification links returned HTTP 200. An agent inspected every page after rendering with Poppler.
 
 The [pinned research run](https://github.com/ProgramComputer/open-math-research/actions/runs/52409847299) reproduced both export records on Linux at [research commit ce9bb25330b1727ac9da97401d90991407043f53](https://github.com/ProgramComputer/open-math-research/commit/ce9bb25330b1727ac9da97401d90991407043f53). The seven Lean modules and the checker workflow are unchanged in the publication package.
 

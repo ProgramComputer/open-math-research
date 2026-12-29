@@ -10,18 +10,21 @@
 \newcommand{\co}{\mathcal C}
 \title{Fixed action sequences and the cost of a hard\\budget in restless bandits}
 \author{ProgramComputer}
-\date{28 December 2026}
+\date{28 December 2026\quad\textnormal{(attribution corrected 29 December 2026)}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Narasimha and Gast ask whether a mixing parameter defined by fixed action sequences suffices to choose a uniform planning horizon for a restless bandit guarantee. We construct three-state arms with two-step overlap exactly $1/2$ and a strictly positive two-step passive kernel. The stationary linear program earns one per arm. Every policy that respects the budget at each step earns at most $9/16$ in the long run. The obstruction is a rare simultaneous demand for service followed by even slower recovery. A one-step potential inequality disproves the proposed uniform guarantee for the fixed-horizon LP-update policy and also rules out the stated bound for the segmented policy. The comparison is with the stationary relaxation. The relative performance of the two policies against the best feasible scheduler is a separate question.
+Narasimha and Gast ask whether a mixing parameter defined by fixed action sequences suffices to choose a uniform planning horizon for a restless bandit guarantee. EDGE-Public previously disproved this conjecture. We give a different construction using three-state arms with two-step overlap exactly $1/2$ and a strictly positive two-step passive kernel. The stationary linear program earns one per arm. Every policy that respects the budget at each step earns at most $9/16$ in the long run. The obstruction is a rare simultaneous demand for service followed by even slower recovery. A one-step potential inequality disproves the proposed uniform guarantee for the fixed-horizon LP-update policy and also rules out the stated bound for the segmented policy. The comparison is with the stationary relaxation. The relative performance of the two policies against the best feasible scheduler is a separate question.
 \end{abstract}
 
 \section{The question and the obstruction}
 A scheduler can activate at most half its machines at a time. Each healthy machine redraws a fair label. One label requires activation and the other requires passivity. If the scheduler could pay only for the \emph{mean} number of activations, it could keep every machine healthy. A hard budget has a different effect. Occasionally every healthy machine needs activation at once. When recovery is slow enough, the machines lost on such occasions change the long-run reward by a constant amount.
 
-We use this mechanism to answer Conjecture~1 of Narasimha and Gast
+The question is Conjecture~1 of Narasimha and Gast
 \cite[\S4.1, p.~14]{ng}. Their Theorem~5 estimates the reward of a policy that repeatedly solves a finite-horizon linear program. The conjecture concerns the data needed to choose the horizon. It also bears on the guarantees available in more general weakly coupled control problems \cite[p.~2]{hong}.
+
+\paragraph{Earlier disproof.}
+EDGE-Public \cite[overview \S5 and Part~III, Theorems~4.1 and 6.2]{edge} already ruled out a uniform horizon. Their example uses prefixes of one sequence of heterogeneous arms with strictly positive kernels. With budget fraction $1/4$ and two-step overlap $1/2$, the relaxation value tends to $1/4$ and the best feasible gain tends to $1/8$ along populations divisible by four. We use identical arms within each population, a half budget and zero prices. Our proof gives an explicit bound at each even population size. Lean checks this construction.
 
 \paragraph{Model.}
 At time $t$ the scheduler observes the states $S_t=(S_t^1,\ldots,S_t^N)$ and chooses actions $a_i\in\{0,1\}$ with $\sum_i a_i\le\alpha N$. Given the history and these actions, the next states are independent, with respective transition rows $P^i_{a_i}(S_t^i,\cdot)$. Rewards $r_i(s,a)$ lie in $[0,1]$. The gain is the limit, when it exists, of expected total reward in the first $T$ steps divided by $NT$ \cite[(1)--(2)]{ng}. We also bound the upper limit from every initial state.
@@ -55,13 +58,13 @@ The rounding term vanishes. Here $V_{\rm LP}$ denotes the implemented policy's r
 
 \begin{theorem}\label{thm:main}
 For each positive even $N$ there is a collection of $N$ three-state arms with
-$\alpha=1/2$, $\rho_2=1/2$, and all entries of $P_0^2$ positive. The stationary program has $g^\star=1$ and admits $\mu=0$. For every feasible policy and initial state, the upper limit of expected reward per arm per step is at most $9/16$.
+$\alpha=1/2$, $\rho_2=1/2$, and all entries of $P_0^2$ positive. The stationary program has $g^\star=1$ and admits $\mu=0$. For every feasible policy and initial state, the upper limit of expected time-averaged reward per arm is at most $9/16$.
 Consequently no uniform horizon gives \eqref{eq:question} at $\epsilon=1/8$.
 \end{theorem}
 
 We first verify the exact minimum in \eqref{eq:overlap} and the dual choice. We then track the number of healthy arms above budget. An extra term in the potential pays for the one step between drawing a difficult set of labels and losing the unprotected arms. Finally we substitute the constants into both guarantees in \cite{ng}.
 
-\section{The three-state arm}
+\section{The three-state arm}\label{sec:arm}
 Write $U=(1/2,1/2,0)$ and $e_D=(0,0,1)$ in state order $A,B,D$.
 We call $A,B$ live. State $D$ pays zero. Both actions are available there. For the moment take $0<\delta\le1/2$. Use this table for every arm.
 \begin{center}
@@ -77,7 +80,7 @@ $D$ & 0 & $\delta U+(1-\delta)e_D$ & $e_D$\\
 \end{center}
 For example, take $N=2$ with both arms in state $B$. Both pay one immediately. Only one can stay live because the scheduler has a single activation. In the relaxation the two arms can each spend half a unit of activation on their $B$ mass.
 
-\begin{lemma}\label{lem:arm}
+\begin{lemma}[Overlap and relaxation]\label{lem:arm}
 For these rows, $P_0^2$ is strictly positive, $\rho_2=1/2$, and the stationary program has value one with zero balance and budget multipliers.
 \end{lemma}
 \begin{proof}
@@ -86,16 +89,18 @@ After one action the law is $rU+(1-r)e_D$ for $r\in\{0,\delta,1\}$. After a pres
 Put mass $1/2$ on each of $(A,0)$ and $(B,1)$ for every arm. Both rows are $U$, so the mass balances. The mean number of pulls is $N/2$, and the reward is one. Even after dropping all balance and budget constraints, the per-arm probability normalization bounds the reward by one. This supplies the matching dual upper bound with zero multipliers on the dropped constraints.
 \end{proof}
 
-By contrast, feedback that protects $A$ and $B$ keeps a live arm live forever. From $D$ the passive two-step live mass is $\delta/2+(1-\delta)\delta$. Its overlap with the protected live law tends to zero with $\delta$, even though \eqref{eq:overlap} is constant. This explains why allowing the second action to depend on the first observation would change the hypothesis.
+Feedback that protects $A$ and $B$ keeps a live arm live forever. From $D$ the passive two-step live mass is $\delta/2+(1-\delta)\delta$. Its overlap with the protected live law tends to zero with $\delta$, even though \eqref{eq:overlap} is constant. This explains why allowing the second action to depend on the first observation would change the hypothesis.
 
 \section{A bound for every feasible action}
-Fix $N$ and write $b=N/2$. For a configuration $s$, let $m(s)$ be its number of live arms. For a fixed current configuration and feasible joint action write $Y$ for the next configuration and $R$ for the number of transitions from $D$ to a live state. All expectations in this section are conditional on this configuration and action. Set
+Fix $N$ and write $b=N/2$. For a configuration $s$, let $m(s)$ be its number of live arms. For a fixed current configuration and feasible joint action write $Y$ for the next configuration and $R$ for the number of transitions from $D$ to a live state. In the next two lemmas we condition on this configuration and action. Set
 \[
  p=2^{-N},\qquad F=\{s:\text{no coordinate of }s\text{ is }A\}.
 \]
 We have $\E R\le N\delta$. Each next coordinate has probability at least $1/2$ of avoiding $A$, so independence gives $\Prb(Y\in F)\ge p$. No independence between $R$ and this event is needed.
 
-\begin{lemma}\label{lem:delay}
+The excess $L$ counts live arms above the budget. If no arm is in $A$, at least that many live arms must be lost in the next transition. We set $H$ to zero in that case and to $L$ otherwise.
+
+\begin{lemma}[Delayed loss]\label{lem:delay}
 Define
 \[
  L(s)=(m(s)-b)_+,\qquad H(s)=\mathbf 1_{\{s\notin F\}}L(s).
@@ -109,7 +114,7 @@ Always $m(Y)\le m(s)+R$. If $s\in F$, every live arm needs activation and at mos
 
 To pay for the delayed loss, put weight $w$ on $H$. We want the total coefficient of the current $H(s)$ after one step to equal that same weight. The two bounds give $1+(1-p)w=w$, or $w=1/p$.
 
-\begin{lemma}\label{lem:drift}
+\begin{lemma}[One-step potential]\label{lem:drift}
 For $W(s)=L(s)+H(s)/p$,
 \[
  m(s)+\E W(Y)\le b+W(s)+N\delta(1+1/p).
@@ -141,17 +146,21 @@ The horizon penalty in \eqref{eq:question} is $(\tau/2)21c/M<1/4$, so the requir
 The lower bound in \cite[Theorem~9, (21), p.~18]{ng} also fails under the stated Assumption~1.
 \end{corollary}
 \begin{proof}
-For the segmented policy the coefficient $\tau/2$ in \eqref{eq:question} is replaced by $B/\epsilon$, where
-$B=2\|\mu\|_\infty+(1+k/\rho_k)k/\rho_k=20$.
-Thus $B/\epsilon=160$ is integral. With \eqref{eq:M} the penalty is again less than $1/4$. Inequality \eqref{eq:finite} allows a time-dependent schedule, including the repeated finite segments.
+Write $B_{\rm seg}$ for the constant called $B$ in \cite[Theorem~9]{ng}. The segmented policy replaces the coefficient $\tau/2$ in \eqref{eq:question} by $B_{\rm seg}/\epsilon$, where
+$B_{\rm seg}=2\|\mu\|_\infty+(1+k/\rho_k)k/\rho_k=20$.
+Thus $B_{\rm seg}/\epsilon=160$ is integral. With \eqref{eq:M} the penalty is again less than $1/4$. Inequality \eqref{eq:finite} allows a time-dependent schedule, including the repeated finite segments.
 \end{proof}
+
+The bound for every policy in \cite[Part~III, Theorem~4.1]{edge} also gives this corollary. This is our deduction from their example. In \cite[overview \S5]{edge} they apply the bound to (15). Their multiplier has norm one, so at $\epsilon=1/16$ the segment length is $(2+20)\cdot16=352$ and the allowed gap in (21) tends to $1/16$. Their limiting gap is $1/8$.
 
 The model in \cite[\S2]{ng} allows identical arms. Even if all reward functions must differ, one can pay arm $i$ an additional $i/(16N)$ at $D$. The program still has value one with zero multipliers, while every policy gains at most $1/16$ more per step per arm. Thus its gain is at most $5/8$, still below both strict lower bounds.
 
 \begin{corollary}\label{cor:limit}
-For the same family $\delta=2^{-N}/32$, the optimal gain tends to $1/2$ as even $N$ tends to infinity.
+For the arms in Section~\ref{sec:arm} with zero reward at $D$ and $\delta=2^{-N}/32$, the optimal gain tends to $1/2$ as even $N$ tends to infinity.
 \end{corollary}
 \begin{proof}
+The proof uses the same fair-label estimate as EDGE-Public \cite[Part~III, \S2 and Lemma~3.1, (S7)]{edge}. The lower bound uses their reservation policy \cite[Part~III, \S6.1]{edge} with our transition table.
+
 The potential used only the event that all live arms simultaneously need activation. We can already force one loss when just $b+1$ of them do. Write $m_t=m(S_t)$. For $t\ge1$, condition on the history through the action at $t-1$ and on the set of live arms at $t$, for outcomes of positive probability. The transition rows and independence show that their labels are independent fair draws. This conditioning precedes the choice of action at $t$.
 
 If $m_t>b$, mark the $b$ live arms of smallest index. Count each remaining live arm if it and all the marked arms have label $B$. When the count is $j>0$, at least $b+j$ arms require activation. Thus at least $j$ live arms are lost, regardless of the action. By linearity of expectation the conditional mean count is $2^{-(b+1)}(m_t-b)_+$, taking the count to be zero for $m_t\le b$. Recoveries still have mean at most $N\delta$. The next live count is the current count minus losses plus recoveries. Taking expectations gives
@@ -166,10 +175,10 @@ Sum from $t=1$ to $T-1$. The count difference telescopes to at most $N$. Divide 
 For the lower bound reserve any $b$ arms. Activate just the reserved arms in $B$. A reserved live arm stays live. A reserved arm starting at $D$ is still there at time $t$ with probability $(1-\delta)^t$. Their expected reward alone therefore approaches $1/2$ per arm of the full population. This proves the limit.
 \end{proof}
 
-The transition law varies with $N$. The example leaves open pointwise asymptotics for a single fixed arm law and the possibility of a uniform guarantee under a stronger condition on feedback. It does not preclude an instance-dependent horizon in Theorem~5. Nor does it show a gap between the algorithm and the best hard-budget policy, the distinct benchmark in \cite[(17)]{ng}.
+Our transition law varies with $N$. This construction permits an instance-dependent horizon in Theorem~5. It does not establish a gap for a single fixed arm law or against the best hard-budget policy, the distinct benchmark in \cite[(17)]{ng}.
 
 \section{Verification}
-The Lean theorem \texttt{Bandit.resolution} checks the simultaneous contradictions at $N=2M^2$ for every proposed horizon and every nonnegative $c$. It uses the transition table, stationarity, a relaxation bound even with the priced constraints removed, the minimum over words, product expectations and arbitrary time-indexed randomized state feedback. It bounds total expected reward through every horizon $T$ by $9NT/16$ plus a constant independent of $T$, and bounds every existing limiting gain. Division by $NT$ gives the upper-limit statement on paper. It does not need the internal LP solver. The extension to arbitrary histories by conditioning, distinct rewards and the sharper asymptotic limit are on paper only. Reproduction instructions accompany the sources in \texttt{lean/verify.sh} and the verification record.
+The Lean theorem \texttt{Bandit.resolution} checks the simultaneous contradictions at $N=2M^2$ for every proposed horizon and every nonnegative $c$. It uses the transition table, stationarity, a relaxation bound even with the priced constraints removed, the minimum over words, product expectations and arbitrary time-indexed randomized state feedback. It bounds total expected reward through every horizon $T$ by $9NT/16$ plus a constant independent of $T$, and bounds every existing limiting gain. Division by $NT$ gives the upper-limit statement on paper. It does not need the internal LP solver. The extension to arbitrary histories by conditioning, distinct rewards and the sharper asymptotic limit are on paper only. See the \href{https://doi.org/10.5281/zenodo.25733458}{archived Lean sources} and the \href{https://github.com/ProgramComputer/open-math-research/blob/1506e9f2719263a8a0f5e48a454f8ae9e50c057c/topics/rmab-horizon/verification.md\#clean-build-and-kernel-replay}{build steps}.
 
 \paragraph{Credits.}
 ProgramComputer used OpenAI Codex for research, drafting, formalization and agent-assisted review.
@@ -180,6 +189,12 @@ D. Narasimha and N. Gast,
 \emph{Model Predictive Control is almost Optimal for Heterogeneous Restless Multi-armed Bandits},
 \href{https://arxiv.org/pdf/2511.08097v2\#page=14}{arXiv:2511.08097v2}, 1 September 2026.
 Conjecture~1, p.~14. doi:10.48550/arXiv.2511.08097.
+\bibitem{edge}
+EDGE-Public,
+\emph{Synchronization, relaxation gaps, and uniform planning horizons in heterogeneous restless bandits},
+25 November 2026.
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/e0d6e46dfac3c180f3fc95bdf736907bf8f8a02f/papers/heterogeneous-rmab-uniform-horizon/paper.en.md}{LUOLINGc325/EDGE-Public, commit \texttt{e0d6e46}}, 26 November 2026 UTC.
+Overview \S5 and Part~III, Theorems~4.1 and 6.2.
 \bibitem{hong}
 Y. Hong, X. Zhang, Q. Xie, Y. Chen and W. Wang,
 \emph{Achieving an $O(1/N)$ Optimality Gap in Average-Reward Weakly-Coupled MDPs},
