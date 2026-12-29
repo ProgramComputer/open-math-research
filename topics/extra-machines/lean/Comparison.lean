@@ -159,5 +159,73 @@ private lemma blockCap {a n : ℕ} (i : ℕ) (hn : 0 < n) (ha : a ≤ n)
   rw [card_block, ← mul_div_assoc, mul_one]
   exact (div_le_one (by positivity : (0 : ℝ) < n)).mpr (by exact_mod_cast ha)
 
+/-- The newest block and the padding each cost at most one in total
+flow time. Each older job contributes at most two, and each completion
+time, including those of the padding jobs, is at most three. -/
+theorem compareStop {i n : ℕ} {t : ℝ} {x : Input} (h : Past i t x)
+    (hn : 2 * size (i+1) ≤ n) :
+    ∃ s, (stop x i n t).serial s ∧
+      (stop x i n t).total s ≤ base (stop x i n t) + 6 * (size i : ℝ) ∧
+      (stop x i n t).total s ≤ 3 * (n : ℝ) := by
+  let y := stage x i t
+  let z := stop x i n t
+  let a := block (i+1) (size (i+1))
+  let b := block 0 (n - y.jobs.card)
+  have hn0 : 0 < n := by have := size_pos (i+1); omega
+  obtain ⟨u, hu, front⟩ := roomWithFront h
+  obtain ⟨s, hs, realBound, padBound⟩ := paddedStarts h hn0 hu
+  refine ⟨s, hs, ?_, ?_⟩
+  · let f : Idx → ℝ := fun j => s j + z.len j - z.rel j
+    have old (j) (hj : j ∈ x.jobs) : f j ≤ 2 := by
+      have hy : j ∈ y.jobs := mem_union_left _ hj
+      have hr : 0 ≤ z.rel j := (legalStop h hn).2.1 j (mem_union_left _ hy) |>.1
+      exact (sub_le_self _ hr).trans (realBound j hy).2
+    have newest (j) (hj : j ∈ a) : f j ≤ 1 / (size (i+1) : ℝ) := by
+      have hy : j ∈ y.jobs := mem_union_right _ hj
+      have hr : z.rel j = t := by
+        rw [(realNames (n := n) h j hy).2.1]
+        simp only [stage, add, ite_eq_left (mem_block.mp hj).1]
+      have hl : z.len j = y.len j := (realNames h j hy).2.2
+      unfold f
+      rw [(realBound j hy).1, hl, hr, add_assoc, add_sub_cancel_left]
+      exact front j hj
+    have padding (j) (hj : j ∈ b) : f j ≤ 1 / (n : ℝ) := by
+      have hr : z.rel j = 2 := by
+        simp only [z, stop, pad, add, ite_eq_left (mem_block.mp hj).1]
+      unfold f
+      rw [hr, sub_le_iff_le_add, add_comm (1 / (n : ℝ))]
+      exact padBound j hj
+    have h1 : Disjoint x.jobs a := by
+      refine disjoint_left.mpr fun j hj hj' => ?_
+      exact (Nat.ne_of_lt (Nat.lt_succ_of_le (h.names j hj).2)) (mem_block.mp hj').1
+    have h2 : Disjoint y.jobs b := by
+      refine disjoint_left.mpr fun j hj hj' => ?_
+      exact (stepNames h hj).1.ne' (mem_block.mp hj').1
+    have flow : z.total s - base z = (∑ j ∈ x.jobs, f j) +
+        (∑ j ∈ a, f j) + ∑ j ∈ b, f j := by
+      unfold Input.total base
+      rw [← sum_sub_distrib]
+      change (∑ j ∈ y.jobs ∪ b, f j) = _
+      rw [sum_union h2]
+      change (∑ j ∈ x.jobs ∪ a, f j) + _ = _
+      rw [sum_union h1]
+    have hc : (x.jobs.card : ℝ) < 2 * (size i : ℝ) := by exact_mod_cast h.card
+    have hi : (1 : ℝ) ≤ size i := by exact_mod_cast size_pos i
+    change z.total s ≤ base z + 6 * (size i : ℝ)
+    rw [add_comm (base z), ← sub_le_iff_le_add, flow]
+    have o := sumCap x.jobs f 2 old
+    have p : ∑ j ∈ b, f j ≤ 1 := blockCap 0 hn0 (Nat.sub_le _ _) f padding
+    have q : ∑ j ∈ a, f j ≤ 1 := blockCap (i+1) (size_pos _) le_rfl f newest
+    linarith only [o, p, q, hc, hi]
+  · have bound (j) (hj : j ∈ z.jobs) : s j + z.len j ≤ 3 := by
+      rcases mem_union.mp hj with hr | hp
+      · exact (realBound j hr).2.trans (by norm_num)
+      · have h1 : (1 : ℝ) ≤ n := by exact_mod_cast hn0
+        have h2 : 1 / (n : ℝ) ≤ 1 := div_le_self (by norm_num) h1
+        exact (padBound j hp).trans (by linarith only [h2])
+    refine (sumCap z.jobs (fun j => s j + z.len j) 3 bound).trans ?_
+    have hc : z.jobs.card = n := (legalStop h hn).1
+    rw [hc, mul_comm]
+
 end Extra
 end

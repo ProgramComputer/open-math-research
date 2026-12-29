@@ -28,9 +28,16 @@ jobs:
           tar --zstd -xf lean.tar.zst
           rm lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
-      - name: Check the proposed proof modules
+      - name: Build the statement, prove it and replay the closed export
         env:
           LEAN_NUM_THREADS: 4
           USE_MATHLIB_CACHE: "1"
         run: |
           bash topics/extra-machines/lean/verify.sh "$RUNNER_TEMP/extra-machines-check"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: extra-machines-audit
+          path: |
+            ${{ runner.temp }}/extra-machines-check/*.txt
+            ${{ runner.temp }}/extra-machines-check/*.log
+            ${{ runner.temp }}/extra-machines-check/*summary.json
