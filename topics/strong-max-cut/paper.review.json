@@ -1,0 +1,57 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "4a71be685405eba27d446ecbc1b6e2bc66d9c1ed621aaefb87d33fc2417eff5d",
+    "blind-review.md": "eac06f549425967fc4c8f8e97f602c9264133ecf8d5088dcf8e27fcce9ae447e",
+    "export.json": "8f6a641e893f45dcb34a7807b610d2d721d54ed6f8ff13c70f8a7a956637674f",
+    "lean/Anchors.lean": "298d24e4de0c6029b3d4ab52a18064114d10045b9565bf1aecaa6c1c6c54882d",
+    "lean/Bills.lean": "df40ebdb7bbbff8e17c9335b73c029dd3e8a27c0dfaf23c9798f8f142fce5a80",
+    "lean/Colors.lean": "40b18e0538c420eb7c13f43fe556116cbbd3df7563e5b7ee17f11e2f5377c6db",
+    "lean/Counts.lean": "743c93851a1ab9fb3060fdea11603b674433fa7d4544149b2fb9f242325bbf63",
+    "lean/CutClaim.lean": "41cf6d05faa0ce7492af950afef546115b35ca62085bfeae972ef56cc45e20db",
+    "lean/Deviation.lean": "2049ae1f3f67911ae50d53e384e036ec4933cdb8660b7846b223cd5310bb1790",
+    "lean/Forced.lean": "b8dcecc9fa5a65c645a9805b532ff475a2171828501d7aaf76513684ee76cf9b",
+    "lean/Graph.lean": "f839d5820714e960e1945a320bbc0993b238c8143f55a9437376274672495b48",
+    "lean/Obligation.lean": "5c503974879cc946fe150bdf09ce96ec335366b9b4f2baa69a23a2cbbc4df709",
+    "lean/Partial.lean": "21d74c86ff933f4a7ed7938e06c085671f1c0525040146e8f81deedd97788bd8",
+    "lean/Pin.lean": "3c986a2f4289f7db9b6d97ae84b9076b598d483a1821b3fba162fdf2ed053d72",
+    "lean/Resolution.lean": "f7ddedd20316454c11589e7ec85c8aa3160b0d54c90c6f2c5188f449b8dd5c9c",
+    "lean/Split.lean": "edf9caa368f21be4206a35f5fb41c6900bf83c24c756b02a3fc4b07eff589ae4",
+    "lean/Totals.lean": "2b5ed8fb373e5a06f79dd9ee9a8bc7174f5aabbe6c03c70e74c2e2ebf4f8a6d1",
+    "lean/verify.sh": "2e4e302e5181cebe778621d8df2fbd07e90c95b73f55e8890c1075df27d5f413",
+    "proof.md": "4509cacf4d49cee7b2a316ac4b6c9cdd14b01b575e82abcb9161dd18053523bd",
+    "reconstruct.py": "8a07eb18b6247919a9b4d08e9a03197648e16cda6305495e601cf5d8d58532bb",
+    "statement.txt": "4618430052d30c514a5283cb630e6c008e7f28387a5ec5cb1dfb55bcf929436d",
+    "verification.md": "b8b5de5b3d2702c1a4173f2de1eec9417a06162ce3a3fdc5babfa0216560444d",
+    "verify.py": "996059b0bc5af105c8205113c272f3d6ffae229a7c7b9f911875942acaa53317"
+  },
+  "files": {
+    "paper.pdf": "10593c0dd541e844700089e1d5d63ac7142a4424ecf71ca335b0215cd4db1799",
+    "paper.tex": "98f25d7b0d058af7b003e8be08954b0040dbff064b340da43b91488345ef37f8"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "CutGame.resolution",
+    "CutGame.Claim",
+    "Gogoi",
+    "Carosi",
+    "1810.09278v1",
+    "2610.04948v1",
+    "10.5281/zenodo.24887104",
+    "10.1007/978-3-030-10801-4",
+    "1{,}255",
+    "\\label{lem:anchor}",
+    "\\label{lem:split}",
+    "\\label{lem:large}",
+    "\\label{cor:all}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
