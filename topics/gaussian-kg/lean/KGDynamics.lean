@@ -46,7 +46,8 @@ lemma a_count (h : Discount g) (t : ℕ) : A g t ≤ t := by
 
 lemma a_limit (h : Discount g) : Tendsto (A g) atTop (𝓝 (1/(1-g))) := by
   have ht := (tendsto_pow_atTop_nhds_zero_of_lt_one h.pos.le h.lt).const_sub 1
-  simpa only [A,sub_zero] using ht.div_const (1-g)
+  simp only [sub_zero] at ht
+  exact ht.div_const (1-g)
 
 lemma v_eq (g : ℝ) (t : ℕ) (hn : 0 < n) (x : ℝ) :
     V g (t+1) n x = max (x + g*P (step n) (V g t (n+1)) x) 0 := by
