@@ -1,0 +1,4 @@
+triangle 33 (11, 11, 11) 8 42 3 1
+triangle 33 11 8 42 3 1 0 0 0 [14, 0]
+adjacent active heads ac, head triangle ahp, forced owner apW, labels ['EW', 'VW', 'WZ']
+cover size 14 augmented rank 12

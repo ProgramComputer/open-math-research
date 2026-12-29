@@ -1,0 +1,299 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bs}{b_*}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\HH}{H_{\mathrm S}}
+\newcommand{\HQ}{H_{\mathrm Q}}
+\title{When a higher observation price calls for an earlier update\\[4pt]
+\large Failure of Whittle indexability for multistate Markov sources}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chen, Liew and Shao conjectured that Whittle indexability extends from binary Markov sources to multistate sources with concave uncertainty costs. We give a three-state counterexample for Shannon entropy and for quadratic uncertainty. At one recurrent belief, every stationary average-cost optimum waits at the lower price and observes at the higher price. Observing earlier at this belief reduces the chance of needing another update immediately afterward. We certify all possible waiting times by checking finitely many inequalities and using concavity for the tail. For each number of states at least three, the reversal persists on an open set of positive transition matrices.
+\end{abstract}
+
+\section{What an observation price can and cannot control}
+
+A monitor with too few channels to observe every source must decide which measurements to request. Whittle's relaxation~\cite{whittle} assigns a common price to an observation and optimizes each source separately. As the price increases, an optimal observer should use fewer updates on average. Indexability asks for more. At each particular belief about the source, once waiting is optimal, it must remain optimal at every higher price.
+
+Chen, Liew and Shao~\cite[\S VII.B, p.~16]{cls} establish indexability for binary sources with concave cost and conjecture the same for multistate sources. Their setting includes the Shannon entropy of the current belief. In a subsequent paper, Chen and Liew~\cite[pp.~4--6]{cl} describe the difficulty of following the active region in a higher-dimensional simplex. They develop a gain index that avoids this monotonicity requirement.
+
+Here the obstacle is a change in what the monitor expects to see next. In our example, a reading of state 2 calls for an observation at the very next slot. After a reading of state 3, observing three slots later instead of four makes the next reading much less likely to be 2. It can pay to shorten this particular wait precisely when observations become expensive.
+
+We first describe the two price comparisons. We then solve for the average cost and three continuation values by prescribing the gaps between observations. A concavity argument turns this calculation into a Bellman equation on the whole belief simplex. Finally, we prove that a stationary policy cannot avoid the disputed belief without a strict loss.
+
+\section{The model and counterexample}
+
+The original system has $M$ independent discrete-time Markov sources and $m<M$ reliable channels. At the beginning of each slot the monitor selects exactly $m$ sources. It receives their current states at the end of the slot. The hidden processes advance by one step regardless of the selection. The objective is to minimize the long-run average sum of uncertainty costs. We use the proposed multistate extension of \cite[(6), (11)--(16), Definitions 1 and 6]{cls}. We write transition matrices and probability vectors in row convention, transposing the convention of~\cite{cls}.
+
+For a single source with known transition matrix $P$, let $b$ be the conditional law of its current state at the start of a slot. Write $e_i$ for unit row $i$. The actions are
+\begin{itemize}
+\item passive ($u=0$), with next belief $bP$,
+\item active ($u=1$), with next belief $e_iP$ when the observation is $i$, an event of probability $b_i$.
+\end{itemize}
+The single-source cost at price $\lambda\ge0$ is $H(b)+\lambda u$. The objective is its infinite-horizon average. We work with expected averages and also give the almost-sure conclusion. The cost $H$ is continuous and concave in both examples below. Either example falls under the proposed multistate extension of \cite[Definition 6]{cls}. Equation (2) of that source uses the uncertainty at the end of each slot. With a sum over $T$ slots this convention replaces $H(b_1)$ by $H(b_{T+1})$ relative to equation (15), which we follow. The difference is bounded, so both conventions give the same average.
+
+The passive set consists of beliefs where the optimal action is passive, including ties. For indexability this set must expand as $\lambda$ increases from zero to infinity. We will prove a strict reversal both for the Bellman actions of \cite[(17)--(18)]{cls} and for stationary average-optimal policies. Stationary randomized policies here choose from a fixed distribution given the current belief, conditional on the entire observed history.
+
+Consider the positive matrix with determinant $41/2500$ and the belief
+\begin{equation}\label{eq:matrix}
+ P=\frac1{100}
+ \begin{pmatrix}2&27&71\\88&2&10\\98&1&1\end{pmatrix},
+ \qquad
+ \bs=e_3P^3=\frac{(916838,22581,60581)}{10^6}.
+\end{equation}
+The costs are Shannon entropy in bits and quadratic uncertainty,
+\[
+ \HH(b)=-\sum_i b_i\log_2 b_i,\qquad \HQ(b)=1-\sum_i b_i^2.
+\]
+We take $0\log_2 0=0$. Both costs are strictly concave. The functions $-x\log_2 x$ and $-x^2$ have negative second derivatives on $(0,1)$ and extend continuously to zero.
+
+\begin{theorem}\label{thm:main}
+For the matrix in \eqref{eq:matrix}, every stationary average-optimal policy takes the indicated action at $\bs$ with probability one.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Cost & Passive at price & Active at price\\
+\midrule
+$\HH$ & $29/50$ & $63/100$\\
+$\HQ$ & $43/200$ & $47/200$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each lower price the next observation after seeing $i$ occurs $d_i$ slots later with $d=(4,1,4)$. At each higher price $d=(4,1,3)$. The belief $\bs$ is recurrent in all four cases. Thus the multistate indexability conjecture fails for both costs.
+\end{theorem}
+
+Two independent copies with $M=2$ and $m=1$ suffice for a system counterexample since Definition 1 of~\cite{cls} requires every individual arm to be indexable. The price is the multiplier in a single-arm problem. Definition 1 compares all positive prices, regardless of which multipliers optimize the relaxed system.
+
+\section{Checking all waits with a finite certificate}
+
+The monitor receives no new information while passive. Until the next observation, the belief evolves deterministically. Suppose the cost per slot in the long run is $g$ and the continuation value just after observing $i$ is $h_i$. We regard $h$ as a column. Starting at $b$, the cost in excess of $g$ until and including an observation in slot $k$, plus the expected continuation value, is
+\begin{equation}\label{eq:F}
+ F_k(b)=\lambda+\sum_{j=0}^{k-1}\bigl(H(bP^j)-g\bigr)+bP^{k-1}h,\qquad k\ge1 .
+\end{equation}
+In particular the current slot is $k=1$. Observing at that time leads to value $h_i$ with probability $b_i$. For a proposed wait vector $d$, consistency at the three beliefs $e_iP$ requires
+\begin{equation}\label{eq:system}
+ d_i g+h_i-e_iP^{d_i}h
+   =\lambda+\sum_{r=1}^{d_i}H(e_iP^r),\qquad h_1=0 .
+\end{equation}
+The normalization fixes the arbitrary additive constant in the bias. The square system is nonsingular for any positive stochastic $P$ and positive integer waits. In the homogeneous system take first an index maximizing $h_i$ and then one minimizing it. The two equations imply $g\le0$ and $g\ge0$, respectively. At a maximum, the strictly positive weighted average $e_iP^{d_i}h$ can equal $h_i$ only if every entry is the same. Thus $h=0$.
+
+To compare a wait of $k+1$ with one of $k$, only the last change in belief matters. Define
+\begin{equation}\label{eq:A}
+ A(x)=H(xP)-g+(xP-x)h .
+\end{equation}
+Then $F_{k+1}(b)-F_k(b)=A(bP^{k-1})$. Because $A$ is concave, lower bounds on it at the rows of a matrix extend to their convex hull. This will certify infinitely many waits from a single power of $P$.
+
+\begin{lemma}[Numerical certificate]\label{lem:checks}
+In each case of Theorem~\ref{thm:main}, solve \eqref{eq:system} with the specified $d$. With $\delta=10^{-4}$, every index $i$ satisfies
+\begin{align}
+ F_k(e_iP)-h_i&>\delta
+   &&(1\le k\le4,\ k\ne d_i), \label{eq:gap}\\
+ A(e_iP^4)&>\delta . \label{eq:tail}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The following table gives lower bounds for the two minima in units of $10^{-6}$. The three solution columns are displayed to six decimal places only to aid reproduction. We use exact rational bounds for all comparisons.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+Cost & $\lambda$ & $g$ & $h_2$ & $h_3$ & \eqref{eq:gap} & \eqref{eq:tail}\\
+\midrule
+$\HH$ & $29/50$ & .937348 & .196962 & $-.569926$ & 3303 & 33994\\
+$\HH$ & $63/100$ & .950530 & .236122 & $-.554339$ & 1613 & 3938\\
+$\HQ$ & $43/200$ & .362869 & .042982 & $-.252089$ & 1507 & 13821\\
+$\HQ$ & $47/200$ & .368146 & .058660 & $-.245669$ & 567 & 1689\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here is a procedure for checking the entries. Form $P^r$ by repeated multiplication up to $r=5$. For each $i,k$ put
+\[
+ a_{ik}=\bigl(k,\ \mathbf 1_{\{i=2\}}-(P^k)_{i2},\
+                     \mathbf 1_{\{i=3\}}-(P^k)_{i3}\bigr),
+ \qquad C_{ik}=\lambda+\sum_{r=1}^k H(e_iP^r).
+\]
+Let $B$ have rows $a_{i,d_i}$. Multiply the column of $C_{i,d_i}$ by $B^{-1}$ on the left to obtain $z=(g,h_2,h_3)^\top$. For each row check the three unselected values $C_{ik}-a_{ik}z$ and the one difference $H(e_iP^5)-(a_{i5}-a_{i4})z$. These are the twelve entries whose minima are tabulated.
+
+For $\HQ$ these operations are rational. For $\HH$ scale each probability $p$ by a power of two so $y=2^s p\in[1,2]$. With $u=(y-1)/(y+1)$,
+\[
+ 0\le \ln y-2\sum_{j=0}^9\frac{u^{2j+1}}{2j+1}
+      \le \frac{2u^{21}}{21(1-u^2)} .
+\]
+Indeed, integrate the geometric series of $2/(1-t^2)$ from 0 to $u$ and bound each omitted coefficient $1/(2j+1)$ by $1/21$. Use this also at $y=2$ and bound $-\log_2 p=s-\ln y/\ln 2$ by interval division. Every subsequent expression uses rational linear combinations. For a lower bound multiply each positive coefficient by its lower endpoint and each negative coefficient by its upper endpoint. Reverse the endpoints for an upper bound. Rounding the minimum lower bounds down in millionths gives the last two columns. The smallest entry, $567$, exceeds $10^6\delta=100$.
+\end{proof}
+
+\begin{lemma}[The tail and Bellman equation]\label{lem:bellman}
+Put $\cK=\{bP^4:b\text{ is a probability row}\}$. For any positive stochastic $P$, continuous concave $H$ and waits $1\le d_i\le4$ satisfying \eqref{eq:system}--\eqref{eq:tail}, the function
+\[
+ V(b)=\min_{1\le k\le5}F_k(b)
+\]
+is bounded and continuous on the simplex, equals $h_i$ at $e_iP$, and satisfies
+\begin{equation}\label{eq:bellman}
+ g+V(b)=H(b)+\min\{\lambda+bh,\,V(bP)\}.
+\end{equation}
+Activation is strictly optimal throughout $\cK$. At $e_iP^r$ for $1\le r\le d_i$ the unique minimizing action is passive for $r<d_i$ and active for $r=d_i$. In all these comparisons the cost of the other action in \eqref{eq:bellman} exceeds the minimum by at least $\delta$.
+\end{lemma}
+
+\begin{proof}
+Every $x\in\cK$ is a convex combination of the rows of $P^4$. By concavity and \eqref{eq:tail}, $A(x)>\delta$ there. Also $xP\in\cK$ since $bP^4P=(bP)P^4$. Thus $F_{k+1}(b)>F_k(b)+\delta$ for every $k\ge5$, and for every $k\ge4$ from a belief $e_iP$. Consequently $V$ is the minimum over all positive waits. The finite formula proves continuity and boundedness. By \eqref{eq:system} and \eqref{eq:gap}, $d_i$ uniquely minimizes $F_k(e_iP)$ with value $h_i$. For all $k\ge1$ we have $F_{k+1}(b)=H(b)-g+F_k(bP)$. Separating $F_1$ from the longer waits now gives \eqref{eq:bellman}.
+
+Starting in $\cK$, every increment exceeds $\delta$, so any wait beyond the first slot loses at least $\delta$. Starting at $e_iP^r$, the competing plans correspond to $F_k(e_iP)$ for $k\ge r$, with the same prefix of $r-1$ slots subtracted. The minimizing $k=d_i$ is still available. Every plan beginning with the other action loses at least $\delta$.
+\end{proof}
+
+The constant gain $g$ satisfies the first optimality equation in \cite[(17)]{cls}, and \eqref{eq:bellman} is the second one. The policy that selects a minimizer, breaking ties toward passivity, is admissible under the local constancy requirement of \cite[\S IV.A, p.~6]{cls}. Indeed any stationary belief $\pi=\pi P$ lies in $\cK$, and the strict inequality at $\pi$ persists in a neighborhood by continuity. In \eqref{eq:matrix} one can check $\pi=(2423,686,1807)/4916$ directly.
+
+\section{Average optimality and recurrence}
+
+A strict Bellman comparison at a transient belief may leave room for an average-optimal stationary policy to change the action there. We first verify the average-cost claim and then show that a policy cannot avoid the comparison at $\bs$ without paying a positive cost per unit time.
+
+For a belief $b$ and action $u$ let $b'$ be the next belief and put
+\[
+ R(b,u)= H(b)+\lambda u-g+\E[V(b')\mid b,u]-V(b).
+\]
+This is the nonnegative Bellman excess. With $b_t,u_t$ denoting the actual belief and action in slot $t$, any causal policy, including randomized policies using the observed history, satisfies
+\begin{equation}\label{eq:sum}
+ \E\sum_{t=1}^T (H(b_t)+\lambda u_t)
+ =Tg+\E\sum_{t=1}^T R(b_t,u_t)+\E[V(b_1)-V(b_{T+1})].
+\end{equation}
+This follows by summing the conditional expectations. The last term is bounded independently of $T$. Every lower limiting expected average is at least $g$. A stationary minimizing selector has zero excess in every slot, so its average converges to $g$ from every initial belief. This also covers policies that cease observing altogether.
+
+The same lower bound and attainment hold almost surely. The pathwise version of \eqref{eq:sum} adds the sum of $V(b_{t+1})-\E[V(b_{t+1})\mid b_t,u_t]$. These are bounded martingale differences because the belief describes the conditional law given the observed history. Their partial sums have second moments $O(T)$ by orthogonality. At $T=n^2$ the probabilities that the absolute average exceeds any fixed positive threshold are summable by Chebyshev's inequality. Hence the averages converge to zero along the squares almost surely, and bounded increments fill the gaps.
+
+\begin{lemma}[Forced actions]\label{lem:forced}
+Let $p_{\min}$ be the smallest entry of $P$. Suppose a stationary policy chooses the wrong action at $e_iP^r$, $1\le r\le d_i$, with probability $q>0$. Its lower limiting expected average cost is at least
+\[
+ g+\frac{p_{\min}q\delta}{4+r}.
+\]
+\end{lemma}
+
+\begin{proof}
+After the first slot all beliefs are convex combinations of the rows of $P$. Group subsequent slots into blocks of $4+r$. Consider the first four slots of a block. If all are passive, then the fourth belief belongs to $\cK$, so the fourth action incurs excess at least $\delta$. Otherwise the first activation in these four slots reports state $i$ with conditional probability at least $p_{\min}$, since the choice to activate precedes the observation.
+
+Following such a report the next $r$ slots fit in the same block. Any activation before age $r$ already costs at least $\delta$ in excess by Lemma~\ref{lem:bellman}. If the policy waits until age $r$, its expected excess there is at least $q\delta$. Thus each block contributes at least $p_{\min}q\delta$ in conditional expectation given the past. Apply \eqref{eq:sum} to complete blocks and use nonnegativity on the remainder. The same lower bound holds almost surely by applying the bounded martingale difference argument to the block excesses minus their conditional means.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:forced} to $i=r=3$. The optimal wait after observing state 3 falls from four to three. A stationary policy taking the wrong action there with probability $q$ loses at least $q\delta/700$ per slot. This concerns a stationary choice at every visit. One isolated deviation followed by optimal play can have zero long-run effect.
+
+All stationary optima must agree on
+\[
+ \mathcal B_d=\{e_iP^r:1\le r\le d_i\}.
+\]
+There they follow the prescribed waits. This finite set is closed, and all its members communicate since each activation can report any state with positive probability. In fact, the probability of missing a specified report in $n$ successive observations is at most $(1-p_{\min})^n$, with at most four slots between observations. Thus every member is recurrent. A minimizing selector enters this class after at most five slots. Under any stationary optimum the first activation occurs almost surely, since a positive probability of remaining passive forever would give positive limiting expected excess by the bound on $\cK$. Other beliefs can be transient. In particular $\bs$ belongs to the recurrent class at both prices, and its reversal contradicts the nested passive sets required by indexability.
+\end{proof}
+
+\section{Why earlier observation can save updates}
+
+In the three-state example the two relevant distributions of the next report after seeing state 3 are
+\[
+ \begin{aligned}
+ e_3P^4&=(0.09757742,\ 0.24860369,\ 0.65381889),\\
+ e_3P^3&=(0.916838,\ 0.022581,\ 0.060581).
+ \end{aligned}
+\]
+The shorter wait shifts most of the probability to state 1, which leads to a four-slot wait. It greatly reduces the chance of the one-slot wait following state 2.
+
+We can verify the resulting decrease in average activation directly. Write $w_i$ for the stationary mass assigned to \emph{each} age $1,\ldots,d_i$ after observing $i$. These paths are disjoint. In fact $e_iP^r=e_jP^s$ with $r>s$ would give $e_iP^{r-s}=e_j$ by invertibility, impossible by positivity. Equal exponents require $i=j$. The masses agree along each path because every step before the last one is passive. Flow balance at the first ages and normalization give
+\[
+ \sum_i w_i (P^{d_i})_{ij}=w_j,\qquad \sum_i w_i d_i=1 .
+\]
+These equations give $w=(1,0,0)B^{-1}$ for the same matrix $B$ as in Lemma~\ref{lem:checks}. Indeed the last two columns of $B$ impose balance at states 2 and 3, which implies balance at state 1 by summing. There is exactly one activation at the last age on each path, so the stationary rate is $\sum_i w_i$. For waits $(4,1,4)$ and $(4,1,3)$ these rates, respectively, are
+\[
+ \frac{8594676813403}{32382351766528}\simeq0.26541,
+ \qquad
+ \frac{815410087503}{3110938181878}\simeq0.26211 .
+\]
+The stationary activation rate falls even though the action changes from passive to active at $\bs$.
+
+\section{More than three states}
+
+\begin{proposition}\label{prop:open}
+For every $n\ge3$ there is a nonempty relatively open set of strictly positive stochastic matrices on $n$ states that fail indexability for both costs at the price pairs of Theorem~\ref{thm:main}. The reversed belief for each matrix is its third row after three transitions, $e_3P^3$.
+\end{proposition}
+
+\begin{proof}
+For $n>3$, first append $n-3$ zero columns to \eqref{eq:matrix} and repeat its enlarged first row for the extra states. Assign each extra state wait four at both prices. At this boundary matrix, the first three equations of \eqref{eq:system} still uniquely determine $g,h_2,h_3$. Each extra equation determines its own bias, equal to $h_1$. Every added row duplicates the first row for every positive power, and both costs are unchanged by appended zero probabilities. Thus \eqref{eq:gap} and \eqref{eq:tail} hold at this boundary matrix as well.
+
+Nonsingularity and all the finitely many strict inequalities persist in a neighborhood because matrix powers, the two costs and the solutions of the nonsingular systems are continuous. This also applies directly for $n=3$. The neighborhood contains positive matrices, for instance by mixing in a sufficiently small positive proportion of the uniform transition matrix. For every positive matrix there, Lemmas~\ref{lem:bellman} and~\ref{lem:forced} apply, giving the same reversal.
+\end{proof}
+
+The construction leaves open which additional restrictions on multistate dynamics ensure indexability. It makes no comparison between the performance of different scheduling heuristics under a hard channel budget.
+
+\section{A second certificate for quadratic uncertainty}
+
+For the quadratic cost, the reversal can also be checked directly with rounded rational data and deterministic stationary policies. The idea is to use an exact gain for one admissible policy and a slightly larger rational lower bound for every policy that makes the wrong decision. This avoids proving a general theorem about Markov chains in the formal verification.
+
+Round each coordinate of $h$ and the value $g$ to the nearest multiple of $10^{-10}$. Call the rounded vector $\bar h$ and add $10^{-9}$ to the rounded gain to obtain $\bar g$. Let
+\[
+ \hat h=\bar h+10^{-4}e_3^\top,\qquad
+ \hat g=\bar g+10^{-7}.
+\]
+Write $\bar F$ and $\hat F$ for \eqref{eq:F} with the respective replacements. We check the following bounds. The first is an additional arithmetic check on rounding. The last two will certify the strict loss for a wrong action.
+\begin{align}
+ \bar F_{d_i}(e_iP)&\le \bar h_i, \label{eq:upper}\\
+ \hat F_k(e_iP)&\ge\hat h_i
+   &&(1\le k\le5,\ (i,k)\ne(3,d_3)), \label{eq:lower}\\
+ \hat F_6(b)&\ge\hat F_5(b) &&\text{for every belief } b . \label{eq:long}
+\end{align}
+To see \eqref{eq:upper}, the gain increase is at least $9.5\cdot10^{-10}$ per slot, exceeding the possible $10^{-10}$ bias error in a difference. For \eqref{eq:lower}, increasing the third bias contributes at least $10^{-6}$ to each continuation since $(P^k)_{i3}\ge1/100$. The extra gain costs at most $5(10^{-7}+1.05\cdot10^{-9})$. When $i=3$, the additional $10^{-4}$ on the right is paid by the strict gap for every unselected wait, including $k=5$. Finally the minimum quadratic tail bound from Lemma~\ref{lem:checks} is at least $1689\cdot10^{-6}$. It exceeds the possible change $10^{-4}+10^{-10}+10^{-7}+1.05\cdot10^{-9}$ in \eqref{eq:A}. Concavity gives \eqref{eq:long}.
+
+For the benchmark use the exact $g,h$ of \eqref{eq:system}. Wait precisely at the beliefs $e_iP^r$ with $1\le r<d_i$, and observe everywhere else. The paths are disjoint as shown in Section~5, so this rule always observes within four slots and realizes the prescribed waits at each reset row. All the passive beliefs have first coordinate outside $(1/4,3/4)$, by direct substitution. The equilibrium first coordinate $2423/4916$ lies inside, so the rule is constant in a neighborhood of equilibrium.
+
+Let $s(b)$ be the first observation slot of this rule from $b$. Put $J(b)=F_{s(b)}(b)$, so $J(e_iP)=h_i$. At an active belief use $s(b)=1$, and at a passive belief use $s(b)=1+s(bP)$. In both cases \eqref{eq:F} gives
+\[
+ H(b)+\lambda u+\E[J(b')\mid b,u]=g+J(b).
+\]
+Since $J$ is bounded, summing over slots and dividing by the horizon proves convergence of the expected average to $g$ from every initial belief.
+
+Conversely fix any deterministic stationary policy that takes the wrong action at $\bs$. Let $L(b)$ be its first observation slot starting at $b$, capped at five even if it never observes. Put $W(b)=\hat F_{L(b)}(b)$. Starting at $e_3P$, the prescribed action at $\bs$ rules out $L(e_3P)=d_3$, so \eqref{eq:lower} gives $W(e_iP)\ge \hat h_i$ at all three rows. If the policy activates, this implies
+\[
+ H(b)+\lambda u+\E[W(b')\mid b,u]\ge\hat g+W(b).
+\]
+If it waits, $L(b)=\min\{5,1+L(bP)\}$. The same inequality follows from the recursion for $\hat F$ and \eqref{eq:long} when the cap binds. Both potentials are bounded. Summing gives a lower limiting expected average at least $\hat g>\bar g>g$ for the wrong policy, from every initial belief.
+
+\section{Verification and credits}
+
+The accompanying file \texttt{verify.py} requires Python 3.10 or later and its standard library. Run \texttt{python3 verify.py} with assertions enabled. It recomputes the belief, the four systems, the bounds in Lemma~\ref{lem:checks} and the activation rates. It also verifies the rounded comparisons in the preceding section. Successful verification ends with \texttt{PASS}. Floating-point conversions are used only to display approximate values. The argument extending the certificate to all waits and policies is given above.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Monitor.resolution} proves \texttt{Monitor.Claim}. It uses the second certificate to disprove universal multistate indexability. It checks the three-state quadratic example for deterministic stationary belief rules under the expected average criterion. The benchmark rule is locally constant at equilibrium and has a limiting average from every initial belief. Any stationary rule matching that average or doing better, even from one initial belief, must take the stated action. This suffices for the disproof. Shannon entropy, stationary randomization, almost-sure bounds, recurrence, activation rates and perturbations are additional results proved in this paper.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex to search for the transition matrix, derive and check the certificate, prepare the manuscript and develop the Lean proof. An independent agent reviewed the mathematics and exposition and suggested the finite passive set for the formal benchmark. The conjecture and the binary theorem are due to Chen, Liew and Shao. The numbered references to their work below use the dated preprints.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cls}
+G. Chen, S.~C. Liew and Y. Shao.
+\emph{Uncertainty-of-Information Scheduling: A Restless Multiarmed Bandit Framework}.
+IEEE Transactions on Information Theory 68(9) (2022), 6151--6173.
+\href{https://api.crossref.org/works/10.1109/TIT.2022.3177891}{doi:10.1109/TIT.2022.3177891}.
+\href{https://arxiv.org/pdf/2102.06384v2\#page=16}{arXiv:2102.06384v2},
+13 June 2022, model pp.~3--6, multistate conjecture \S VII.B, p.~16, last paragraph.
+
+\bibitem{cl}
+G. Chen and S.~C. Liew.
+\emph{An Index Policy for Minimizing the Uncertainty-of-Information of Markov Sources}.
+IEEE Transactions on Information Theory 70(1) (2024), 698--721.
+\href{https://api.crossref.org/works/10.1109/TIT.2023.3315459}{doi:10.1109/TIT.2023.3315459}.
+\href{https://arxiv.org/pdf/2212.02752v2\#page=5}{arXiv:2212.02752v2},
+22 April 2023, pp.~4--6.
+
+\bibitem{whittle}
+P. Whittle.
+\emph{Restless bandits: activity allocation in a changing world}.
+Journal of Applied Probability 25(A) (1988), 287--298.
+\href{https://doi.org/10.2307/3214163}{doi:10.2307/3214163}.
+\end{thebibliography}
+\end{document}
