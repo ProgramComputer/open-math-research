@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\LP}{\mathrm{LP}}
+\newcommand{\opt}{\mathrm{opt}}
+\title{A fixed restless bandit on which every planning horizon\\loses to a feasible stationary policy}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a six-state homogeneous restless bandit satisfying the fixed-action overlap assumption of Gast and Narasimha. From a common start, their rolling linear program with an optimal zero terminal multiplier earns at most $3/4$ per arm at every positive planning horizon. A feasible stationary policy earns $7/8$. The first decision is forced and integral. The loss persists even if an arbitrary feasible controller takes over immediately afterward. We also bound every policy below the stationary relaxation and compute the exact feasible optimum from this start by a binomial quantile. It tends to $15/16$. The same loss bound of $3/4$ applies at all sufficiently long horizons for each fixed terminal vector. The transition matrices and rewards are fixed as the population grows.
+\end{abstract}
+
+\section{The question and the mechanism}
+
+When a scheduler can activate only half of a population at a time, a plan that respects this budget in expectation may be impossible to carry out. Replanning after each observation can sometimes repair such a plan. Does a sufficiently long horizon guarantee that it will? We test the hypothesis of Gast and Narasimha~\cite[Assumption 1 and Theorem 1, pp.~6--7]{gn}.
+
+The example offers a choice between two modes. In the first, two groups alternate. Only one group can request activation at a given time, so even simultaneous requests fit the budget. In the second, every arm independently requests activation with probability one half. The planning problem values this second mode more highly. Its average load fits exactly. Once the scheduler chooses this mode it cannot go back. Eventually, a simultaneous demand from every surviving arm forces all but half the original population out of the live group. Increasing the horizon never changes the initial choice.
+
+We first verify the precise mixing and optimization hypotheses. We then compare two policies from the same starting configuration. A potential bound controls all continuations, and also refutes the relaxation guarantee for any multiplier. Finally we determine the optimal feasible reward and study the effect of changing the terminal vector.
+
+\paragraph{Previous work.}
+Hong, Xie, Chen and Wang~\cite[Appendix B.2]{hong} give examples of persistent relaxation gaps. See also their discussion of the two benchmarks in \cite[EC.5.1]{hong2}. In the frozen and alternating examples, distinct passive starting states have disjoint supports at every time. EDGE-Public~\cite[\S\S1, 5 and Part III]{edge} established a relaxation gap with positive fixed-word overlap in a heterogeneous sequence, resolving the uniform LP-relative question in \cite[Conjecture 1]{ng}. A separate construction in \cite{previous} varies the common arm with population size. A gap between the relaxation and the best feasible policy does not compare a particular policy to a feasible competitor. Here we make that comparison on a single fixed arm. We do not rely on the conditional assertion (17) of \cite{ng}.
+
+\section{Model and result}
+
+There are $N=2b$ independent copies of a controlled Markov chain, $b\ge1$. At each time the controller observes all states, chooses at most $b$ arms for action 1 and gives the others action 0. The next states are conditionally independent with transition matrices $P_0,P_1$. The stage reward is the sum of the individual rewards $r(s,a)$. For a policy $\pi$ from configuration $s$, write $J_\pi(s)$ for the limit of expected total reward through $T$ periods divided by $NT$. Upper bounds apply to the upper limit as well. Write $J^*(s)$ for the maximum over stationary randomized feasible policies, as in \cite[(1)--(3)]{gn}.
+
+For a binary word $w$ let $P_w$ be the product in chronological order. The hypothesis in \cite[(10)]{gn} requires some finite $k$ with
+\[
+ \rho_k=\min_{s,t,\,w\in\{0,1\}^k}\sum_y
+ \min\{P_w(s,y),P_0^k(t,y)\}>0 .
+\]
+Here $s,t$ are single-arm states. We follow the sequence definition around (10). The letters are fixed before any intermediate state is observed.
+
+A fluid control is a distribution $z$ on state-action pairs. The current state mass is $x(s)=z(s,0)+z(s,1)$, and the active mass $u(s)=z(s,1)$ satisfies $\sum_s u(s)\le1/2$. The next mass is $\Phi(z)=\sum_{s,a} z(s,a)P_a(s,\cdot)$. Write $R(z)=\sum_{s,a}z(s,a)r(s,a)$. The stationary relaxation maximizes $R$ subject to $x=\Phi(z)$, with value $g^*$. We use (4), (5b), (7) and Appendix F, p.~30, of \cite{gn} for the control domain. Reading the simplex subscript in (5a) literally for $u$ would force active mass one, inconsistent with this budget.
+
+Starting from the empirical distribution, Algorithm 1 of \cite{gn} optimizes
+\[
+ \sum_{j=0}^{\tau-1} R(z_j)+\lambda\cdot x_\tau,
+ \qquad x_{j+1}=\Phi(z_j)
+\]
+at each observation. It rounds the first control by Algorithm 2 of that paper, acts and replans. The terminal vector is a dual multiplier for stationary balance. The paper also describes using zero in practice. With integral budget its Theorem 1, (11), asserts for each $\epsilon>0$ a horizon giving
+\begin{equation}\label{eq:claim}
+ J_{\LP}(s)\ge g^*-2\epsilon-
+ \frac{k}{\rho_k}\left(3+\frac{2k\alpha}{\rho_k}\right)\sqrt{\frac{|\mathcal S|}{N}},
+ \qquad \alpha=1/2.
+\end{equation}
+
+Let $U$ be uniform on $A,B$ and $Q$ uniform on $G,H$. A state name in the table denotes a point mass. Entries give the next law followed by the reward.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule State & Action 0 & Action 1\\\midrule
+$A$ & $U,1$ & $D,0$\\
+$B$ & $D,0$ & $U,1$\\
+$D$ & $D,0$ & $D,1$\\\midrule
+$W$ & $Q,7/8$ & $U,1$\\
+$G$ & $U,1$ & $W,7/8$\\
+$H$ & $W,7/8$ & $U,1$\\\bottomrule
+\end{tabular}
+\end{center}
+State $D$ is absorbing, but an activation there earns one. This makes a unit reward attainable at each individual state. Call $W,G,H$ safe, and $A,B$ live. The initial configuration $s_b$ has $b$ arms at $W$ followed by $b$ at $G$.
+
+\begin{theorem}\label{thm:main}
+This arm has $\rho_4=1/4$, $g^*=1$ and optimal terminal multiplier zero.
+For every $b\ge1$ and every positive horizon with this multiplier,
+\[
+ J_{\LP}(s_b)\le 3/4,\qquad J^*(s_b)\ge7/8 .
+\]
+The upper bound holds for every feasible continuation after the initial LP action. From every initial configuration every feasible policy earns at most $35/36$ in the long run. Consequently \eqref{eq:claim} fails for every horizon at $\epsilon=1/128$ and $N=6m^2$ with $m\ge30000$, independently of the multiplier.
+\end{theorem}
+
+We use precisely Assumption 1 of \cite{gn}. The assertion on p.~4 about initial-state independence need not follow from this assumption. Algorithm 1 takes the initial state as input. The example is multichain under some controls and does not address additional unichain, passive irreducibility or feedback mixing assumptions.
+
+\section{The initial decision}
+
+\begin{lemma}\label{lem:mix}
+The fixed-word coefficient is $\rho_4=1/4$.
+\end{lemma}
+\begin{proof}
+Mass in $D$ cannot leave. Under a prescribed action, half of $U$ enters $D$ and half of $Q$ enters $U$. From $A$ or $B$, after one step the law is $D$ or $U$. From $W$ it is $Q$ or $U$. From $G,H$ it is $W$ or $U$. Thus after four steps any word places at least $1/4$ in $D$. This is already common mass for both laws. From $G$ with word $1000$ the successive laws are $W,Q,(U+W)/2$, then $D/4+U/4+Q/2$. Passive $D$ stays at $D$, giving equality.
+\end{proof}
+
+\begin{lemma}\label{lem:first}
+The zero multiplier is optimal. Every optimal positive-horizon plan with that multiplier at $s_b$ activates all $W$ arms and no $G$ arms after rounding.
+\end{lemma}
+\begin{proof}
+Giving mass $1/2$ each to $(A,0)$ and $(B,1)$ balances $U$, spends $1/2$ and earns one. Dropping balance and the budget still permits no larger reward, so zero prices and a unit normalization multiplier certify optimality. Even the single-arm Bellman equality holds at zero bias since every state has a unit-reward action.
+
+The indicated first action earns one per arm and produces $U$ in the fluid model. The stationary plan earns one every period thereafter. Any positive mass on $(W,0)$ or $(G,1)$ would reduce the first reward strictly and cannot be recouped. The active counts are already integral. In \cite[Appendix B.1]{gn} the intermediate vector $v$ is the mean of feasible rounded fractions and hence nonnegative. Algorithm~2 requires $v\le u$ coordinatewise and $\|v\|_1=\min(\|u\|_1,\lfloor N/2\rfloor/N)=\|u\|_1$. Both vectors are nonnegative, so their sums agree. Thus the vectors agree. All fractional parts vanish, so all rounding increments are zero almost surely. Every arm enters $A$ or $B$.
+\end{proof}
+
+A stationary alternative activates just the arms at $G$, reverting to all passive if there are more than $b$ such arms. On the intended trajectory exactly $b$ arms wait at $W$, while the other $b$ are in $G,H$. The two groups exchange places every step and all rewards equal $7/8$. For two arms, for example, the initial pair $(W,G)$ becomes $(G,W)$ or $(H,W)$ under this rule. LP-update instead sends both arms to independent draws from $U$.
+
+\section{A loss that no continuation can repair}
+
+Write $L$ for the number of live arms, $S$ for the number of safe arms and $a$ for the number at $A$. Primes denote the next observation. Let $r$ be the current total reward. At most $b$ units can come from activations. Passive arms earn nothing unless they are at $A$ or safe. Also, every arm that remains safe earns only $7/8$. Thus
+\begin{equation}\label{eq:basic}
+ r\le b+a+S,\qquad r+S'/8\le N.
+\end{equation}
+Given the configuration and action, $L',S'$ are deterministic. Conditional on this information the $L'$ new live labels are independent fair draws, including labels on arms just leaving safety.
+
+A controller would like to keep more than $b$ live arms. But each time they refresh, with probability at least $p=2^{-N}$ they all request activation. Then the excess over $b$ is already lost. We count only excess that may still be saved. Each arm left in safety can replenish the live population at most once. Dividing by $p$ converts a loss with probability $p$ into a unit of expected decrease. Adding $a$ offsets the extra passive reward available at $A$.
+
+\begin{lemma}[Bounded potential]\label{lem:drift}
+Let $C=\mathbf 1_{\{a>0\}}(L-b)_+$, where $x_+=\max(x,0)$, and set
+\[
+ V=(C+S)/p+a .
+\]
+For every feasible action, with expectation over the next observation,
+\[
+ r+\E V'\le 3N/4+S+V .
+\]
+\end{lemma}
+\begin{proof}
+If $a=0$, every current live arm needs activation to survive. Otherwise at most $L$ live arms survive. All additions come from the $S-S'$ departures from safety. Hence
+\[
+ (L'-b)_+\le C+S-S',\qquad
+ \E C'\le(1-p)(L'-b)_+,\qquad \E a'=L'/2 .
+\]
+Combining these gives
+\[
+ \E V'\le V-a-(L'-b)_+ +L'/2\le V-a+b/2 .
+\]
+Use the first bound in \eqref{eq:basic} and $b=N/2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:mix} and \ref{lem:first} verify the hypotheses and the first action. After that action $S=0$ forever. Sum Lemma~\ref{lem:drift} in expectation over all subsequent periods. The potentials cancel except at the endpoints. Including the first reward, the expected total over $T$ periods is at most $3NT/4+N+\max V$. The stationary alternative above earns exactly $7NT/8$.
+
+For an arbitrary start, add eight copies of the second inequality in \eqref{eq:basic} to Lemma~\ref{lem:drift}. This weight puts $S\mkern1mu^\prime$ on the left to match $S$ on the right. Dividing by nine gives
+\[
+ r+\E[(V'+S')/9]\le 35N/36+(V+S)/9 .
+\]
+The same summation works without prescribing any action. In both cases the potential is bounded at fixed $N$. Divide by $NT$ and take the upper limit as $T$ tends to infinity \emph{before} increasing $N$. The argument conditions only on the current state and realized action, so it allows randomized choices and arbitrary past dependence.
+
+For $N=6m^2$ the square root in \eqref{eq:claim} is $1/m$ and its coefficient is $16(3+16)=304$. At $\epsilon=1/128$ the claimed lower bound is
+\[
+ 1-1/64-304/m>35/36\qquad(m\ge30000).
+\]
+This contradicts even the upper limit for every feasible controller. Thus no choice of terminal price can rescue \eqref{eq:claim}.
+\end{proof}
+
+\section{The exact feasible benchmark}
+
+The safe policy suffices for the contradiction. It leaves some activations unused, however. For $b\ge3$ we can do better by keeping only part of each safe group, protecting some live arms and using the remaining activations at $D$. The split incurs a fixed cost for retaining safe arms and a random cost when requests leave too few activations to pay all arms at $D$.
+
+\begin{theorem}\label{thm:quantile}
+Let $X_j$ be binomial with $j$ trials and success probability $1/2$. Define
+\[
+ F(h)=2b-h/4-\E (X_b-h)_+,\qquad 0\le h\le b,\quad h\in\mathbb Z.
+\]
+Then $J^*(s_b)=\max_h F(h)/(2b)$. A maximizer is the smallest $h$ with $\Prob(X_b>h)\le 1/4$. The optimal gain tends to $15/16$.
+\end{theorem}
+
+\begin{proof}
+\par\noindent\textbf{Step 1. What can persist?}
+For a stationary randomized policy, average the laws of the joint configuration over the first $T$ periods. Every subsequential limit is invariant. Indeed, applying the transition matrix replaces the first law by the next law after the sample, a difference divided by $T$. The space is finite, so a limit along a subsequence attaining the upper limiting expected average exists. Its mean one-step reward equals that upper limit before normalization.
+
+On each transition $2S+L$ decreases by the number leaving safety plus the number lost from the live group. Under an invariant law both numbers must vanish almost surely. Let $u$ arms be at $W$, $v$ at $G,H$ combined, and $\ell$ live. The two safe counts exchange places at every step. The live count and the unordered pair of safe counts stay fixed. Condition on these invariants. The two orders have equal probability if different.
+
+In either phase, conditional on the sets of live and requesting-group arms (those at $G,H$), their labels are independent fair draws. Indeed, each predecessor and action fixes these sets and generates exactly this product of fresh labels. Mixing such laws with the same sets preserves that law. Every $B$ and $G$ must receive action 1, every $A,W,H$ action 0. A simultaneous request by all eligible arms has positive probability, so
+\[
+ \ell+\max(u,v)\le b.
+\]
+With $d=2b-u-v-\ell$ arms at $D$, the conditional expected reward, averaged over the phases, is at most
+\begin{equation}\label{eq:phases}
+ \tfrac78(u+v)+\ell+\tfrac12[f(u)+f(v)],\qquad
+ f(j)=\E\min(d,b-X_{\ell+j}).
+\end{equation}
+Only arms at $D$ can use the spare budget.
+
+\par\noindent\textbf{Step 2. Compare a phase to a full set of trials.}
+Consider the phase with $u$ waiting arms and $v$ arms at $G,H$. There are $\ell+v$ fair requests. Complete these to $b$ trials by adding $c=b-\ell-v$ independent fair trials. The number of arms at $D$ that go unpaid is at least
+\[
+ (d-b+X_{\ell+v})_+
+  =(X_{\ell+v}+c-u)_+
+  \ge (X_b-u)_+ .
+\]
+The last inequality holds because the extra trials add at most $c$ successes. In the opposite phase replace $u$ by $v$. Relative to a reward of $2b$, safety also costs $(u+v)/8$ every period. Thus the average reward over the two phases is bounded by
+\[
+ 2b-\tfrac18(u+v)-\tfrac12\big[\E(X_b-u)_++\E(X_b-v)_+\big]
+ =\tfrac12\big[F(u)+F(v)\big]\le\max_h F(h).
+\]
+Equality in the comparison with the extra trials is automatic when $u=v=h$ and $\ell=b-h$. This suggests the following policy.
+
+\par\noindent\textbf{Step 3. Attain the bound.}
+Designate $h$ arms in each starting group to stay safe. Activate them exactly at $G$. Designate the other $b-h$ original $W$ arms for protection. Activate them at $W$ and $B$. Leave the remaining $b-h$ original $G$ arms passive until they enter $D$. Spend spare activations on arms at $D$ in index order. These rules use fixed arm identities and current states only. Use all passive off the intended trajectory if the prescribed actions would exceed budget.
+
+Initially $h+(b-h)=b$ activations suffice. Subsequently the two safe cohorts alternate, the protected live arms stay live, and $X_b$ activations are needed in law at each time. Each neglected arm enters the live group on the first step and stays live only while its successive labels are $A$. Its survival probability after $t\ge1$ steps is $2^{1-t}$. Thus in expectation both the transient reward of these arms and the shortage of arms at $D$ tend to zero. The expected stage reward tends to $F(h)$, giving the same average.
+
+\par\noindent\textbf{Step 4. Locate the maximum.}
+We have $F(h+1)-F(h)=\Prob(X_b>h)-1/4$. The safe policy corresponds to $h=b$ and is optimal for $b=1,2$. For $b\ge3$ the improvement $F(b-1)-F(b)=1/4-2^{-b}$ is positive. At $b=3$, for instance, $h=2$ gives $43/48$ per arm. Also $\E(X_b-h)_+\ge(b/2-h)_+$, so $F(h)\le 2b-b/8$. At $h=\lceil b/2\rceil$ the excess term is at most $\E|X_b-b/2|\le\sqrt b/2$ by the variance. Divide by $2b$ and let $b$ grow.
+\end{proof}
+
+\begin{proposition}\label{prop:tight}
+With zero terminal price the reward from $s_b$ is exactly $3/4$ for every horizon of at least two. A horizon-one tie rule also attains it.
+\end{proposition}
+\begin{proof}
+After the first decision the fluid state has masses $x_A,x_B,x_D$ only. Leave $A$ passive, first activate as much $B$ as possible, then fill from $D$. This simultaneously maximizes the immediate reward $\min(1,x_A+1/2)$ and the next live mass $\ell=x_A+\min(x_B,1/2)$. Every action produces some next distribution $zU+(1-\ell)D$. From such a distribution the same rule preserves $\ell$ and earns $(1+\ell)/2$. Induction on the number of remaining periods gives value $j(1+\ell)/2$ for $j$ periods. It is strictly increasing in $\ell$ for $j>0$. Thus with horizon at least two every optimizer must attain both one-step maxima. This forces the counts above, all integral at empirical states. Rounding therefore preserves them.
+
+Starting with all arms live after the first step, the live count never goes below $b$. Until it equals $b$, each refresh has conditional probability at least $2^{-N}$ of all live arms requiring activation. Then only $b$ survive the decision. The probability that the count is still larger tends to zero geometrically. Once it is $b$, the expected reward following each fresh draw is $b+b/2$ because all $b$ live arms earn one and the remaining budget is spent at $D$. Bounded rewards give the claimed limit. The same rule is immediately optimal at horizon one.
+\end{proof}
+
+The difference from the feasible optimum therefore tends to $3/16$ for horizons at least two. The loss arises from an irreversible action chosen before any rounding error. Positive overlap along predetermined words does not imply the same property for feedback. Indeed the safe rule avoids $D$ indefinitely, while passive $D$ never leaves. From the all-$D$ state the optimal gain is just $1/2$. Whether stronger mixing assumptions suffice for other guarantees is a separate question.
+
+\section{Changing the terminal price}
+
+An optimal multiplier need not be unique. Could a different price keep the controller in the safe mode? Any fixed terminal advantage for safety is eventually outweighed by the accumulated cost of staying safe in the fluid plan.
+
+\begin{proposition}\label{prop:prices}
+Let $\lambda$ be any fixed real terminal vector. Put
+\[
+ c=(\lambda_A+\lambda_B)/2,\quad M=\max(c,\lambda_D-1),\quad
+ K=\max(\lambda_W,\lambda_G,\lambda_H).
+\]
+For $\tau\ge2$ and $\tau/8>K-M$, the first control at $s_b$ is forced as in Lemma~\ref{lem:first}. The actual gain is therefore at most $3/4$ for every $b$.
+\end{proposition}
+\begin{proof}
+Use $\sigma_j$ for the safe \emph{mass} of the fluid plan at time $j$ and $d_j=x_j(D)$. Starting with $d_0=0$, each unit reaching $D$ costs one on entry. Keeping an arm safe for a period costs $1/8$, and passive mass at $D$ costs one. These are the only losses from the unit ceiling, so
+\[
+ \tau-\sum_{j=0}^{\tau-1}R(z_j)
+ =d_\tau+\frac18\sum_{j=1}^\tau \sigma_j +\sum_{j=0}^{\tau-1} z_j(D,0).
+\]
+Terminal live mass is equally split between $A,B$. After charging the entry cost, the contribution from live and absorbing mass is at most $M(1-\sigma_\tau)$. The objective is at most
+\[
+ \tau+M+(K-M-\tau/8)\sigma_\tau
+ -\tfrac18\sum_{j=1}^\tau(\sigma_j-\sigma_\tau).
+\]
+Safe mass cannot increase. If $\sigma_1>0$, at least one of the last two terms is strictly negative under the stated hypothesis.
+
+We can attain $\tau+M$. Immediately send all mass to $U$ and preserve it until the last decision. Preserving it once more yields $\tau+c$. Activating $A$ and leaving $B$ passive instead sends everything to $D$ for a final reward of zero, giving $\tau-1+\lambda_D$. Thus every optimum has $\sigma_1=0$. The rounding and continuation bounds apply unchanged.
+\end{proof}
+
+The threshold matters. For example, take price $1/8$ on the three safe states, zero elsewhere. This is a feasible optimal flow dual with zero budget price and normalization one. Indeed $r(i,a)+P_a(i,\cdot)\lambda\le1+\lambda_i$ for every pair, and the stationary value is one. With horizon one, preserving safety and leaving it both earn one including the terminal price on a safe arm. Activating only the $G$ arms is therefore an integral optimum on the safe trajectory and earns $7/8$ in actual reward. The fixed-price proposition concerns long horizons. It does not require a uniform bound over prices that grow with the horizon.
+
+\section{Formal scope and reproducibility}
+The Lean proposition \texttt{FixedArm.Separation} specifies the counterexample from the transition and reward table. The proof \texttt{FixedArm.resolution} verifies the overlap, relaxation, first LP step and its rounding, stationary comparator and finite-time bounds for randomized time-dependent Markov controls. It checks the numerical contradiction for the entire stated sequence $N=6m^2$. It does not simulate an LP solver. The predicate \texttt{Rounded} uses necessary integer count bounds from Algorithm~2. They force the actual counts at the first decision. The proof allows every feasible continuation in the stated Markov class. It bounds each existing gain without assuming convergence of every schedule. The upper-limit deduction, history dependence, the exact optimum, the sharpness of $3/4$ and the fixed-price extension are paper arguments. The accompanying verification record gives the pinned build and replay commands.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, writing, formalization and agent-assisted review, including the short binomial coupling in Theorem~\ref{thm:quantile}.
+
+\begin{thebibliography}{9}
+\bibitem{gn}
+N. Gast and D. Narasimha,
+\emph{Model predictive control is almost optimal for restless bandits},
+\href{https://proceedings.mlr.press/v291/gast25a.html}{COLT 2025, PMLR 291}, 2326--2361.
+\href{https://raw.githubusercontent.com/mlresearch/v291/64bdf945f6cfa99074510575798ee2b985706172/assets/gast25a/gast25a.pdf\#page=7}{Theorem~1}, paper pp.~6--7, and Appendix B.1.
+\bibitem{ng}
+D. Narasimha and N. Gast,
+\emph{Model Predictive Control is almost Optimal for Heterogeneous Restless Multi-armed Bandits},
+\href{https://arxiv.org/pdf/2511.08097v2\#page=14}{arXiv:2511.08097v2}, 1 September 2026, p.~14.
+doi:10.48550/arXiv.2511.08097.
+\bibitem{edge}
+EDGE-Public,
+\emph{Synchronization, relaxation gaps, and uniform planning horizons in heterogeneous restless bandits},
+25 November 2026.
+\href{https://github.com/LUOLINGc325/EDGE-Public/blob/e0d6e46dfac3c180f3fc95bdf736907bf8f8a02f/papers/heterogeneous-rmab-uniform-horizon/paper.en.md}{LUOLINGc325/EDGE-Public, commit \texttt{e0d6e46}}, 26 November 2026 UTC.
+\bibitem{previous}
+ProgramComputer,
+\emph{Fixed action sequences and the cost of a hard budget in restless bandits},
+\href{https://github.com/ProgramComputer/open-math-research/blob/937a12dc2ddd94e39a944a35529d67bfb095c5af/topics/rmab-horizon/paper.pdf}{28 December 2026}, attribution corrected 29 December 2026, Theorem~1.
+\href{https://doi.org/10.5281/zenodo.25733458}{Lean sources}.
+\bibitem{hong}
+Y. Hong, Q. Xie, Y. Chen and W. Wang,
+\emph{Unichain and Aperiodicity are Sufficient for Asymptotic Optimality of Average-Reward Restless Bandits},
+\href{https://arxiv.org/pdf/2402.05689v4\#page=38}{arXiv:2402.05689v4}, 30 March 2026, Appendix B.2.
+doi:10.1287/moor.2024.0678.
+\bibitem{hong2}
+Y. Hong, Q. Xie, Y. Chen and W. Wang,
+\emph{Achieving Exponential Asymptotic Optimality in Average-Reward Restless Bandits without Global Attractor Assumption},
+\href{https://arxiv.org/pdf/2405.17882v3}{arXiv:2405.17882v3}, 31 October 2026, EC.5.1.
+doi:10.48550/arXiv.2405.17882.
+\end{thebibliography}
+\end{document}
