@@ -1,0 +1,54 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "2e52554a453b7b2bad09adeb95f8936179bf563342428d1f78ef6bfbb58e90c5",
+    "blind-review.md": "b37e1ed48ce0769db52114eb59871665c3b752fe2305c4116ad965c1fbdf4ddf",
+    "export.json": "f25243ad01a7fafa20da1d569e1b40e91f14fda47b8312b49ed8cf9e1eb087be",
+    "lean/BasicTilt.lean": "c0a856af4109a1b2c738a0203e9fe6b8d69f661a2712f79884c31386072e126a",
+    "lean/Bend.lean": "0b2834f02208c13006791e358d52147073b69d204fa57454652c7143ef1456e4",
+    "lean/Cap.lean": "26964187e63a034a98faa0102044e2ca58b363941f61e517ab25e32aaf61d3e8",
+    "lean/Definitions.lean": "811caf45e08a10eabb5dcf9fcfa84280395c493a9f4ee3e9fa95db89864d3cf9",
+    "lean/Endpoints.lean": "83d7fa08cafc91ec2bdb2d4137edbb211dcb96a08b0e77aa17e6cfee414344cf",
+    "lean/Hyper.lean": "39b343a2019978743897cf25a99e5f0e25418d65cda4e54bdd85a74b8865b40e",
+    "lean/Ramp.lean": "35029a6d8395c2f7994d6c5b51bb1272780406045492a72a17faf1496d98d768",
+    "lean/Ratio.lean": "54ff05af6745786952ad43858dfd1dfc85da8e8e237426dd74548144fa5218d1",
+    "lean/Resolution.lean": "80c9637ffc6e8c1194ac40f2d96ccdbce586435035e465ff030c2dde51c456e9",
+    "lean/Shape.lean": "2d75a96e0e5434fe9afb782aa3c1f15c457dc1d839e93884d1c313f68690b2e2",
+    "lean/Sign.lean": "fa4cad097488fa2b1e8dfb31d00a71cf092d3aafda7cc9579de85e3296ae3818",
+    "lean/SignAlgebra.lean": "2b5012c608a53595d86f71e43aeabe92422dd249abbd2f3666932f89235cf7f7",
+    "lean/Slice.lean": "3923de5cf541b3156ce3a6937fd70422fe28b818b12814f9f121439bbe093923",
+    "lean/Support.lean": "f04e66424d609a0224b67b5394b14ef7dd616e424729fed6d2d14080213b7473",
+    "lean/TiltClaim.lean": "2c1de7c75fe52dcd2edd89b789d30cb12bcbfab34adc943258a4174a8ee9602f",
+    "lean/TiltInverse.lean": "00dcac539ff73c937c8bef0803b5f8c85219be2fef72025ffe0969b5243096fb",
+    "lean/verify.sh": "c89b95d068759b13984395f10755084330839b3e59e2da6d6cf82185a4a882a7",
+    "proof.md": "446cca7370c8c072847e97644a9d429c09835fd13b43e6ddc3c1ef1992fcac71",
+    "statement.txt": "d3a04c512a04b6e91a65e067695f696a880a2ef1e4d12074422b1ba1a37accb8",
+    "verification.md": "1a37ac530f35bb6943eb93aa73b9afabeb6436fd401a4e9e27f4205a04e9d522"
+  },
+  "files": {
+    "paper.pdf": "a74db86657641eeecc57cecccc5b8f16003dd92fb8ab8fccfed79f9602b94793",
+    "paper.tex": "070c709209982bba1140901d9d034efb08942037e1ee6855df904acdd8f0e855"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Tilt.resolution",
+    "Tilt.Claim",
+    "1405.4496v1",
+    "Schlemm",
+    "10.1007/s10959-014-0564-x",
+    "\\label{lem:sign}",
+    "\\label{lem:ramp}",
+    "\\label{lem:bend}",
+    "\\label{lem:tangent}",
+    "Tilt.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

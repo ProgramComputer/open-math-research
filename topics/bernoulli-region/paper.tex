@@ -1,0 +1,441 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Convexity of the unimodality region for two Bernoulli variables},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\raggedbottom
+\title{Convexity of the unimodality region\\for two Bernoulli variables}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the centered sum of two independent Bernoulli variables, divide the
+logarithm of its Laplace transform by the square of the argument.
+We prove convexity of the unimodality region in Schlemm's Problem~1,
+using his derivative test, reflection rule and antidiagonal condition.
+Both equal deterministic corners can be included. Each positive
+tilt in the criterion gives a bound on the difference of the parameters.
+The key is to vary the tilt as the sum of the parameters changes. Holding
+a ratio of two hyperbolic functions fixed gives a concave upper bound
+that agrees with the chosen test at the point of interest. We also prove
+strict convexity of the closure.
+\end{abstract}
+
+\section{The problem and the idea}
+
+Let $p,q$ be the success probabilities of two independent Bernoulli
+variables. For $0<p,q<1$ put
+\[
+ g_{p,q}(t)=
+ \frac{\log\big((1-p+pe^t)(1-q+qe^t)\big)-(p+q)t}{t^2},
+ \qquad
+ t_*=\log\frac{(1-p)(1-q)}{pq}.
+\]
+At zero use the continuous extension.
+The numerator is the log Laplace transform of the centered sum.
+The supremum of $2g_{p,q}$ is its optimal sub-Gaussian variance proxy.
+Unimodality gives more information than the location of a maximizer.
+For instance, a sign test for the derivative can then determine on
+which side of the mode a tilt lies.
+
+We use Problem~1 on p.~3 of Schlemm's manuscript~\cite{preprint}.
+The journal reference is~\cite{journal}. In Theorem~1.2(iii) and
+the symmetry convention at the end of \S3, the region $C$ is specified
+as follows.
+\begin{itemize}
+\item If $p+q<1$, require $g'_{p,q}(t)>0$ for $0<t<t_*$.
+\item If $p+q>1$, apply this test to $(1-p,1-q)$.
+Indeed, $g_{1-p,1-q}(t)=g_{p,q}(-t)$.
+\item If $p+q=1$, require $3(p-q)^2\le1$. This is Lemma~3.1(ii)--(iii)
+of~\cite{preprint}, with the parameters exchanged when necessary.
+\end{itemize}
+These conventions matter. On the upper half of the square, using an
+empty interval would include every pair there. On the antidiagonal
+$t_*=0$ and the sign change at zero must be tested separately.
+We allow the two equal deterministic corners as endpoints. The other
+points on the sides of the parameter square are excluded, consistent with
+the strict lower boundary condition on p.~11 of~\cite{preprint}.
+At such points the displayed mode formula is singular. The set of
+strictly unimodal quotients on the entire closed square would be different.
+Indeed, $(0,4/5)$ and $(1/5,1)$ give strictly unimodal single Bernoulli
+quotients by Theorem~1.1 of~\cite{preprint}, whereas their midpoint
+$(1/10,9/10)$ fails the antidiagonal test. The quotient at $(0,0)$
+is constant. We follow the region
+specified by Schlemm and also address his strict convexity convention at
+the start of \S2 of~\cite{preprint}.
+
+\begin{theorem}\label{thm:main}
+The set $C$ is convex. Adding either or both equal deterministic corners
+preserves convexity. On the open segment between any two distinct
+points of this enlarged set, both parameters lie in $(0,1)$ and
+$3(p-q)^2<1$. Every open chord between distinct points of the closure of $C$
+lies in the interior of $C$. In particular the closure is strictly convex.
+\end{theorem}
+
+Thus for parameters ranging over a polygon, it suffices to check
+membership at the vertices. For example, the entire triangle with
+vertices $(0,0)$ and
+$\big((1\pm1/\sqrt3)/2,(1\mp1/\sqrt3)/2\big)$ satisfies the criterion
+with the corner convention. Problem~2 of~\cite{preprint}, about the
+sharp Laplace bound without the derivative requirement, is separate.
+
+\paragraph{Proof idea.}
+Use the coordinates $m=1-p-q$ and $d=p-q$. First take $m>0$.
+We will express admissibility by upper bounds on $|d|$, one for each
+relevant positive tilt $2s$. The difficulty is that the family of
+relevant tilts depends on $m$. We have no need to locate the worst
+one. Instead, take any test at an interior point of a proposed chord.
+Move the tilt with the abscissa, keeping a certain ratio $r$ fixed.
+This gives a concave graph over part of the $m$-axis. A straight line
+continues the graph down to $m=0$. The resulting upper bound applies
+to both endpoints of the chord and recovers exactly the chosen test
+at its interior point. We can therefore check the whole family of tests
+by drawing one supporting line at a time.
+
+\section{An inequality for hyperbolic functions}
+
+For $u>0$ write
+\[
+ X(u)=u\coth u,\quad Q(u)=\frac{u^2}{\sinh^2 u}=X(u)^2-u^2,
+ \quad L(u)=\frac{X(u)-1}{u}.
+\]
+At zero the respective limits are $1,1,0$. We use $J=X-u$,
+$c=X+u$ and $H=1+L$. The elementary identities
+\begin{align}
+ Jc&=Q,\qquad J/c=e^{-2u},\qquad c=1+uH,\label{eq:ident}\\
+ uX'&=X-Q,\qquad Q'=-2LQ,\qquad
+ L'=(1-Q)/u^2,\qquad J'=-HJ \label{eq:diff}
+\end{align}
+follow by differentiation or the exponential formulas. In particular
+$X>1$, since $u\cosh u-\sinh u$ has positive derivative and vanishes
+at zero. Also $0<Q<1$ since $\sinh u>u$. Hence $X,L,c$ increase
+strictly, $J,Q$ decrease strictly from $1$ to $0$, and $L$ increases
+from $0$ to $1$.
+
+The next comparison controls how two arguments move when their
+$Q$-values have fixed ratio.
+\begin{lemma}\label{lem:bend}
+For $u>0$, $0<1-Q(u)<X(u)-1$. The ratio
+$(1-Q(u))/(X(u)-1)$ is strictly decreasing.
+\end{lemma}
+\begin{proof}
+Multiplying $X+Q-2$ by $\sinh^2 u$ gives
+\[
+ A(u)=\tfrac12 u\sinh(2u)+u^2-\cosh(2u)+1.
+\]
+Here $A(0)=A'(0)=0$ and
+$A''(u)=4\sinh u\,(u\cosh u-\sinh u)>0$.
+This proves the first assertion. Write $b=X-1$, $v=1-Q$. Treat $v$
+as a function of $b$, which increases strictly with $u$. From
+\eqref{eq:diff},
+\[
+ \frac{\dd v}{\dd b}=\frac{2bQ}{b+v},\qquad
+ u\frac{\dd}{\dd u}\log\frac{2bQ}{b+v}
+ =\frac vb-\frac{2bX}{b+v}<0 .
+\]
+For the identity, use $ub'=b+v$ and $uv'=2bQ$.
+For the sign, $v/b<1$ and $2bX/(b+v)>1$.
+Thus $v$ is strictly concave as a function of $b$. Since $v(0)=0$,
+its secant slopes from zero decrease strictly.
+\end{proof}
+
+\section{Which tilts impose a test?}
+
+For $0<m<1$ and $s>0$ set
+\[
+ k=X(s)-ms,\qquad
+ Z=e^{-2s}(1-p+pe^{2s})(1-q+qe^{2s}).
+\]
+Two useful expressions for $Z$ are
+\begin{align}
+ Z-1&=(e^{2s}-1)\big(pq-(1-p)(1-q)e^{-2s}\big),\label{eq:mode}\\
+ Z&=(\cosh s-m\sinh s)^2-d^2\sinh^2s
+   =\frac{k^2-s^2d^2}{Q(s)}.\label{eq:height}
+\end{align}
+Thus $2s<t_*$ is equivalent to $Z<1$. The second formula separates
+the sum and difference of the parameters.
+
+For $0<a<s$ define
+\[
+ M(a,s)=\frac{X(s)-J(a)}{s},\qquad
+ D(a,s)=\frac{J(a)}s\sqrt{1-\frac{Q(s)}{Q(a)}} .
+\]
+For fixed $m$, the equation $m=M(a,s)$ says $k=J(a)$.
+As $k>J(s)$, it has a unique solution $0<a<s$ precisely when
+$k<1$, or equivalently $L(s)<m$.
+
+\begin{lemma}\label{lem:sign}
+For $0<m<1$ and nondegenerate parameters the interval test is equivalent to
+\begin{equation}\label{eq:test}
+  |d|<D(a,s)\qquad\text{whenever } 0<a<s,\quad M(a,s)=m .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiating gives
+\begin{equation}\label{eq:derivative}
+ (2s)^3g'_{p,q}(2s)=2k(1-1/Z)-2\log Z.
+\end{equation}
+For example, put $U_p=e^{-s}(1-p+pe^{2s})$ and define $U_q$
+similarly. Using $2\sinh s\,(pe^s-(1-p)U_p)=U_p^2-1$,
+the contribution of $p$ on the left is
+$s(U_p-U_p^{-1})/\sinh s-2\log U_p$. Sum and use $U_pU_q=Z$
+and $U_p+U_q=2k\sinh s/s$.
+
+When $Z<1$, put $b=-\tfrac12\log Z>0$.
+Now $J(b)=2b/(e^{2b}-1)$, so \eqref{eq:derivative} is positive
+exactly when $k<J(b)$. If $k=J(a)$ with $a>0$, this means
+$b<a$, or $Z>e^{-2a}$. By \eqref{eq:ident} and \eqref{eq:height}
+the latter inequality is equivalent to $|d|<D(a,s)$.
+Failure of this bound forces $Z\le e^{-2a}<1$ and hence a failure
+strictly before the mode.
+
+Conversely, suppose \eqref{eq:test} holds. Vary $s$ with $m,d$ fixed,
+writing $k(s)$ and $b(s)$ to display the dependence. We must still exclude a
+tilt before the mode with $k\ge1$. At such an $s$, $L(s)\ge m$.
+Choose $0<u<s$ with $L(u)=m/2$. Then $k(u)<1$, so the test at $u$
+gives $k(u)<J(b(u))$. At $s$ we have $k(s)\ge1>J(b(s))$.
+An intermediate equality would occur strictly before the mode,
+where $J(b)<1$ and the test applies. This is impossible. Consequently
+every tilt before the mode satisfies $k<1$ and has positive derivative.
+\end{proof}
+
+\section{The linear part of the upper bound}
+
+Fix $0<r<1$ and write $\alpha=\sqrt{1-r}$. We intend to use tests
+with $Q(s)=rQ(a)$. As $a$ decreases to zero, $s$ tends to the
+unique $s_0>0$ with $Q(s_0)=r$. The corresponding abscissa tends
+to $m_0=L(s_0)$. We first bound admissible heights to the left of
+this point.
+
+\begin{lemma}\label{lem:ramp}
+If $(p,q)$ is admissible and $0\le m\le m_0$, then
+\[
+ |d|\le\alpha(\coth s_0-m).
+\]
+For all admissible points with $0<m<1$ one has $3d^2<1$.
+\end{lemma}
+\begin{proof}
+Suppose $0<m<1$. Choose $t>0$ with $L(t)=m$.
+For $s<t$ the test exists, and $Q(a)\le1$ gives
+\[
+ |d|<D(a,s)\le f_m(s),\qquad
+ f_m(u)=\sqrt{1-Q(u)}\,(\coth u-m).
+\]
+Let $s$ increase to $t$. It follows that
+$|d|\le f_m(t)=\sqrt{1-Q(t)}/t$.
+Now $t^2=X(t)^2-Q(t)>3(1-Q(t))$ by Lemma~\ref{lem:bend},
+since $X^2-1>2(X-1)$. This proves the strict bound.
+
+If $m\le m_0$, then $t\le s_0$. For $u\ge t$, $L(u)\ge m$.
+Using $\coth u-m\ge1/u$ gives
+\[
+ f_m'(u)=\frac{Q(u)}{\sqrt{1-Q(u)}}
+ \left(L(u)(\coth u-m)-\frac{1-Q(u)}{u^2}\right)
+ \ge\frac{Q(u)(X(u)+Q(u)-2)}{u^2\sqrt{1-Q(u)}}>0.
+\]
+Thus $|d|\le f_m(s_0)$ as required.
+For $m=0$ the same derivative bound holds on $(0,\infty)$.
+The expansion $\sinh u=u+u^3/6+O(u^5)$ gives
+$Q(u)=1-u^2/3+O(u^4)$ and $f_0(0+)=1/\sqrt3$.
+Apply the antidiagonal criterion.
+\end{proof}
+
+\section{Following a fixed ratio}
+
+Fixing the ratio keeps the radical in $D$ constant. This reduces the
+slope calculation to one comparison involving $Q$ and $X$.
+Keep $r,\alpha,s_0,m_0$ as above. For $a\ge0$ there is a unique $s=s(a)>a$
+such that $Q(s)=rQ(a)$. This follows from strict decrease and the range
+of $Q$. Put
+\[
+ m(a)=M(a,s(a)),\qquad D(a)=D(a,s(a))=\frac{\alpha J(a)}{s(a)} .
+\]
+This curve starts at $m(0)=m_0$, $D(0)=\alpha/s_0$, the endpoint of
+the line in Lemma~\ref{lem:ramp}.
+
+\begin{lemma}\label{lem:tangent}
+The coordinate $m(a)$ is strictly increasing from $m_0$ to $1$.
+The derivative of height with respect to $m$ is strictly decreasing
+for $a>0$, with limit $-\alpha$ at $a=0$.
+\end{lemma}
+\begin{proof}
+For $a>0$, use $s=s(a)$. Differentiating $Q(s)=rQ(a)$ gives
+$s'=L(a)/L(s)$. Differentiating the two quotients then gives
+\begin{align*}
+ s^2m'&=sH(a)J(a)+(J(a)-Q(s))s',\\
+ s^2D'&=-\alpha J(a)(sH(a)+s').
+\end{align*}
+The $X(s)s'$ terms in the first line cancel by \eqref{eq:diff}.
+Since $Q(s)=rJ(a)c(a)$, the expressions differ by a single term
+after the common factors are removed. Set
+\[
+ A=H(a)(X(s)-1)+L(a),\qquad Y=\frac{A}{c(a)L(a)} .
+\]
+Multiplying the derivatives by the same positive quantity gives
+\begin{equation}\label{eq:slopes}
+ \frac{s(X(s)-1)}{J(a)}m'=c(a)L(a)(Y-r),\qquad
+ \frac{s(X(s)-1)}{J(a)}D'=-\alpha c(a)L(a)Y.
+\end{equation}
+Using $X(a)-1=aL(a)$ and $c(a)=1+aH(a)$, we obtain the key identity
+\[
+ Y=1+\frac{1+1/L(a)}{c(a)}\big(X(s)-X(a)\big)>1.
+\]
+The prefactor decreases strictly. The difference also decreases strictly,
+since
+\[
+ \frac{\dd}{\dd a}(X(s)-X(a))
+ =L(a)\left(\frac{1-Q(s)}{X(s)-1}
+             -\frac{1-Q(a)}{X(a)-1}\right)<0
+\]
+by Lemma~\ref{lem:bend}. Thus $Y$ decreases strictly and tends to
+infinity at the left endpoint, where $X(s)\to X(s_0)>1$.
+
+Now \eqref{eq:slopes} gives $m'>0$ and
+$\dd D/\dd m=-\alpha Y/(Y-r)$. The latter decreases strictly and tends
+to $-\alpha$ at the start. As $a\to\infty$, $s>a$ and
+$1-m(a)=(J(a)-J(s))/s\to0$. Also $D(a)\to0$.
+\end{proof}
+
+\section{Completing the proof}
+
+Define $F_r$ on $[0,1]$ by
+\[
+ F_r(m)=\begin{cases}
+ \alpha(\coth s_0-m),&0\le m\le m_0,\\
+ D(a),&m=m(a),\quad a>0,\\
+ 0,&m=1 .
+ \end{cases}
+\]
+The values and limiting slopes agree at the join. By
+Lemma~\ref{lem:tangent}, $F_r$ is continuous, decreasing and concave,
+strictly concave on $[m_0,1]$. Hence $G_r(m)=F_r(|m|)$ is concave
+on $[-1,1]$. Indeed the triangle inequality bounds the absolute value
+of an average by the average of the absolute values, and $F_r$ reverses
+this inequality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Write $K$ for the closure of the admissible region. It contains the two
+equal deterministic corners by taking $p=q$ and using
+Lemma~3.1(i) of~\cite{preprint} and symmetry. Lemmas~\ref{lem:sign}
+and~\ref{lem:ramp} give $|d|\le G_r(m)$ at every admissible point
+and hence on $K$, for every $0<r<1$. For the curved part, these
+lemmas give precisely the stronger strict bound before taking closure.
+
+We give the details ensuring that even a nonconstant chord of $K$ lies
+in its interior. The endpoint functions obtained by letting $r$ tend to
+$0$ and $1$ are
+\begin{equation}\label{eq:end}
+ G_0(m)=1-|m|,\qquad G_1(m)=\sqrt{(1-m^2)/3}.
+\end{equation}
+Here and below the limits are joint in $r$ and $m$. For $r\to0$,
+$s_0\to\infty$ and $m_0\to1$, so at $|m|<1$ the line gives the
+first formula. Near either corner use $0\le G_r(m)\le
+G_r(1-\varepsilon)$ for $|m|\ge1-\varepsilon$ and then send
+$\varepsilon$ to zero.
+
+For $r\to1$ the line occurs only for $m$ tending to zero. On that
+line the endpoint values tend to $1/\sqrt3$ by the expansion in
+Lemma~\ref{lem:ramp}. On the curved part with $|m|$ tending to a
+value below $1$, the identity $s(1-|m|)=J(a)-J(s)\le1$ bounds $s$.
+Any subsequential limit with $s>0$ would have $Q(s)=Q(a)$ and
+hence $a=s$, forcing $|m|\to1$. Therefore $s\to0$.
+Now $|m|=a/s+L(s)-(a/s)L(a)$ gives $a/s-|m|\to0$. Since
+\[
+ G_r(m)^2=e^{-2a}\frac{Q(a)-Q(s)}{s^2},
+\]
+the expansion of $Q$ proves the second formula. Both error terms
+after division by $s^2$ are $O(s^2)$ because $0\le a\le s$. At the corners use
+the previous monotonicity argument again. For $0<r<1$, joint
+continuity follows directly on the line. On the curved part the same
+boundedness argument and uniqueness in Lemma~\ref{lem:tangent} give
+continuity, including at $a=0$. Monotonicity handles the corners.
+
+Consequently $K$ lies in every closed strip $|d|\le G_r(m)$ for
+$0\le r\le1$. It meets the edges of the parameter square only at the
+two equal corners. To see this for $0\le m<1$, choose $s_0$ so large
+that $L(s_0)\ge m$ and $s_0>2/(1-m)$. Then
+\[
+ (1-\alpha)(1-m)\ge\tfrac12 Q(s_0)(1-m)
+ >\coth s_0-1 ,
+\]
+where the last inequality follows from
+$(\coth s_0-1)/Q(s_0)=(1-e^{-2s_0})/(2s_0^2)$.
+Thus $G_r(m)<1-m$ for $r=Q(s_0)$, as claimed.
+
+Take distinct points of $K$ and an interior point $(m,d)$ of their
+chord. It is strictly inside the square, so the inequality for $G_0$
+is strict. The strict concavity of $G_1$ gives strict inequality for
+$G_1$ as well. If the two abscissae coincide, use instead the fact that
+distinct ordinates in the same interval have every strict average in
+its interior.
+
+For $0<r<1$, if $|m|<m_0$, choose a slightly smaller $s_0$ with
+$L(s_0)>|m|$. This strictly lowers the line bound at $m$ by the
+derivative in Lemma~\ref{lem:ramp}. The chord lies in the narrower
+bound by concavity. If $|m|\ge m_0$ and the abscissae differ, their
+interval contains a subinterval of strict concavity of $G_r$.
+Equality at an interior point of a chord of a concave function would
+force linearity on the whole interval. Equal abscissae are handled
+as above.
+
+We have strict inequalities for every $r$ in a compact interval. Joint
+continuity gives a neighborhood where they all persist. Every point
+of that neighborhood belongs to the original region. Indeed, each
+required test \eqref{eq:test} is the curved part of the bound for
+$r=Q(s)/Q(a)$, and the test at $m=0$ follows from $G_1$.
+This proves the theorem.
+\end{proof}
+
+\section{Formal scope and verification}
+
+The Lean statement \texttt{Tilt.Claim} uses the defining derivative test
+in the original variables, with both deterministic corners. The theorem
+\texttt{Tilt.resolution} proves the open-chord assertion of
+Theorem~\ref{thm:main}, including strictness of $3(p-q)^2<1$.
+It implies ordinary convexity, since coincident endpoints need no test.
+The topological claim about the closure is an additional written result.
+
+For clarity about the relation between the arguments, in Lean one fixes
+$a>0$ and uses the tangent of slope $-w=-\alpha Y/(Y-r)$.
+On the curved part the derivative of $D(b)+w m(b)$ has the sign of
+$w-w(b)$, and vanishes only at $b=a$. Thus the tangent bounds the
+entire curved part. Since $w>\alpha$, it also dominates the line
+to the left. At the right endpoint the strict bound follows from
+\[
+ L(a)\big(Yc(a)-c(s)\big)=s\big(L(s)-L(a)\big)>0
+\]
+and $Q(s)=rQ(a)$. In particular $YJ(s)>rJ(a)$, which gives
+$w(1-m(a))<D(a)$. The formal proof can use these tangents directly
+without proving joint continuity.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, writing, formalization
+and agent-assisted review. The public repository provides the Lean
+sources, build instructions and verification record.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{preprint}
+Eckhard Schlemm.
+\emph{The Kearns--Saul inequality for Bernoulli and Poisson-binomial
+distributions}. 18 May 2014.
+\href{https://arxiv.org/pdf/1405.4496v1\#page=3}{arXiv:1405.4496v1}.
+See Theorem~1.2 on pp.~1--2, Problem~1 on p.~3, Lemma~3.1 on p.~4
+and the symmetry convention on p.~11.
+
+\bibitem{journal}
+Eckhard Schlemm.
+\emph{The Kearns--Saul Inequality for Bernoulli and Poisson-Binomial
+Distributions}. Journal of Theoretical Probability 29(1) (2016),
+48--62. Published online 3 July 2014.
+\href{https://api.crossref.org/works/10.1007/s10959-014-0564-x}{doi:10.1007/s10959-014-0564-x}.
+The numbering used here is from the dated manuscript~\cite{preprint}.
+\end{thebibliography}
+\end{document}

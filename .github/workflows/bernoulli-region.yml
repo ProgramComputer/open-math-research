@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/bernoulli-region-check/*.txt
             ${{ runner.temp }}/bernoulli-region-check/*.log
             ${{ runner.temp }}/bernoulli-region-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/bernoulli-region/export.json "$RUNNER_TEMP/bernoulli-region-check/summary.json"
+          cmp topics/bernoulli-region/statement.txt "$RUNNER_TEMP/bernoulli-region-check/statement.log"
