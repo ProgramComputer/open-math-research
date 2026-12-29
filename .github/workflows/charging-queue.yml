@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/charging-queue-check/*.txt
             ${{ runner.temp }}/charging-queue-check/*.log
             ${{ runner.temp }}/charging-queue-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/charging-queue/export.json "$RUNNER_TEMP/charging-queue-check/summary.json"
+          cmp topics/charging-queue/statement.txt "$RUNNER_TEMP/charging-queue-check/statement.log"

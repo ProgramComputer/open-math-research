@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\full}{\mathrm{full}}
+\newcommand{\greedy}{\mathrm{greedy}}
+\title{Greedy battery use can increase the optimal queue\\at an electric vehicle charging station}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A charging station can choose both how many vehicles to serve and how much stored energy to use. Zhang, Chen, Han and Cao conjectured that one can always use as much stored energy as possible and optimize only the service count. We give a counterexample with two charge points, a unit battery and independent fluctuations in price and renewable supply. Under the same average grid cost limit of $7/8$, the optimal mean queue length is $1$ with both decisions available and $9/8$ under the greedy restriction. A bounded potential proves the second value against every randomized policy that can use the observed history. Stationary deterministic policies attain both values.
+\end{abstract}
+
+\section{The value of waiting to use the battery}
+
+When electricity is cheap, a station can serve a vehicle from the grid and save its battery for a more expensive slot. The timing of the next replenishment matters. If fresh energy will fill the battery before the next decision, keeping the current charge has no value. If no energy is coming, keeping the charge can avoid a later purchase at a higher price.
+
+Conjecture~1 of Zhang, Chen, Han and Cao~\cite[\S IV.D, p.~5]{preprint} asks whether the station can dispense with this choice. Their objective is to minimize the mean queue length under a long-run cap on expected grid cost. The proposed reduction fixes battery use at the largest amount that can serve the selected vehicles. The controller remains free to choose how many vehicles to serve.
+
+A comparison of two energy bills for the same service schedule would leave a gap. A controller subject to the restriction might meet the budget by changing the service times, at arbitrarily little cost in delay. We rule this out by bounding the sum of the mean queue length and the mean grid cost for every restricted policy. The bound uses the number of vehicles that the current battery cannot serve. We then give a policy attaining the bound at the chosen budget.
+
+\paragraph{Relation to earlier work.}
+Price-dependent storage decisions have a long history. For example, van de Ven et al.~\cite[Theorem~1]{storage} characterize an optimal threshold policy for discounted energy costs with given demand. Here the times of service are themselves decisions. We derive both constrained optima directly.
+
+The conjecture and equation numbers below refer to the January 2013 preprint~\cite{preprint}. The journal article~\cite{journal} describes the reduction in its abstract. A separate conference abstract by the same authors~\cite{conference} reports optimal greedy use of renewables for given service counts. We could not check the full texts of those two publications. In particular, the conference abstract leaves unspecified whether unused energy can be carried forward under the storage law used here. Our conclusion concerns the stated preprint model. We draw no conclusion about the correctness of a theorem with other hypotheses.
+
+\section{A station with a one-unit battery}
+
+Use the single-block case $C=1$ in~\cite[\S\S II--III, pp.~2--4]{preprint}. There are two charge points. Slot length, energy per vehicle and battery capacity are all one. Exactly one vehicle arrives in each slot. At the start of a slot the state in the notation of~\cite{preprint} is
+\[
+ (Q,A,E_b,E_a,P)=(q,1,b,r,p).
+\]
+The queue $q$ counts vehicles before service, $b$ is the stored energy, $r$ is the renewable arrival and $p$ is the unit grid price. The controller observes $r$ before choosing its action. That energy enters storage after service. We use the decision state in~\cite[\S III]{preprint} and the explicit timing in (1), (4) and (25) there. The expectation in the auxiliary discounted recursion (10) does not enter the argument.
+
+Start in slot zero at $(1,1,0,0,1)$. In every later slot, conditional on the entire history through the previous action, draw $(r,p)$ uniformly from
+\[
+ (0,1),\qquad (0,3),\qquad (1,1),\qquad (1,3).
+\]
+Thus the renewable and price processes are independent two-state Markov chains with both transition rows $(1/2,1/2)$. Vehicle arrivals form a one-state chain. All three chains are finite and ergodic. Fixing the initial state agrees with the conditional expectations in~\cite[(6)--(7)]{preprint}.
+
+A policy chooses an integer service count $k$ and an integer battery discharge $w$ with
+\[
+ 0\le k\le\min(q,2),\qquad 0\le w\le b.
+\]
+The policy can randomize using any finite observed history, including the current state. The queue and battery in the next slot and the present grid cost are, by~\cite[(1), (4), (5)]{preprint},
+\begin{equation}\label{eq:step}
+ q'=q-k+1,\qquad b'=\min(1,b-w+r),\qquad c=p\max(0,k-w).
+\end{equation}
+In particular, $q\ge1$ and $b\in\{0,1\}$ throughout. We call this the full model. The reduced model of~\cite[(23)--(25)]{preprint} additionally imposes
+\begin{equation}\label{eq:greedy}
+ w=\min(k,b).
+\end{equation}
+We call this restriction greedy battery use. It places no further constraint on $k$.
+
+For a policy $\pi$ and a positive integer $N$, let
+\[
+ D_N(\pi)=\frac1N\E_\pi\sum_{t=0}^{N-1}Q_t,\qquad
+ G_N(\pi)=\frac1N\E_\pi\sum_{t=0}^{N-1}C_t,
+\]
+where $Q_t$ and $C_t$ are the queue and cost in slot $t$. Both expectations are finite since $Q_t\le t+1$ and $C_t\le6$. As in~\cite[(6)--(7), (23)--(24)]{preprint}, minimize $\limsup_N D_N(\pi)$ subject to $\limsup_N G_N(\pi)\le 7/8$. The right side of (23) averages the queue, although its left side uses the same symbol as the cost in (24a).
+
+\begin{theorem}\label{thm:main}
+For this instance the minimum objectives in the full and reduced models are
+\[
+ D_{\full}=1,\qquad D_{\greedy}=\frac98.
+\]
+Both minima are attained by stationary deterministic policies. Every feasible policy with greedy battery use satisfies the stronger inequality $\liminf_N D_N(\pi)\ge 9/8$.
+\end{theorem}
+
+\section{A bound for every service schedule}
+
+Write $s=(q,b)$ for the state just before the current pair $(r,p)$ is revealed, and $s'=(q',b')$ for its successor. The following elementary observation lets us use the same argument for lower bounds and attaining policies.
+
+\begin{lemma}[Averaging a one-step bound]\label{lem:average}
+Suppose $V$ is bounded on all states reached by a policy, and $L$ is a slot cost with finite expectation at each time. Suppose that in each slot after slot zero,
+\begin{equation}\label{eq:drift}
+ \E[L+V(s')-V(s)\mid\text{history before the draw}]\ge a .
+\end{equation}
+Then the liminf of the expected time averages of $L$ is at least $a$. If equality holds in~\eqref{eq:drift}, the averages converge to $a$.
+\end{lemma}
+\begin{proof}
+Take expectations and sum over $1\le t<N$. The potentials telescope to $\E[V(s_N)-V(s_1)]$. This term and the initial cost have bounded contributions before division by $N$. Thus their contributions vanish in the average. The same calculation with equality gives convergence.
+\end{proof}
+
+We seek~\eqref{eq:drift} for $L=c+q-1$. Subtracting one removes the unavoidable queue due to the new vehicle. A unit of grid energy priced above the mean can be avoided by waiting, but waiting adds a vehicle to the queue. We now quantify this trade-off.
+
+\begin{lemma}[Cost of postponement]\label{lem:lower}
+For every policy satisfying~\eqref{eq:greedy},
+\[
+ \liminf_{N\to\infty}\bigl(G_N(\pi)+D_N(\pi)\bigr)\ge2 .
+\]
+\end{lemma}
+\begin{proof}
+Let $y=q-b$ be the number of queued vehicles beyond the capacity of the battery. With greedy discharge the number of grid units bought is $g=k-w\ge0$. Write $z=y-g$. If the controller serves no vehicle, then $z=q-b$. If it serves at least one, then $w=b$ and $z=q-k$. In both cases,
+\begin{equation}\label{eq:net}
+ 0\le z\le q'-1,\qquad y'=q'-b'\ge 1+z-r.
+\end{equation}
+The last inequality follows from $b'\le b-w+r$.
+
+The mean grid price is two, which suggests valuing the outstanding $y$ units at $2y$. Adding $q$ to the potential turns the current penalty $q-1$ into the next penalty $q'-1$, which bounds $z$ by~\eqref{eq:net}. To keep terminal contributions bounded for arbitrary policies, cap the queue term in $q+2y=3q-2b$ and use
+\[
+ V(q,b)=3\min(q,7)-2b.
+\]
+For $q\le6$, the cap affects neither $q$ nor $q'$, since $q'\le q+1$. We obtain
+\begin{align*}
+ c+q-1+V(s')-V(s)
+ &=pg+q'-1+2(y'-y)\\
+ &\ge pg+z+2(1+z-r-y)\\
+ &=2(1-r)+(p-2)y+(3-p)z\\
+ &\ge 2(1-r)+(p-2)y .
+\end{align*}
+The final inequality uses $p\le3$ and $z\ge0$. Its right side no longer contains the action. Before the draw, $y$ is known and the right side has conditional expectation one. The estimate therefore holds even if the controller tailors its action to each draw and uses additional randomness.
+
+For $q\ge7$, the queue can fall by at most one because at most two vehicles are served and one arrives. The battery can rise by at most one. Hence $V$ can fall by at most five. Since $c\ge0$,
+\[
+ c+q-1+V(s')-V(s)\ge q-6\ge1 .
+\]
+This is why seven suffices for the cutoff. Apply Lemma~\ref{lem:average} with $a=1$ to conclude.
+\end{proof}
+
+For any feasible reduced policy and any $\varepsilon>0$, all sufficiently large $N$ satisfy both $D_N+G_N\ge2-\varepsilon$ and $G_N\le 7/8+\varepsilon$. Subtraction gives $D_N\ge9/8-2\varepsilon$. This proves the lower bound in Theorem~\ref{thm:main}, including when the mean queue has no limit.
+
+\section{Policies attaining the two bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+\emph{Full model.}
+Use $(k,w)=(0,0)$ at the unreachable state $q=0$. For $q\ge1$, serve one vehicle each slot. Use $w=b$ if $p=3$ or $r=1$, and $w=0$ otherwise. Thus a low price and no incoming replenishment are the only circumstances in which we retain a full battery. The queue stays at one, which is the lower bound for all policies.
+
+Given $s=(1,b)$, the four possible draws in a positive slot give
+\[
+ \E[b'\mid s]=\frac12+\frac b4,\qquad
+ \E[c\mid s]=2-\frac{7b}4 .
+\]
+Indeed, either the battery refills or, with probability $1/4$, the low price and absent refill let us retain $b$. Relative to buying one grid unit, the four savings in the listed order of draws are $0,3b,b,3b$. To cancel the coefficient of $b$ in the expected cost, take
+\[
+ V_{\full,c}(q,b)=-\frac73 b,\qquad V_{\full,q}(q,b)=0 .
+\]
+Then $\E[c+V_{\full,c}(s')-V_{\full,c}(s)\mid s]=5/6$. By Lemma~\ref{lem:average} the mean cost converges to $5/6<7/8$.
+
+\emph{Reduced model.}
+Postpone all service when $(q,b,r,p)=(1,0,1,3)$. In every other case serve $\min(q,2)$ vehicles. Use~\eqref{eq:greedy} throughout. The exceptional slot is expensive and the battery is empty, but a refill is certain before the next service. The station can catch up then by using both charge points.
+
+The reachable pairs are $S_0=(1,0)$, $S_1=(1,1)$ and $S_2=(2,1)$. In fact $b'=r$ even on a postponement, and only a postponement gives $q'=2$. Each of the four draws has probability $1/4$ at positive times. The following table lists the next state and current cost for each draw.
+\[
+\begin{array}{c|cccc|c}
+ & (0,1)&(0,3)&(1,1)&(1,3)&\E[c\mid s]\\ \hline
+ S_0 &(S_0,1)&(S_0,3)&(S_1,1)&(S_2,0)&5/4\\
+ S_1 &(S_0,0)&(S_0,0)&(S_1,0)&(S_1,0)&0\\
+ S_2 &(S_0,1)&(S_0,3)&(S_1,1)&(S_1,3)&2
+\end{array}
+\]
+The table explains the budget. Since $b'=r$, the battery is empty with probability $1/2$ from slot two onward. One quarter of those draws trigger a postponement. Each postponement shifts a purchase at price three to the next slot at mean price two. The expected saving of $1/8$ lowers the cost from the immediate-service benchmark $2\cdot(1/2)=1$ to $7/8$.
+
+To find the two potentials, solve one equality per row of the table for each reward. An additive constant cancels between consecutive states. The sum of the potentials below is $3q-2b$, exactly the lower-bound potential on these three states. Take
+\[
+ V_{\greedy,q}(q,b)=q-\frac b4,\qquad
+ V_{\greedy,c}(q,b)=2q-\frac{7b}4 .
+\]
+Their values on the three rows are $(1,3/4,7/4)$ and $(2,1/4,9/4)$, respectively. In the first row, for example, the mean next cost potential is $(2+2+1/4+9/4)/4=13/8$. Adding $5/4$ and subtracting the present potential $2$ gives $7/8$. Taking the same averages throughout gives
+\begin{align*}
+ \E[q+V_{\greedy,q}(s')-V_{\greedy,q}(s)\mid s]&=9/8,\\
+ \E[c+V_{\greedy,c}(s')-V_{\greedy,c}(s)\mid s]&=7/8 .
+\end{align*}
+All the potentials used for the two policies are bounded on their reachable states. The draws are independent of earlier observations and both policies use only the current state. Thus the displayed conditional equalities hold given the whole history before the draw. Lemma~\ref{lem:average} gives the claimed limits. The reduced policy attains the lower bound of Lemma~\ref{lem:lower} at the cost cap.
+\end{proof}
+
+\section{Scope and verification}
+
+Both policies use at most the energy required for current service, as in (12) of~\cite{preprint}. Their queues stay bounded by two, which also meets the stability requirement on p.~6. The lower bounds hold even for competitors without this restriction.
+
+The strict difference of $1/8$ disproves the proposed equivalence in Conjecture~1 of~\cite{preprint}. It concerns the optimal mean queue under the given budget. The example does not determine all price and supply laws for which greedy dispatch is optimal or quantify performance at a deployed station.
+
+To isolate the role of storage, suppose instead that each slot offers a fixed exogenous amount of renewable energy and that any unused supply expires. For any given feasible service schedule, taking as much as possible from that supply weakly reduces each bill and leaves every later choice available. In~\eqref{eq:step}, spending the last unit at $b=1$ and $r=0$ changes the next stock from one to zero. This is the precise step where that argument fails.
+
+The Lean specification \texttt{EV.Claim} represents the four possible draws explicitly and allows randomized decisions based on full histories. The cost cap is expressed by the eventual bounds $G_N\le 7/8+\varepsilon$ for every $\varepsilon>0$. This avoids imposing convergence on competing policies. The formal theorem is \texttt{EV.resolution : EV.Claim}. The statement specifies both attained optima. The separate limiting bills and the stronger lower bound on the limit inferior are proved in this paper. The accompanying \texttt{verification.md} records the formal scope, build instructions and audit status.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the literature search, construction, proof, manuscript preparation, formalization and agent-assisted review. The model and conjecture are due to Zhang, Chen, Han and Cao.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{preprint}
+T. Zhang, W. Chen, Z. Han and Z. Cao,
+\emph{Charging Scheduling of Electric Vehicles with Local Renewable Energy under Uncertain Electric Vehicle Arrival and Grid Power Price},
+\href{https://arxiv.org/pdf/1301.2457v1\#page=5}{arXiv:1301.2457v1}, 11 January 2013.
+See \S\S II--III, pp.~2--4, and \S IV.D, Conjecture~1, p.~5.
+
+\bibitem{journal}
+T. Zhang, W. Chen, Z. Han and Z. Cao,
+\emph{Charging Scheduling of Electric Vehicles With Local Renewable Energy Under Uncertain Electric Vehicle Arrival and Grid Power Price},
+IEEE Transactions on Vehicular Technology 63 (2014), no.~6, 2600--2612.
+\href{https://api.crossref.org/works/10.1109/TVT.2013.2295591}{doi:10.1109/TVT.2013.2295591}.
+
+\bibitem{conference}
+T. Zhang, W. Chen, Z. Han and Z. Cao,
+\emph{Electric vehicle charging scheduling under local renewable energy and stochastic grid power price},
+2014 IEEE International Conference on Smart Grid Communications, 596--601.
+\href{https://api.crossref.org/works/10.1109/SmartGridComm.2014.7007712}{doi:10.1109/SmartGridComm.2014.7007712}.
+
+\bibitem{storage}
+P. M. van de Ven, N. Hegde, L. Massouli\'e and T. Salonidis,
+\emph{Optimal Control of End-User Energy Storage},
+IEEE Transactions on Smart Grid 4 (2013), no.~2, 789--797.
+\href{https://api.crossref.org/works/10.1109/TSG.2012.2232943}{doi:10.1109/TSG.2012.2232943}.
+See \href{https://arxiv.org/pdf/1203.1891v3\#page=3}{arXiv:1203.1891v3, Theorem~1, p.~3}, 5 December 2012.
+\end{thebibliography}
+\end{document}

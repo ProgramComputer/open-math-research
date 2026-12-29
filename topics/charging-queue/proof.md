@@ -1,10 +1,10 @@
 # A unit battery changes the optimal queue
 
-Candidate counterexample to Tian Zhang, Wei Chen, Zhu Han and Zhigang Cao, [arXiv:1301.2457v1, §IV.D, Conjecture 1, p. 5](https://arxiv.org/pdf/1301.2457v1#page=5). See the [source and overlap screen](https://github.com/ProgramComputer/open-math-research/issues/855) for the distinct 2014 conference claim awaiting review. No assertion here concerns the validity of that conference paper.
+Counterexample to Tian Zhang, Wei Chen, Zhu Han and Zhigang Cao, [arXiv:1301.2457v1, §IV.D, Conjecture 1, p. 5](https://arxiv.org/pdf/1301.2457v1#page=5). See the [source and overlap screen](sources.md) for the distinct 2014 conference claim awaiting review. No assertion here concerns the validity of that conference paper.
 
 ## Proposition
 
-In the [one-block model of §§II–III](https://arxiv.org/pdf/1301.2457v1#page=3), take the demand per vehicle, duration of a slot and battery capacity all equal to one, and two charge points. Exactly one new vehicle arrives each slot. The renewable arrival $R$ is uniform on $\{0,1\}$, and the grid price $P$ is uniform on $\{1,3\}$. In each slot after slot zero, draw these two variables independently of each other and of the past. Fix the initial state $(Q,A,E_b,E_a,P)=(1,1,0,0,1)$. For an average grid cost cap of $7/8$, the exact optimal mean queue lengths are
+In the [one-block model of §§II–III](https://arxiv.org/pdf/1301.2457v1#page=3), take the demand per vehicle, duration of a slot and battery capacity all equal to one, and two charge points. Exactly one new vehicle arrives each slot. The renewable arrival $R$ is uniform on $\lbrace 0,1\rbrace$, and the grid price $P$ is uniform on $\lbrace 1,3\rbrace$. In each slot after slot zero, draw these two variables independently of each other and of the past. Fix the initial state $(Q,A,E_b,E_a,P)=(1,1,0,0,1)$. For an average grid cost cap of $7/8$, the exact optimal mean queue lengths are
 
 $$
 D_{\mathrm{full}}=1,\qquad D_{\mathrm{greedy}}=9/8.
@@ -26,7 +26,7 @@ If electricity is cheap and there is no replenishment, the controller can pay fo
 
 ## The full optimum
 
-Serve one vehicle each slot. Use $w=b$ if $p=3$ or $r=1$, and $w=0$ otherwise. This keeps $q=1$. Conditional on $b$, in all positive slots the expected next stock is $1/2+b/4$. A refill sets the stock to one, and without a refill the current stock survives exactly when the price is low. The expected cost is $2-7b/4$, since on three of the four outcomes the battery saves, respectively, $3b,3b,b$.
+When $q=0$, set $k=w=0$. In every reachable slot, serve one vehicle. Use $w=b$ if $p=3$ or $r=1$, and $w=0$ otherwise. This keeps $q=1$. Conditional on $b$, in all positive slots the expected next stock is $1/2+b/4$. A refill sets the stock to one, and without a refill the current stock survives exactly when the price is low. The expected cost is $2-7b/4$, since on three of the four outcomes the battery saves, respectively, $3b,3b,b$.
 
 Writing $u_i=\mathbb E[b_i]$, we have $u_{i+1}-2/3=(u_i-2/3)/4$ for $i\ge1$. Hence the expected cost converges to $5/6$, and its Cesàro mean has the same limit, strictly below $7/8$. Every policy has $q\ge1$, proving the first optimum.
 
@@ -67,7 +67,7 @@ If the limsup average expected cost is at most $7/8$, the liminf average expecte
 
 ## Attaining the reduced bound
 
-Postpone service exactly when $q=1$, $b=0$, $p=3$ and $r=1$. Otherwise serve $\min(q,2)$. Use $w=\min(k,b)$ throughout. The reachable states satisfy $q\in\{1,2\}$, and $q=2$ implies $b=1$, since postponement occurs only with an incoming replenishment. We always have $b'=r$, including on the postponed step.
+Postpone service exactly when $q=1$, $b=0$, $p=3$ and $r=1$. Otherwise serve $\min(q,2)$. Use $w=\min(k,b)$ throughout. The reachable states satisfy $q\in\lbrace 1,2\rbrace$, and $q=2$ implies $b=1$, since postponement occurs only with an incoming replenishment. We always have $b'=r$, including on the postponed step.
 
 From slot two onwards $b$ is a fair bit. If $b=0$ then $q=1$, so the probability of postponement is $1/8$. From slot three onwards $\mathbb E[q]=9/8$. Writing $I$ for the indicator of postponement, we have $c=p(q-b)-3I$ on every reachable state. Therefore from slot three onwards
 
@@ -76,3 +76,7 @@ $$
 $$
 
 These expectations give the required long-run averages. This closes the gap to the lower bound and proves the second optimum. The difference concerns precisely the queue and cost criterion of the cited preprint. It is a statement about the model, without an estimate of field performance.
+
+Both policies have a bounded queue and use $w\le k$ as in (12). The cost and queue potentials for the reduced rule are $2q-7b/4$ and $q-b/4$. They sum to $3q-2b$, the drift potential on the reachable states. Their conditional equalities are checked in the [manuscript](paper.pdf). See also the [formal statement](lean/EVClaim.lean), [verified theorem](lean/Resolution.lean), [verification record](verification.md) and [independent review](blind-review.md).
+
+ProgramComputer used OpenAI Codex for research, formalization, exposition and verification.
