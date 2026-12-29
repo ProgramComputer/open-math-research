@@ -1,6 +1,5 @@
 import Definitions
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Tactic.LinearCombination
 
 noncomputable section
 namespace Tilt
@@ -127,9 +126,11 @@ theorem derivL (hu : 0 < u) : HasDerivAt L ((1 - Q u) / u ^ 2) u := by
   have hs := sinh_pos_iff.mpr hu
   refine (((hasDerivAt_cosh u).div (hasDerivAt_sinh u) hs.ne').sub
     ((hasDerivAt_const u (1 : ℝ)).div (hasDerivAt_id' u) hu.ne')).congr_deriv ?_
-  rw [Q_eq hu]
+  have he : sinh u * sinh u - cosh u * cosh u = -1 := by
+    linarith [cosh_sq_sub_sinh_sq u]
+  rw [he, Q_eq hu]
   field_simp
-  linear_combination -(u ^ 2) * (cosh_sq_sub_sinh_sq u)
+  <;> ring
 
 theorem derivX (hu : 0 < u) : HasDerivAt X ((X u - Q u) / u) u := by
   refine ((hasDerivAt_const u (1 : ℝ)).add

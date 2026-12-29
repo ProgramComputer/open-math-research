@@ -20,5 +20,8 @@ rc=0
 build Definitions || rc=1
 build Shape || rc=1
 build Hyper || rc=1
+build Ratio || rc=1
 build BasicTilt || rc=1
+build Cap || rc=1
+build SignAlgebra || rc=1
 exit "$rc"
