@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the two fixed-start counterexamples to stationary destination thresholds.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25746890.svg)](https://doi.org/10.5281/zenodo.25746890)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Written proof](proof.md) · [Lean statement](lean/ForestClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Van Oyen and Teneketzis [§3.2, p. 482](https://web.eecs.umich.edu/~teneket/pubs/ForestNetworksWithSwitching-1994.pdf#page=10) conjecture a threshold policy and describe increasing incentive to switch to a longer queue. We test the following interpretation. Fix the last queue and the lengths of all queues except A. If the server switches to A, the same decision must hold at every larger length of A.
