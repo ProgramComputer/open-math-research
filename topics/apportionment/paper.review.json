@@ -3,7 +3,7 @@
     "README.md"
   ],
   "records": {
-    "README.md": "f73aac4944f5c24f2c2cbfdcde0ec59ad0d0335a6f188a844599de9291af1ad5",
+    "README.md": "a159a2882d3132e9f79f0d55eea8dea8ea87487da6439ead600715f9388cf35f",
     "blind-review.md": "be8ef2d35b935a0af0fad60cdc2583c3400eef6f09c86369b18b5b0df4b11509",
     "check.py": "7c7c1046bebdc3d8e3afd95666d2755bf97bba53068a63d765c7a8922d8f5733",
     "export.json": "d95bb5556cf97a338a66dc7dcd68b672d7fbcf44d22336089baeba95cab60b56",
@@ -15,7 +15,7 @@
     "lean/verify.sh": "79f7bf8aa29e35a6546494077d712f08ac1b0aaa8ab01cbca64b8414c94d167f",
     "proof.md": "d5780c8d8df606f9ddba09c4506b5cda4f5467adff6401941f9103ed79710699",
     "statement.txt": "b0c1492bc45d409e7aeb4c74f59d9606366083536bdf1c3103dfaa7ec8534a38",
-    "verification.md": "5f92592508cb75f042bf715d82b624e85e1b8b5363490cfc31264e1e1a27628b"
+    "verification.md": "67549ddbd298c655424f9ca2f3046fac7e12cb9a3b60b0795cf71069074b3681"
   },
   "files": {
     "paper.pdf": "bef88ee9d2dc955fe9e199956f6769b63c6d5fe3cd68e9ddc9911b4c2e23c8f2",
