@@ -12,7 +12,7 @@ Here we require a maximum packing in $F-M$ with exactly two heads per triangle. 
 
 | Result | What it permits | Review |
 |---|---|---|
-| [A vertex cut and two matchings](cut/README.md) | Independent active heads, with no restriction on the number of active heads or cycles. The rank after adding the new vertex to the graph without the matching stays fixed. A local condition on isolated contacts suffices for the head triangles. | [Proof review](cut/menger-review.md) and [extension](cut/contact-pairs-review.md) |
+| [A vertex cut and two matchings](cut/README.md) | Independent active heads, with no restriction on the number of active heads or cycles. The rank after adding the new vertex to the graph without the matching stays fixed. Head triangles are allowed. | [Proof review](cut/global-review.md) and [tests](cut/global-stress.md) |
 | [A forest of contact labels](forest.md) | Arbitrary head graph when each owner sees at most one exterior contact label outside the matching. A more general two-label test is in the note. | [Proof and finite checks](forest-review.md) |
 | [Switching according to the boundary](potential-scope.md) | Independent active heads, with triangles among heads allowed, whenever a suitable set of bases can switch to legs. The [weight criterion](potential.md) gives a sufficient linear test. | [Proof and scope](potential-review.md) |
 | [Ordering the active heads](ordered.md) | Triangle-free heads, independent active heads and no packing gain from adjoining the new vertex after deleting the matching. Under these assumptions the result includes every instance with at most two active heads and larger systems satisfying a local order test. | [Proof and 354 chains](ordered-review.md) |
@@ -20,7 +20,7 @@ Here we require a maximum packing in $F-M$ with exactly two heads per triangle. 
 
 A head is active when it occurs on a contact outside the matching. The [nine-owner cycle](terminal.md#the-proposed-incidence-bound-can-fail-on-a-directed-cycle) defeats the original matching lift. The ordered construction covers it. The [separating family](potential.md#4-a-family-separating-the-criteria) defeats both simple orders and requires an unbounded extra cost if all bases are kept. The linear test succeeds there. Finally, the [four-swap grid](grid.md) defeats the linear test while admitting a direct choice of switches. See the [grid review](grid-review.md).
 
-The [odd-cycle construction](cut/forests/six.md) shows that the acyclic switches need not exist. The [two-matching proof](cut/obstructions/exposed-cut.md) bypasses that test. In particular it covers the full case of independent active heads and a triangle-free head graph under the rank and packing assumptions above. The unrestricted transfer remains open. The next steps are to handle a base that is both required and forbidden, adjacent active heads, and maximum packings with other types of triangles.
+The [odd-cycle construction](cut/forests/six.md) shows that the acyclic switches need not exist. The [directed cut](cut/global-cut.md) bypasses that test and allows arbitrary head triangles consistent with independence of the active heads. The unrestricted transfer remains open. Adjacent active heads and maximum packings with other types of triangles remain obstacles.
 
 ## Reproduction
 

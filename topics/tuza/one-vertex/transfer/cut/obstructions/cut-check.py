@@ -82,7 +82,7 @@ def augmented_upper(triangles, rows, pairs):
     return sum(rank(group) for group in groups.values())
 
 
-def mincut(vertices, arcs, sources, sinks):
+def mincut(vertices, arcs, sources, sinks, min_vertices=3):
     """A split-vertex unit cut, plus pairwise disjoint trimmed paths."""
     capacity = defaultdict(int)
     large = len(vertices) + 1
@@ -136,7 +136,7 @@ def mincut(vertices, arcs, sources, sinks):
         paths.append(path[begin : end + 1])
     assert len(cut) == count == len(paths)
     assert len(set().union(*paths)) == sum(map(len, paths))
-    assert all(len(p) >= 3 and set(p) & cut for p in paths)
+    assert all(len(p) >= min_vertices and set(p) & cut for p in paths)
     switches = sources - cut
     while True:
         more = {v for u, v in arcs if u in switches and v not in cut}
@@ -335,7 +335,7 @@ def verify(name, owners, extra, labels, pairs):
     )
 
 
-def six(mixed=False, head_triangle=False):
+def six(mixed=False, head_triangle=False, check=verify):
     I = range(6)
     a, b, h = ([letter + str(i) for i in I] for letter in "abh")
     owners, labels, extra = [], [], []
@@ -367,19 +367,19 @@ def six(mixed=False, head_triangle=False):
     if head_triangle:
         for d, e in combinations([b[0], "g0", "g1"], 2):
             owners.append((d, e, "z" + d + e))
-    verify(
+    check(
         "mixed" if mixed else "six", owners, extra, labels, {a[i]: i // 2 for i in I}
     )
 
 
-def terminal():
+def terminal(check=verify):
     owners = [
         tuple(t)
         for t in ["adT", "beT", "cfT", "aeR", "bfY", "cdZ", "agS", "bhL", "ciN"]
     ]
     labels = ["TW", "SP", "LQ", "NK"]
     extra = ["RS", "YL", "ZN", "bW", "dW", "gP", "hQ", "iK"]
-    verify("terminal", owners, extra, labels, {a: a for a in "abc"})
+    check("terminal", owners, extra, labels, {a: a for a in "abc"})
 
 
 if __name__ == "__main__":

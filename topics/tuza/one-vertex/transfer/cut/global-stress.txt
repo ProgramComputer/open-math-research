@@ -1,0 +1,2 @@
+rank 8 blocked=288 cuts=344 families=2544 graphs=36 networks=56 paired=64
+rank 9 blocked=416 cuts=696 families=4704 graphs=36 networks=96 paired=128

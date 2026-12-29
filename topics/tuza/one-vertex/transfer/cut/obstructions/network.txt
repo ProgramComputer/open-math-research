@@ -1,0 +1,22 @@
+shared-label ranks F, F-M, K, F+xU 10 10 10 12
+shared-label reversed, paths, cost 0 5 15
+shared-label reversed, paths, cost 1 5 15
+q |M| paths cost copies
+8 0 3 11 2
+8 1 3 11 5
+8 1 4 12 15
+8 2 3 11 3
+8 2 4 12 27
+8 2 5 13 20
+9 0 3 12 2
+9 1 3 12 4
+9 1 4 13 16
+9 2 4 13 24
+9 2 5 14 26
+case reversed q paths cost
+terminal 0 9 7 16
+terminal 1 9 7 16
+six 0 42 21 57
+six 1 42 21 57
+mixed 0 47 15 57
+mixed 1 47 15 57
