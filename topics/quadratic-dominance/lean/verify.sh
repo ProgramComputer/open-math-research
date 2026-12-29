@@ -20,4 +20,7 @@ rc=0
 build SlackDefs || rc=1
 build Moments || rc=1
 build SlackPoly || rc=1
+build Slack || rc=1
+build Load || rc=1
+build Users || rc=1
 exit "$rc"

@@ -11,7 +11,7 @@ noncomputable section
 namespace Congestion
 open Finset
 
-variable {I : Type} [Fintype I]
+variable {I : Type} [Fintype I] [DecidableEq I]
 def prob (t : ℝ) (b : Bool) := if b then t else 1-t
 def avg (t : ℝ) (f : (I → Bool) → ℝ) : ℝ :=
   ∑ b : I → Bool, (∏ k, prob t (b k)) * f b
@@ -56,7 +56,6 @@ lemma avg_nonpos (h : 0 ≤ t) (h' : t ≤ 1) {f : (I → Bool) → ℝ}
   · exact h
   · exact sub_nonneg.mpr h'
 
-variable [DecidableEq I]
 def atBit (i : I) (f : Bool → ℝ) (k : I) (a : Bool) := if k=i then f a else 1
 
 lemma bitprod (i : I) (f : Bool → ℝ) (b : I → Bool) :
