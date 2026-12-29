@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the counterexample with nine distinct items and twelve copies.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25743919.svg)](https://doi.org/10.5281/zenodo.25743919)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 [Baghel and Segal-Halevi, §4.2, p. 8](https://arxiv.org/pdf/2311.16742v1#page=8) and [Baghel, Ravsky and Segal-Halevi, §5.2, p. 492](https://www.cwi.nl/documents/199841/proceedings.pdf#page=498) proposed $9\mathrm{FFD}_k\le11\mathrm{OPT}+6$ for repeated sorted lists. See the [version of record](https://doi.org/10.1007/978-3-031-71033-9_27) and the [2026 paper, p. 15](https://arxiv.org/pdf/2605.12812v1#page=15).
