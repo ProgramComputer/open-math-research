@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof of [Dobson and Nambimadom, QM 92-03, Appendix, p. 30](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=6643&itemId=4423#page=32). The sharp replacement factor has a separate written proof.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25741144.svg)](https://doi.org/10.5281/zenodo.25741144)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 A single machine runs batches of jobs. Jobs in a batch must come from one family and fit together. With every job smaller than $1/k$ of capacity, the [density-first rule in §4.1](https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=6643&itemId=4423#page=16) can exceed the conjectured worst-case factor $(k+4)/(k+1)$ for weighted completion time. In Proposition 2 the greedy cost $G$ exceeds even that factor times a feasible cost $C$.
