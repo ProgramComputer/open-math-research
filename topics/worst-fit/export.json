@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "6e6f407dd9733a3ff55a56fb2c5a5b1c8ec6f17ca0413057e1110eaf040e2b9c",
+  "declaration_count": 8718,
+  "reachable_declarations": 8718,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "WorstFit.resolution : WorstFit.Claim"
+}

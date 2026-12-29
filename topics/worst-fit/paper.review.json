@@ -1,0 +1,52 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e99fc0dd3b68b4b5c6285276b7333bc2551105ea2e54413418c430c949a0dc45",
+    "blind-review.md": "41c75d2b5bc9530baec8e6c354b81f35d5155f116876ec5122f9f5b5f00e73ac",
+    "check.py": "91254e141f051982e3d3d1b36eaacbe62747041ea92ea2bb857d3f0f5fe68eed",
+    "export.json": "228a10caa7e31906888f9eb7da799a0399da30ba1bb79fab94b96228de0b8d60",
+    "independent.py": "cb1b789747ddd6882790bc1cffbe18a5dd7bda9b0daa2b054f018bb766203e08",
+    "lean/Block.lean": "875db1b234a03db2fd886ad4ea4cdb896238521feec01a1ce702c76a6756e69b",
+    "lean/Both.lean": "6c490dab1924b98d95b940868bae7fbc79f407a817337b5ee83c6242b689c7d8",
+    "lean/Budget.lean": "acabaa109e14c0954a3a1ed0e6b36cc1eb68e495f5c768f12dd70c88e7017a65",
+    "lean/Changes.lean": "0eb6b8f6ed00f9616c14a9796501fbc5ba82eb834d937579de50821e0221f7fe",
+    "lean/LastOpening.lean": "8f774e6023a44bde6faa8084b14e82acea304851349b3a6141f6a9de67ac51f2",
+    "lean/Loads.lean": "9eec16b3531400a7414c2618e04d2e9bec40923cd420fd36c3a3ac1d746c899a",
+    "lean/NonOpening.lean": "08f316dfaed82550415b2fef718293d72c4983694f0dda8b1dadda9387a6d0f2",
+    "lean/Opening.lean": "e238efa5b258bd65ce9b7e8ef2fc4cb64326a5dace16d144d04bb6e2ca087780",
+    "lean/PackingClaim.lean": "43de96c1c2d268382efd5e88ff080babeb5c59a2e4010e1ad7afb9c0864263d3",
+    "lean/Resolution.lean": "c15e17cd86ecfa7b7fde4878978533feac93d007743bc9fa4b6518c2b04c5a67",
+    "lean/Scales.lean": "805b939a5656a9905807f5cc3c30e264a15cbee0f75440ea294db2b6ad738b6f",
+    "lean/Upper.lean": "088bc46284aa85c31d302de4f359e79b96326159e3ac2deaf66dd71f18bab3fe",
+    "lean/Volume.lean": "472ce0b198de3d3ccc2ef5c31d2a8e4b5abf23c3700645ece3b6540a0c13e15e",
+    "lean/verify.sh": "6056bebb1c640eba7dc4e15a5a7e625ee2a2fd78479c970a3d53bea4492bc1a2",
+    "proof.md": "78dafa10d9a87286737b6030ab3c9acd5ce062320b7f8f2cee886b6193d95a2e",
+    "statement.txt": "29b08e9ca4fa4c66a0d19c07a9df774f580ff27372906fb5c59a30e386a8c35a",
+    "verification.md": "dbc89dfb8661f2f866e9e584bfe7234e49555b76e88c634e14e96151b67d49e0"
+  },
+  "files": {
+    "paper.pdf": "8b918c1088873b2a55f44d6b349bbd50f7cf01201721d035979507509c7e13da",
+    "paper.tex": "601a5947f9bfa67962dc2268bfea32524ab2bd84f2dbb0d8eeff3ec5960d679e"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "WorstFit.resolution",
+    "WorstFit.Claim",
+    "Boyar",
+    "10.1016/j.tcs.2006.06.001",
+    "lazybp.pdf",
+    "Conjecture~12",
+    "\\label{lem:split}",
+    "\\label{lem:step}",
+    "\\label{lem:end}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/worst-fit-check/*.txt
             ${{ runner.temp }}/worst-fit-check/*.log
             ${{ runner.temp }}/worst-fit-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/worst-fit/export.json "$RUNNER_TEMP/worst-fit-check/summary.json"
+          cmp topics/worst-fit/statement.txt "$RUNNER_TEMP/worst-fit-check/statement.log"
