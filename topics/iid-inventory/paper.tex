@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Disconnected ordering regions in three periods with iid demand}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf{1}}
+\raggedbottom
+\title{Disconnected ordering regions in three periods\\with iid demand}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A retailer can order up to three units per period and pays a setup fee
+for each positive order. In a three-period example with independent,
+identically distributed demand, the unique optimal first orders are
+three, zero and three units at initial stocks one, two and three,
+respectively. The decision whether to order persists for real quantities
+and for small changes in the demand law, including replacement by a
+bounded density. This answers the stationary inventory question posed by Gallego
+and Scheller-Wolf. Rossi, Chen and Tarim previously exhibited a
+four-period reversal with period-dependent demand. We prove that
+three periods are necessary, even with different independent demand
+laws in the two periods of a shorter problem.
+\end{abstract}
+
+\section{The question}
+
+A typical ordering rule places an order whenever stock falls below a
+threshold. The amount ordered can vary in complicated ways. Even so,
+one threshold for the yes-or-no decision would simplify the search for
+an optimal policy. Can a manager who needs to order at a given stock
+level be strictly better off ordering nothing at a lower level?
+
+Gallego and Scheller-Wolf~\cite[\S6, p.~613]{gs} asked whether optimal
+ordering can require several disjoint intervals in a finite-horizon model
+with an order capacity and a fixed cost. Their demands are independent
+and identically distributed (iid)~\cite[\S2, p.~605]{gs}. They also
+identified a particular difference of the cost function whose
+monotonicity could explain a single ordering interval. Their later
+correction~\cite{corr} concerns the proof of Lemma~4.1 of~\cite{gs}.
+
+Rossi, Chen and Tarim~\cite[Definition~6, p.~544]{rct} call the
+downward closure of the ordering region the \emph{continuous order
+property}. They discuss the conjecture and the work of Chan and
+Song~\cite{cs} on bounded iid demand, then disprove the property in a
+more general model~\cite[\S6, pp.~547--548]{rct}. Their Example~3
+uses four distinct demand laws in four periods. They ask which
+distributional restrictions ensure the property~\cite[\S8, p.~552]{rct}.
+We show that a common two-point law still permits a strict reversal.
+
+The mechanism is a change in what the capacity can buy. If each of
+three demands is two, stock three plus one full order covers all six
+units. Stock two plus a full order falls one short. At stock two the
+retailer can defer the order and adjust the next purchase to the first
+demand. At stock three it can instead pay one setup fee now to guard
+against a large first demand. We tune the probability of that large
+demand so these two choices are strictly optimal at their respective
+stock levels.
+
+Section~\ref{sec:model} specifies the model and results.
+Section~\ref{sec:example} computes the example and extends the integer
+calculation to real orders by rounding an entire policy at once.
+Section~\ref{sec:robust} shows that the reversal holds on intervals of
+stocks and survives perturbations of demand. Section~\ref{sec:short}
+proves the minimality of the horizon.
+
+\section{Model and results}\label{sec:model}
+
+We follow~\cite[\S2, (1)--(3)]{gs}. With $n$ periods remaining,
+a decision maker observes stock $x\in\R$ and orders $q\in[0,C]$.
+The order arrives immediately, before the independent nonnegative
+demand $D_n$ of finite mean is observed. The next stock $x+q-D_n$
+can be negative, as unmet demand is fully backlogged. The purchase
+cost is $K\ind_{\{q>0\}}+cq$. At the end of each period a stock of
+$z$ costs
+\[
+  \ell(z)=h\max\{z,0\}+p\max\{-z,0\}.
+\]
+The costs and capacity are finite and nonnegative, $p>c$, $c+h>0$,
+and the discount factor $\alpha$ lies in $[0,1]$. Demands share one
+law except where we explicitly allow variation across periods.
+
+Write $Q_n(x,q)$ for the cost of ordering $q$ and then acting optimally.
+There is no terminal cost. The minimum expected costs satisfy
+\begin{align}
+ f_0(x)&=0,\nonumber\\
+ Q_n(x,q)&=K\ind_{\{q>0\}}+cq+
+ \E\!\left[\ell(x+q-D_n)+\alpha f_{n-1}(x+q-D_n)\right],\label{eq:q}\\
+ f_n(x)&=\min_{0\le q\le C} Q_n(x,q).\label{eq:f}
+\end{align}
+For fixed $q$, the functions in~\eqref{eq:q} are Lipschitz in $x$
+with constant at most $n\max(h,p)$, by induction. An infimum over a
+common action set preserves this bound. At each step the objective is
+continuous in $q$ except for a possible downward jump at zero, so it
+attains its minimum on the compact interval. Finite first moments ensure
+the expectations are finite. A measurable choice is the smallest
+optimal order. For $r\in[0,C]$ it is at most $r$ precisely when the
+minimum over $[0,r]$ equals the unrestricted minimum. Both values are
+continuous in stock by the same Lipschitz bound. Their equality set is
+closed, so this choice is Borel measurable.
+
+A positive order is optimal if some $q>0$ attains~\eqref{eq:f}. The
+continuous order property says that if this holds at stock $x$, it
+holds at every lower stock in the same period. Our example forces all
+of the relevant decisions, regardless of how ties are resolved.
+
+\begin{theorem}\label{thm:main}
+Take three periods with
+\[
+ C=3,\quad K=5,\quad c=1,\quad h=2,\quad p=17,\quad \alpha=1,
+ \qquad
+ \Pr(D=2)=\frac{24}{25},\quad \Pr(D=9)=\frac1{25}
+\]
+and iid demands. At stocks $1,2,3$ the unique optimal first orders
+are $3,0,3$, respectively, even for real orders. The ordering region
+contains open intervals about $1$ and $3$ separated by an open interval
+of inaction about $2$.
+\end{theorem}
+
+\begin{theorem}\label{th:short}
+In the model above the continuous order property holds with one or
+two periods remaining. The two demands may have different laws.
+\end{theorem}
+
+\section{The three-period certificate}\label{sec:example}
+
+\subsection{Integer decisions}
+
+First restrict $q$ to $\{0,1,2,3\}$. We use integers throughout by
+multiplying expected costs by $25^n$. Write $A_n(x,q)$ for the scaled
+cost of taking action $q$ and then using optimal integer actions,
+and $M_n(x)=\min_q A_n(x,q)$. Set $M_0=0$. Grouping outcomes by
+their first demand in~\eqref{eq:q} gives, with $y=x+q$,
+\begin{align}
+ A_n(x,q)
+ &=25^n(5\ind_{\{q>0\}}+q)+25^{n-1}L(y)
+    +24M_{n-1}(y-2)+M_{n-1}(y-9),\label{eq:cert}\\
+ L(y)&=24\ell(y-2)+\ell(y-9)
+  =\begin{cases}
+   969-425y& y\le2,\\
+   31y+57&2\le y\le9,\\
+   50y-114&y\ge9.
+  \end{cases}\nonumber
+\end{align}
+
+For the final period, $25y+L(y)$ decreases up to $2$ and increases
+thereafter. Whenever $x<2$ is integral, moving one unit toward $2$
+saves $400$ before the scaled setup fee of $125$. Thus the best action
+reaches $2$ if possible, or orders to capacity if the gap exceeds three.
+For $x\ge2$ it orders nothing. In the range needed here this gives
+\begin{equation}\label{eq:last}
+ M_1(x)=
+ \begin{cases}
+  -106-425x & x\le-1,\\
+  294-25x & x=0,1,\\
+  31x+57 & 2\le x\le7 .
+ \end{cases}
+\end{equation}
+
+The three initial stocks and four actions give $1\le y\le6$.
+Subtracting either demand leaves one of the twelve stocks in the first
+table. The next stock cannot exceed $4+3-2=5$ before the final order,
+so~\eqref{eq:last} suffices. Substitution in~\eqref{eq:cert} gives the
+two-period action costs in units of $1/625$. Boldface denotes each
+row minimum.
+
+\begin{center}
+\begin{tabular}{r|rrrr}
+$x$ & $q=0$ & $q=1$ & $q=2$ & $q=3$ \\
+\hline
+$-8$ & 215800 & 198300 & 177675 & \textbf{157050}\\
+$-7$ & 194550 & 177050 & 156425 & \textbf{135800}\\
+$-6$ & 173300 & 155800 & 135175 & \textbf{114550}\\
+$-5$ & 152050 & 134550 & 113925 & \textbf{93300}\\
+$-4$ & 130800 & 113300 & 92675 & \textbf{72050}\\
+$-3$ & 109550 & 92050 & 71425 & \textbf{50800}\\
+$-1$ & 67050 & 49550 & 28925 & \textbf{17900}\\
+$0$ & 45800 & 28300 & \textbf{17275} & 17650\\
+$1$ & 24550 & 16650 & 17025 & \textbf{14400}\\
+$2$ & \textbf{12900} & 16400 & 13775 & 15494\\
+$3$ & \textbf{12650} & 13150 & 14869 & 16588\\
+$4$ & \textbf{9400} & 14244 & 15963 & 17682
+\end{tabular}
+\end{center}
+
+Applying~\eqref{eq:cert} again gives the three-period costs in units of
+$1/15625$. For instance, the entry for waiting at stock two is
+$625\cdot119+24\cdot17275+135800=624775$.
+\begin{center}
+\begin{tabular}{r|rrrr}
+$x$ & $q=0$ & $q=1$ & $q=2$ & $q=3$ \\
+\hline
+1 & 926650 & 718525 & 663275 & \textbf{641025}\\
+2 & \textbf{624775} & 647650 & 625400 & 633150\\
+3 & 553900 & 609775 & 617525 & \textbf{553275}
+\end{tabular}
+\end{center}
+
+All three minima are strict. At stock two, the cheapest positive order
+loses by $625/15625=1/25$. At stock three, inaction loses by exactly
+the same amount. At stock one, its loss is larger.
+
+\subsection{Real order quantities}
+
+Ordinary rounding of the order at each decision could change the next
+stock, its holding cost and the preferred later actions. It also
+need not preserve the expected cost of a stock that crosses zero.
+We keep the order quantities feasible and round every stock
+using the same shift. The order is the difference of two rounded stocks.
+
+\begin{lemma}\label{lem:round}
+For an integer initial stock, integer capacity and finitely supported
+integer demands, restricting orders to integers preserves the minimum
+cost. It also preserves the minimum subject to a fixed integer first
+action. If the optimal integer first action is unique, it is the only
+optimal real first action.
+\end{lemma}
+
+\begin{proof}
+Fix any real policy on the finite tree of demand histories. Each node
+has a stock $x$ before ordering and $y$ after ordering. For one common
+$u\in[0,1)$ replace each such number $z$ by
+$R_u(z)=\lfloor z+u\rfloor$. For each fixed $u$ this gives a feasible
+integer policy. Indeed,
+\[
+ 0\le R_u(y)-R_u(x)\le R_u(x+C)-R_u(x)=C,\qquad
+ R_u(y-d)=R_u(y)-d
+\]
+for integer demand $d$. The initial stock is unchanged. A rounded
+policy may use its demand history. Its cost is bounded below by the
+integer dynamic program, which minimizes over every action at each
+node.
+
+Average over $u$ with uniform weights. This uses only finitely many
+values of the rounded tree. One may partition $[0,1)$ at the points
+$1-(z-\lfloor z\rfloor)$ for all stocks in the tree and weight each
+piece by its length. Each rounded stock has mean $z$. Hence the
+purchase costs proportional to quantity are preserved on average.
+Since $\ell$ is affine on each interval between successive integers,
+the same holds for holding and shortage charges. A zero order stays
+zero, so a setup charge can disappear but cannot be created.
+
+The average rounded cost is no greater than the real cost, and every
+rounded policy costs at least the integer optimum. Conversely, integer
+policies are feasible real policies. These facts give equality of the
+optima, including for a prescribed integer first action, which rounding
+preserves. When a real policy is optimal, each rounded policy on a
+positive-length piece must attain the integer minimum. If the optimal
+integer first action is unique, averaging that same first action over
+all pieces recovers the real first action.
+\end{proof}
+
+This proves the exact first actions in Theorem~\ref{thm:main}.
+We also need a uniform gap for every real $q>0$ at stock two.
+On pieces where the rounded order stays positive, the integer loss
+is at least $1/25$. On the remaining pieces a setup fee of five
+disappears at the root. If $\theta$ is the total length of the former
+pieces, the original loss is at least
+$\theta/25+(1-\theta)5\ge1/25$.
+
+\section{Intervals of action and inaction}\label{sec:robust}
+
+For three periods the common Lipschitz bound in stock
+from~\eqref{eq:q} is $3\cdot17=51$. Thus changing the initial stock by
+less than $1/2550$ changes any two-action comparison by less than
+$2\cdot51/2550=1/25$. Near stocks one and three a full order still
+beats inaction. Near stock two inaction still beats every positive
+order, by the uniform gap just proved. This completes the proof of
+Theorem~\ref{thm:main}.
+
+The gap also allows variation in demand. Replace $D$ by another
+nonnegative law $D'$ coupled with $D$ so that
+$\E|D'-D|\le\eta$. Use independent copies of this coupling in the
+three periods. For the resulting values $f'_n$, write
+$e_n=\sup_x |f'_n(x)-f_n(x)|$. Comparing~\eqref{eq:q} at fixed
+$x,q$ and using the Lipschitz bound at $n-1$ gives
+\[
+ |Q'_n(x,q)-Q_n(x,q)|
+ \le 17\eta+17(n-1)\eta+e_{n-1}.
+\]
+Indeed, the demand shift changes both the current charge and the input
+to the continuation, while $e_{n-1}$ accounts for changing the future
+demand law. Minimization preserves this bound. Since $e_0=0$, for
+$n=3$ each fixed-action cost changes by at most
+$17(1+2+3)\eta=102\eta$. If $\eta<1/5100$, a full order still beats
+inaction at stocks one and three, and inaction at stock two still beats
+every positive order. These comparisons have a uniform gap of
+at least $1/25-204\eta$. Continuity again gives disjoint intervals.
+For instance, one may add independent uniform noise on
+$[-10^{-4},10^{-4}]$ to each demand to obtain a bounded density.
+This conclusion concerns whether to order. It does not require the
+optimal positive quantities to remain exactly three.
+
+\section{Why a shorter horizon cannot suffice}\label{sec:short}
+
+Gallego and Scheller-Wolf~\cite[\S6, p.~613]{gs} considered the
+difference in transformed post-order costs between two stocks one capacity
+apart. Write
+\[
+ G_n(y)=cy+\E[\ell(y-D_n)+\alpha f_{n-1}(y-D_n)],
+ \qquad \Delta_C g(x)=g(x+C)-g(x).
+\]
+For $C>0$, the excess cost of ordering to capacity over waiting is
+$K+\Delta_C G_n(x)$. By the table and Lemma~\ref{lem:round},
+\[
+ K+\Delta_C G_3(2)=\frac{67}{125},\qquad
+ K+\Delta_C G_3(3)=-\frac1{25}.
+\]
+To see where the difference comes from, condition on the first demand.
+When it is nine, a full order raises the purchase cost by eight, saves
+$3\cdot17$ immediately and saves $102$ over the last two periods at
+either initial stock. For example, at stock two the latter saving is
+$(135800-72050)/625=102$ from the first table. Thus a full order
+saves $145$ on this branch. When demand is two, it costs an extra
+$8+6=14$ immediately at either stock. The remaining savings are
+$(17275-12650)/625=37/5$ at stock two but
+$(14400-9400)/625=8$ at stock three. The resulting extra costs are
+$33/5$ and $6$. Their weighted contributions straddle the saving on
+the rare branch, since $24\cdot6<145<24\cdot33/5$.
+
+Thus the difference decreases. We show next that this cannot happen
+at $n=1,2$. A second condition controls the possibility of a smaller
+order. Gallego and Toktay~\cite[Theorem~1]{gt} use a related
+difference condition when only full orders and inaction are allowed.
+
+\subsection{Two inequalities for the cost before ordering}
+
+Assume $C>0$, as otherwise there is nothing to prove. For a continuous
+function $g$ define
+\[
+ m_g(x)=\min_{0\le u\le C} g(x+u),\qquad
+ H_g(x)=\min\{g(x),K+m_g(x)\}.
+\]
+Including $u=0$ in $m_g$ cannot lower the result below the true minimum,
+since paying a fee on an order of zero never improves the cost.
+Thus $f_n(x)=H_{G_n}(x)-cx$.
+
+\begin{lemma}\label{lem:shape}
+If $g$ is finite and convex on $\R$, then $\Delta_C H_g$ is
+nondecreasing. Also, for $z\le y$, $0\le\lambda\le1$ and
+$x=(1-\lambda)z+\lambda y$,
+\begin{equation}\label{eq:chord}
+ H_g(x)\le (1-\lambda)H_g(z)+\lambda\big(H_g(y)+K\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For convex $g$, every forward difference $g(t+d)-g(t)$ with fixed
+$d\ge0$ is nondecreasing in $t$, by monotonicity of secant slopes.
+Split $\Delta_C H_g(x)$ at $g(x+C)$. The two resulting terms are
+nondecreasing because
+\begin{align*}
+ H_g(t)-g(t)&=\min\left\{0,\ K+\min_{0\le u\le C}
+                     \big(g(t+u)-g(t)\big)\right\},\\
+ g(x+C)-H_g(x)&=\max\left\{\Delta_C g(x),\
+        \max_{0\le u\le C}\big(g(x+C)-g(x+u)\big)-K\right\}.
+\end{align*}
+In the first line take $t=x+C$. Each term in the inner maximum
+of the second line uses the fixed step $C-u$.
+
+To prove~\eqref{eq:chord}, first suppose $H_g(z)=g(z)$. The first line
+above is nonpositive and nondecreasing, so $H_g=g$ everywhere to the
+right of $z$, and convexity suffices. Otherwise $H_g(z)=K+m_g(z)$.
+The function $m_g$ is convex, since interpolating minimizers at $z$
+and $y$ gives an admissible order at $x$. Using $m_g(y)\le H_g(y)$
+therefore gives
+\[
+ H_g(x)\le K+m_g(x)
+ \le (1-\lambda)(K+m_g(z))+\lambda(K+m_g(y))
+ \le (1-\lambda)H_g(z)+\lambda(K+H_g(y)).
+\]
+\end{proof}
+
+\subsection{Propagation to lower stock levels}
+
+\begin{proof}[Proof of Theorem~\ref{th:short}]
+The function $G_1$ is convex. Hence $\Delta_C G_1$ is nondecreasing
+and $G_1$ satisfies the chord inequality~\eqref{eq:chord} with
+$G_1$ in place of $H_g$. By Lemma~\ref{lem:shape} the same properties
+hold for $H_{G_1}$ and hence for $f_1=H_{G_1}-cx$.
+Translating the argument and taking expectations preserve both
+inequalities. Multiplying by $\alpha\in[0,1]$ replaces the slack $K$
+by $\alpha K\le K$. Adding the convex function
+$cy+\E\ell(y-D_2)$ then gives both properties for $G_2$.
+This argument requires no equality of the demand laws.
+
+Take $G=G_1$ or $G_2$. Suppose an order from $x$ to some
+$y\in(x,x+C]$ is optimal. Then $G(x)\ge K+G(y)$.
+If $y-C\le z<x$, write $x=(1-\lambda)z+\lambda y$ with
+$\lambda<1$. The chord inequality gives
+\[
+ G(x)\le(1-\lambda)G(z)+\lambda\big(K+G(y)\big)
+       \le(1-\lambda)G(z)+\lambda G(x).
+\]
+Consequently $G(z)\ge G(x)$, so ordering from $z$ to $y$ is feasible
+and at least as good as waiting. In particular $G(y-C)\ge K+G(y)$,
+also when $y-C=x$. For $z<y-C$, the full order gives
+\[
+ \Delta_C G(z)\le\Delta_C G(y-C)\le-K.
+\]
+Thus at every lower stock a positive order matches or improves on
+inaction. As the minimum is attained, a positive optimal order exists.
+\end{proof}
+
+The example settles the finite-horizon iid question. It leaves open
+which stronger restrictions on demand would ensure a single ordering
+interval for all horizons. The argument makes no claim about infinite horizons or the frequency
+of reversals in applications.
+
+\clearpage
+\section{Reproducing the finite check}
+
+The supplementary script \texttt{verify.py} requires Python 3.9 or
+later and only its standard library. Run \texttt{python3 verify.py}
+in its directory with assertions enabled. The printed rows should match
+the two tables, followed by confirmation that both methods agree.
+
+First the script computes~\eqref{eq:cert} and checks~\eqref{eq:last}
+over the required integer range. It then checks the initial rows
+directly from all deterministic integer policies. The binary demand
+tree has $1+2+4=7$ decision nodes, so the four choices at each node
+give $4^7=16384$ policies per initial stock. For each of eight demand
+paths, the script sums the three stage costs and weights the sum by
+$24^j$, where $j$ counts demands of two. These are the path
+probabilities multiplied by $25^3$. Minimizing separately for each
+first action gives the initial table. The extension to real quantities
+and the shorter-horizon result are proved above independently of
+the script.
+
+\paragraph{Formal verification.}
+The Lean theorem \texttt{Inventory.resolution} proves
+\texttt{Inventory.Claim}. It uses real quantities throughout the
+three-period problem. The proof models a policy by a binary tree with
+a separate order for every observed history. It checks attainment at
+every starting stock, the strict first actions, all three intervals of
+radius $1/2550$, and the drop in the capacity-step difference.
+
+The formal proof implements the rounding idea by interpolation.
+If pre-order stock and order have fractional parts $u$ and $z$,
+the post-order fractional part is $u+z$ or $u+z-1$. Interpolating
+the two consecutive post-order values uses the same stock rounding
+as the pre-order interpolation. A positive order pays a setup even
+if one endpoint order is zero. This gives a lower bound for every
+real order. Explicit policy trees attain the required endpoint bounds.
+The stability under changes of law and Theorem~\ref{th:short} are
+written proofs. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/968}{project record}
+links to all modules and reproduction instructions.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for discovery, computation, proof
+development, formalization and writing. A separate agent reviewed
+the anonymous manuscript and checked the formal coverage.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gs} G.~Gallego and A.~Scheller-Wolf.
+Capacitated inventory problems with fixed order costs: Some optimal
+policy structure. \emph{European Journal of Operational Research}
+\textbf{126} (2000), 603--613.
+\href{https://doi.org/10.1016/S0377-2217(99)00314-8}{doi:10.1016/S0377-2217(99)00314-8}.
+\bibitem{corr} G.~Gallego and A.~Scheller-Wolf.
+Corrigendum to \emph{Capacitated inventory problems with fixed order
+costs: Some optimal policy structure}. \emph{European Journal of
+Operational Research} \textbf{253} (2016), 241.
+\href{https://doi.org/10.1016/j.ejor.2016.02.041}{doi:10.1016/j.ejor.2016.02.041}.
+\bibitem{rct} R.~Rossi, Z.~Chen and S.~A.~Tarim.
+On the stochastic inventory problem under order capacity constraints.
+\emph{European Journal of Operational Research} \textbf{312} (2024),
+541--555. \href{https://doi.org/10.1016/j.ejor.2023.06.045}{doi:10.1016/j.ejor.2023.06.045}.
+\href{https://www.pure.ed.ac.uk/ws/files/376590298/RossiEtal2023EJOROnTheStochasticInventoryProblem.pdf\#page=8}{Example 3}.
+\bibitem{cs} G.~H.~Chan and Y.~Song.
+A dynamic analysis of the single-item periodic stochastic inventory
+system with order capacity. \emph{European Journal of Operational
+Research} \textbf{146} (2003), 529--542.
+\href{https://doi.org/10.1016/S0377-2217(02)00256-4}{doi:10.1016/S0377-2217(02)00256-4}.
+\bibitem{gt} G.~Gallego and L.~B.~Toktay.
+All-or-nothing ordering under a capacity constraint.
+\emph{Operations Research} \textbf{52} (2004), 1001--1002.
+doi:10.1287/opre.1040.0153.
+\end{thebibliography}
+\end{document}

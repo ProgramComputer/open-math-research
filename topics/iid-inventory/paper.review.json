@@ -1,0 +1,52 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "5c4feb4eb1209f9a1dd630c81d410ebbfba615c6217479254fb8f140a992262a",
+    "blind-review.md": "fa938f66d9c50e453046e8617680c8256410bd6530b6335b85fd5bde52db7cae",
+    "check_affine.py": "7cbb214652702d500af7f006fca1fdc08f5c8b0a740a361d08575301bc223dd8",
+    "export.json": "9400ac0bef79c4529992f0c94a1e600193738f019b7e70ea6f1566ae2e84e189",
+    "lean/Attain.lean": "9975931108349bdc9e7f14cb8817002942169c9ce8c2b7729f6e2ff5d2a11f02",
+    "lean/Decision.lean": "e4d82158684e9ff267470da07d759342bec4ea383f3093a38a0229d4635203f2",
+    "lean/Endpoints.lean": "c3f4e6f26637210dee2dbbc778962449cb8a27e93fb7992f310ea99ddb44e09a",
+    "lean/Grid.lean": "f49296cadab41ccd9c718b98db908e8391e3d4ee1954cc10ee1d23a018d794b0",
+    "lean/Lower.lean": "e5d10455c3e34599899855a6b42890b282bf34c2fcc1f0f53136dd0ee83f51f3",
+    "lean/Mix.lean": "307f90ab2b7fe2926a27928f66fd55ba6a0fb6ed953a9254b95cd1ea53d6c4ba",
+    "lean/OrderClaim.lean": "6c6dd794a778ad6a871596fd6f5447e9f15d8c928b84ca3f90d5496d9f306b48",
+    "lean/Plans.lean": "f483590544ad7b9cfe682fa3973586fcb9f29c2e8b1f8fb81c0dbcbf1fef1962",
+    "lean/Resolution.lean": "68ef92773156c9f3907b1ad47cef324292cf891c72a94c6975abc7b31df511fc",
+    "lean/Witnesses.lean": "f3e341882302242459161be96177982f26923e81d5815a7fb1e5c58ef8171b80",
+    "lean/verify.sh": "1fb83b99a65efc97dcff1f05a7408d56176fd0c7b592fd0d695b0fd5729a06d5",
+    "proof.md": "577b0077c8e029336f44d881e0b40df0d54df54fad07445356193626382ab30d",
+    "statement.txt": "baaad3eb41e3114c9f0fdacc9b4078e63c1d3be16decd0aa7ec73fe1dfb668b7",
+    "verification.md": "ab9718829f89d0fba09d71ad42eca4d5fb4150fdcc81e057d7b3c226846ecacd",
+    "verify.py": "bfeb3b40f394468463b8dcdbec04a030af3fce022aea6eded5a4d423c30c3b28"
+  },
+  "files": {
+    "paper.pdf": "dc8c4fe6b7bf38b7394d5bdd85a2bce1456930639d860c82b1de6d97f1c467e4",
+    "paper.tex": "c257b6eeebbfdda79a9284cb60881ebdeecf56fd8db1659eea5205924fca9c09"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Inventory.resolution",
+    "Inventory.Claim",
+    "Gallego",
+    "Scheller-Wolf",
+    "10.1016/S0377-2217(99)00314-8",
+    "10.1016/j.ejor.2016.02.041",
+    "10.1016/j.ejor.2023.06.045",
+    "10.1287/opre.1040.0153",
+    "\\label{th:short}",
+    "\\label{lem:round}",
+    "\\label{eq:chord}",
+    "Inventory.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

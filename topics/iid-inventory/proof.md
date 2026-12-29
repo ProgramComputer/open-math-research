@@ -2,7 +2,7 @@
 
 Gallego and Scheller-Wolf [§6, p. 613](https://doi.org/10.1016/S0377-2217(99)00314-8) describe the open single-interval problem for the model of §2. [Rossi, Chen and Tarim](https://doi.org/10.1016/j.ejor.2023.06.045) already give a counterexample for nonstationary demands. Here the same law applies independently in every period.
 
-The proposed instance has three periods, capacity 3, setup fee 5, unit cost 1, holding rate 2, shortage rate 17, no discount and zero terminal value. Demand is 2 with probability $24/25$ and 9 with probability $1/25$. Stocks 1, 2 and 3 force respective first orders 3, 0 and 3.
+The instance has three periods, capacity 3, setup fee 5, unit cost 1, holding rate 2, shortage rate 17, no discount and zero terminal value. Demand is 2 with probability $24/25$ and 9 with probability $1/25$. Stocks 1, 2 and 3 force respective first orders 3, 0 and 3.
 
 ## Checking the comparison
 
