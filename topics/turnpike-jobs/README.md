@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the first conjecture of Borst, Bruno, Coffman and Phillips in [§4, printed p. 11 of the author manuscript](https://www.ee.columbia.edu/~egc/webpapers/Two-Atom.pdf#page=12) of their [1997 paper](https://doi.org/10.1017/S0269964800004708).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25738792.svg)](https://doi.org/10.5281/zenodo.25738792)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 **Theorem 1, uniform cutoff.** Jobs last one slot with probability $p$ and $k+1$ slots otherwise, independently. With $m>2$ identical machines and preemption at integer times, one policy minimizes expected makespan from every state and starts $m$ fresh jobs whenever at least $k(m-1)+1$ remain unstarted.
