@@ -6,6 +6,7 @@ noncomputable section
 
 def mark (S : Finset Party) (k : ℕ) (x : Profile) : ℕ := if k ≤ seats S x then 1 else 0
 
+set_option maxHeartbeats 1600000 in
 lemma cover (x : Profile) (h : Quota base 567 x) :
     seats three x ≤ 562 + mark first 532 x + mark four 567 x +
     mark T04 281 x + mark T05 281 x + mark T14 317 x + mark T15 317 x := by
@@ -18,13 +19,15 @@ lemma cover (x : Profile) (h : Quota base 567 x) :
   have h₅ := h.2 5
   norm_num [base, six] at h₀ h₁ h₂ h₄ h₅
   norm_num [seats, mark, first, four, three, T04, T05, T14, T15]
-  omega
+  split_ifs <;> omega
 
 lemma base_bound {L : Lottery Profile} (hv : Valid L base 567) :
     (637875 : ℝ) ≤ 1134 * (562 + tail L first 532 + tail L four 567 +
         tail L T04 281 + tail L T05 281 + tail L T14 317 + tail L T15 317) := by
   have he := expected hv three
-  norm_num [six,base] at he
+  have hd : total base = 1134 := by decide
+  have hs : seats three base = 1125 := by decide
+  norm_num [hd, hs] at he
   have ht := avg_mono (L := L) (f := fun x => (seats three x : ℝ))
     (g := fun x => (562 : ℝ) + (if 532 ≤ seats first x then 1 else 0) +
       (if 567 ≤ seats four x then 1 else 0) + (if 281 ≤ seats T04 x then 1 else 0) +
@@ -34,7 +37,6 @@ lemma base_bound {L : Lottery Profile} (hv : Valid L base 567) :
         simpa only [mark, Nat.cast_add, Nat.cast_ite, Nat.cast_ofNat, Nat.cast_one, Nat.cast_zero]
           using (Nat.cast_le (α := ℝ)).mpr (cover x (hv.1 x hx)))
   simp only [avg_add,avg_const] at ht
-  have hsum : (seats three base : ℝ) = 1125 := by norm_num [three,seats,base]
   unfold tail
   linarith
 
@@ -45,7 +47,8 @@ lemma transfer_tail {L : Lottery Profile} {S T : Finset Party} {k q : ℕ}
   apply avg_mono
   intro x hx
   have ht := imp x (hv.1 x hx)
-  split_ifs <;> norm_num <;> omega
+  split_ifs <;> norm_num
+  omega
 
 lemma from_past {A : ℕ → Lottery Profile} {w : Profile}
     (valid : ∀ h, 0 < h → Valid (A h) w h)
