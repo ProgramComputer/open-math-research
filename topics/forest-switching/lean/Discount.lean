@@ -17,7 +17,7 @@ theorem charge (s : State) : holding s = load s := by
     intervalIntegral.integral_comp_mul_left Real.exp (neg_ne_zero.mpr hr),
     smul_eq_mul, integral_exp, mul_zero, mul_one, Real.exp_zero, factor]
   field_simp
-  <;> ring
+  ring
 
 theorem rescale (s : State) (w : List Node) :
     cost s w * 2^w.length = 2 * (ticks s w:ℝ) := by
