@@ -1,0 +1,16 @@
+active request ranks 15 15 15
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base () 0 0 0 0 0 0 0 14 26 30
+displaced mark ranks 29 29 29
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 0 0 0 0 0 0 0 27 52 58
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 0 0 0 0 0 0 0 27 53 59
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 0 0 0 0 1 0 0 27 54 58
+internal mark ranks 34 34 34
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1) 1 0 0 0 0 0 0 32 62 67
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1) 1 0 0 0 0 0 0 32 63 68
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1) 1 0 0 0 1 0 0 32 63 67
+provisional ad ranks 30 30 30
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 1 0 0 1 0 1 1 29 58 56
+free ad ranks 29 29 29
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1) 1 0 1 0 0 0 0 28 57 55
+permanent ad ranks 30 30 30
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1) 1 0 0 0 0 0 0 29 59 57
