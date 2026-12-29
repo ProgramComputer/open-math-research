@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof of a common competitive constant below two, even with strictly increasing releases. The upper bounds in the paper are outside this formal claim.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25749955.svg)](https://doi.org/10.5281/zenodo.25749955)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean statement](lean/TargetClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 An item released on day $t$ must immediately be assigned to one of the next $\delta$ dates. The cost is the sum of the optimal unit-bin counts at those dates. PackFirstOrDelay (PFD) chooses the earliest available used date where the item adds no cost, and otherwise the deadline. All items on a date can be repacked.
