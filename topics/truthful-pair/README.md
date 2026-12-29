@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the finite-population social-cost question of [Kanellopoulos and Voudouris, §5, p. 38](https://arxiv.org/pdf/2610.18006v1#page=38).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25740992.svg)](https://doi.org/10.5281/zenodo.25740992)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Two labeled facilities must occupy distinct sites from a finite public list in a metric space. Each agent reports a location and pays the sum of her distances to the facilities she publicly approves. For every $n\ge2$, the best worst-case ratio of expected social cost to optimum among universally strategyproof mechanisms is
