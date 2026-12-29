@@ -12,6 +12,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Sharp price of anarchy of dominant strategies for quadratic congestion](topics/quadratic-dominance/README.md) | Exact bound and attaining game | 🟩 Full · Lean 4.37.1 |
 | [FirstFit reassignments when appointments become fixed](topics/firstfit-freezing/README.md) | Proof of the $O(n\log^2 n)$ bound | 🟩 Full · Lean 4.37.1 |
 | [Dedicated-class priority in parallel queues](topics/dedicated-priority/README.md) | Disproof for discounted holding cost | 🟩 Full · Lean 4.37.1 |
+| [The large-processor ratio of Earliest Completion Time](topics/ect-overhead/README.md) | Disproof of the proposed limit | 🟩 Full · Lean 4.37.1 |
 | [A strict gap for online completion time with extra machines](topics/extra-machines/README.md) | No fixed machine count attains ratio one | 🟩 Full · Lean 4.37.1 |
 | [Csóka’s support lists for the Kikuta–Ruckle problem](topics/support-list/README.md) | Disproof of both lists on 37 sites | 🟩 Full · Lean 4.37.1 |
 | [Greedy batch scheduling with small jobs](topics/small-batches/README.md) | Disproof of the small-volume bound | 🟩 Full · Lean 4.37.1 |

@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Three job sizes refute the proposed competitive ratio\\for Earliest Completion Time}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For parallel jobs with a fixed overhead per additional processor,
+Havill, Mao and Dimitrov and later Dutton and Mao proposed that the
+competitive ratio of Earliest Completion Time tends to $30/13$.
+We prove that its limit superior is at least $630/271>30/13$.
+Three jobs in succession each prefer to wait for their fastest
+allocation whenever there is a wait. The last occupies every processor,
+and no later job fits in the idle intervals. Repeating the triple
+gives the same lower bound even if the competitive guarantee allows
+a constant depending on the processor count.
+\end{abstract}
+
+\section{The question}
+
+A parallel job with processing requirement $p>0$ may use any fixed
+number $k$ of the $m$ identical processors. It runs without interruption
+for time $p/k+(k-1)c$, where $c>0$ is the overhead for each additional
+processor. A schedule gives the job a start time and a set of $k$
+processors for that whole interval. Jobs on a common processor cannot
+overlap. We use half-open intervals, so jobs can meet at an endpoint.
+All jobs are available at time zero. The online scheduler places
+them irrevocably in input order, learning one requirement at a time.
+
+Earliest Completion Time (ECT) minimizes the completion time of the
+current job subject to the placements already made. Its attraction is
+that it weighs the cost of waiting for a faster allocation against the
+benefit of starting at once. How costly can these locally optimal
+choices be for the final completion time, or makespan?
+
+Write $L$ for the makespan under ECT and $L^*$ for the offline minimum.
+Fix $c=1$, which amounts to using $c$ as the time unit and replacing
+$p$ by $p/c$. For a fixed tie rule, let $\rho_m$ be the infimum
+of the numbers $r$ for which there exists a finite $b_m$ satisfying
+$L\le rL^*+b_m$ on every input. The absolute ratio requires $b_m=0$
+and is at least $\rho_m$. Our lower bounds apply to every tie rule.
+A finite factor exists. Appending each job at width one is feasible, so
+$L\le\sum_j p_j\le mL^*$ by the processor-time bound below.
+
+Havill, Mao and Dimitrov~\cite[Secs.~3 and 6]{hmd} proposed a matching
+upper bound for their two-job construction when $3\mid m$, and
+predicted $30/13$ as the large-system ratio. Dutton and
+Mao~\cite[abstract and Secs.~2, 4]{dm} stated the limiting conjecture,
+allowed an additive term, and proved exact ratios for $m=2,3,4$.
+We address the large-system prediction. Their lower bounds remain
+valid.
+
+\begin{theorem}\label{thm:main}
+For every positive integer $n$,
+\[
+ \rho_{25n}\ \ge\ R_n:=\frac{3150n-75}{1355n}.
+\]
+In particular $\limsup_{m\to\infty}\rho_m\ge630/271>30/13$.
+\end{theorem}
+
+Our construction inserts an intermediate width before the job that
+uses all processors. Each of the first two jobs leaves a strip of idle
+processors. We choose the widths so that using either strip costs more
+than the entire wait to regain all processors. We then check that a job
+in a later triple cannot use those strips either. This second step
+lets us repeat the triple until the offline schedule balances exactly
+and the additive term has negligible effect.
+
+\section{Choosing the widths}
+
+For a job of size $w^2$, with $1\le w\le m$ an integer, the duration
+at width $k$ is
+\begin{equation}\label{eq:penalty}
+ \frac{w^2}{k}+k-1=2w-1+\frac{(w-k)^2}{k}.
+\end{equation}
+Thus $w$ is the unique fastest width. If at most $h<w$ processors
+are free, the penalty above $2w-1$ is at least $(w-h)^2/h$,
+since $w-k\ge w-h$ and $1/k\ge1/h$.
+
+Take $m=25n$. The jobs $A,B,C$ in one triple have requirements
+$(21n)^2,(17n)^2,(25n)^2$, respectively. Here is a way to find
+these integers. Suppose the first two widths are $an,bn$. To
+make $C$ wait for $B$, the penalty coefficient $b^2/(25-b)$
+should exceed $2b$, which asks for $b>50/3$. Take $b=17$.
+To make $B$ wait for $A$, we then want $(a-8)^2/(25-a)>2a$
+with $a>8$. This holds at $a=21$. The table below also checks
+the remaining possibility of starting $C$ during $A$.
+
+\begin{lemma}\label{lem:block}
+Suppose all earlier jobs have finished by $T$ and none of the three
+job types can be inserted starting before $T$. ECT runs the triple
+consecutively from $T$ at widths $21n,17n,25n$ in that order. It
+finishes at $T+126n-3$.
+\end{lemma}
+\begin{proof}
+Job $A$ starts at $T$ and takes $42n-1$. Given that placement,
+the first row of the table compares the penalty in~\eqref{eq:penalty}
+with the longest wait to start $B$ at its fastest width. The penalty
+is strictly larger, so $B$ starts when $A$ finishes and takes $34n-1$.
+With those two placements fixed, the last two rows compare the
+possible earlier starts for $C$ with waiting until both jobs finish.
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Earlier start}&\text{Width at most}&\text{Penalty at least}&
+  \text{Wait at most}\\
+\midrule
+B\text{ during }A &4n&169n/4&42n-1\\
+C\text{ during }A &4n&441n/4&76n-2\\
+C\text{ during }B &8n&289n/8&34n-1\\
+\bottomrule
+\end{array}
+\]
+For example the first penalty is $(17n-4n)^2/(4n)$.
+The last two penalties also strictly exceed the waits. Hence $C$
+occupies all processors for $50n-1$ starting at the end of $B$.
+The three durations sum to $126n-3$.
+\end{proof}
+
+\begin{lemma}\label{lem:gaps}
+After this triple, no job of any of the three types can start before
+$T+126n-3$.
+\end{lemma}
+\begin{proof}
+An earlier insertion before $T$ was already impossible. A job starting
+during $A$ has at most $4n$ processors and requirement at least $(17n)^2$.
+Its duration is at least
+\[
+ (17n)^2/(4n)+4n-1=305n/4-1>76n-2.
+\]
+It therefore runs into $C$ even if it starts at $T$. A job starting
+during $B$ has at most $8n$ processors, so the analogous lower bound
+is $353n/8-1>34n-1$. It too runs into $C$. Starting during $C$ is
+impossible because that job occupies every processor.
+\end{proof}
+
+These arguments allow any placement compatible with the previously
+scheduled jobs. In particular they allow insertion into a gap between
+earlier jobs. They also apply to the next-available-time implementation
+in~\cite[Sec.~2.1]{dm}. Its choices are a subset of those tested, and
+each forced start at a free boundary is available to it. Ties among
+processor identities affect none of the inequalities.
+
+\section{Repeated triples and the ratio}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $n$. For any positive integer $q$, present $25nq$ copies of the
+triple in order. Lemma~\ref{lem:block} applies at zero, and
+Lemma~\ref{lem:gaps} supplies its hypothesis at the end of every
+triple. Induction gives $L=25nq(126n-3)$.
+
+Offline, give each processor $q$ triples to run serially at width one.
+Its load is $(441+289+625)n^2q=1355n^2q$. This schedule is optimal.
+Indeed a job on $k$ processors consumes $p+k(k-1)\ge p$ units
+of processor time. Dividing the sum of the requirements by $25n$
+gives the same lower bound on $L^*$.
+
+Thus $L/L^*=R_n$ for all $q$. For any $r<R_n$ the excess
+$L-rL^*=(R_n-r)1355n^2q$ exceeds any fixed $b_{25n}$ once $q$
+is sufficiently large. This proves the stated lower bound.
+Letting $n$ grow gives $3150/1355=630/271$, and
+$630\cdot13-30\cdot271=60>0$.
+\end{proof}
+
+For the earlier prediction on multiples of three, we can restrict
+to $3\mid n$. Already at $n=3$, hence $m=75$,
+\[
+ R_3-\frac{30m-36}{13m-15}=\frac{1}{43360}>0.
+\]
+This concerns the proposed matching upper bound
+in~\cite[Sec.~3, after Theorem~2]{hmd}. The exact worst-case
+ratio for large $m$ and the existence of a limit remain undecided
+by our construction.
+
+\section{Formal verification}
+
+In Lean, \texttt{ECT.resolution} proves the separately stated
+\texttt{ECT.Claim}. It constructs both schedules, proves the exact
+makespan of every ECT run in the insertion model, and proves that
+for every $n\ge12$ and every additive constant some repetition count
+violates the ratio $58/25>30/13$ against the feasible offline schedule.
+Indeed $25(3150n-75)-58(1355n)=160n-1875>0$ in this range.
+The processor-time argument for offline optimality, the interpretation
+for the availability vector and the limit-superior calculation are
+given above. Feasibility alone suffices for the disproof.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for mathematical research,
+exposition and formalization. A separate agent reviewed the anonymous
+argument and reconstructed the inequalities independently.
+
+\begin{thebibliography}{9}
+\bibitem{hmd}
+J.~T. Havill, W.~Mao and V.~Dimitrov,
+\href{https://www.cs.wm.edu/~wxmaox/C19.pdf}{Improved parallel job scheduling with overhead}.
+\emph{Seventh Joint Conference on Information Sciences}, 2003,
+393--396. See pp.~395--396, Sections 3 and 6.
+
+\bibitem{dm}
+R.~A. Dutton and W.~Mao,
+\href{https://www.cs.wm.edu/~wxmaox/C27.pdf}{Online scheduling of malleable parallel jobs}.
+\emph{19th IASTED International Conference on Parallel and Distributed
+Computing and Systems}, ACTA Press, 2007, 136--141.
+See the \href{https://actapress.com/Abstract.aspx?paperId=31967}{published abstract}
+and Sections 2 and 4.1.
+\end{thebibliography}
+\end{document}
