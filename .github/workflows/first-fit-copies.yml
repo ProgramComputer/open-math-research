@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/first-fit-copies-check/*.txt
             ${{ runner.temp }}/first-fit-copies-check/*.log
             ${{ runner.temp }}/first-fit-copies-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/first-fit-copies/export.json "$RUNNER_TEMP/first-fit-copies-check/summary.json"
+          cmp topics/first-fit-copies/statement.txt "$RUNNER_TEMP/first-fit-copies-check/statement.log"

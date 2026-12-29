@@ -1,0 +1,42 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "4a4eb232a4f576efdc38bb380028b194d1be0eec99ad83031f89a4e0177b9094",
+    "blind-review.md": "42e70e636997a35b85013bed43ff90d2bc0520dda14a4dc498c89278652dee42",
+    "export.json": "a6b3aed003bc0131838abf642135bea19b3779872d8d73843c90ef84aa8f4696",
+    "independent.py": "7f9285b5c8f2eb5af9ab119589284d9fa0de7029c7f87d2c7af7608e8fcfc5fd",
+    "lean/RepeatClaim.lean": "b722b451a3135b51a2cd2beae57670029a716b24d5b7b963f826f35223c4ecc3",
+    "lean/Resolution.lean": "a155ddcf3348c53cce56d69ee06903d6d811d04770807b421583291e1be6d57f",
+    "lean/verify.sh": "883ad8636d3692c8c095cfd9183694e0f94723c7373dd0015c30199645edaeaf",
+    "proof.md": "4eafb204c84f1c84d8a94ad274e8244b38dd9718c7b9f6fba4ec330402a861ec",
+    "statement.txt": "66c1cde81d3513824765761161cf427fcf2a917da7d4408672e7cdb74acd223d",
+    "verification.md": "fe6cc9f7f088f851bbf4b35c81c7588f6c1b62c0ffba886236d3a64afceb712c",
+    "verify.py": "c1a4cb2cecb1b498805398986b1f27284896f871f06f5027df5d97dde9c3b8d2"
+  },
+  "files": {
+    "paper.pdf": "148a12adb0143becafc77a304d8d006c5341e758c1083f60fa4116fb4cb1ff93",
+    "paper.tex": "28a3d25f151929fa7768b9cc2d9c8572c798a0e15c21db1372563475b50a559a"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Repeated.resolution",
+    "Repeated.Claim",
+    "Baghel",
+    "Ravsky",
+    "Segal-Halevi",
+    "10.1007/978-3-031-71033-9_27",
+    "2311.16742v1",
+    "2605.12812v1",
+    "\\label{lem:opt}",
+    "\\label{lem:pass}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

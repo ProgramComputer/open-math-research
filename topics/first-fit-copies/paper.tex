@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FF}{\mathrm{FF}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\title{A lower bound of $17/12$ for First Fit\\in two-times bin packing}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In $k$-times bin packing, every item must appear in $k$ distinct bins.
+First Fit processes the same list $k$ times, keeping the bins open
+between passes. Baghel, Ravsky and Segal-Halevi conjectured that for
+$k>1$ its absolute approximation ratio is $11/8$. We give a family
+with $k=2$ on which First Fit uses $34r$ bins and the optimum is
+$24r$, for every positive integer $r$. The second pass uses the
+bins that a later size class needs, leaving that class one unit
+short of fitting in any remaining bin. The ratio $17/12$ therefore
+also gives an asymptotic lower bound.
+\end{abstract}
+
+\section{The question}
+
+Consider a fixed electrical supply and a list of households with
+different power requirements. In the model of Baghel, Ravsky and
+Segal-Halevi \cite{sagt}, each connected household receives
+its full demand. A bin represents the households served in one time
+slot. If every household appears in $k$ of $b$ equal slots, each has
+power for a fraction $k/b$ of the schedule. Thus for fixed $k$, fewer
+bins give everyone more time.
+
+Formally, let $D$ be a nonempty ordered list of distinct items.
+Items may have equal sizes. Each size is positive and at most the
+capacity $S$ of one bin. Let $D_k$ be the concatenation of $k$
+copies of the list, for an integer $k\ge1$. A feasible packing assigns
+all occurrences to bins of load at most $S$, with the $k$ occurrences
+of each item in distinct bins. Write $\OPT(D_k)$ for the minimum
+possible number of bins.
+
+The algorithm $\FF_k$ reads $D_k$ in order. For each occurrence it
+uses the earliest opened bin with enough free space and no copy of
+that item. It opens a new bin only if all existing bins fail this
+test. In particular, the second pass through $D$ can reuse bins from
+the first pass \cite[\S 1.2]{extended}. Write $\FF_k(D_k)$ for the
+resulting bin count.
+
+Baghel and Segal-Halevi conjectured that for $k>1$ the absolute
+approximation ratio is $1.375$. Their 2023 preprint contains an
+example with ratio $11/8$ for $k=2$ and numerical tests
+\cite[\S\S 4.1, 7.2]{early}. The conference paper with Ravsky
+states the conjecture in \cite[\S 5.1, p.~491]{sagt}. The extended
+study reports the example and tests in
+\cite[\S 5.1, p.~15 and \S 8.1]{fairness}.
+In particular, the proposed guarantee requires
+\[
+   \FF_2(D_2)\le \tfrac{11}{8}\OPT(D_2)
+\]
+for every list $D$. We show that the excess over this bound can
+grow linearly with the optimum.
+
+\section{Five sizes}
+
+At the end of the first pass, consider the bins containing a single
+$42$ and those containing a single $43$. Both kinds can take a $28$,
+but only the earlier $42$ bins can take a $41$. First Fit uses those
+earlier bins for the new $28$s. The new $41$s then need new bins.
+
+\begin{theorem}\label{thm:main}
+Let $r$ be any positive integer and let $S=83$. Form $D$ by taking
+$6r$ distinct items of each of the five sizes
+$12,28,41,42,43$, in consecutive blocks in that order. Then
+\[
+   \OPT(D_2)=24r,\qquad \FF_2(D_2)=34r.
+\]
+Consequently the absolute and asymptotic approximation ratios of
+$\FF_2$ are both at least $17/12$.
+\end{theorem}
+
+To see the choice of sizes, start with $41+42=83$ and
+$41+43=84$. A bin containing a single $42$ can take a $41$
+exactly. A bin containing a single $43$ falls one unit short.
+We split the $40$ units left by a $43$ into $28+12$. This gives
+a second full bin in the optimal packing. It also lets First Fit
+pack the $28$s in pairs on the first pass and fill the space above
+each pair with two $12$s on the second. This leaves the $42$s as
+the first available partners for the new $28$s. The multiplicity
+$6r$ allows groups of six and pairs to form without remainders.
+
+\begin{lemma}\label{lem:opt}
+The minimum bin count is $24r$.
+\end{lemma}
+\begin{proof}
+In each pass, for each index $i$ from $1$ to $6r$, pack the $i$th
+items of sizes $12,28,43$ together. Pack the $i$th items of sizes
+$41,42$ together in another bin. Use separate bins for the two
+passes. Each bin has load $83$, and each identity occurs once per
+pass. This uses $24r$ bins and proves that the total size equals
+$83\cdot24r$. No smaller packing has enough capacity.
+\end{proof}
+
+\begin{lemma}\label{lem:pass}
+The first pass opens $19r$ bins and the second opens $15r$ more.
+\end{lemma}
+\begin{proof}
+During the first pass no identity repeats. First Fit takes six
+$12$s per bin because $6\cdot12=72$ and $7\cdot12=84$.
+The space left in each of these bins is $11$. The next two blocks
+form pairs of equal size, since
+\[
+   2\cdot28=56,\quad 3\cdot28=84,\qquad
+   2\cdot41=82,\quad 3\cdot41>83.
+\]
+A pair of $28$s leaves $27$ units and a pair of $41$s leaves one.
+Each later item exceeds half the capacity, and none fits in an
+earlier bin. This gives the first five rows of Table~\ref{tab:bins},
+in opening order. Their counts sum to $19r$.
+
+\begin{table}[ht]
+\centering
+\caption{Bins in opening order. Each row describes bins with the
+same contents. A dash means the bin has yet to open.}
+\label{tab:bins}
+\begin{tabular}{rcrr}
+\toprule
+Count & After pass one & Space after pass one & After pass two \\
+\midrule
+$r$  & $6\times 12$ & $11$ & $6\times 12$ \\
+$3r$ & $28+28$ & $27$ & $28+28+12+12$ \\
+$3r$ & $41+41$ & $1$  & $41+41$ \\
+$6r$ & $42$    & $41$ & $42+28$ \\
+$6r$ & $43$    & $40$ & $43$ \\
+\midrule
+$3r$ & --- & --- & $41+41$ \\
+$6r$ & --- & --- & $42$ \\
+$6r$ & --- & --- & $43$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the second pass, the first $r$ bins cannot take even a $12$.
+The next $3r$ bins each take two of the $6r$ new $12$s and have
+three units left. Thus the earliest bins that can take a $28$
+are the $6r$ bins holding a single $42$. Each takes one $28$,
+leaving $13$ units. All these placements join different size
+classes from the two passes, so no identity repeats within a bin.
+
+At this point the largest free space in any open bin is the $40$
+units above a $43$. Every remaining item has size at least $41$.
+The $6r$ new $41$s therefore form $3r$ pairs in new bins. Each
+pair leaves one unit free. The $12r$ remaining items of sizes
+$42$ and $43$ each need a new bin. No two items from this pass
+have the same identity, so all the pairs are legal. This accounts
+for the last $15r$ bins.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemmas~\ref{lem:opt} and~\ref{lem:pass} give the claimed counts.
+For $r=1$ the proposed bound allows only $33$ bins for an optimum
+of $24$, while First Fit opens $34$. More generally,
+\[
+  \frac{\FF_2(D_2)}{\OPT(D_2)}=\frac{34r}{24r}=\frac{17}{12},
+  \qquad
+  \FF_2(D_2)-\frac{11}{8}\OPT(D_2)=r.
+\]
+The optimum tends to infinity with $r$, proving the asymptotic
+lower bound. The second equality also rules out every fixed additive
+constant at slope $11/8$.
+\end{proof}
+
+\section{Scope}
+
+In the equal-slot model with two occurrences, First Fit gives each
+household $12/17$ of its optimal connection time on this family.
+The proposed upper bound on bins would guarantee at least $8/11$.
+This comparison concerns the model alone. The construction leaves
+the sharp ratio for $\FF_2$ undetermined. It gives no conclusion for
+fixed $k\ge3$ or for First Fit Decreasing, which sorts each pass in
+the opposite order \cite[\S 5.2]{sagt}.
+
+\section{Formal verification}
+
+The Lean theorem \texttt{Repeated.resolution} proves the separately
+specified \texttt{Repeated.Claim}. It refutes the absolute guarantee
+at $k=2$ and $r=1$. The list positions give thirty distinct identities.
+The definition places each successive occurrence by scanning the open
+bins from the first. The kernel checks the count of $34$ and verifies
+the capacity, identity and multiplicity conditions on a packing in
+$24$ bins. Such a packing is enough for the strict violation because
+the optimum can only use fewer bins or the same number.
+Lemma~\ref{lem:opt} proves optimality on paper.
+The argument for every $r$ and the asymptotic conclusion are also
+on paper.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, exposition,
+formalization and agent-assisted independent review. A separate
+reviewer reconstructed the packing from the published algorithm.
+
+\begin{thebibliography}{9}
+\bibitem{early}
+D.~K. Baghel and E. Segal-Halevi.
+\newblock $k$-times bin packing and its application to fair electricity
+distribution.
+\newblock \href{https://arxiv.org/abs/2311.16742v1}{arXiv:2311.16742v1},
+28 November 2023.
+
+\bibitem{sagt}
+D.~K. Baghel, A. Ravsky and E. Segal-Halevi.
+\newblock $k$-Times Bin Packing and its Application to Fair Electricity
+Distribution.
+\newblock In \emph{Algorithmic Game Theory}, SAGT 2024, pp.~483--500.
+Springer, 2024.
+\newblock \href{https://api.crossref.org/works/10.1007/978-3-031-71033-9_27}{doi:10.1007/978-3-031-71033-9\_27}.
+
+\bibitem{extended}
+D.~K. Baghel, A. Ravsky and E. Segal-Halevi.
+\newblock $k$-times bin packing and its application to fair electricity
+distribution.
+\newblock \href{https://arxiv.org/abs/2311.16742v3}{arXiv:2311.16742v3},
+18 January 2025.
+
+\bibitem{fairness}
+D.~K. Baghel, A. Ravsky and E. Segal-Halevi.
+\newblock Time and Supply Fairness in Electricity Distribution using
+$k$-times bin packing.
+\newblock \href{https://arxiv.org/abs/2605.12812v1}{arXiv:2605.12812v1},
+12 May 2026.
+\end{thebibliography}
+\end{document}
