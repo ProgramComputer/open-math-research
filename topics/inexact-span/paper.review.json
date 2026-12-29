@@ -1,0 +1,50 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "050d90a574fa8bc5b31d8d95f4cd4d4785c53f3ddfcc32ba6b3bd07cc254e66c",
+    "blind-review.md": "ba5f7d0a6c2a3deb22d6f0d6456d8873c00879f54a752baa3ef3b70bc521d019",
+    "export.json": "9e4f64db3b42d75a4a19fcbfd1f05dae97e3cf9efc0f583726b0314c2d897408",
+    "lean/Benchmark.lean": "c6a718c896a205f97cfcc7004fb001894b6096bbd18170dc729d9ac047bd0f51",
+    "lean/InexactClaim.lean": "2be25794eccff949230067da58fe108d51e0ca437357c4070a3964f6af4419b2",
+    "lean/Minimize.lean": "aeb41ed7714b8560414797537c61be73010fb6a0d421c0ddb46d2569c0abe825",
+    "lean/OracleBasic.lean": "3d8ce3f6f4e34fee685877ab5f73e8458ae8ccc2f39737b36900def93d4865d9",
+    "lean/OracleSmooth.lean": "a4d56125b8499532edc6293c3a215061461064e5e838f195fc93a10ed296ec0c",
+    "lean/ProfileScale.lean": "4c19ef55cc27767d4866eda52cdfe5019ebbaffb99cb7ea35dc0995afd52fe5e",
+    "lean/ProfileShape.lean": "4db0e2f8094db0fa0bd438ef9b20860fac05d0c76bded50e4327a3d1fd60a6dd",
+    "lean/Profiles.lean": "effb63011f85c5e65c729602ca3b17bf7c27c2b716520b91968df4e3893b550c",
+    "lean/Resolution.lean": "3453f1b021730ba7ce2e0710fbbb0a071ddd9bd03ad2f37f3cfcb7a13bd8c1f6",
+    "lean/Span.lean": "ecc1edb9e2536e03ceb10e949dd1dd29a13211f987ca1422e4c499a974c4d141",
+    "lean/Support.lean": "36de575da51176f005c213ea949cd67137ed935597b6ff375f9414388e34d918",
+    "lean/verify.sh": "fcedcbf8b8536f44304dbdab2bfb517acf1bb71c77aa34334551f5a530303837",
+    "proof.md": "e9cad1e8b0f5b211ace9c3ee8f640f01eafe42cbc81fafa1d550ce6946e8456b",
+    "statement.txt": "3de81db8556de44588892c725d6164c43a85ebb716d5c72a2b743af87c470a12",
+    "verification.md": "e4e5c024ed8f04770083bffdc9c33a68cfa2bf7d2a655ea0893da3529330ba2c"
+  },
+  "files": {
+    "paper.pdf": "f069d651eeae977f74899596cf08f166bf99096cc28a03ccffe77cbed37f612d",
+    "paper.tex": "91e32af23fbf4a19fefe3d5015dd74da5cf2cb8bc64b6d89c46187790623315b"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Inexact.resolution",
+    "Inexact.Claim",
+    "2606.01505v2",
+    "Conjecture~4.4",
+    "Zoll and Grimmer",
+    "Drori",
+    "Nesterov",
+    "\\label{lem:spacing}",
+    "\\label{lem:model}",
+    "\\label{lem:profile}",
+    "at least the proposed asymptotic error"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

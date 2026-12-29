@@ -1,6 +1,6 @@
 # A lower bound for all subgradient span methods under inexact smoothness
 
-Proposed proof by ProgramComputer with AI assistance from OpenAI Codex. 29 December 2026 UTC. Independent review and formal verification pending. The attribution for the original question and known endpoints is given below.
+Proof by ProgramComputer with AI assistance from OpenAI Codex. 29 December 2026 UTC. The attribution for the original question and known endpoints is given below.
 
 ## Statement and proof outline
 
@@ -14,25 +14,25 @@ $$
 
 At $q=0$, use $0^0=1$, the continuous value for $q^q$.
 
-**Theorem.** There exist a finite convex function $f$ on $\mathbb R^d$, a minimizer $x_*$ with $\|x_*-x_0\|=D$ and a fixed oracle $g(x)\in\partial f(x)$ with the following properties.
+**Theorem.** There exist a finite convex function $f$ on $\mathbb R^d$, a minimizer $x_{\ast}$ with $\lVert x_{\ast}-x_0\rVert =D$ and a fixed oracle $g(x)\in\partial f(x)$ with the following properties.
 
 1. For all $x,y$, all $z\in\partial f(x)$ and all $\delta>0$,
 
 $$
 f(y)\le f(x)+\langle z,y-x\rangle+
-\frac{\kappa}{2\delta^q}\|y-x\|^2+\delta.
+\frac{\kappa}{2\delta^q}\lVert y-x\rVert ^2+\delta.
 $$
 
 The same inequality holds for $\delta=0$ when $q=0$. For $q>0$ the coefficient at $\delta=0$ is infinite and imposes no further condition.
 
-2. Every sequence with $x_n-x_0\in\mathrm{span}\{g(x_i):0\le i<n\}$ for $1\le n\le N$ satisfies
+2. Every sequence with $x_n-x_0\in\mathrm{span}\lbrace g(x_i):0\le i<n\rbrace$ for $1\le n\le N$ satisfies
 
 $$
-f(x_N)-f(x_*)\ge
-\frac{1-1/(2m)}{(1+1/\sqrt m)^2}\,B_m.
+f(x_N)-f(x_{\ast})\ge
+\frac{1-1/(2m)}{(1+1/\sqrt m)^2}\thinspace B_m.
 $$
 
-The factor tends to one uniformly in $q$. This gives the lower bound in the conjecture, which requires only $d\ge N+2$. The class here is defined by [Eq. (1.4)](https://arxiv.org/pdf/2606.01505v2#page=2). A lower bound for that class does not give the same conclusion for the smaller class with Hölder continuous gradients.
+Writing $R_m$ for the factor, the additive error in the coefficient is $K_q(R_m-1)$. It tends to zero uniformly in $q$ because $K_q$ extends continuously to $[0,1]$. This gives the lower bound in the conjecture, which requires only $d\ge N+2$. The class here is defined by [Eq. (1.4)](https://arxiv.org/pdf/2606.01505v2#page=2). A lower bound for that class does not give the same conclusion for the smaller class with Hölder continuous gradients.
 
 **Idea.** At the nonsmooth endpoint, the maximum of coordinate functions can force a method to discover just one new coordinate at a time, as in [Zoll and Grimmer, Theorem 4.2](https://arxiv.org/pdf/2606.01505v2#page=17). Smoothing a maximum can reveal many coordinates at once. To prevent this, space the intercepts apart by enough to pay for the smoothing. We use a different quadratic penalty for each coordinate. Its coefficient must be large enough for global inexact smoothness and small enough to fit within the gap between consecutive intercepts.
 
@@ -51,7 +51,7 @@ $$
 \quad(1\le i\le m,\ \delta>0). \tag{2}
 $$
 
-Write $A u=\sum_{i=1}^m a_i u_i e_i$ and $S=\{u\in\mathbb R^m:u_i\ge0,\ \sum_i u_i\le1\}$. Define
+Write $A u=\sum_{i=1}^m a_i u_i e_i$ and $S=\lbrace u\in\mathbb R^m:u_i\ge0,\ \sum_i u_i\le1\rbrace$. Define
 
 $$
 \Phi_x(u)=\langle A u,x-x_0\rangle+
@@ -62,10 +62,10 @@ $$
 Compactness of $S$ and continuity give a finite maximum. The maximum of affine functions in $x$ is convex. Each maximizer $u$ at $x$ gives a subgradient $A u$, since $f(y)\ge\Phi_y(u)=f(x)+\langle A u,y-x\rangle$. The choice $u=0$ shows that $f\ge0$. At
 
 $$
-x_*=x_0-\sum_{i=1}^m (b_i/a_i)e_i
+x_{\ast}=x_0-\sum_{i=1}^m (b_i/a_i)e_i
 $$
 
-all linear terms cancel, so $f(x_*)=0$.
+all linear terms cancel, so $f(x_{\ast})=0$.
 
 ### Lemma 1. Global inexact smoothness
 
@@ -94,10 +94,10 @@ f(y)-f(x)-\langle z,h\rangle
 &\le \Phi_y(v)-\Phi_y(u)\\
 &=\Phi_w(v)-\Phi_w(u)+(1+\varepsilon)\langle A r,h\rangle\\
 &\le-\tfrac12\sum_i t_i r_i^2+
-\frac{\delta^q}{2\kappa}\|A r\|^2+
-\frac{(1+\varepsilon)^2\kappa}{2\delta^q}\|h\|^2\\
+\frac{\delta^q}{2\kappa}\lVert A r\rVert ^2+
+\frac{(1+\varepsilon)^2\kappa}{2\delta^q}\lVert h\rVert ^2\\
 &\le \tfrac{\delta}{2}\sum_i r_i^2+
-\frac{(1+\varepsilon)^2\kappa}{2\delta^q}\|h\|^2.
+\frac{(1+\varepsilon)^2\kappa}{2\delta^q}\lVert h\rVert ^2.
 \end{aligned}
 $$
 
@@ -111,7 +111,7 @@ $$
 f(x_N)\ge b_m-\tfrac12t_m.
 $$
 
-**Proof.** For each $x$, let $k$ be the smallest index in $\{1,\ldots,m\}$ such that $\langle e_j,x-x_0\rangle=0$ for every $k\le j\le m$. If there is no such index, set $k=m$. We claim that some maximizer at $x$ is supported on the first $k$ coordinates. This is automatic at $k=m$.
+**Proof.** For each $x$, let $k$ be the smallest index in $\lbrace 1,\ldots,m\rbrace$ such that $\langle e_j,x-x_0\rangle=0$ for every $k\le j\le m$. If there is no such index, set $k=m$. We claim that some maximizer at $x$ is supported on the first $k$ coordinates. This is automatic at $k=m$.
 
 For $k<m$ move all mass $R=\sum_{j>k}u_j$ from indices $j>k$ to $k$. This preserves membership in $S$. The affected coordinates of $x-x_0$ are zero. As the $b_i$ are nonincreasing, the linear term gains at least $R(b_k-b_{k+1})$. Erasing the tail penalties can only help. The extra cost at $k$ is $t_k R(u_k+R/2)$, at most $t_k R$ because $u_k+R\le1$. By (1) the objective does not decrease. Applying this to a maximizer proves the claim.
 
@@ -153,8 +153,8 @@ For (2), the identity $p(1+q)=1-q$ gives
 
 $$
 \frac{q^q a_i^2}{\kappa H_i^{1-q}}
-=\frac{q^q m}{\kappa D^2}\,
- b_i^{1+q}\big((1+q)(r_i+1)\big)^{1-q}
+=\frac{q^q m}{\kappa D^2}\thinspace
+b_i^{1+q}\big((1+q)(r_i+1)\big)^{1-q}
 =\left(\frac{1+1/r_i}{\alpha}\right)^{1-q}\le1.
 $$
 
@@ -177,16 +177,16 @@ $$
 b_m
 &=\left(\frac{\kappa D^2}{m q^q ((1+q)\alpha)^{1-q}}\right)^{1/(1+q)}
 (m\alpha)^{-p}\\
-&=B_m\,\alpha^{-2p}.
+&=B_m\thinspace \alpha^{-2p}.
 \end{aligned}
 $$
 
 The exponent of $m$ is $-1/(1+q)-p=-(2-q)/(1+q)$. Each of $C$ and $r_m^{-p}$ contributes $\alpha^{-p}$. By Lemmas 1–3,
 
 $$
-f(x_N)-f(x_*)\ge B_m\,\alpha^{-2p}
+f(x_N)-f(x_{\ast})\ge B_m\thinspace \alpha^{-2p}
 \left(1-\frac{p}{2(r_m+1)}\right)
-\ge B_m\,\alpha^{-2}\left(1-\frac{1}{2m}\right),
+\ge B_m\thinspace \alpha^{-2}\left(1-\frac{1}{2m}\right),
 $$
 
 because $0\le p\le1$, $\alpha\ge1$ and $r_m+1\ge m$. This proves the theorem. The construction uses one function and one oracle at each fixed horizon, independently of the span method.

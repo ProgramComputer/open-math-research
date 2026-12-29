@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/inexact-span-check/*.txt
             ${{ runner.temp }}/inexact-span-check/*.log
             ${{ runner.temp }}/inexact-span-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/inexact-span/export.json "$RUNNER_TEMP/inexact-span-check/summary.json"
+          cmp topics/inexact-span/statement.txt "$RUNNER_TEMP/inexact-span-check/statement.log"
