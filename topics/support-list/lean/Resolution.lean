@@ -32,3 +32,5 @@ theorem resolution : Claim := by
   exact (finite_gap hs hne).not_ge h
 
 end Alloc
+
+#print axioms Alloc.resolution
