@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the discounted priority counterexample in the authors’ uniformized model.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25742686.svg)](https://doi.org/10.5281/zenodo.25742686)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 [Saghafian and Veatch, §IV, p. 1050](https://scholar.harvard.edu/files/saghafian/files/saghafian-veatch-ieee2016.pdf#page=5) ask whether a server should always prioritize its exclusive class when that class has the highest holding cost times service rate on the server. See also the [version of record](https://doi.org/10.1109/TAC.2015.2454771). Access to the author copy varies by network.
