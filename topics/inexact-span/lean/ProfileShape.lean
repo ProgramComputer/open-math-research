@@ -28,7 +28,7 @@ theorem spacing {C r q p : ℝ} (hC : 0 < C) (hr : 0 < r) (hq : 0 ≤ q)
   have hpow' := Real.rpow_pos_of_pos hr1 p
   have hsmall : 1 / (r + 1) ≤ 1 := (div_le_iff₀ hr1).mpr (by linarith)
   have hstep : (r / (r + 1)) ^ p ≤ 1 + p * (-(1 / (r + 1))) := by
-    rw [show r / (r + 1) = 1 + -(1 / (r + 1)) by field_simp <;> ring]
+    rw [show r / (r + 1) = 1 + -(1 / (r + 1)) by field_simp; ring]
     exact rpow_one_add_le_one_add_mul_self (neg_le_neg hsmall) hp hp'
   have hnext : C / (r + 1) ^ p ≤
       C / r ^ p - (1 - q) * (C / r ^ p / ((1 + q) * (r + 1))) := by
@@ -41,7 +41,8 @@ theorem spacing {C r q p : ℝ} (hC : 0 < C) (hr : 0 < r) (hq : 0 ≤ q)
       _ = _ := by
         have heq : p * (1 + q) = 1 - q := (eq_div_iff hq1.ne').mp hpq
         rw [← heq]
-        field_simp <;> ring
+        field_simp
+        ring
   linarith only [hnext]
 
 /-- The power bound on a slope gives all positive tolerances at once.

@@ -98,7 +98,7 @@ theorem exists_profile (κ D q : ℝ) (N : ℕ) (hκ : 0 < κ) (hD : 0 < D)
   · intro i
     have hstep : r (i + 1) = r i + 1 := by
       unfold r
-      rw [Nat.cast_add (i + 1) 1, Nat.cast_one, add_assoc]
+      rw [Nat.cast_add (i + 1) 1, Nat.cast_one, add_assoc s]
     change (1 - q) * (b i / ((1 + q) * (r i + 1))) ≤ b i - C / r (i + 1) ^ p
     rw [hstep]
     exact spacing hC (hr i) hq hp hp' hpq

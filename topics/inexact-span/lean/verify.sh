@@ -23,4 +23,7 @@ build ProfileScale || rc=1
 build Profiles || rc=1
 build OracleBasic || rc=1
 build OracleSmooth || rc=1
+build Minimize || rc=1
+build Support || rc=1
+build Span || rc=1
 exit "$rc"
