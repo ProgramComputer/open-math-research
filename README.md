@@ -8,6 +8,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp asymptotic lower bound for inexactly smooth span methods](topics/inexact-span/README.md) | Proof of the leading constant | 🟩 Full · Lean 4.37.1 |
 | [When to start fresh jobs on parallel machines](topics/turnpike-jobs/README.md) | Proof of the many-machine turnpike conjecture | 🟩 Full · Lean 4.37.1 |
+| [The exact social cost of truthful two-facility location at every population size](topics/truthful-pair/README.md) | Exact optimal guarantee for every population | 🟩 Full · Lean 4.37.1 |
 | [Sharp price of anarchy of dominant strategies for quadratic congestion](topics/quadratic-dominance/README.md) | Exact bound and attaining game | 🟩 Full · Lean 4.37.1 |
 | [FirstFit reassignments when appointments become fixed](topics/firstfit-freezing/README.md) | Proof of the $O(n\log^2 n)$ bound | 🟩 Full · Lean 4.37.1 |
 | [Whittle indexability fails for multistate monitoring with concave costs](topics/monitoring-index/README.md) | Disproof by a three-state source | 🟩 Full · Lean 4.37.1 |

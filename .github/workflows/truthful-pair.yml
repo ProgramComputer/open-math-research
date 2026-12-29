@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/truthful-pair-check/*.txt
             ${{ runner.temp }}/truthful-pair-check/*.log
             ${{ runner.temp }}/truthful-pair-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/truthful-pair/export.json "$RUNNER_TEMP/truthful-pair-check/summary.json"
+          cmp topics/truthful-pair/statement.txt "$RUNNER_TEMP/truthful-pair-check/statement.log"
