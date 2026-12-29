@@ -3,7 +3,7 @@
     "README.md"
   ],
   "records": {
-    "README.md": "5fe0eeeb4d301e9cf59e38574a1782f9730b4643cfa5b16fe043b78ccb370dc2",
+    "README.md": "669e653033e964f317b64ee402f7edbf807658e116c6ff6c4c81b8b8c81d8d67",
     "blind-review.md": "d1fcb8e3420d28828a04e822b45b63400ee1604982650784e0b21f72f4cb33ed",
     "export.json": "b08dd06aa0c7d9b06b4b02dfd9a765e8ddbe449c152bbb5147e7d22f5fe1aa40",
     "independent.py": "37aeee22486fac451add2d8c32c572ed5cfc2d413db15d04311c8b7417dd94cf",
@@ -29,7 +29,7 @@
     "proof.md": "9b63e80d2125524557d0cc825171b66087b74860124cbf57894fe80f05cb5313",
     "residuals.py": "56adbddd8554499fb4bc39518254c51389b67c4cb0ea86bb50f948c60e50bb31",
     "statement.txt": "4edfe08175501c0854e96a66cbdf8a8c42f7f5f9656cb030a52e9a1cbd3197b2",
-    "verification.md": "bcad3d1143e36e4c2e933883a75c07f1370fa33475b4c001f9e0e0604a69f0bc",
+    "verification.md": "37ea75414fcc22795cd6fb392ed7bf77e6f267b0223c8fe5c3d18c70f3593d20",
     "verify.py": "8653fdde60f182b2c4b74e9f60364fd0c574763fa6bc4263791fad7336482f85"
   },
   "files": {

@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the discounted and long-run average criteria in the original uniformized model.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25744675.svg)](https://doi.org/10.5281/zenodo.25744675)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean statement](lean/RoutingClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md) · [Manuscript review](manuscript-review.md)
 
 A high-priority arrival must use an idle A server if one exists. Its fallback is B. A low-priority arrival can be turned away. When B is full, how many A servers should the system reserve for future high arrivals?
