@@ -23,4 +23,6 @@ build SlackPoly || rc=1
 build Slack || rc=1
 build Load || rc=1
 build Users || rc=1
+build Tests || rc=1
+build Aggregate || rc=1
 exit "$rc"
