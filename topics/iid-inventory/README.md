@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the counterexample, including real orders, separated intervals and the capacity-step difference.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25747221.svg)](https://doi.org/10.5281/zenodo.25747221)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Written proof](proof.md) · [Lean statement](lean/OrderClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Gallego and Scheller-Wolf [§6, p. 613](https://www.sciencedirect.com/science/article/pii/S0377221799003148/pdfft?md5=01a280b6cac857b872bb5f29d401bcf2&pid=1-s2.0-S0377221799003148-mainext.pdf#page=11) ask whether one interval of stock levels always suffices for ordering in the [finite-horizon iid model](https://doi.org/10.1016/S0377-2217(99)00314-8). [Rossi, Chen and Tarim, Example 3](https://www.pure.ed.ac.uk/ws/files/376590298/RossiEtal2023EJOROnTheStochasticInventoryProblem.pdf#page=8) give a reversal with different demand laws in different periods.
