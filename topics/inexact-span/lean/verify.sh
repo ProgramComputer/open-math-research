@@ -22,4 +22,5 @@ build ProfileShape || rc=1
 build ProfileScale || rc=1
 build Profiles || rc=1
 build OracleBasic || rc=1
+build OracleSmooth || rc=1
 exit "$rc"

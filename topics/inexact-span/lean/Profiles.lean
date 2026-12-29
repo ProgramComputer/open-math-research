@@ -49,7 +49,9 @@ private theorem terminal_value {κ D q α p b t r : ℝ} {m : ℕ}
       rw [← ha]
       ring
     _ ≤ (1 - 1 / (2 * (m : ℝ))) * b := mul_le_mul_of_nonneg_left hbase hnum
-    _ = b - (b / (m : ℝ)) / 2 := by field_simp <;> ring
+    _ = b - (b / (m : ℝ)) / 2 := by
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      ring
     _ ≤ b - t / 2 := by linarith only [ht']
 
 /-- Choose the slopes, intercepts and quadratic costs for all coordinates.
@@ -112,21 +114,20 @@ theorem exists_profile (κ D q : ℝ) (N : ℕ) (hκ : 0 < κ) (hD : 0 < D)
       (slope_bound hκ hD hq hq' hm hα hpq (hr i) hshift) δ hδ
   · intro i
     change b i = (b i * s / D) * (D / s)
-    field_simp <;> ring
+    field_simp
   · have hrN : r N = (m : ℝ) * α := by
       have hs2 : s * s = (m : ℝ) := Real.mul_self_sqrt hm.le
       change s + (m : ℝ) = (m : ℝ) * (1 + 1 / s)
-      rw [← hs2]
-      field_simp <;> ring
+      rw [← hs2, mul_add, mul_one, mul_assoc, mul_div_cancel₀ _ hs.ne', mul_one, add_comm]
     have hval : b N = benchmark κ D q m / (α ^ p) ^ 2 := by
       change C / r N ^ p = _
       rw [hrN]
       exact last_intercept hq hm hα hpq
     have ht : t N = p * b N / (r N + 1) := by
-      have hr1 : 0 < r N + 1 := add_pos (hr N) zero_lt_one
       change (1 - q) * (b N / ((1 + q) * (r N + 1))) =
         ((1 - q) / (1 + q)) * b N / (r N + 1)
-      field_simp <;> ring
+      simp only [div_eq_mul_inv, mul_inv_rev]
+      ring
     have hrm : (m : ℝ) ≤ r N := le_add_of_nonneg_left hs.le
     exact terminal_value hm1 hα1 hp' (hb N) hrm hval ht rfl
 

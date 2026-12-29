@@ -86,7 +86,7 @@ theorem slope_bound {κ D q m α p r : ℝ} (hκ : 0 < κ) (hD : 0 < D)
       have hden := Real.rpow_pos_of_pos (mul_pos (mul_pos hd hα) hr) (1 - q)
       rw [div_pow, mul_pow, Real.sq_sqrt hm.le, hb2, hbpow,
         Real.div_rpow hb.le (mul_pos (mul_pos hd hα) hr).le]
-      field_simp <;> ring
+      field_simp
     _ ≤ _ := by
       refine Real.rpow_le_rpow (by positivity) ?_ (sub_nonneg.mpr hq')
       apply div_le_div_of_nonneg_left hb.le (by positivity)

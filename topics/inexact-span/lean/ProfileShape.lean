@@ -35,7 +35,7 @@ theorem spacing {C r q p : ℝ} (hC : 0 < C) (hr : 0 < r) (hq : 0 ≤ q)
     calc
       C / (r + 1) ^ p = (C / r ^ p) * (r / (r + 1)) ^ p := by
         rw [Real.div_rpow hr.le hr1.le]
-        field_simp <;> ring
+        field_simp
       _ ≤ (C / r ^ p) * (1 + p * (-(1 / (r + 1)))) :=
         mul_le_mul_of_nonneg_left hstep (div_pos hC hpow).le
       _ = _ := by
