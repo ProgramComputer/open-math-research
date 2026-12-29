@@ -1,0 +1,18 @@
+one leg ranks 16 16 16 old row test forced failures 1 unexposed double owners 0
+  w, delayed, idle label, r, p, g, spoke, base 6 1 0 0 1 0 28 31
+delayed ranks 19 19 19 old row test forced failures 2 unexposed double owners 1
+  w, delayed, idle label, r, p, g, spoke, base 6 1 0 0 1 0 31 34
+  w, delayed, idle label, r, p, g, spoke, base 6 1 0 0 1 0 32 35
+  w, delayed, idle label, r, p, g, spoke, base 6 1 0 0 1 0 33 36
+  w, delayed, idle label, r, p, g, spoke, base 6 1 0 0 1 0 34 37
+idle ranks 18 18 18 old row test forced failures 2 unexposed double owners 1
+  w, delayed, idle label, r, p, g, spoke, base 5 0 1 0 0 0 29 32
+  w, delayed, idle label, r, p, g, spoke, base 5 0 1 0 0 0 30 33
+  w, delayed, idle label, r, p, g, spoke, base 5 0 1 0 0 0 31 34
+  w, delayed, idle label, r, p, g, spoke, base 5 0 1 0 0 0 32 35
+marks ranks 24 24 24 old row test forced failures 0 unexposed double owners 2
+  w, delayed, idle label, r, p, g, spoke, base 10 0 0 0 0 0 41 49
+  w, delayed, idle label, r, p, g, spoke, base 10 0 0 0 0 0 42 50
+  w, delayed, idle label, r, p, g, spoke, base 10 0 0 1 0 0 43 49
+cross ranks 28 28 28 old row test forced failures 0 unexposed double owners 0
+  w, delayed, idle label, r, p, g, spoke, base 12 0 0 0 1 0 49 56

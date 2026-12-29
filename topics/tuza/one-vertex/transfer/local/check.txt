@@ -1,0 +1,7 @@
+small ranks 16 16 16 double exposed/other 0 0
+delayed ranks 19 19 19 double exposed/other 0 1
+idle ranks 18 18 18 double exposed/other 0 1
+marks ranks 24 24 24 double exposed/other 0 2
+cross ranks 28 28 28 double exposed/other 0 0
+small comparison 14 spoke 2 x 28, base 25 x 31
+marks comparison 22 spoke 43, base 625 x 49

@@ -1,0 +1,4 @@
+ranks 26 26 26
+omitting both displaced payments misses aUV and dUV
+choose aUV packing 23 spoke 45 other minimum cut 45 base 52
+choose dUV packing 23 spoke 45 other minimum cut 45 base 52

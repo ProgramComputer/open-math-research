@@ -12,6 +12,7 @@ Here we require a maximum packing in $F-M$ with exactly two heads per triangle. 
 
 | Result | What it permits | Review |
 |---|---|---|
+| [Assigning ordinary labels and choosing contacts locally](local/README.md) | A one-step matching removes path restrictions. Under a local condition on the packed legs, contacts on the matching are unrestricted. | [Row review](local/support-review.md) and [local review](local/REVIEW.md) |
 | [One terminal for two requests](joint/README.md) | Adjacent rows can share the allowance for a packed triangle under three explicit tests. The last part of a path supplies the packing comparison when another path claims the same owner. | [Review and exact examples](joint/REVIEW.md) |
 | [Branch choices and safe switches](switches/README.md) | Adjacent active heads under a local four-cycle condition, including all triangle-free subcubic head graphs and all head graphs of girth at least five. Requires unchanged packing number after adjoining the new vertex to the graph without the matching. | [Branches](switches/branches-review/REVIEW.md) and [local condition](switches/five-review/REVIEW.md) |
 | [A vertex cut and two matchings](cut/README.md) | Independent active heads, with no restriction on the number of active heads or cycles. The rank after adding the new vertex to the graph without the matching stays fixed. Head triangles are allowed. | [Proof review](cut/global-review.md) and [tests](cut/global-stress.md) |

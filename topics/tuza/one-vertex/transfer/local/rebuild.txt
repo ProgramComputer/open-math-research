@@ -1,0 +1,4 @@
+overlap 18 heads, 62 old triangles, 22 ordinary contacts, ranks 26 26 26
+625 minimum cycle covers all miss exactly aUV and dUV without the displaced payments
+aUV supports 21 transition Vdf displaces Vaf packing 23 spoke covers 2 x 45, base covers 1250 x 52
+dUV supports 21 transition Uas displaces Uds packing 23 spoke covers 2 x 45, base covers 1250 x 52
