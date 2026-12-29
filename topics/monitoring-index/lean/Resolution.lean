@@ -4,8 +4,8 @@ namespace Monitor
 
 lemma fixed_action {p : ℝ} {a : Bool} (h : Forces p a) {π : Policy} (opt : Best p π) :
     π focus = a := by
-  obtain ⟨f,d,upper,force⟩ := h
-  exact force π A av (opt A av f d (upper A av))
+  obtain ⟨f,reg,d,upper,force⟩ := h
+  exact force π A av (opt f reg d upper A av)
 
 theorem resolution : Claim := by
   have good : Valid focus := advance_ok (advance_ok cv)

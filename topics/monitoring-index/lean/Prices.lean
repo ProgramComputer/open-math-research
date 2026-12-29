@@ -4,7 +4,8 @@ import Comparison
 The two rational gains are deliberately separated by a small strict margin. -/
 noncomputable section
 namespace Monitor
-set_option maxHeartbeats 1800000
+open Classical
+set_option maxHeartbeats 4200000
 
 def A2 : Vec := ⟨4669/5000, 179/10000, 483/10000⟩
 lemma moveA2 : advance A = A2 := by
@@ -59,14 +60,64 @@ lemma target_eq : focus = C3 := by
   rw [focus,moveC2,moveC3]
 
 def lowPrice : ℝ := 43/200
-def lowUpper : ℝ := 1814345989/5000000000
-def lowBias : Vec := ⟨0, 429815353/10000000000, -504177971/2000000000⟩
+def lowUpper : ℝ := 3760178552468963637650719/10362352565288960000000000
+def lowBias : Vec := ⟨0, 17815592919437580286123/414494102611558400000000, -104489397836850494935707/414494102611558400000000⟩
 def lowLower : ℝ := 1814346489/5000000000
 def lowShift : Vec := ⟨0, 429815353/10000000000, -503977971/2000000000⟩
 
-lemma lowAUp : upper lowPrice lowUpper lowBias 4 A ≤ lowBias.x := by
-  simp only [upper,stop,moveA2,moveA3,moveA4,moveA5]
-  norm_num [lowPrice,lowUpper,lowBias,A,A2,A3,A4,A5,H,dot,min_def]
+def lowRule (b : Vec) : Bool :=
+  if b = A ∨ b = A2 ∨ b = A3 ∨ b = C ∨ b = C2 ∨ b = C3 then false else true
+
+lemma lowRegular : Regular lowRule := by
+  apply active_regular
+  intro b l u
+  unfold lowRule
+  split
+  · rename_i hs
+    rcases hs with rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num [A,A2,A3,C,C2,C3] at l u
+  · rfl
+
+lemma lowAtA : lowRule A = false := by
+  norm_num [lowRule,A,A2,A3,C,C2,C3,Vec.mk.injEq]
+
+lemma lowAtA2 : lowRule A2 = false := by
+  norm_num [lowRule,A2,A,A3,C,C2,C3,Vec.mk.injEq]
+
+lemma lowAtA3 : lowRule A3 = false := by
+  norm_num [lowRule,A3,A,A2,C,C2,C3,Vec.mk.injEq]
+
+lemma lowAtA4 : lowRule A4 = true := by
+  norm_num [lowRule,A4,A,A2,A3,C,C2,C3,Vec.mk.injEq]
+
+lemma lowAtB : lowRule B = true := by
+  norm_num [lowRule,B,A,A2,A3,C,C2,C3,Vec.mk.injEq]
+
+lemma lowAtC : lowRule C = false := by
+  norm_num [lowRule,C,A,A2,A3,C2,C3,Vec.mk.injEq]
+
+lemma lowAtC2 : lowRule C2 = false := by
+  norm_num [lowRule,C2,A,A2,A3,C,C3,Vec.mk.injEq]
+
+lemma lowAtC3 : lowRule C3 = false := by
+  norm_num [lowRule,C3,A,A2,A3,C,C2,Vec.mk.injEq]
+
+lemma lowAtC4 : lowRule C4 = true := by
+  norm_num [lowRule,C4,A,A2,A3,C,C2,C3,Vec.mk.injEq]
+
+lemma lowReady (b : Vec) : ready lowRule 3 b := by
+  by_cases hx : b = A ∨ b = A2 ∨ b = A3 ∨ b = C ∨ b = C2 ∨ b = C3
+  · rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+    · simp [ready,moveA2,moveA3,moveA4,lowAtA4]
+    · simp [ready,moveA3,moveA4,lowAtA4]
+    · simp [ready,moveA4,lowAtA4]
+    · simp [ready,moveC2,moveC3,moveC4,lowAtC4]
+    · simp [ready,moveC3,moveC4,lowAtC4]
+    · simp [ready,moveC4,lowAtC4]
+  · exact Or.inl (by unfold lowRule; rw [ite_eq_right hx])
+
+lemma lowAUp : lower lowPrice lowUpper lowBias lowRule 3 A = lowBias.x := by
+  simp [lower,stop,lowAtA,lowAtA2,lowAtA3,lowAtA4,moveA2,moveA3,moveA4]
+  norm_num [lowPrice,lowUpper,lowBias,A,A2,A3,A4,H,dot]
 
 lemma lowADown (π : Policy) :
     lowShift.x ≤ lower lowPrice lowLower lowShift π 4 A := by
@@ -77,9 +128,9 @@ lemma lowATail : 0 ≤ drift lowLower lowShift (row4 A) := by
   simp only [row4,drift,moveA2,moveA3,moveA4,moveA5]
   norm_num [lowLower,lowShift,A4,A5,H,dot]
 
-lemma lowBUp : upper lowPrice lowUpper lowBias 4 B ≤ lowBias.y := by
-  simp only [upper,stop,moveB2,moveB3,moveB4,moveB5]
-  norm_num [lowPrice,lowUpper,lowBias,B,B2,B3,B4,B5,H,dot,min_def]
+lemma lowBUp : lower lowPrice lowUpper lowBias lowRule 3 B = lowBias.y := by
+  simp [lower,stop,lowAtB]
+  norm_num [lowPrice,lowUpper,lowBias,B,H,dot]
 
 lemma lowBDown (π : Policy) :
     lowShift.y ≤ lower lowPrice lowLower lowShift π 4 B := by
@@ -90,16 +141,16 @@ lemma lowBTail : 0 ≤ drift lowLower lowShift (row4 B) := by
   simp only [row4,drift,moveB2,moveB3,moveB4,moveB5]
   norm_num [lowLower,lowShift,B4,B5,H,dot]
 
-lemma lowCUp : upper lowPrice lowUpper lowBias 4 C ≤ lowBias.z := by
-  simp only [upper,stop,moveC2,moveC3,moveC4,moveC5]
-  norm_num [lowPrice,lowUpper,lowBias,C,C2,C3,C4,C5,H,dot,min_def]
+lemma lowCUp : lower lowPrice lowUpper lowBias lowRule 3 C = lowBias.z := by
+  simp [lower,stop,lowAtC,lowAtC2,lowAtC3,lowAtC4,moveC2,moveC3,moveC4]
+  norm_num [lowPrice,lowUpper,lowBias,C,C2,C3,C4,H,dot]
 
 lemma lowCDown (π : Policy) (bad : π focus ≠ false) :
     lowShift.z ≤ lower lowPrice lowLower lowShift π 4 C := by
   simp only [lower,stop,moveC2,moveC3,moveC4,moveC5]
   rw [target_eq] at bad
   have hb : π C3 = true := by cases he : π C3 <;> simp_all
-  simp only [hb, Bool.false_eq_true, if_true, if_false]
+  simp [hb]
   split_ifs <;> norm_num [lowPrice,lowLower,lowShift,C,C2,C3,C4,C5,H,dot]
 
 lemma lowCTail : 0 ≤ drift lowLower lowShift (row4 C) := by
@@ -112,19 +163,68 @@ lemma lowForces : Forces (43/200) false := by
   have l : Small lowPrice lowLower lowShift := by
     norm_num [Small,lowPrice,lowLower,lowShift]
   exact certify u l (by norm_num [lowUpper,lowLower])
-    ⟨lowAUp,lowBUp,lowCUp⟩
+    lowRegular lowReady ⟨lowAUp,lowBUp,lowCUp⟩
     (fun π bad => ⟨lowADown π,lowBDown π,lowCDown π bad⟩)
     ⟨lowATail,lowBTail,lowCTail⟩
 
 def highPrice : ℝ := 47/200
-def highUpper : ℝ := 3681460793/10000000000
-def highBias : Vec := ⟨0, 293301001/5000000000, -1228346277/5000000000⟩
+def highUpper : ℝ := 183244750633908262370169/497750109100480000000000
+def highBias : Vec := ⟨0, 1167924841402643218253/19910004364019200000000, -4891275947505229913053/19910004364019200000000⟩
 def highLower : ℝ := 3681461793/10000000000
 def highShift : Vec := ⟨0, 293301001/5000000000, -1227846277/5000000000⟩
 
-lemma highAUp : upper highPrice highUpper highBias 4 A ≤ highBias.x := by
-  simp only [upper,stop,moveA2,moveA3,moveA4,moveA5]
-  norm_num [highPrice,highUpper,highBias,A,A2,A3,A4,A5,H,dot,min_def]
+def highRule (b : Vec) : Bool :=
+  if b = A ∨ b = A2 ∨ b = A3 ∨ b = C ∨ b = C2 then false else true
+
+lemma highRegular : Regular highRule := by
+  apply active_regular
+  intro b l u
+  unfold highRule
+  split
+  · rename_i hs
+    rcases hs with rfl | rfl | rfl | rfl | rfl <;> norm_num [A,A2,A3,C,C2] at l u
+  · rfl
+
+lemma highAtA : highRule A = false := by
+  norm_num [highRule,A,A2,A3,C,C2,Vec.mk.injEq]
+
+lemma highAtA2 : highRule A2 = false := by
+  norm_num [highRule,A2,A,A3,C,C2,Vec.mk.injEq]
+
+lemma highAtA3 : highRule A3 = false := by
+  norm_num [highRule,A3,A,A2,C,C2,Vec.mk.injEq]
+
+lemma highAtA4 : highRule A4 = true := by
+  norm_num [highRule,A4,A,A2,A3,C,C2,Vec.mk.injEq]
+
+lemma highAtB : highRule B = true := by
+  norm_num [highRule,B,A,A2,A3,C,C2,Vec.mk.injEq]
+
+lemma highAtC : highRule C = false := by
+  norm_num [highRule,C,A,A2,A3,C2,Vec.mk.injEq]
+
+lemma highAtC2 : highRule C2 = false := by
+  norm_num [highRule,C2,A,A2,A3,C,Vec.mk.injEq]
+
+lemma highAtC3 : highRule C3 = true := by
+  norm_num [highRule,C3,A,A2,A3,C,C2,Vec.mk.injEq]
+
+lemma highAtC4 : highRule C4 = true := by
+  norm_num [highRule,C4,A,A2,A3,C,C2,Vec.mk.injEq]
+
+lemma highReady (b : Vec) : ready highRule 3 b := by
+  by_cases hx : b = A ∨ b = A2 ∨ b = A3 ∨ b = C ∨ b = C2
+  · rcases hx with rfl | rfl | rfl | rfl | rfl
+    · simp [ready,moveA2,moveA3,moveA4,highAtA4]
+    · simp [ready,moveA3,moveA4,highAtA4]
+    · simp [ready,moveA4,highAtA4]
+    · simp [ready,moveC2,moveC3,highAtC3]
+    · simp [ready,moveC3,highAtC3]
+  · exact Or.inl (by unfold highRule; rw [ite_eq_right hx])
+
+lemma highAUp : lower highPrice highUpper highBias highRule 3 A = highBias.x := by
+  simp [lower,stop,highAtA,highAtA2,highAtA3,highAtA4,moveA2,moveA3,moveA4]
+  norm_num [highPrice,highUpper,highBias,A,A2,A3,A4,H,dot]
 
 lemma highADown (π : Policy) :
     highShift.x ≤ lower highPrice highLower highShift π 4 A := by
@@ -135,9 +235,9 @@ lemma highATail : 0 ≤ drift highLower highShift (row4 A) := by
   simp only [row4,drift,moveA2,moveA3,moveA4,moveA5]
   norm_num [highLower,highShift,A4,A5,H,dot]
 
-lemma highBUp : upper highPrice highUpper highBias 4 B ≤ highBias.y := by
-  simp only [upper,stop,moveB2,moveB3,moveB4,moveB5]
-  norm_num [highPrice,highUpper,highBias,B,B2,B3,B4,B5,H,dot,min_def]
+lemma highBUp : lower highPrice highUpper highBias highRule 3 B = highBias.y := by
+  simp [lower,stop,highAtB]
+  norm_num [highPrice,highUpper,highBias,B,H,dot]
 
 lemma highBDown (π : Policy) :
     highShift.y ≤ lower highPrice highLower highShift π 4 B := by
@@ -148,16 +248,16 @@ lemma highBTail : 0 ≤ drift highLower highShift (row4 B) := by
   simp only [row4,drift,moveB2,moveB3,moveB4,moveB5]
   norm_num [highLower,highShift,B4,B5,H,dot]
 
-lemma highCUp : upper highPrice highUpper highBias 4 C ≤ highBias.z := by
-  simp only [upper,stop,moveC2,moveC3,moveC4,moveC5]
-  norm_num [highPrice,highUpper,highBias,C,C2,C3,C4,C5,H,dot,min_def]
+lemma highCUp : lower highPrice highUpper highBias highRule 3 C = highBias.z := by
+  simp [lower,stop,highAtC,highAtC2,highAtC3,moveC2,moveC3]
+  norm_num [highPrice,highUpper,highBias,C,C2,C3,H,dot]
 
 lemma highCDown (π : Policy) (bad : π focus ≠ true) :
     highShift.z ≤ lower highPrice highLower highShift π 4 C := by
   simp only [lower,stop,moveC2,moveC3,moveC4,moveC5]
   rw [target_eq] at bad
   have hb : π C3 = false := by cases he : π C3 <;> simp_all
-  simp only [hb, Bool.false_eq_true, if_true, if_false]
+  simp [hb]
   split_ifs <;> norm_num [highPrice,highLower,highShift,C,C2,C3,C4,C5,H,dot]
 
 lemma highCTail : 0 ≤ drift highLower highShift (row4 C) := by
@@ -170,7 +270,7 @@ lemma highForces : Forces (47/200) true := by
   have l : Small highPrice highLower highShift := by
     norm_num [Small,highPrice,highLower,highShift]
   exact certify u l (by norm_num [highUpper,highLower])
-    ⟨highAUp,highBUp,highCUp⟩
+    highRegular highReady ⟨highAUp,highBUp,highCUp⟩
     (fun π bad => ⟨highADown π,highBDown π,highCDown π bad⟩)
     ⟨highATail,highBTail,highCTail⟩
 

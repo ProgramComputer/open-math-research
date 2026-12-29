@@ -50,8 +50,20 @@ def cost (p : ℝ) (π : Policy) : ℕ → Vec → ℝ
 def Cap (p : ℝ) (π : Policy) (b : Vec) (d : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → cost p π n b ≤ n * (d + ε)
 
+/-- The actual limit, with the common positive horizon cleared. -/
+def Average (p : ℝ) (π : Policy) (b : Vec) (d : ℝ) : Prop :=
+  Cap p π b d ∧ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → n * (d-ε) ≤ cost p π n b
+
+/-- The local constancy requirement on page 6 at every equilibrium belief.
+We use an open coordinate box relative to the simplex. -/
+def Regular (π : Policy) : Prop :=
+  ∀ b, Valid b → advance b = b → ∃ δ : ℝ, 0 < δ ∧
+    ∀ w, Valid w → |w.x - b.x| < δ → |w.y - b.y| < δ → |w.z - b.z| < δ → π w = π b
+
+/-- A necessary condition on an optimal policy. We only compare against
+admissible stationary rules with a genuine limiting cost from every belief. -/
 def Best (p : ℝ) (π : Policy) : Prop :=
-  ∀ b, Valid b → ∀ f d, Cap p f b d → Cap p π b d
+  ∀ f, Regular f → ∀ d, (∀ b, Valid b → Average p f b d) → ∀ b, Valid b → Cap p π b d
 
 /-- Passive sets of optimal stationary rules expand with the service price.
 We allow any choice among optimal rules. -/
@@ -64,7 +76,7 @@ def focus : Vec := advance (advance C)
 /-- Uniform achievable upper bound, with a compulsory action for any policy
 meeting this bound even from one initial belief. -/
 def Forces (p : ℝ) (a : Bool) : Prop :=
-  ∃ f : Policy, ∃ d : ℝ, (∀ b, Valid b → Cap p f b d) ∧
+  ∃ f : Policy, Regular f ∧ ∃ d : ℝ, (∀ b, Valid b → Average p f b d) ∧
     ∀ π b, Valid b → Cap p π b d → π focus = a
 
 def Claim : Prop :=
