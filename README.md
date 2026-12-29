@@ -14,6 +14,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Finite history suffices for optimal odd-order threshold factors](topics/odd-threshold/README.md) | Proof of Ketcheson’s Conjecture 4.5.1 for every stage bound | 🟩 Full · Lean 4.37.1 |
 | [Sharp two-stage thresholds at every odd order](topics/two-stage-threshold/README.md) | Disproof of Ketcheson’s Conjecture 4.5.2 and proof of the corrected order comparison | 🟩 Full · Lean 4.37.1 |
 | [Threshold and house monotonicity under quota and exact proportionality](topics/apportionment/README.md) | Disproof of joint feasibility for six parties | 🟩 Full · Lean 4.37.1 |
+| [Convexity of the unimodality region for two Bernoulli variables](topics/bernoulli-region/README.md) | Proof of Schlemm’s Problem 1 | 🟩 Full · Lean 4.37.1 |
 | [Optimal online peak control with on-peak recharging](topics/online-recharging/README.md) | Sharp factors and attaining policies for peak minimization and peak reduction without a peak forecast | 🟩 Full · Lean 4.37.1 |
 | [Bisection for risk-sensitive Bahncard](topics/bahncard/README.md) | Proof for exact integration with equality detection and disproof for the fixed Euler mesh | 🟩 Full · Lean 4.37.1 |
 | [Online peak reduction with lossy storage and power limits](topics/lossy-peak-reduction/README.md) | Proof of the harmonic guarantee for both policies with retained-energy capacity and inclusive resets | 🟩 Full · Lean 4.37.1 |
