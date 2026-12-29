@@ -26,14 +26,16 @@ def readPacket (p : Bool × ℝ) : ℝ × ℝ :=
 lemma sideMeas : Measurable side :=
   Measurable.ite measurableSet_Iio measurable_const measurable_const
 
+private lemma absMeas : Measurable (fun x : ℝ => |x|) := continuous_abs.measurable
+
 lemma maxMeas : Measurable maxSchedule :=
-  Measurable.ite (measurableSet_le measurable_snd.abs measurable_fst.abs)
+  Measurable.ite (measurableSet_le (absMeas.comp measurable_snd) (absMeas.comp measurable_fst))
     measurable_const measurable_const
 
 lemma sendMeas : Measurable send := by
   unfold send
-  refine Measurable.ite ((measurableSet_le measurable_fst.abs measurable_const).inter
-    (measurableSet_le measurable_snd.abs measurable_const)) ?_ maxMeas
+  refine Measurable.ite ((measurableSet_le (absMeas.comp measurable_fst) measurable_const).inter
+    (measurableSet_le (absMeas.comp measurable_snd) measurable_const)) ?_ maxMeas
   exact Measurable.ite (measurableSet_eq_fun (sideMeas.comp measurable_fst)
     (sideMeas.comp measurable_snd)) measurable_const measurable_const
 
@@ -43,7 +45,7 @@ lemma meanMeas : Measurable meanEstimate :=
 
 lemma readMeas : Measurable readPacket := by
   unfold readPacket
-  refine Measurable.ite (measurableSet_le measurable_snd.abs measurable_const) ?_ meanMeas
+  refine Measurable.ite (measurableSet_le (absMeas.comp measurable_snd) measurable_const) ?_ meanMeas
   have h : Measurable (fun p : Bool × ℝ => side p.2) := sideMeas.comp measurable_snd
   exact Measurable.ite (measurable_fst (measurableSet_singleton true))
     (measurable_snd.prodMk (h.mul measurable_const))
@@ -53,23 +55,23 @@ lemma outside (z : ℝ × ℝ) (hz : z ∉ box) :
     loss send readPacket z = loss maxSchedule meanEstimate z := by
   have hn : ¬ (|z.1| ≤ 1/4 ∧ |z.2| ≤ 1/4) :=
     fun h => hz ⟨(memSegment _).mpr h.1, (memSegment _).mpr h.2⟩
-  have hs : send z = maxSchedule z := if_neg hn
+  have hs : send z = maxSchedule z := ite_eq_right hn
   have ht : ¬ |(packet maxSchedule z).2| ≤ 1/4 := by
     by_cases h : |z.1| ≥ |z.2|
-    · simp only [packet, maxSchedule, if_pos h, ↓reduceIte]
+    · simp only [packet, maxSchedule, ite_eq_left h, ↓reduceIte]
       exact fun h₁ => hn ⟨h₁, le_trans h h₁⟩
-    · simp only [packet, maxSchedule, if_neg h, Bool.false_eq_true, ↓reduceIte]
+    · simp only [packet, maxSchedule, ite_eq_right h, Bool.false_eq_true, ↓reduceIte]
       exact fun h₂ => hn ⟨le_trans (le_of_not_ge h) h₂, h₂⟩
   have hp : packet send z = packet maxSchedule z := by simp only [packet, hs]
-  simp only [loss, hp, readPacket, if_neg ht]
+  simp only [loss, hp, readPacket, ite_eq_right ht]
 
 def err (x : ℝ) := (|x| - 1/8)^2
 
 lemma errSign (x : ℝ) : (x - side x * (1/8))^2 = err x := by
   by_cases h : x < 0
-  · rw [err, abs_of_neg h, side, if_pos h]
+  · rw [err, abs_of_neg h, side, ite_eq_left h]
     ring
-  · rw [err, abs_of_nonneg (le_of_not_gt h), side, if_neg h, one_mul]
+  · rw [err, abs_of_nonneg (le_of_not_gt h), side, ite_eq_right h, one_mul]
 
 lemma inside (x y : ℝ) (hx : x ∈ segment) (hy : y ∈ segment) :
     loss send readPacket (x,y) = if side x = side y then err y else err x := by

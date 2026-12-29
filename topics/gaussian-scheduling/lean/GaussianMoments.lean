@@ -21,7 +21,7 @@ lemma centered :
         apply intervalIntegral.integral_congr
         intro x hx
         rw [Set.uIcc_of_le (by norm_num : (0 : ℝ) ≤ 1 / 4)] at hx
-        rw [abs_of_nonneg hx.1]
+        simp only [abs_of_nonneg hx.1]
       _ = ∫ x in (0 - 1 / 8 : ℝ)..(1 / 4 - 1 / 8), x ^ 2 :=
         intervalIntegral.integral_comp_sub_right (a := 0) (b := 1 / 4) (fun x : ℝ => x ^ 2) (1 / 8)
       _ = 1 / 768 := by
