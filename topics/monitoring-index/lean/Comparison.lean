@@ -28,7 +28,7 @@ lemma lo_init (sm : Small p g h) (π : Policy) (n : ℕ) (b : Vec) (ok : Valid b
     linarith [(bounds ok).2,(dot_bounds sm ok).2,sm.2.1,sm.2.2.1]
   | succ n ih =>
     have hh := ih _ (advance_ok ok)
-    rw [lower,Nat.cast_succ]
+    simp only [lower,Nat.cast_succ]
     split <;> linarith [(bounds ok).2,(dot_bounds sm ok).2,sm.2.1,sm.2.2.1,
       Nat.cast_nonneg (α := ℝ) n]
 
@@ -44,7 +44,7 @@ lemma hi_init (sm : Small p g h) (π : Policy) (n : ℕ) (b : Vec) (ok : Valid b
     linarith [(bounds ok).1,(dot_bounds sm ok).1,sm.1,sm.2.2.2.1]
   | succ n ih =>
     have hh := ih _ (advance_ok ok)
-    rw [lower,Nat.cast_succ]
+    simp only [lower,Nat.cast_succ]
     split <;> linarith [(bounds ok).1,(dot_bounds sm ok).1,sm.1,sm.2.2.2.1,
       Nat.cast_nonneg (α := ℝ) n]
 
@@ -64,6 +64,7 @@ lemma stable {π : Policy} (n : ℕ) (b : Vec) (hr : ready π n b) :
     rcases hr with he | hx
     · simp [he]
     · rw [ih _ hx]
+      rfl
 
 lemma exact_bell {π : Policy} (b : Vec) (hr : ready π 3 b) :
     bell p h (lower p g h π 3) π b = g + lower p g h π 3 b := by
