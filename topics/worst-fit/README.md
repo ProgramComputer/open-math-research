@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the strict and additive competitive ratios in the fixed-order model.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25749558.svg)](https://doi.org/10.5281/zenodo.25749558)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean statement](lean/PackingClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 The goal is to use as many unit bins as possible. Items arrive in order. A new bin may open only if the current item fits nowhere, with exact fits allowed. Worst Fit chooses a least loaded bin whenever it can reuse one. The offline packing knows the input but must obey the same order and opening rule.
