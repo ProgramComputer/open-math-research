@@ -39,6 +39,12 @@ lemma info_two : (info 2 256 : ℝ) = 64/129 := by
   push_cast at he
   linarith
 
+private lemma payoff {s c a b v : ℝ} (hs : 0 < s)
+    (hp : 160000 ≤ a * (b * v)) (hc : c ≤ 256) :
+    0 < c * (s * (-(997/1000*64))) + a * b * (s*v) := by
+  linarith only [hs,mul_le_mul_of_nonneg_left hp hs.le,mul_le_mul_of_nonneg_left hc hs.le]
+
+set_option maxRecDepth 8192 in
 lemma sampling_positive {g s : ℝ} (h : Discount g) (eq : g*(1/(1-g))*U 1 (-64) = 64)
     (hp : 1/4 ≤ g^256) (hs : 0 < s) (hv : s^2 = (info 2 256 : ℝ)) :
     0 < A g 256 * (-(s*(997/1000*64))) +
@@ -57,8 +63,9 @@ lemma sampling_positive {g s : ℝ} (h : Discount g) (eq : g*(1/(1-g))*U 1 (-64)
     linarith
   have h₃ := a_count h 256
   push_cast at h₃
-  linarith only [hs,mul_le_mul_of_nonneg_left h₂ hs.le,mul_le_mul_of_nonneg_left h₃ hs.le]
+  exact payoff hs h₂ h₃
 
+set_option maxRecDepth 8192 in
 lemma lower_gi {g G : ℝ} (h : Discount g) (eq : g*(1/(1-g))*U 1 (-64) = 64)
     (hp : 1/4 ≤ g^256) (hf : ∀ l, G ≤ l ↔ ∀ t, V g (t+1) 2 (-l) = 0) :
     702/1000 * 64 < G := by
@@ -77,7 +84,8 @@ lemma lower_gi {g G : ℝ} (h : Discount g) (eq : g*(1/(1-g))*U 1 (-64) = 64)
     exact hb
   have ht := (((a_limit h).const_mul (g^256)).mul_const
     (U (info 2 256) (-l))).const_add (A g 256*(-l))
-  exact (not_lt.mpr (le_of_tendsto ht (Eventually.of_forall hn)))
-    (sampling_positive h eq hp hs (hv.trans info_two.symm))
+  have pos := sampling_positive h eq hp hs (hv.trans info_two.symm)
+  have le := le_of_tendsto ht (Eventually.of_forall hn)
+  exact (not_lt.mpr le) pos
 
 end Bonus
