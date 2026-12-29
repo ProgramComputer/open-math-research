@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/gaussian-kg-check/*.txt
             ${{ runner.temp }}/gaussian-kg-check/*.log
             ${{ runner.temp }}/gaussian-kg-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/gaussian-kg/export.json "$RUNNER_TEMP/gaussian-kg-check/summary.json"
+          cmp topics/gaussian-kg/statement.txt "$RUNNER_TEMP/gaussian-kg-check/statement.log"
