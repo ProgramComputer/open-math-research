@@ -1,0 +1,8 @@
+case triangles ranks paths families cut minimum-cuts
+opposite 26 (9, 9, 9) 6 24 3 1
+unexposed 21 (7, 7, 7) 6 24 3 4
+ordinary 21 (7, 7, 7) 3 6 2 2
+matching 17 (5, 5, 5) 3 6 2 2
+relay0 37 (12, 12, 12) 8 120 6 72
+relay1 37 (12, 12, 12) 8 120 6 56
+relay2 37 (12, 12, 12) 7 72 5 8
