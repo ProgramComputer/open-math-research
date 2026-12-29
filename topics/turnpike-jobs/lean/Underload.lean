@@ -28,7 +28,7 @@ lemma earlier (p : ℝ) (k t j : ℕ) (free : D.card + 1 ≤ m) :
   induction t generalizing D j with
   | zero => exact le_rfl
   | succ t ih =>
-    rw [deterministic (by simp) (by simpa using free), serve_add,serve_one]
+    rw [deterministic (D := D + {j}) (by simp) (by simpa using free), serve_add,serve_one]
     cases j with
     | zero =>
       simp only [mark,add_zero]
