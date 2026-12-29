@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof of [Hira, Ayesta, Righter and Verloop, §5.2, Conjecture 1, p. 11](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/FC3652AE3DC3E6971B259FAEA0544A54/S0269964826100382a.pdf/div-class-title-the-value-of-preemption-and-observability-in-time-varying-channels-div.pdf#page=11).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25740541.svg)](https://doi.org/10.5281/zenodo.25740541)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Consider seven independent channels with $p=q=999/1000$ and $\mu=3/4$. After a job starts, the scheduler must stay on its channel until success. The scheduler can do strictly better in expected average throughput than always selecting the channel most likely to be on. It chooses the second channel at one particular ranking. Fifteen observations can force this ranking from any legal starting state.
