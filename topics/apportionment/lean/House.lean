@@ -76,4 +76,5 @@ lemma tail_bound {w : Profile} {h k : ℕ} {L : Lottery Profile} (hv : Valid L w
   rw [expected hv S] at hs
   linarith
 
+end
 end Apportion

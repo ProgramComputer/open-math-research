@@ -56,4 +56,5 @@ lemma from_past {A : ℕ → Lottery Profile} {w : Profile}
   (mul_le_mul_of_nonneg_left (earlier couple S hh (k+1) t)
     (Nat.cast_nonneg (total w))).trans (tail_bound (valid h hh) low)
 
+end
 end Apportion

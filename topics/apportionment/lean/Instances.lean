@@ -167,4 +167,5 @@ lemma excess15 (x : Profile) (hq : Quota w15 567 x) :
   norm_num [six, w15, seats, first, four, three, T15] at *
   omega
 
+end
 end Apportion

@@ -63,4 +63,5 @@ def Claim : Prop :=
     (∀ v w, Positive v → Positive w → ∀ h, 0 < h →
       ∀ S, Favors S v w → ∀ k, tail (A v h) S k ≤ tail (A w h) S k)
 
+end
 end Apportion
