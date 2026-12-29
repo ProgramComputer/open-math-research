@@ -44,3 +44,5 @@ theorem resolution : Claim := by
 
 end WorstFit
 end
+
+#print axioms WorstFit.resolution
