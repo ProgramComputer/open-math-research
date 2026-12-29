@@ -7,6 +7,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [No exact Hausdorff gauge for the class of planar Kakeya sets](topics/kakeya-exact/README.md) | Proof of nonexistence and a criterion for all gauges | 🟩 Full · Lean 4.37.1 |
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp asymptotic lower bound for inexactly smooth span methods](topics/inexact-span/README.md) | Proof of the leading constant | 🟩 Full · Lean 4.37.1 |
+| [The LP upper bound for risky stochastic knapsack](topics/risky-knapsack/README.md) | Proof with the stronger $1+1/e$ upper bound | 🟩 Full · Lean 4.37.1 |
 | [When to start fresh jobs on parallel machines](topics/turnpike-jobs/README.md) | Proof of the many-machine turnpike conjecture | 🟩 Full · Lean 4.37.1 |
 | [The exact social cost of truthful two-facility location at every population size](topics/truthful-pair/README.md) | Exact optimal guarantee for every population | 🟩 Full · Lean 4.37.1 |
 | [Sharp price of anarchy of dominant strategies for quadratic congestion](topics/quadratic-dominance/README.md) | Exact bound and attaining game | 🟩 Full · Lean 4.37.1 |
