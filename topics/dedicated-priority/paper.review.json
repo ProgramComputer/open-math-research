@@ -1,0 +1,47 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "fea377b49b207af42fc68b5859ee2b116f44ba1a38245ec99f7e31f6d1731b0e",
+    "blind-review.md": "ce62fcbeba99a1b4742a610f0d565b0cbd2f6b37511e36e9beea6bca6782c298",
+    "export.json": "745b30d074ddfcd7001a5f2c6cea3e18399ab7734fc931d1ff1d9c3ee7594ecb",
+    "independent.py": "d5b7e1a67153bc826de697d6dffc12891b28c8b0edd7cef31a43b06e3540f35a",
+    "lean/Certificate.lean": "076a85a7f998f6c7406334b66ee8dd9ef2e7d7dbc599dfc55b65a562fd798bc2",
+    "lean/Exterior.lean": "f67269bfa2cb04c6be532941f0070235d66e3263a46f64b6c0c599c2da3a2fb7",
+    "lean/Horizons.lean": "ec61033cf6097230b6a9d876027131ff176e41598f702084a2e98f7ea623b0ff",
+    "lean/PriorityClaim.lean": "57f6eaee9bf8110107a2f68a0271d0893e578a181cc449cb96620a7d3d2dc0ae",
+    "lean/PriorityModel.lean": "5f323aa549fb8a086e81b8bf5ab64086c89ecb48d69986c57e3765f6c0b57d55",
+    "lean/Resolution.lean": "68b321cba84b797ed6d47a78f0436005a1870c137be9f3e4f56ecd54955bbf5b",
+    "lean/Scaling.lean": "7584a5a109e64c5e83e4d2ceb481d50a4864571933adbe44034e9dda1df25d62",
+    "lean/verify.sh": "7e477ec83ffb0acd953a85d505f9da15427d078a40ed1bc06a9324e3feb4e346",
+    "proof.md": "ae008d5de3a499390adc159c75295a66a6caba77953ddd85c30a9321d7a0d545",
+    "statement.txt": "2cca51ba4442a2ca11a56a783c3bfb22e0c3f242ad09a5fd2249ec6fd0e4e923",
+    "verification.md": "7f888bc1afe7b3781eb875371784f4d228e41f0a1de36f3782a442153537f229",
+    "verified.txt": "67f12b2ac68a26b2ecd6b774f2f805faa5ee3b2a77069101c879650bc7da5774",
+    "verify.py": "60d364a5cda360d8ba9ac9cf5f428206e7c80589476f2538fd1b6d216f511ee9"
+  },
+  "files": {
+    "paper.pdf": "964957ba47397cd13d7a9bf9f5d35dcc1bfc38b1fab1e026882d9fd5fbd16933",
+    "paper.tex": "3d43260555bce8590068167d89e67db075da6c4ae66023411d9f3972c5428631"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Dedicated.resolution",
+    "Dedicated.Claim",
+    "10.1109/TAC.2015.2454771",
+    "10.1080/0740817X.2011.575678",
+    "Saghafian",
+    "Veatch",
+    "\\label{lem:bounds}",
+    "\\label{lem:clear}",
+    "\\label{eq:residual}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

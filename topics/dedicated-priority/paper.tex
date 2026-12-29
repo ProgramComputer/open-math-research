@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cube}{\mathcal{B}}
+\title{When a flexible server should postpone its exclusive job}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a server that alone can process one class of jobs.
+Should it give that class priority whenever its holding cost times
+its service rate is largest? We give a counterexample to the general
+priority conjecture of Saghafian and Veatch for discounted holding
+cost. Both flexible servers in a three-server system have a strict
+index preference for their own exclusive class. Nevertheless, every
+stationary policy that follows the first server's preference at the
+initial state incurs a strictly larger cost than an explicit alternative.
+All arrival rates are positive. We obtain the cost separation by
+solving a clearing problem on eight states and extending its value
+to upper and lower bounds on the unbounded queues.
+\end{abstract}
+
+\section{The priority question}
+
+A flexible server can process jobs from several queues. If one queue
+depends on that server alone, serving it first leaves more work for
+the other servers. This consideration seems especially compelling
+when the exclusive queue also maximizes the immediate expected rate
+of decrease in holding cost. Saghafian and Veatch
+\cite[Section IV, p.~1050]{SV} ask whether these two facts suffice
+for optimal priority.
+
+More precisely, server $i$ can serve class $j$ at exponential rate
+$\mu_{ij}$, with zero denoting an unavailable assignment. A class
+$j$ job costs $c_j$ per unit time until completion. Suppose only
+server $i$ can serve class $i$ and
+\[
+       c_i\mu_{ii}\ \ge\ c_j\mu_{ij}\qquad (j\ne i).
+\]
+The conjecture asserts that it is optimal for server $i$ to serve
+class $i$ whenever that class is nonempty. We address the general
+conjecture in the discounted model of \cite[Section II]{SV}.
+
+The obstacle is that keeping a server busy can have little value if
+its service is slow. Our example has a shared job that either flexible
+server could process quickly. A third server can also process it, but at
+a tenth of that speed. Starting service on the shared job immediately
+with one flexible server postpones a low-cost exclusive job. The
+ensuing wait is short because the other flexible server is likely to
+finish its own job soon. It can then take over the shared job, freeing
+the first server for its exclusive job.
+
+\section{Model and result}
+
+The state $x=(x_A,x_B,x_C)$ counts all jobs in the system, including
+those in service. Arrivals to the three queues are independent Poisson
+processes of rate $\delta=1/10000$ each. Service times are independent
+and exponential, and service is preemptive. Our cost vector, service
+matrix and initial state are
+\[
+ c=(1,1,3),\qquad
+ \mu=\begin{pmatrix}
+ 4&0&1\\
+ 0&6&1\\
+ 0&0&1/10
+ \end{pmatrix},\qquad
+ s=(1,1,1).
+\]
+We use the order $A,B,C$ both for columns and for the corresponding
+servers in the rows. In the two-tier notation of \cite{SV}, the
+indices $1,2,3$ correspond to $C,A,B$, respectively, for both jobs
+and servers. Thus the contested priority is at original server~2.
+Only the first row in our display can serve $A$, and its index $4$
+for $A$ exceeds its index $3$ for $C$. The corresponding indices
+for the second row are $6$ and $3$.
+
+An action is a triple of assignments, one per row, with a circle
+denoting idleness. A server can take only a class it can serve.
+The number of assignments to any class cannot exceed its queue
+length. Thus $(C,B,\circ)$ sends the first server to $C$ and the
+second to $B$, leaving the third idle. It is feasible at $s$,
+whereas $(C,B,C)$ would require two jobs of class $C$.
+
+The system meets the stability hypothesis of \cite[Theorem 1(i),
+p.~1047]{SV}. The loads in the original order are
+$10\delta,\delta/4,\delta/6$, all less than one. In particular
+the maximum exclusive load is less than one, and subtracting the
+nonnegative spare service terms from $10\delta$ leaves a number
+below one. Equivalently, a policy that serves just the three
+diagonal classes gives three independent stable single-server queues.
+
+Let $g(x)=x_A+x_B+3x_C$. Use continuous discount rate one in the
+displayed time units. The potential event rate and discount
+parameters are
+\[
+ q=4+6+1/10+3\delta=\frac{101003}{10000},\qquad
+ D=1+q,\qquad \beta=\frac qD=\frac{101003}{111003}.
+\]
+Rescaling time to unit potential event rate gives discount rate
+$1/q$, hence precisely this $\beta$ in \cite[pp.~1046--1047]{SV}.
+In the uniformized chain a class $j$ arrival has probability
+$\delta/q$. Each busy server assigned to class $j$ completes one
+such job with probability $\mu_{ij}/q$. These possibilities are
+mutually exclusive at one step. The remaining probability gives a
+self-transition.
+
+A stationary Markov policy $\pi$ assigns a feasible action to
+each state. The authors restrict attention to this class
+\cite[Section II, p.~1046]{SV}. For such a policy use the source's
+discrete-time stage cost $g$ and write
+\[
+ J_\pi(x)=\sup_{n\ge0}\,
+ \mathbb E^\pi_x\!\left[\sum_{k=0}^{n-1}\beta^k g(X_k)\right].
+\]
+This is finite, since $g(X_k)\le g(x)+3k$ on every path.
+The corresponding discounted holding cost in the original time units
+is $J_\pi(x)/D$. Indeed, the expected discounted duration of each
+independent exponential interval of rate $q$, measured from its
+start, is $1/(1+q)$, and the expected discount to its end is
+$q/(1+q)$. We use the discrete-time objective for the statement.
+
+\begin{theorem}\label{thm:main}
+There is an admissible stationary policy $w$ such that every
+admissible stationary policy $\pi$ assigning the first server to
+$A$ at $s$ satisfies
+\[
+ J_\pi(s)-J_w(s)\ \ge\ \frac{2433419}{14000000}>0.
+\]
+Thus the conjectured priority fails even when both exclusive classes
+have strictly larger indices on their respective servers.
+\end{theorem}
+
+The proof first removes arrivals to identify the action that causes
+the separation. We then restore arrivals, retaining the clearing
+costs as comparison functions. A bound on the effect of one arrival
+will suffice, even though there are infinitely many future arrivals.
+
+\section{The cost of postponement}
+
+Write $\cube=\{0,1\}^3$. With arrivals suppressed, this set is closed
+under every feasible action. We calculate the clearing cost $V$ on
+$\cube$ in continuous time units. For a fixed action $u$, let $r_j$
+be the total service rate assigned to class $j$, and write
+$R=\sum_j r_j$. Holding $u$ until the first departure gives cost
+\begin{equation}\label{eq:first}
+ F_u(x)=\frac{g(x)+\sum_{j:r_j>0}r_j V(x-e_j)}{1+R}
+\end{equation}
+with optimal continuation. The denominator comes from discount
+rate one and total departure rate $R$. For $R=0$ this is the cost
+of permanent idleness. Taking the minimum solves the stationary
+clearing problem by induction on the number of jobs. A stationary
+action at a state is unchanged on each self-transition.
+
+\begin{lemma}\label{lem:clear}
+Let $h(x)=x_A/5+x_B/7+3x_C/2$. The optimal clearing cost on
+$\cube$ is
+\[
+ V(x)=h(x)+\frac1{10}\mathbf 1_{\{x=s\}} .
+\]
+The actions in Table~\ref{tab:policy} attain these values.
+\end{lemma}
+\begin{proof}
+Each term of $h$ is the discounted holding cost of one job cleared
+at its fastest available rate. Suppose the successor states have
+cost $h$, as they do inductively starting from the empty system.
+Subtracting $h(x)$ from \eqref{eq:first} gives
+\begin{equation}\label{eq:deficit}
+ F_u(x)-h(x)
+ =\frac{(4x_A-r_A)/5+(6x_B-r_B)/7+3(x_C-r_C)/2}{1+R}.
+\end{equation}
+On $\cube$ each summand in the numerator is nonnegative. Except at
+$s$, all jobs can simultaneously receive their fastest rates.
+When $C$ is present, one of the two flexible servers is then free
+to take it. This proves the formula away from $s$.
+
+At $s$, increasing any service rate while preserving all others
+can only decrease \eqref{eq:deficit}. There are three assignments
+to compare. If the first flexible server takes $C$, the second can
+take $B$. If the second takes $C$, the first can take $A$. If
+neither takes $C$, all three can take their diagonal classes.
+Every other feasible action is dominated by one of these in the
+coordinatewise order of service rates. The excess costs are
+\[
+\begin{array}{c|c|c}
+u&(r_A,r_B,r_C)&F_u(s)-h(s)\\ \hline
+(C,B,\circ)&(0,6,1)&(4/5)/8=1/10\\
+(A,C,\circ)&(4,0,1)&(6/7)/6=1/7\\
+(A,B,C)&(4,6,1/10)&(27/20)/(111/10)=9/74
+\end{array}
+\]
+The best action is $(C,B,\circ)$. The best with the requested priority
+is $(A,B,C)$, with excess above the optimum $9/74-1/10=4/185$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Policy $w$ on the binary cube and clearing costs. Outside
+the cube all three servers may idle.}
+\label{tab:policy}
+\begin{tabular}{ccc@{\hspace{3em}}ccc}
+\toprule
+$x$ & $w(x)$ & $V(x)$ & $x$ & $w(x)$ & $V(x)$ \\
+\midrule
+$000$ & $(\circ,\circ,\circ)$ & $0$ & $001$ & $(C,\circ,\circ)$ & $3/2$\\
+$100$ & $(A,\circ,\circ)$ & $1/5$ & $101$ & $(A,C,\circ)$ & $17/10$\\
+$010$ & $(\circ,B,\circ)$ & $1/7$ & $011$ & $(C,B,\circ)$ & $23/14$\\
+$110$ & $(A,B,\circ)$ & $12/35$ & $111$ & $(C,B,\circ)$ & $68/35$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Restoring positive arrivals}
+
+The comparison below uses the actual infinite queues. Let $P_u$
+be expectation over the next uniformized state at action $u$ and
+define $T_u f=g/D+\beta P_u f$. After clearing the denominator,
+the residual is
+\begin{align}
+ D(T_u f-f)(x)
+ &=g(x)-f(x)+\sum_{j:r_j>0}r_j\bigl(f(x-e_j)-f(x)\bigr)
+ \notag\\
+ &\quad+\delta\sum_{j=A,B,C}\bigl(f(x+e_j)-f(x)\bigr).
+ \label{eq:residual}
+\end{align}
+To make the arrival contribution small, we need control of $f$
+only one step beyond $\cube$. Elsewhere a lower bound of zero
+and a simple upper bound from permanent idleness suffice. Set
+\[
+ L(x)=
+ \begin{cases}V(x)-1/1000,&x\in\cube,\\0,&x\notin\cube,\end{cases}
+ \qquad
+ U(x)=
+ \begin{cases}V(x)+1/200,&x\in\cube,\\g(x)+1/200,&x\notin\cube.\end{cases}
+\]
+
+\begin{lemma}\label{lem:bounds}
+At every state $x$ we have $L(x)\le (T_u L)(x)$ for all feasible
+actions $u$, and $(T_{w(x)}U)(x)\le U(x)$.
+In fact the upper inequality holds for every feasible action
+outside $\cube$.
+\end{lemma}
+\begin{proof}
+On $\cube$ the first line of \eqref{eq:residual} with $f=V$
+equals $(1+R)(F_u(x)-V(x))$. It is nonnegative for all $u$
+and zero for $w(x)$ by Lemma~\ref{lem:clear}.
+Replacing $V$ by $L$ adds $1/1000$ to that line, since a departure
+stays in $\cube$. An arrival decreases $L$ by at most $2$ because
+$0\le V<2$ on $\cube$. The total loss is at most $6\delta<1/1000$.
+
+Replacing $V$ by $U$ subtracts $1/200$ from the same line.
+At a binary state $g\le5$ and one arrival adds at most $3$.
+Since $V\le g$ on $\cube$, any arrival increases $U$ by at most
+$8$. Thus $24\delta<1/200$ pays for this change.
+
+Outside $\cube$, a single transition cannot reach the empty state,
+the only state with negative $L$. Hence $T_u L\ge0=L$.
+An arrival stays outside and adds its holding cost to $U$.
+A departure cannot increase $U$, since $U(y)\le g(y)+1/200$
+everywhere. The residual for $U$ is therefore at most
+$-1/200+5\delta<0$. This also shows that any admissible
+choice off the cube works for $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For a stationary policy $\pi$, iterating $T_\pi$ on the zero
+function gives the finite-horizon expected costs divided by $D$.
+Since $0\le U$ and $T_w U\le U$, monotonicity gives
+$J_w(s)/D\le U(s)$. For the lower bound, $L$ is bounded and
+$T_\pi L\ge L$. For every $n\ge1$,
+\[
+ T_\pi L\ \le\ T_\pi^n L
+ =T_\pi^n0+\beta^n P_\pi^n L .
+\]
+The last term tends uniformly to zero. Consequently
+$J_\pi(s)/D\ge (T_\pi L)(s)$. Keeping the first step in this
+inequality is essential, since $L(s)$ alone also bounds the
+unrestricted optimum from below.
+
+At $s$ all three arrivals give $L=0$. For a priority action
+$u$ we have $r_A=4$. Substituting Table~\ref{tab:policy} gives
+\begin{align*}
+ D(T_uL)(s)
+ &=5+4\left(\frac{23}{14}-\frac{1}{1000}\right)
+   +r_B\left(\frac{17}{10}-\frac{1}{1000}\right)
+   +r_C\left(\frac{12}{35}-\frac{1}{1000}\right)\\
+ &\quad+\left(\frac{61}{10}-r_B-r_C\right)
+      \left(\frac{68}{35}-\frac{1}{1000}\right).
+\end{align*}
+The last coefficient accounts for self-transitions.
+The expression decreases in both $r_B$ and $r_C$.
+The maximal feasible pairs are $(6,1/10)$ and $(0,1)$.
+They give $1525693/70000$ and $1526893/70000$, respectively.
+Thus
+\[
+ J_\pi(s)\ \ge\ \frac{1525693}{70000},\qquad
+ J_w(s)\ \le\ D\left(\frac{68}{35}+\frac1{200}\right)
+       =\frac{302705181}{14000000}.
+\]
+Subtraction proves the claim.
+\end{proof}
+
+\section{Scope and verification}
+
+The example concerns the general priority conjecture. It does not
+address the particular floater network in \cite[Fig.~2]{SV}.
+The flexible servers have class-dependent rates, the specialist
+is slower on $C$ than either flexible server, and collaboration on
+a single job is disallowed. Thus none of the sufficient hypotheses
+in \cite[Theorems 2--4]{SV} holds. The earlier two-server
+W-network theorem \cite[Section 4.2, Theorem 3, p.~900]{SOK}
+also has additional conditions. Even if the third server were
+removed, its noncollaborative reliable-server case would require
+the shared rates to be at least the respective exclusive rates.
+Here $1<4$ and $1<6$.
+
+The comparison concerns discounted holding cost and the admissible
+stationary policies of the uniformized model. It does not determine
+the unrestricted optimum with arrivals or resolve average-cost
+priority. The accompanying Python script \emph{verify.py} uses
+rational arithmetic and only the standard library. Run
+\emph{python3 verify.py} with Python 3.10 or later. It constructs
+all 39 feasible state-action pairs on the eight binary states,
+recomputes the clearing values from first departures, and checks
+both bounds there. For the five initial priority actions it recovers
+the gap above divided by $D$, namely $2433419/155404200>3/200$.
+
+\subsection*{Formal scope and credits}
+The Lean theorem \texttt{Dedicated.resolution} proves
+\texttt{Dedicated.Claim} in the uniformized model, including the
+numerical bound in Theorem~\ref{thm:main}. The formal comparison
+truncates the lower function at zero at the empty state. The
+integer checks include all feasible binary actions with this
+truncation. The proof bounds the finite-horizon error by
+$24(15/16)^n$ in the units of $J$, using $\beta<15/16$.
+The passage between the two time scales and the application of
+the published stability theorem are explained on paper.
+See the \href{https://github.com/ProgramComputer/open-math-research/issues/913}{project record}
+for proof sources, the axiom and kernel checks, and independent review.
+ProgramComputer used OpenAI Codex for research, proof development,
+writing, formalization and independent agent-assisted review.
+
+\begin{thebibliography}{9}
+\bibitem{SV}
+S.~Saghafian and M.~H.~Veatch.
+A $c\mu$ rule for two-tiered parallel servers.
+\emph{IEEE Transactions on Automatic Control} 61 (2016),
+1046--1050.
+\href{https://api.crossref.org/works/10.1109/TAC.2015.2454771}{doi:10.1109/TAC.2015.2454771}.
+\bibitem{SOK}
+S.~Saghafian, M.~P.~Van Oyen and B.~Kolfal.
+The \textquotedblleft W\textquotedblright{} network and the dynamic control of unreliable flexible
+servers. \emph{IIE Transactions} 43 (2011), 893--907.
+\href{https://api.crossref.org/works/10.1080/0740817X.2011.575678}{doi:10.1080/0740817X.2011.575678}.
+\end{thebibliography}
+\end{document}

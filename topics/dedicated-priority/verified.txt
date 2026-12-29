@@ -1,0 +1,16 @@
+000 1 --- 0
+100 2 A-- 1/5
+010 2 -B- 1/7
+001 4 C-- 3/2
+110 4 AB- 12/35
+101 7 AC- 17/10
+011 7 CB- 23/14
+111 12 CB- 68/35
+Binary state-action pairs checked 39
+First priority action ABC lower bound 1525693/777021
+First priority action AB- lower bound 1536893/777021
+First priority action AC- lower bound 1526893/777021
+First priority action A-C lower bound 1627693/777021
+First priority action A-- lower bound 1638893/777021
+Witness upper bound 2727/1400
+Certified gap at least 2433419/155404200
