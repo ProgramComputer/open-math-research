@@ -20,4 +20,7 @@ rc=0
 build KGCall || rc=1
 build KGRegular || rc=1
 build KGTail || rc=1
+build KGDynamics || rc=1
+build KGBlock || rc=1
+build KGThreshold || rc=1
 exit "$rc"

@@ -44,6 +44,7 @@ lemma Good.int (h : Good f) (v : ℝ≥0) (x : ℝ) :
   rw [Real.norm_eq_abs]
   have hb := diff_bound hL (x+z) 0
   rw [sub_zero] at hb
+  change |f (x+z)| ≤ |f 0| + L*|x+z|
   linarith [abs_sub_abs_le_abs_sub (f (x+z)) (f 0)]
 
 lemma Good.avg (h : Good f) (v : ℝ≥0) : Good (P v f) := by
@@ -56,6 +57,7 @@ lemma Good.avg (h : Good f) (v : ℝ≥0) : Good (P v f) := by
     change f (y+z) ≤ f (x+z) + L*(y-x)
     have hh := (hL _ _ (add_le_add hxy (le_refl z))).2
     linarith)
+  simp only [Pi.add_apply] at hb
   rw [integral_add (hi x) (integrable_const _)] at hb
   simpa [P] using hb
 

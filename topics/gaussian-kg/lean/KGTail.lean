@@ -63,7 +63,7 @@ private lemma large_exp : (10000 : ℝ) ≤ Real.exp 12 := by
     (10000 : ℝ) ≤ (5 / 2 : ℝ) ^ 12 := by norm_num
     _ ≤ Real.exp 1 ^ 12 :=
       pow_le_pow_left₀ (by norm_num) (by linarith [Real.exp_one_gt_d9]) _
-    _ = Real.exp 12 := by simpa using (Real.exp_natCast_mul 12 1).symm
+    _ = Real.exp 12 := by simp
 
 private lemma density_shift (r : ℝ) (hr : 0 ≤ r) :
     10000 * gaussianPDFReal (-64) 1 r ≤ gaussianPDFReal (-(997 / 1000 * 64)) 1 r := by
