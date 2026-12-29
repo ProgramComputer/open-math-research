@@ -29,7 +29,7 @@ lemma Path.bound (h : Path F a i r s S f) (hi : i ∉ a.jobs) :
       intro j hj
       obtain ⟨mem,ne⟩ := mem_filter.mp hj
       have hn : j ≠ i := by rintro rfl; exact hi mem
-      exact ne (if_neg hn)
+      exact ne (ite_eq_right hn)
     simp [he,put,future]
   | @push r s S f j t pref old matched _ future _ ih =>
     obtain ⟨cnt,ok,init⟩ := ih
@@ -37,16 +37,17 @@ lemma Path.bound (h : Path F a i r s S f) (hi : i ∉ a.jobs) :
       intro x hx
       by_cases he : x = j
       · exact mem_insert.mpr (Or.inl he)
-      · exact mem_insert_of_mem (by simpa only [changes,mem_filter,put,if_neg he] using hx)
+      · obtain ⟨ha,hne⟩ := mem_filter.mp hx
+        exact mem_insert_of_mem (mem_filter.mpr ⟨ha,by simpa only [put,ite_eq_right he] using hne⟩)
     have hn : i ≠ j := by rintro rfl; exact hi old
     refine ⟨(card_le_card incl).trans ((card_insert_le _ _).trans (Nat.succ_le_succ cnt)),?_,
-      by simpa only [put,if_neg hn] using init⟩
+      by simpa only [put,ite_eq_right hn] using init⟩
     intro x hx
     by_cases he : x = j
     · subst x
       exact ⟨matched.symm ▸ pref.future,by simpa [put] using future⟩
     · have hc := ok x ((mem_insert.mp (incl hx)).resolve_left he)
-      simpa only [put,if_neg he] using hc
+      simpa only [put,ite_eq_right he] using hc
 
 def available (F : Offers) (a : State) (j : ℕ) : Finset ℕ :=
   if a.loc j ≤ a.now then {a.loc j} else (F j).filter fun t => a.now < t
@@ -60,7 +61,7 @@ lemma own (ha : Feasible F a) {j : ℕ} (hj : j ∈ a.jobs) :
 
 lemma movable {j t : ℕ} (h : a.now < a.loc j) (ht : t ∈ available F a j) :
     t ∈ F j ∧ a.now < t := by
-  rw [available,if_neg (by omega : ¬ a.loc j ≤ a.now)] at ht
+  rw [available,ite_eq_right (by omega : ¬ a.loc j ≤ a.now)] at ht
   exact mem_filter.mp ht
 
 lemma shrink (ht : a.now ≤ b.now) (hb : Feasible F b)
@@ -72,8 +73,8 @@ lemma shrink (ht : a.now ≤ b.now) (hb : Feasible F b)
   · have same : b.loc j = a.loc j := by
       by_contra he
       exact (not_lt.mpr e) (h he).1
-    simpa only [available,same,if_pos e,if_pos (e.trans ht)] using hs
-  rw [available,if_neg e,mem_filter]
+    simpa only [available,same,ite_eq_left e,ite_eq_left (e.trans ht)] using hs
+  rw [available,ite_eq_right e,mem_filter]
   rw [available] at hs
   split at hs
   · have es := mem_singleton.mp hs

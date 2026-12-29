@@ -18,4 +18,5 @@ build BookingClaim
 "$tools/leanexport" BookingClaim -- Booking.Claim > statement.ndjson
 rc=0
 build Paths || rc=1
+build Surplus || rc=1
 exit "$rc"
