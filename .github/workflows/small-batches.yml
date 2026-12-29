@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/small-batches-check/*.txt
             ${{ runner.temp }}/small-batches-check/*.log
             ${{ runner.temp }}/small-batches-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/small-batches/export.json "$RUNNER_TEMP/small-batches-check/summary.json"
+          cmp topics/small-batches/statement.txt "$RUNNER_TEMP/small-batches-check/statement.log"

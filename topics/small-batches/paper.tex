@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={The sharp cost of greedy batch scheduling with small jobs},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\opt}{\mathrm{OPT}}
+\raggedbottom
+\title{The sharp cost of greedy batch scheduling\\with small jobs}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A machine processes batches of jobs from one family at a time.
+Greedy packs each family by first fit in decreasing order of weight
+per unit volume, then schedules the batches to minimize total weighted
+completion time. If each job uses at most $1/k$ of capacity,
+Dobson and Nambimadom conjectured a worst-case ratio of $(k+4)/(k+1)$.
+We give counterexamples with 40 jobs for $k=3$ and 48 jobs for $k=7$.
+We show that the sharp ratio is $1+2\sqrt{k-1}/k$ for every integer
+$k\ge2$. Splitting each optimal batch into two parts that each take a
+full processing slot gives the upper bound. Families with weights
+proportional to inverse squares approach it even with unit processing
+times and strict volume bounds.
+\end{abstract}
+
+\section{The cost of a nearly empty batch}
+
+When each job is small, a greedy packing can leave little space unused
+in every batch except the last. Yet the last batch of \emph{each}
+family takes a full processing slot, even for a single job. A scheduler
+can postpone these batches, but jobs in them then wait for other
+families. How much can that delay cost?
+
+In the model of Dobson and Nambimadom \cite[Sections 1--2]{DN92},
+\cite{DN01}, all jobs are ready at time zero. Job $j$ has volume
+$v_j>0$, weight $c_j>0$ and a family label. A batch contains jobs
+of a single family with total volume at most $V>0$. A batch of family
+$f$ takes time $p_f>0$ regardless of its contents. Each job belongs
+to exactly one batch. The machine processes batches in sequence.
+All jobs in a batch share its completion time. With $C_j$ the completion
+time of job $j$, the objective is to minimize $\sum_j c_j C_j$.
+Taking a mean instead scales all costs by the same constant.
+
+Write $\opt$ for the minimum cost and $G$ for the cost of
+\textsc{Greedy} \cite[Section 4.1, pp.~14--15]{DN92}. Within each
+family this rule sorts jobs by nonincreasing $c_j/v_j$. It places
+each job in the first batch of that family with room for it, opening
+a new batch if necessary. It then orders all batches by nonincreasing
+total weight divided by processing time. Ties may be resolved arbitrarily.
+
+Dobson and Nambimadom give a general factor of two
+\cite[Sections 6.2--6.3]{DN92}. Their 1992 conjecture asks whether
+the worst-case ratio falls to $(k+4)/(k+1)$ when $k\ge2$ is an
+integer and $v_j\le V/k$ for all $j$ \cite[Appendix, p.~30]{DN92}.
+Section~6 on p.~23 also mentions $v_j<V/k$. We treat both conventions.
+
+\begin{theorem}\label{thm:main}
+For each integer $k\ge2$, over all finite nonempty instances with
+$v_j\le V/k$, the supremum of $G/\opt$ is
+\[
+ R_k=1+\frac{2\sqrt{k-1}}{k}.
+\]
+The same supremum holds with $v_j<V/k$, integer data and unit batch durations.
+\end{theorem}
+
+At $k=2$ the two formulas agree. For $k>2$, the excess over one is
+strictly larger than $3/(k+1)$, since
+\[
+ 4(k-1)(k+1)^2-9k^2=(k-2)(4k^2+3k+2)>0.
+\]
+Thus the excess decreases on the scale $1/\sqrt{k}$.
+
+\paragraph{Proof outline.}
+First we disprove the proposed bound by two finite calculations.
+For the general upper bound, we split every optimal batch into a large
+and a small part. We show that greedy can match or exceed the cumulative
+weight of this longer schedule at every step, before reordering its own batches.
+We then bound the delay between the two lists of parts by
+Cauchy--Schwarz. The equality condition suggests the family weights
+for a matching lower bound.
+
+\paragraph{Related problems.}
+Yang et al.\ \cite[preprint, pp.~2--3, 10]{Yang} study the same
+family restrictions and objective using exact optimization and
+heuristics. Their column generation procedure starts with the
+successive knapsack rule of \cite[Section 4.2]{DN92}, which makes
+different packing decisions. A single family with unit batch time
+gives min-weighted sum bin packing \cite[preprint, p.~2]{Sagnol}.
+Our lower bound uses many incompatible families, even though their
+durations agree.
+
+\section{Two finite counterexamples}\label{sec:finite}
+
+We use the packing idea in Table~A.1 of \cite[p.~30]{DN92}. A
+small job fits in the first batch and displaces a heavier job. In their
+example the family scales vary linearly from $k-1$ to $1$, giving
+ratios approaching the conjectured value. We group families at a
+few distinct weight levels to exceed it.
+
+\begin{proposition}\label{prop:finite}
+For $k=3$ a 40-job instance gives $4G>7\opt$. For $k=7$ a 48-job
+instance gives $8G>11\opt$. Both have $v_j<V/k$ and unit batch durations.
+\end{proposition}
+
+\begin{proof}
+Let $V=1000k+1$. Each family has a positive scale $w$. Its $k+1$ jobs
+are given by the following table.
+\[
+\begin{array}{c|r|r|c}
+ \text{number}&\text{volume}&\text{weight}&\text{weight per volume}\\ \hline
+ k-1&1000&1001w&1.001w\\
+ 1&2&2w&w\\
+ 1&1000&999w&0.999w
+\end{array}
+\]
+Every job has volume strictly less than $V/k$. Greedy takes the rows
+in order. The first $k$ jobs fit together, but adding the last job would
+exceed capacity by one. Thus the two batch weights are $Aw$ and $999w$,
+where $A=1001(k-1)+2$. An alternative packing groups the $k$ jobs of
+volume 1000 and leaves the job of volume 2 alone. Its batches have
+volumes $1000k,2$ and weights $(A+997)w,2w$.
+
+Let $n$ denote the number of families, with scales
+$w_1\ge\cdots\ge w_n$. Schedule each packing in decreasing order
+of batch weight. Write $F$ for the cost of the alternative. The two
+instances give the following values.
+\[
+\begin{array}{c|l|r|r|r}
+ k & (w_1,\ldots,w_n)& G & F &(k+1)G-(k+4)F \\ \hline
+ 3 &(16,8,8,4,4,4,2,2,2,1)&916344&523542&582\\
+ 7 &(6,6,1,1,1,1)&348156&252444&8364
+\end{array}
+\]
+
+The choice of scales makes the two lists of greedy batch weights
+overlap. Indeed, $A/999$ is just above $k-1$. At a scale ratio
+of $k-1$, the larger family's delayed batch nearly ties the smaller
+family's first batch. For $k=7$ their weights are $6\cdot999=5994$
+and $6008$, respectively. Either order makes one substantial batch
+wait for the other.
+
+Here is a check of all costs. A unit-time batch in position $i$ contributes
+$i$ times its weight. Put $L=\sum_i i w_i$ and $T=\sum_i w_i$. The
+alternative processes every large batch before any small one, since
+$(A+997)w_n>2w_1$ in both rows. Hence
+\[
+ F=(A+997)L+2(L+nT)=(A+999)L+2nT.
+\]
+For greedy, the two lists $(Aw_i)_i$ and $(999w_i)_i$ cost
+$(A+999)L$ if each is scheduled separately from time zero. Merging
+them adds one unit of delay for the lighter batch of every pair
+from different lists, including pairs with the same family label.
+Consequently
+\[
+ G=(A+999)L+\sum_{i,j=1}^n \min(Aw_i,999w_j).
+\]
+For $k=3$, $(A,L,T)=(2004,174,51)$. Grouping the double sum by the
+five values of $w_i$ in decreasing order gives
+$50949+101898+128943+93015+19017=393822$.
+For $k=7$, $(A,L,T)=(6008,36,16)$ and the sum is
+$31968+63936=95904$. Ties leave these costs unchanged.
+Since $\opt\le F$, each positive difference in the table disproves
+the corresponding bound.
+\end{proof}
+
+\section{Paying for one extra slot per batch}\label{sec:upper}
+
+Normalize the capacity to one and write
+\[
+ b=\frac1k,\qquad a=1-b.
+\]
+When greedy opens a batch, each earlier batch in that family already
+contains volume greater than $a$. We exploit this threshold by comparing greedy
+with a schedule in which each batch is split in proportions $a,b$.
+Each part has volume at most $a$ since $b\le a$.
+
+More precisely, start from any feasible schedule. For a batch of
+weight $w$ and duration $p$, form two fictitious batches. Put a fraction $a$ of every job in the first
+and the remaining fraction $b$ in the second. Their weights are $aw$
+and $bw$ and their volumes scale in the same proportions. Each part retains the
+original family label and takes the \emph{full} time $p$.
+The split is only a device for estimating the cost. No job is split
+in the actual greedy schedule.
+
+\begin{lemma}[Comparison by prefixes]\label{lem:prefix}
+The greedy cost is at most the minimum cost of ordering all fictitious
+batches.
+\end{lemma}
+\begin{proof}
+Fix a family. We claim that the first $r$ greedy batches in order
+of creation have at least the weight of any $r$ fictitious batches
+from this family. Take $1\le r$ at most the number of fictitious
+batches. If there are at most $r$ greedy batches, their total weight
+is the full weight of the family, so we can pad the list with zeros.
+
+Otherwise, just before a job opens greedy batch $r+1$, each of the
+first $r$ batches has volume greater than $a$, since this job of
+volume at most $b$ fails to fit in every one. These batches contain
+precisely a prefix of the list sorted by weight per volume. Its volume
+exceeds $ra$. The $r$ selected fictitious batches contain at most
+$ra$ volume in all, and at most one full copy of each job when
+fractions are added.
+
+The volume selected outside the prefix is therefore no larger than
+the omitted volume inside it. Every unit outside has weight per
+volume at most that of every unit inside. Thus the selected weight
+is at most the prefix weight. Later additions to these $r$ greedy
+batches can only increase their weight. In particular, if there are $m$ fictitious batches then the total
+volume of the family is at most $ma$. Opening a greedy batch $m+1$
+would require a prefix of volume greater than $ma$. This proves that
+the greedy list fits in the available $m$ slots.
+
+Now take a minimum-cost order of the fictitious batches. Replace
+successive slots of each family by its greedy batches in creation
+order, padding with empty slots if needed. Slot durations stay fixed.
+Summing the family comparisons shows that after each slot the
+completed weight is at least as large as before the replacement. The cost is the sum over slots of the duration
+times the total weight unfinished at the start of the slot. Indeed,
+each job contributes its weight during every slot up to and including
+its own. Hence the replacement cannot increase cost.
+
+Removing empty slots can only help. Finally, swapping two adjacent
+batches $i,j$ with weights $W_i,W_j$ and durations $p_i,p_j$ saves
+$p_iW_j-p_jW_i$ when $i$ had been first. Thus sorting by nonincreasing
+$W_i/p_i$ gives a minimum-cost order for any fixed packing. Applied
+here it gives the final greedy order.
+\end{proof}
+
+\subsection*{How the two lists delay one another}
+
+Index the batches of an optimal schedule by $i$ and let
+$d_i=W_i/p_i$ be their weights per unit time. Define
+\[
+ S=\sum_i p_iW_i,\qquad
+ D(t)=\sum_{i:\,d_i\ge t}p_i\quad(t\ge0).
+\]
+Thus $D(t)$ measures how much machine time is occupied by batches
+whose weight per time reaches the threshold $t$. This function lets us
+count pairwise delays without determining the interleaving of the
+two lists. For instance, batches with durations $2,1$ and weights
+$6,2$ have ratios $3,2$. Their threshold function is $3$ up to
+$t=2$, then $2$ up to $t=3$, and zero afterwards. The area under
+its square is $2\cdot3^2+1\cdot2^2=22$. Adding $S=14$ gives twice
+the schedule cost $2\cdot6+3\cdot2=18$.
+
+\begin{lemma}[Cost by thresholds]\label{lem:threshold}
+For any fixed collection of batches, its minimum sequencing cost $Z$
+satisfies
+\[
+ 2Z=S+\int_0^\infty D(t)^2\,dt,
+\]
+where $S,D$ refer to that collection.
+\end{lemma}
+\begin{proof}
+Each batch contributes $p_iW_i$ during its own processing. In the
+order established by the adjacent swap argument, each unordered pair
+$i,j$ contributes $\min(p_iW_j,p_jW_i)$ in waiting cost. Expanding
+the square counts the same terms, since
+\[
+ \int_0^\infty D(t)^2\,dt
+ =\sum_{i,j}p_ip_j\min(d_i,d_j)
+ = S+2\sum_{i<j}\min(p_iW_j,p_jW_i).
+\]
+The integrals are areas of finitely many rectangles.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{thm:main}]
+Split the optimal schedule. The sum $S$ stays the same, and the new
+threshold function is $D(t/a)+D(t/b)$. By substitution,
+\[
+ \int_0^\infty D(t/a)^2\,dt=a\int_0^\infty D(t)^2\,dt,
+\]
+and likewise for $b$. Since $a+b=1$, the two square terms together
+recover the original integral. By Lemma~\ref{lem:threshold}, the
+increase in minimum sequencing cost is exactly the remaining term
+\[
+ \int_0^\infty D(t/a)D(t/b)\,dt
+ \ \le\ \sqrt{ab}\int_0^\infty D(t)^2\,dt
+ =\sqrt{ab}(2\opt-S).
+\]
+Cauchy--Schwarz applies because the two step functions are bounded
+and have bounded support. Lemma~\ref{lem:prefix} now gives
+$G\le \opt+\sqrt{ab}(2\opt-S)\le R_k\opt$.
+\end{proof}
+
+\clearpage
+\section{A sequence approaching the bound}\label{sec:lower}
+
+Since $S>0$, every finite instance has ratio strictly less than
+$R_k$. To approach $R_k$, the cost $S$ of the batches' own processing
+must be small compared with the total cost, and
+the two rescaled threshold functions must be nearly proportional.
+A function $D(t)=1/\sqrt{t}$ would satisfy
+$D(t/a)=\sqrt{a}\,D(t)$. Unit-time batches of weights $1/i^2$ give a
+finite approximation, since the number with weight at least $t>0$
+is $\min(n,\lfloor 1/\sqrt{t}\rfloor)$. We make these the limiting weights in a feasible schedule and
+force greedy to produce the two prescribed weights in the limit.
+
+\begin{proof}[Lower bound in Theorem~\ref{thm:main}]
+Fix $k$ and take $n$ families with scale $w_i=1/i^2$ for
+$1\le i\le n$. Generalize the construction of
+Proposition~\ref{prop:finite} by replacing 1000 with an integer
+$B\ge3$ and dividing all weights by $kB$. Capacity is $kB+1$,
+all durations are one, and the jobs of family $i$ are as follows.
+\[
+\begin{array}{c|c|c}
+ \text{number}&\text{volume}&\text{weight}\\ \hline
+ k-1 & B &(B+1)w_i/(kB)\\
+ 1   & 2 &2w_i/(kB)\\
+ 1   & B &(B-1)w_i/(kB)
+\end{array}
+\]
+The volumes satisfy the strict bound. Weight per volume decreases
+by row.
+The last job again fails to fit by one unit. As $B$ increases with
+$n$ fixed, the two greedy weights tend to $aw_i,bw_i$, because
+\[
+ \frac{(k-1)(B+1)+2}{kB}\longrightarrow a,
+ \qquad \frac{B-1}{kB}\longrightarrow b.
+\]
+Grouping
+all large jobs of each family together leaves a singleton of volume
+two. This alternative gives weights tending to $w_i,0$.
+We order each packing by decreasing batch weight. Its cost is
+continuous in the weights by the pair formula in
+Lemma~\ref{lem:threshold}, even at a tie.
+
+Write $H_m=\sum_{i=1}^m1/i$, with $H_0=0$. The alternative cost
+tends to $\sum_i i w_i=H_n$. The limiting greedy cost is $H_n+X_n$,
+where the costs of the two lists in isolation add to
+$(a+b)H_n=H_n$ and their mutual delay is
+\[
+ X_n=\sum_{i,j=1}^n\min\left(\frac{a}{i^2},\frac{b}{j^2}\right).
+\]
+Set $s=\sqrt{a/b}\ge1$. For each $j\le\lfloor n/s\rfloor$ the
+$\lfloor sj\rfloor$ indices $i\le sj$ contribute $b/j^2$ each.
+In the complementary region $i>sj$, every $i\le n$ has at least
+$i/s-1$ positive integers $j<i/s$, each contributing $a/i^2$.
+These counts are disjoint. Dropping the remaining nonnegative terms
+gives
+\[
+\begin{aligned}
+ X_n&\ge
+ \sum_{j=1}^{\lfloor n/s\rfloor}(sj-1)\frac b{j^2}
+ +\sum_{i=1}^n(i/s-1)\frac a{i^2}\\
+ &\ge bsH_{\lfloor n/s\rfloor}+(a/s)H_n-2.
+\end{aligned}
+\]
+Here $\sum_{i=1}^n1/i^2\le 1+\int_1^\infty t^{-2}\,dt=2$.
+The difference $H_n-H_{\lfloor n/s\rfloor}$ is bounded by $s$,
+since every term in it is at most $s/n$. As $H_n$ diverges and
+$bs=a/s=\sqrt{ab}$, we obtain
+$\liminf_{n\to\infty}X_n/H_n\ge2\sqrt{ab}$.
+
+For every fixed $n$ the supremum over all admissible instances
+is at least
+$1+X_n/H_n$, by taking the limit of the ratio to the feasible
+alternative as $B\to\infty$. Now let $n$ tend to infinity. This gives
+the matching lower bound. Clearing the weight denominators for each
+finite instance preserves the two orders and their cost ratio.
+\end{proof}
+
+\clearpage
+\section{Verification and scope}
+
+The two instances in Section~\ref{sec:finite} suffice for the disproof.
+To reproduce either calculation, generate one family for each entry
+of the indicated scale list, retaining duplicates. Pack the three rows
+by first fit and compare with the stated alternative. Sort each set of
+batch weights in decreasing order, then sum the weights multiplied by
+their positions starting at one. The final column must give $582$ and
+$8364$, respectively. This check needs no optimization oracle or
+rounding tolerance.
+
+With Python 3.8 or newer and assertions enabled, run the two scripts
+\href{https://raw.githubusercontent.com/ProgramComputer/open-math-research/b328a1efa2226a9dd2e6cc80e40d5357eac726e9/topics/small-batches/k3.py}{\texttt{python3 k3.py}}
+and
+\href{https://raw.githubusercontent.com/ProgramComputer/open-math-research/b328a1efa2226a9dd2e6cc80e40d5357eac726e9/topics/small-batches/verify.py}{\texttt{python3 verify.py}}.
+They reconstruct each job, check the capacity and family constraints,
+and check that each schedule uses each job exactly once. The printed
+costs should match the table in Section~\ref{sec:finite}.
+
+In Lean, \texttt{Batching.resolution} proves
+\texttt{Batching.Claim}, the statement of Proposition~\ref{prop:finite}.
+It gives the two unit-time instances and a strict violation against
+an optimal schedule in each. An optimal
+schedule exists because the feasible costs form a nonempty set of
+natural numbers. Comparing its cost to the feasible alternative
+suffices. This formalization concerns the disproof alone.
+The general upper bound and the limiting construction in
+Sections~\ref{sec:upper} and~\ref{sec:lower} are paper arguments.
+No formal verification of Theorem~\ref{thm:main} is claimed.
+The sharp factor for each fixed family count is a separate question.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the mathematical investigation,
+calculations, exposition and agent-assisted review. The scheduling
+research agent developed the six-family example and the sharp ratio
+argument. The coordinating agent found the ten-family example.
+The model, conjecture and basic construction with one small job
+come from Dobson and Nambimadom.
+
+\begin{thebibliography}{4}
+\bibitem{DN92}
+G. Dobson and R. S. Nambimadom.
+\emph{The Batch Loading and Scheduling Problem}.
+Working Paper QM 92-03, University of Rochester, September 1992.
+\href{https://urresearch.rochester.edu/fileDownloadForInstitutionalItem.action?itemFileId=6643\&itemId=4423\#page=32}{Appendix, pp.~30--32}.
+\bibitem{DN01}
+G. Dobson and R. S. Nambimadom.
+The batch loading and scheduling problem.
+\emph{Operations Research} 49(1) (2001), 52--65.
+\href{https://api.crossref.org/works/10.1287/opre.49.1.52.11189}{doi:10.1287/opre.49.1.52.11189}.
+\bibitem{Sagnol}
+G. Sagnol.
+Improved analysis of two algorithms for min-weighted sum bin packing.
+In \emph{Combinatorial Algorithms} (2023), 343--355.
+\href{https://api.crossref.org/works/10.1007/978-3-031-34347-6\_29}{doi:10.1007/978-3-031-34347-6\_29}.
+\href{https://arxiv.org/pdf/2304.02498v1\#page=2}{arXiv:2304.02498v1}.
+\bibitem{Yang}
+F. Yang, M. Davari, W. Wei, B. Hermans and R. Leus.
+Scheduling a single parallel-batching machine with non-identical job
+sizes and incompatible job families.
+\emph{European Journal of Operational Research} 303(2) (2022), 602--615.
+\href{https://doi.org/10.1016/j.ejor.2022.03.027}{doi:10.1016/j.ejor.2022.03.027}.
+\href{https://arxiv.org/pdf/2102.02002v1\#page=2}{arXiv:2102.02002v1}.
+\end{thebibliography}
+\end{document}
