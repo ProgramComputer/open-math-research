@@ -11,7 +11,7 @@ cd "$out"
 build() {
   local mod
   for mod in "$@"; do
-    "$tools/lean" -s 64000 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a build.log
+    "$tools/lean" -DwarningAsError=true -s 64000 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a build.log
   done
 }
 build GaussianClaim

@@ -36,8 +36,10 @@ private lemma upperPoint (z : ℝ × ℝ) (hz : z ∈ box) :
     trial z + trial z.swap ≤ err z.1 + err z.2 := by
   rcases z with ⟨x, y⟩
   have h : loss send readPacket (x,y) + loss send readPacket (y,x) = err x + err y := by
-    rw [inside x y hz.1 hz.2, inside y x hz.2 hz.1, eq_comm (a := side y) (b := side x)]
-    split <;> first | rfl | exact add_comm _ _
+    rw [inside x y hz.1 hz.2, inside y x hz.2 hz.1]
+    by_cases he : side x = side y
+    · rw [ite_eq_left he, ite_eq_left he.symm, add_comm]
+    · rw [ite_eq_right he, ite_eq_right (Ne.symm he)]
   have hw : weight x * weight y ≤ 1 := by
     rw [weight, weight, ← Real.exp_add, Real.exp_le_one_iff]
     nlinarith [sq_nonneg x, sq_nonneg y]
