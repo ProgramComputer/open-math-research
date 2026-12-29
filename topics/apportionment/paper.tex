@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+
+\title{Threshold and house monotonicity conflict in\\ proportional randomized apportionment}
+\author{ProgramComputer}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A proportional lottery can give each party its exact quota in expectation and round that quota up or down in every outcome. Can such a lottery also protect parties when the house grows and protect coalitions when their vote shares grow? We answer this question of Aziz, Mackenzie and Suzuki in the negative. Five positive integer vote profiles on six parties suffice. At a smaller house size, the lower quotas of a coalition can leave little room for extra seats. House monotonicity carries the resulting probability bound to a larger house. Four transfers of one vote each then force the probability that a particular party rounds up to be strictly less than one half, although its quota is a half-integer.
+\end{abstract}
+
+\section{Two kinds of protection}
+
+A party may want assurance that it will keep its seats if the legislature adds one seat. An alliance may care instead about the probability of reaching a majority, or some other seat threshold, if its members gain votes at the expense of outsiders. Randomized apportionment treats the first concern by relating outcomes at consecutive house sizes. It treats the second by comparing probabilities at a fixed house size. The two comparisons constrain the same allocation laws.
+
+Aziz, Mackenzie and Suzuki end their paper~\cite[\S6, printed and PDF p.~18]{ams} with the question
+\begin{quote}
+Finally, can threshold monotonicity be simultaneously achieved alongside house monotonicity?
+\end{quote}
+The sentence names only the two monotonicities. We take the question in the setting of \S3.1 and the opening paragraph of \S6 of~\cite{ams}, retaining ex-post quota and ex-ante proportionality. These assumptions matter. If both are dropped, giving every seat to a fixed party satisfies both monotonicities.
+
+\paragraph{Model.}
+Write $N=\{1,\ldots,n\}$. A profile $w$ assigns nonnegative votes $w_i$ to the parties, with total $D(w)=\sum_i w_i>0$. For a positive integer house size $h$, write
+\[
+ q_i(w,h)=\frac{h w_i}{D(w)}.
+\]
+A rule assigns a probability law to a vector $X(w,h)$ of nonnegative integer seat counts summing to $h$. For $S\subseteq N$, put $X_h^w(S)=\sum_{i\in S} X_i(w,h)$. We impose four requirements.
+
+\begin{enumerate}
+\item \emph{Quota.} Each $X_i(w,h)$ belongs to
+$\{\floor{q_i(w,h)},\ceil{q_i(w,h)}\}$ in every outcome.
+\item \emph{Ex-ante proportionality.} Each $\E X_i(w,h)$ equals $q_i(w,h)$.
+\item \emph{House monotonicity.} For each $w,h$, there is a joint law of $X(w,h)$ and $X(w,h+1)$ with the specified marginals in which all coordinates weakly increase.
+\item \emph{Threshold monotonicity.} Fix $h$ and $S$. If
+\[
+ q_i(w',h)\ge q_i(w,h)\quad(i\in S),
+ \qquad
+ q_i(w',h)\le q_i(w,h)\quad(i\notin S),
+\]
+then for every integer $k\ge0$,
+\begin{equation}\label{eq:threshold}
+ \Pr\bigl[X_h^w(S)\ge k\bigr]
+ \le \Pr\bigl[X_h^{w'}(S)\ge k\bigr].
+\end{equation}
+\end{enumerate}
+
+The discussion of house monotonicity in~\cite[\S2, pp.~3--4]{ams} refers to the no-loss guarantee. G\"olz, Peters and Procaccia~\cite[\S2, p.~8]{gpp} draw a deterministic apportionment rule that respects house monotonicity on every input. Evaluating the same draw at $h$ and $h+1$ gives the coupling in requirement~3. We need only these consecutive couplings. The joint law may depend on the pair of sizes. Requirement~4 is Definition~3.4 of~\cite[p.~7]{ams}. It compares the laws themselves and allows some quotas to remain equal. No coupling across vote profiles is assumed.
+
+\begin{theorem}\label{thm:main}
+No rule for six parties satisfies all four requirements, even if all votes are positive integers. The contradiction uses only house sizes from 504 through 567. The four comparisons in~\eqref{eq:threshold} all use house size 567, three-party coalitions and transfers of a single vote.
+\end{theorem}
+
+\paragraph{Prior work.}
+Correa, G\"olz, Schmidt-Kraepelin, Tucker-Foltz and Verdugo introduced threshold monotonicity and conjectured it for Sampford apportionment~\cite[Definition~4.1 and Conjecture~4.4]{correa}. Aziz, Mackenzie and Suzuki proved that conjecture~\cite[Theorem~4.1, p.~7]{ams}. Their impossibility theorem~\cite[Theorem~5.2, p.~14]{ams} concerns a stronger, pairwise comparison that permits unrestricted changes outside two tested coalitions. All our comparisons obey the sign restrictions on every party in requirement~4.
+
+For integer populations, G\"olz, Peters and Procaccia~\cite[Theorem~5, p.~15]{gpp} achieved requirements 1--3 by cumulative rounding. Their examples in \S4.1, pp.~12--13, show how the distribution at one house size can prevent a valid extension to the next. Cembrano, Correa, Schmidt-Kraepelin, Tsigonias-Dimitriadis and Verdugo~\cite[Theorem~4]{cembrano} describe the possible lotteries over seat sequences by a network flow formulation for houses up to the total population. All our profiles fall in this range. Our argument bounds event probabilities directly at each profile, then uses reinforcement to relate five profiles. It does not require any characterization of the space of lotteries.
+
+\paragraph{Proof outline.}
+We choose half-integer quotas for six parties. Two smaller house sizes will give a high probability of at least one upward rounding in the first pair and in the last pair. When party~3 rounds up, it will therefore often do so together with one member of each pair. There are four such triples. For each triple we transfer a vote to the member with one vote from a party outside it. In the new profile the triple can meet its old threshold only if the first three parties exceed their joint quota. Another smaller house makes that event rare. Summing the four bounds gives the contradiction.
+
+\section{What a smaller house can force}
+
+Fix a profile $w$ with total $D=D(w)$. A coalition can gain at most $t$ seats as the house grows by $t$. Thus we look for a smaller house where the coalition already has a large guaranteed seat count. If its expected count at that size is close to the guarantee, it rarely has a seat to spare.
+
+\begin{lemma}[Excess above a joint quota]\label{lem:excess}
+Assume requirements 1--3. Let $1\le t<H$, and assume the joint quota $Q=\sum_{i\in S}q_i(w,H)$ is an integer. If
+\begin{equation}\label{eq:floors}
+ \sum_{i\in S}\floor{q_i(w,H-t)}=Q-t,
+\end{equation}
+then
+\begin{equation}\label{eq:bound}
+ \Pr[X_H^w(S)>Q]\le\frac{t}{D}\sum_{i\notin S}w_i .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Under the coupling for $h,h+1$, the outsiders lose no seats. The total increases by one, so $X_{h+1}^w(S)\le X_h^w(S)+1$. Hence for each integer $m$,
+\[
+ \Pr[X_{h+1}^w(S)>m]\le\Pr[X_h^w(S)>m-1].
+\]
+Applying the inequality $t$ times bounds the left side of~\eqref{eq:bound} by $\Pr[X_{H-t}^w(S)>Q-t]$. By quota and~\eqref{eq:floors}, $X_{H-t}^w(S)-(Q-t)$ is a nonnegative integer. Its probability of being positive is at most its expectation, which is
+\[
+ \frac{H-t}{D}\sum_{i\in S}w_i-(Q-t)
+ = t\left(1-\frac{\sum_{i\in S}w_i}{D}\right).
+\]
+Here we used ex-ante proportionality at size $H-t$ and the formula for $Q$ at size $H$.
+\end{proof}
+
+\section{Five vote profiles}
+
+Take $H=567$ and the base profile
+\[
+ v=(567,495,63,7,1,1),\qquad D=1134=2H .
+\]
+The odd vote counts make every quota a half-integer. Put
+\[
+ b=(283,247,31,3,0,0),\qquad U_i=X_i(v,H)-b_i.
+\]
+Each $U_i$ is zero or one with mean $1/2$, and $\sum_i U_i=3$. The choice $D=2H$ also makes a transfer of one vote change the two affected quotas by exactly half a seat. In particular, for the four profiles
+\[
+ w^{ar}=v-e_a+e_r,\qquad a\in\{1,2\},\quad r\in\{5,6\},
+\]
+the donor $a$ receives exactly $b_a$ seats and the recipient $r$ exactly one at size $H$. Here $e_i$ is the $i$th unit vector.
+
+\paragraph{Choosing the smaller houses.}
+We need~\eqref{eq:floors} with a small right side in~\eqref{eq:bound}. A group holding most of the votes can afford to go back more steps. For example, the first four parties at $v$ leave only two votes outside. Going back 63 steps costs only $126/D$. At the resulting size 504, the quota multiplier is $504/1134=4/9$. The first three vote counts are multiples of nine. The fourth quota is $28/9$, so those four parties are guaranteed $252+220+28+3=503$ seats. This is exactly $566-63$, as required.
+
+Write $[j]=\{1,\ldots,j\}$. Table~\ref{tab:bounds} gives all the calculations. The modified profiles leave ten votes outside $[3]$. Going back nine steps gives the multiplier $31/63$, which makes the first and third quotas integral when the donor is party~2. When the donor is party~1, going back eight steps instead leaves small fractional parts on all three parties.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ccrrlrr@{}}
+\hline
+$w$ & $S$ & $Q$ & $H-t$ & Lower quotas in $S$ at $H-t$ & Sum & Bound $\times D$\\
+\hline
+$v$      & $[2]$ & 531 & 566 & $283,247$         & 530 & $1\cdot72=72$\\
+$v$      & $[4]$ & 566 & 504 & $252,220,28,3$    & 503 & $63\cdot2=126$\\
+$w^{1r}$ & $[3]$ & 562 & 559 & $279,244,31$      & 554 & $8\cdot10=80$\\
+$w^{2r}$ & $[3]$ & 562 & 558 & $279,243,31$      & 553 & $9\cdot10=90$\\
+\hline
+\end{tabular}
+\caption{Each sum is $Q-t$. The last column gives the numerator of~\eqref{eq:bound} over $D=1134$. Both choices of recipient give the same entries.}
+\label{tab:bounds}
+\end{table}
+
+\begin{lemma}[The two outer pairs]\label{lem:pairs}
+Under requirements 1--3,
+\[
+ \Pr[U_1+U_2=0]\le 72/D,\qquad
+ \Pr[U_5+U_6=0]\le 126/D .
+\]
+\end{lemma}
+\begin{proof}
+The first sum takes values $0,1,2$ and has mean one. Its probabilities of zero and two are equal. A value of two gives the first pair $532$ seats, exceeding its joint quota of $531$. The first row of Table~\ref{tab:bounds} and Lemma~\ref{lem:excess} give the first bound. If the second sum vanishes, the first four parties hold all 567 seats, exceeding their joint quota of 566. The second row gives the other bound.
+\end{proof}
+
+\begin{lemma}[Four reinforced triples]\label{lem:triples}
+Assume all four requirements. For each donor $a$ and recipient $r$, let $i$ be the member of $\{1,2\}$ other than $a$. Then
+\[
+ \Pr[U_i=U_3=U_r=1]\le
+ \begin{cases}
+ 80/D &\text{if }a=1,\\
+ 90/D &\text{if }a=2 .
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Take $T=\{i,3,r\}$ and $k=(b_i+1)+(b_3+1)+1$. This is $281$ if $a=1$ and $317$ if $a=2$. At $v$, reaching $k$ means that all three parties round up. At $w^{ar}$ the recipient gains half a quota seat, the donor outside $T$ loses half, and all other quotas are unchanged. Thus~\eqref{eq:threshold} gives
+\[
+ \Pr[U_i=U_3=U_r=1]\le \Pr[X_H^{w^{ar}}(T)\ge k].
+\]
+The recipient's one seat is now certain. The only way to reach $k$ is for both $i$ and 3 to attain their upper quotas. With the donor's $b_a$ seats, the first three parties then have
+\[
+ b_a+(b_i+1)+(b_3+1)=283+247+31+2=563
+\]
+seats, exceeding their new joint quota of 562. Apply Lemma~\ref{lem:excess} to $[3]$ using the last two rows of Table~\ref{tab:bounds}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose $U_3=1$. If neither outer pair has sum zero, choose $i$ from the first pair and $r$ from the last pair with $U_i=U_r=1$. One of the four events of Lemma~\ref{lem:triples} occurs. Thus by the union bound and Lemmas~\ref{lem:pairs} and~\ref{lem:triples},
+\[
+ \frac{567}{1134}=\Pr[U_3=1]
+ \le\frac{72+126+2\cdot80+2\cdot90}{1134}
+ =\frac{538}{1134},
+\]
+a contradiction. All six events in the union refer to the base profile.
+\end{proof}
+
+On the nonnegative domain of~\cite{ams}, the same impossibility holds for every $n>6$. Append zero votes to the profiles and use quota to remove the parties that must receive zero seats. This preserves every comparison and coupling used above. The argument does not establish the smallest number of parties for which impossibility holds.
+
+\section{Verification and scope}
+
+All numerical inputs appear in Table~\ref{tab:bounds} and the five profiles. The accompanying \texttt{check.py} reconstructs the table by integer division and checks those implications over the quota allocations at the relevant profiles. From the directory containing this manuscript, run \texttt{python3 check.py} with Python 3.9 or later. Its final line displays the contradictory inequality $567/1134\le538/1134$.
+
+The separate Lean statement \texttt{Apportion.Claim} concerns arbitrary lotteries for six parties with positive integer votes and positive house sizes. At each input the possible seat vectors form a finite set, so real weights on finite supports suffice. The specification uses strict distance less than one from each quota, which for integer seat counts permits exactly the floor and ceiling. It compares quotas by cross multiplication and requires a joint lottery with both prescribed marginals at consecutive sizes. The formal theorem is named \texttt{Apportion.resolution}. The extension by zero votes and the restriction to the displayed finite list of tests are consequences of the written proof. See the accompanying \texttt{verification.md} for the formal scope and reproduction instructions.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the mathematical investigation, construction of the profiles, exposition, exact arithmetic checks and Lean formalization. The question is due to Aziz, Mackenzie and Suzuki. The use of consecutive houses builds on the ex-post formulation of G\"olz, Peters and Procaccia.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{ams}
+H. Aziz, S. Mackenzie and M. Suzuki,
+\emph{Sampford Apportionment Satisfies Threshold Monotonicity},
+\href{https://arxiv.org/abs/2609.27956v1}{arXiv:2609.27956v1}, 24 August 2026.
+\href{https://doi.org/10.48550/arXiv.2609.27956}{doi:10.48550/arXiv.2609.27956}.
+See \S3.1, pp.~4--5,
+\href{https://arxiv.org/pdf/2609.27956v1\#page=7}{Definition~3.4 and Theorem~4.1, p.~7},
+Theorem~5.2, p.~14, and
+\href{https://arxiv.org/pdf/2609.27956v1\#page=18}{\S6, final question, p.~18}.
+Printed and PDF pages agree.
+
+\bibitem{cembrano}
+J. Cembrano, J. Correa, U. Schmidt-Kraepelin,
+A. Tsigonias-Dimitriadis and V. Verdugo,
+\emph{New Combinatorial Insights for Monotone Apportionment},
+Mathematics of Operations Research 51 (2026), no.~4, 2792--2826.
+\href{https://api.crossref.org/works/10.1287/moor.2024.0817}{doi:10.1287/moor.2024.0817}.
+Numbering follows
+\href{https://arxiv.org/pdf/2410.23869v1\#page=23}{arXiv:2410.23869v1},
+31 October 2024, \S5, Theorem~4, printed p.~22, PDF p.~23.
+
+\bibitem{correa}
+J. Correa, P. G\"olz, U. Schmidt-Kraepelin, J. Tucker-Foltz and V. Verdugo,
+\emph{Monotone Randomized Apportionment},
+Operations Research 74 (2026), no.~5, 2797--2818.
+\href{https://api.crossref.org/works/10.1287/opre.2024.1362}{doi:10.1287/opre.2024.1362}.
+Numbering follows arXiv:2405.03687v1, 6 May 2024,
+\href{https://arxiv.org/pdf/2405.03687v1\#page=19}{\S4.1, Definition~4.1, printed p.~18, PDF p.~19} and
+\href{https://arxiv.org/pdf/2405.03687v1\#page=20}{\S4.2, Conjecture~4.4, printed p.~19, PDF p.~20}.
+
+\bibitem{gpp}
+P. G\"olz, D. Peters and A. D. Procaccia,
+\emph{In This Apportionment Lottery, the House Always Wins},
+Operations Research 74 (2026), no.~1, 390--407.
+\href{https://api.crossref.org/works/10.1287/opre.2022.0419}{doi:10.1287/opre.2022.0419}.
+Numbering follows arXiv:2202.11061v2, 19 June 2024,
+\href{https://arxiv.org/pdf/2202.11061v2\#page=8}{\S2, p.~8},
+\S4.1, pp.~12--13, and
+\href{https://arxiv.org/pdf/2202.11061v2\#page=15}{\S4.3, Theorem~5, p.~15}.
+Printed and PDF pages agree.
+\end{thebibliography}
+\end{document}
