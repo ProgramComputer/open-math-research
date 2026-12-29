@@ -5,25 +5,25 @@ noncomputable section
 namespace Yard
 open Job
 
-theorem speed {x : ℝ} {a : Leg} (ok : legal x a) :
+theorem speed {x : ℝ} {a : Leg} (ok : permitted x a) :
     x-a.dest ≤ a.time ∧ a.dest-x ≤ a.time := by
-  obtain ⟨_,_,t,h⟩ := ok
+  obtain ⟨_,_,_,h⟩ := ok
   cases e : a.work with
   | none =>
     simp only [e] at h
-    rcases h with h|h|h <;> constructor <;> linarith
+    exact h
   | some j =>
     cases j <;> simp only [e,interval] at h <;>
       rcases h with ⟨f,⟨g,k⟩|⟨g,k⟩⟩ <;> constructor <;> linarith
 
-theorem home {x T : ℝ} {A : Route} (h : trip x 0 T A) : x ≤ T := by
+theorem home {x T : ℝ} {A : Route} (h : trip permitted x 0 T A) : x ≤ T := by
   induction A generalizing x T with
   | nil => obtain ⟨rfl,rfl⟩ := h; exact le_rfl
   | cons a A ih =>
     obtain ⟨f,g⟩ := h
     linarith only [(speed f).1, ih g]
 
-theorem long_job {x T : ℝ} {A : Route} (h : trip x 0 T A)
+theorem long_job {x T : ℝ} {A : Route} (h : trip permitted x 0 T A)
     (j : Job) (hj : j = first ∨ j = opposite) (serve : j ∈ jobs A) : 567 ≤ x+T := by
   induction A generalizing x T with
   | nil => simp [jobs] at serve
@@ -41,7 +41,7 @@ theorem long_job {x T : ℝ} {A : Route} (h : trip x 0 T A)
         rcases k with ⟨u,⟨v,w⟩|⟨v,w⟩⟩ <;> linarith
     · linarith only [ih g e,(speed f).2]
 
-theorem prefix_cost {A B : Route} {T : ℝ} (ok : schedule T A B)
+theorem prefix_cost {A : Route} {T : ℝ} (ok : trip permitted 0 0 T A)
     (i j : ℕ) (c : cuts A i j) (h : (0 < i ∧ 0 < j) ∨ jobs A ≠ [] ∨ 0 < i+j) :
     567 ≤ T ∧ 4 * (419:ℝ) < 3 * T := by
   have e : 0 < i ∨ 0 < j := by
@@ -55,13 +55,13 @@ theorem prefix_cost {A B : Route} {T : ℝ} (ok : schedule T A B)
     simp [z] at h
   have b : 567 ≤ 0+T := by
     rcases e with e|e
-    · apply long_job ok.1 first (Or.inl rfl)
+    · apply long_job ok first (Or.inl rfl)
       apply (c.2.2 _).mpr
       left
       cases i with
       | zero => omega
       | succ i => simp [padA]
-    · apply long_job ok.1 opposite (Or.inr rfl)
+    · apply long_job ok opposite (Or.inr rfl)
       apply (c.2.2 _).mpr
       right
       cases j with

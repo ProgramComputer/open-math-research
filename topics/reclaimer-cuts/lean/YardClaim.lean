@@ -41,9 +41,20 @@ def legal (x : ℝ) (a : Leg) : Prop :=
 
 abbrev Route := List Leg
 
-def trip : ℝ → ℝ → ℝ → Route → Prop
+/-- Relaxation for the lower bound. Off service, a competitor need only
+respect the speed limit. This allows redundant passes at unit speed. -/
+def permitted (x : ℝ) (a : Leg) : Prop :=
+  0 ≤ a.dest ∧ a.dest ≤ 200 ∧ 0 ≤ a.time ∧
+    match a.work with
+    | none => x-a.dest ≤ a.time ∧ a.dest-x ≤ a.time
+    | some j =>
+        let (l,r) := interval j
+        a.time = 20*(r-l) ∧
+          ((x = l ∧ a.dest = r) ∨ (x = r ∧ a.dest = l))
+
+def trip (rule : ℝ → Leg → Prop) : ℝ → ℝ → ℝ → Route → Prop
   | x, z, T, [] => x = z ∧ T = 0
-  | x, z, T, a :: as => legal x a ∧ trip a.dest z (T-a.time) as
+  | x, z, T, a :: as => rule x a ∧ trip rule a.dest z (T-a.time) as
 
 def position (x t : ℝ) : Route → ℝ
   | [] => x
@@ -53,7 +64,7 @@ def position (x t : ℝ) : Route → ℝ
 def jobs (A : Route) := A.filterMap Leg.work
 
 def schedule (T : ℝ) (A B : Route) : Prop :=
-  trip 0 0 T A ∧ trip 200 200 T B ∧
+  trip legal 0 0 T A ∧ trip legal 200 200 T B ∧
   (∀ j : Job, (jobs A ++ jobs B).count j = 1) ∧
   ∀ t : ℝ, 0 ≤ t → t ≤ T → position 0 t A ≤ position 200 t B
 
@@ -64,7 +75,7 @@ def cuts (A : Route) (i j : ℕ) : Prop :=
 
 def Claim : Prop :=
   ∃ A B : Route, schedule 419 A B ∧ jobs A ≠ [] ∧ jobs B ≠ [] ∧
-    ∀ (T : ℝ) (C D : Route), schedule T C D →
+    ∀ (T : ℝ) (C : Route), trip permitted 0 0 T C →
       ∀ i j, cuts C i j →
         ((0 < i ∧ 0 < j) ∨ jobs C ≠ [] ∨ 0 < i+j) →
         567 ≤ T ∧ 4 * (419:ℝ) < 3 * T
