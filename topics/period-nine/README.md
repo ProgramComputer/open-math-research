@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for optimality of the proposed cycle in the two-state transition-matrix model and the finite reward bounds of Theorem 1.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25748526.svg)](https://doi.org/10.5281/zenodo.25748526)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Written proof](proof.md) · [Lean statement](lean/OpenClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Working earns one unit when the machine is good and can then cause failure with probability $1/5$. Repair earns nothing and restores a failed machine with probability $3/10$. The operator sees neither the machine state nor the realized rewards when choosing actions.
