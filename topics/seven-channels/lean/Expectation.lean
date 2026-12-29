@@ -1,5 +1,4 @@
 import Sequence
-import Mathlib.Tactic.LinearCombination
 
 /-! Interpolation of a continuation price between the 128 hidden states.
 Each variable enters once, even after failure, once we multiply the
@@ -80,7 +79,7 @@ theorem defect_zero {v : Table} {C G : ℝ} (hC : 0 < C) (x : State) (hx : Legal
   unfold defect at hz
   unfold ranked chance
   field_simp
-  linear_combination hz
+  linarith only [hz]
 
 def Flat (f : ℝ → ℝ) := ∀ x, f x = mix x (fun i => f (bit i))
 
@@ -102,18 +101,21 @@ theorem flat_T : Flat T := by
 
 theorem flat_add (hf : Flat f) (hg : Flat g) : Flat (fun x => f x + g x) := by
   intro x
+  dsimp only
   rw [hf x, hg x]
   unfold mix
   ring
 
 theorem flat_sub (hf : Flat f) (hg : Flat g) : Flat (fun x => f x - g x) := by
   intro x
+  dsimp only
   rw [hf x, hg x]
   unfold mix
   ring
 
 theorem flat_scale (c : ℝ) (hf : Flat f) : Flat (fun x => c * f x) := by
   intro x
+  dsimp only
   rw [hf x]
   unfold mix
   ring
@@ -123,17 +125,14 @@ theorem flat_times (hf : Flat f) (c : ℝ) : Flat (fun x => f x * c) := by
 
 theorem flat_mix (hf : Flat f) (v : Bool → ℝ) : Flat (fun x => mix (f x) v) := by
   intro x
+  dsimp only
   rw [hf x]
   unfold mix
   ring
 
 theorem flat_inside (c : ℝ) {v : ℝ → Bool → ℝ}
     (h : ∀ i, Flat (fun x => v x i)) : Flat (fun x => mix c (v x)) := by
-  intro x
-  unfold mix
-  rw [h false x, h true x]
-  unfold mix
-  ring
+  exact flat_add (flat_scale (1-c) (h false)) (flat_scale c (h true))
 
 theorem extend_zero (f : ℝ → ℝ) (hf : Flat f)
     (h : ∀ i, f (bit i) = 0) (x : ℝ) : f x = 0 := by

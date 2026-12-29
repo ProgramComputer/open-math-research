@@ -80,14 +80,10 @@ theorem improve (V : State → ℝ) (g B : ℝ)
     exact ⟨hx.prob.1, hx.prob.2, hx.fail, hx.first, hx.next⟩
   refine average_of_bias rival (fun x => V x - d * J x) (g + d) (B + d * M) ?_ ?_
   · intro x hx
-    change -(B + d * M) ≤ V x - d * J x ∧ V x - d * J x ≤ B + d * M
     have hl := mul_nonneg hd.le (zero_le_one.trans (wait x hx).1)
     have hu := mul_le_mul_of_nonneg_left (wait x hx).2.1 hd.le
     constructor <;> linarith only [(hV x hx).1, (hV x hx).2, hl, hu]
   · intro x hx
-    change chance x * (1 + (V (success rival x) - d * J (success rival x))) +
-      (1 - chance x) * (V (failure x) - d * J (failure x)) =
-      g + d + (V x - d * J x)
     have hs : V (success rival x) - d * J (success rival x) =
         V (ranked x) - d * (if ranked x = beta then 0 else J (ranked x)) := by
       rw [rival_step]
