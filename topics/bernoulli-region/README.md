@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for [Schlemm’s Problem 1, p. 3](https://arxiv.org/pdf/1405.4496v1#page=3), with the symmetry and antidiagonal conventions of Section 3.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25740178.svg)](https://doi.org/10.5281/zenodo.25740178)
+
 [Theorem 1 and proof (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 For two independent Bernoulli variables, divide the log Laplace transform of their centered sum by the square of the tilt. The region of parameters satisfying Schlemm’s unimodality test is convex. The proof varies the tilt along a curve that gives a concave upper bound on the difference of the two probabilities.
