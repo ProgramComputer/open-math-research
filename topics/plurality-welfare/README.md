@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the deterministic finite improvement, uniform obstruction and strict separation at nine voters.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25745202.svg)](https://doi.org/10.5281/zenodo.25745202)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean statement](lean/VoteClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 [Gonczarowski, Kehne, Procaccia, Schiffer and Zhang](https://doi.org/10.52202/075280-0103) asked whether any rule can improve on plurality's expected welfare guarantee in [NeurIPS 2023, §6.3, p. 10](https://proceedings.nips.cc/paper_files/paper/2023/file/06cb881ec90a657a8f949a62f1b4ee5f-Paper-Conference.pdf#page=10). Each voter assigns independent draws from a common unknown law to a fixed ranking in decreasing order. The benchmark chooses the alternative with the highest expected welfare knowing the law.
