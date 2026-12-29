@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "e7435e2608fced7cf6c05007031e56bbe5715f7f59aca23c42cb523c5e85eff0",
+  "declaration_count": 11612,
+  "reachable_declarations": 11612,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Congestion.resolution : Congestion.Claim"
+}

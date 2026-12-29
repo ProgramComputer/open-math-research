@@ -1,0 +1,658 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={The price of anarchy of dominant strategies in quadratic congestion games},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ratio}{\frac{13972870}{6233467}}
+\raggedbottom
+\title{The price of anarchy of dominant strategies\\in quadratic congestion games}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How inefficient can a profile be if each player chooses an action that minimizes
+her cost against every choice of the other players? We answer the question of
+Christodoulou and Gairing for unweighted atomic congestion games with polynomial
+latencies of degree at most two and nonnegative coefficients. The worst ratio
+to the social optimum is $13972870/6233467=2.2415888301\ldots$.
+Exactly 326 players suffice to attain it, and fewer cannot. Strict dominance
+gives the same supremum without attainment. The upper bound tests deviations
+against three distributions of opponents' actions. A seven-player example
+explains why the two pure tests alone miss the sharp bound. For attainment,
+four resource types make every player indifferent against every opponent profile.
+\end{abstract}
+
+\section{The question and the result}\label{sec:intro}
+
+An action can minimize a player's cost in every circumstance and still
+impose high costs on others. If every player has such an action, the loss
+from using them all measures an inefficiency that can persist even when
+no player needs to predict what the others will do. In particular, with
+strict dominance the resulting profile is the only pure Nash equilibrium.
+Its cost divided by a positive optimum then gives a lower bound on the worst ratio of the
+\emph{best} equilibrium to the optimum, the price of stability.
+
+Christodoulou and Gairing~\cite[\S5, p.~10:13, just above (15)]{cg}
+ask for the exact price of anarchy of dominant strategies. Their
+Theorem~5.3 gives an upper bound of $7/3$ in the quadratic case, and
+footnote~3 reports an approximate upper bound of $2.242$. The question
+also appears in their 10 December 2013 manuscript~\cite[\S5, p.~17]{cg13},
+where the quadratic bound is Theorem~5.2. We determine the exact value
+for this class. The numerator concerns profiles of dominant strategies
+themselves. The question for higher degrees and the study of general Nash
+equilibria lie outside our result.
+
+\paragraph{Model.}
+Each of $n\ge 1$ players contributes one unit of load to each resource
+she uses. Player $i$ chooses an action $s_i$ from a nonempty family
+$\mathcal A_i$ of subsets of a finite resource set $E$. These families
+may differ. At a pure profile $s$, write $k_e(s)$ for the number of users
+of $e$. Resource $e$ charges each user
+\[
+ c_e(k)=\sum_{j=0}^2 a_{ej}k^j,\qquad a_{ej}\ge 0,
+\]
+with $k^0=1$ even at $k=0$. The individual cost, social cost and social
+optimum are
+\[
+ C_i(s)=\sum_{e\in s_i} c_e(k_e(s)),\qquad
+ C(s)=\sum_i C_i(s)=\sum_e k_e(s)c_e(k_e(s)),\qquad
+ \OPT=\min_s C(s).
+\]
+A profile $D$ is \emph{weakly dominant} if for every $i$, every choice of
+opponents' actions $s_{-i}$ and every $a\in\mathcal A_i$,
+\begin{equation}\label{eq:dom}
+ C_i(D_i,s_{-i})\le C_i(a,s_{-i}).
+\end{equation}
+Both costs use the same opponents, as in Definition~2.2 and (15)
+of~\cite{cg}. Ties are allowed, even against every opponent profile.
+For \emph{strict dominance} require a strict inequality whenever
+$a\ne D_i$. The price we seek is the supremum of $C(D)/\OPT$ over all
+games with $\OPT>0$ and all weakly dominant $D$ in those games.
+
+\begin{theorem}\label{thm:main}
+For every weakly dominant profile $D$ and every comparison profile $O$,
+\begin{equation}\label{eq:main}
+ C(D)\le \rho\,C(O),\qquad \rho=\ratio.
+\end{equation}
+In particular, zero optimum implies $C(D)=0$. For positive optimum,
+the maximum of $C(D)/\OPT$ is $\rho$. A game with 326 players, two actions
+per player and only latencies of the form $a k^2$ attains it. No game with
+fewer players attains it. For strictly dominant profiles the supremum
+is $\rho$ and no game with positive optimum attains it.
+\end{theorem}
+
+\paragraph{Plan of proof.}
+Comparing $D_i$ to $O_i$ when all opponents choose $D$ or all choose $O$
+gives two tests. A quadratic deviation can vanish at both endpoints
+and be positive in between. Section~\ref{sec:tests} derives the polynomial
+and exhibits this obstruction in a game. In Section~\ref{sec:weights}
+we add a test in which each opponent tosses a fair coin. We choose the
+three weights so that the resulting resource inequality is tight at
+four pairs of loads. Section~\ref{sec:slack} proves this inequality for
+every integer load, including the equality cases. In
+Section~\ref{sec:attain} the same four pairs give the extremal game
+and explain the minimum of 326 players. The proof uses only finite sums
+and the explicit arithmetic below.
+
+\section{Testing dominance between two profiles}\label{sec:tests}
+
+Fix any $D,O$, initially without assuming dominance. For $0\le t\le 1$
+let each opponent independently choose her $D$ action with probability $t$
+and her $O$ action otherwise. Use each choice for the opponent's entire
+action, so uses of different resources may be dependent. Define
+\begin{equation}\label{eq:H}
+ H(t)=\sum_i \E\bigl[C_i(D_i,s_{-i})-C_i(O_i,s_{-i})\bigr].
+\end{equation}
+Dominance implies $H(t)\le 0$ by averaging~\eqref{eq:dom}. Linearity
+lets us compute $H$ one resource and one monomial at a time.
+
+On a fixed resource let $x,y$ be its loads under $D,O$, respectively,
+and $z$ the number of players who use it under both actions. Put
+\[
+ u=x-z,\qquad v=y-z,\qquad d=u-v=x-y .
+\]
+Thus $u$ players use it only under $D$ and $v$ only under $O$.
+
+\begin{lemma}[Deviation polynomial]\label{lem:deviation}
+For latency $k^j$ with $j\in\{0,1,2\}$ this resource contributes
+\begin{equation}\label{eq:pqr}
+ (1-t)p+tq-t(1-t)r
+\end{equation}
+to $H(t)$, where
+\[
+ p=u(y+1)^j-vy^j,\qquad q=ux^j-v(x+1)^j,\qquad
+ r=\begin{cases}
+ 0 & j<2,\\
+ d\bigl(d^2-3(u+v)+2\bigr)&j=2 .
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Users common to both actions face the same load in both comparisons.
+For each of the $u$ players, fix her action to be the one that uses the
+resource. The load counts that player, the $z$ common users and two
+independent groups of other users. The groups have sizes $u-1,v$
+and respective use probabilities $t,1-t$. For each of the $v$ players
+the group sizes are $u,v-1$. We need the calculation for a group of
+tested players only if that group is nonempty. The respective means are
+\[
+ 1+z+(u-1)t+v(1-t)=y+1+(d-1)t,\qquad
+ 1+z+ut+(v-1)(1-t)=y+(d+1)t.
+\]
+Each variance is $(u+v-1)t(1-t)$. At $t=0,1$ the loads are deterministic
+and give $p,q$. For $j<2$ the expected charge is affine. For $j=2$
+it is the squared mean plus the variance. The coefficient of $t^2$ in
+the difference summed over the tested players is therefore
+\[
+ u(d-1)^2-v(d+1)^2-d(u+v-1)=d\bigl(d^2-3(u+v)+2\bigr).
+\]
+The endpoints and this coefficient determine~\eqref{eq:pqr}.
+\end{proof}
+
+\subsection{A symmetric family of games}\label{sec:symmetry}
+
+We will use the same construction twice, first to expose a limitation of
+the endpoint tests and later to attain the bound. A type $(x,y,W)$ with
+$x+y\le n$ and $W>0$ specifies one resource for every ordered pair $(U,V)$
+of disjoint player sets of sizes $x,y$. Give each such resource latency
+\[
+ \frac{W}{\binom{n}{x}\binom{n-x}{y}}\,k^2 .
+\]
+The denominator counts the pairs, so $W$ is the total quadratic coefficient
+of the type. Give player $i$ the actions $D_i$ and $O_i$ consisting of
+the resources with $i\in U$ and $i\in V$, respectively. Then
+\begin{equation}\label{eq:costs}
+ C(D)=\sum_{\rm types} W x^3,\qquad C(O)=\sum_{\rm types} W y^3 .
+\end{equation}
+Each type has $z=0$. Its contribution to $H$ is $W$ times~\eqref{eq:pqr}.
+
+\begin{lemma}[From aggregate to individual costs]\label{lem:sym}
+In this family a player's cost on $D_i$ minus her cost on $O_i$ depends
+only on the number $k$ of opponents choosing $D$. Call this difference
+$h_k$. Then
+\begin{equation}\label{eq:bern}
+ H(t)=n\sum_{k=0}^{n-1}\binom{n-1}{k}h_k t^k(1-t)^{n-1-k}.
+\end{equation}
+In particular, $H\equiv0$ implies indifference against every pure opponent
+profile.
+\end{lemma}
+
+\begin{proof}
+Any distinguished player and $k$-subset of her opponents can be sent to any
+other such pair by a permutation. The same permutation relabels the resource
+pairs, preserving their coefficients and the incidence of each action.
+Thus $h_k$ is well defined. The number choosing $D$ among $n-1$ opponents
+has the binomial probabilities in~\eqref{eq:bern}. To recover the $h_k$,
+divide by $n(1-t)^{n-1}$ for $0<t<1$. The right side is now a polynomial
+in $t/(1-t)$ with coefficients $\binom{n-1}{k}h_k$. If it vanishes on all
+positive reals every coefficient is zero.
+\end{proof}
+
+\subsection{Why the two pure tests miss the bound}
+
+\begin{proposition}\label{prop:seven}
+The two comparisons per player in (15) of~\cite{cg}, even with an optimal
+comparison profile $O$, allow $C(D)/C(O)=141/61>\rho$.
+\end{proposition}
+
+\begin{proof}
+Use seven players and the three types
+\[
+ (0,1,51),\qquad (2,1,2),\qquad (5,2,1).
+\]
+Their $W$-weighted sums of $p,q,r$ are $0,0,-42$, respectively.
+Thus $H(t)=42t(1-t)$. The identity
+\[
+ 7\sum_{k=0}^6 \binom{6}{k}\frac{k(6-k)}5\,t^k(1-t)^{6-k}
+   =42t(1-t)
+\]
+follows from $k(6-k)\binom6k=30\binom4{k-1}$ for $1\le k\le5$.
+By uniqueness in Lemma~\ref{lem:sym} the individual differences are
+\[
+ (h_0,\ldots,h_6)=(0,1,8/5,9/5,8/5,1,0).
+\]
+Both endpoint comparisons hold with equality for every player, yet
+all intermediate counts violate dominance.
+
+For completeness, when $m$ players choose $D$, a type contributes
+\[
+ \frac{W}{\binom{n}{m}}\sum_{a=0}^x\sum_{b=0}^y
+ \binom xa\binom yb\binom{n-x-y}{m-a-b}(a+y-b)^3
+\]
+to social cost, with out-of-range binomial coefficients zero. Indeed,
+by symmetry we may average over a uniform $m$-subset. If it meets $U,V$
+in $a,b$ players, the load is $a+y-b$. Summing the three types gives,
+in order from $m=0$ to $7$,
+\[
+ 61,\quad 69,\quad 561/7,\quad 3263/35,\quad
+ 3747/35,\quad 843/7,\quad 925/7,\quad 141.
+\]
+Hence $O$ is optimal and the ratio is as claimed.
+\end{proof}
+
+This example respects the published $7/3$ bound. It shows why we use
+information from the interior of the interval to sharpen it.
+
+\section{Choosing the three weights}\label{sec:weights}
+
+The midpoint of~\eqref{eq:pqr} is $(p+q)/2-r/4$. To give the quadratic
+coefficient its own weight, combine the three tests as
+\begin{equation}\label{eq:T}
+ T=(A-2G)H(0)+(B-2G)H(1)+4G H(1/2).
+\end{equation}
+A resource with unit monomial latency contributes $Ap+Bq-Gr$ to $T$.
+We seek $L,N>0$ such that this contribution offsets any excess of
+$N x^{j+1}$ over $L y^{j+1}$. In other words, the \emph{slack}
+\begin{equation}\label{eq:S}
+ S_j(x,y,z)=L y^{j+1}-N x^{j+1}+Ap+Bq-Gr
+\end{equation}
+should be nonnegative. If all three test weights are positive, dominance
+then gives
+\begin{equation}\label{eq:sum}
+ 0\le \sum_{e,j}a_{ej} S_j(x_e,y_e,z_e)
+   =L C(O)-N C(D)+T\le L C(O)-N C(D).
+\end{equation}
+Here $x_e,y_e,z_e$ denote the three counts for resource $e$. This is where
+the nonnegative coefficients of the latencies enter the argument.
+
+\paragraph{Finding the ratio.}
+For equality, each positive coefficient must occur at zero slack and
+all three tests must vanish. We can therefore look for load pairs that
+both fix the test weights and allow the three columns $p,q,r$ to cancel.
+Consider the following four rows for $j=2$, $z=0$.
+\begin{equation}\label{eq:rows}
+\begin{array}{c|rr|rrr}
+ \text{type} & x&y&p&q&r\\ \hline
+ 1 & 0&1&-1&-1&0\\
+ 2 & 1&1&3&-3&0\\
+ 3 & 2&1&7&-1&-6\\
+ 4 & 239&87&1192313&8640719&3363456
+\end{array}
+\end{equation}
+To see the role of the large pair, put $a=A/N$ and first impose
+$S_2=0$ at the three small pairs. In order these equations give
+$L=A+B$, $4A-2B=N$ and $8A+6G=8N$. Thus
+\[
+ \frac{B}{N}=2a-\frac12,\qquad
+ \frac{L}{N}=3a-\frac12,\qquad
+ \frac{G}{N}=\frac43(1-a).
+\]
+Minimizing $L/N$ now amounts to choosing $a$ as small as the remaining
+inequalities allow. Each disjoint pair $(x,y)$ gives a linear constraint
+on $a$. In particular the last row gives
+\[
+ \frac{S_2(239,87,0)}N=24933868a-22786138\ge0 .
+\]
+Choosing equality and clearing denominators yields
+\begin{equation}\label{eq:weights}
+\begin{aligned}
+ N&=12466934,& L&=27945740,\\
+ A&=11393069,& B&=16552671,& G&=1431820 .
+\end{aligned}
+\end{equation}
+The weights in~\eqref{eq:T} are $8529429,13689031,5727280$ in that
+order, and $L/N=\rho$. We still must check that no load requires a larger
+value of $a$. The next lemma does this directly, so the choice of the
+four rows requires no assumption about the result of a numerical search.
+
+\section{The integer resource inequality}\label{sec:slack}
+
+\begin{lemma}[Slack and equality cases]\label{lem:slack}
+With~\eqref{eq:weights}, every $j\in\{0,1,2\}$ and all integers
+$x,y\ge0$, $0\le z\le\min(x,y)$ satisfy $S_j(x,y,z)\ge0$.
+If $x>0$, equality holds exactly when $j=2$, $z=0$ and $(x,y)$ is
+one of $(1,1),(2,1),(239,87)$. If $x=0$, equality holds for $j=0$
+at every $y$, and for $j=1,2$ precisely at $y=0,1$.
+\end{lemma}
+
+\begin{proof}
+The constants satisfy
+\[
+ B>A>3G,\qquad B>N,\qquad L>2N,\qquad L-N=3(B-A).
+\]
+We first dispose of the cases that follow from integrality alone,
+then give a separate analysis of the near-equality direction for $x\ge y$.
+
+\paragraph{Constant and linear latencies.}
+For $j=0$, $S_0=(L-N)x$. For $j=1$ we have
+\[
+ S_1=(B-N)x^2+(A-B)xy+By^2+Ax-By+(B-A)z .
+\]
+The last term is nonnegative. Put $F(s)=(L-N)s^2-(B-A)s
+=(B-A)s(3s-1)$, which is positive at every positive integer and zero at
+zero. For $x=y+s$ with $s\ge0$, the terms before $(B-A)z$ equal
+\[
+ F(y)+(L-2N)ys+(B-N)s^2+As .
+\]
+For $y=x+s$ with $s\ge0$ they equal
+\[
+ F(x)+Lxs+Bs(s-1).
+\]
+These formulas give nonnegativity, strictness for $x>0$ and the stated
+zeros at $x=0$.
+
+\paragraph{Quadratic latency with $y\ge x$.}
+Set $e=y-x$. Expanding~\eqref{eq:S} gives
+\begin{align*}
+ S_2={}&(B-A)x(x-1)(3x+1)+e(e-1)\bigl((B+G)e+B-2G\bigr)\\
+      &+2Lx^2e+(A+3B)xe^2-2Bxe\\
+      &+z(B-A)(2x+1)+2(A-3G)e(x-z).
+\end{align*}
+The first line is nonnegative because $x,e$ are nonnegative integers.
+The second line is at least $2Lx^2e+Lxe$ since $e^2\ge e$. The last
+line is nonnegative since $z\le x$. For $x>0$, equality forces $e=0$,
+then $x=1$ and $z=0$. For $x=0$ it is equivalent to $e=0,1$.
+
+\paragraph{Quadratic latency with $x\ge y$.}
+The coefficient of $z$ after expansion is
+\[
+ 2(B-3G)(x-y)+(B-A)(2y+1)>0 .
+\]
+It suffices to take $z=0$, and equality requires this choice.
+The large pair in~\eqref{eq:rows} satisfies $4\cdot239-11\cdot87=-1$.
+Use the integer coordinate $w=4x-11y$, which measures displacement
+from the line of slope $11/4$ in the $(y,x)$ plane. It places the large
+pair just one unit from $w=0$ and retains the restrictions
+\begin{equation}\label{eq:cong}
+ w\ge-7y,\qquad w\equiv y\pmod 4 .
+\end{equation}
+Substitution of $x=(w+11y)/4$ gives $64S_2(x,y,0)=P(y,w)$, where
+\begin{equation}\label{eq:P}
+\begin{aligned}
+ P(y,w)={}&2653917w^3+(38550417y+17181840)w^2\\
+          &+(-1700953y^2+212893216y+136470864)w+R(y),\\
+ R(y)={}&y(60011y^2-12086704y+625081520).
+\end{aligned}
+\end{equation}
+In particular, the leading cubic coefficient on $w=0$ is strictly
+positive. The zero near this line occurs at finite integer loads.
+For the quadratic factor of $R$, the quantity $4ac-b^2$ for
+$ay^2+by+c$ is $3958654803264>0$. Completing the square gives
+$R(y)>0$ for $y>0$. We split the possible $w$ into four ranges.
+
+\medskip
+\noindent\textit{Case 1. $w\ge0$.}
+We split at $y=120$ because the coefficient of $w$ stays positive up
+to this point and the shifted polynomial beyond it admits two positive
+quadratic forms. Indeed $120\cdot1700953<212893216$, so for
+$0\le y\le120$ every coefficient in~\eqref{eq:P} is nonnegative.
+This gives strict positivity if $y>0$ or $w>0$. For $y=120+s$,
+$s\ge0$, we get
+\begin{align*}
+ P(120+s,w)={}&R(120)+316747760s+1189933584w+2653917w^3\\
+ &+(9517256s^2-195335504sw+4643231880w^2)\\
+ &+s(60011s^2-1700953sw+38550417w^2).
+\end{align*}
+For the two forms $as^2+bsw+cw^2$ the values of $4ac-b^2$ are,
+respectively, $138607346754351104$ and $6360555190139$.
+Both forms are positive definite by completing the square.
+Thus $P$ is strictly positive in this range whenever $x>0$.
+
+\medskip
+\noindent\textit{Case 2. $w\le-11$.}
+Put $m=-w$, so $11\le m\le7y$. The sum of the cubic and quadratic terms
+in $w$ is at least
+\begin{align*}
+ &m^2\bigl((38550417-7\cdot2653917)y+17181840\bigr)\\
+ &\hspace{1cm}\ge m\bigl((212893216+6809762)y+136470864+52529376\bigr).
+\end{align*}
+This strictly exceeds $m(212893216y+136470864)$, which bounds the loss
+from the term linear in $w$. The remaining term $R(y)$ is positive.
+
+\medskip
+\noindent\textit{Case 3. $-10\le w\le-2$.}
+Here $y>0$ by~\eqref{eq:cong}. Take the least positive integer $b$
+congruent to $w$ modulo four and put $s=y-b\ge0$. Write
+\[
+ P(b+s,w)=p_0+s(p_1+p_2s+60011s^2).
+\]
+Substitution in~\eqref{eq:P} gives
+\[
+\begin{array}{rr|rrr}
+ w & b & p_0 & p_1 & p_2\\ \hline
+ -10&2&2422111872&2371602496&5282892\\
+ -9&3&3754281984&1852577888&3761972\\
+ -8&4&4233890688&1404210368&2241052\\
+ -7&1&0&1023619408&0\\
+ -6&2&690505600&728733424&-1520920\\
+ -5&3&957962496&504504528&-3041840\\
+ -4&4&1039751040&350932720&-4562760\\
+ -3&1&0&319567968&-6803812\\
+ -2&2&447288704&319477696&-8324732
+\end{array}
+\]
+The minimum of $4\cdot60011p_1-p_2^2$ in these rows is
+$7387541186800>0$. Hence the quadratic in parentheses is positive
+everywhere. Equality requires $s=0$ and $p_0=0$. The two rows
+$w=-7,-3$ give $(x,y)=(1,1),(2,1)$, respectively.
+
+\medskip
+\noindent\textit{Case 4. $w=-1$.}
+Now $y\equiv3\pmod4$ and
+\[
+ P(y,-1)=(y-87)Q(y),\qquad Q(y)=60011y^2-5164794y+1401643.
+\]
+We have $Q(3)=-13552640$ and $Q(83)=-13860480$. Convexity gives
+$Q<0$ throughout $[3,83]$. Also $Q(87)=6287824$ and $Q'(87)=5277120$,
+so $Q$ is positive and increasing from 87 on. The congruence excludes
+every integer strictly between 83 and 87. Thus the product is
+nonnegative at every allowed $y$ and vanishes only at $y=87$, giving
+$x=239$. This exhausts the possibilities.
+\end{proof}
+
+Lemma~\ref{lem:slack} and~\eqref{eq:sum} prove~\eqref{eq:main}. In
+particular the inequality remains valid if $C(O)=0$.
+
+\section{Attainment and the number of players}\label{sec:attain}
+
+The affine construction of Christodoulou and Koutsoupias~\cite[p.~67, (3)]{ck}
+makes players indifferent at each opponent count and then perturbs
+the costs for strict dominance. Here the quadratic term requires a third
+cancellation. The four rows of~\eqref{eq:rows} provide exactly the
+degrees of freedom we need.
+
+\begin{proposition}\label{prop:attain}
+There is a game on 326 players with a weakly dominant profile $D$ and
+an optimal profile $O$ satisfying $C(D)=\rho\,C(O)>0$.
+\end{proposition}
+
+\begin{proof}
+Use the four types from~\eqref{eq:rows} in the construction of
+Section~\ref{sec:symmetry}. Disjoint sets exist since $x+y\le326$ in
+each row. To obtain $H\equiv0$, choose coefficients $W_i$ whose weighted
+sums of $p,q,r$ vanish. Set $W_4=3$ to fix the scale. The column $r$,
+then the difference $p-q$, then the column $p$ give, successively,
+\begin{align*}
+ 6W_3&=3363456W_4,\\
+ 6W_2&=(8640719-1192313)W_4-8W_3,\\
+ W_1&=3W_2+7W_3+1192313W_4.
+\end{align*}
+The resulting vector is
+\[
+ (W_1,W_2,W_3,W_4)=(19794732,1481899,1681728,3).
+\]
+All its entries are positive. By Lemma~\ref{lem:deviation} the three
+cancellations give $H\equiv0$. Lemma~\ref{lem:sym} now gives $h_k=0$
+for every $0\le k\le325$. These are all possible opponent counts,
+and each player has exactly the two actions being compared. Thus either
+action is weakly dominant for every player.
+
+From~\eqref{eq:costs} we get
+\[
+ C(D)=55891480,\qquad C(O)=24933868,\qquad C(D)=\rho\,C(O).
+\]
+Applying~\eqref{eq:main} with this $D$ and an arbitrary profile $s$ gives
+$\rho C(O)\le\rho C(s)$. This proves optimality of $O$.
+\end{proof}
+
+\begin{proposition}[Minimum size]\label{prop:min}
+If $D$ is weakly dominant and $C(D)=\rho\,C(O)>0$, the game has at
+least 326 players.
+\end{proposition}
+
+\begin{proof}
+Both inequalities in~\eqref{eq:sum} must be equalities. Every monomial
+with positive coefficient has zero slack. Also $T=0$, so all three
+nonpositive tests in~\eqref{eq:T} vanish because their weights are
+positive. The endpoint tests force the coefficient-weighted sums of
+$p,q$ to vanish. By~\eqref{eq:pqr}, the midpoint then forces the
+weighted sum of $r$ to vanish too.
+
+At $x=0$ all zero-slack terms in Lemma~\ref{lem:slack} have $p=q$
+and $r=0$. At $x>0$ only the last three rows in~\eqref{eq:rows} are
+possible, with $j=2$, $z=0$. If row~4 were absent, row~3 would give the
+only nonzero $r$, always $-6$, hence would also be absent. Row~2 would
+then give the only nonzero $p-q$, always $6$, and would be absent as
+well. That would leave no positive contribution to $C(D)$.
+Thus some resource has disjoint sets of 239 and 87 users under the two
+profiles, requiring at least $239+87=326$ players.
+\end{proof}
+
+\paragraph{Strict dominance.}
+In Proposition~\ref{prop:attain} add a private resource with latency
+$\epsilon k^2$, $\epsilon>0$, to each $O_i$ only. This increases the
+cost of that action by $\epsilon$ against every opponent profile, so $D$
+becomes strictly dominant. Its cost is unchanged. The new optimum lies
+between $24933868$ and $24933868+326\epsilon$, since no profile gets
+cheaper and we can still use the modified $O$. As $\epsilon$ decreases
+to zero the ratio tends to $\rho$. Conversely, attaining $\rho>1$ at
+positive optimum requires $O\ne D$. With strict dominance a player whose
+actions differ gives a strictly negative contribution to $H(0)$, and
+the others give nonpositive contributions. Then $T<0$ in~\eqref{eq:sum},
+ruling out equality. This completes the proof of Theorem~\ref{thm:main}.
+
+\paragraph{Resource sets beyond the finite model.}
+Even if arbitrary resource sets are allowed, the comparison and the
+minimum-size obstruction still hold whenever $C(D),C(O)$ are finite.
+Group resources by their two user sets under $D,O$. There are finitely
+many such pairs. Discard the group with both sets empty. Every remaining
+resource costs at least each of its coefficients to a user at one of
+the two profiles, since that load is a positive integer. Thus every
+group has finite coefficient sums. Replacing a group by the sum of its
+polynomials preserves each player's costs at all combinations of the
+two actions per player, including every tested deviation. The argument
+uses only these comparisons.
+
+\section{Verification and supporting calculations}\label{sec:checks}
+
+\paragraph{Exact arithmetic.}
+The proof above can be checked by hand. The accompanying scripts in
+\texttt{topics/quadratic-dominance} provide additional arithmetic checks.
+Use the Python standard library with assertions enabled. The first two
+scripts require Python 3.8 or later and the third requires Python 3.9
+or later. From the directory containing the scripts, run the following
+commands.
+\begin{enumerate}
+ \item \texttt{python3 short.py} checks the identities, square tests and
+ nine substitutions of Lemma~\ref{lem:slack}. It reports
+ \emph{short upper certificate passed}, then the two profile costs
+ $55891480,24933868$ and indifference at opponent counts 0 through 325.
+ \item \texttt{python3 check.py} checks another decomposition of the
+ upper bound. Expect 14280 pairs in the finite range, least positive
+ slack 866280 and the same cost and indifference checks.
+ \item \texttt{python3 independent.py} runs a separate calculation from
+ the independent review. Its final line is
+ \emph{All independent exact checks passed.}
+\end{enumerate}
+The first two scripts check polynomial identities on grids of four
+points per variable. This suffices because each variable has degree at
+most three, so repeated univariate interpolation determines the polynomial.
+They share a lower-bound routine that expands
+$(1+K)^2=1+3K+K(K-1)$ for $K$ other users. It counts single users and
+ordered pairs of distinct users directly at each opponent count.
+
+\paragraph{The second decomposition.}
+For $x\ge y>0$ put $s=(x-y)/y$. Grouping~\eqref{eq:S} by total degree
+at $z=0$ gives $S_2=y^3 f(s)+y^2 g(s)+y h(s)$, with
+\begin{align*}
+ f(s)&=L-N+(L-3N)s+(2B-3N)s^2+(B-G-N)s^3,\\
+ g(s)&=-2(B-A)+(6G-2(B-A))s+3Gs^2,\\
+ h(s)&=A-B+(A-2G)s .
+\end{align*}
+At $y=0$ the leading coefficients multiply $x^3,x^2,x$ and are positive.
+For $s\ge2$, shifting each polynomial by 2 gives positive coefficients
+in powers of $s-2$. For $y=120+\ell$ with $\ell\ge0$, the coefficients
+of $S_2/y$ in descending powers of $\ell$ are
+\[
+ f,\qquad 240f+g,\qquad 14400f+120g+h .
+\]
+Each cubic has positive leading and constant coefficients and negative
+discriminant. Hence its unique real root is negative and it is positive
+for $s\ge0$. The remaining range $1\le y<120$, $y\le x<3y$ contains
+$\sum_{y=1}^{119}2y=14280$ integer pairs. Direct evaluation finds the
+three zeros in Lemma~\ref{lem:slack}.
+
+\paragraph{Independent check.}
+For load $K$ and monomial $j$, set $F_j(K)=\sum_{i=1}^K i^j$. Give each
+player a separate mixing probability. The expected value of $F_j$ is
+affine in each probability because the choices are independent.
+Differentiating in one probability fixes that player's two actions in
+turn and subtracts. This gives the resource cost difference since
+$F_j(K+1)-F_j(K)=(K+1)^j$. The derivative on the diagonal, where all
+probabilities equal $t$, sums the individual differences. The independent
+script uses this method to recover~\eqref{eq:pqr}. For the two examples
+it counts the possible splits of the opponents between $U,V$ and their
+complement to recover the load distributions directly.
+
+\paragraph{Lean scope.}
+The Lean theorem \texttt{Congestion.resolution} has the separately
+specified statement \href{https://github.com/ProgramComputer/open-math-research/blob/4577e7a093b6bbac6358e51fef2f9d876c2343ed/topics/quadratic-dominance/lean/CongestionClaim.lean}{\texttt{Congestion.Claim}}.
+It proves~\eqref{eq:main} for all finite games and legal comparison
+profiles, together with a 326-player game attaining equality at a positive
+optimum. Actions are resource membership functions. The load seen by
+a player testing a resource counts the other users plus one. The
+formal construction uses one resource per type and player permutation,
+each with coefficient $W$ for that type. Starting from fixed disjoint
+sets, every pair $(U,V)$ occurs $x!\,y!\,(326-x-y)!$ times. Thus each
+type has total coefficient $326!\,W$, and both profile costs and all
+individual differences are multiplied by $326!$ relative to
+Section~\ref{sec:symmetry}. This avoids division and preserves dominance,
+optimality and the ratio. The formal statement excludes minimum size,
+strict dominance, the seven-player example and the extension to arbitrary
+resource sets. Build and audit details belong to the accompanying
+verification record.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for literature research, proof
+development, exact arithmetic, Lean formalization and manuscript
+preparation. A separate agent reviewed the anonymized mathematical
+argument and wrote the independent checker.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{cg}
+George Christodoulou and Martin Gairing.
+\emph{Price of Stability in Polynomial Congestion Games}.
+ACM Transactions on Economics and Computation 4(2), article~10,
+pp.~10:1--10:17. Published online 31 December 2015, issue dated
+February 2016.
+\href{https://api.crossref.org/works/10.1145/2841229}{doi:10.1145/2841229}.
+See Definition~2.2 on p.~10:5 and \S5, pp.~10:13--10:15.
+
+\bibitem{cg13}
+George Christodoulou and Martin Gairing.
+\emph{Price of Stability in Polynomial Congestion Games}.
+Author manuscript, 10 December 2013, pp.~6--7 and \S5, p.~17.
+See the \href{https://github.com/ProgramComputer/open-math-research/issues/877}{source record of 29 December 2026}
+for links to both passages of the Liverpool copy, \texttt{CG13pos.pdf}.
+Equation~(15) in the discussion refers to the journal version~\cite{cg}.
+
+\bibitem{ck}
+George Christodoulou and Elias Koutsoupias.
+\emph{On the Price of Anarchy and Stability of Correlated Equilibria of
+Linear Congestion Games}. In Algorithms -- ESA 2005, Lecture Notes in
+Computer Science 3669, Springer, 2005, pp.~59--70.
+\href{https://api.crossref.org/works/10.1007/11561071\_8}{doi:10.1007/11561071\_8}.
+See p.~67, equation~(3), and the
+\href{https://cgi.di.uoa.gr/~elias/papers/paper-ck05b.pdf\#page=6}{author manuscript},
+14 February 2005, pp.~6--7.
+\end{thebibliography}
+\end{document}

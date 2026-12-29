@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/quadratic-dominance-check/*.txt
             ${{ runner.temp }}/quadratic-dominance-check/*.log
             ${{ runner.temp }}/quadratic-dominance-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/quadratic-dominance/export.json "$RUNNER_TEMP/quadratic-dominance-check/summary.json"
+          cmp topics/quadratic-dominance/statement.txt "$RUNNER_TEMP/quadratic-dominance-check/statement.log"
