@@ -1,0 +1,61 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "39f69b9bd770de3a7218e40ef9f6139f0f1513f9d5577841a901ff061e33cf64",
+    "blind-review.md": "cff9a9ed2253cf896c276ce2cc3bcda9c342f94f186de099874b5fb8719e0092",
+    "export.json": "aa7e9e3e85755aed802810c70c76a0ae5c4da650975878fbf18bb29df3c18633",
+    "lean/FixedClaim.lean": "629abd240098209616edb93d0fbc1877912dc42394305785ed2c9796ac3c75b8",
+    "lean/FixedCoins.lean": "8f81a4e37843b259109c0f6390676dec86a9acfbc30f27fabc6f5b140fd52dd1",
+    "lean/FixedFluid.lean": "e53c24bf3a98e4d48abf76ce0aa0c3cc85ad780820602bfe898c219a2c0004a0",
+    "lean/FixedGains.lean": "4c967fe2e47f6bcf528701c1c4fa854ee3bc483ccab2d7ce616b0ed31b51d2a0",
+    "lean/FixedLoss.lean": "c24fd76b4f8df32f6a348b5077172e3ff6fce46ed3b7c104938d4f74daaf625a",
+    "lean/FixedMixing.lean": "1b636032693aee4eb0613dd55674e183a3c0cafae03386cb9e81d03fc2ce2c92",
+    "lean/FixedModel.lean": "d0f9526c94e8b4bbb4c016acdeb98646fa332f548b0297b487fceeb6d0b1a90b",
+    "lean/FixedResolution.lean": "3ef7ef364839b7b44ed5423d4930f8f2fcd2f86ee543c8b7e100c7a095e250b4",
+    "lean/FixedSafe.lean": "071709691a6f04a573b1c6df328ea7fef504205dc1f2f80f75850380f83082f7",
+    "lean/verify.sh": "ad7ce4881e9e21659fb1c9eb319e702b4bf29f63c04c5032ec8f9e169ba13329",
+    "literature.md": "a14d09d9fb5d9f5724786abccfb0c385532c666b7653ed440ed51177a22924e3",
+    "review/finite-review.md": "84517507490707c18ec0a5f629167e91bb75c5809683ae79b474755e3ae03b15",
+    "review/finite.py": "cabee1755692bdb119e14eeeac5a9f72ee9442c53c7d3745d07adec790b7cbe2",
+    "review/reproduce.py": "754e0fb8df9836cba9e3a7643d1d104c019fc47d9355acffc08c3c583a97a0fe",
+    "review/spec-review.md": "91bfa828761f42d8c73737d19b44bcddc300c6102e1d8d42d75c9ed0578e95ee",
+    "review/statement-review.md": "68c4b55ba4c02a78cfff75d5ee016b5383ee6729d5cb91543a0e047b79e72fdf",
+    "statement.txt": "0f93c831c6c7e49f4b92304172cf76e4ed4da3fa890fde5ca674b0ee5e9eb1fa",
+    "verification.md": "25e94fef1860b0ea39f75376d7d59decee1813c487e62151e542c5e7f0185a0d"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{eq:claim}",
+    "\\label{thm:main}",
+    "\\label{lem:drift}",
+    "\\label{thm:quantile}",
+    "\\label{prop:prices}",
+    "\\label{prop:tight}",
+    "\\rho_4=1/4",
+    "35/36",
+    "15/16",
+    "3/16",
+    "FixedArm.resolution",
+    "FixedArm.Separation",
+    "OpenAI Codex",
+    "EDGE-Public",
+    "e0d6e46dfac3c180f3fc95bdf736907bf8f8a02f",
+    "2511.08097v2",
+    "2402.05689v4",
+    "2405.17882v3",
+    "gast25a",
+    "are paper arguments",
+    "an optimal zero terminal multiplier"
+  ],
+  "excluded": [
+    "verification pending",
+    "first disproof",
+    "universally optimal"
+  ],
+  "files": {
+    "paper.pdf": "32b7e207ad7ea31b5c260ed2fd0121410294cbc643316a86c81a99f252c6318d",
+    "paper.tex": "285ae7242dc21516e9ccb5af8d6033f5e35ec3ec15aeff6c658a72e837b4fe79"
+  }
+}
