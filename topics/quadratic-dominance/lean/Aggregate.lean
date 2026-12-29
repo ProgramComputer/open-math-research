@@ -17,6 +17,7 @@ def atLoad (D : Profile I E) (e : E) (j : ℕ) :=
 def testTerm (D O : Profile I E) (t : ℝ) (e : E) (j : ℕ) :=
   effect (count (col D e)) (count (col O e)) (count (both (col D e) (col O e))) j t
 
+omit [DecidableEq I] in
 lemma collect (g : Game I E) (v : I → E → ℕ → ℝ) :
     ∑ i, bill g (v i) = bill g (fun e j => ∑ i, v i e j) := by
   unfold bill
@@ -45,6 +46,7 @@ lemma total_bill (g : Game I E) (D : Profile I E) : total g D = bill g (atLoad D
     · have eq : seen D i e = count (col D e) := by
         rw [← bitsum,← add_sum_erase _ _ (mem_univ i)]
         simp only [col,h,bit,ite_true,seen]
+        rfl
       rw [eq]
       rfl
     · simp [bit,h,col]
@@ -80,6 +82,7 @@ lemma mixed_bill (g : Game I E) (D O : Profile I E) (t : ℝ) :
   apply sum_congr rfl
   intro j hj
   have h : j ≤ 2 := by have := mem_range.mp hj; omega
+  change g.coeff e j * avg t (fun b => ∑ i, v b i e j) = _
   rw [avg_sum t univ (fun i b => v b i e j)]
   simp only [v,avg_mul]
   exact congrArg (fun x => g.coeff e j * x) (resource_test (col D e) (col O e) j h t)
