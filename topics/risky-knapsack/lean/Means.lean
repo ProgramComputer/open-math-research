@@ -45,6 +45,7 @@ theorem retention {A : Finset (Fin n)} {r : ℝ} {b : Fin n → ℝ}
     0 ≤ b j ∧ b j ≤ 1 ∧ (j ∈ A → b j ≤ G.chance j) := by
   induction h with
   | stop A r =>
+    dsimp only
     by_cases hj : j ∈ A
     · rw [ite_eq_left hj]
       exact ⟨le_rfl, zero_le_one, fun _ => G.chance_nn j⟩
