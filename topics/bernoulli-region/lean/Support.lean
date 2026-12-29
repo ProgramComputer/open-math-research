@@ -17,7 +17,7 @@ theorem Rate.score_deriv (hr : Rate r) (a : ℝ) (hb : 0 < b) :
   refine ((hr.ord_deriv hb).add ((hr.base_deriv hb).const_mul (weight r a))).congr_deriv ?_
   ring
 
-theorem Rate.left (hr : Rate r) (ha : 0 < a) :
+theorem Rate.left (hr : Rate r) (_ha : 0 < a) :
     StrictMonoOn (score r a) (Icc 0 a) := by
   apply strictMonoOn_of_deriv_pos (convex_Icc _ _) ((hr.score_cont a).mono Icc_subset_Ici_self)
   intro b hb
@@ -37,7 +37,7 @@ theorem Rate.tangent (hr : Rate r) (ha : 0 < a) (hb : 0 ≤ b) :
     score r a b ≤ score r a a := by
   rcases le_total b a with h|h
   · exact (hr.left ha).monotoneOn ⟨hb,h⟩ (right_mem_Icc.mpr ha.le) h
-  exact (hr.right ha).antitoneOn le_rfl h h
+  exact (hr.right ha).antitoneOn (mem_Ici.mpr le_rfl) (mem_Ici.mpr h) h
 
 theorem Rate.reach (hr : Rate r) {m : ℝ} (h0 : base r 0 < m) (hm : m < 1) :
     ∃ b, 0 < b ∧ base r b = m := by
@@ -68,7 +68,6 @@ theorem Rate.tip (hr : Rate r) (ha : 0 < a) :
     have hx : bend r a * C a = C a + (1 + 1 / L a) * (X s - X a) := by
       change (1 + ((1 + 1 / L a) / C a) * (X s - X a)) * C a = _
       field_simp
-      ring
     rw [hx]
     apply (mul_lt_mul_iff_of_pos_left hl).mp
     have he : L a * (C a + (1 + 1 / L a) * (X s - X a)) - L a * C s =
