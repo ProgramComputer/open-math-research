@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the conjectured upper bound and its improvement to $1+1/e$.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25744278.svg)](https://doi.org/10.5281/zenodo.25744278)
+
 [Manuscript](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 In [Barak and Talgam-Cohen, §4, Remark 2, p. 11](https://arxiv.org/pdf/2602.24042v2#page=14), an adaptive policy inserts items of independent random sizes into a unit knapsack. Overflow forfeits all value. Write $\Phi(1)$ for fractional knapsack with the authors' effective values and mean truncated sizes. They asked whether the adaptive optimum is at most $3\Phi(1)/2$.
