@@ -17,8 +17,9 @@ lemma cv : Valid C := rows.2.2.1
 
 lemma advance_ok {b : Vec} (hb : Valid b) : Valid (advance b) := by
   obtain ⟨hx,hy,hz,hs⟩ := hb
-  unfold Valid advance
-  norm_num [A,B,C]
+  refine ⟨?_,?_,?_,?_⟩
+  all_goals unfold advance
+  all_goals norm_num [A,B,C]
   all_goals linarith
 
 lemma concavity : Concave := by
@@ -91,7 +92,6 @@ lemma tail_test {g : ℝ} {h : Vec}
     simp only [blend,dot]
     ring
   rw [lin,lin]
-  dsimp only at e
   linarith only [e,pos,j]
 
 end Monitor

@@ -18,4 +18,7 @@ build MonitorClaim
 "$tools/leanexport" MonitorClaim -- Monitor.Claim > statement.ndjson
 rc=0
 build Geometry || rc=1
+build Costs || rc=1
+build Service || rc=1
+build Comparison || rc=1
 exit "$rc"
