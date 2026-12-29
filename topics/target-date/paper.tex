@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The competitive ratio of PackFirstOrDelay for online target date assignment}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PFD}{\mathrm{PFD}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\gap}{\Delta}
+\raggedbottom
+\title{The competitive ratio of PackFirstOrDelay\\for online target date assignment}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An arriving item must be assigned at once to one of the next
+$\delta$ dates. Each date costs the minimum number of unit bins needed
+for its items. PackFirstOrDelay chooses the earliest date on which the
+item costs nothing extra, falling back to the deadline. We show that
+its competitive ratio is two over all common window lengths, matching
+PackTogetherOrDelay. For every fixed $\delta\ge2$ the comparison
+changes. PackFirstOrDelay then has ratio strictly below two, with
+a gap of order $1/\delta$. These results distinguish two readings of
+a conjecture of Heinz, Krumke, Megow, Rambau, Tuchscherer and Vredeveld.
+\end{abstract}
+
+\section{Which guarantee improves?}
+
+Booking a service date commits an operator to a day, even when the
+operator can still reorganize all the work on that day. A simple
+rule groups requests on a date already in use. A more selective
+rule tests whether a booking would raise that day's cost. Does
+performing this extra optimization improve the worst-case guarantee?
+
+We use the online target date assignment model of Heinz et al.\
+\cite[\S1, p.~3 and \S2.1, pp.~6--7]{memo}. Requests arrive in a
+finite sequence, in nondecreasing order of integer release times.
+A request of size $x\in(0,1]$ released at $t$ must be assigned
+immediately and irrevocably to a target date from
+$\{t+1,\ldots,t+\delta\}$, where $\delta$ is a common positive
+integer. Requests with equal release times are processed in sequence
+order, as in the six-request example in \cite[p.~7]{memo}.
+Each target date has unlimited unit bins. Its cost is the minimum
+number of bins needed to pack its items without splitting them.
+The total cost is the sum over dates. Only the date is committed
+online. The items at a date can be repacked to optimality.
+
+\emph{PackTogetherOrDelay} (PTD) uses the earliest feasible date
+already in use, or the deadline $t+\delta$ if there is none.
+\emph{PackFirstOrDelay} (PFD) uses the earliest feasible date
+already in use at which adding the item leaves the optimal bin
+count unchanged. If no date passes that test, PFD uses the deadline.
+
+For a nonempty sequence $I$ let $\OPT(I)$ be the least total cost
+of any feasible assignment with advance knowledge of the input.
+Write
+\[
+ C_\delta=\sup_I\frac{\PFD(I)}{\OPT(I)}
+\]
+for a fixed window length. There is no additive constant.
+For $\delta=1$ both rules are optimal. For $\delta\ge2$ the PTD
+ratio is two \cite[Theorem~3]{memo}. Immediately after that result
+the authors conjecture that PFD has a better performance guarantee
+than PTD \cite[p.~7]{memo}. The same question appears after
+Theorem~2.3 of \cite[p.~5]{berlin}. Heinz later discussed the
+lack of a competitive comparison and the more favorable evidence
+under a particular stochastic model \cite[pp.~94--95]{thesis}.
+
+\begin{theorem}\label{thm:main}
+For every integer $\delta\ge2$,
+\[
+        2-\frac{2}{\delta}\ \le\ C_\delta\
+        \le\ 2-\frac{1}{3000\delta}.
+\]
+Consequently $\sup_{\delta\ge2} C_\delta=2$. The supremum remains
+two even if all release times in each input must be distinct.
+\end{theorem}
+
+The conjecture is true for each fixed window length $\delta\ge2$. There is
+no strictly better constant valid uniformly over all common window
+lengths. The distinction matters even though every nonempty finite
+input has ratio strictly below two. The theorem determines the order
+of $2-C_\delta$. We do not determine its best leading constant or
+the exact values of $C_\delta$ in general.
+
+\paragraph{Proof outline.}
+Call a release \emph{paid} if the assignment increases the cost.
+We give an input with two paid releases per group of three items.
+Offline one can move a small item forward by one group. Each such
+move reduces the time between the two paid releases by one, so the
+construction needs a long window to continue.
+
+Next we show that consecutive dates with overlapping windows
+force enough volume for the factor two bound. Near equality requires
+successive loads to alternate almost exactly about one half. We show
+that this cannot persist for many dates. When loads are far from one
+half, a forward move of the kind in our construction becomes necessary.
+When loads are near one half, the order in which the algorithm tests
+dates prevents even a short sequence of the required moves. The proof
+uses exact repacking both to exclude certain moves and to account for
+dates with many bins.
+
+\section{A family approaching two}\label{sec:family}
+
+Fix $n\ge1$ and put $\delta=n+1$. For $1\le i\le n$ let
+\[
+ r_i=4^{i-n-1},\qquad a_i=(i-1)\delta,\qquad
+ b_i=a_i+\delta-i .
+\]
+Release the following three items in the indicated order.
+\[
+\begin{array}{c|ccc}
+ \text{item}& L_i&E_i&H_i\\ \midrule
+ \text{size}& r_i/2&3r_i/4&1-r_i\\
+ \text{release}&a_i&b_i&b_i
+\end{array}
+\]
+The sizes are chosen so that $L_i$ and $H_i$ fit together with
+$E_{i-1}$ but fail to fit with $E_i$. The geometric growth also
+prevents the next small items from filling a bin containing $H_i$.
+
+\begin{proposition}\label{prop:family}
+PFD uses $2n$ bins and the optimum is $n+1$.
+\end{proposition}
+\begin{proof}
+In group $i$ the date of $L_{i-1}$ has expired, since
+$a_i=a_{i-1}+\delta$ for $i>1$. If still available, the date holding
+$H_{i-1}$ has residual capacity $r_{i-1}=r_i/4$, too small for
+any of the three new items. All still earlier dates have expired.
+Starting with no dates in use, induction now gives the following
+assignments. PFD puts $L_i$ at $a_i+\delta$. At $b_i$ this date
+is still feasible and takes $E_i$ for free, since $5r_i/4\le5/16$.
+Adding $H_i$ would raise the load to $1+r_i/4$, so $H_i$ takes
+its own deadline $b_i+\delta$.
+
+Offline, at date $b_i+1$ put $L_i,H_i$ and, if $i>1$, $E_{i-1}$
+in a single bin. The date works because $b_i<a_i+\delta$ and
+$b_i-b_{i-1}=\delta-1$. Even with the extra item the load is
+$1-r_i/2+3r_i/16<1$. Give $E_n$ its own bin at its deadline.
+Total volume $n+\sum_i r_i/4$ exceeds $n$, proving optimality.
+\end{proof}
+
+For example, for $n=3$ the two release times in each group are
+$(0,3),(4,6),(8,9)$. The offline packing moves the extra items
+released at 3 and 6 to dates 7 and 10 respectively. These dates are
+exactly their deadlines. This is why the offsets $b_i-a_i$ decrease.
+
+The ratio is $2n/(n+1)=2-2/\delta$. A variant eliminates ties.
+Set $\delta=2n+1$ and keep $r_i$ and $a_i$ as given by the same
+formulas. Release $E_i$ at $a_i+2(n-i)+1$ and $H_i$ one time
+unit later, at $c_i$. All three releases lie strictly before
+$a_i+\delta$, in increasing order. PFD assigns $H_i$ to its
+deadline $c_i+\delta$. Take the offline date $c_i+1$.
+Since $c_i-c_{i-1}=\delta-2$, this is exactly the deadline of
+$E_{i-1}$. The packing and the volume argument are unchanged.
+
+\section{A strict bound on each finite input}\label{sec:runs}
+
+We index used PFD dates by their \emph{origin} $a$, the target date
+minus $\delta$. The target date $a+\delta$ first comes into use at
+time $a$, because only the deadline rule can activate an unused
+date. Items assigned there at release time $a$ are its \emph{initial
+items}. We call items assigned later its \emph{fillers}. Let $k_a$
+be the optimal bin count of the initial items. All fillers pass the
+zero-increase test, so the final count is exactly $k_a$.
+
+The origins are ordered integers. Partition them into maximal
+\emph{runs} with successive differences less than $\delta$. In a
+run whose final origin is $z$, retain just the items assigned to
+its dates and released by time $z$, inclusive. Retention is only a
+device for counting volume. It keeps all initial items, leaves
+each $k_a$ unchanged and includes all items present at any test
+in the run up to time $z$. Items retained from distinct runs cannot
+share an offline bin, since their release times differ by at least
+$\delta$.
+
+Let $V_a$ be the retained volume at origin $a$ and $v_a=V_a/k_a$.
+Call $v_a$ the mean load of that date. It is at most one.
+
+\begin{lemma}\label{lem:adj}
+If $a<b<a+\delta$ are origins and $x$ is any initial size at $b$,
+then $v_a+x>1$. If $k_a\ge2$, then $v_a>1/2$.
+\end{lemma}
+\begin{proof}
+At release $b$ the date $a+\delta$ was feasible and earlier than
+$b+\delta$. The request of size $x$ failed its zero-increase
+test there. In an optimal packing of the then present items at
+$a+\delta$, every one of the $k_a$ bins therefore has load
+greater than $1-x$. Their items are retained. For the second
+assertion take an optimal packing at $a$ after retention. Any two
+bins have total load greater than one, since otherwise they could
+be merged. Averaging over pairs proves the assertion.
+\end{proof}
+
+For each run write down the list consisting of $k_a$ copies of
+$v_a$ for each successive origin $a$. Every two consecutive entries
+sum to more than one. For distinct origins this follows from
+Lemma~\ref{lem:adj}, since the initial items at $b$ number at least
+$k_b$, so $v_b$ is at least their minimum size.
+
+\begin{proposition}\label{prop:uniform}
+Write $N=\PFD(I)$, $M=\OPT(I)$, and $R$ for the number of runs.
+Then $\gap=2M-N\ge R$. In particular $\PFD(I)<2\OPT(I)$ for every
+nonempty sequence.
+\end{proposition}
+\begin{proof}
+A run with $k$ entries has volume strictly greater than
+$\lfloor k/2\rfloor$, by pairing consecutive entries starting at the
+first, using positivity if $k=1$. Offline it needs at least
+$\lfloor k/2\rfloor+1$ bins. Twice this is at least $k+1$, and
+different runs require disjoint sets of bins.
+\end{proof}
+
+Together with Proposition~\ref{prop:family}, this proves the exact
+uniform ratio, including the assertion about distinct releases.
+
+\section{What near equality would require}\label{sec:error}
+
+It remains to obtain a positive gap depending only on $\delta$.
+Fix an optimal offline packing and remove all items discarded in the
+retention step, keeping even bins that become empty. Let $V=\sum_a V_a$.
+The total remaining free space over these $M$ bins is $M-V$.
+
+For each adjacent pair $u,v$ in a run list, call $u+v-1$ its
+\emph{excess}. Write $E$ for the sum of all these positive quantities.
+In a list of length $k$ the adjacent sums count its volume twice
+except for the first and last entries. Thus its excess is at most
+twice its volume minus $k-1$, even for $k=1$. Consequently
+\begin{equation}\label{eq:budget}
+ E+(M-V)\le 2V-N+R+M-V\le\gap+R\le2\gap .
+\end{equation}
+To use this estimate we also need many distinct origins when the
+ratio is close to two.
+
+\begin{lemma}\label{lem:dates}
+If $D$ is the number of distinct origins, then $N\le7\gap+8D$.
+\end{lemma}
+\begin{proof}
+Let $p_a$ count initial items larger than $1/2$ at $a$. Pack each
+alone and pack the remaining initial items in nonincreasing order
+using the first bin that fits, opening a new one when necessary.
+Among these latter bins, all but at most one have load greater than
+$2/3$. Otherwise the first item of a later bin of load at most
+$2/3$ failed to fit an earlier such bin, so it exceeds $1/3$.
+At that time all items in the earlier bin were at least as large.
+There could be only one of them, in which case the new item of
+size at most $1/2$ would fit.
+
+This feasible packing gives
+$k_a\le p_a+\tfrac32(V_a-p_a/2)+1$.
+Since $\sum_a p_a\le M$ and $V\le M$, summing yields
+$4N\le7M+4D$. Substitute $2M=N+\gap$.
+\end{proof}
+
+Charge the unused space of each nonempty offline bin to the earliest
+PFD origin represented among its retained items. Ignore empty bins
+for this charge. For an interval of consecutive origins in one run,
+add these charges to the excesses of adjacent list entries both
+belonging to the interval. Call this sum the \emph{error} of the
+interval. Errors of disjoint intervals sum to at most $2\gap$
+by \eqref{eq:budget}.
+
+\begin{proposition}\label{prop:block}
+Every interval of $12\delta$ consecutive origins in one run has
+error at least $\eta=1/30$.
+\end{proposition}
+
+We prove the proposition in stages. Suppose such an interval has
+error less than $\eta$. Number its \emph{distinct} origins from
+1 through $12\delta$ for indexing, keeping the actual times
+$a,b,\ldots$ for comparisons of release dates. Write $v_*$ for
+the mean load at its first origin. Our choices of $12\delta$ and
+$\eta$ provide room at each end for time windows and keep the
+total error smaller than the gaps used below.
+
+We now choose \emph{representatives} from the initial items at
+each origin except the first of the interval. At a one-bin date
+choose the first item and include all its other items, even those
+released at the very same time, among the fillers for the rest of
+the proof. At a date with two or more bins choose all its initial
+items. This convention distinguishes small additions from the item
+that first activates a one-bin date.
+
+\begin{lemma}\label{lem:initial}
+At each of these origins there are exactly $k_a$ representatives.
+The sum of retained filler sizes over all these origins is less
+than $\eta$. At an origin with $k_a=1$, the representative size
+lies in $[v_a-\eta,v_a]$. At an origin with $k_a\ge2$, every
+representative size lies in $[1/2-\eta,1/2+2\eta]$.
+\end{lemma}
+
+\begin{proof}
+Let $p$ be the predecessor of $a$ and $e_a=v_p+v_a-1$. By
+Lemma~\ref{lem:adj}, every initial size at $a$ exceeds $v_a-e_a$.
+For $k_a=1$ this gives the asserted size bound and leaves less
+than $e_a$ for fillers.
+
+Now write $k=k_a\ge2$ and $h_a=(k-1)(2v_a-1)$. This is the sum
+of excesses inside the $k$ copies of $v_a$. In particular
+\[
+ 0<V_a-k/2=k(v_a-1/2)\le h_a<\eta .
+\]
+Every initial item has size greater than $1/2-e_a$. If $p'$ of
+them are larger than $1/2$ and $r$ are at most $1/2$, then
+$k\le p'+\lceil r/2\rceil$, by pairing the latter. For $r\ge2$
+this implies
+\[
+ V_a-k/2>\tfrac12\lfloor r/2\rfloor-r\eta
+           \ge \tfrac12-3\eta>\eta ,
+\]
+where $r\le3\lfloor r/2\rfloor$. Thus $r\le1$. With $k+1$ or
+more initial items their volume would exceed $(k+1)/2-e_a$,
+again impossible. Hence there are exactly $k$. Their total
+shortfall below $1/2$ per item, summed only over the items below
+$1/2$, is at most $e_a$. The total volume above these half units,
+including fillers, is therefore at most $h_a+e_a$.
+This gives both the size bound and the required filler bound on
+summing, since all the $h_a$ and $e_a$ count disjoint excesses.
+\end{proof}
+
+We use the following three observations repeatedly.
+
+\begin{enumerate}
+\item Along the part of the run list in our interval, an entry $v$ is followed by $1-v+e$,
+where $e$ is their excess. Iteration shows that each entry differs
+by less than $\eta$ from $v_*$ or $1-v_*$ according to parity.
+
+\item Call the origins with indices $2\delta+1$ through $10\delta$
+the \emph{interior}. Any offline bin containing a retained item from
+an interior origin contains only items with origins in our interval,
+excluding the first. Indeed an item released at $t$ assigned by PFD
+to origin $a$ has $a\le t<a+\delta$. Releases of items sharing an
+offline bin differ by less than $\delta$. Thus their origins differ
+by at most $2\delta-2$, also an upper bound on the difference of
+their indices. Such an offline bin has free space less than $\eta$,
+since the charge for it is inside the interval.
+
+\item A filler cannot go to a later date while an earlier used date
+is feasible and has mean load at most $1-\eta$, provided that
+the filler is smaller than $\eta$ and we are within the retained
+part of the same run. Indeed the earlier date has finished receiving
+its initial items, and in an optimal packing at the test at least
+one bin has load at most the retained average. The filler fits there.
+This applies also to an extra initial item reclassified as a filler.
+\end{enumerate}
+
+We refer to an offline bin with exactly two representatives as a
+\emph{pair}. It may contain fillers too. Its endpoints are the origins
+of its representatives, which are their actual release times.
+The two endpoints are distinct. Otherwise two initial items at
+one origin would fit together, contradicting the minimality of
+$k_a$ for exactly $k_a$ initial items there. We only use this
+observation at origins covered by Lemma~\ref{lem:initial}.
+
+\begin{lemma}\label{lem:transfer}
+Suppose a pair has endpoints $a<b$ in the interval, excluding the
+first origin, and representative sizes $q_a,q_b$. Then $k_a=1$.
+Before the arrival of $q_b$, PFD has sent to $a+\delta$ fillers
+of total size greater than $1-q_a-q_b$. At least one of these
+fillers belongs to a different offline bin.
+\end{lemma}
+
+\begin{proof}
+The pair gives $b<a+\delta$ and $q_a+q_b\le1$. If $k_a\ge2$,
+place these two items together for the PFD test at time $b$.
+Give each other representative at $a$ its own bin and put all
+fillers already received at $a$ with any one of those other
+representatives. This fits because $1/2+2\eta+\eta<1$. The bin
+count would stay $k_a$, contradicting PFD's choice of the later
+date for $q_b$. Hence $k_a=1$. The failed test in that single bin
+requires more filler volume than the free space left by $q_a,q_b$.
+It cannot all stay with the pair offline.
+\end{proof}
+
+\section{Excluding a long interval of small error}
+
+\subsection{Loads near one half}
+
+Suppose $|v_*-1/2|\le1/12$. Then all the mean loads differ from
+$1/2$ by at most $1/12+\eta$. By Lemma~\ref{lem:initial} the
+representatives have sizes between $7/20$ and $13/20$. Every
+offline bin touching the interior is a pair. Three representatives
+would overflow it, while one or none together with all available
+fillers would leave free space greater than $\eta$.
+
+Here is the obstruction to moving the excess filler of
+Lemma~\ref{lem:transfer}. For any pair with endpoints $a<b$,
+every filler at $a$ must wait for the preceding date to expire,
+by observation 3. At least one such filler occurs by time $b$.
+Thus
+\begin{equation}\label{eq:order}
+       p+\delta\le b<a+\delta
+       \quad\text{for every earlier origin }p<a
+       \text{ in the interval}.
+\end{equation}
+In particular pairs with successively later first endpoints have
+strictly later second endpoints.
+
+Choose a representative at index $6\delta$. It belongs to a pair
+$(a,b)$, and both endpoints are interior, since they are less than
+$\delta$ apart. Write $F$ for the fillers at $a$ already present
+when $q_b$ arrives. Consider another offline pair $(c,d)$ receiving
+some member of $F$. Its endpoints lie within the interval,
+excluding the first origin, by observation 2. We claim
+\begin{equation}\label{eq:cross}
+                    a<c<b<d .
+\end{equation}
+Indeed the filler was released after all earlier target dates in the interval became
+infeasible, ruling out $c<a$. The case $c=a$ is impossible since
+$k_a=1$. If $c>b$, then $d\ge b+\delta$ by \eqref{eq:order},
+too late for the filler released by $b$. If $c=b$, then
+Lemma~\ref{lem:transfer} forces $k_b=1$, but its sole representative
+already belongs to $(a,b)$. Finally $d\ge a+\delta>b$.
+
+There is at most one such receiving pair. Suppose two had first
+endpoints $a<c_1<c_2<b$ and last endpoints $d_1,d_2$. Equal first
+endpoints are impossible by Lemma~\ref{lem:transfer}. By
+\eqref{eq:order},
+\[
+        a<c_1<c_2<b<a+\delta\le d_1<c_1+\delta\le d_2<c_2+\delta.
+\]
+While the date of $a$ is feasible no filler can go to $c_1$.
+Thus $q_{c_1}+q_{c_2}>1$, or $q_{c_2}$ could have joined
+$q_{c_1}$. Similarly, while the date of $c_2$ is feasible no
+filler can go to $d_1$. Thus $q_{d_1}+q_{d_2}>1$. This last
+argument works also for multiple bins at $d_1$, by keeping the
+other representatives in their own bins. Adding gives more than
+two units in the two offline pairs, a contradiction.
+
+By Lemma~\ref{lem:transfer} there must be one receiving pair
+$(c,d)$. The order in \eqref{eq:cross} gives
+\[
+ c<b<d<c+\delta<b+\delta.
+\]
+Until $q_d$ arrives, the date of $c$ prevents fillers at $b$.
+At that arrival the date of $b$ is feasible. If $q_b+q_d\le1$,
+place these items together and keep the other representatives of
+$b$ in singleton bins. This would pass the zero-increase test.
+Hence $q_b+q_d>1$. But $q_c$ failed
+to fit at $a$ even before $q_b$ arrived. It follows that
+\[
+ \sum_{x\in F}\mathrm{size}(x)>1-q_a-q_c
+              >(1-q_a-q_b)+(1-q_c-q_d).
+\]
+This exceeds all the space for $F$ in its only two possible offline
+bins. Thus the interval cannot occur in this case.
+
+\subsection{Alternating high and low loads}
+
+Suppose $|v_*-1/2|>1/12$. The run list alternates between loads
+below $9/20$ and above $11/20$, by observation 1. No entry can
+repeat consecutively, so every date in the interval uses one bin.
+Call these origins low and high, respectively. Each high
+representative exceeds $11/20-\eta>1/2$. Two low origins are
+separated by at least $\delta$, since otherwise the later low
+representative could fit at the earlier one. Thus no offline bin
+can contain two low representatives or two high ones. An offline
+bin touching the interior must contain a high representative,
+since a low representative and all available fillers together
+would leave more than $\eta$ unused.
+
+In particular every interior low representative pairs with one of
+its two neighboring highs. A more distant high lies beyond another
+low, hence outside its window. Index a consecutive stretch in the
+interior as
+\[
+       A_0,\ B_0,\ A_1,\ B_1,\ A_2,\ B_2,\ \ldots,\ A_{\delta+2},\ B_{\delta+2},
+\]
+where $A_i$ are the low origins and $B_i$ the high ones. This
+stretch exists because the interior has $8\delta$ origins and
+$2\delta+6$ suffice after choosing a low starting point.
+Each filler displaced below comes from an interior origin.
+Its receiving offline bin therefore contains a high representative.
+Once $A_i$ pairs to its right with $B_i$, each subsequent
+$A_{i+1}$ must also pair to its right because $B_i$ is taken.
+
+If $A_1$ pairs left with $B_0$, then $A_2$ must pair right.
+Indeed, by Lemma~\ref{lem:transfer}, a filler sent to $B_0$
+by time $A_1$ must move to a different bin offline.
+The date of $A_0$ must already have expired by the time of that
+filler, by observation 3. Thus no earlier high can share the filler.
+No high from $B_2$ onwards is possible either, since
+$A_2\ge A_1+\delta$. The only remaining high is $B_1$, which
+cannot then be paired with $A_2$, too late for the filler.
+
+Thus all pairs $(A_i,B_i)$ for $2\le i\le\delta+2$ go right.
+For each $3\le i\le\delta+1$, a filler assigned to $A_i$ by
+time $B_i$ must change bins offline. It cannot go to $B_{i-1}$
+since that high pairs with $A_{i-1}$, at least $\delta$ before
+$A_i$. All still earlier highs are excluded as well.
+Nor can it go to any high after $B_{i+1}$. Any such high in the
+interval lies beyond another low that is at least $\delta$ later
+than $A_{i+1}>B_i$.
+Thus it must go to $B_{i+1}$. Its release by $B_i$ forces
+$B_{i+1}< B_i+\delta$. As $A_{i+1}\ge A_i+\delta$, this gives
+\[
+               B_{i+1}-A_{i+1}<B_i-A_i .
+\]
+The $\delta$ offsets for $3\le i\le\delta+2$ are strictly decreasing
+positive integers less than $\delta$, which is impossible.
+This proves Proposition~\ref{prop:block}.
+
+\section{The fixed-window bound}
+
+Partition every run into disjoint blocks of $12\delta$ distinct
+origins, leaving at most one shorter remainder per run.
+By Proposition~\ref{prop:block} and \eqref{eq:budget}, there
+are at most $2\gap/\eta=60\gap$ full blocks. Since $R\le\gap$,
+\[
+      D<12\delta(60\gap+R)\le732\delta\gap.
+\]
+Lemma~\ref{lem:dates} gives
+\[
+       2M=N+\gap\le8\gap+8D<6000\delta\gap.
+\]
+Thus $N/M=2-\gap/M<2-1/(3000\delta)$ on each input.
+Taking the supremum and applying Proposition~\ref{prop:family}
+proves Theorem~\ref{thm:main}.
+
+
+\section{Verification and reproduction}
+
+The argument uses no computational assumption. The companion
+script \texttt{check.py} replays the two constructions with exact
+arithmetic and checks offline feasibility and optimality by volume.
+Run \texttt{python3 check.py} with assertions enabled.
+
+An independent script, \texttt{python3 independent.py}, also solves
+small offline instances by explicit assignment. See the
+\href{https://github.com/ProgramComputer/open-math-research/issues/992}{research record}
+for the programs and verification instructions.
+
+\paragraph{Formal scope.}
+In Lean, \texttt{TargetDate.resolution} proves
+\texttt{TargetDate.Claim}. It verifies that no constant below two
+works uniformly, using the strictly increasing release times
+in Section~\ref{sec:family}. The daily optimum is defined by
+repacking the entire list into the minimum number of unit bins.
+For each $n\ge1$ the proof gives a legal PFD run with $2n$ bins
+and a legal comparison assignment with $n+1$ bins. Feasibility
+alone suffices on the comparison side because the optimum cannot
+cost more. The proof does not need the volume lower bound on the
+optimum. The upper estimates, including the fixed-window
+improvement, and the construction with equal release times are
+written proofs outside this Lean statement.
+
+\paragraph{Contributions.}
+ProgramComputer used OpenAI Codex for research, computation, writing
+and formalization. An independent agent reviewed the anonymous
+argument and tested the two constructions separately.
+
+\begin{thebibliography}{9}
+\bibitem{memo}
+S.~Heinz, S.~O.~Krumke, N.~Megow, J.~Rambau, A.~Tuchscherer
+and T.~Vredeveld.
+The online target date
+assignment problem. METEOR Research Memorandum 056, 2005, DOI 10.26481/umamet.2005056.
+\href{https://cris.maastrichtuniversity.nl/ws/files/941728/guid-b02dd819-f08f-434d-ac90-6073e7ab017f-ASSET1.0.pdf\#page=8}{Conjecture after Theorem~3}.
+See also WAOA 2005, DOI 10.1007/11671411\_18,
+\emph{Approximation and Online Algorithms}, 2006, pp.~230--243.
+Internal references above use the memorandum.
+\bibitem{berlin}
+S.~Heinz, S.~O.~Krumke, N.~Megow, J.~Rambau, A.~Tuchscherer
+and T.~Vredeveld.
+\href{https://api-depositonce.tu-berlin.de/server/api/core/bitstreams/7528ff35-faac-4ca8-866f-70687342de14/content\#page=5}{The Online Target Date Assignment Problem}.
+TU Berlin manuscript, 21 November 2005, \S2.1, p.~5.
+\bibitem{thesis}
+S.~Heinz.
+\href{https://www.zib.de/userpage/groetschel/students/diploma_thesis_stefan_heinz.pdf\#page=104}{Policies for Online Target Date Assignment Problems:
+Competitive Analysis versus Expected Performance}.
+Diplomarbeit, Technische Universit\"at Berlin, December 2005.
+\end{thebibliography}
+\end{document}

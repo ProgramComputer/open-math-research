@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/target-date-check/*.txt
             ${{ runner.temp }}/target-date-check/*.log
             ${{ runner.temp }}/target-date-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/target-date/export.json "$RUNNER_TEMP/target-date-check/summary.json"
+          cmp topics/target-date/statement.txt "$RUNNER_TEMP/target-date-check/statement.log"
