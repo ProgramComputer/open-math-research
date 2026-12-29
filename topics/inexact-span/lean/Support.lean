@@ -19,7 +19,7 @@ lemma moved_mem (hu : u ∈ simplex N) (h : k ≠ j) : moved u k j ∈ simplex N
     by_cases hi : i = j
     · subst i
       simp [moved, Ne.symm h]
-    · simp only [moved, if_neg hi, sub_zero]
+    · simp only [moved, ite_eq_right hi, sub_zero]
       split
       · exact add_nonneg (hu.1 i) (hu.1 j)
       · exact add_nonneg (hu.1 i) le_rfl
@@ -51,7 +51,7 @@ lemma moved_ge (hu : u ∈ simplex N) (hkj : k < j)
     have hle : k.val + 1 ≤ j.val := hkj
     linarith [hm hle, hgap k.val]
   have hs := simplex_le_one (moved_mem hu hkj.ne) k
-  simp only [moved, if_pos rfl, if_neg hkj.ne, sub_zero] at hs
+  simp [moved, hkj.ne] at hs
   have hc : t k.val * (u k + u j/2) ≤ b k.val - b j.val :=
     (mul_le_of_le_one_right (ht k.val) (by linarith [hu.1 j])).trans hb
   let F (i : Fin (N+1)) (r : ℝ) :=
@@ -81,7 +81,7 @@ lemma supported (hx : ∀ j, k ≤ j → (x-x₀) (e j) = 0)
     exact (show phi e a b t x₀ x u = _ from hu.2).ge.trans
       (moved_ge hu.1 hj (hx k le_rfl) (hx j hj.le) ht hgap)
   have h₃ : moved u k j k ≤ u k := hmax h₂
-  simp only [moved, if_pos rfl, if_neg hj.ne, sub_zero] at h₃
+  simp [moved, hj.ne] at h₃
   linarith [hu.1.1 j]
 
 lemma slope_coord (e : Fin (N+1) ↪ Fin d) (a : ℕ → ℝ) (u : Fin (N+1) → ℝ)

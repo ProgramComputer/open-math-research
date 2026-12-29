@@ -24,16 +24,16 @@ theorem exists_minimizer (e : Fin (N + 1) ↪ Fin d) (a b t : ℕ → ℝ) (x₀
   have hv (j : Fin d) : v j = if j ∈ J then -z else 0 := rfl
   have he (i : Fin (N + 1)) : v (e i) = -z := by
     have hi : e i ∈ J := Finset.mem_map.mpr ⟨i, Finset.mem_univ i, rfl⟩
-    rw [hv, if_pos hi]
+    rw [hv, ite_eq_left hi]
   have hvnorm : ‖v‖ ^ 2 = D ^ 2 := by
     rw [EuclideanSpace.real_norm_sq_eq]
     calc
       _ = ∑ j ∈ J, (v j) ^ 2 := by
         refine (Finset.sum_subset (Finset.subset_univ J) fun j _ hj => ?_).symm
-        rw [hv, if_neg hj, sq, zero_mul]
+        rw [hv, ite_eq_right hj, sq, zero_mul]
       _ = ∑ _j ∈ J, (-z) ^ 2 := by
         refine Finset.sum_congr rfl fun j hj => ?_
-        rw [hv, if_pos hj]
+        rw [hv, ite_eq_left hj]
       _ = ((N + 1 : ℕ) : ℝ) * z ^ 2 := by
         rw [Finset.sum_const, nsmul_eq_mul, neg_sq]
         simp only [J, Finset.card_map, Finset.card_univ, Fintype.card_fin]
