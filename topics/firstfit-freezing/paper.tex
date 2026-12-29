@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\textnormal{FirstFit}}
+\title{How often must appointments move?\\[3pt]
+\large Shortest augmenting paths in bipartite matching over time}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A scheduler accepts requests one at a time and moves as few earlier appointments as possible to fit each new request. Once a time slot arrives, the schedule for that slot is fixed. We prove that $m$ acceptances require at most $mL(L+1)$ reassignments, where $L$ is the least nonnegative integer with $2^L\ge m$. This answers the question of Abels, Anapolska and B\"using about an $O(n\log^2 n)$ bound for \FF{} on $n$ requests. The proof allows arbitrary feasible slot sets and any choice among shortest paths. It also allows old feasible sets to shrink whenever the current assignment stays feasible. A potential counts the excess of jobs over a discounted count of their available slots.
+\end{abstract}
+
+\section{Why the passage of time matters}
+
+Consider a scheduler that can move an appointment to make room for another. A request that could have been accommodated with two moves today may require many more tomorrow. The difficulty is that a schedule change can involve only future slots.
+
+For example, suppose the first four requests arrive in order at time zero. Their intervals of feasible slots and the earliest available assignments are
+\[
+\begin{array}{c|cccc}
+\text{Job}& A & B & C & D\\ \hline
+\text{Interval}&[1,5]&[1,3]&[3,4]&[4,5]\\
+\text{Assignment}&1&2&3&4
+\end{array}
+\]
+A fifth request needs slot~2. At time zero we can move $A$ to~5 and $B$ to~1. At time one, $A$ has become fixed. We must move $D$ to~5, $C$ to~4 and $B$ to~3. Extending the chain of consecutive pairs and extending $A$'s interval to the last slot makes this difference arbitrarily large.
+
+For ordinary online bipartite matching, Bernstein, Holm and Rotenberg~\cite[Theorem~1]{bhr} proved an $O(n\log^2 n)$ bound on the total number of reassignments made by shortest augmenting paths. Here a reassignment means that one previously accepted job changes its slot. The same job can contribute many times. Abels, Anapolska and B\"using~\cite[\S2.2 and the end of \S5]{aab} ask whether that bound survives when early slots become fixed. Our example illustrates the obstacle they identify in Figure~4 of their preprint. The cost of an arrival in the ordinary model gives no constant-factor upper bound on its cost once slots freeze.
+
+We prove the proposed upper bound by finding sets of jobs that compete for too few slots to offer much flexibility. Outside the slots available to such a set, an alternating search expands quickly. An arrival that requires a long search must therefore compete for slots inside the set. It increases a measure of congestion by a definite amount. The key feature of the measure is that freezing an appointment can only increase it. The upper bound on its final value thus limits the number of expensive arrivals.
+
+\section{The scheduling rule and its cost}
+
+In bipartite matching over time (BMT), each positive integer slot can hold one job. Jobs arrive one by one at nondecreasing integer times. A job arriving at time $a\ge0$ specifies a finite set of feasible slots strictly later than~$a$. The assignments up to and including slot $a$ are fixed. Jobs accepted earlier must remain scheduled, and rejection is irrevocable. In interval-constrained BMT the feasible set of every job is an interval of consecutive slots.
+
+Let $J$ be the set of accepted jobs. Write $N(j)$ for the slots currently available to job~$j$ under the constraints, including slots occupied by other jobs. An assignment $M$ is an injection on $J$ with $M(j)\in N(j)$ for all $j$. We say $j$ owns $M(j)$ and that a slot outside $M(J)$ is free.
+
+For a new job $v$, an \emph{augmenting path} has the form
+\[
+ v,\ s_0,\ j_1,\ s_1,\ \ldots,\ j_r,\ s_r.
+\]
+The slots are distinct, $s_0\in N(v)$, and for $1\le i\le r$ the job $j_i$ owns $s_{i-1}$ and can use $s_i$. The last slot $s_r$ is free. The case $r=0$ is a direct assignment. A shortest path minimizes $r$ since the path has $2r+1$ edges.
+
+Algorithm~1 of~\cite{aab}, called \FF{}, chooses a shortest augmenting path through future slots, breaking ties by the earliest free endpoint. If it finds no path it rejects $v$. Otherwise it moves the jobs along the path, starting at the free end, and assigns $v$ to $s_0$. The total cost is the sum of the numbers $r$ over the accepted jobs.
+
+\begin{lemma}[Minimum number of changes]\label{lem:cost}
+An assignment of $J\cup\{v\}$ exists if and only if an augmenting path exists. The minimum number of old jobs whose assignments must change equals the number of old jobs on a shortest augmenting path.
+\end{lemma}
+
+\begin{proof}
+Moving along a path as above gives an assignment that changes exactly its $r$ old jobs. Conversely, let $M'$ be any feasible assignment on $J\cup\{v\}$. Start with $s_0=M'(v)$. If this slot is occupied under $M$, visit its owner $j_1$ and continue to $s_1=M'(j_1)$. Continue this procedure while the current slot is occupied under $M$.
+
+No job can be the first repeated vertex. The first job $v$ has no old slot, and revisiting an old job would require visiting its unique old slot twice. No slot can be the first repeated vertex either, by injectivity of $M'$. The finite sequence therefore ends at a free slot. Every visited old job moves to a different slot under $M'$. The resulting path uses at most as many old jobs as $M'$ changes.
+\end{proof}
+
+\paragraph{Representing frozen slots.}
+Keep every accepted job in $J$, even after its appointment takes place. When its slot becomes fixed, replace its feasible set by the singleton consisting of that slot. At time $a$, delete all slots up to $a$ from the feasible sets of all movable jobs. This preserves the current assignment. The new job and each movable job have only future slots in their sets, so a path from $v$ can never reach a fixed job or an expired free slot. Thus the paths are exactly the legal paths of \FF{}. Equivalently, the extended assignments in Lemma~\ref{lem:cost} keep all frozen appointments unchanged. Rejected jobs can be omitted because they never participate in a later move.
+
+\begin{theorem}[Shrinking feasible sets]\label{thm:main}
+Suppose old feasible sets can only shrink between arrivals and the assignment stays feasible. At each acceptance choose any shortest augmenting path. Let $m$ be the number of acceptances and let $L$ be a nonnegative integer with $2^L\ge m$. The total number of reassignments is at most
+\[
+ mL(L+1).
+\]
+The same bound holds if, just before each arrival, an adversary can supply any feasible assignment of the old jobs. In this variant only the changes made to accommodate new jobs are counted.
+\end{theorem}
+
+\begin{corollary}\label{cor:bmt}
+On every BMT instance with $n\ge1$ arrivals, \FF{} makes at most $nL(L+1)$ reassignments for $L=\lceil\log_2 n\rceil$. In particular the total is $O(n\log^2 n)$ for both arbitrary sets and intervals.
+\end{corollary}
+
+\begin{proof}
+Use the representation of frozen slots above. We have $m\le n\le 2^L$, and the tie rule chooses a shortest path.
+\end{proof}
+
+\section{Charging a long path to a congested set}
+
+The proof has two length scales. The number $L$ limits how many times a nonempty set of occupied slots can double before it must contain a free slot. We introduce an integer $k\ge1$ to count separately the arrivals costing more than $kL$. For such a count it suffices to force a doubling every $k$ search steps outside the congested set. The growth factor $1+1/k$ achieves this.
+
+For a set $X$ of accepted jobs let $N(X)=\bigcup_{j\in X}N(j)$. To force this growth we use the score $D_k$ and its maximum $\Phi_k$, given by
+\begin{equation}\label{eq:score}
+ D_k(X)=(k+1)|X|-k|N(X)|,\qquad
+ \Phi_k=\max_{X\subseteq J} D_k(X).
+\end{equation}
+A job contributes $k+1$ to the score and each distinct slot costs $k$. Choose a maximizing set $X$. Any group of old jobs outside $X$ must therefore offer at least $(k+1)/k$ new slots per job on average, or the group would improve the maximum.
+
+\begin{lemma}[Expansion]\label{lem:expansion}
+If $X$ maximizes~\eqref{eq:score} and $U=N(X)$, then for every $Y\subseteq J\setminus X$,
+\[
+ |N(Y)\setminus U|\ge (1+1/k)|Y|.
+\]
+Moreover $0\le\Phi_k\le |J|$.
+\end{lemma}
+
+\begin{proof}
+The difference $D_k(X\cup Y)-D_k(X)$ is $(k+1)|Y|-k|N(Y)\setminus U|$. It is nonpositive by maximality. The empty set has score zero. Any feasible assignment gives $|N(X)|\ge |X|$, so $D_k(X)\le |X|\le |J|$.
+\end{proof}
+
+\begin{lemma}[A short path outside the maximizing set]\label{lem:short}
+Fix a maximizing $X$ immediately before an acceptance. If the new job $v$ can use a slot outside $U=N(X)$, an augmenting path exists with at most $kL$ old jobs.
+\end{lemma}
+
+\begin{proof}
+Start with the nonempty set $S_0=N(v)\setminus U$. Whenever every slot of $S_i$ is occupied, take the owners $Y_i=M^{-1}(S_i)$ and form
+\[
+ S_{i+1}=N(Y_i)\setminus U.
+\]
+Each owner can keep its assigned slot, so $S_i\subseteq S_{i+1}$. No owner belongs to $X$, since all slots of jobs in $X$ lie in $U$. The assignment is injective and every slot in $S_i$ has an owner. Consequently Lemma~\ref{lem:expansion} gives
+\begin{equation}\label{eq:growth}
+ |S_{i+1}|\ge (1+1/k)|Y_i|=(1+1/k)|S_i|.
+\end{equation}
+
+Every slot in $S_i$ is reachable from $v$ by an alternating path with at most $i$ old jobs and all slots in $S_i$. This holds at $i=0$. For a new slot $s\in S_{i+1}\setminus S_i$, take a job $j\in Y_i$ with $s\in N(j)$. Extend a path to $M(j)\in S_i$ by appending $j$ and $s$. The job $j$ could only have been entered from $M(j)$, which occurs for the first time at the end of the old path. The slot $s$ is new too. This proves the assertion by induction.
+
+If the sets through $S_{kL}$ were all occupied, then~\eqref{eq:growth} would give
+\[
+ |S_{kL}|\ge\bigl((1+1/k)^k\bigr)^L\ge 2^L\ge m,
+\]
+where the second inequality follows from the first two terms of the binomial expansion. At this point there are at most $m-1$ old jobs. Thus some $S_i$ with $i\le kL$ contains a free slot. The path to it is augmenting.
+\end{proof}
+
+\begin{lemma}[Number of long paths]\label{lem:tail}
+At most $m/(k+1)$ acceptances cost more than $kL$ reassignments.
+\end{lemma}
+
+\begin{proof}
+Initially $\Phi_k=0$. Shrinking the old feasible sets can only increase the score of each old subset or leave it unchanged. Adding a job preserves all old subsets as candidates, and changing the assignment alone has no effect on~\eqref{eq:score}.
+
+If a shortest path costs more than $kL$, Lemma~\ref{lem:short} implies $N(v)\subseteq N(X)$ for a pre-arrival maximizer $X$. Then
+\[
+ D_k(X\cup\{v\})=D_k(X)+k+1.
+\]
+Thus each such acceptance increases $\Phi_k$ by at least $k+1$. The final value is at most $m$ by Lemma~\ref{lem:expansion}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+There are no moves if $m\le1$. Otherwise $L\ge1$. Each acceptance costs at most $m-1$ moves, since the path visits no old job twice. This is less than $2^L L$.
+
+Count the first $L$ moves at each acceptance, or all of them if there are fewer. For $0\le i<L$, count next the moves with indices in $(2^iL,2^{i+1}L]$ at each acceptance. Such a band contributes at most $2^iL$ moves on any one path, and only paths costing more than $2^iL$ contribute. Applying Lemma~\ref{lem:tail} with $k=2^i$ bounds the total by
+\[
+ mL+\sum_{i=0}^{L-1} 2^iL\,\frac{m}{2^i+1}
+ \le mL+mL^2 .
+\]
+All estimates apply to any feasible assignment presented before the search.
+\end{proof}
+
+\section{Relation to earlier bounds}
+
+The argument follows the expansion and path counting strategy of Bernstein, Holm and Rotenberg~\cite[Lemmas 6 and 29]{bhr}. Their proof uses balanced server loads. Buchbinder et al.~\cite[Lemma 2.4 and Theorem 1.1]{bghks} give a market price interpretation and a generalization to matroid intersection. Both analyses concern arrivals with the old options retained. For our setting the direct maximum in~\eqref{eq:score} provides the expansion inequality and an aggregate quantity that is monotone even under loss of options.
+
+The distinction between the two assignment rules in Theorem~\ref{thm:main} matters. Balig\'acs et al.~\cite[Theorem 1]{malicious} prove an $\Omega(n\log^2 n)$ lower bound when an adversary can replace the assignment before each arrival. Their construction has a perfect matching, so each prefix can be fully matched. Their cost counts the symmetric difference of the two matchings at an augmentation, which is $2r+1$ in our notation. Subtracting the $n$ new assignments and dividing by two preserves the order of this lower bound. It follows that the order in Theorem~\ref{thm:main} is necessary for the enlarged model even when no slots freeze.
+
+For ordinary \FF{}, Abels et al.~\cite[Lemma 4]{aab} prove an $\Omega(n\log n)$ lower bound for a lexicographic tie rule. Whether $O(n\log n)$ suffices for ordinary \FF{} remains open.
+
+\section{Verification}
+
+The proof needs no computation. The script checks the five-slot example in Section 1 and exhaustively tests a separate four-slot model. To run it, use Python 3.10 or later with assertions enabled. From the topic folder, run \texttt{python3 verify.py}. The script compares simple paths with injections, checks the representation by shrinking sets and tests the charges for long paths. It reports 203391 local cases and maximum totals $0,1,2,4$ for runs of one to four arrivals.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Booking.resolution} proves \texttt{Booking.Claim}, the bound for \FF{} in Corollary~\ref{cor:bmt}. Its input consists of the original finite slot sets, a nondecreasing clock and a sequence of feasible schedules obtained by rejection or a shortest legal augmentation. It counts changes of assigned slots. For each scale it bounds the cumulative charge by the current potential, including the values after slots become immutable. This yields the bound for the final accepted population. Any path of minimum length is allowed. The arbitrary deletions and adversarial resets in Theorem~\ref{thm:main} are additional results of the written proof.
+
+\paragraph{Credits.}
+The scheduling model and the question about freezing are due to Abels, Anapolska and B\"using. ProgramComputer used OpenAI Codex to search the literature, develop the proof, check finite examples, formalize the result and prepare the manuscript. A separate agent reviewed the anonymized argument and the formal statement.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{aab}
+A. Abels, M. Anapolska and C. B\"using.
+\emph{Interval-constrained bipartite matching over time}.
+Acta Informatica 63 (2026), no.~3, article~27.
+\href{https://api.crossref.org/works/10.1007/s00236-026-00543-0}{doi:10.1007/s00236-026-00543-0}.
+See \S2.2 and \S5 after Corollary~17.
+In \href{https://arxiv.org/pdf/2402.18469v5\#page=16}{arXiv:2402.18469v5}, 14 August 2025, see pp.~3--5 for the model, p.~9 for the interval case and pp.~15--16 after Corollary~23 for the general question.
+
+\bibitem{bhr}
+A. Bernstein, J. Holm and E. Rotenberg.
+\emph{Online Bipartite Matching with Amortized $O(\log^2 n)$ Replacements}.
+Journal of the ACM 66 (2019), no.~5, article~37.
+\href{https://api.crossref.org/works/10.1145/3344999}{doi:10.1145/3344999}.
+Numbering from \href{https://arxiv.org/pdf/1707.06063v4}{arXiv:1707.06063v4}, 4 May 2018, printed pp.~2--3 and 12--13.
+
+\bibitem{bghks}
+N. Buchbinder, A. Gupta, D. Hathcock, A.~R. Karlin and S. Sarkar.
+\emph{Maintaining Matroid Intersections Online}.
+Proceedings of SODA 2024, 4283--4304.
+\href{https://api.crossref.org/works/10.1137/1.9781611977912.149}{doi:10.1137/1.9781611977912.149}.
+Numbering from \href{https://arxiv.org/pdf/2309.10214v1}{arXiv:2309.10214v1}, 18 September 2023, printed pp.~2 and 7.
+
+\bibitem{malicious}
+J. Balig\'acs, B. Bosek, P. Putra, M. Soko\l{}owski and A. Zych-Pawlewicz.
+\emph{A tight lower bound for malicious online bipartite matching with limited recourse budget}.
+\href{https://arxiv.org/pdf/2608.22524v1\#page=3}{arXiv:2608.22524v1}, 23 August 2026. See Theorem~1 on p.~3, the cost definition on p.~5 and Definition~5 on pp.~7--8.
+\end{thebibliography}
+\end{document}
