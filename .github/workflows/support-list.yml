@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/support-list-check/*.txt
             ${{ runner.temp }}/support-list-check/*.log
             ${{ runner.temp }}/support-list-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/support-list/export.json "$RUNNER_TEMP/support-list-check/summary.json"
+          cmp topics/support-list/statement.txt "$RUNNER_TEMP/support-list-check/statement.log"

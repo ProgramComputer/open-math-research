@@ -1,0 +1,399 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.82in,bottom=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\fall}[2]{#1^{\underline{#2}}}
+\newcommand{\rise}[2]{#1^{\overline{#2}}}
+\title{An omitted support size in Cs\'oka's conjecture\\
+on the Kikuta--Ruckle problem}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A unit of mass is distributed among $n$ sites. A uniformly random
+$k$-set wins if its mass exceeds a prescribed threshold. Cs\'oka
+proposed a short list of support sizes that should always include
+an optimal allocation with equal positive weights.
+We give counterexamples on 22 and 37 sites.
+The second example also excludes an earlier, longer list.
+More generally, for every $m\ge6$ we exhibit an interval of thresholds
+for which the unique best support size among equal allocations on
+$6m+1$ sites with sample size $m$ is $6m-7$.
+Both lists omit this size. The proof compares the gains and losses
+when the support grows by six sites.
+The original Kikuta--Ruckle conjecture, which allows all support sizes,
+remains open.
+\end{abstract}
+
+\section{The allocation problem}
+
+How widely should a divisible resource be spread when the sites that
+will remain available form a uniformly chosen set of known size?
+Spreading the resource makes it easier to reach at least one occupied
+site. It also reduces the mass at each occupied site, so a sample may
+need more hits to reach the target. This tradeoff occurs in accumulation
+games \cite{KR,AFK}.
+
+We use the precise formulation of Cs\'oka
+\cite[Problem 4.1, p.~138]{C}. Given integers $1\le k\le n$ and
+$0<d<1$, choose $a_1,\ldots,a_n\ge0$ with $\sum_i a_i=1$ to maximize
+\[
+  \Pr\left(\sum_{i\in S}a_i>d\right),
+  \qquad S\text{ uniform among the }k\text{-subsets of }\{1,\ldots,n\}.
+\]
+The inequality is strict. A \emph{uniform allocation of size $s$}
+puts $1/s$ on each of $s$ sites and zero on the rest. The choice of
+these sites does not affect the probability.
+The Kikuta--Ruckle conjecture \cite[Conjecture 4.2, p.~138]{C}
+asserts the existence of a uniform optimum for every choice of parameters.
+
+Cs\'oka \cite[Conjecture 4.5, p.~139]{C} proposes that an optimal
+uniform allocation can be found within a list of at most twenty support
+sizes, independent of how large $n$ becomes. In the notation of
+footnote~5 of that paper, let $L(x)$ be the greatest integer strictly
+less than $x$, and $L_b(x)$ the greatest such integer congruent to $b$
+modulo two. For $d\ne 1/2$ the proposed list is
+\begin{equation}\label{eq:list}
+\begin{gathered}
+ L(1/d),\quad L_1(1/(2d-1)),\quad 5,7,8,11,14,17,20,23,26,\\
+ L(k/d),\quad L_n((2k-n)/(2d-1)),\quad
+ n-10,n-7,n-6,n-5,n-4,n-3,n.
+\end{gathered}
+\end{equation}
+Only sizes between 1 and $n$ are feasible. All our thresholds are
+less than $1/2$.
+
+The same list appears in the third arXiv version
+\cite[Conjecture 4.7, pp.~20--21]{C3}.
+The second version \cite[Conjecture 3.5, p.~5]{C2} also allows
+\begin{equation}\label{eq:extra}
+ n-r,\qquad r\in\{9,12,13,15,18,21,24\}.
+\end{equation}
+We will call this union the longer list.
+
+\begin{theorem}\label{thm:main}
+For every integer $m\ge6$, take
+\begin{equation}\label{eq:range}
+ n=6m+1,\qquad k=m,\qquad
+ \frac{m}{6m-1}\le d<\frac{m-1}{6m-7}.
+\end{equation}
+Among all uniform allocations the unique maximizing support size
+is $n-8$. Neither list includes this size. In particular neither
+list always contains an optimal allocation.
+\end{theorem}
+
+For $m=6$ this includes the 37-site example below, since
+$6/35\le11/64<5/29$.
+The interval in \eqref{eq:range} has length
+$1/((6m-1)(6m-7))$. Its endpoints express two conflicting
+requirements on nearly full supports. At the lower endpoint a
+sample entirely contained in a support of size $n-2$ ceases to win.
+Until the upper endpoint a support of size $n-8$ can still tolerate
+one missed hit. This makes eight empty sites competitive.
+The width is of order $n^{-2}$, so the limiting density $k/n\to1/6$
+alone does not identify the relevant threshold.
+
+Section~\ref{sec:finite} gives finite disproofs that stand on their
+own. To prove the theorem, we first reduce the comparison to one
+support per required number of hits. Except at the final step,
+adjacent supports then differ by six sites. A count of gains and
+losses shows that the sequence of winning probabilities on these
+supports has its maximum at an endpoint. Two direct comparisons
+identify the winner.
+
+\section{Two finite counterexamples}\label{sec:finite}
+
+A hit is a sampled occupied site. The number of hits required for a
+support of size $s$ is $j=\lfloor ds\rfloor+1$, with the ordinary floor
+here. The number of winning samples is
+\begin{equation}\label{eq:count}
+ W(s)=\sum_{i=j}^k\binom{s}{i}\binom{n-s}{k-i}.
+\end{equation}
+Indeed a sample with $i$ hits chooses $i$ occupied and $k-i$ empty
+sites. Impossible choices contribute zero. The denominator $\binom nk$
+is common to all allocations. For a fixed requirement $j$, take the
+occupied sites to be the first $s$ sites. Increasing $s$ cannot
+decrease the number of hits on any sample, so it suffices to compare
+the right endpoints of the blocks of constant $j$.
+
+\begin{theorem}\label{thm:finite}
+For $(n,k,d)=(22,3,5/33)$ the unique best uniform size is $13$,
+which is absent from \eqref{eq:list}. For $(37,6,11/64)$ it is $29$,
+absent from both lists.
+\end{theorem}
+
+\begin{proof}
+For the first instance the four rounded entries of \eqref{eq:list},
+in order, are $6,-3,19,22$. Their arguments are
+$33/5,-33/23,99/5,528/23$. The fixed entries exclude $13=n-9$,
+although this size does appear in \eqref{eq:extra}.
+For the second instance the four arguments are
+$64/11,-32/21,384/11,800/21$, giving $5,-3,34,37$.
+Neither list contains $29=n-8$.
+
+Table~\ref{tab:counts} evaluates \eqref{eq:count} at the block
+endpoints. Beyond the last block no sample wins.
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Required hits & Support sizes & Wins at right endpoint\\
+\midrule
+22 & 1 & 1--6 & 980\\
+   & 2 & 7--13 & 988\\
+   & 3 & 14--19 & 969\\
+\midrule
+37 & 1 & 1--5 & $1\,418\,592$\\
+   & 2 & 6--11 & $1\,370\,974$\\
+   & 3 & 12--17 & $1\,363\,536$\\
+   & 4 & 18--23 & $1\,377\,838$\\
+   & 5 & 24--29 & $1\,425\,060$\\
+   & 6 & 30--34 & $1\,344\,904$\\
+\bottomrule
+\end{tabular}
+\caption{Winning counts out of $1\,540$ triples and $2\,324\,784$
+six-element samples, respectively.}\label{tab:counts}
+\end{table}
+
+For example, on 22 sites the winning count for size 13 is
+$9\binom{13}{2}+\binom{13}{3}=988$, compared with
+$\binom{22}{3}-\binom{16}{3}=980$ for size 6.
+Within the two-hit block $W(12)=880$.
+On 37 sites, $W(29)=8\binom{29}{5}+\binom{29}{6}=1\,425\,060$
+and $W(28)=1\,261\,260$. Thus each winning endpoint also strictly
+beats all earlier sizes in its own block.
+\end{proof}
+
+An allocation that beats every listed allocation suffices to exclude
+a listed global optimum. We do not need to know whether an unequal
+allocation can do even better.
+
+\section{The effect of adding six sites}
+
+Assume \eqref{eq:range} for the rest of the proof.
+
+\begin{lemma}\label{lem:blocks}
+The largest sizes requiring exactly $j$ hits are
+\[
+ s_j=6j-1\quad(1\le j<m),\qquad s_m=6m-2.
+\]
+Each such endpoint strictly beats the smaller sizes in its block.
+\end{lemma}
+\begin{proof}
+Exactly $j$ hits are required when $j-1\le ds<j$. By
+\eqref{eq:range},
+\[
+ 6j-\frac{j}{m-1}<\frac jd\le 6j-\frac jm .
+\]
+Taking the largest integer strictly below $j/d$ gives the stated
+values. They increase strictly, so each is in the indicated block.
+No larger size than $s_m$ wins.
+
+For the support consisting of the first $s_j$ sites, choose a sample
+containing site $s_j$, exactly $j-1$ earlier sites and $m-j$ outside
+sites. This is possible because $s_j\ge j$ and $n-s_j\ge m-j$.
+It wins at $s_j$ and loses at every smaller prefix with the same
+requirement. Nestedness proves the strict comparison.
+\end{proof}
+
+Write $P_j=W(s_j)/\binom{n}{m}$. We use
+$\fall{z}{r}=\prod_{i=0}^{r-1}(z-i)$ and
+$\rise{z}{r}=\prod_{i=0}^{r-1}(z+i)$.
+To compare adjacent probabilities, we partition the sites into the
+old support, the six new sites, and the remaining sites. There is
+just one pattern of hit counts that changes a win into a loss.
+Using its count as a denominator separates each gain into a factor
+depending on the old support and one depending on the remaining sites.
+
+\begin{lemma}\label{lem:turn}
+For $1\le j\le m-2$ the sign of $P_{j+1}-P_j$ is the sign of
+$R_j-1$, where $R_j$ is nondecreasing in $j$.
+\end{lemma}
+\begin{proof}
+Set $\ell=m-j$. The three groups of sites have sizes
+$a=6j-1$, $6$ and $b=6\ell-4$.
+The required number of hits increases from $j$ to $j+1$.
+A lost sample has exactly $j$ old hits and no new hit.
+There are $\binom aj\binom b\ell>0$ such samples.
+
+A gained sample has $j-h$ old hits and $h+q$ new hits,
+where $h,q\ge1$ and $h+q\le6$. It uses $\ell-q$ remaining sites.
+Dividing the total number of gains by the number of losses gives
+\[
+ R_j=\sum_{h=1}^5\sum_{q=1}^{6-h}
+ \frac{\binom a{j-h}}{\binom aj}\binom{6}{h+q}
+ \frac{\binom b{\ell-q}}{\binom b\ell}
+ =\sum_{h=1}^5 F_h(j)G_h(\ell),
+\]
+where
+\[
+ F_h(j)=\frac{\fall jh}{\rise{(5j)}h},\qquad
+ G_h(\ell)=\sum_{q=1}^{6-h}\binom{6}{h+q}
+ \frac{\fall{\ell}{q}}{\rise{(5\ell-3)}q}.
+\]
+Here $a-j+1=5j$ and $b-\ell+1=5\ell-3$. Falling factorials
+vanish for $h>j$ or $q>\ell$, as required.
+
+Each $F_h$ vanishes on positive integers below $h$. From $j=h$
+onward each factor $(j-i)/(5j+i)$ is nonnegative and nondecreasing.
+Each $G_h$ is positive and decreases on the positive integers,
+as the following finite calculation shows. Put $r=6-h$ and write
+$G_h(y)=N_h(y)/D_h(y)$ with
+\[
+ D_h(y)=\rise{(5y-3)}r,\qquad
+ N_h(y)=\sum_{q=1}^r\binom{6}{h+q}\fall yq
+               \rise{(5y-3+q)}{r-q}.
+\]
+Since $D_h(y)>0$ for $y\ge1$, it suffices to check that
+\begin{equation}\label{eq:G}
+ N_h(x+1)D_h(x+2)-N_h(x+2)D_h(x+1)>0
+ \qquad(x\ge0).
+\end{equation}
+Multiplying the displayed linear factors gives the following coefficient
+lists in ascending degree. Each row continues on the indented lines.
+\begin{small}
+\begin{verbatim}
+h=1  99792000 700333200 2078295660 3413201580 3399406965
+     2106248220 794202750 166905000 14990625
+h=2  2268000 12957720 29501760 34306530 21534690 6940950 900750
+h=3  36288 151476 220608 132240 27900
+h=4  420 978 450
+h=5  3
+\end{verbatim}
+\end{small}
+All coefficients are positive. Thus $G_h(\ell)$ increases as
+$j$ increases and $\ell$ decreases. This proves monotonicity of
+the gain-to-loss ratio, which gives the stated sign comparison.
+\end{proof}
+
+\section{Identifying the maximizing endpoint}
+
+The preceding lemma prevents an interior peak among
+$P_1,\ldots,P_{m-1}$. The last increment has only five new sites,
+so we compare $P_m$ separately. All three relevant probabilities
+can be computed by watching at most eight specified sites.
+
+\begin{lemma}\label{lem:ends}
+For $m\ge6$ we have $P_{m-1}>\max(P_1,P_m)$.
+\end{lemma}
+\begin{proof}
+Write $z=n-m=5m+1$ for the number of unsampled sites.
+For any $u+v$ marked sites, the probability of sampling the first
+$u$ and missing the last $v$ is
+\[
+\frac{\binom{n-u-v}{m-u}}{\binom{n}{m}}
+=\frac{\fall{m}{u}\fall{z}{v}}{\fall{n}{u+v}}.
+\]
+This follows by completing the sample among the unmarked sites.
+The first endpoint succeeds unless all five occupied sites are
+missed. The last succeeds if all three empty sites are missed.
+At $s_{m-1}=n-8$ we may sample zero or one of the eight empty
+sites. Consequently
+\[
+ P_1=1-\frac{\fall z5}{\fall n5},\qquad
+ P_m=\frac{\fall z3}{\fall n3},\qquad
+ P_{m-1}=\frac{\fall z7(z-7+8m)}{\fall n8}.
+\]
+For the last identity, missing all eight sites contributes
+$\fall z8/\fall n8$. The eight choices of a single sampled empty site
+each contribute $m\fall z7/\fall n8$.
+
+\par\noindent Multiply $P_{m-1}-P_1$ and $P_{m-1}-P_m$ by the positive
+denominator $\fall n8$. On writing $x=m-6$, the resulting polynomials
+have the following respective coefficients in ascending degree.
+\begin{small}
+\begin{verbatim}
+4330972800 7136748720 5092188372 2056916488 514899521
+81852880 8074538 452152 11009
+
+53672457600 74679765120 45411545220 15762609100 3415931225
+473273080 40939130 2021500 43625
+\end{verbatim}
+\end{small}
+Both are strictly positive for $x\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:turn}, once a difference in the sequence
+$P_1,\ldots,P_{m-1}$ is positive, all subsequent differences
+are positive. At least one is positive by Lemma~\ref{lem:ends}.
+All terms before the first increase are at most $P_1$.
+It follows that $P_{m-1}$ strictly exceeds every earlier term.
+Lemma~\ref{lem:ends} also excludes $P_m$,
+and Lemma~\ref{lem:blocks} excludes the non-endpoints.
+
+The fixed sizes in \eqref{eq:list} are at most 26, whereas
+$n-8\ge29$. Neither list includes the fixed offset eight.
+The first and third rounded entries are $s_1=5$ and
+$s_m=n-3$. The odd floor has negative argument. The last parity
+floor has argument
+\[
+ \frac{2m-n}{2d-1}=n+\frac{2(nd-m)}{1-2d}>n.
+\]
+Its value is therefore at least $n$. This excludes the maximizing
+uniform size from both lists.
+\end{proof}
+
+\section{Checking the calculations}
+
+The accompanying \texttt{verify.py} uses only the Python standard
+library. With Python 3.10 or later, run \texttt{python3 verify.py}.
+It computes both support lists and compares \eqref{eq:count} with
+direct enumeration for each size in the two finite examples.
+It then expands the five differences in \eqref{eq:G} and the two
+endpoint differences. The printed counts and coefficients should
+agree with Table~\ref{tab:counts} and the proofs above.
+The finite counterexamples require none of the polynomial comparisons.
+
+\section{Formal scope and credits}
+The Lean theorem \texttt{Alloc.resolution} proves \texttt{Alloc.Claim}
+for the 37-site instance of Theorem~\ref{thm:finite}. It compares
+all listed allocations with a feasible allocation by counting winning
+subsets directly in the specification. This suffices for both disproofs.
+The 22-site example and the infinite family are proved on paper only.
+The \href{https://github.com/ProgramComputer/open-math-research/issues/910}{project record}
+links to the sources, verification report and independent checks.
+ProgramComputer used OpenAI Codex for investigation, proof development,
+writing, Lean formalization, and independent agent-assisted review.
+
+\small
+\begin{thebibliography}{9}
+
+\bibitem{AFK}
+S.~Alpern, R.~Fokkink and K.~Kikuta,
+\emph{On Ruckle's conjecture on accumulation games},
+SIAM Journal on Control and Optimization \textbf{48} (2010), 5073--5083.
+\href{https://api.crossref.org/works/10.1137/080741926}{doi:10.1137/080741926}.
+
+\bibitem{C}
+E.~Cs\'oka, \emph{Limit theory of discrete mathematics problems},
+in A.~Frank, A.~Recski and G.~Wiener (eds.),
+Proceedings of the 10th Japanese-Hungarian Symposium on Discrete
+Mathematics and Its Applications, Budapest, 22--25 May 2017,
+pp.~125--140, ISBN 978-963-313-253-1.
+Section~4, pp.~138--139,
+\href{https://cs.bme.hu/jh2017/jXaio4T11ygd57.pdf\#page=139}{Conjecture~4.5}.
+
+\bibitem{C2}
+E.~Cs\'oka, \emph{Limit theory of discrete mathematics problems},
+12 October 2016.
+\href{https://arxiv.org/pdf/1505.06984v2\#page=5}{arXiv:1505.06984v2}.
+
+\bibitem{C3}
+E.~Cs\'oka, \emph{Limit theory of discrete mathematics problems},
+20 June 2017.
+\href{https://arxiv.org/pdf/1505.06984v3\#page=20}{arXiv:1505.06984v3}.
+
+\bibitem{KR}
+K.~Kikuta and W.~H.~Ruckle,
+\emph{Continuous accumulation games on discrete locations},
+Naval Research Logistics \textbf{49} (2002), 60--77.
+\href{https://api.crossref.org/works/10.1002/nav.1048}{doi:10.1002/nav.1048}.
+
+\end{thebibliography}
+\end{document}
