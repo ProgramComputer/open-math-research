@@ -57,10 +57,11 @@ def total (π : Rule) : ℕ → State → ℝ
 
 def initial : State := ⟨1/2,1/2,1/2,1/2,1/2,1/2,1/2⟩
 
-/-- Limit of expected completions divided by elapsed slots. -/
+/-- Uniform average over every legal starting state, including all histories
+of previous completions. The state records the first choice already made. -/
 def Average (π : Rule) (z : ℝ) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-    ↑n * (z-ε) ≤ total π n initial ∧ total π n initial ≤ ↑n * (z+ε)
+    ∀ x, Legal x → ↑n * (z-ε) ≤ total π n x ∧ total π n x ≤ ↑n * (z+ε)
 
 def Claim : Prop :=
   (0 < p ∧ p < 1 ∧ 0 < q ∧ q < 1 ∧ 1 < p + q ∧ 0 < μ ∧ μ < 1) ∧

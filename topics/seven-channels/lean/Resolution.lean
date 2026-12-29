@@ -20,3 +20,5 @@ theorem resolution : Claim := by
 
 end Channels
 end
+
+#print axioms Channels.resolution

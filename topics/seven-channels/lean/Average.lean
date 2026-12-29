@@ -48,13 +48,13 @@ theorem average_of_bias (π : Rule) (V : State → ℝ) (g B : ℝ)
   intro ε hε
   obtain ⟨N, hN⟩ := exists_nat_gt (2 * B / ε)
   refine ⟨N, ?_⟩
-  intro n hn
+  intro n hn x hx
   have hsize : 2 * B ≤ (n : ℝ) * ε :=
     (div_le_iff₀ hε).mp (hN.le.trans (Nat.cast_le.2 hn))
-  obtain ⟨lo, hi⟩ := total_error π V g B hV hEq n initial start
+  obtain ⟨lo, hi⟩ := total_error π V g B hV hEq n x hx
   constructor
-  · linarith only [lo, (hV initial start).1, hsize]
-  · linarith only [hi, (hV initial start).2, hsize]
+  · linarith only [lo, (hV x hx).1, hsize]
+  · linarith only [hi, (hV x hx).2, hsize]
 
 /-- A positive gain at beta pays a positive rate per slot. The rate is
 the gain divided by the expected wait from the state after a trigger. -/
