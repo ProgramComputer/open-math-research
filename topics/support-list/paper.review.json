@@ -1,0 +1,46 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "3ae825578ae1ea1a9ca4e62d4e65ee53185279772858552979e39403cafe091c",
+    "blind-review.md": "973913052e5ce497f69dce1a38353ef59c2a5afec9b12c68e8be39fb19ac9f6d",
+    "export.json": "4d2ad05559f25a7bcd55b6db65058aeaea0ab554302881a8b0d7dbace9a99786",
+    "independent.py": "750e584f62fd96e7d6e3ffe568d83748c53c201c36163ae32c2bacdb3e843f05",
+    "independent37.py": "a058bf41c118eb5daef6853167bcb80c09bf1e6f1ccccfb3665eb0076b5de9d7",
+    "independent_family.py": "4dbcecba521b074adaef5d669f53d0c0013dd589c930178440ba10d936febe57",
+    "lean/Counts.lean": "cc23fb9850c53801113576d5c58b3226d7960ee8902b66b969f05eca1bd3d25d",
+    "lean/Resolution.lean": "d206a52903227215d589bc306ca24811232a820b4a8d7a55afba5851b87d80fe",
+    "lean/Split.lean": "7cae81f2981feddb27c936dca7ed72fd3d08594172d0096da7f9990812cfd8b3",
+    "lean/SupportClaim.lean": "6957723f299a674d8a3e3b13e044fef27d9afd494b642c29c45ec45729e4bfd3",
+    "lean/verify.sh": "c3fdf262a5b7e896bb4b1a48150e4cd93574ae6f986e73ffdafac7b615919e5e",
+    "proof.md": "c65141f4b0701a4927b6901ae2dde7e5d4322d528890ea5af6f240ec03f3c487",
+    "statement.txt": "5f3d7a04bf9d635975143af10dbe4e7ea835e41c92a22525183cc36f149293e6",
+    "verification.md": "7b26c8de34bb42b8b096c474cbf0ae09cf1bb4512b8bce399d97264bf1bcb652",
+    "verified.txt": "218e9402b8685dd053f170fe5be5c41ce5a3cd45f2ed63772cb39dffb9731f87",
+    "verify.py": "4aa1d5020e4061d10bfd86857f0f837771fef66a7067ef6f88c81b6276eb8e0f"
+  },
+  "files": {
+    "paper.pdf": "19d54a0682a6d903ddb854d238947965fae122e01ca3624ea2f4914033506dd0",
+    "paper.tex": "2103bcad831241e204e7dec2f52f34134fc020eaa2bf1ac11ec563ffac13327f"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Alloc.resolution",
+    "Alloc.Claim",
+    "1505.06984v2",
+    "1505.06984v3",
+    "jXaio4T11ygd57.pdf",
+    "Conjecture~4.5",
+    "\\label{thm:finite}",
+    "\\label{lem:turn}",
+    "\\label{lem:ends}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
