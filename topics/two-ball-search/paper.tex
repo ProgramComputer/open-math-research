@@ -1,0 +1,540 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Two balls in any number of boxes with unequal inspection costs}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\raggedbottom
+\title{Two balls in any number of boxes\\with unequal inspection costs}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Hider places two balls in boxes with known positive inspection costs.
+A Searcher pays for each inspection and either retrieves one ball or learns
+that the box is empty. We solve the game of minimizing worst-case expected
+cost to recover both balls. After sorting the boxes by decreasing cost,
+the Hider can require at least one ball in an initial segment and give
+the allowed pairs probabilities proportional to the products of their
+costs. The best segment is found by comparing $n$ weighted averages for
+$n$ boxes. A matching Searcher policy delays inspecting the most expensive
+box past a random number of blocks and biases the search for the last
+ball. This proves the restricted product conjecture of Lidbetter and Lin
+for two balls and extends Kleiner's three-box solution.
+\end{abstract}
+
+\section{The game and the result}
+
+A successful inspection does not tell us whether to return to the same
+box. A second inspection there might retrieve another ball, or it might
+be an expensive way to discover that the box is empty. This is the
+decision that distinguishes the multi-look search problem from the
+problem in which each occupied box contains just one ball.
+
+In the multi-look game of Lidbetter and Lin~\cite[\S2, pp.~4--5]{ll},
+the Hider distributes $k$ identical balls among $n$ boxes before play.
+The Searcher knows $n,k$ and all costs $c_i>0$. Inspecting box $i$
+costs $c_i$ and retrieves exactly one ball if possible, with no further
+information. Otherwise the inspection reveals an empty box. The Searcher
+may randomize and use the entire history, and must recover all $k$ balls.
+The Searcher minimizes expected total cost and the Hider maximizes it.
+We can discard inspections of boxes already known to be empty, simulating
+their certain outcomes at no cost. We also stop at the last recovery.
+We call these policies efficient. They have at most $k+n-1$ inspections.
+
+Write $x_i$ for the number of balls initially in box $i$. The full
+product law gives placement $x$ weight $w(x)=\prod_i c_i^{x_i}$.
+After normalization it gives every efficient policy the same expected
+cost~\cite[Lemma~1]{ll}. Yet the Hider may gain by excluding some
+placements. Lidbetter and Lin ask whether there always exists an optimal
+law obtained by restricting these weights to a support and renormalizing
+\cite[\S2.3, p.~12, after Example~6, and \S5, p.~27]{ll}.
+They solve the cases of equal costs and of two boxes
+\cite[Theorems~2 and~5]{ll}. Their Example~7 rules out choosing the
+support simply by taking the largest products.
+
+Kleiner~\cite[Theorem~1, p.~4]{kleiner} solves the problem of two balls
+in three boxes, with three nested supports. He asks whether a small
+family also suffices for two balls in four boxes or for three balls in
+three boxes~\cite[\S9, p.~10]{kleiner}. Here we give a family and
+matching Searcher policies for two balls and every $n\ge 1$.
+
+Order the boxes so that $c_1\ge\cdots\ge c_n>0$, breaking ties arbitrarily.
+For two balls, write a placement as $(i,j)$ with $i\le j$, including
+$(i,i)$. Call the placements with first index $i$ \emph{row $i$}.
+Put
+\[
+ C_i=\sum_{h\le i}c_h,\qquad D_i=\sum_{h\ge i}c_h,\qquad
+ s_i=\frac{\sum_{h\ge i}c_h^2}{D_i},\qquad H_i=\frac{D_i+s_i}{2}.
+\]
+An exhaustive search stays at a box until a miss or full recovery.
+In index order, its cost for
+$(i,j)$ is $c_i+C_j$. Indeed, every box before $j$ incurs one empty
+inspection, and the two successful inspections cost $c_i+c_j$.
+Hence the total product weight and the weighted mean cost in row $i$ are
+\begin{equation}\label{eq:row}
+ W_i=c_iD_i,\qquad
+ G_i=\frac{\sum_{j\ge i} c_j(c_i+C_j)}{D_i}=C_i+H_i .
+\end{equation}
+In $\sum_{j\ge i}c_j\sum_{i\le h\le j}c_h$, each unordered pair,
+including each diagonal term, occurs once. This gives the last equality.
+
+\begin{theorem}\label{thm:main}
+For two balls the value of the multi-look search-cost game is
+\[
+ V=\max_{1\le r\le n} A_r,\qquad
+ A_r=\frac{\sum_{i=1}^r W_iG_i}{\sum_{i=1}^r W_i}.
+\]
+For any maximizing $r$, the law assigning probability
+$c_ic_j/\sum_{h=1}^r W_h$ to $(i,j)$ with $i\le r$ and zero elsewhere is
+optimal. The recursive policy in Section~\ref{sec:construct} guarantees
+expected cost at most $V$ on every placement.
+\end{theorem}
+
+After sorting, prefix and suffix sums give the value in a linear
+number of arithmetic operations and comparisons. It asserts existence. If several $r$ maximize the formula,
+any mixture of the corresponding laws is also optimal and can have
+different ratios of probability to weight on different rows.
+For example, costs $(5,4,3,1)$ give prefix means
+$175/13,1343/97,14,14$. Mixing the last two laws equally gives
+full support but a smaller probability per unit weight at $(4,4)$
+than on any other placement.
+
+For example, in Lidbetter and Lin's Example~6 the costs are $(10,9,1,1)$.
+In order of increasing $r$, the four means are
+\[
+ 174/7,\qquad 2673/103,\qquad 8062/311,\qquad 2021/78.
+\]
+The second is largest. The Hider uses all seven placements meeting the
+first two boxes. Example~7 has costs $(100,10,1,99/100)$ and the
+first row alone is optimal. It includes $(1,4)$ of weight $99$ and
+excludes $(2,2)$ of weight $100$.
+
+\paragraph{Proof outline.}
+For the lower bound we count the empty inspections by adding one
+fictitious ball. For the upper bound we group consecutive rows into
+blocks. A policy will give every placement in a block its block's mean
+cost. We add boxes from cheapest to most expensive. A new box, if
+inspected immediately, would raise costs too much on some old blocks.
+We occasionally postpone that inspection until after a whole block.
+This adjusts all old rows at once. The remaining freedom is the order
+used to find the second ball when the new box yields the first one.
+We show that a single random threshold suffices to balance the new row.
+
+\section{What an extra ball counts}
+
+In the single-look case, Lidbetter~\cite[Lemma~2.3, p.~3060]{lid}
+counts the savings for a fixed order by grouping sets of $k+1$ boxes
+according to their last box. We give a related identity for multisets,
+adaptive search and arbitrary hiding weights. Write $|x|=\sum_i x_i$
+and let $e_i$ denote the $i$th unit vector.
+
+\begin{lemma}\label{lem:extra}
+Fix an efficient deterministic policy $P$ seeking $k\ge1$ balls.
+On a placement $y$ with $|y|=k+1$, run $P$ to its $k$th success
+and let $J(y)$ be the box containing the remaining ball. Write
+$L_P(x)$ for the total cost on placement $x$ with $|x|=k$. For all
+nonnegative numbers $u_x$,
+\begin{align}
+ \sum_{|x|=k} w(x)u_x L_P(x)
+ &= \sum_{|x|=k}w(x)u_x
+       \left(\sum_i c_i x_i+\sum_i c_i\right)
+       -\sum_{|y|=k+1} w(y)u_{y-e_{J(y)}} . \label{eq:extra}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The simulation is defined because, until the $k$th success, removing
+one ball that the run has yet to retrieve preserves its history so far.
+For $y=x+e_i$, compare the runs on $x$ and $y$. Their histories agree
+until a possible $(x_i+1)$st inspection of $i$. This inspection is a miss
+on $x$ and a success on $y$. If it occurs, box $i$ has no ball left on
+$y$. If it never occurs, the $k$ successes on $y$ have retrieved precisely
+the balls of $x$ and the extra ball is in $i$. Thus the cost on $x$
+is the cost of all successes plus one miss at every box, less $c_i$
+for each $i$ such that $J(x+e_i)=i$. The identity follows from
+$w(x)c_i=w(x+e_i)$.
+\end{proof}
+
+Taking $u_x=1$ recovers policy independence for the full product law.
+More generally, suppose moving a ball to a smaller index can only increase
+$u_x$ weakly. For fixed $y$, the largest possible subtracted term in
+\eqref{eq:extra} occurs by removing a ball at the largest occupied index.
+Exhaustive search in index order attains every such maximum simultaneously.
+It is therefore a best reply, including against randomized alternatives by
+averaging. For two balls the indicator of the first $r$ rows has the
+required monotonicity. Its product law guarantees exactly $A_r$ by
+\eqref{eq:row}. This proves the lower bound.
+
+\section{Pooling consecutive rows}\label{sec:blocks}
+
+We return to two balls for the rest of the proof. A block is a
+consecutive interval of rows. Its weight is their total $W_i$ and
+its level is the weighted mean of their $G_i$. We build a partition
+from right to left. Start with a singleton at the right end.
+Each time a new row enters on the left, make it a singleton and merge
+its block with the next block while the next level is strictly larger.
+Stop when no such merge is possible. All weights and levels here are
+for the game currently under consideration. When a new box is added at
+the left, the old weights stay fixed and the old levels all rise by
+the cost of that box, by \eqref{eq:row}.
+
+\begin{lemma}\label{lem:pool}
+The resulting levels are nonincreasing. Every nonempty prefix of a
+block has mean at most that block's level. In particular the first
+level equals $\max_r A_r$. When inserting a new row, the old blocks
+merged into its block are precisely those with updated levels strictly
+above the final first level.
+\end{lemma}
+
+\begin{proof}
+The old levels are nonincreasing by induction, and the stopping rule
+preserves this property. For the prefix assertion, merging blocks of
+levels $p<q$ gives a level between them. Prefixes contained in the
+left block have mean at most $p$. A longer prefix adds some weight
+at mean at most $q$, so its mean is at most that obtained by adding
+the entire right block at level $q$. This proves the assertion through
+all the merges. Consequently every prefix of the whole sequence has
+mean at most the first level, with equality at the first block end.
+Finally the last merged level exceeds the new first level by strict
+averaging, and all earlier merged levels were at least that large.
+All remaining levels are at most the new first level.
+\end{proof}
+
+For one insertion, relabel the current boxes $1,\ldots,n$ with $n\ge2$.
+Box 1 is new. Use the notation
+\[
+ a=c_1,\quad d=\sum_{j>1}c_j,\quad T=a+d,\quad m=\min(a,d).
+\]
+The old game on boxes $2,\ldots,n$ has consecutive blocks
+$B_1,\ldots,B_q$ with weights $w_b$ and levels $\lambda_b$,
+measured \emph{before} adding $a$. Let $v$ be the final first level
+in the new game. Define
+\begin{equation}\label{eq:t}
+ \tau_b=\frac{\pos{a+\lambda_b-v}}{a},\qquad
+ t_1=0,\quad t_j=\tau_b\ (j\in B_b),\qquad t=\tau_1,
+\end{equation}
+where $x_+=\max(x,0)$. We use the same indices for boxes and rows.
+If a placement in old block $b$ avoids an empty inspection of box 1
+with probability $\tau_b$, its expected cost drops from $a+\lambda_b$
+to $\min(a+\lambda_b,v)$. The sequence $\tau_b$ is nonincreasing.
+This is why we can implement the savings by delaying box 1 past a
+random prefix of whole blocks.
+
+\section{A bound on the delay}\label{sec:delay}
+
+It is necessary to leave enough probability for inspecting box 1 first.
+We will use that event to adjust all costs in the new row.
+The next estimate gives exactly the room needed for that adjustment.
+
+\begin{lemma}\label{lem:t}
+The largest delay probability satisfies
+\begin{equation}\label{eq:tbound}
+ t\le \frac{d}{T+\max(a,d)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume $t>0$. The first old block merges with the new row.
+All subsequent merges increase the first level. Taking only the
+first merge therefore gives
+\begin{equation}\label{eq:firstmerge}
+ t=\frac{a+\lambda_1-v}{a}
+ \le \frac{T(\lambda_1-H_1)}{aT+w_1},
+\end{equation}
+since the new row has weight $aT$ and mean $a+H_1$.
+
+Let $\beta=\sum_{j\in B_1}c_j$ and $u=\sum_{j\in B_1}c_j^2/\beta$.
+Thus $0<\beta\le d$ and $0<u\le m$. Summing $c_jD_j$ over the
+block gives $w_1=\beta(d-(\beta-u)/2)$. For $j\in B_1$ put
+$P_j=\sum_{h=2}^j c_h$. The old row mean satisfies
+\[
+ 2(P_j+H_j-H_1)=P_j+c_j-a+s_j-s_1\le P_j+m-a .
+\]
+Indeed $s_j$ is the weighted mean of the suffix costs with weights
+equal to those costs. Deleting the largest costs cannot raise it.
+The weighted mean of $P_j$ over the block with weights $c_jD_j$ is
+at most its mean with weights $c_j$, namely $(\beta+u)/2$. To see this,
+expand the difference after clearing denominators. Its sign follows
+from $(P_j-P_h)(D_j-D_h)\le0$ for every pair. Thus
+\[
+ \lambda_1-H_1\le (\beta+u-2(a-m))/4.
+\]
+
+For clarity, the remaining single-block estimate is
+\[
+ \frac{\beta+u-2(a-m)}{aT+\beta(d-(\beta-u)/2)}
+ \le \frac{d+3m-2a}{aT+d(d+m)/2}.
+\]
+The left side is increasing in each variable on the indicated rectangle.
+After multiplying the partial derivatives by the squared denominator,
+the derivative numerators in $u$ and $\beta$, respectively, are
+\begin{align*}
+ &aT+\beta(d-\beta)+\beta(a-m),\\
+ &aT-(u-2(a-m))(d+u/2-\beta)+\beta^2/2 .
+\end{align*}
+The second is at least $aT-a(d+a/2)>0$ and the first is positive.
+We may therefore substitute $\beta=d$ and $u=m$.
+
+Combining with \eqref{eq:firstmerge}, if $d\ge a$ we obtain
+\[
+ t\le\frac{T}{2(2a+d)}\le\frac{d}{a+2d},
+\]
+where the last inequality reduces to $a(a-d)\le0$. If $d\le a$ we get
+\[
+ t\le\frac{T(2d-a)}{2(aT+d^2)}\le \frac{d}{2a+d}.
+\]
+For the last step, the right cross product minus the left one is
+$a(a-d)(2a+3d)$. These are the two cases of \eqref{eq:tbound}.
+\end{proof}
+
+\section{Constructing the Searcher policy}\label{sec:construct}
+
+We maintain two properties through the recursion.
+\begin{enumerate}
+\item Every placement has expected cost equal to the level of the block
+containing its row.
+\item In every realization, before the first success the Searcher
+inspects the blocks in order. This means that the permutation followed
+on successive misses lists every box of each block before moving to
+the next block. There is no such restriction after the first success.
+\end{enumerate}
+For one box the Searcher opens it twice. Both properties hold.
+Assume them for the old game, and use the notation of
+Section~\ref{sec:blocks}.
+
+Draw the old policy independently of an integer $R$ with
+$\pr(R\ge b)=\tau_b$ for $1\le b\le q$ and $0\le R\le q$.
+Lemma~\ref{lem:t} and monotonicity make this a probability law.
+Let $D$ be the union of blocks $B_1,\ldots,B_R$, empty if $R=0$.
+The Searcher begins the old policy and interrupts it just after
+$D$ has been inspected, provided all inspections so far were misses.
+In particular $R=0$ means an immediate interruption. The rules are
+as follows.
+\begin{enumerate}
+\item On a success in $D$ before the interruption, continue the old
+policy without inspecting box 1. If all old boxes are exhausted and
+one ball is still missing, retrieve it from box 1.
+\item At an interruption, inspect box 1. On a miss resume the
+old policy where it stopped. If $D$ contains all old boxes, such
+a miss is impossible.
+\item On a success at the interruption, search for the last ball
+by a permutation of the boxes outside $D$, including box 1.
+Use a uniform permutation if $R>0$. If $R=0$, use the biased
+permutation described below.
+\end{enumerate}
+
+In rule 1, after a first success the old policy is simply an order of
+the boxes still possible in the old game. Extend this order to its end
+on successive misses and append box 1 as the final option.
+The old policy can therefore be run even if
+there was just one ball in the old boxes. These rules always recover
+both balls and never inspect a box known to be empty.
+
+\begin{lemma}\label{lem:old}
+The new policy respects the order of the new blocks up to the first
+success. Every old placement has expected cost equal to its new level.
+\end{lemma}
+
+\begin{proof}
+The order before the first hit inserts box 1 after $D$ in the old
+order. Only merged blocks have positive delay probability by
+Lemma~\ref{lem:pool}. Thus the insertion is inside the new first
+block, possibly at its end. For an old placement in row $j\in B_b$,
+the first success in the old game is in $B_b$, even if the other
+ball is in a later block. The old play is unchanged except for one
+miss at box 1 precisely when $R<b$. Its expected cost is
+$\lambda_b+a(1-\tau_b)=\min(a+\lambda_b,v)$, the new level.
+\end{proof}
+
+\subsection{Balancing the new row}
+
+Imagine first using a uniform permutation in rule 3 even when $R=0$.
+The next calculation identifies the differences in cost between the
+placements $(1,j)$. These differences determine the bias we need.
+For each $j$, including $j=1$, define
+\begin{equation}\label{eq:score}
+ F_j=(1+t_j)c_j-a t_j+\sum_{h>1}c_h\max(t_j,t_h).
+\end{equation}
+
+\begin{lemma}\label{lem:scores}
+Under the uniform choice, the expected cost on $(1,j)$ is
+$a+T/2+F_j/2$. Moreover $\max_j F_j-\min_j F_j\le T(1-t)$.
+\end{lemma}
+\begin{proof}
+With probability $t_j$, box $j$ belongs to $D$. Then $j>1$,
+and rule 1 exhausts the old boxes after retrieving the ball in $j$.
+The total cost is $a+d+c_j$. Otherwise the first success is at
+box 1. Conditional on this $D$, with $c(D)=\sum_{h\in D}c_h$,
+the expected cost is
+\[
+ c(D)+a+\frac{T-c(D)+c_j}{2}.
+\]
+Indeed, every other box in the last permutation precedes $j$ with
+probability one half. The events of belonging to $D$ are nested and
+box 1 never belongs. Thus
+$\pr(h\in D,\ j\notin D)=(t_h-t_j)_+$. Averaging gives
+\begin{align*}
+ \E L(1,j)
+ &=a+t_j(d+c_j)+(1-t_j)(T+c_j)/2
+          +\tfrac12\sum_{h>1}c_h(t_h-t_j)_+\\
+ &=a+T/2+F_j/2 .
+\end{align*}
+
+For the range bound, put $f(z)=-az+\sum_{h>1}c_h\max(z,t_h)$.
+For $z\ge y$,
+\[
+ -a(z-y)\le f(z)-f(y)\le(d-a)(z-y).
+\]
+As $F_j=(1+t_j)c_j+f(t_j)$, when $t_j\ge t_\ell$ we have
+\[
+ F_j-F_\ell\le a(1+t_j)+(d-a)(t_j-t_\ell)
+ \le a+\max(a,d)t .
+\]
+When $t_j<t_\ell$ the bound is $a(1+t_j)+a(t_\ell-t_j)\le a+at$.
+Lemma~\ref{lem:t} gives $a+\max(a,d)t\le T(1-t)$.
+\end{proof}
+
+\begin{proposition}\label{prop:bias}
+In rule 3 with $R=0$, set
+\[
+ \rho_j=\frac{F_j-\min_h F_h}{T(1-t)} .
+\]
+Draw one threshold uniformly in $[0,1]$. Inspect the boxes whose
+scores $\rho_j$ reach the threshold first, then the rest, with
+independent uniform orders within the two groups. The resulting
+policy gives all new-row placements the same expected cost.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:scores} the scores are in $[0,1]$. The random choice
+can be made on a finite set by splitting the interval at the scores.
+For distinct $h,j$ the probability that $h$ precedes $j$ is
+$(1+\rho_h-\rho_j)/2$. Indeed the threshold separates them with
+probability $|\rho_h-\rho_j|$, and otherwise a fair order decides.
+On placement $(1,j)$ the probability of using this permutation is
+$1-t$. The change from the uniform policy is therefore
+\begin{align*}
+ \frac{1-t}{2}\sum_h c_h(\rho_h-\rho_j)
+ &=\frac{\sum_h c_h F_h}{2T}-\frac{F_j}{2}.
+\end{align*}
+This cancels the entire dependence on $j$ in Lemma~\ref{lem:scores}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+It remains to identify the common cost in the new row.
+By Lemma~\ref{lem:extra} the sum of expected placement costs with
+weights $c_ic_j$ is independent of the efficient policy. Exhaustive
+search gives $\sum_i W_i G_i$. Assigning every placement its block
+level gives exactly the same sum by the definition of the levels.
+Lemma~\ref{lem:old} has already achieved that assignment on all old
+placements. By Proposition~\ref{prop:bias} the new row has one common
+cost and its total weight is positive. Its cost must therefore be
+$v$. This completes the induction on both properties.
+
+All placement costs in expectation are at most the first level,
+which is $\max_r A_r$ by Lemma~\ref{lem:pool}. Section~2 supplies
+the matching Hider guarantee for every maximizing prefix.
+\end{proof}
+
+\section{Two possible delays and the scope of the result}
+
+Let $(c_1,c_2,c_3,c_4)=(4,3,2,1)$. Formula~\eqref{eq:row} gives
+\[
+ (W_i)=(40,18,6,1),\qquad
+ (G_i)=(21/2,67/6,34/3,11).
+\]
+Rows 2 and 3 merge with updated level $269/24$, leaving row 4 at
+$11$. Both levels already include the shift $a=4$.
+After inserting row 1 both old blocks merge into it, giving
+$v=140/13$. The delay probabilities in \eqref{eq:t} are
+$(269/24-v)/4=137/1248$ and $(11-v)/4=3/52$. The first box
+therefore precedes all old boxes with probability $1111/1248$.
+It follows the first two old boxes with probability $5/96$, and
+follows all three with probability $3/52$, along the path of misses.
+Only in the first of these cases is the bias at box 1 needed.
+
+The proof uses two balls in two specific ways. A placement containing
+box 1 and a delayed box has only one ball in the old game, so the old
+search exhausts all old boxes before returning to box 1. Also a
+first success at box 1 leaves just a permutation to choose. For three
+or more balls, the old search can find several balls before the
+return, and a continuation after success needs its own adaptive
+policy. Lemma~\ref{lem:extra} still applies, but the upper bound above
+does not settle the general conjecture.
+
+\section{Verification and scope}
+The Lean theorem \texttt{PairSearch.resolution} proves
+\texttt{PairSearch.Claim}. For every nonempty finite box set with
+positive costs in nonincreasing order, some normalized prefix law
+guarantees a cost at least $v$ against every efficient deterministic
+policy. Against every Hider law some deterministic policy costs at
+most $v$ in expectation. These two bounds prove Hider optimality.
+Fixing all private random choices gives a deterministic policy, so
+the lower bound also holds for randomized policies.
+
+In this representation the first order describes the path of misses.
+The box of the first success identifies that entire history.
+A second order for each possible first success describes the remaining
+search, skipping known empty boxes. This represents every efficient
+deterministic strategy. Any order on the remaining boxes extends to a
+total order by appending unused indices. The cost counts the two hits
+and charges each box in the union of the two miss sets exactly once.
+
+The formal proof selects a deterministic reply for a given prior by
+finite averaging. It uses the product identity for two balls, and
+balances the first block using a maximizing set of rows. The formula
+for every maximizing prefix, the specific mixed policy in
+Section~\ref{sec:construct}, the operation count and the general
+extra-ball identity are proved here on paper.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check.py} uses Python 3.9 or later and its
+standard library. Run \texttt{python3 check.py} with assertions
+enabled. It computes optimal replies to each proposed Hider law by
+branching on every possible next inspection. Independently it averages
+the constructed Searcher orders against every pair. It checks all 251
+nonincreasing integer cost vectors of lengths one through five with
+entries in $\{1,\dots,5\}$, then prints the prefix means and delay laws
+for four examples. The proof above is independent of these
+finite checks. Run \texttt{python3 reconstruct.py} to reproduce the
+independent enumeration of 6,912 deterministic trees on four boxes
+and the checks on 76 cost vectors. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/974}{project record}
+links to both scripts and detailed verification instructions.
+
+\paragraph{Contributions.}
+ProgramComputer used OpenAI Codex for the research, exposition,
+computations and Lean proof. A separate agent reviewed an anonymized
+manuscript and independently reconstructed the finite cases. The
+tie example above comes from that review.
+
+\begin{thebibliography}{9}
+\bibitem{lid}
+T.~Lidbetter.
+Search games with multiple hidden objects.
+\emph{SIAM Journal on Control and Optimization} \textbf{51} (2013),
+3056--3074.
+\href{https://researchonline.lse.ac.uk/id/eprint/55103/}{doi:10.1137/120893938}.
+
+\bibitem{ll}
+T.~Lidbetter and K.~Y.~Lin.
+Searching for multiple objects in multiple locations.
+\emph{European Journal of Operational Research} \textbf{278} (2019),
+709--720.
+\href{https://doi.org/10.1016/j.ejor.2019.05.002}{doi:10.1016/j.ejor.2019.05.002}.
+Section, page and result references here use
+\href{https://arxiv.org/abs/1710.05332v1}{arXiv:1710.05332v1} (2017).
+
+\bibitem{kleiner}
+I.~Kleiner.
+An exact solution of the two-ball multi-look search game with three
+boxes and heterogeneous costs.
+\href{https://arxiv.org/abs/2608.05406v2}{arXiv:2608.05406v2} (2026).
+\end{thebibliography}
+\end{document}

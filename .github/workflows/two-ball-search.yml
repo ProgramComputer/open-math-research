@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/two-ball-search-check/*.txt
             ${{ runner.temp }}/two-ball-search-check/*.log
             ${{ runner.temp }}/two-ball-search-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/two-ball-search/export.json "$RUNNER_TEMP/two-ball-search-check/summary.json"
+          cmp topics/two-ball-search/statement.txt "$RUNNER_TEMP/two-ball-search-check/statement.log"

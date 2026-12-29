@@ -1,0 +1,61 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e46855a18787826947bfa865221ad677e8ef158270fd1e4b8104a648100c3d54",
+    "blind-review.md": "4e416979fe784a7aeec0ebcb4946c5b5ba2b072636d33c1d4efaee573597ee6b",
+    "check.py": "1d7e43a6b1651f17f75f5be5ded029bdaa7bd7a5607c0d1994cc5a5f0c796df8",
+    "export.json": "dda752176746d36c48d85d85797478e6804b78eb9e4745c697414450ed5ca3f1",
+    "lean/Basic.lean": "b5bb74cf134efcb0d56c48f9f8a035aeb89ade238e5884caf6a1aca95535ad8d",
+    "lean/Block.lean": "35f2f41f603cba4f56d394f4449dc3e82429c91149b1546f082efeb217892c98",
+    "lean/Compare.lean": "60d5e6ee497dccae809a8ed46bc96179a2cf6025ddca4534e2b0b5bc1824e8e8",
+    "lean/Delay.lean": "b650189dfc1ddb3166593c2821de9af924c77b01c00acba5362c879596b57911",
+    "lean/Draw.lean": "496adfc008239c07dadf7a8ec51011187b47c06ce4a3a52e28ff0f72fa2b2e39",
+    "lean/Equalizer.lean": "6dd5b3009fb63f07283268e8831ced172f61469372fabc2c41e24aa0cecfd5d3",
+    "lean/Filling.lean": "4fa4e5d1bc7c4576c1275fd11f5d8da14621f3e7b87fd8a3c79b3b2e9a369407",
+    "lean/Game.lean": "be7bb7c825503677a8ec7ccc0876d6980c61eed161909f05ab12f6faa52f9af4",
+    "lean/Induction.lean": "1081a7b6d36cb70b637d2c06161be4dd1eb18c82763dda284db2442e7e772ff6",
+    "lean/Insert.lean": "4d074bf69b51199495e459895b27aed1bf8e2ba4fe624842144bf071e5e0905e",
+    "lean/Levels.lean": "1a0236531ce68a969deb300177529fa9c293067886e3966b583224942bfeafb9",
+    "lean/Prices.lean": "97438c39f1d1de72a358894873a575c85a18621725c18ff5e3cf30be7238ca52",
+    "lean/Ranking.lean": "2a5bddc054941d0bdf0795470d329611f77a1aae84c8d7d0ab0c7db8d25f2c6c",
+    "lean/Raw.lean": "397367997da1d84b33c8f57bb289b02057b2f9711166a14434234157d2fa3854",
+    "lean/Resolution.lean": "cdc3f67a9229cd903826f00c246f50959d34ee0cbcd74314f844394138ee2321",
+    "lean/Scores.lean": "75f8db551becf1d47ee5c973d294bec809ecf83feb77709d3268a83642c44f83",
+    "lean/SearchClaim.lean": "8cd1741a908834c5b9fa60021082508c13ec5ef7ed08e11c12deb6f0d1a137d2",
+    "lean/Spin.lean": "ada59f7e7f48d40e02459d7ab50701c3c319dd5e38428a43992afcee5a806efe",
+    "lean/verify.sh": "393c3eb31b5155e92e1c972573159e1a4a4309159dbfb6aac2a6c2736a90ac76",
+    "proof.md": "8428a30111b5887cb09a84cbec24b697c63fc141a6d3d00d23db7022419ecf07",
+    "reconstruct.py": "480fa6c6b8e9974768e0167cac98f83b65e25ad84ebea7f39835ff97097aef10",
+    "statement.txt": "f4fa6e93083220cf4e93dd62f71a4e8705c7754feb4fd24321fbac62d6b35307",
+    "verification.md": "5395d2513ac4408fdc1c26a4bb8049d80eb88e454ab3cd62ced5c11cbe952e7b"
+  },
+  "files": {
+    "paper.pdf": "49569ddebcbf13f727880bf6c68733110ce13b275004e3debee7bef6a839aed7",
+    "paper.tex": "e93b0f526bf813438ca2bec5f7abb99e465b5a25a44edf3570ff3531db5e4d62"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "PairSearch.resolution",
+    "PairSearch.Claim",
+    "Lidbetter",
+    "Lin",
+    "Kleiner",
+    "10.1016/j.ejor.2019.05.002",
+    "10.1137/120893938",
+    "1710.05332v1",
+    "2608.05406v2",
+    "\\label{lem:extra}",
+    "\\label{lem:pool}",
+    "\\label{lem:t}",
+    "\\label{prop:bias}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
