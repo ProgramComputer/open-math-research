@@ -28,9 +28,16 @@ jobs:
           tar --zstd -xf lean.tar.zst
           rm lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.37.1-linux/bin" >> "$GITHUB_PATH"
-      - name: Check the proposed proof modules
+      - name: Build the statement, prove it and replay the closed export
         env:
           LEAN_NUM_THREADS: 4
           USE_MATHLIB_CACHE: "1"
         run: |
           bash topics/firstfit-freezing/lean/verify.sh "$RUNNER_TEMP/firstfit-freezing-check"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: firstfit-freezing-audit
+          path: |
+            ${{ runner.temp }}/firstfit-freezing-check/*.txt
+            ${{ runner.temp }}/firstfit-freezing-check/*.log
+            ${{ runner.temp }}/firstfit-freezing-check/*summary.json

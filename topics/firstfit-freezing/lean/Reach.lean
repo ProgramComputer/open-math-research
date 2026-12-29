@@ -86,7 +86,7 @@ lemma confined (ok : Feasible F a) (hx : X ⊆ a.jobs)
     | zero =>
       refine ⟨{s},?_,by simp⟩
       intro t ht
-      obtain rfl := mem_singleton.mp ht
+      rw [mem_singleton.mp ht]
       exact ⟨outside,0,{s},put a.loc i s,Nat.zero_le _,Subset.rfl,.start hs (future s hs)⟩
     | succ j ih =>
       obtain ⟨S,rs,sz⟩ := ih (by omega)
