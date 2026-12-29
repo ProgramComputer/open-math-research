@@ -1,0 +1,54 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "deebfc96ad377c81f9d202c83b40793764ab71da56bd5c32c3f1fe4edea29e15",
+    "blind-review.md": "da676fb12f51198c823b96bcce1d92a8b429f0a7df9cfeb6f567719c67c7ceec",
+    "export.json": "63ab652e60b2e8eaf648470b5e90205aa354865e8628e130f28b06af564eede9",
+    "lean/Blocks.lean": "f620e5e8a856a7e26cdd5b6a5a7a5a534e3b2df5f9ec7fb4a661bf36660ec9d5",
+    "lean/Comparison.lean": "c624914ba18b9272c15c58fde99cf9efbe2e4d768dd2f8d1781ef1e9eae82995",
+    "lean/Delay.lean": "4b56e044acf59848758d2bb6ca1c2831d7a00d18b934f1b7e4b3084fccbf1f5f",
+    "lean/Forced.lean": "8270f165f070a7b36bbd6e987af9abd8f7246be03b50c247b2a807d6011b5c7d",
+    "lean/History.lean": "1bed47934c68a0bdb00ee92010d40aba48ec213dd40217ef864ebd13b66ccc57",
+    "lean/Hits.lean": "1d52253c003dfdfcbb2ea277759ba86e61ac878a2900239fa712fe076542dd03",
+    "lean/Integral.lean": "ba890ae6c138f19f2a4c6d852e5b2c15313b27626cecaf619818acd77ca7c17f",
+    "lean/Law.lean": "8b8f80052694a7141951f9ffd76e2df0c4a263eb2d1f190281f742c3d670c12d",
+    "lean/MachineClaim.lean": "89f82ff4655a583d971d4599d29a9e150de67430da7eb5127bd10e1092503de9",
+    "lean/MachineModel.lean": "a89419571cc749a2a02f0d2fab5ab2df466bd0fd048fe81a494bb0b527e6b2dc",
+    "lean/Overlap.lean": "8555db024c3f9938e8cd7eaa5bbab6952a232880d41825bb04d6f09c51c51528",
+    "lean/Padding.lean": "0ec585e9bd3b53b11ebafafcd1305fbadad15e8b809386b787e239ab9c1aa700",
+    "lean/Prefix.lean": "ccb70d9d88cab9159d9da85909348dca9e5597b53afc9c4ffc2429f98cf6cd84",
+    "lean/Resolution.lean": "ad293df1691360312e740b62c06b05206ea873ce7a2b255a251fd2c609a3c24d",
+    "lean/Scale.lean": "b5cf788b53ab7daeac2f0b2d747d262bcc7fed52a6369f2275439c0c13e78f89",
+    "lean/Windows.lean": "c23a349410cd7f3ce15fa4aa91da766e268469ad168f2a698bfeca7c59e0b77a",
+    "lean/verify.sh": "c8ebe0e8f43696fd0fff1440dbba32fff88221e363fce53f14b559e683517290",
+    "proof.md": "0dd0f1b26d4069cfbc32cc48016dfbad3123ef595e936eea0fdb5aea630bd885",
+    "statement.txt": "0cb1545305c8bd61d85f8ba182746c8d736625df6b6da12a990aee719566befe",
+    "verification.md": "1f97500822db142e87b93a864ac4427635d881acaa57275c3dfde8a6499ffa55"
+  },
+  "files": {
+    "paper.pdf": "6c29c1457e91eaf9e383700f615c369dd42ae6ac915e8f8fef9f223d3531ea4b",
+    "paper.tex": "c8d3b81ea18f61b77691b95e2fab805538a4b8db04b28b6a559b942ea89ea876"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Extra.resolution",
+    "Extra.Claim",
+    "Epstein",
+    "van Stee",
+    "10.1016/j.dam.2005.05.016",
+    "2511.03485v3",
+    "\\label{lem:cost}",
+    "\\label{lem:overlap}",
+    "\\label{lem:step}",
+    "\\label{prop:distribution}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
