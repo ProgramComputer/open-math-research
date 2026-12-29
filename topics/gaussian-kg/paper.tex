@@ -1,0 +1,240 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{The Gaussian KG-index can abandon an improving arm}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The KG-index estimates the value of learning about a bandit arm by allowing one observation before a permanent decision. We disprove Conjecture~18 of Edwards, Fearnhead and Glazebrook for two independent Gaussian arms. With prior precisions one and two, the KG-index can select the arm with the lower mean when the Gittins index selects the other. With positive probability it then switches away from the chosen arm even though that arm's Gittins index has risen. We give an explicit interval of discount factors near one. The proof compares the value of knowing an arm's mean with the value of taking 256 observations before committing.
+\end{abstract}
+
+\section{How a lower estimate can favor exploration}
+
+A decision maker choosing between two uncertain rewards may prefer the lower current mean if trying that option reveals enough about future rewards. An index policy expresses this trade-off by adding a learning bonus to each mean. The decision depends on the \emph{difference} of the bonuses. Even an approximation that understates each bonus can favor experimentation too strongly if it understates the bonus of the better-paying arm by more.
+
+Consider the model of Edwards, Fearnhead and Glazebrook~\cite[\S\S2 and 6]{efg}. At each epoch we choose one of two arms. The unknown means $\theta_i$ have independent priors $N(\mu_i,1/n_i)$, where $n_i$ are positive integers and the second normal parameter is the variance. Each pull of arm $i$ returns its mean $\theta_i$ plus independent standard normal noise. The goal is to maximize the expected sum of rewards with weights $1,\gamma,\gamma^2,\ldots$ for a fixed $0<\gamma<1$. An unplayed arm retains its state.
+
+Write $\mu+G_n$ for the Gittins index (GI) at mean $\mu$ and precision $n$, and $\mu+K_n$ for the KG-index (KGI). In the notation of~\cite{efg}, $\mu=\Sigma/n$. We suppress the discount in both bonuses. The indices come from one-arm stopping problems. In the KGI calculation, the second decision commits the player to retire or to play for the entire remaining horizon. The actual two-arm policy recomputes its indices after every observation.
+
+Each policy chooses the higher index. In particular, if $\mu_1=0$ and $\mu_2=m>0$, KGI chooses arm one when $m<K_{n_1}-K_{n_2}$. This threshold is its \emph{relative learning bonus}. The corresponding GI threshold is $G_{n_1}-G_{n_2}$. We will use only strict comparisons.
+
+\paragraph{The conjecture.}
+In Conjecture~18, Edwards, Fearnhead and Glazebrook~\cite[\S6, printed p.~21, PDF p.~22]{efg} propose that KGI satisfies the sufficient condition of Proposition~17, namely
+\begin{equation}\label{eq:conj}
+ 0\le K_{n_1}-K_{n_2}\le G_{n_1}-G_{n_2}
+ \qquad(n_1<n_2).
+\end{equation}
+They infer that KGI never \emph{over-explores}, meaning that it never chooses the lower mean when GI chooses the higher one. They also infer \emph{index consistency}. Once the policy selects an arm, it must continue selecting it while its GI stays above its value at the start of that run. See Definitions~14 and~15 and Proposition~17 in~\cite[pp.~18--20]{efg}. We disprove the inequality and exhibit both failures of policy behavior.
+
+\paragraph{Where to look.}
+At precision $n$ the posterior mean after one observation has standard deviation $1/\sqrt{n(n+1)}$. The unknown mean itself has standard deviation $1/\sqrt n$. As $n$ goes from one to two, these scales fall by
+\[
+ \frac1{\sqrt2}-\frac1{\sqrt6}\ \approx\ 0.299
+ \qquad\text{and}\qquad
+ 1-\frac1{\sqrt2}\ \approx\ 0.293,
+\]
+respectively. The one-observation scale falls faster. To turn this into a comparison of indices, we first identify the exact multiplier for the one-observation scale. We use the same multiplier for an upper bound on $G_1$. A feasible policy then gives a lower bound on $G_2$ close enough to preserve the small gap.
+
+\paragraph{Discount and result.}
+Write $x^+=\max(x,0)$ and let $Z$ be standard normal. For $z>0$ set
+\begin{equation}\label{eq:discount}
+ M(z)=\E[(Z-z)^+],\qquad \gamma=\frac{z}{z+M(z)}.
+\end{equation}
+Thus the discounted value $\gamma M(z)/(1-\gamma)$ of receiving the expected excess in all future periods equals the initial cost $z$. This balance makes $z$ the multiplier in KGI. The expectation $M$ is positive, decreasing and continuous since the positive part is $1$-Lipschitz and the normal law gives positive mass to every open interval. Consequently $z\ge64$ describes exactly the discounts in $[64/(64+M(64)),1)$.
+
+\begin{theorem}\label{thm:main}
+For every $z\ge64$ and discount~\eqref{eq:discount},
+\begin{equation}\label{eq:gap}
+ G_1-G_2<\frac{298}{1000}z<\frac{597}{2000}z<K_1-K_2.
+\end{equation}
+Take $(n_1,n_2)=(1,2)$ and $(\mu_1,\mu_2)=(0,597z/2000)$. KGI over-explores on its first decision. With positive probability it switches on the second decision despite a strict increase in the first arm's GI.
+\end{theorem}
+
+\paragraph{Prior work.}
+Edwards, Fearnhead and Glazebrook~\cite[Proposition~16, pp.~19--20]{efg} use these precisions to exhibit a switch for the ordinary knowledge-gradient policy KG. KGI is a distinct policy. The missing step for KGI is a strict reversal of~\eqref{eq:conj}. Russo~\cite[Theorem~1, p.~274]{russo} relates the GI for a fixed Gaussian prior and fixed positive noise variance to a high prior quantile as $\gamma$ tends to one. His proof uses a revealed mean for an upper bound and a predetermined period of sampling for a lower bound~\cite[\S\S3.3--3.4, Lemmas~4--5, pp.~275--277]{russo}. We use these two comparisons with an explicit discount and a fixed sample count. We derive the estimates directly, so no asymptotic error estimate is needed.
+
+\section{Charges, observations and finite horizons}
+
+We first express both stopping problems in terms of the same Gaussian increment. If the current prior is $N(\mu,1/n)$ and we observe $Y=y$, the part of the negative log density that depends on $\theta$, up to an overall factor, comes from
+\[
+ n(\theta-\mu)^2+(y-\theta)^2
+ =(n+1)\left(\theta-\frac{n\mu+y}{n+1}\right)^2
+   +\frac{n}{n+1}(y-\mu)^2 .
+\]
+The new precision is $n+1$ and the new mean is $\mu+(y-\mu)/(n+1)$. Since $Y-\mu$ is the sum of independent centered normals of variances $1/n$ and one, the increment of the mean has variance $1/[n(n+1)]$. Its conditional law depends only on the precision. After $q$ consecutive pulls the posterior mean therefore has law $N(\mu,s_q(n)^2)$, where
+\begin{equation}\label{eq:variance}
+ s_q(n)^2=\sum_{j=0}^{q-1}\frac1{(n+j)(n+j+1)}
+ =\frac1n-\frac1{n+q}=\frac{q}{n(n+q)}.
+\end{equation}
+Indeed the successive conditional laws are centered Gaussian with deterministic variances, so the increments are independent.
+
+Charge $\lambda$ each time the arm is played. Its current expected net reward is $x=\mu-\lambda$. Put
+\[
+ h(x)=x^+,\qquad
+ A_t=\sum_{j=0}^{t-1}\gamma^j=\frac{1-\gamma^t}{1-\gamma},\qquad
+ (P_v f)(x)=\E[f(x+\sqrt v Z)] .
+\]
+Here $A_0=0$. Gaussian averaging preserves affine functions and satisfies $P_uP_v=P_{u+v}$ by addition of independent normals. In particular,
+\begin{equation}\label{eq:scale}
+ (P_{s^2}h)(-su)=s M(u)\qquad(s>0,\ u\in\R),
+\end{equation}
+using the same expectation as in~\eqref{eq:discount} also for $u\le0$.
+
+For $t+1$ periods left, write $V_{t+1}$ for the value with unrestricted stopping and $W_{t+1}$ for the value with commitment at the second decision. In our variables, equations (4.7) and (4.9) of~\cite[printed pp.~11--12]{efg} read
+\begin{align}
+ V_0(n,x)&=0,\nonumber\\
+ V_{t+1}(n,x)&=\big[x+\gamma (P_{s_1(n)^2} V_t(n+1,\cdot))(x)\big]^+,
+   \label{eq:bellman}\\
+ W_{t+1}(n,x)&=\big[x+\gamma A_t(P_{s_1(n)^2}h)(x)\big]^+.
+   \label{eq:kg}
+\end{align}
+The outer positive part lets us retire immediately. If we play now, the remaining value in~\eqref{eq:kg} uses the better of retiring and playing throughout at the updated expected net reward. The latter choice has expected value $A_t$ times that reward.
+
+For either family $F=V,W$ the centered finite-horizon bonus is
+\[
+ b_{t+1}^F(n)=\min\{\lambda\in\R:F_{t+1}(n,-\lambda)=0\}.
+\]
+This is the charge definition in~\cite[(4.8), (4.10)]{efg}. At current mean $\mu$ the minimum charge increases by $\mu$ because the value depends on $\mu-\lambda$. The infinite-horizon bonuses $G_n$ and $K_n$ are the limits of $b_{t+1}^V(n)$ and $b_{t+1}^W(n)$, respectively. We justify existence and obtain useful bounds together.
+
+\begin{lemma}[One observation and full information]\label{lem:upper}
+For discount~\eqref{eq:discount} the finite minima and their limits exist, and
+\[
+ K_n=s_1(n)z,\qquad G_n\le\frac{z}{\sqrt n}.
+\]
+A charge giving positive centered value at even one finite horizon lies strictly below the corresponding limiting bonus.
+\end{lemma}
+
+\begin{proof}
+The recursions give nonnegative functions nondecreasing in $x$ and in the horizon. In~\eqref{eq:bellman} the horizon comparison starts with $V_1\ge V_0$ and follows by induction. In~\eqref{eq:kg} it follows from monotonicity of $A_t$. At each horizon $t\ge1$ both functions are $A_t$-Lipschitz in $x$, since averaging and taking positive parts preserve a Lipschitz bound and $1+\gamma A_t=A_{t+1}$. These same operations preserve at most linear growth, so all expectations are finite.
+
+For a centered arm at charge $\lambda=s_1(n)u$, equations~\eqref{eq:scale} and~\eqref{eq:kg} give
+\[
+ W_{t+1}(n,-\lambda)=s_1(n)\big[-u+\gamma A_tM(u)\big]^+ .
+\]
+At $u=z$ this vanishes for every $t$. For $u<z$ the expression inside the brackets tends to a number at least $z-u>0$.
+
+For the unrestricted problem, revealing the true mean before play would allow us to take the positive part of the true net reward in every period. The corresponding bound is
+\[
+ V_t(n,x)\le A_t(P_{1/n}h)(x).
+\]
+To verify it by induction, the base case has both sides zero. Applying the induction hypothesis inside~\eqref{eq:bellman} adds the variances $s_1(n)^2+1/(n+1)=1/n$. Thus
+\[
+ V_{t+1}(n,x)\le\big[x+\gamma A_t(P_{1/n}h)(x)\big]^+
+ \le A_{t+1}(P_{1/n}h)(x),
+\]
+where the last step uses $(P_{1/n}h)(x)\ge\max(x,0)$. Keep the first bound in this display at $x=-z/\sqrt n$. By~\eqref{eq:scale} the bound equals $[-z+\gamma A_tM(z)]^+/\sqrt n=0$.
+
+For each family the charges that give zero value form a nonempty closed upper interval. They exclude negative charges because one pull then has positive expected net reward. Thus the minima exist. They increase weakly with the horizon. The bounds just proved are independent of the horizon, so each sequence has a finite limit. Positivity at any horizon places the charge strictly below that horizon's minimum and hence below the limit. Applying this observation to every $u<z$ in the formula for $W_{t+1}$ proves the equality for $K_n$.
+\end{proof}
+
+\section{How 256 observations suffice}
+
+By Lemma~\ref{lem:upper}, $G_1\le z$ and $K_1-K_2=(1/\sqrt2-1/\sqrt6)z$. The latter coefficient exceeds $0.2985$. It therefore suffices to get $G_2>0.702z$. With $q$ exploratory pulls the available standard deviation is $s_q(2)$, which increases to $1/\sqrt2$. Choose $q=256$. Then $s_q(2)=\sqrt{64/129}$, leaving room to multiply the charge by $a=0.997$ and still exceed $0.702z$. The point of this small concession is that lowering a high Gaussian threshold by even this fraction greatly increases the expected excess.
+
+\begin{lemma}[Sampling before commitment]\label{lem:lower}
+For $q=256$, $a=997/1000$ and $z\ge64$,
+\[
+ G_n>a s_q(n)z\qquad(n\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Start at mean zero. Play the arm $q$ times regardless of the observations. Then play for all remaining $t$ periods if the updated mean exceeds the charge, and retire otherwise. Each of the first $q$ pulls has unconditional expected net reward $-\lambda$. By~\eqref{eq:variance} the updated mean has the same distribution as $s_q(n)Z$. Writing $s=s_q(n)$, this feasible policy gives
+\begin{equation}\label{eq:block}
+ V_{q+t}(n,-\lambda)\ge -A_q\lambda+\gamma^q A_t s M(\lambda/s).
+\end{equation}
+In the Bellman recursion the same bound follows by starting with $V_t(n+q,x)\ge A_t h(x)$, then taking the continuation option $q$ times. Gaussian averaging preserves each current expected reward and adds the variances in the final term.
+
+At $\lambda=asz$, divide the right side of~\eqref{eq:block} by $sz>0$ and let $t$ tend to infinity. The limit is
+\begin{equation}\label{eq:limit}
+ -a A_q+\frac{\gamma^q M(az)}{(1-\gamma)z}
+ =-a A_q+\gamma^{q-1}\frac{M(az)}{M(z)} .
+\end{equation}
+The equality uses the balance in~\eqref{eq:discount}. We bound the two factors in the second term separately.
+
+Write $\phi$ for the standard normal density. Translating both integrals by their thresholds gives the same positive weight $r$ in each,
+\[
+ M(u)=\int_0^\infty r\phi(u+r)\,dr,\qquad
+ \frac{\phi(az+r)}{\phi(z+r)}
+ =\exp\left(\frac{1-a^2}{2}z^2+(1-a)zr\right).
+\]
+For $r\ge0$ and $z\ge64$ the exponent is at least
+$(1-a^2)64^2/2=12.269568$. Hence $M(az)>10^4 M(z)$ since $e^{12}>(5/2)^{12}>10^4$.
+
+Discounting over the initial pulls leaves ample value. For each real $r$, $(r-z)^+\le r^2/(4z)$ since $(r-2z)^2\ge0$. Thus $M(z)\le1/(4z)\le1/4$ and
+\[
+ 1-\gamma=\frac{M(z)}{z+M(z)}\le \frac1{256}.
+\]
+Bernoulli's inequality gives $\gamma^{64}\ge1-64(1-\gamma)\ge3/4$, so $\gamma^{q-1}\ge\gamma^{256}\ge(3/4)^4>1/4$. The gain in~\eqref{eq:limit} therefore exceeds $2500$ while $a A_q\le256$. The limit is positive, so the feasible policy has positive value for some finite $t$. Lemma~\ref{lem:upper} gives the strict lower bound on $G_n$.
+\end{proof}
+
+\section{Over-exploration followed by a switch}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At precision two, Lemma~\ref{lem:lower} yields
+\[
+ G_2>\frac{997}{1000}\sqrt{\frac{64}{129}}\,z
+ >\frac{702}{1000}z,
+\]
+where $997^2\cdot64=63\,616\,576>63\,571\,716=702^2\cdot129$.
+Since $G_1\le z$, this proves the first inequality in~\eqref{eq:gap}.
+For the other end of the comparison, $2\cdot707^2<1000^2$ and $6\cdot817^2>2000^2$, so
+\[
+ \frac{K_1-K_2}{z}
+ =\frac1{\sqrt2}-\frac1{\sqrt6}
+ >\frac{707}{1000}-\frac{817}{2000}
+ =\frac{597}{2000}.
+\]
+
+Put $m=597z/2000$. Arm two has the higher mean and the higher GI since $m>0$ and $m+G_2>G_1$. KGI chooses arm one since $K_1>m+K_2$. This gives over-exploration.
+
+After observing $Y$ from arm one, its mean becomes $Y/2$ and its precision becomes two. Consider the open interval
+\begin{equation}\label{eq:event}
+ \frac{298}{1000}z<\frac Y2<\frac{597}{2000}z .
+\end{equation}
+The predictive law $Y\sim N(0,2)$ gives this event positive probability. On it, $Y/2+G_2>G_1$, so the GI of the chosen arm has risen. Both arms now have precision two and hence the same KGI bonus. As $Y/2<m$, KGI switches to arm two. This violates index consistency after just one pull, independently of how ties are resolved.
+\end{proof}
+
+\paragraph{A single instance.}
+Take $z=64$ and $\gamma=64/(64+M(64))$. The independent priors are
+\[
+ \theta_1\sim N(0,1),\qquad
+ \theta_2\sim N(2388/125,1/2).
+\]
+The event~\eqref{eq:event} is $4768/125<Y<4776/125$. For example, $Y=38.16$ would give a new mean of $19.08$, above the upper bound $19.072$ for $G_1-G_2$ and below the other mean $19.104$. The entire interval works, which matters because any exact observation has probability zero.
+
+The interval of discounts in Theorem~\ref{thm:main} is very close to one. Indeed $M(z)\le\int_z^\infty r\phi(r)\,dr=\phi(z)$, so $1-\gamma\le\phi(64)/64$. The result concerns a universal guarantee. It gives no estimate of the frequency or cost of these errors at ordinary discounts, and it leaves open how far the range of failure extends.
+
+\section{Verification and scope}
+
+The separate Lean specification \texttt{Bonus.Claim} in \texttt{KGClaim.lean} uses the Gaussian update law, the two stopping recursions and the limits of their finite minimum charges. It asks for a discount and a positive second mean at precisions one and two giving the strict initial disagreement and a positive-probability switch after the first arm's GI rises. In \texttt{KGResolution.lean}, the theorem \texttt{Bonus.resolution} has this existential statement. The construction uses $z=64$ and $m=2388/125$. The variable in the Lean event is the new posterior mean $Y/2$. The full parameter range of Theorem~\ref{thm:main} and the particular subinterval~\eqref{eq:event} are results of the written argument. The accompanying \texttt{verification.md} gives the formal scope, build instructions and audit record.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, exposition, formalization and agent-assisted review. The example uses the switching argument of Edwards, Fearnhead and Glazebrook and the Gaussian comparison methods of Russo, as described above.
+
+\begin{thebibliography}{9}
+\bibitem{efg}
+J. Edwards, P. Fearnhead and K. Glazebrook,
+\emph{On the Identification and Mitigation of Weaknesses in the Knowledge Gradient Policy for Multi-Armed Bandits},
+Probability in the Engineering and Informational Sciences 31 (2017), no.~2, 239--263.
+\href{https://doi.org/10.1017/S0269964816000279}{doi:10.1017/S0269964816000279}.
+Numbering follows \href{https://arxiv.org/pdf/1607.05970v2\#page=22}{arXiv:1607.05970v2}, 17 October 2016.
+Conjecture~18 also appears in \href{https://arxiv.org/pdf/1607.05970v1\#page=22}{arXiv:1607.05970v1}, 20 July 2016, listed by Lancaster University as the accepted author manuscript. In both versions see \S6, printed p.~21, PDF p.~22.
+
+\bibitem{russo}
+D. Russo,
+\emph{Technical Note---A Note on the Equivalence of Upper Confidence Bounds and Gittins Indices for Patient Agents},
+Operations Research 69 (2021), no.~1, 273--278.
+doi:10.1287/opre.2020.1987.
+\href{https://djrusso.github.io/docs/gittins.pdf\#page=3}{Published article, Theorem~1, p.~274} and
+\href{https://djrusso.github.io/docs/gittins.pdf\#page=4}{\S\S3.3--3.4, pp.~275--277}.
+\end{thebibliography}
+\end{document}
