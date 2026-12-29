@@ -24,7 +24,8 @@ lemma drift (s : State) (hs : Good s) (a : Move) (ha : legal true s a)
 
 lemma mean_credit (s : State) :
     (credit s 0 1 : ℝ) + credit s 0 3 + credit s 1 1 + credit s 1 3 = 8 := by
-  by_cases h : s.q ≤ 6 <;> norm_num [credit,h] <;> ring
+  by_cases h : s.q ≤ 6 <;> norm_num [credit,h]
+  ring
 
 variable (P : Policy true)
 
