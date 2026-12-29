@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the exact worst-case ratio under weak dominance in the quadratic case of [Christodoulou and Gairing, §5, p. 10:13, immediately before (15)](https://dl.acm.org/doi/epdf/10.1145/2841229#page=13).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25739093.svg)](https://doi.org/10.5281/zenodo.25739093)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 **Theorem 1, quadratic price.** Players have unit weight and choose from individual families of subsets of a finite resource set. Each latency is a polynomial of degree at most two with nonnegative coefficients. Every profile of weakly dominant actions costs at most $13972870/6233467$ times the social optimum. A 326-player game with positive optimum attains this bound.
