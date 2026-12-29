@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the disproof with positive prefix cuts and its extension to any compulsory left work.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25745658.svg)](https://doi.org/10.5281/zenodo.25745658)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean statement](lean/YardClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Independent review](blind-review.md)
 
 [Angelelli, Kalinowski, Kapoor and Savelsbergh](https://doi.org/10.1007/s10951-015-0436-y) ask in [Conjecture 1, §5.1.2, p. 15](https://ndownloader.figshare.com/files/54422627#page=16) whether assigning prefixes of two pads to the left reclaimer and suffixes to the right costs at most $4/3$ of the unrestricted optimum. Both machines must return home without passing. Which prefixes are legal matters.
