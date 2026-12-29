@@ -35,14 +35,16 @@ theorem Rate.gap_anti (hr : Rate r) : StrictAntiOn (gap r) (Ioi (0 : ℝ)) := by
     simp only [add_sub_cancel_left]
     field_simp
     ring
-  change deriv (fun z => X (along r z) - X z) u < 0
+  change deriv (X ∘ along r - X) u < 0
   rw [(hd u hu).deriv, he _ hs, he _ hu]
-  have hp := ratio_anti hu hs (hr.after hu.le)
+  have hp : (1 - Q (along r u)) / (X (along r u) - 1) < (1 - Q u) / (X u - 1) :=
+    ratio_anti hu hs (hr.after hu.le)
   have h' : L (along r u) * (1 + (1 - Q (along r u)) / (X (along r u) - 1)) *
       (L u / L (along r u)) = L u * (1 + (1 - Q (along r u)) / (X (along r u) - 1)) := by
     rw [mul_comm (L (along r u)), mul_assoc, mul_div_cancel₀ _ hls.ne', mul_comm]
   rw [h', sub_neg]
-  exact mul_lt_mul_of_pos_left (by linarith only [hp]) hl
+  apply mul_lt_mul_of_pos_left _ hl
+  linarith only [hp]
 
 theorem C_pos (ha : 0 < a) : 0 < C a :=
   add_pos (zero_lt_one.trans (X_gt_one ha)) ha
