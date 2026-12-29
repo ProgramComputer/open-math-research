@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Threshold admission under forced priority routing}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\raggedbottom
+\title{Threshold admission under forced priority routing}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A high-priority customer must take a server from pool A if possible,
+and otherwise must take one from pool B if available. A low-priority
+customer may be turned away. Suppose that admitting a low-priority
+customer earns more than serving a high-priority customer on B.
+We prove the threshold conjecture of Chong, Henderson and Lewis
+for both discounted and long-run average rewards. When B is full,
+an optimal rule admits low-priority customers exactly below a cutoff
+on the number of busy A servers. The marginal value of a free A
+server need not be nondecreasing as A fills. We subtract an occupancy-dependent
+reference value and use a planar separation argument to order the
+signs of the resulting differences.
+\end{abstract}
+
+\section{The admission decision}
+
+In a loss system a customer who cannot obtain service leaves immediately.
+If an A server is available but all B servers are busy, using A for a
+low-priority arrival may force the next high-priority arrival onto B
+or out of the system. When should one reserve A for future arrivals?
+Chong, Henderson and Lewis \cite{CHL} studied this question in a model
+motivated by the dispatch of emergency vehicles with different levels of
+service. The guarantee here concerns that mathematical model.
+
+Let $a,b$ be nonnegative integer capacities and let $(i,j)$ count the busy
+A and B servers, respectively. High and low arrivals form independent
+Poisson streams. Service times are independent exponentials of a common
+positive rate, independent of arrivals. Use the mean service time as the
+unit of time and denote the resulting arrival rates by $h,\ell\ge0$.
+High arrivals must take a free A server first, then a free B server
+if A is full. They earn $P$ on A and $q$ on B. A low arrival may be
+rejected or assigned to a free server for reward $r$. Rejected arrivals
+and arrivals at total capacity earn zero. Assume
+\[
+                 P\ge r>q\ge0.
+\]
+Thus $(P,q,r)=(R_{HA},R_{HB},R_L)$ in the source. The bound on the
+one-step rewards is given just after equation (1) of \cite[p.~5]{CHL16}.
+
+We use the discrete decision epochs in \cite[Section 3, pp.~4--6]{CHL16}.
+Put $\Lambda=h+\ell+a+b>0$. The probabilities of the two arrival types
+and the two departure types at each step are $h,\ell,i,j$ divided by
+$\Lambda$. The remaining probability leaves the state unchanged.
+Write $Y_n$ for the reward at epoch $n$. We consider the expected sum
+of $\alpha^n Y_n$ for $0\le\alpha<1$, and separately the limiting
+expected reward per epoch.
+
+\begin{theorem}\label{thm:main}
+For every $0\le\alpha<1$ there is a stationary rule optimal from every
+initial state with the following form. The same assertion holds for
+long-run average reward, allowing a different rule. Admit a low arrival
+on B if possible. If B is full, admit it on A exactly when $i<t$,
+where $t\in\{0,\ldots,a\}$. The rule attains a limiting expected average
+in the average-reward case and dominates the upper limiting expected
+averages of all competing policies.
+\end{theorem}
+
+The source formulates decisions as a sequence of state-based rules
+with automatic assignment to B upon acceptance when $j<b$. The
+argument below also allows a choice between free types and comparison
+with randomized or history-dependent decisions made without future
+information. The endpoint $t=0$ reserves all A capacity for high
+arrivals. At $t=a$, every low arrival with a free server is accepted.
+The last accepted index at full B is $t-1$ in the convention of
+\cite[Section 5.2.2, p.~13]{CHL16}.
+
+\paragraph{The question.}
+For $b=0$ a threshold already follows from the one-pool result of
+Miller \cite{Miller}, as noted in \cite[Proposition 5.1, p.~9]{CHL16}.
+When $r\le q$, Chong, Henderson and Lewis proved a switching-curve
+theorem \cite[Theorem 5.3, p.~9]{CHL16}. When $r>q$, they conjectured
+that a threshold rule is optimal \cite[Section 5.2, p.~11, and
+Section 7, pp.~15--16]{CHL16}. See also the subsequent author version
+\cite[Section 5.2, p.~11]{CHL17}. The comparison printed as (10) in
+\cite[p.~12]{CHL16} repeats the same expression on both sides. We
+use the policy statement in the text and derive the admission test
+from their Bellman equation (3). We keep the high-arrival rule compulsory
+throughout. Proposition 5.5 of \cite{CHL16} allows rejections of high
+arrivals in a modified model.
+
+\paragraph{Why a cutoff can exist without convexity.}
+The reward $r$ competes with the loss in future value from occupying
+one more A server. In Example 5.1 of \cite[p.~11]{CHL16}, that loss
+decreases as A fills, yet both comparisons strictly favor rejection.
+A cutoff needs only the absence of a strict rejection followed by
+a strict acceptance. This weaker requirement is the key to the proof.
+It reduces the search over $2^a$ possible sets of A admissions at
+full B to $a+1$ cutoffs, without the rate condition of
+\cite[Proposition 5.6]{CHL16}.
+
+We first compare the two types of idle capacity. The benefit of
+replacing a free B server by a free A server never increases as B fills.
+We then subtract a reference profile from the marginal A values.
+The adjusted values satisfy local equations on the occupancy grid.
+A positive path leads to the right side. A negative path ends at
+the bottom or on the right below the positive endpoint. If the admission decisions had a strict reversal,
+these two paths would have to cross.
+
+\section{A common equation for the two criteria}
+
+First require that a low arrival take B whenever possible.
+This temporarily removes refusal as an option when $j<b$.
+For an array $V$ on the state space, let $H_{ij}$ and $L_{ij}$
+be immediate reward plus continuation value for high and low arrivals,
+respectively, with the remaining low decisions optimized. Thus
+\[
+\begin{aligned}
+ H_{ij}&=\begin{cases}
+   P+V_{i+1,j}&i<a,\\
+   q+V_{a,j+1}&i=a,\ j<b,\\
+   V_{ab}&i=a,\ j=b,
+ \end{cases}\\[3pt]
+ L_{ij}&=\begin{cases}
+   r+V_{i,j+1}&j<b,\\
+   \max\{V_{ib},r+V_{i+1,b}\}&j=b,\ i<a,\\
+   V_{ab}&i=a,\ j=b.
+ \end{cases}
+\end{aligned}
+\]
+In all equations omit terms whose multipliers are zero, in particular
+departure terms indexed outside the state space. A comparison over an
+empty set of rows or columns is vacuous.
+
+\begin{lemma}\label{lem:bell}
+For each criterion with $0<\alpha<1$ or with average reward, there
+exist $V$, a constant $c$, and $\delta\ge0$ satisfying
+\begin{equation}\label{eq:bell}
+ c+(\delta+h+\ell+i+j)V_{ij}
+ =hH_{ij}+\ell L_{ij}+iV_{i-1,j}+jV_{i,j-1}.
+\end{equation}
+For discounting, $V=\alpha v_\alpha$ with $v_\alpha$ the restricted
+optimal discounted value, $\delta=\Lambda(1-\alpha)/\alpha$ and $c=0$.
+For average reward, $\delta=0$, and the optimal reward per step is
+$c/\Lambda$. A stationary rule attaining the indicated maxima is optimal.
+The same comparison applies to any additional actions whose reward
+plus continuation value does not exceed the indicated maximum.
+\end{lemma}
+
+\begin{proof}
+When $a+b=0$ all rewards vanish and $V=0$ suffices. Otherwise, for
+discounted rewards the usual one-step update replaces each state value
+by the maximum expected reward plus $\alpha$ times the next value.
+In maximum norm this map reduces distances by a factor at most $\alpha$.
+The successive differences of its iterates from zero are bounded by
+$P\alpha^n$ after $n$ iterations. Hence the iterates converge to a
+fixed point $v_\alpha$. The one-step inequality for any action gives,
+by conditioning and summing,
+\[
+ \E_s\left[\sum_{k=0}^{n-1}\alpha^kY_k+\alpha^n v_\alpha(S_n)\right]
+ \le v_\alpha(s),
+\]
+where $S_n$ is the state at the start of epoch $n$ and $s=S_0$.
+Maximizing actions give equality. The terminal contribution tends to
+zero. Multiplying the fixed-point equation by $\Lambda$ and canceling
+the self-loop term $(a+b-i-j)V_{ij}$ gives \eqref{eq:bell}.
+
+For average reward we pass to a limit without assuming irreducibility.
+Let $m=a+b>0$ and let $\tau$ be the first visit to the empty state.
+Starting from $k$ busy servers, requiring $k$ consecutive departures
+has probability $k!/\Lambda^k\ge\Lambda^{-m}$. The same bound applies
+conditionally in each block of $m$ steps before the first visit.
+Consequently $\E_s\tau\le m\Lambda^m$ under every policy.
+
+Under an optimal stationary discounted rule, split the expected
+discounted sum at $\tau$. The part before $\tau$ lies between zero
+and $P\E_s\tau$. The expected continuation value is
+$\E_s[\alpha^\tau]v_\alpha(0,0)$. Its difference from $v_\alpha(0,0)$
+in absolute value is at most $P\E_s\tau$, since
+$1-\alpha^n\le n(1-\alpha)$ and $v_\alpha(0,0)\le P/(1-\alpha)$.
+Thus
+\[
+ \big|v_\alpha(s)-v_\alpha(0,0)\big|\le Pm\Lambda^m.
+\]
+The centered arrays $\alpha(v_\alpha-v_\alpha(0,0))$ and the scalars
+$\Lambda(1-\alpha)v_\alpha(0,0)$ have a common convergent subsequence
+as $\alpha\uparrow1$ by boundedness in fixed finite dimension.
+Replacing $V$ in \eqref{eq:bell} by its centered array adds
+$\delta\alpha v_\alpha(0,0)=\Lambda(1-\alpha)v_\alpha(0,0)$ to the
+constant on the left. Taking limits gives \eqref{eq:bell} with
+$\delta=0$ and the limiting array and scalar $V,c$.
+
+Equation \eqref{eq:bell} now says that expected reward plus the change
+in $V$ in one step is at most $c/\Lambda$. Thus
+\[
+ \E_s\sum_{k=0}^{n-1}Y_k
+ \le n c/\Lambda + V(s)-\E_s V(S_n).
+\]
+Again a maximizing rule gives equality. Divide by $n$ and use
+boundedness of $V$. This gives the claimed comparison even if a
+competitor's expected averages have no limit.
+\end{proof}
+
+\section{Exchanging the two kinds of free capacity}
+
+Write $\rho=1+\delta$, $K=P-q$, and $x^+=\max\{x,0\}$. Define
+\[
+ \begin{array}{lll}
+ A_{ij}=V_{ij}-V_{i+1,j} & (i<a,\ j\le b),\\
+ B_{ij}=V_{ij}-V_{i,j+1} & (i\le a,\ j<b),\\
+ G_{ij}=V_{i,j+1}-V_{i+1,j}=A_{ij}-B_{ij} & (i<a,\ j<b).
+ \end{array}
+\]
+The first two quantities measure the cost of occupying one more
+server. The exchange value $G$ compares states with the same total
+occupancy. In the first state an extra A is free in place of a B.
+When B is full, the decision at $i<a$ is to compare $A_{ib}$ to $r$.
+The factor $\alpha$ in the discounted comparison has already been
+included in $V$.
+
+\begin{lemma}\label{lem:bounds}
+We have $B_{ij}\le r$ and $0\le G_{ij}\le K$ on their domains.
+Hence taking B whenever possible is optimal for low arrivals.
+\end{lemma}
+
+\begin{proof}
+Subtract \eqref{eq:bell} at $(i,j+1)$ from the equation at $(i,j)$.
+The extra departure from the second state contributes one to the
+coefficient of the difference, giving
+\begin{equation}\label{eq:B}
+ (\rho+h+\ell+i+j)B_{ij}=hU_{ij}+\ell W_{ij}
+      +iB_{i-1,j}+jB_{i,j-1},
+\end{equation}
+where
+\[
+\begin{aligned}
+ U_{ij}&=\begin{cases}
+ B_{i+1,j}&i<a,\\
+ B_{a,j+1}&i=a,\ j+1<b,\\
+ q&i=a,\ j+1=b,
+ \end{cases}\\
+ W_{ij}&=\begin{cases}
+ B_{i,j+1}&j+1<b,\\
+ \min\{r,A_{ib}\}&j+1=b,\ i<a,\\
+ r&j+1=b,\ i=a.
+ \end{cases}
+\end{aligned}
+\]
+For example, the middle case for $W$ equals
+$r+V_{ib}-\max\{V_{ib},r+V_{i+1,b}\}$.
+If $B$ had a maximum above $r$, every value on the right would
+be at most this positive maximum. The coefficients there sum to
+$\rho$ less than the coefficient on the left, a contradiction.
+
+Next subtract the equation at $(i+1,j)$ from that at $(i,j+1)$.
+One extra departure on each side leads to the same state $(i,j)$,
+so these contributions cancel. For $i<a,j<b$ this gives
+\begin{equation}\label{eq:G}
+ (\rho+h+\ell+i+j)G_{ij}
+ = hG_{i+1,j}+\ell G_{i,j+1}+iG_{i-1,j}+jG_{i,j-1}.
+\end{equation}
+Use the auxiliary boundary values
+\[
+ G_{a,j}=K\quad(j<b),\qquad G_{i,b}=(A_{ib}-r)^+\quad(i<a).
+\]
+For the first, both high arrivals give the same successor, with
+reward difference $K$. For the second, the low-arrival difference is
+$\max\{V_{ib},r+V_{i+1,b}\}-(r+V_{i+1,b})$.
+
+The nonnegative boundary values and the strict coefficient difference
+in \eqref{eq:G} exclude a negative minimum. If $b>0$, then
+\begin{equation}\label{eq:last}
+ G_{i,b-1}=A_{ib}-B_{i+1,b-1}\ge A_{ib}-r.
+\end{equation}
+Combining this with nonnegativity gives $G_{i,b-1}\ge G_{i,b}$.
+Thus any maximum above $K$ would occur also at a vertex satisfying
+\eqref{eq:G}, again impossible. For $j<b$, accepting on B gains
+$r-B_{ij}\ge0$ over rejection and $G_{ij}\ge0$ over using A when
+available. Lemma~\ref{lem:bell} therefore applies to all low actions.
+\end{proof}
+
+The bounds correspond to comparisons in \cite[Section 4, pp.~7--8]{CHL16}.
+For the cutoff proof we need the following further property.
+
+\begin{lemma}\label{lem:exchange}
+For every $i<a$ the exchange value $G_{ij}$ is nonincreasing in $j$,
+including its auxiliary boundary value at $b$ when $b>0$.
+\end{lemma}
+
+\begin{proof}
+For $b=0$ the assertion is vacuous. For $b>0$ the last comparison
+was proved in \eqref{eq:last} and the following sentence. Put
+$D_{ij}=G_{ij}-G_{i,j+1}$. For $i<a$ and $j+1<b$, subtracting two
+successive equations \eqref{eq:G} gives
+\[
+ (\rho+1+h+\ell+i+j)D_{ij}
+ = hD_{i+1,j}+\ell D_{i,j+1}+iD_{i-1,j}+jD_{i,j-1}.
+\]
+The extra unit again comes from the extra B departure. On the right
+boundary $D_{a,j}=0$ for $j+1<b$, and at the top $D_{i,b-1}\ge0$.
+The displayed equality excludes a negative minimum elsewhere.
+\end{proof}
+
+\section{A reference value for each B occupancy}
+
+For $a=0$, Lemma~\ref{lem:bounds} already settles the problem.
+Assume $a\ge1$. Our goal is to rule out $A_{ub}>r>A_{vb}$ for
+$u<v<a$. Imagine assigning a positive sign to a strict rejection and
+a negative sign to a strict acceptance along the top edge $j=b$.
+If we can extend these comparisons over the grid so that each positive
+sign leads by positive steps to the right side and each negative sign
+leads by negative steps to the bottom or to the right side below
+the positive endpoint, a reversal
+would force the two paths to intersect.
+
+To construct such paths we seek an equation at each vertex of the form
+\begin{equation}\label{eq:grid}
+ \left(\rho+\sum_z w_z\right)X=\sum_z w_z X_z+S,
+ \qquad w_z\ge0,
+\end{equation}
+where $z$ runs over horizontal and vertical neighbors and $S$ is a
+known term called the source. If $X>0$ and $S\le0$, some neighbor
+must have a strictly larger value. The corresponding descent holds
+when $X<0$ and $S\ge0$. It will suffice to force all positive sources
+to the right, above any negative sources there, while allowing negative
+sources along the bottom.
+
+Subtracting $r$ from every $A_{ij}$ would introduce a negative term
+$-\rho r$ throughout the grid. Instead subtract a number $T_j$ that
+equals $r$ at $j=b$ and cancels this term at every row above zero.
+The rates that change the B count when A is available are $\ell$
+upward and $j$ downward. Accordingly put $T_b=r$, $d_b=0$, and set
+\begin{equation}\label{eq:profile}
+ d_{j-1}=\frac{\rho T_j+\ell d_j}{j},\qquad T_{j-1}=T_j+d_{j-1}
+ \qquad(j=b,b-1,\ldots,1).
+\end{equation}
+For $j<b$ this makes $d_j=T_j-T_{j+1}$. The residual
+\[
+             R_j=\rho T_j+\ell d_j-jd_{j-1}
+\]
+is zero for $j>0$ and positive for $j=0$, with the last term then
+omitted. We have $d_0\ge d_1\ge\cdots\ge d_b=0$.
+Indeed, for $b>0$ the first backward difference is $\rho r/b>0$.
+If $d_j\ge d_{j+1}$ and $d_j>0$ then $T_j>T_{j+1}$, so the next
+backward step increases the numerator and decreases the denominator.
+For example, if $b=2$ and $r=\rho=\ell=1$, the reference values
+$(T_2,T_1,T_0)$ are $(1,3/2,7/2)$, and $(R_2,R_1,R_0)=(0,0,11/2)$.
+
+It remains to handle the change in routing when A fills.
+For $i=a-1$ and $j<b$ the high-arrival difference
+$H_{a-1,j}-H_{aj}$ equals $K+B_{aj}$. At $j=b$ it equals $P$.
+We use these two expressions to supply an auxiliary right column
+where no further A assignment is possible. Define
+\begin{equation}\label{eq:X}
+ X_{ij}=\begin{cases}
+ A_{ij}-T_j&i<a,\\
+ K+B_{aj}-T_j&i=a,\ j<b,\\
+ P-r&i=a,\ j=b.
+ \end{cases}
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\setlength{\arraycolsep}{9pt}
+\renewcommand{\arraystretch}{1.3}
+$\begin{array}{c|cccc|c}
+ &i=0&i=1&i=2&i=3&i=4\\ \hline
+ j=3 &\ast&\ast&\ast&\ast& P-r\\ \hline
+ j=2 &0&0&0&0&S_2\\
+ j=1 &0&0&0&0&S_1\\
+ j=0 &-R_0&-R_0&-R_0&-R_0&S_0
+\end{array}$
+\caption{Sources for $a=4$, $b=3$. A star marks an admission
+comparison $X_{i3}=A_{i3}-r$ with zero source. The last column is
+auxiliary, with $S_0\le S_1\le S_2$. At the upper right corner the
+entry gives the value of $X$, since the corner needs no equation.}
+\label{fig:grid}
+\end{figure}
+
+\begin{lemma}\label{lem:A}
+At each vertex with $i<a$, the source in \eqref{eq:grid} is $-R_j$.
+For $j<b$ the equation is
+\begin{equation}\label{eq:inside}
+ (\rho+h+\ell+i+j)X_{ij}
+ = hX_{i+1,j}+\ell X_{i,j+1}+iX_{i-1,j}+jX_{i,j-1}-R_j.
+\end{equation}
+At $j=b$ there is a number $\theta_i\in[0,1]$ such that
+\begin{equation}\label{eq:top}
+ (\rho+h+\ell\theta_i+i+b)X_{ib}
+ = (h+\ell\theta_i)X_{i+1,b}+iX_{i-1,b}+bX_{i,b-1}-R_b .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtract \eqref{eq:bell} at $(i+1,j)$ from the equation at $(i,j)$.
+The high-arrival difference is $X_{i+1,j}+T_j$, including the case
+$i=a-1$ by \eqref{eq:X}. When $j<b$, the low-arrival difference is
+$X_{i,j+1}+T_{j+1}$. After inserting $A_{ij}=X_{ij}+T_j$, the
+unmatched terms are
+\[
+ -\rho T_j+\ell(T_{j+1}-T_j)+j(T_{j-1}-T_j)=-R_j.
+\]
+This proves \eqref{eq:inside}.
+
+At $j=b$ write $m(x)=(-x)^+$. The low-arrival difference is
+\[
+ L_{ib}-L_{i+1,b}=A_{ib}+m(X_{ib})-m(X_{i+1,b}).
+\]
+For $i=a-1$ this uses $m(P-r)=0$. Since $m$ is nonincreasing and
+has Lipschitz constant one, the difference of the last two terms is
+$\theta_i(X_{i+1,b}-X_{ib})$ for some $\theta_i\in[0,1]$. Take zero
+for equal inputs. The term $\ell A_{ib}$ cancels on both sides.
+The remaining profile contribution is $-\rho r+b d_{b-1}=-R_b$.
+This gives \eqref{eq:top}, including $b=0$ with no departure term.
+\end{proof}
+
+\begin{lemma}\label{lem:right}
+For $j<b$ the right column satisfies
+\begin{equation}\label{eq:right}
+ (\rho+h+\ell+a+j)X_{aj}
+ = (h+\ell)X_{a,j+1}+aX_{a-1,j}+jX_{a,j-1}+S_j ,
+\end{equation}
+where the sources
+\begin{equation}\label{eq:source}
+ S_j=\rho K+a(K-G_{a-1,j})-h d_j-R_j
+       +\ind_{\{j=b-1\}}\ell(r-q)
+\end{equation}
+are nondecreasing in $j$.
+\end{lemma}
+
+\begin{proof}
+At $i=a$, substitute in \eqref{eq:B} using
+\[
+ B_{aj}=X_{aj}+T_j-K,\qquad
+ B_{a-1,j}=X_{a-1,j}+T_j-G_{a-1,j}.
+\]
+When $j+1<b$ both types of arrivals increase $j$.
+At $j=b-1$ their contribution to \eqref{eq:B} is $hq+\ell r$.
+The substitution $X_{ab}+T_b-K=q$ accounts for $(h+\ell)q$, so
+the last upward step requires the correction $\ell(r-q)$.
+The terms in $K$ contribute $(\rho+a)K$ and the profile contributes
+\[
+      -\rho T_j-(h+\ell)d_j+jd_{j-1}=-R_j-hd_j .
+\]
+These give \eqref{eq:source}, even when $b=1$ and the correction
+occurs on row zero. By Lemma~\ref{lem:exchange}, $K-G_{a-1,j}$ is
+nondecreasing in $j$. The terms $-h d_j$ and $-R_j$ are also
+nondecreasing, and the final correction is nonnegative and occurs
+only in the last row below the corner.
+\end{proof}
+
+\section{Why the signs can change only once}
+
+Figure~\ref{fig:grid} shows how the two preceding lemmas arrange
+the sources. The following grid argument uses only their locations,
+the strict excess $\rho$ in \eqref{eq:grid}, and the nonnegative corner.
+
+\begin{lemma}\label{lem:cross}
+There are no indices $u<v<a$ with $X_{ub}>0>X_{vb}$.
+\end{lemma}
+
+\begin{proof}
+Follow strictly increasing neighbors from a positive vertex until
+a positive source or the upper right corner is reached. The local
+inequality following \eqref{eq:grid} ensures that a step is available
+whenever required. Finiteness and strict increase guarantee termination.
+All vertices on this path are positive, and the end lies in column $a$.
+A strictly decreasing path starting at a negative vertex must end at
+a negative source, since the corner has value $P-r\ge0$. This endpoint
+lies on row zero or in column $a$. In the latter column it is strictly
+below the positive endpoint by Lemma~\ref{lem:right}.
+
+Suppose that $u,v$ as in the statement exist. The positive path from
+$(u,b)$ to some $(a,k)$ and the negative path from $(v,b)$ cannot
+share a vertex. We verify explicitly why such disjoint paths are
+impossible, allowing repeated visits to the boundary.
+
+Prepend a downward step from $(u,b+1)$ to the positive path. At a
+grid vertex $(x,y)$ off that path, let $C(x,y)$ count its downward
+crossings of the horizontal ray at height $y+1/2$ in columns strictly
+less than $x$, minus its upward crossings there. For horizontal neighbors
+off the path this count agrees. A change would require an edge visiting
+the left vertex. For vertical neighbors $(x,y),(x,y+1)$ off the path,
+sum the net flow through row $y+1$ in columns $0,\ldots,x-1$.
+There is no endpoint in this row segment, as the initial point is above
+the grid and the final point lies in column $a$. No horizontal step
+can leave or enter the segment without visiting $(x,y+1)$.
+Thus the signed counts above and below that row segment agree.
+This proves constancy along the negative path.
+
+At $(v,b)$ the prepended edge contributes one and there are no other
+crossings. At an off-path bottom vertex the count is zero by the same
+flow balance on row zero, since no edges extend below the grid.
+At an off-path vertex $(a,y)$ with $y<k$ the count is also zero.
+Both endpoints of the extended positive path are above the level
+$y+1/2$, so the signed sum over all columns is zero. A crossing in
+the omitted column $a$ would visit $(a,y)$. In either case the
+negative path would change its count from one to zero, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At $\alpha=0$ take $t=a$ to maximize the immediate reward.
+If $a=0$, Lemma~\ref{lem:bounds} suffices for the other criteria.
+Otherwise take the first $i<a$ with $X_{ib}>0$ as $t$, or $t=a$
+if no such index exists. Then $X_{ib}\le0$ for $i<t$ and
+$X_{ib}\ge0$ for $t\le i<a$ by Lemma~\ref{lem:cross}. This includes
+$b=0$, where \eqref{eq:top} is the only equation outside the corner.
+Since $X_{ib}=A_{ib}-r$ for $i<a$, every selected decision attains
+the low-arrival maximum. Lemmas~\ref{lem:bounds} and \ref{lem:bell}
+complete the proof.
+\end{proof}
+
+The theorem provides an optimal choice at ties. It does not imply
+uniqueness or require every optimal policy to be monotone. The proof
+uses a single stationary equation, so finite-horizon admission decisions
+are outside its scope.
+
+\section{Scope of the formal statement}
+
+The accompanying Lean statement uses the decision space in
+\cite[Section 3, pp.~4--6]{CHL16}. A policy is a sequence of deterministic
+state-based rules deciding whether to admit a low arrival. An accepted
+low arrival uses B whenever possible. Lemma~\ref{lem:bounds} also
+justifies this convention in the larger action space considered here.
+Only the written comparison allows the use of A when B is free,
+randomization and dependence on the observed history beyond the
+current state and epoch.
+
+The formal argument for existence uses a direct maximum principle
+on the finite grid in place of the discounted compactness limit in
+Lemma~\ref{lem:bell}. It normalizes the value at the empty state and
+uses the perturbation $1-(\Lambda+2)^{-(i+j)}$. The perturbation
+vanishes at the empty state and changes the drift strictly at every
+nonempty state. This permits the constant in the normalized equation
+to be determined from the empty-state equation.
+
+The Lean theorem \texttt{Routing.resolution} proves
+\texttt{Routing.Claim} for every pair of pool sizes. It gives a cutoff,
+a limiting value from each initial state and an eventual upper bound
+uniform over competing policies. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/940}{project record}
+links to the formal sources, exact examples and build instructions.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, formalization and
+writing. Independent Codex agents assessed the anonymized argument,
+its correspondence with the original question and the readability
+of the manuscript.
+
+\begin{thebibliography}{4}
+
+\bibitem{Miller}
+B.~L. Miller.
+A queueing reward system with several customer classes.
+\emph{Management Science} \textbf{16}(3) (1969), 234--245.
+\href{https://api.crossref.org/works/10.1287/mnsc.16.3.234}{doi:10.1287/mnsc.16.3.234}.
+
+\bibitem{CHL}
+K.~C. Chong, S.~G. Henderson and M.~E. Lewis.
+Two-class routing with admission control and strict priorities.
+\emph{Probability in the Engineering and Informational Sciences}
+\textbf{32}(2) (2018), 163--178. Published online 13 June 2017.
+\href{https://doi.org/10.1017/S0269964817000195}{doi:10.1017/S0269964817000195}.
+
+\bibitem{CHL16}
+K. Chong, S.~G. Henderson and M.~E. Lewis.
+\emph{Two-Class Routing with Admission Control and Strict Priorities}.
+Author manuscript, 25 November 2016.
+\href{https://people.orie.cornell.edu/shane/pubs/chohenlew17.pdf\#page=11}{Section 5.2, p.~11}.
+See also Sections 3--4, pp.~4--8, Section 5.2.2, p.~13,
+and Section 7, pp.~15--16.
+
+\bibitem{CHL17}
+K. Chong, S.~G. Henderson and M.~E. Lewis.
+\emph{Two-Class Routing with Admission Control and Strict Priorities}.
+Author manuscript, 13 April 2017.
+\href{https://people.orie.cornell.edu/melewis/pubs/strict-priority.pdf\#page=11}{Section 5.2, p.~11}.
+
+\end{thebibliography}
+\end{document}

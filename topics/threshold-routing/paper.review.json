@@ -1,0 +1,60 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "5fe0eeeb4d301e9cf59e38574a1782f9730b4643cfa5b16fe043b78ccb370dc2",
+    "blind-review.md": "d1fcb8e3420d28828a04e822b45b63400ee1604982650784e0b21f72f4cb33ed",
+    "export.json": "b08dd06aa0c7d9b06b4b02dfd9a765e8ddbe449c152bbb5147e7d22f5fe1aa40",
+    "independent.py": "37aeee22486fac451add2d8c32c572ed5cfc2d413db15d04311c8b7417dd94cf",
+    "lean/Barrier.lean": "185081b91e8f576eff1f7817677175cda081116cb65f65c325a6f02d470fc16d",
+    "lean/Box.lean": "4f186bf3b9de34d94545ad5c1961dcac208deb83b4b215966f191a4c67803fb2",
+    "lean/Comparison.lean": "c5bb3f3ef502207365d885e5a5853123b852709e210b6d96d71a0055af6a5c18",
+    "lean/Compensate.lean": "dc2fa398ecad00064c88c5c8f1895206c9994e9092d1cfeddcefd4f8c1b08327",
+    "lean/Decrease.lean": "7e399c5f2a6b0319f8e88a19f9e7513980a5b661a474721b13c854b03b88394f",
+    "lean/Differences.lean": "ad7af6be58f9fcd984be00b6e71f8a2d0ec29353db4273e29b48ee9504ff7f8b",
+    "lean/Dirichlet.lean": "639e49c7b34a0962ff262bb8d6ec4f750dcef474746b60c22c9c58501ec2f4a6",
+    "lean/Existence.lean": "52d312665c42bdabe43da89b226d46ef58f8f9f6dca53d7f1f5270cacddd4068",
+    "lean/GridPaths.lean": "7e8953792ff456f8a4067ee4f4cc8784d3e46615e7b52e17df521c1b3b406f52",
+    "lean/Marginals.lean": "ea9c8696a31bbfcae8e62b6cda774ea63621cd656f28636ffb434de92653089a",
+    "lean/PolicyBounds.lean": "3e59ac531caad926c004c81e8fd8ffeb0da9fa773ed2b4015c4f6940f410716e",
+    "lean/PolicyLimit.lean": "bd49578c4a26cd25cad4cb1ac8ada8d2b2960bbaa7e8d4266d9588e9b9b94532",
+    "lean/Profile.lean": "6012f8c4aae08903d577eaee4e73eedefe2a7ea792e760cf06714a4e525cbee4",
+    "lean/Resolution.lean": "3e6d4fa12e9bc52829f68656d2784b9ab9eda7c284639c1a622b5cc162aee3c5",
+    "lean/RightEdge.lean": "e8b9701fa92379c864fb8cf373a009f5fc501b1f5c2401ccb7a427c36de10ff9",
+    "lean/RoutingClaim.lean": "5a50b227685d90d3ee633097adffa36b5a9f9f17712ce63aebb814d0d1bc7b8a",
+    "lean/Signs.lean": "32542d79f3c18e7e2da7f334509f5054aed1aba473e9d08ee5473d9aaff817d1",
+    "lean/verify.sh": "fe85c9bb907e297a9405178ae2c17a0e0c573ece5f771e6077c4d261344ea43a",
+    "manuscript-review.md": "e34defa3a076ca33e6722c2291f1fcf3c8173b5760da7cc67eccb42914d2fb76",
+    "proof.md": "9b63e80d2125524557d0cc825171b66087b74860124cbf57894fe80f05cb5313",
+    "residuals.py": "56adbddd8554499fb4bc39518254c51389b67c4cb0ea86bb50f948c60e50bb31",
+    "statement.txt": "4edfe08175501c0854e96a66cbdf8a8c42f7f5f9656cb030a52e9a1cbd3197b2",
+    "verification.md": "bcad3d1143e36e4c2e933883a75c07f1370fa33475b4c001f9e0e0604a69f0bc",
+    "verify.py": "8653fdde60f182b2c4b74e9f60364fd0c574763fa6bc4263791fad7336482f85"
+  },
+  "files": {
+    "paper.pdf": "fbe847a06c2cde9ad39369e3e6ca07efefac677c44c88f1d51f93464581b7ecf",
+    "paper.tex": "2daa587fb02c4f2a151428a6a972365b8b7a8424998907e62013d8d3cfa27b32"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Routing.resolution",
+    "Routing.Claim",
+    "Chong",
+    "Lewis",
+    "Henderson",
+    "10.1017/S0269964817000195",
+    "10.1287/mnsc.16.3.234",
+    "chohenlew17.pdf",
+    "strict-priority.pdf",
+    "\\label{lem:bell}",
+    "\\label{lem:cross}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

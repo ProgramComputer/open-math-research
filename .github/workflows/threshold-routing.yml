@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/threshold-routing-check/*.txt
             ${{ runner.temp }}/threshold-routing-check/*.log
             ${{ runner.temp }}/threshold-routing-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/threshold-routing/export.json "$RUNNER_TEMP/threshold-routing-check/summary.json"
+          cmp topics/threshold-routing/statement.txt "$RUNNER_TEMP/threshold-routing-check/statement.log"
