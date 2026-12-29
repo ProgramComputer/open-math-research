@@ -1,0 +1,68 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "4eada73fe362276371a8e1ceb823fe7e2e88dfda5101fb4c4b68ffa7a8e1d740",
+    "blind-review.md": "f470e290ba29571118f6f15a109499d5e37f437ad46f0bf5ff33b39201d66aa9",
+    "export.json": "c2ef6783872e5be0e0622925648d24c0ce7f38426e693e560cee79168d5d87a6",
+    "lean/Aggregate.lean": "acca50719c2088cb6db1398813b71289543cf9b3262775450097f944c67d458d",
+    "lean/Bundle.lean": "d753e32b7cc350106563a7fef73945764c38137eca44abeb0e2d83c53302005a",
+    "lean/Coefficients.lean": "c5721177316b3b989bbbb226b65fc0399a13bd797bad21e050ba1ed029cf4325",
+    "lean/FacilityBoundary.lean": "01d19612333a7eb2d21c8593cc9dc101528a6c90be5a3269aa73e97b6d770fd7",
+    "lean/FacilityBundles.lean": "1ab1c2c3dbfbf744109c737fc3abd8c430c17d8f07efed46e3947aa421d834fe",
+    "lean/FacilityClaim.lean": "c38daeb91375c1f53c12cab00268a902563f4e66d69d74da661831a67e69c2ec",
+    "lean/FacilityColumns.lean": "2153541a1c6aa9beb774677e5fa2344c4345a5a6d435e43aaf4315214226f325",
+    "lean/FacilityLoss.lean": "1a2bd845e83a4f40566683d858e8bf29db29120ae0f89127c552e11870f8b4c5",
+    "lean/FacilityMixed.lean": "145c6ab5120b1e5a5d66d1471a24ffc8bb51287db215f6363df1eee2f7233c17",
+    "lean/FacilityPair.lean": "13905f8f2bfb01be4c39c36ffd85b733620f25be03041d4fb1757fb8d1965b92",
+    "lean/FacilityRate.lean": "7425a0c1c3270124e6801f99feeaa46288de7c2498720892fcf89d3e586b18ce",
+    "lean/FacilitySingles.lean": "d9b560975e700a14b4020bcc90210a8c1784b753f76216848eec81b0faa57eb6",
+    "lean/FacilitySites.lean": "29c35de7c11d00513fdc2bd3a5404abaf1462fc5fa113e6469092826a0f03f78",
+    "lean/FacilitySlack.lean": "62084690c5c55fa275ce8056381840c4778e55566f9446bd0b6bc1d4ff7ac51f",
+    "lean/FacilityStrategies.lean": "adfe3ec63035209e369cd4938b558e7164c98d5595cf5e1cc5d8408effd81a1c",
+    "lean/FacilityTwo.lean": "2fe4bd3eff5ab5984919988eb1deec635b2522227c06facd009bba521e425c44",
+    "lean/FacilityUpper.lean": "d222dce560b73e97a039bb57069afc2cc6d0ec58d83e57ebdb66fd3bd0118fe0",
+    "lean/Forced.lean": "677ca7a8f4822ac01892dc218772a88dc3b66773c602a4036aa0ad4e4b9ae2ee",
+    "lean/HardDraw.lean": "2daf70302ba78e1009beb2872d658dbd55027617d0fd1c9f89e678ac2d71ebd8",
+    "lean/Lower.lean": "3f4b7cdfda392a09fac389ee57e6e900161f538cd0c083706f88d27154462c4f",
+    "lean/Resolution.lean": "af80e485e34cfb5a631512bd6b9ede84b6c98c120178d1dcb53dfa70443df12c",
+    "lean/Separation.lean": "bf3305c9b43b84af69c848576c90b8fa9bc9e061aa5d49778f1cc14d80f66d2e",
+    "lean/Sides.lean": "c96d3dee60d20d57573ac1da5e1027be39b090a2273301a254b76ddeb1e149cf",
+    "lean/Star.lean": "e484e72d4adf491de64cbd780bc03ce78d493b3113b36f61e2ecd661dac80c20",
+    "lean/Tests.lean": "c04e0694acd816c22128121dcd5d995a756bddb3961bb7b2f8ea7eba4cc5e6ad",
+    "lean/Voting.lean": "4f59c871fa734cd424d84482b4c554ce4788aa95a4d8beba8a64bbc5b90d4a5e",
+    "lean/VotingCore.lean": "bc8f04115d4ac46ea1618362a9c95bbb9d0eebf17954acd54ef34256ab84b718",
+    "lean/VotingWins.lean": "08ca1c7dc691e9134443fa8033bc2aee3f96e2f4d535bc3ef37ed7cea0c41078",
+    "lean/verify.sh": "56b3dae87562804301298387c679ab62c51810a91039dabefd6c5c3036c7b4af",
+    "proof.md": "a05e7387d817748670b623d2e597d8f97a87e9fb7e506e100d480070cb6913da",
+    "reader.py": "1b85e61a13903d3c9714596ca0e91e52c9cab7c921b576c1358cb2f15fdf6d4f",
+    "small.py": "be4b75e4c464d2932d473eed5e069bd6b84027713d848cf826683085271f7bae",
+    "statement.txt": "9fc74183b0218f687fe20ebaf5bce1ff6030646879971127aabd9b23cea947ea",
+    "verification.md": "73b74b33933ae39d0774dafaff5f80540fc7978c79c640a56204ec82bee6cd42"
+  },
+  "files": {
+    "paper.pdf": "28c0e6e2149022d8653123e45ce4af69b561bc238da4b2c9ea1a1e1cac0efd22",
+    "paper.tex": "d1e4429e410e85363576be3f698efffb8b88fdefb36b8b8346a524fcf53749e7"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "TwoFacility.resolution",
+    "TwoFacility.Claim",
+    "2610.18006v1",
+    "Kanellopoulos",
+    "Voudouris",
+    "\\label{lem:charges}",
+    "\\label{lem:mixture}",
+    "\\label{lem:decisive}",
+    "\\label{eq:main}",
+    "TwoFacility.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
