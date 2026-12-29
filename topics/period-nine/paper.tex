@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={A period-nine optimum for open-loop machine maintenance}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\work}{\mathrm W}
+\newcommand{\repair}{\mathrm R}
+\newcommand{\period}{\mathrm{WWRWRWRWR}}
+\newcommand{\gain}{g}
+\newcommand{\E}{\mathbb E}
+\raggedbottom
+\title{A period-nine optimum for open-loop\\machine maintenance}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A machine earns a unit reward when it works in good condition. Work
+can cause a failure and repair can restore the machine. The operator
+schedules work and repair without observing the machine. We prove van
+der Laan's conjecture that a particular nine-step schedule maximizes
+the long-run expected reward. The exact optimum is
+$1854185/5398383$. An upper bound from eleven affine functions holds
+for every finite sequence, including prefixes of aperiodic schedules.
+The strict inequalities in this certificate also characterize all
+optimal deterministic schedules and show that the optimum's periodic
+pattern persists under small changes in the transition probabilities.
+\end{abstract}
+
+\section{The problem}
+
+Suppose an operator knows how quickly work wears a machine down and
+how reliably a repair brings it back. Without observations, the operator
+must decide how often to repair and where to place the repairs. Even
+a complete search through short cycles leaves two possibilities open.
+A longer period might do better, or an aperiodic schedule might outperform
+all the cycles tested.
+
+Van der Laan~\cite[abstract, p.~307]{journal} conjectured the optimality
+of a particular period of nine decision rules. We use the machine
+in his discussion paper~\cite[Example~7, p.~11, equation~(6)]{ti},
+where the proposed period also appears in \cite[Example~39,
+pp.~39--40]{ti}. The admissible rules are work in either state
+($\work$) and repair in either state ($\repair$). The original class consists of fixed sequences
+of these rules~\cite[pp.~6, 13]{ti}. We also allow private randomization
+to choose the sequence, independent of the initial state and the random
+draws that determine transitions. There is no state or reward feedback.
+
+In the order bad, good, the transition matrices and the immediate
+reward vectors are
+\[
+ P_{\work}=\begin{pmatrix}1&0\\1/5&4/5\end{pmatrix},
+ \quad r_{\work}=\binom{0}{1},\qquad
+ P_{\repair}=\begin{pmatrix}7/10&3/10\\0&1\end{pmatrix},
+ \quad r_{\repair}=\binom{0}{0}.
+\]
+Work earns a unit if the machine is good at the beginning of the step.
+A good machine then fails with probability $1/5$. Repair restores a
+bad machine with probability $3/10$. If $S_N$ is the total reward
+over $N$ steps, the objective is to maximize
+$\liminf_{N\to\infty}\E[S_N]/N$ for any initial distribution
+\cite[\S2.2, p.~6, equation~(1)]{ti}.
+
+\begin{theorem}\label{thm:main}
+For every initial distribution, repeating the word
+\[
+ w=\period
+\]
+attains the optimal average reward $\gain=1854185/5398383$.
+More precisely, every open-loop schedule satisfies
+$\E[S_N]\le N\gain+5$ for every $N$, and the stated periodic schedule
+satisfies $|\E[S_N]-N\gain|\le5$.
+\end{theorem}
+
+Van der Laan found a best independent Bernoulli mixture with reward
+$15-6\sqrt{6}$ and alternating work and repair with reward $15/44$
+\cite[Examples~7 and~9, pp.~12, 14]{ti}. The proposed period attains
+about $0.34347044$, improving on both. A search over regular sequences
+with periods up to 200 and a conditional threshold argument gave
+evidence for this choice~\cite[pp.~32, 39--40]{ti}. Our proof needs
+no prior assumption about the structure of an optimal policy.
+
+\paragraph{Idea.}
+Along each phase of the candidate cycle we can account for the excess
+of the next expected reward over $\gain$ by the change in an affine
+function of the probability of good condition. These nine functions
+prove attainment. For a global upper bound, their maximum almost works.
+Near each endpoint of the probability interval we add one extra
+affine function. A finite list of inequalities then bounds the reward
+of every possible action. Each comparison outside the cycle has
+positive slack. We use this slack to control the number of departures
+from the proposed pattern.
+
+\section{An affine certificate}\label{sec:cert}
+
+First fix a deterministic sequence of actions. Let $x_t$ be the
+probability that the machine is good at the start of step $t$, with
+$t$ starting at zero. Multiplying $(1-x,x)$ by the matrices and
+reward vectors gives the following next probabilities $f_a$ and
+expected rewards $u_a$.
+\[
+ f_{\work}(x)=4x/5,\quad u_{\work}(x)=x,\qquad
+ f_{\repair}(x)=7x/10+3/10,\quad u_{\repair}(x)=0.
+\]
+Thus $x_{t+1}=f_{a_t}(x_t)$ and the expected total is the sum of
+$u_{a_t}(x_t)$. The same equations apply conditionally on a privately
+randomized action word.
+
+To clear denominators of the eleven lines, use the scale $D=269919150$ and the gain in
+these units $G=92709250$, so $G/D=\gain$. For an affine function
+$h$, define
+\[
+ (\mathcal T_a h)(x)=D u_a(x)-G+h(f_a(x)).
+\]
+This is the scaled excess reward for one step plus the value of $h$
+at the next probability.
+
+\subsection{Construction}
+
+Index the letters of $w$ by $0,\ldots,8$, with indices taken modulo
+nine. Seek lines $h_i$ satisfying
+\begin{equation}\label{eq:cycle}
+  h_i=\mathcal T_{w_i}h_{i+1}.
+\end{equation}
+Here is one way to obtain the constants. Consider a full period
+started at probability $x$. Write $F(x)$ for the final probability
+and $A(x)$ for the sum of the nine expected rewards. Both functions
+are affine. The slope of $F$ is $(4/5)^5(7/10)^4<1$, so $F$ has a
+unique fixed point $x_*$. Direct iteration gives
+\[
+ x_*=\frac{2401425}{3598922},\qquad
+ \frac{A(x_*)}{9}=\frac{1854185}{5398383}.
+\]
+At the fixed point a full cycle of~\eqref{eq:cycle} forces this value
+of $\gain$. With $h_0(0)=0$, solving
+$h_0(x)=D A(x)-9G+h_0(F(x))$ gives slope
+$D(A(1)-A(0))/(1-F(1)+F(0))$. The remaining eight lines follow by
+backward substitution.
+
+The cycle lines alone do not control all possible starting
+probabilities. For example, at zero the line $h_2$ has the largest
+intercept, but $(\mathcal T_{\repair}h_2)(0)>h_2(0)$.
+We give the maximum more room near zero by adding a line of smaller
+slope $D$ through $h_2$ at $2/5$. At $x=1$, applying work to $h_0$
+exceeds the maximum of the nine lines by $22559150$ scaled units.
+We add a steeper line of slope $17D/5$ through $h_0$ at $7/10$. These crossing points keep the new
+lines below the cycle maximum on $[2/5,7/10]$, which contains the
+nine probabilities of the stationary cycle. The following table
+specifies all the choices and serves as an independent way to verify
+the construction. Write $h_i(x)=m_i x+b_i$.
+\begin{center}
+\begin{tabular}{crr@{\hspace{3em}}crr}
+\hline
+$i$ & $m_i$ & $b_i$ & $i$ & $m_i$ & $b_i$\\
+\hline
+0 & 773253750 & 0         & 5 & 663566250 & 72021500 \\
+1 & 629168250 & 92709250  & 6 & 492058875 & 164730750\\
+2 & 449061375 & 185418500 & 7 & 702941250 & 46557625\\
+3 & 641516250 & 85672875  & 8 & 541277625 & 139266875\\
+4 & 464496375 & 178382125 & $L$ & 269919150 & 257075390\\
+  &           &           & $U$ & 917725110 & $-101129952$\\
+\hline
+\end{tabular}
+\end{center}
+
+\subsection{Verification on the entire probability interval}
+
+Let $I=\{0,\ldots,8,L,U\}$ and $H(x)=\max_{i\in I}h_i(x)$.
+Call $(a,j)$ a cycle pair if $j=i+1$ modulo nine and $a=w_i$
+for a cycle index $i$.
+
+\begin{lemma}\label{lem:cert}
+All nine identities~\eqref{eq:cycle} hold. For each of the thirteen
+other pairs $(a,j)$ and every $x\in[0,1]$,
+\begin{equation}\label{eq:slack}
+  (\mathcal T_a h_j)(x)\le H(x)-121495.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For an input line with coefficients $(m,b)$, the transformed
+coefficients are
+\begin{equation}\label{eq:trans}
+ \begin{aligned}
+ \mathcal T_{\work}&\colon (m,b)\longmapsto (D+4m/5,\,b-G),\\
+ \mathcal T_{\repair}&\colon (m,b)\longmapsto (7m/10,\,b+3m/10-G).
+ \end{aligned}
+\end{equation}
+Substitution in the coefficient table verifies~\eqref{eq:cycle}. For
+example, applying $\mathcal T_{\work}$ to $h_1$ gives
+$(269919150+4\cdot629168250/5,0)=(773253750,0)$.
+
+For the other comparisons we only need one or two of the lines in
+$H$. The table gives the floor of the minimum of
+$\max_{i\in B} h_i-\mathcal T_a h_j$ on $[0,1]$ for the indicated
+subset $B$.
+\begin{center}
+\begin{tabular}{cccrr}
+\hline
+$a$&$j$&$B$& crossing & floor of gap\\
+\hline
+$\repair$&$L$&$\{L\}$& --- &11733505\\
+$\work$&$U$&$\{U\}$& --- &6335122\\
+$\work$&$L$&$\{4,6\}$& $109211/220500$ &3437577\\
+$\repair$&$U$&$\{3,5\}$& $109211/176400$ &3642714\\
+$\repair$&2&$\{L,2\}$&$2/5$&11878202\\
+$\repair$&4&$\{L,2\}$&$2/5$&9962277\\
+$\repair$&6&$\{L,2\}$&$2/5$&7627402\\
+$\repair$&8&$\{L,2\}$&$2/5$&4544402\\
+$\repair$&1&$\{L,2\}$&$2/5$&125465\\
+$\work$&3&$\{0,U\}$&$7/10$&121495\\
+$\work$&5&$\{0,U\}$&$7/10$&1424870\\
+$\work$&7&$\{0,U\}$&$7/10$&4838745\\
+$\work$&0&$\{0,U\}$&$7/10$&12021370\\
+\hline
+\end{tabular}
+\end{center}
+Each entry can be checked by evaluating~\eqref{eq:trans} against
+the indicated maximum at 0, 1 and the crossing when present.
+Between these points the difference is affine. For instance, the
+transformed line in the tightest row $(\work,3)$ has slope
+$783132150$ between the slopes of $h_0$ and $h_U$, and intercept
+$-7036375$. At the crossing the difference is
+\[
+ (773253750-783132150)\frac7{10}+7036375=121495 .
+\]
+The slope comparison shows this is the minimum. The same endpoint
+test in all rows proves~\eqref{eq:slack}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Every line lies between $-D$ and $4D$ on $[0,1]$, as can be checked
+at the endpoints. This bounds the change of $H$ by $5D$.
+For each action, taking the maximum over the possible next lines in
+Lemma~\ref{lem:cert} gives
+\[
+ D u_a(x)-G+H(f_a(x))\le H(x).
+\]
+Summing this inequality cancels all intermediate values of $H$ and
+gives $D\E[S_N]-NG\le H(x_0)-H(x_N)\le5D$ for any action word.
+Averaging the finite-word bound over private randomization preserves it.
+
+For the repeated word $w$, sum~\eqref{eq:cycle} along its phases to get
+\[
+ D\E[S_N]-NG=h_0(x_0)-h_{N\bmod 9}(x_N).
+\]
+The right side has absolute value at most $5D$. Dividing by $ND$ and
+letting $N$ grow proves the claim, including all initial distributions.
+\end{proof}
+
+\section{Which schedules are optimal?}
+
+A phase shift or finitely many changes cannot affect the long-run
+average. One can also join progressively longer runs of different
+phases. To describe precisely the permitted irregularity, call a
+length-ten block \emph{bad} if it never occurs in the periodic word
+$www\cdots$. Let $B_N$ be the number of bad blocks wholly contained
+in the first $N$ letters, counting overlapping occurrences.
+
+\begin{theorem}\label{thm:pattern}
+A deterministic schedule is optimal if and only if $B_N/N\to0$.
+For a privately randomized schedule the condition is
+$\E[B_N]/N\to0$. Every optimal deterministic schedule has limiting
+work frequency $5/9$. Among periodic schedules the only optimal ones
+repeat $w$ up to a cyclic shift.
+\end{theorem}
+
+\begin{proof}
+Fix a finite word of length $N$. Given a line at the next step,
+the current action either identifies the preceding phase or incurs
+a definite loss. This is why we can trace a sequence of phases from
+any terminal line. We construct indices $j_N,\ldots,j_0$
+backwards, starting with any $j_N\in I$. At step $t$ consider
+$(a_t,j_{t+1})$. If this is a cycle pair take $j_t$ to be its preceding
+phase, giving equality in~\eqref{eq:cycle}. Otherwise take $j_t$ to
+maximize $h_i(x_t)$ and count one exception, using~\eqref{eq:slack}.
+With $M$ exceptions and $\delta=121495/D$ this gives
+\[
+  \E[S_N]\le N\gain+5-\delta M.
+\]
+Every contiguous run of steps without exceptions follows consecutive
+phases of $w$. Hence every bad block contains an exception and
+$B_N\le10 M$. This proves a loss of at least $\delta B_N/10$ in the
+upper bound.
+
+For the converse, the nine cyclic shifts of $w$ are distinct because
+each has a unique cyclic occurrence of two consecutive work steps.
+Consequently any nine-letter block from the cycle determines the
+phase of its next letter. A string of length at least ten with no
+bad block must therefore follow the cycle throughout, by overlapping
+successive length-ten blocks.
+
+Cut the word just after the first letter of each bad block.
+The resulting at most $B_N+1$ pieces contain no bad block internally.
+Each piece of length $n\ge10$ earns at least $n\gain-5$ in expectation
+by the cycle identities, whatever its starting phase and probability.
+The same bound holds for shorter pieces because rewards are
+nonnegative and $9\gain<5$. Thus
+\begin{equation}\label{eq:two}
+ N\gain-5(B_N+1)\ \le\ \E[S_N]\ \le\
+ N\gain+5-\frac{\delta}{10}B_N .
+\end{equation}
+This proves both criteria, since an infinite subsequence with a
+positive proportion of bad blocks forces the liminf strictly below
+$\gain$. For random words average both bounds first.
+
+A cycle piece of length $n$ has work count within nine of $5n/9$,
+by splitting it into complete periods and a remainder. This bound
+also holds for arbitrary pieces of length below ten. Hence the total
+discrepancy is at most $9(B_N+1)$, proving the frequency claim.
+Finally a periodic schedule with any bad block has a positive
+density of bad blocks. If it has none, the phase argument forces the
+whole schedule to follow the cycle.
+\end{proof}
+
+\begin{corollary}\label{cor:stable}
+The word $w$ stays optimal for failure and repair probabilities near
+$(1/5,3/10)$. The criteria in Theorem~\ref{thm:pattern} still hold
+with the perturbed optimal reward.
+\end{corollary}
+\begin{proof}
+The nine-step map stays a strict affine contraction, so its fixed
+point, the cycle reward and the nine lines normalized by $h_0(0)=0$
+depend continuously on the two probabilities by the construction
+in Section~\ref{sec:cert}. Keep the two auxiliary lines fixed.
+Each of the thirteen gaps in~\eqref{eq:slack} depends continuously on
+the parameters and $x$. Compactness of $[0,1]$ preserves a common
+positive lower bound in a neighborhood. The lines also stay uniformly
+bounded there. The two telescoping proofs and the block argument apply
+with the new bounds, increasing the additive constant if necessary
+to cover all short pieces.
+\end{proof}
+
+\section{Scope and verification}
+The result concerns mixing the two state-independent rules.
+If the state were observed, working when good and repairing when bad
+would be a different admissible rule. No claim is made about general
+partially observed control or about an optimal threshold at every
+initial probability. To verify the arithmetic, use Python 3.9 or later
+with the standard library and run \texttt{python3 check.py} with
+assertions enabled. The script starts from both transition matrices,
+checks the nine affine identities and the thirteen remaining gaps,
+and computes the period reward at $x_*$. It should report
+$1854185/5398383$ and minimum unscaled gap $24299/53983830$.
+The tables and endpoint tests above give the full argument independently
+of the script. The independent check \texttt{python3 reproduce.py}
+solves for the phase values from the two-state model and tests the
+full maximum over all eleven lines. Both scripts accompany the
+\href{https://github.com/ProgramComputer/open-math-research/issues/979}{project record}.
+
+\paragraph{Formal scope.}
+In Lean, \texttt{Machine.resolution} proves \texttt{Machine.Claim}.
+It starts with the two rows of good-state transition probabilities
+and the reward rule. It checks the finite bounds in
+Theorem~\ref{thm:main} and the long-run criterion expressed as the
+supremum of eventual lower bounds on expected averages. It allows
+any probability law on words at each finite horizon, without requiring
+consistency between horizons. Conditioning an infinite privately
+randomized schedule on its finite word gives such a law. This
+probabilistic interpretation is given here. The formal proof needs only
+the weak affine inequalities. The strict gaps, the characterization in
+Theorem~\ref{thm:pattern} and the perturbation argument in
+Corollary~\ref{cor:stable} are additional written results.
+
+\paragraph{Contributions.}
+ProgramComputer used OpenAI Codex for research, writing, computations
+and formalization. A separate agent reviewed the anonymized argument,
+reconstructed the certificate and compared the formal statement with
+the original model.
+
+\begin{thebibliography}{9}
+\bibitem{ti}
+D.~van der Laan.
+On the optimality of regularity in mixing Markovian decision rules
+for MDP control.
+Tinbergen Institute Discussion Paper
+\href{https://papers.tinbergen.nl/10036.pdf}{TI 2010-036/4},
+23 March 2010. Page references use the printed numbering.
+
+\bibitem{journal}
+D.~van der Laan.
+Optimal mixing of Markov decision rules for MDP control.
+\emph{Probability in the Engineering and Informational Sciences}
+\textbf{25} (2011), 307--342.
+\href{https://doi.org/10.1017/S0269964811000039}{doi:10.1017/S0269964811000039}.
+\end{thebibliography}
+\end{document}

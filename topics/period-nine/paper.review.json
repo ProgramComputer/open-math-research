@@ -1,0 +1,45 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "12ba9fe864338fbd3cd1d281aee9103aed4efdfd69c35543ee8f843c4027ffed",
+    "blind-review.md": "09ba3d92e7588999613085eca83b40c0f10c16390e473708650b49e191e112bd",
+    "check.py": "f37032c5467e7baf54e0a1bd6b90e45f1f4e397851aba09e645a4e126cad9e52",
+    "export.json": "190d7c156ca396821a8d33ed9757e67d63e670329bec49e73438f30df3ce1f5e",
+    "lean/Bellman.lean": "1f30e7a24240d97bbd0a0d512ab5faabb0d843f84694110593ddaaee89d6cca9",
+    "lean/Lines.lean": "c90f93da408d32655e917fc57f06af41b0cc283022f1bb17cb49a2ef3bbe3399",
+    "lean/OpenClaim.lean": "8db89503e0042d700983b6d48063d8d0729916d0bc4d53669da4321281b072f3",
+    "lean/Periodic.lean": "0acf5d8ecc2b2258c7578bda0b34bf51117b311347c6645aa3161abb519fb6c7",
+    "lean/Resolution.lean": "a3447cc30a9c64a93ca8f8bdea4d488fb3a892432afcb71d7ed06278d77d89ea",
+    "lean/verify.sh": "5ae06a0fa870042852e7f22afb759161aa6690eac3f7942bf382810fc41a7cdb",
+    "proof.md": "c1f72d50e109cb0a16da19d8cea9be8871b2ebfe71259dc940524c2b5d9fdd8f",
+    "reproduce.py": "c44be3d2179d40fb42e1b4c7f57a01313c76c57be0aeee06ba5eb524c61b2ef8",
+    "statement.txt": "8ba719eac5b3b918e82d4b2390af9ff4fcf6e9ec2c87132b3e17b2aca42f091e",
+    "verification.md": "d671a625d69ca97e6ae04871d569c8ea1667b5810b11e44bf3053cc5ad4f79d7"
+  },
+  "files": {
+    "paper.pdf": "547edccd198bd8688e890bf2c807f0a8561e4ef618640ad07ddfc0d8193ed216",
+    "paper.tex": "24d247b99236fddd6b32b0ed83b90ea2c5366a4a7f910da96f476be3702af69b"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Machine.resolution",
+    "Machine.Claim",
+    "van der Laan",
+    "10.1017/S0269964811000039",
+    "10036.pdf",
+    "1854185/5398383",
+    "\\label{eq:cycle}",
+    "\\label{lem:cert}",
+    "\\label{thm:pattern}",
+    "\\label{cor:stable}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
