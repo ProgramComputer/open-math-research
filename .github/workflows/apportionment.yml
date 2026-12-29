@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/apportionment-check/*.txt
             ${{ runner.temp }}/apportionment-check/*.log
             ${{ runner.temp }}/apportionment-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/apportionment/export.json "$RUNNER_TEMP/apportionment-check/summary.json"
+          cmp topics/apportionment/statement.txt "$RUNNER_TEMP/apportionment-check/statement.log"
