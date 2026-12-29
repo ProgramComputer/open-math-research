@@ -1,0 +1,54 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e81049e21f36bce2b6023e240995b8bd678a6bc28278e1d70e8404674017bbdf",
+    "blind-review.md": "20ccfa1e6a65f71f7816997adc3859bb962cc32062d7d0bba73e580f4b7d0e0b",
+    "check.py": "ef83dbb1db6b35e2be4ee43cc0baf5c98b2235aa2cf1f9b4e0020405c03c6c12",
+    "export.json": "21563bf51a48a66ee9d7332c000dd0d646e89e163f72b52870064cacba117bc5",
+    "lean/Average.lean": "0f7bf4143b0586d4a488d092eff8e7148b92c3e397225cf21bbb36a58b6a3421",
+    "lean/Block.lean": "16765a02ad4148fa7022b50feb72874d795c9f285b2db5e48cec3553c4348409",
+    "lean/Counts.lean": "3aebd1bd952f0d2954eeb8165563f4b64d76cc0b2fbd20757c98ee27f5907d50",
+    "lean/Rare.lean": "273103fc67e5b3250af51329b5a59a7d80174fed9ca0a550d8ba866b313bdb09",
+    "lean/Reach.lean": "85cf1e18c0a8d68a700d32f0cbd64652e9a14d27e8854a78ff9ed1075a008bf2",
+    "lean/Resolution.lean": "c3f658a8a3abb8f4e81e84483e9965359f9c2248bcf760c0ceec5107b8e94e92",
+    "lean/Sharp.lean": "b3c67df6cc84c5f6207f803c26a1088029349755fc5dd1782ea315b147de6213",
+    "lean/Split.lean": "760b7975646284c1c37b5835c22af7e0015a97972bf3801b590cab0feea1a627",
+    "lean/Tails.lean": "b4bc47f722b7dc966b625acc12c751855dc6b4ab525158d2d3abcb7d913d1cc1",
+    "lean/Three.lean": "ee985a36d2c7e8fb702163ade1ab23539d25c3fb798ce75b6715310fdfeb23a0",
+    "lean/ThreeScore.lean": "4c4e2a9ff08cc3199135ac71de8b6bd3e3614f45db83b59443faccb7c7708e54",
+    "lean/Uniform.lean": "6007678a69a90cfa7d8a64d89f01f51d2ca51be90055996a232cc5a738cb54d4",
+    "lean/VoteClaim.lean": "1d031ba2a9509369f389887c12a0def947bbd5a75774085bd1193f81d7c6f119",
+    "lean/verify.sh": "67ee60341b77ac962ab2592c3810804830b5e2c8cda576e5807f0b75a02eef51",
+    "proof.md": "63b3e7d27c36e82bc5dd35b3b7a6c6e664838f15b408142f5701d17c177d599f",
+    "quadratic.py": "b7fa51dd8fe38ea348e88f0e8cf226d2a228aa65a1b2617ad0e2707e37188f3f",
+    "statement.txt": "beb6685d439ada565d998ae98d74b811de38839900f790ed98b90d64b4454a45",
+    "verification.md": "0f2de83f49605bebaf06745c4d9083d364d761f7942f243612e39d1299a46862"
+  },
+  "files": {
+    "paper.pdf": "842f9f6c584d91183070b42d4ae6211b44eeaa961efecef363fc4a01661054e1",
+    "paper.tex": "c671abc5ac881d3c9ee0cafaa73907866af824343746402c381063e2ed661dd0"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Vote.resolution",
+    "Vote.Claim",
+    "Gonczarowski",
+    "Chakrabarty",
+    "10.52202/075280-0103",
+    "10.1145/2554797.2554810",
+    "10.1016/j.artint.2015.06.003",
+    "\\label{thm:core}",
+    "\\label{thm:three}",
+    "\\label{thm:lottery}",
+    "Vote.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/plurality-welfare-check/*.txt
             ${{ runner.temp }}/plurality-welfare-check/*.log
             ${{ runner.temp }}/plurality-welfare-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/plurality-welfare/export.json "$RUNNER_TEMP/plurality-welfare-check/summary.json"
+          cmp topics/plurality-welfare/statement.txt "$RUNNER_TEMP/plurality-welfare-check/statement.log"

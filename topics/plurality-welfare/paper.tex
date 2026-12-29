@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={How much expected welfare can a voting rule guarantee without a prior?}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\raggedbottom
+\title{How much expected welfare can a voting rule\\guarantee without a prior?}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A voting rule sees the rankings of $m$ alternatives by $n$ voters. Each
+voter's utilities are the ordered values of $m$ independent draws from a
+common unknown distribution on $[0,1]$. Let $k=\min(n,m)$. We answer
+the plurality question of Gonczarowski, Kehne, Procaccia, Schiffer and
+Zhang by separating three senses of optimality. At each fixed size with
+$k\ge2$, plurality guarantees strictly more than $1/k$ of the largest
+expected welfare. Over all sizes with the same $k$, no deterministic rule
+can guarantee any larger fraction than $1/k$. Even with optimal tie
+breaking, plurality can fall short of the best deterministic rule. With
+nine voters and three alternatives the best guarantee is $3/4$, whereas
+plurality can give only $67/93$ on one profile. If lotteries are allowed,
+the optimal guarantee is asymptotic to $1/\log k$, uniformly over the two
+population sizes. Bernoulli utilities suffice for all our impossibility
+results.
+\end{abstract}
+
+\section{The question}
+A common second choice may be worth more than a first choice supported
+by a few voters. Which one should win depends on how much utility a
+voter loses between first and second place. With known utility
+distributions one can score each rank by its expected utility
+\cite[\S4, Corollary 4.4, p.~199]{b}. Here the
+rule has only the rankings. We ask how much of the informed benchmark
+it can guarantee.
+
+\paragraph{Model.}
+We use \cite[\S\S2.1--2.3]{g}. Fix a profile of $n\ge1$ strict rankings
+of $m\ge1$ alternatives. For each voter draw $m$ independent utilities
+from the same law $D$ on $[0,1]$, independently across voters.
+Assign these utilities in decreasing order to the voter's ranking.
+Write $s_j(D)$ for the expected utility of rank $j$, starting at $1$.
+If voter $i$ ranks $a$ in position $r_i(a)$, the expected welfare is
+\[
+ W_D(a)=\sum_{i=1}^n s_{r_i(a)}(D).
+\]
+A deterministic rule selects an alternative on each profile without
+knowing $D$. A randomized rule selects a lottery $P$ and has welfare
+$W_D(P)=\sum_a P(a)W_D(a)$. In either case a guarantee $c$ means that
+on every profile and for every $D$ the outcome has expected welfare at
+least $c\max_a W_D(a)$. This is the $\alpha$-EWMR criterion of
+\cite{g}, with $c=\alpha$. All comparisons use expectations before
+taking ratios. A law concentrated at zero satisfies every such
+inequality and is omitted when taking ratios.
+
+Let $A_{n,m}$ and $R_{n,m}$ be the suprema of the guarantees for
+deterministic and randomized rules, respectively. When $k=\min(n,m)=1$,
+both equal $1$. For $k\ge2$, the last paragraph of
+\cite[\S6.3, p.~10]{g} asks whether any rule can improve on the
+$1/k$ guarantee for plurality in Appendix~O. The proof of their Theorem~O.1 already gives
+$\ceil{n/m}/n$. We improve even that rounded bound.
+The authors focus on
+deterministic rules and discuss randomization in Appendix~A.
+Their Lemma~A.1 chooses a deterministic alternative for a fixed law.
+That comparison permits a different alternative for each law. Here
+the choice has to work simultaneously for all laws.
+Theorem~5.2 of \cite{g} rules out a fixed positive guarantee independent
+of both sizes. The question leaves open how improvement is to depend
+on the sizes.
+
+\begin{theorem}\label{thm:core}\label{thm:main}
+For all $n,m\ge2$, every plurality winner, with arbitrary tie breaking,
+guarantees
+\[
+ \frac{1}{k}\left(1+\frac{2^{1-m}}{mn}\right).
+\]
+For every integer $k\ge2$,
+\[
+  \inf_{\min(n,m)=k} A_{n,m}=\lim_{m\to\infty} A_{k,m}=1/k .
+\]
+\end{theorem}
+
+Thus the displayed bound of \cite{g} admits a strict improvement at
+every nontrivial size. The coefficient $1$ cannot be increased by a
+factor bounded away from $1$ even if both sizes grow. The latter
+conclusion follows by taking, for each $k$, a sufficiently large $m$.
+Section~\ref{sec:sizes} gives explicit profiles for growing sizes,
+including the different behavior when $n=m$. Section~\ref{sec:three}
+separates the performance of plurality itself from that of an optimal
+rule. Section~\ref{sec:lottery} treats lotteries.
+
+\paragraph{Related work.}
+Chakrabarty and Swamy \cite[Theorem 3.2 and \S6, Theorems 6.1--6.3]{cs} studied how
+well a single outcome can simultaneously approximate the highest
+number of top-$j$ votes for every $j$. They used distinct first choices
+and a common second choice to give a deterministic obstruction. They
+obtained logarithmic loss for lotteries by grouping ranks according
+to the best top-$j$ support, with a matching order of loss on a
+family of profiles. Those upper guarantees on loss apply to every
+decreasing nonnegative score vector. Their impossibility results use
+step scores, which need not arise as expected order statistics.
+We adapt the constructions to the restricted family by separating
+the relevant ranks, and obtain a sharp leading constant for lotteries.
+The sparse and dense Bernoulli laws in our proof also build on the
+use of two Bernoulli laws in \cite[Appendix~G]{g}.
+
+\section{A finite improvement and its limit}
+\subsection{Reducing the law to a single threshold}
+The same distribution governs every rank. In particular, if the
+gap between the first two scores is small relative to the first, the last score cannot be
+arbitrarily small relative to both at a fixed $m$. To prove this,
+record at each utility threshold how many sampled values exceed it.
+
+\begin{lemma}\label{lem:threshold}
+Write $b_j(p)=\Prob\{\Bin(m,p)\ge j\}$. For any law $D$ on $[0,1]$,
+\[
+ s_j(D)=\int_0^1 b_j\bigl(\Prob_D\{X>u\}\bigr)\,du.
+\]
+Consequently, any linear inequality in the rank scores, homogeneous
+with fixed coefficients, holds for all $D$ if and only if it holds
+for every Bernoulli law.
+\end{lemma}
+\begin{proof}
+A sample value $z\in[0,1]$ equals
+$\int_0^1 \mathbf{1}_{\{z>u\}}\,du$. For the $j$th largest sample,
+the indicator equals one precisely when at least $j$ draws exceed $u$.
+Independence gives the binomial probability, and integrating the bounded
+indicator gives the identity by Fubini's theorem. Integration preserves
+the inequality. Conversely, Bernoulli laws are allowed.
+\end{proof}
+
+\begin{proof}[Proof of the finite bound in Theorem~\ref{thm:core}]
+Put $T=s_1$, $S=s_2$, $B=s_m$, and $\delta=2^{1-m}/m$. We first show
+\begin{equation}\label{eq:gap}
+ T-S+B\ge\delta T.
+\end{equation}
+For Bernoulli parameter $p$, the left side is
+$m p(1-p)^{m-1}+p^m$. If $p\le1/2$, the first term is at least
+$2^{1-m}p$. If $p\ge1/2$, the second term is at least that large.
+Since $b_1(p)\le mp$, Lemma~\ref{lem:threshold} proves \eqref{eq:gap}.
+
+Let $x$ be a plurality winner with $q$ first choices.
+For every $y$, including $x$,
+\[
+ W_D(x)\ge qT+(n-q)B,\qquad
+ W_D(y)\le qT+(n-q)S.
+\]
+The second inequality uses that $y$ has at most $q$ first choices.
+If $q<n$, then
+\begin{align*}
+ W_D(x)-\frac qn W_D(y)
+ &\ge (n-q)\left(B+\frac qn(T-S)\right)\\
+ &\ge \frac qn\delta T
+ \ge \frac qn\frac{\delta}{n} W_D(y).
+\end{align*}
+Now $q\ge1$ and $mq\ge n$, so $q/n\ge1/k$. If $q=n$, $x$ is
+unanimously first and the claimed bound is at most one.
+\end{proof}
+
+\subsection{Why a uniform improvement is impossible}
+For a very sparse Bernoulli law, only first choices matter to leading
+order. A candidate who receives no first choices cannot give a
+positive guarantee on that profile. For a fair Bernoulli law with
+many alternatives, a common second choice usually receives utility
+one. We use the extra alternatives to force every first-choice
+candidate to rank near the bottom on the other ballots.
+
+\begin{proof}[Proof of the infimum in Theorem~\ref{thm:core}]
+Fix $n=k\ge2$ and let $m\ge n+1$. Voter $i$ puts $x_i$ first, a
+common $y$ second, and the other $n-1$ candidates $x_j$ in the last
+$n-1$ positions. The remaining alternatives fill the intervening ranks.
+A deterministic rule choosing any candidate outside
+$\{x_1,\ldots,x_n\}$ has ratio tending to zero as the Bernoulli
+parameter $p$ tends to zero. Indeed, its welfare is at most
+$n\binom{m}{2}p^2$ by a union bound on pairs of successes, whereas
+$W_D(x_1)\ge p$.
+
+For a fair Bernoulli law let $H$ be the number of successes on one
+ballot. Then $\E 2^{-H}=(3/4)^m$, and the same holds for $m-H$.
+By Markov's inequality,
+\[
+ \Prob\{H<2\},\ \Prob\{m-H<n-1\}
+ \ \le\ e_m:=2^n(3/4)^m .
+\]
+The first event is the only way $y$ misses utility one. The second
+is required for any of the last $n-1$ ranks to receive utility one.
+Hence $W_D(y)\ge n(1-e_m)$ and every $x_i$ has welfare at most
+$1+(n-1)e_m$. For $e_m<1$ this bounds $A_{n,m}$ above by
+$[1+(n-1)e_m]/[n(1-e_m)]$, since the choice on this profile is
+independent of $D$. Let $m$ tend to infinity and use the finite bound.
+\end{proof}
+
+\section{Hard profiles at prescribed sizes}\label{sec:sizes}
+The preceding argument makes one profile difficult when $m$ is much
+larger than $n$. To use fewer alternatives we balance the low ranks
+as well as the first choices. This avoids multiplying a small tail
+probability by the number of voters.
+
+\begin{proposition}\label{prop:cyclic}
+Take any $1\le a\le\min(n,m-1)$, set $h=m-a$ and $q=\ceil{n/a}$.
+Then for $0<p<1$,
+\[
+ A_{n,m}\le\frac{q}{n}\,
+ \frac{b_1(p)+\sum_{j=h+2}^m b_j(p)}{b_2(p)}.
+\]
+In particular, as $h\to\infty$ the right side at $p=h/(4m)$ is
+at most $(1+o(1))q/n$, uniformly in $n,m$.
+\end{proposition}
+\begin{proof}
+Let $h$ candidates occupy ranks $2$ to $h+1$ in a fixed order on all
+ballots. In the remaining $a$ positions use the $a$ cyclic shifts
+of a fixed list of the other candidates, taking one shift per voter
+and repeating as necessary. Each of these candidates appears at most
+$q$ times at any given rank. The $h$ common candidates receive no
+first choices. As in Theorem~\ref{thm:core}, selecting any one of them
+gives zero worst-case ratio. For every other candidate the numerator
+of the bound, multiplied by $q$, bounds its welfare above. The common
+second choice has welfare $n b_2(p)$.
+
+For $H\sim\Bin(m,p)$ and $mp=h/4$, the probability $\Prob\{H<2\}$
+is at most $2\E 2^{-H}=2(1-p/2)^m\le2e^{-h/8}$. Also
+\[
+ \sum_{j=h+2}^m b_j(p)=\E\max(0,H-h-1)
+ \le 2^{-h-1}\E 2^H\le 2^{-h-1}e^{h/4}.
+\]
+Both errors vanish as $h$ grows.
+\end{proof}
+
+\begin{corollary}\label{cor:sizes}
+As $k\to\infty$, the following assertions hold.
+\begin{enumerate}
+\item Uniformly in the two sizes, $1/k\le A_{n,m}\le (2+o(1))/k$.
+\item Set $t=\ceil{n/m}$. If $m-\ceil{n/t}\to\infty$, then
+$A_{n,m}\sim t/n$. In particular $A_{n,m}\sim1/n$ when
+$m-n\to\infty$.
+\item If $n=rm$ for a fixed positive integer $r$, then
+$A_{n,m}\sim (r+1)/n$. In particular $A_{n,n}\sim2/n$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For the first assertion use $a=\min(n,m-\ceil{\sqrt m})$ in
+Proposition~\ref{prop:cyclic} for large $m$. If $a=n$ then $q=1$.
+Otherwise $q/n\le 1/a+1/n\le(2+o(1))/k$.
+For the second assertion use $a=\ceil{n/t}$, so $q\le t$.
+Plurality always has at least $t$ first choices.
+
+For the last assertion, use $a=\ceil{n/(r+1)}$, leaving
+$m-a\to\infty$ common candidates. To obtain the matching guarantee,
+choose a plurality winner if the largest first-choice count is at least
+$r+1$. Otherwise all alternatives have exactly $r$ first choices.
+Choose one with at least $r$ second choices by averaging. Its welfare
+is at least $r(T+S)$, while every rival has welfare at most
+$rT+(n-r)S$. Since $(n-2r)(T-S)\ge0$,
+\[
+ n r(T+S)\ge 2r\bigl(rT+(n-r)S\bigr).
+\]
+This gives at least $(r+1)/n$ because $2r\ge r+1$.
+\end{proof}
+
+\section{Plurality can be strictly suboptimal}\label{sec:three}
+Improving the analysis of plurality leaves a different question.
+Can a rule improve on the actual worst-case performance of every
+plurality tie break? We give an exact finite separation.
+
+\begin{theorem}\label{thm:three}
+$A_{9,3}=3/4$. Every plurality rule has guarantee at most $67/93$ at
+these sizes.
+\end{theorem}
+\begin{proof}
+First consider the following profile.
+\[
+\begin{array}{c|ccc}
+ \text{voters}&\text{first}&\text{second}&\text{third}\\\hline
+ 4&x&y&z\\
+ 3&y&z&x\\
+ 2&z&y&x
+\end{array}
+\]
+Under Bernoulli utilities with $p=3/5$, the rank scores are
+$(117,81,27)/125$ and the welfares of $(x,y,z)$ are
+$(603,837,585)/125$. The unique plurality winner $x$ has ratio
+$67/93<3/4$. As $p\downarrow0$, the first score is asymptotic to
+$3p$, and all other scores are $O(p^2)$. The ratios for $y$ and $z$
+therefore tend to $3/4$ and $1/2$. No fixed choice can guarantee
+more than $3/4$.
+
+For the reverse bound, let $a_v$ count firsts and $b_v$ count top-two
+placements for candidate $v$. Order the candidates $x,y,z$ by
+decreasing $a_v$, breaking ties by decreasing $b_v$, and remaining
+ties arbitrarily. Choose $x$, with one exception. If the firsts
+are $(4,3,2)$ and $b_x=4$, choose $y$. In that case the plurality
+winner is last on every ballot where it loses and its closest
+competitor has at least five top-two placements.
+
+To verify the rule, it suffices by Lemma~\ref{lem:threshold} to compare
+the choice $v$ with each other candidate $w$ under Bernoulli laws.
+The probability of exactly one success multiplies $a_v$, that of
+exactly two multiplies $b_v$, and three successes benefit all nine
+voters. Thus, writing $K=4a_v-3a_w$ and $J=3b_w-4b_v$, we have
+\[
+ 4W_D(v)-3W_D(w)=3p\bigl(K(1-p)^2-Jp(1-p)+3p^2\bigr).
+\]
+It suffices that $K\ge0$ and either $J\le0$ or $J^2\le12K$.
+This follows by comparing the negative cross term with
+$2\sqrt{3K}\,p(1-p)$.
+\begin{itemize}
+\item If $a_x\ge5$, then $a_w\le4$ and $b_x\ge5$, so $K\ge8$ and
+$J\le7$.
+\item If $a_x=3$, all have three firsts and $b_x$ is maximal,
+so $J\le0$ and $K=3$.
+\item Suppose $a_x=4$. With firsts $(4,4,1)$, we have $J\le0$ and
+$K=4$ against $y$, while $K=13$ and $J\le11$ against $z$.
+With firsts $(4,3,2)$ and $b_x\ge5$, we have $K\ge7$ and $J\le7$.
+\item In the exception, $b_y=18-b_x-b_z\ge5$. With $v=y$ we have
+$K=0$ and $J\le0$ against $x$, and $K=6$ and $J\le7$ against $z$.
+\end{itemize}
+These cases exhaust the possible numbers of first choices and verify
+the sufficient condition in each comparison.
+\end{proof}
+
+The supplementary script \texttt{check.py} independently iterates
+over all $\binom{14}{5}=2002$ multisets of nine ballots of six possible
+types. This covers all profiles up to voter permutations because the
+rule uses only the two counts for each candidate. It checks the
+integer inequalities and reconstructs the example from all eight
+possible binary samples for one voter. With Python~3, run
+\mbox{\texttt{python3 check.py}}. It should report $2002$ profiles and the
+ratio $67/93$. The argument above does not require this calculation.
+
+\section{The value of randomization}\label{sec:lottery}
+For each known law there is an optimal deterministic choice. A lottery
+has a different advantage when the law is unknown. It can protect
+against several incompatible scoring vectors at once.
+
+\begin{theorem}\label{thm:lottery}
+For all $n,m$, $R_{n,m}\ge 1/(1+\log k)$, where $\log$ is the
+natural logarithm. Uniformly as $k=\min(n,m)\to\infty$,
+\[
+ R_{n,m}=\frac{1+o(1)}{\log k}.
+\]
+\end{theorem}
+
+\subsection{A lottery over rank thresholds}
+For each $j$ let $C_j(a)$ count voters who rank $a$ among the top $j$
+and let $M_j=\max_a C_j(a)$, with $M_0=0$. Choose a maximizer $a_j$
+for each $j$. Only an increase in $M_j$ calls for more protection at
+rank $j$. Give $a_j$ the probability mass
+\[
+ \frac{M_j-M_{j-1}}{Z M_j},\qquad
+ Z=\sum_{j=1}^m\frac{M_j-M_{j-1}}{M_j},
+\]
+adding masses if the same candidate occurs more than once. The first
+summand in $Z$ is one. Bounding the remaining ones by the integrals of
+$1/u$ over $[M_{j-1},M_j]$ gives
+$Z\le1+\log(n/M_1)\le1+\log k$.
+For every $j$, the expected $C_j$ under this lottery is at least
+\[
+ \sum_{i\le j}\frac{M_i-M_{i-1}}{Z M_i}M_i=\frac{M_j}{Z}
+\]
+because $C_j(a_i)\ge C_i(a_i)=M_i$.
+Set $s_{m+1}=0$. Every score vector here is decreasing and nonnegative,
+and $W_D(a)=\sum_j (s_j-s_{j+1})C_j(a)$. Multiplying the prefix
+bounds by these nonnegative differences proves the lower bound in
+Theorem~\ref{thm:lottery}.
+
+\subsection{A single profile that tests many laws}
+A Bernoulli law of mean $p$ gives scores close to one at indices much smaller than $mp$ and close to zero at much larger indices. We place a sequence
+of special candidates at widely spaced ranks. At later ranks each
+special candidate has more supporters than its predecessors. The
+supports grow slowly enough that the geometric sum in the proof
+approaches the natural logarithm bound. Cycling all remaining
+candidates prevents any of them from serving many thresholds well.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:lottery}]
+Write $L=\log k$ and take $k$ sufficiently large. Use the parameters
+\[
+ J=\floor{L(L-14\log L)},\qquad d=\ceil{L^5},\qquad
+ F=(J+1)d,\qquad Q=\frac{n}{k}L^{12}.
+\]
+Here $J\sim L^2$ is the number of laws. The spacing $d$ makes
+$d^2/F$ grow faster than $L$, so mistakes at a cutoff are rare.
+The initial support scale $Q$ dominates the total exposure of any
+ordinary candidate in the first $F$ ranks. The subtraction of
+$14\log L$ leaves room for that scale as supports grow.
+Indeed $Q e^{L-14\log L}=n/L^2$. In particular $F=O(L^7)$, $F+J<m$ and $J<m/2$ for large $k$.
+
+\paragraph{The ballots.}
+For $j=1,\ldots,J$, define
+\[
+ u_j=\ceil{Q e^{j/L}}.
+\]
+These counts are at most $\ceil{n/L^2}\le n$. Place special candidate
+$a_j$ in rank $jd$ on ballots $1,\ldots,u_j$ and in rank $m-j+1$ on
+the others. These specified positions are disjoint on every ballot.
+Fill the remaining slots from the top in cyclic order of the $m-J$
+ordinary candidates, advancing the start by one candidate per ballot.
+An ordinary candidate can enter the first $F$ positions only if it
+appears among the first $F$ entries of the cyclic order for that
+ballot. Hence it does so on at most
+\begin{equation}\label{eq:ordinary}
+ F\ceil{n/(m-J)}\le 3F n/k
+\end{equation}
+ballots, since $m-J\ge m/2$ and $n/k\ge1$.
+
+\paragraph{The laws.}
+For $i=1,\ldots,J$ take the Bernoulli parameter
+$p_i=(i+1/2)d/m$. If $H_i\sim\Bin(m,p_i)$ then its mean
+$\mu_i$ lies midway between $id$ and $(i+1)d$. We have
+\[
+ \Prob\{|H_i-\mu_i|\ge d/2\}\le
+ 2\exp(-d^2/(16F))\le \eta,\qquad \eta=k^{-3}.
+\]
+Indeed for $|t|\le1$, independence and $1+z\le e^z$ give
+\[
+ \E e^{t(H_i-\mu_i)}\le
+ \exp\bigl(\mu_i(e^t-1-t)\bigr)\le \exp(Ft^2).
+\]
+The power series gives $e^t-1-t\le t^2$ for $|t|\le1$.
+Apply Markov's inequality at $t=\pm d/(4F)$ to the two tails.
+The last estimate follows from $d^2/F$ growing on the order of $L^3$.
+Thus ranks at most $id$ score at least $1-\eta$, while ranks at
+least $(i+1)d$ score at most $\eta$.
+
+\paragraph{Averaging the ratios.}
+Write $W_i$ for the welfare under law $i$ and $G_i=\max_a W_i(a)$.
+We have $G_i\ge W_i(a_i)\ge (1-\eta)u_i$.
+For any special $a_j$,
+\[
+ W_i(a_j)\le\mathbf{1}_{\{i\ge j\}}u_j+n\eta.
+\]
+Since $u_j/u_i\le(1+1/Q)e^{-(i-j)/L}$ for $i\ge j$, this gives
+\[
+ \sum_{i=1}^J \frac{W_i(a_j)}{G_i}
+ \le\frac{1}{1-\eta}\left(
+   \frac{1+1/Q}{1-e^{-1/L}}+\frac{Jn\eta}{Q}
+ \right)=(1+o(1))L .
+\]
+For an ordinary candidate $a$, \eqref{eq:ordinary} and the bound for
+ranks beyond $F$ give
+\[
+ \sum_{i=1}^J\frac{W_i(a)}{G_i}
+ \le \frac{J(3Fn/k+n\eta)}{(1-\eta)Q}=o(1).
+\]
+Both estimates are uniform because $n/Q=k/L^{12}$.
+The ordinary rank contribution is $O(JF/L^{12})=O(L^{-3})$. By linearity the bound $(1+o(1))L$ on the sum holds for every lottery
+on this profile. One of the $J$ ratios is therefore at most
+$(1+o(1))L/J=(1+o(1))/L$. This proves the theorem.
+\end{proof}
+
+\section{Scope}
+The finite gain and the infimum answer different interpretations of
+the plurality question. The exact values of $A_{n,m}$ and $R_{n,m}$
+at general prescribed sizes remain undetermined here. The guaranteed
+fractions concern a common unknown law and a fixed ordinal profile.
+The proof makes no claim about correlated utilities or strategic
+reporting.
+
+
+\section*{Formal verification}
+The Lean theorem \texttt{Vote.resolution} proves \texttt{Vote.Claim}.
+It gives the finite guarantee in Theorem~\ref{thm:core} and the hard
+profile for every sufficiently large $m$ at fixed $n$ and every
+proposed fraction above $1/n$. It checks the optimal fraction $3/4$
+and the failure of plurality to attain it in Theorem~\ref{thm:three}.
+The numerical upper bound $67/93$ follows from the same welfare
+values on paper. The further size estimates in Section~\ref{sec:sizes}
+and lottery results in Section~\ref{sec:lottery} are proved on paper.
+
+Lean defines expected welfare by lower approximations. Round each
+sampled utility down to a multiple of $1/N$ for $N\ge1$. The rounded
+value equals $1/N$ times the number of levels $j/N$, $1\le j\le N$,
+that it reaches. At each level the rank probability is the binomial
+tail, computed by conditioning on one draw. Summing these probabilities
+over the levels and voters and dividing by $N$ gives the rounded
+expected welfare. Its error is between zero and $n/N$, so taking the
+supremum over $N$ recovers the expectation for every law, even with
+atoms. The \href{https://github.com/ProgramComputer/open-math-research/issues/947}{project record}
+links the checked modules and build instructions.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, writing, implementation
+and formal verification. A separate Codex agent assessed the anonymized
+manuscript for mathematical correctness and readability, then compared
+the formal statement with the original question.
+
+\begin{thebibliography}{9}
+\bibitem{b}
+C. Boutilier, I. Caragiannis, S. Haber, T. Lu, A. D. Procaccia and
+O. Sheffet. \emph{Optimal social choice functions: A utilitarian view}.
+Artificial Intelligence 227 (2015), 190--213.
+\href{https://doi.org/10.1016/j.artint.2015.06.003}{doi:10.1016/j.artint.2015.06.003}.
+
+\bibitem{cs}
+D. Chakrabarty and C. Swamy. \emph{Welfare maximization and truthfulness
+in mechanism design with ordinal preferences}. ITCS 2014, 105--120.
+\href{https://api.crossref.org/works/10.1145/2554797.2554810}{doi:10.1145/2554797.2554810}.
+Theorem numbers refer to
+\href{https://arxiv.org/pdf/1312.1831v2\#page=19}{arXiv:1312.1831v2,
+\S6, p.~19}.
+
+\bibitem{g}
+Y. A. Gonczarowski, G. Kehne, A. D. Procaccia, B. Schiffer and S. Zhang.
+\emph{The distortion of binomial voting defies expectation}.
+Advances in Neural Information Processing Systems 36 (2023), 2154--2187.
+\href{https://api.crossref.org/works/10.52202/075280-0103}{doi:10.52202/075280-0103}.
+\href{https://arxiv.org/pdf/2306.15657v2\#page=11}{Published p.~10, \S6.3. The same question in arXiv:2306.15657v2, PDF p.~11}.
+\end{thebibliography}
+\end{document}
