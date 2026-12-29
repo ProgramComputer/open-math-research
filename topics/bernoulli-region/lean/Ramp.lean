@@ -25,7 +25,6 @@ private theorem line_inc {m u : ℝ} (hu : 0 < u) (hm : m ≤ L u) :
   have h1 : HasDerivAt (fun z => sqrt (1 - Q z)) (L u * Q u / sqrt (1 - Q u)) u := by
     refine (((derivQ hu).const_sub (1 : ℝ)).sqrt hp.ne').congr_deriv ?_
     field_simp
-    ring
   have h2 : HasDerivAt (fun z => X z / z - m) (-Q u / u^2) u := by
     refine (((derivX hu).div (hasDerivAt_id' u) hu.ne').sub_const m).congr_deriv ?_
     field_simp
@@ -43,12 +42,13 @@ private theorem line_inc {m u : ℝ} (hu : 0 < u) (hm : m ≤ L u) :
   apply lt_of_lt_of_le _ (add_le_add
     (mul_le_mul_of_nonneg_left le (div_pos (mul_pos (L_pos hu) hq) hr).le) le_rfl)
   field_simp
-  nlinarith only [hs,h]
+  rw [hs]
+  linarith only [mul_pos hq (sub_pos.mpr h)]
 
 theorem line_left {m d u : ℝ} (h : Ready m d) (hu : 0 < u) (he : L u = m) :
     d ≤ line m u := by
   have hm : m < 1 := he ▸ L_lt_one hu
-  apply le_of_tendsto ((line_cont m hu).continuousWithinAt (s := Iio u))
+  apply ge_of_tendsto ((line_cont m hu).continuousWithinAt (s := Iio u))
   filter_upwards [mem_nhdsWithin_of_mem_nhds (lt_mem_nhds hu), self_mem_nhdsWithin]
     with v hv hvu
   change 0 < v at hv

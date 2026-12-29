@@ -92,7 +92,7 @@ theorem ratio_anti :
     have hdv := (hd u hu).deriv
     simp only [Pi.sub_apply, sub_zero, zero_sub] at hdv
     rw [hdv]
-    apply div_neg_of_neg_of_pos _ (sq_pos_of_pos hu1)
+    refine div_neg_of_neg_of_pos ?_ (sq_pos_of_pos hu1)
     have hel : L u = (X u - 1) / u := by
       rw [X]
       field_simp

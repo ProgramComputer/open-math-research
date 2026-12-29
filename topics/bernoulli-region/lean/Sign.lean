@@ -29,7 +29,6 @@ theorem height_iff (hp : 0 < p) (hp' : p < 1) (hq : 0 < q) (hq' : q < 1)
       Q_exp ha, exp_neg]
     have hj := J_pos ha
     field_simp
-    ring
   have hb : B p q s < a ↔ exp (-(2 * a)) < Z p q s := by
     rw [← lt_log_iff_exp_lt (Z_pos hp hp' hq hq' s), B]
     constructor <;> intro h <;> linarith only [h]

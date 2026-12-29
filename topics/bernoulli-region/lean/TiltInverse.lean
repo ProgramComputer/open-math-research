@@ -23,7 +23,7 @@ private theorem exists_Q {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) :
 def unQ (y : ℝ) := if h : y ∈ Ioo (0 : ℝ) 1 then (exists_Q h).choose else 0
 
 theorem unQ_spec {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) : 0 < unQ y ∧ Q (unQ y) = y := by
-  rw [unQ, dif_pos hy]
+  rw [unQ, dite_eq_left hy]
   exact (exists_Q hy).choose_spec
 
 theorem unQ_cont {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) 1) : ContinuousAt unQ y := by
@@ -65,7 +65,7 @@ variable {r : ℝ}
 def along (r a : ℝ) := unQ (r * Q a)
 
 theorem Rate.inside (hr : Rate r) {a : ℝ} (ha : 0 ≤ a) : r * Q a ∈ Ioo (0 : ℝ) 1 := by
-  have h := Q_anti.antitoneOn (left_mem_Ici : (0:ℝ) ∈ Ici 0) ha ha
+  have h := Q_anti.antitoneOn (le_refl (0:ℝ)) ha ha
   rw [Q_zero] at h
   exact ⟨mul_pos hr.pos (Q_pos0 ha), (mul_le_of_le_one_right hr.pos.le h).trans_lt hr.lt⟩
 
@@ -73,7 +73,7 @@ theorem Rate.rel (hr : Rate r) {a : ℝ} (ha : 0 ≤ a) : Q (along r a) = r * Q 
   (unQ_spec (hr.inside ha)).2
 
 theorem Rate.after (hr : Rate r) {a : ℝ} (ha : 0 ≤ a) : a < along r a := by
-  have hpos := (unQ_spec (hr.inside ha)).1
+  have hpos : 0 < along r a := (unQ_spec (hr.inside ha)).1
   by_contra! h
   have hl := Q_anti.antitoneOn hpos.le ha h
   rw [hr.rel ha] at hl
@@ -83,11 +83,11 @@ theorem Rate.along_pos (hr : Rate r) {a : ℝ} (ha : 0 ≤ a) : 0 < along r a :=
   ha.trans_lt (hr.after ha)
 
 theorem Rate.cont (hr : Rate r) {a : ℝ} (ha : 0 ≤ a) : ContinuousAt (along r) a :=
-  (unQ_cont (hr.inside ha)).comp (continuousAt_const.mul Q_cont.continuousAt)
+  (unQ_cont (hr.inside ha)).comp (f := fun t => r * Q t) (continuousAt_const.mul Q_cont.continuousAt)
 
 theorem Rate.along_deriv (hr : Rate r) {a : ℝ} (ha : 0 < a) :
     HasDerivAt (along r) (L a / L (along r a)) a := by
-  have h := (unQ_deriv (hr.inside ha.le)).comp a ((derivQ ha).const_mul r)
+  have h := (unQ_deriv (hr.inside ha.le)).comp (h := fun t => r * Q t) a ((derivQ ha).const_mul r)
   change HasDerivAt (along r) ((-2 * L (along r a) * Q (along r a))⁻¹ *
     (r * (-2 * L a * Q a))) a at h
   refine h.congr_deriv ?_
