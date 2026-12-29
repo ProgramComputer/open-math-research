@@ -18,4 +18,5 @@ build ChannelClaim
 "$tools/leanexport" ChannelClaim -- Channels.Claim > statement.ndjson
 rc=0
 build Sequence || rc=1
+build ReturnTime || rc=1
 exit "$rc"
