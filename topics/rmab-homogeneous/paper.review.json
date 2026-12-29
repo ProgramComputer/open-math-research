@@ -3,7 +3,8 @@
     "README.md"
   ],
   "records": {
-    "README.md": "39f69b9bd770de3a7218e40ef9f6139f0f1513f9d5577841a901ff061e33cf64",
+    "README.md": "3cc450a7290cb68995bba6f1a980cbe6aae65c5b2bb5e19f0148318e91c810a8",
+    "archive-review.md": "1c1540690a102262c86b78f409d1b20ada5de7e341c2f90709c3be79bdae2a19",
     "blind-review.md": "cff9a9ed2253cf896c276ce2cc3bcda9c342f94f186de099874b5fb8719e0092",
     "export.json": "aa7e9e3e85755aed802810c70c76a0ae5c4da650975878fbf18bb29df3c18633",
     "lean/FixedClaim.lean": "629abd240098209616edb93d0fbc1877912dc42394305785ed2c9796ac3c75b8",
@@ -23,7 +24,7 @@
     "review/spec-review.md": "91bfa828761f42d8c73737d19b44bcddc300c6102e1d8d42d75c9ed0578e95ee",
     "review/statement-review.md": "68c4b55ba4c02a78cfff75d5ee016b5383ee6729d5cb91543a0e047b79e72fdf",
     "statement.txt": "0f93c831c6c7e49f4b92304172cf76e4ed4da3fa890fde5ca674b0ee5e9eb1fa",
-    "verification.md": "25e94fef1860b0ea39f75376d7d59decee1813c487e62151e542c5e7f0185a0d"
+    "verification.md": "e1e39547c1475163060e504f1ec5e68a389d8faddb725410c72ab74b891c0be8"
   },
   "required": [
     "\\author{ProgramComputer}",

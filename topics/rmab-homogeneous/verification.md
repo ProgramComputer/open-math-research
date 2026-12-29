@@ -49,3 +49,7 @@ The [blind reviewer](blind-review.md) read the anonymized paper independently of
 ## Hosted rebuild
 
 The [research workflow](https://github.com/ProgramComputer/open-math-research/actions/runs/52427912713) at [commit 4a4075bf](https://github.com/ProgramComputer/open-math-research/commit/4a4075bf3665dff9bb2af36ec8e69caa37164ae8) reproduced the exported statement and proof records, the axiom list and all three kernel verdicts on Linux. The same workflow and all nine Lean sources are unchanged in the publication package.
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25735596](https://doi.org/10.5281/zenodo.25735596) archives the nine Lean sources at [publication commit b4f50dde](https://github.com/ProgramComputer/open-math-research/commit/b4f50dded6ca85caf4043b9040704d251dac317e). The [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/52427912713) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/52428238841) reproduced the hashes, axiom report and acceptance by all three kernels. The published ZIP was downloaded and compared with that commit. See the [archive review](archive-review.md) for checksums, contents and metadata.
