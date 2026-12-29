@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the upper-bound question of Abels, Anapolska and Büsing, [Acta Informatica 63, article 27, §5 after Corollary 17](https://doi.org/10.1007/s00236-026-00543-0). See also the [preprint, pp. 15–16 after Corollary 23](https://arxiv.org/pdf/2402.18469v5#page=16).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25738497.svg)](https://doi.org/10.5281/zenodo.25738497)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 **Corollary 3.** Let $m$ jobs be accepted among $n$ arrivals. For every integer $L\ge 0$ with $2^L\ge m$, FirstFit changes at most $mL(L+1)$ old assignments in total. This gives the proposed $O(n\log^2 n)$ upper bound for arbitrary finite offers, including intervals. The bound permits all shortest paths. The $O(n\log n)$ upper bound for ordinary FirstFit remains open.
