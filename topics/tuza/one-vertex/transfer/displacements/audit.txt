@@ -1,0 +1,16 @@
+chain triangles 55 ranks 25 25 25
+free triangles 43 ranks 19 19 19
+isolated triangles 44 ranks 20 20 20
+joint triangles 62 ranks 26 26 26
+overlap triangles 66 ranks 28 28 28
+marks triangles 61 ranks 24 24 24
+shared heads triangles 31 ranks 14 14 14
+displaced head triangles 56 ranks 25 25 25
+active request triangles 33 ranks 15 15 15
+displaced mark triangles 71 ranks 29 29 29
+internal mark triangles 81 ranks 34 34 34
+provisional ad triangles 65 ranks 30 30 30
+free ad triangles 64 ranks 29 29 29
+permanent ad triangles 66 ranks 30 30 30
+right head triangles 1 packing 29 covers 58 56
+left head triangles 0 packing 28 covers 57 56

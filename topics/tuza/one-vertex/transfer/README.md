@@ -12,6 +12,7 @@ Here we require a maximum packing in $F-M$ with exactly two heads per triangle. 
 
 | Result | What it permits | Review |
 |---|---|---|
+| [Preserving every dropped base](displacements/README.md) | Reduces the two-head packing problem under the local exclusions to a subgraph of the head graph. No bound on orientation or deficiency. | [Independent review](displacements/review.md) |
 | [Triangular head graphs](heads/README.md) | Three repair criteria for missed head triangles. In the directed-cycle case a choice of ordinary partners saves a payment per cycle. | [Cycle review and example](heads/cycles-review.md) |
 | [Assigning ordinary labels and choosing contacts locally](local/README.md) | A one-step matching removes path restrictions. Under a local condition on the packed legs, contacts on the matching are unrestricted. | [Row review](local/support-review.md) and [local review](local/REVIEW.md) |
 | [One terminal for two requests](joint/README.md) | Adjacent rows can share the allowance for a packed triangle under three explicit tests. The last part of a path supplies the packing comparison when another path claims the same owner. | [Review and exact examples](joint/REVIEW.md) |

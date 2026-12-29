@@ -1,0 +1,18 @@
+permanent chain ranks 25 25 25
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1, 1) 2 0 0 0 0 0 0 24 50 48
+free end ranks 19 19 19
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1, 1) 1 0 1 0 0 0 0 18 37 37
+isolated end ranks 20 20 20
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 1 0 0 1 0 0 0 18 37 38
+joint promotion ranks 26 26 26
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (2,) 0 1 0 0 0 0 0 24 48 52
+overlap ranks 28 28 28
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 0 0 0 0 0 0 0 25 49 56
+marks ranks 24 24 24
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base () 0 0 0 0 0 0 0 22 41 49
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base () 0 0 0 0 0 0 0 22 42 50
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base () 0 0 0 0 1 0 0 22 43 49
+head triangles ranks 14 14 14
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base () 0 0 0 0 0 2 1 14 28 27
+displaced base in a head triangle ranks 25 25 25
+  promotions, later labels, joint, free, provisional, misses, claims, head rank, packing, spoke, base (1,) 0 0 0 0 0 1 1 25 49 48
