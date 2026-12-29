@@ -72,13 +72,13 @@ theorem X_eq (hu : 0 < u) : X u = u * cosh u / sinh u := by
   have hs := sinh_pos_iff.mpr hu
   unfold X L
   field_simp
-  <;> ring
+  ring
 
 theorem Q_eq (hu : 0 < u) : Q u = (u / sinh u) ^ 2 := by
   have hs := sinh_pos_iff.mpr hu
   rw [Q, X_eq hu, div_pow, mul_pow, cosh_sq u, div_pow]
   field_simp
-  <;> ring
+  ring
 
 theorem Q_pos (hu : 0 < u) : 0 < Q u := by
   rw [Q_eq hu]
@@ -130,27 +130,27 @@ theorem derivL (hu : 0 < u) : HasDerivAt L ((1 - Q u) / u ^ 2) u := by
     linarith [cosh_sq_sub_sinh_sq u]
   rw [he, Q_eq hu]
   field_simp
-  <;> ring
+  ring
 
 theorem derivX (hu : 0 < u) : HasDerivAt X ((X u - Q u) / u) u := by
   refine ((hasDerivAt_const u (1 : ℝ)).add
     ((hasDerivAt_id' u).mul (derivL hu))).congr_deriv ?_
   unfold X
   field_simp
-  <;> ring
+  ring
 
 theorem derivQ (hu : 0 < u) : HasDerivAt Q (-2 * L u * Q u) u := by
   refine (((derivX hu).pow 2).sub ((hasDerivAt_id' u).pow 2)).congr_deriv ?_
   simp only [Nat.cast_ofNat, Nat.reduceSub, pow_one]
   unfold Q X
   field_simp
-  <;> ring
+  ring
 
 theorem derivJ (hu : 0 < u) : HasDerivAt J (-(H u) * J u) u := by
   refine ((derivX hu).sub (hasDerivAt_id' u)).congr_deriv ?_
   unfold Q J H X
   field_simp
-  <;> ring
+  ring
 
 namespace HyperAux
 

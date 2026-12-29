@@ -22,10 +22,10 @@ theorem slope_deriv {u : ℝ} (hu : 0 < u) :
   have he : L u = (X u - 1) / u := by
     rw [X]
     field_simp
-    <;> ring
+    ring
   rw [he]
   field_simp
-  <;> ring
+  ring
 
 theorem slope_neg {u : ℝ} (hu : 0 < u) : deriv slope u < 0 := by
   have hv := sub_pos.mpr (Q_lt_one hu)
@@ -67,7 +67,7 @@ theorem slope_lt_secant {u : ℝ} (hu : 0 < u) :
   have hel : L v = (X v - 1) / v := by
     rw [X]
     field_simp
-    <;> ring
+    ring
   rw [hel] at he
   field_simp at he
   linarith only [he]
@@ -95,7 +95,7 @@ theorem ratio_anti :
     have hel : L u = (X u - 1) / u := by
       rw [X]
       field_simp
-      <;> ring
+      ring
     rw [hel]
     field_simp
     linarith only [h]

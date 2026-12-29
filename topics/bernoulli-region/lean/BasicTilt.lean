@@ -60,13 +60,13 @@ theorem J_pos0 {u : ℝ} (hu : 0 ≤ u) : 0 < J u := by
 theorem absc_zero {s : ℝ} (hs : 0 < s) : absc 0 s = L s := by
   rw [absc, J_zero, X]
   field_simp
-  <;> ring
+  ring
 
 theorem absc_gap {a s : ℝ} (hs : 0 < s) :
     1 - absc a s = (J a - J s) / s := by
   rw [absc, J s]
   field_simp
-  <;> ring
+  ring
 
 theorem absc_lt {a s : ℝ} (ha : 0 ≤ a) (has : a < s) : absc a s < 1 := by
   have hs := ha.trans_lt has
