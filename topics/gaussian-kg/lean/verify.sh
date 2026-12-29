@@ -18,5 +18,6 @@ build KGClaim
 "$tools/leanexport" KGClaim -- Bonus.Claim > statement.ndjson
 rc=0
 build KGCall || rc=1
+build KGRegular || rc=1
 build KGTail || rc=1
 exit "$rc"

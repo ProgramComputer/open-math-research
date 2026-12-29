@@ -19,7 +19,7 @@ lemma shock_eq {n : ℕ} (hn : 0 < n) : shock n = gaussianReal 0 (step n) := by
   apply NNReal.eq
   simp [step]
   field_simp
-  <;> ring
+  ring
 
 lemma variance_sum {n : ℕ} (hn : 0 < n) :
     step n + ((n+1 : ℕ) : ℝ≥0)⁻¹ = (n : ℝ≥0)⁻¹ := by
@@ -27,7 +27,7 @@ lemma variance_sum {n : ℕ} (hn : 0 < n) :
   apply NNReal.eq
   simp [step]
   field_simp
-  <;> ring
+  ring
 
 def P (v : ℝ≥0) (f : ℝ → ℝ) (x : ℝ) : ℝ := ∫ z, f (x+z) ∂gaussianReal 0 v
 
