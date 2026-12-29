@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FF}{\mathrm{FF}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\FFD}{\mathrm{FFD}}
+\title{When every sorted pass opens new bins}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For First Fit Decreasing on $k$ repeated copies of a list, a
+conjectured upper bound is $11/9$ times the minimum bin count plus
+$6/9$. We give nine items for which twelve passes open 24 bins
+and an optimal packing uses 19. More generally, two items of half
+capacity and a block of unit items force two new bins on every
+pass. We determine the optimum on this family. The conjectured
+bound fails for $k=9$ and every $k\ge 11$. The additive term at
+slope $11/9$ must grow at least linearly in $k$.
+\end{abstract}
+
+\section{Why the last bin matters}
+
+A list $D$ consists of distinct items with positive sizes at most
+the capacity $S$. For an integer $k\ge1$, pack $k$ copies of each
+item subject to two constraints. Each bin has load at most $S$,
+and no two copies of the same item occupy a common bin. Different
+items may have the same size. This model arises when each customer
+must receive a fixed number of service slots while the simultaneous
+demands must fit the available supply~\cite{early,sagt}.
+
+Write $\OPT$ for the minimum bin count. First Fit Decreasing sorts
+one copy by nonincreasing size and processes $k$ successive copies
+of that sorted list. It places each item in the earliest opened bin
+that satisfies both constraints, opening a new bin if necessary.
+All bins stay open across passes. Denote its bin count by $\FFD_k$.
+
+Baghel and Segal-Halevi~\cite[\S 4.2, p.~8]{early}, and subsequently
+Baghel, Ravsky and Segal-Halevi~\cite[\S 5.2, p.~492]{sagt},
+\cite[\S 5.2, p.~15]{fairness}, proposed that
+\begin{equation}\label{eq:claim}
+  9\FFD_k\ \le\ 11\OPT+6 .
+\end{equation}
+We disprove this bound.
+
+The issue is whether the unused space at the end of a pass can
+help later passes. We choose the unit items to fill just over half a
+bin. That bin has too little space for an item of half capacity and
+already contains every unit identity. It stays unusable forever.
+An optimal packing can separate the two halves and distribute the
+units across the resulting bins.
+
+\begin{theorem}\label{thm:main}
+Let $h\ge2$ and $k\ge1$ be integers. Take capacity $2h$ and a list
+consisting of two items of size $h$ and $h+1$ items of size one.
+Then, independently of ties,
+\[
+  \FFD_k=2k,\qquad
+  \OPT=k+\left\lceil\frac{k(h+1)}{2h}\right\rceil .
+\]
+\end{theorem}
+
+\section{The two packings}
+
+\begin{lemma}\label{lem:pass}
+Each pass opens a bin with both halves and a bin with all the units.
+\end{lemma}
+\begin{proof}
+These placements are forced on the first pass. The halves together
+fill a bin, and $h+1\le 2h$. Suppose the same pattern holds for all
+previous passes. The full bins are unavailable, and each remaining bin
+has $h-1$ free units. Neither half fits there, so the two halves share
+a new bin. Each old unit bin already holds a copy of every unit item.
+Thus all the new units must share another new bin. This proves the
+claim by induction for any order within each size class.
+\end{proof}
+
+\begin{lemma}\label{lem:opt}
+The volume lower bound is attained.
+\end{lemma}
+\begin{proof}
+Start with all halves paired in $k$ bins. Splitting a pair
+creates two spaces of $h$ units each at a cost of one extra bin.
+The least number of splits providing room for every unit is
+$t=\lceil k(h+1)/(2h)\rceil$. The total size $k(3h+1)$
+requires at least $k+t$ bins of capacity $2h$.
+Pair the two halves in $k-t$ bins, which is possible since $t\le k$.
+Create $2t$ additional bins. Give each half identity its own group
+of $t$ of these bins, placing one copy in each.
+
+Visit these $2t$ bins in cyclic order, placing one unit at each
+visit. Place all $k$ copies of the first unit identity, then all $k$
+of the next, continuing around the cycle without resetting. A block
+of $k$ consecutive visits hits different bins since $k\le2t$.
+Each bin receives at most $\lceil k(h+1)/(2t)\rceil\le h$ units.
+This respects both the capacity and identity constraints.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The first lemma gives $2k$ bins, and the second realizes the lower
+bound with $(k-t)+2t=k+t$ bins.
+\end{proof}
+
+\section{Consequences and scope}
+
+At $h=6$ and $k=12$, each pass opens the pair $(6,6)$ and a bin of
+seven units. In an optimal packing use five paired bins and fourteen
+bins with one half and six units. In each group of seven such bins
+omit a different unit from each bin. This gives every identity exactly
+twelve occurrences. Equation~\eqref{eq:claim} would give
+\[
+   9\cdot24 \le 11\cdot19+6,\qquad\text{that is,}\qquad 216\le215.
+\]
+
+For a uniform comparison take $h=k\ge2$. The optimum is then
+$\lfloor 3k/2\rfloor+1$. Substitution gives
+\[
+ 9\FFD_k-11\OPT-6 =
+ \begin{cases}
+   (3k-34)/2 & k\text{ even},\\
+   (3k-23)/2 & k\text{ odd}.
+ \end{cases}
+\]
+The difference is positive for all even $k\ge12$ and all odd $k\ge9$.
+In particular, any universal additive allowance at slope $11/9$
+must be at least $k/6-11/9$. The ratios on these inputs tend to
+$4/3$ as the number of copies grows. This does not determine the
+worst-case ratio for a fixed number of copies.
+
+Baghel~\cite[Proposition 4.1.1, proof, case (A1), p.~8]{cases}
+allows an additive term equal to the number of copies in the
+small-last-item estimate. In our nine-item example the first item of
+the final bin is a unit, of size at most $2S/11$.
+The count satisfies that looser estimate. Our examples show why
+an allowance that depends on the number of copies can matter.
+
+\section{Formal verification}
+
+The Lean theorem \texttt{Decreasing.resolution} proves the separately
+specified \texttt{Decreasing.Claim}. It verifies the sorted input at
+$h=6$, $k=12$, the First Fit count of 24, the feasibility of the
+19-bin comparison and the strict violation against that comparison.
+This suffices since the optimum uses at most 19 bins.
+Optimality by volume, arbitrary tie orders and the general
+two-parameter family are proved on paper.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, exposition and
+formalization. An independent agent reviewed the anonymous argument
+and reconstructed the packing.
+\begin{thebibliography}{9}
+\bibitem{early}
+D.~K. Baghel and E. Segal-Halevi.
+\newblock $k$-times bin packing and its application to fair electricity
+distribution.
+\newblock \href{https://arxiv.org/abs/2311.16742v1}{arXiv:2311.16742v1},
+28 November 2023.
+
+\bibitem{sagt}
+D.~K. Baghel, A. Ravsky and E. Segal-Halevi.
+\newblock $k$-Times Bin Packing and its Application to Fair Electricity
+Distribution.
+\newblock In \emph{Algorithmic Game Theory}, SAGT 2024, pp.~483--500.
+Springer, 2024.
+\newblock \href{https://api.crossref.org/works/10.1007/978-3-031-71033-9_27}{doi:10.1007/978-3-031-71033-9\_27}.
+
+\bibitem{fairness}
+D.~K. Baghel, A. Ravsky and E. Segal-Halevi.
+\newblock Time and Supply Fairness in Electricity Distribution using
+$k$-times bin packing.
+\newblock \href{https://arxiv.org/abs/2605.12812v1}{arXiv:2605.12812v1},
+12 May 2026.
+
+\bibitem{cases}
+D.~K. Baghel.
+\newblock On the upper bound of the generalization of $\mathsf{FFD}$
+to solve $q$BP for some special cases.
+\newblock \href{https://arxiv.org/abs/2607.10731v1}{arXiv:2607.10731v1},
+12 July 2026.
+\end{thebibliography}
+\end{document}
