@@ -10,7 +10,7 @@ variable {p : ℝ} {m k n t u : ℕ} {D : Jobs} {π : Policy}
 
 private lemma cost_busy (busy : 0 < n + D.card) :
     cost p k π (t+1) n D = 1 + after p k (cost p k π t) n (π n D) := by
-  rw [cost, if_neg busy.ne']
+  simp only [cost, ite_eq_right busy.ne']
 
 private def Stops (F : ℕ → Value) : Prop :=
   ∀ (t n : ℕ) (D : Jobs), n + D.card = 0 → F t n D = 0
@@ -19,13 +19,13 @@ private lemma cost_stops (p : ℝ) (k : ℕ) (π : Policy) : Stops (cost p k π)
   intro t n D h
   cases t with
   | zero => rfl
-  | succ t => rw [cost, if_pos h]
+  | succ t => simp only [cost, ite_eq_left h]
 
 private lemma best_stops (p : ℝ) (m k : ℕ) : Stops (best p m k) := by
   intro t n D h
   cases t with
   | zero => rfl
-  | succ t => rw [best, if_pos h]
+  | succ t => simp only [best, ite_eq_left h]
 
 /-- Compare two recursions at possibly different sufficient horizons.
 One step consumes one unit of horizon on both sides. Strong induction on
@@ -113,11 +113,11 @@ lemma turnpike_allowed (hk : 0 < k) : Allowed m k (turnpikePolicy p m k) := by
   · have hmul := Nat.mul_le_mul_right (m-1) (show 1 ≤ k by omega)
     rw [one_mul] at hmul
     have enough : m ≤ n := by omega
-    simp only [turnpikePolicy, if_pos h]
+    simp only [turnpikePolicy, ite_eq_left h]
     refine ⟨enough, zero_add D, ?_⟩
     change m + (0 : Jobs).card = min m (n + D.card)
     rw [Multiset.card_zero, Nat.add_zero, min_eq_left (show m ≤ n + D.card by omega)]
-  · simp only [turnpikePolicy, if_neg h]
+  · simp only [turnpikePolicy, ite_eq_right h]
     exact pick_legal _ _ _ _ _ _
 
 private lemma policy_step (hp : Prob p) (hm : 0 < m)
@@ -127,8 +127,8 @@ private lemma policy_step (hp : Prob p) (hm : 0 < m)
     best p m k (t+1) n D = 1 + after p k (best p m k t) n (turnpikePolicy p m k n D) := by
   by_cases h : k*(m-1)+1 ≤ n
   · rw [high t n D hd h]
-    simp only [turnpikePolicy, if_pos h, after, serve_zero, zero_add]
-  · simp only [turnpikePolicy, if_neg h]
+    simp only [turnpikePolicy, ite_eq_left h, after, serve_zero, zero_add]
+  · simp only [turnpikePolicy, ite_eq_right h]
     rw [best_stable hp hm hd ht (Nat.le_succ (work k n D)), best_step busy]
     apply congrArg (fun x : ℝ => 1 + x)
     apply after_eq hp hm busy hd (pick_legal p m k (best p m k (work k n D)) n D)
@@ -151,7 +151,7 @@ theorem conclude
   have ha : Allowed m k (turnpikePolicy p m k) := turnpike_allowed hk
   refine ⟨turnpikePolicy p m k, ha, ?_, ?_⟩
   · intro n D _ h
-    simp only [turnpikePolicy, if_pos h]
+    simp only [turnpikePolicy, ite_eq_left h]
   intro σ hσ n D hd
   have attained : makespan p k (turnpikePolicy p m k) n D =
       best p m k (work k n D) n D := by
