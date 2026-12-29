@@ -15,7 +15,8 @@ theorem fractional {n : ℕ} (G : Game n) {b : Fin n → ℝ}
   · intro i
     refine ⟨div_nonneg (hb i).1 (G.chance_nn i), ?_⟩
     rcases (G.chance_nn i).eq_or_lt with e | e
-    · rw [← e, div_zero]
+    · dsimp only
+      rw [← e, div_zero]
       exact zero_le_one
     exact (div_le_one e).mpr (hb i).2
   · have ht := G.retained_price h zero_le_one le_rfl
@@ -32,6 +33,7 @@ theorem fractional {n : ℕ} (G : Game n) {b : Fin n → ℝ}
     intro i _
     by_cases e : G.chance i = 0
     · have z := le_antisymm ((hb i).2.trans e.le) (hb i).1
+      dsimp only
       rw [z, zero_div, mul_zero, mul_zero]
     rw [mul_assoc, mul_div_cancel₀ _ e]
 
