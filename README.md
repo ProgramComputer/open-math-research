@@ -8,6 +8,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Strong equilibrium in simple unweighted Max-3-Cut games](topics/strong-max-cut/README.md) | Disproof of universal existence by a connected graph on 1,255 vertices | 🟩 Full · Lean 4.37.1 |
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp asymptotic lower bound for inexactly smooth span methods](topics/inexact-span/README.md) | Proof of the leading constant | 🟩 Full · Lean 4.37.1 |
+| [Worst Fit in online maximum resource bin packing](topics/worst-fit/README.md) | Proof of the sharp ratio $3/2$ with and without additive slack | 🟩 Full · Lean 4.37.1 |
 | [Optimal hiding in two-ball multi-look search](topics/two-ball-search/README.md) | Proof for any number of boxes with arbitrary positive costs | 🟩 Full · Lean 4.37.1 |
 | [Ordering intervals under iid demand and fixed capacity](topics/iid-inventory/README.md) | Disproof of one interval and of monotone capacity-step differences in three periods | 🟩 Full · Lean 4.37.1 |
 | [Optimal admission in two-class routing with strict priorities](topics/threshold-routing/README.md) | Proof for discounted and long-run average reward | 🟩 Full · Lean 4.37.1 |

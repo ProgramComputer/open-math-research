@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\hypersetup{pdftitle={Worst Fit is optimal for online maximum resource bin packing}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WF}{\mathrm{WF}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\third}{\tfrac13}
+\newcommand{\twothirds}{\tfrac23}
+\raggedbottom
+\title{Worst Fit is optimal for online\\maximum resource bin packing}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In online maximum resource bin packing the aim is to use as many bins
+as possible, subject to opening a bin only when the next item fits
+nowhere else. Worst Fit puts each item in a least loaded bin if it can.
+We prove that every legal packing in the same order uses at most
+three bins for every two used by Worst Fit, with no additive term.
+The known matching lower bound gives competitive ratio $3/2$.
+The proof measures loads on a scale determined by the smallest item
+that will open a bin in the comparison packing. The scale changes
+only when every earlier comparison bin has reached full credit.
+\end{abstract}
+
+\section{The question}
+
+Consider trucks of capacity one, paid for by the truck. A contractor
+benefits from using more trucks, but the contract allows a new truck
+only when the next item cannot fit on any truck already in use. How
+well can the contractor do without knowing future arrivals? This is
+the online maximum resource problem of Boyar et al.~\cite{journal}.
+Balancing loads by always filling a least loaded truck makes the next
+opening easier. But placing an item in a fuller truck can preserve
+a space that will later accept a different item. A direct comparison
+of minimum loads need not persist from one step to the next.
+
+An input $I$ is a finite list of sizes in $(0,1]$. Pack each item
+irrevocably in input order, in a used bin if possible and otherwise
+in a fresh bin. An exact fit counts as possible. All bins have capacity
+one and remain available. \emph{Worst Fit} chooses a least loaded bin
+whenever an existing bin can be used. Write $\WF(I)$ for its number
+of bins. Ties give the same multiset of loads.
+Write $\OPT(I)$ for the largest number of bins in any packing that
+obeys the rule, even with advance knowledge of $I$. The order is
+fixed for both packings \cite[Constraint 2 and beginning of \S4]{journal}.
+
+The competitive ratio is the infimum of $c\ge1$ for which there is
+a constant $b$ such that $\OPT(I)\le c\,\WF(I)+b$ for all $I$.
+The strict version sets $b=0$. Boyar, Kohrt, Larsen, Pedersen and
+W{\o}hlk posed the strict version under the name online lazy bin
+packing \cite[pp.~2--3 and Conjecture~9, p.~11]{lazy}.
+Boyar, Epstein, Favrholdt, Kohrt, Larsen, Pedersen and W{\o}hlk
+conjectured the ratio $3/2$ in the additive-constant model
+\cite[Conjecture~12, \S4, p.~14 of the authors' manuscript]{journal}.
+They proved a lower bound of $3/2$ for all deterministic algorithms,
+a general upper bound of two, and ratio two for First Fit,
+Best Fit and Last Fit \cite[Theorems~6, 7, 10 and 11]{journal}.
+The introduction of~\cite{lazy} allows unit items, whereas its
+\S2 uses a strict upper endpoint. The upper bound below allows
+unit items, and the lower bound needs none.
+
+\begin{theorem}\label{thm:main}
+For every input $I$,
+\[
+           2\,\OPT(I)\le 3\,\WF(I).
+\]
+Both competitive ratios of Worst Fit equal $3/2$, even with sizes
+restricted to $(0,1/2]$.
+\end{theorem}
+
+\paragraph{Idea of the proof.}
+Call the other packing the \emph{comparison packing}. An item of
+size $x$ opening a comparison bin certifies that \emph{every} earlier
+comparison bin has load greater than $1-x$. If $x\le 1/3$, volume alone
+then gives more than two thirds per earlier bin. For larger openings
+we use a sliding scale. Give a comparison bin one unit for opening
+and a second unit gradually as its load approaches the largest
+threshold $1-x$ still to come. When a new opening fits into an old
+Worst Fit bin, the two loads that meet in this bin sum to at most
+one. A symmetric scale makes their two gradual credits sum to at most
+one as well. This gives a budget of three.
+
+Two details are important. We first cut the input where all existing
+Worst Fit bins can be set aside. Within each piece, a single very
+light Worst Fit bin needs a separate rule. Its presence forces
+nearly all the comparison bins to have earned their second unit.
+We prove this fact together with the budget inequality. A strict
+inequality at the last relevant opening handles the possible loss of
+one unit at the end.
+
+\section{Reducing to a single piece}
+
+For the upper bound we allow the comparison packing to skip any
+items. It must still respect the opening rule on the items it keeps.
+Worst Fit processes every item. This strengthening lets a suffix
+forget items that the comparison packing sends to earlier bins.
+Call an item that opens a comparison bin an \emph{opener}. At any
+point, before processing the next item, set
+\[
+ a=\max\bigl(\{1/2\}\cup
+       \{1-x : x\text{ is the size of a remaining opener}\}\bigr).
+\]
+Thus $a$ can only decrease as items are processed. A basic fact used
+throughout is that two distinct Worst Fit bins have loads summing
+to more than one. This holds when the later bin opens and the loads
+never decrease.
+
+\begin{lemma}\label{lem:split}
+To prove $2m\le3n$ for every comparison packing with $m$ bins
+against $n$ Worst Fit bins, it suffices to consider inputs ending in
+an opener and satisfying the following condition:
+\begin{equation}\label{eq:active}
+  \text{before each item except the first, the least Worst Fit load
+  is at most }a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a shortest counterexample. Its final item is an opener, since
+otherwise deleting that item preserves $m$ and cannot increase $n$.
+Suppose \eqref{eq:active} fails and cut immediately before its
+\emph{last} failure. Every bin already in use by Worst Fit has load
+greater than the current $a$ and hence greater than every later $a$.
+The first suffix item must open a new Worst Fit bin. Indeed, if it
+went to an old one, the condition would fail again at the next item,
+or, if this is the final item, it could not fit in an old bin because
+it is an opener. At all later steps the minimum is attained among
+the new bins, by the choice of the cut. Worst Fit therefore packs
+the suffix just as it would from an empty start.
+
+In the comparison packing of the suffix, skip items sent to pre-cut
+bins. Every remaining opening is still forced, and the loads of
+suffix bins are unchanged. The two shorter inputs thus split both
+bin counts additively, contradicting minimality.
+\end{proof}
+
+\section{A scale for the remaining openers}
+
+Assume \eqref{eq:active}. If any opener has size at most $1/3$, start
+the accounting just \emph{after} the last such opener. Otherwise
+start with empty packings. In this part of the input $a<2/3$.
+Choose one $\varepsilon>0$ so small that, with
+\[
+                         t=a+\varepsilon ,
+\]
+we have $t<2/3$ throughout this part, every opener larger than
+$1/2$ is larger than $1/2+\varepsilon$, and at each comparison opening of size
+$x$, every earlier comparison load exceeds $1-x+\varepsilon$.
+The list is finite and all the underlying inequalities are strict.
+The lift has two purposes. It keeps $2t-1$ positive and makes
+even an exact fit of an opener into load $1-x$ lie strictly below
+the old scale. The latter strictness matters at the end.
+Write $t$ and $s$ for the scale just before and just after a step.
+Thus $1/2<s\le t<2/3$. A decrease $s<t$ is possible only for
+an opener of size $x<1/2$, in which case $t=1-x+\varepsilon$.
+All old comparison loads then exceed $t$.
+
+For any load $v$ set
+\begin{equation}\label{eq:credit}
+ F_t(v)=\min\left\{1,\max\left\{0,\frac{v+t-1}{2t-1}\right\}\right\}.
+\end{equation}
+This is the linear interpolation from zero at $1-t$ to one at $t$,
+held constant outside that interval. For example, if $t=3/5$ then
+loads $9/20$ and $11/20$ earn $1/4$ and $3/4$. In general
+\begin{equation}\label{eq:scale}
+ \begin{aligned}
+ F_t(1-v)&=1-F_t(v),\\
+ 0\le F_t(v+x)-F_t(v)&\le\min\{1,x/(2t-1)\}\qquad (x\ge0).
+ \end{aligned}
+\end{equation}
+On the linear part,
+$F_t(v)=1/2+(v-1/2)/(2t-1)$. Hence decreasing $t$ increases
+$F_t(v)$ weakly for $v\ge1/2$ and decreases it weakly for
+$v\le1/2$, including the constant parts.
+
+Each comparison bin of load $v$ contributes $1+F_t(v)$ to a total
+$C$. An opener of size $x$ increases $C$ by exactly $1+F_s(x)$,
+since a scale decrease leaves all old credits at one. Any other
+step increases $C$ by at most $\min\{1,x/(2t-1)\}$, with zero
+increase for a skipped item.
+
+The value of a Worst Fit bin depends on the comparison loads as
+well as its own load $u$. A very light bin needs a unit in reserve
+to pay for an opener that could fit in it. If a comparison bin is
+even lighter, that opener is impossible and we can count the unit
+now. We formalize this observation below. Each Worst Fit bin
+contributes to a total $W$ according to
+the following rule:
+\begin{equation}\label{eq:budget}
+ H_t(u)=
+ \begin{cases}
+ 3,&u>t,\\
+ 1+F_t(u),&1-t\le u\le t,\\
+ 0,&u<1-t\text{ and all comparison loads are at least }t,\\
+ 1,&u<1-t\text{ and some comparison load is below }t .
+ \end{cases}
+\end{equation}
+A bin with $u>t$ cannot receive any more items within this piece
+by \eqref{eq:active}. Call a bin with $u<1-t$ \emph{light}. There
+is at most one. The additional assertion we maintain is
+\begin{equation}\label{eq:low}
+ \begin{gathered}
+ \text{If a light bin of load }u\text{ exists, all comparison loads
+ are at least }t\\
+ \text{except possibly one, whose load in that case is at most }u .
+ \end{gathered}
+\end{equation}
+In particular, a light bin contributing one is protected from
+receiving an opener. Any item fitting there would fit the exceptional
+comparison bin too.
+
+\section{The comparison}
+
+\begin{lemma}\label{lem:init}
+At the start of the accounting, \eqref{eq:low} holds and $W\ge C$.
+If the start follows an opener of size $y\le1/3$ and all Worst Fit
+loads exceed $t$, then $W>C$.
+\end{lemma}
+
+\begin{proof}
+An empty start is immediate. Otherwise let $k$ be the number of
+comparison bins before $y$. Each of these has load greater than
+$1-y\ge2/3$, and $y<1-t$. Thus $C=2k+1$. If there is a light bin,
+it received $y$, since Worst Fit uses the minimum and any pair of
+its loads sums to more than one. Its load is at least $y$, so
+\eqref{eq:low} holds and its contribution to $W$ is one.
+Every Worst Fit bin now contributes at least one. This suffices for
+$k=0$ and gives strictness if all contributions are three.
+
+Suppose $k\ge1$ and let $V$ denote the total Worst Fit load. It
+includes the volume of all kept items, whence
+\begin{equation}\label{eq:volume}
+ 3V>3k(1-y)+3y=2k+1+(k-1)(1-3y)\ge C.
+\end{equation}
+For $u\ge1/2$ we have $H_t(u)\ge3u$. Indeed, up to $t$ the
+linear slope $1/(2t-1)$ exceeds three, and above $t$ the contribution
+is three. This proves strictness unless one load $u$ is below $1/2$.
+
+If some other load $w$ is at most $t$, then $u+w>1$ implies
+$1-t<u<1/2<w\le t$. Adding the two linear contributions gives
+\[
+ H_t(u)+H_t(w)=3+\frac{u+w-1}{2t-1}\ge3(u+w),
+\]
+so \eqref{eq:volume} still suffices. Otherwise all the other bins
+contribute three. With $r$ current Worst Fit bins,
+$C<3V<3(r-1)+3/2$. Since $C$ is integral, $C\le3(r-1)+1\le W$.
+\end{proof}
+
+\begin{lemma}\label{lem:step}
+Every subsequent step preserves \eqref{eq:low} and satisfies
+$\Delta W\ge\Delta C$.
+\end{lemma}
+
+\begin{proof}
+Let the item size be $x$. We separate the cases according to the
+Worst Fit action. An untouched bin of load at least $1/2$ never
+loses value, by \eqref{eq:budget} and monotonicity under a scale
+decrease. In particular, if the scale decreases then $x<1/2$ and
+any existing bin below $1/2$ must receive it. The only way an
+untouched light bin can lose value at constant scale is when
+the last comparison load below $t$ reaches $t$.
+
+\paragraph{Worst Fit opens a bin.}
+If $x$ is an opener too, the new contribution is at least
+$1+F_s(x)$. For $x<1-s$ this needs justification. In that case
+$t=1-x+\varepsilon>s$, so all earlier comparison loads exceed
+$t$, and the exceptional load is $x$ itself. This proves
+\eqref{eq:low} for the new light bin and gives it one unit.
+If $x$ is not an opener, $s=t$ and the new contribution is at least
+one unless $x<1-t$. Such a small item could start a Worst Fit bin
+only at the very first step, by \eqref{eq:active}. In this case the
+comparison packing skips it and $\Delta C=0$.
+
+To check the old bins in this case, suppose a light bin of load
+$u$ already existed. Then $x>1-u>t$, so the new Worst Fit bin
+contributes three and the scale stays fixed. If the comparison
+packing opens a bin, the new comparison load exceeds $t$ and the
+light bin is unchanged. Otherwise $\Delta C\le1$, and even a loss
+of one on the old light bin is covered. Its exceptional comparison
+load, if present, either stays unchanged or rises past $t$ upon
+receiving $x$. Thus \eqref{eq:low} persists.
+
+\paragraph{Worst Fit uses a bin of load $1-t\le u\le t$.}
+No other bin is light. If $x$ is not an opener, a move staying in
+the linear interval increases $W$ by $x/(2t-1)$, which covers
+$\Delta C$. A move above $t$ increases $W$ by at least one.
+If $x$ is an opener, $x>1/3$ and $u\ge1-t>1/3$, so the new load
+exceeds $2/3$ and the new contribution is three. Since $s<t$
+requires $x<1/2$, we have
+\[
+ F_s(x)\le F_t(x)\le F_t(1-u)=1-F_t(u).
+\]
+The increase $3-(1+F_t(u))$ therefore covers $1+F_s(x)$.
+Untouched bins cannot become light: a scale decrease here leaves
+them all at or above $1/2$.
+
+\paragraph{Worst Fit uses a light bin of load $u$.}
+If $x$ is an opener, \eqref{eq:low} and $u+x\le1$ force the old
+contribution to be zero. All earlier comparison bins have full
+credit, and the new Worst Fit contribution is at least
+$1+F_s(x)$ by monotonicity in load. Indeed, if $u+x<1-s$, the
+new comparison bin of load $x$ is the sole exception. This also
+proves \eqref{eq:low}.
+
+If $x$ is not an opener and there is no exceptional comparison bin,
+then $\Delta C=0$ and the old contribution is zero. Otherwise
+write $v\le u$ for the exceptional load. The increase in $C$
+is at most $F_t(v+x)\le F_t(u+x)$, since $F_t(v)=0$.
+If $u+x\ge1-t$, the new contribution is at least $1+F_t(u+x)$,
+which suffices. If $u+x<1-t$, the exceptional load remains at
+most $u+x$ and the contribution stays one. In this last case
+$\Delta C=0$. The assertion about a light bin follows in each case.
+
+By \eqref{eq:active}, a bin of load above $t$ cannot be selected.
+This completes all the cases.
+\end{proof}
+
+\begin{lemma}\label{lem:end}
+At the end of the piece, $2m\le3n$.
+\end{lemma}
+
+\begin{proof}
+The final scale is $s=1/2+\varepsilon$. All comparison bins except
+possibly one have full credit. To see this, take the last opener
+of size at most $1/2$, if any. At that opening every earlier bin
+had load greater than $1/2+\varepsilon$, and every later opener
+starts above that level. If there is no such opener, every bin
+starts above it. Consequently
+\[
+                    2m-1\le C\le W\le3n.
+\]
+It suffices by integrality to exclude equality throughout.
+Suppose then that $C=2m-1$ and $W=3n$. One comparison bin has
+zero gradual credit, and every Worst Fit bin has load strictly
+above $s$.
+
+Let $x$ be the final item, which is an opener. If $x>1/2$, then
+$x>s$ and the deficient comparison bin already existed before this
+step. Worst Fit cannot insert $x$ into an old bin. Such a bin would
+have load $u\le1-x<1-s$ and would be light with an exceptional
+comparison load at most $u$, contradicting the opening rule.
+Thus Worst Fit adds three units while the comparison packing adds
+only two. This gives $W>C$.
+
+If $x\le1/2$, the deficient bin must be the one opened by $x$.
+If $x\le1/3$, this final step ends the initialization and
+Lemma~\ref{lem:init} gives $W>C$. Otherwise the old scale is
+$t=1-x+\varepsilon$. Worst Fit cannot open a bin with $x$,
+since such a final load would be below $s$. It inserts $x$ into
+a bin of load $u\le1-x<t$. That bin contributed strictly less
+than two and now contributes three. All other Worst Fit bins
+are unchanged or gain value. The increase is strictly greater
+than the comparison increase of one, so again $W>C$.
+\end{proof}
+
+Lemmas~\ref{lem:split}--\ref{lem:end} prove the upper bound, even
+for the comparison packing allowed to skip items. In particular
+they apply to an optimal packing of the original sequence.
+
+\section{Sharpness}
+
+We give the Worst Fit branch of the construction of Boyar
+et al.~\cite[Lemma~8, p.~11 of the authors' manuscript]{journal}
+to make the additive-constant conclusion explicit. Fix
+$0<d<1/12$ and repeat the block
+\[
+ \left(\half,\ d,\ \half,\ d,\ 2d,\ \half-d,\ \half-3d\right).
+\]
+The first four items leave Worst Fit with two loads $1/2+d$.
+The $2d$ item raises one of them to $1/2+3d$. The final two
+items fill the lighter and then the heavier bin exactly.
+No earlier full bin can affect the next block.
+
+The comparison packing puts both $d$ items with the first half
+and $2d$ with the second half. These two bins now have load
+$1/2+2d$, so the item of size $1/2-d$ forces a third bin.
+The last item goes there too, giving load $1-4d\ge1/2+2d$.
+All previous blocks therefore leave loads at least $1/2+2d$,
+which permits every required new opening in this block.
+The comparison packing uses three bins per block against two
+for Worst Fit. Repeating arbitrarily often rules out any smaller
+ratio even with an additive constant. All sizes are at most $1/2$.
+This completes the proof of Theorem~\ref{thm:main}.
+
+The deterministic lower bound in \cite[Theorem~7]{journal} shows
+that no deterministic online algorithm improves the ratio. The
+argument makes no claim about randomized algorithms or the separate
+problem allowing the comparator to reorder the input.
+
+\section{Verification and reproduction}
+The proof uses no finite search. The supplementary script
+\texttt{check.py} tests the accounting on finite histories with
+exact arithmetic and checks the repeated block. Run
+\texttt{python3 check.py} with assertions enabled. The script
+illustrates the inequalities and is independent of their proof.
+
+The independent program \texttt{python3 independent.py}
+also tests the inequality by enumerating reachable pairs of
+multisets and tracking the smallest slack. Both programs are linked
+from the \href{https://github.com/ProgramComputer/open-math-research/issues/986}{research record}.
+
+\paragraph{Formal proof.}
+In Lean, \texttt{WorstFit.resolution} proves \texttt{WorstFit.Claim}.
+The statement compares a Worst Fit run with any legal packing on the same ordered
+list of real sizes. It also gives violations for every smaller
+coefficient and every real additive constant, using the block above
+at $d=1/16$. The proof of the upper bound uses the same budget as
+the written proof with two changes to the induction.
+
+First, the formal invariant keeps a budget for \emph{each}
+$t\in(1/2,2/3)$ after every prefix. At an opening, one may choose
+an earlier scale just above $1-x$ when needed. Only one step needs
+a strict margin at a time. Second, the invariant keeps the count
+inequality for the prefix along with this family of budgets. When
+all old Worst Fit loads exceed the scale, this count inequality can
+pay for all existing comparison bins in full. They then leave the
+active multiset for that budget. An item later sent to one of them
+has the effect of a skip on the active multiset. This implements
+the separation of Lemma~\ref{lem:split} without choosing a shortest
+counterexample. Skips are a device in the proof. The formal theorem
+concerns the original model in which both sides pack every item.
+
+\paragraph{Contributions.}
+ProgramComputer used OpenAI Codex for research, writing, computations
+and formalization. A separate agent reviewed the anonymous argument,
+checked the primary statements and tested the accounting independently.
+
+\begin{thebibliography}{9}
+\bibitem{lazy}
+J.~Boyar, J.~S.~Kohrt, K.~S.~Larsen, M.~M.~Pedersen and
+S.~W{\o}hlk.
+\href{https://math.haifa.ac.il/lea/seminar/lazybp.pdf}{The Lazy Bin
+Packing Problem}. Manuscript, 27 February 2004. See \S4,
+\href{https://math.haifa.ac.il/lea/seminar/lazybp.pdf\#page=11}{Conjecture~9}.
+
+\bibitem{journal}
+J.~Boyar, L.~Epstein, L.~M.~Favrholdt, J.~S.~Kohrt, K.~S.~Larsen,
+M.~M.~Pedersen and S.~W{\o}hlk.
+\href{https://doi.org/10.1016/j.tcs.2006.06.001}{The maximum
+resource bin packing problem}.
+\emph{Theoretical Computer Science} 362 (2006), 127--139.
+Preliminary version, DOI 10.1007/11537311\_35,
+FCT 2005. Internal page and result references use the
+\href{https://imada.sdu.dk/~kslarsen/Papers/Resources/BEFKLPW06j/paper.pdf\#page=14}{authors' journal manuscript}.
+\end{thebibliography}
+\end{document}
