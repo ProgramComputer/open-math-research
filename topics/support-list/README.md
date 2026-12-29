@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the 37-site disproof of [Csóka’s Conjecture 4.5, p. 139](https://cs.bme.hu/jh2017/jXaio4T11ygd57.pdf#page=139), including the [longer list in v2, Conjecture 3.5](https://arxiv.org/pdf/1505.06984v2#page=5). The [v3 list, Conjecture 4.7](https://arxiv.org/pdf/1505.06984v3#page=20) agrees with the published list.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25742414.svg)](https://doi.org/10.5281/zenodo.25742414)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Finite proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Distribute one unit of mass among 37 sites. A uniform random set of six sites wins when its mass strictly exceeds $11/64$. Equal mass on 29 sites wins on 1,425,060 samples, exceeding the best proposed allocation by 6,468 out of 2,324,784 samples.
