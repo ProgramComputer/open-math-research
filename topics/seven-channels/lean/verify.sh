@@ -19,4 +19,6 @@ build ChannelClaim
 rc=0
 build Sequence || rc=1
 build ReturnTime || rc=1
+build Average || rc=1
+build Expectation || rc=1
 exit "$rc"

@@ -110,7 +110,7 @@ theorem block (h : Bound n B) (hb : 0 ≤ B) (k : ℕ) (hx : Legal x)
     simp only [Nat.mul_zero, Nat.zero_add, Nat.cast_one, pow_zero, one_mul]
     calc
       _ ≤ 1 + chance x * 0 + (1 - chance x) * B :=
-        step_le hx (by simp only [if_pos hend, le_refl]) (h _ hx.fail)
+        step_le hx (by simp only [ite_eq_left hend, le_refl]) (h _ hx.fail)
       _ = B+1 - chance x * B := by ring
       _ ≤ _ := sub_le_sub_left (mul_le_mul_of_nonneg_right hx.lo hb) _
   | succ k ih =>
@@ -160,9 +160,9 @@ theorem stopped_eq (hx : Legal x) :
   have hs : Tendsto (fun n => if ranked x = beta then 0 else truncated n (ranked x))
       atTop (𝓝 (if ranked x = beta then 0 else mean (ranked x))) := by
     by_cases ht : ranked x = beta
-    · simp only [if_pos ht]
+    · simp only [ite_eq_left ht]
       exact tendsto_const_nhds
-    · simp only [if_neg ht]
+    · simp only [ite_eq_right ht]
       exact converges hx.rank
   have h₁ : Tendsto (fun n => truncated (n+1) x) atTop (𝓝 (mean x)) :=
     (converges hx).comp (tendsto_add_atTop_nat 1)
