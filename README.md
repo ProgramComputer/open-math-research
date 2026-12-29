@@ -8,6 +8,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp asymptotic lower bound for inexactly smooth span methods](topics/inexact-span/README.md) | Proof of the leading constant | 🟩 Full · Lean 4.37.1 |
 | [Optimal admission in two-class routing with strict priorities](topics/threshold-routing/README.md) | Proof for discounted and long-run average reward | 🟩 Full · Lean 4.37.1 |
+| [One secretary query against an offline adversary](topics/secretary-query/README.md) | Disproof of the $1/e$ optimum by a uniform $9197/25000$ guarantee | 🟩 Full · Lean 4.37.1 |
 | [Expected welfare guarantees for voting without a prior](topics/plurality-welfare/README.md) | Sharp uniform deterministic bound and a strict separation from plurality | 🟩 Full · Lean 4.37.1 |
 | [The LP upper bound for risky stochastic knapsack](topics/risky-knapsack/README.md) | Proof with the stronger $1+1/e$ upper bound | 🟩 Full · Lean 4.37.1 |
 | [When to start fresh jobs on parallel machines](topics/turnpike-jobs/README.md) | Proof of the many-machine turnpike conjecture | 🟩 Full · Lean 4.37.1 |
