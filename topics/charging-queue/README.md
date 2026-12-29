@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the exact optima disproving [Zhang, Chen, Han and Cao, Conjecture 1, §IV.D, p. 5](https://arxiv.org/pdf/1301.2457v1#page=5) in the dated 2013 storage model.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25737920.svg)](https://doi.org/10.5281/zenodo.25737920)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 A station can pay for service when electricity is cheap and save stored energy for a more expensive slot. Forcing it to use the battery first removes this option. Could a better choice of service times compensate?
