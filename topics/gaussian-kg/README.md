@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for a disproof of [Edwards, Fearnhead and Glazebrook, Conjecture 18, printed page 21](https://arxiv.org/pdf/1607.05970v2#page=22).
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25737552.svg)](https://doi.org/10.5281/zenodo.25737552)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/KGResolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Approximating both arms' Gittins indices from below can overstate the advantage of exploring the less certain arm. The KG-index policy (KGI) can choose that arm when both the optimal and the greedy policies prefer the other. It can then switch away even though the arm's true Gittins index has increased.
