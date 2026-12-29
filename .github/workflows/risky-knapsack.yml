@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/risky-knapsack-check/*.txt
             ${{ runner.temp }}/risky-knapsack-check/*.log
             ${{ runner.temp }}/risky-knapsack-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/risky-knapsack/export.json "$RUNNER_TEMP/risky-knapsack-check/summary.json"
+          cmp topics/risky-knapsack/statement.txt "$RUNNER_TEMP/risky-knapsack-check/statement.log"

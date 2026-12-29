@@ -4,11 +4,10 @@ For the question see [Barak and Talgam-Cohen, arXiv:2602.24042v2](https://arxiv.
 
 **Theorem.** Every adaptive policy has expected reward at most $\Phi(C)\le C\Phi(1)$, where $C=1+1/e<3/2$. The constant multiplying $\Phi(1)$ is sharp.
 
-Give item $i$ synthetic value $a_i=\mu_i/p_i$ when $p_i>0$ and zero otherwise. At a live history, let $z$ be the sum of the synthetic values inserted and $r$ the capacity left. Define
+Give item $i$ synthetic value $a_i=\mu_i/p_i$ when $p_i>0$ and zero otherwise. At a live history, let $z$ be the sum of the synthetic values inserted and $r$ the capacity left. For positive remaining capacity define $c(w,r)=\exp(\min(0,(w-1)/r))$. Put $c(w,0)=1$. Our potential is
 
 $$
-c(w,r)=\begin{cases}\exp(\min(0,(w-1)/r)) & r>0,\\1&r=0,\end{cases}
-\qquad F(z,r)=\max(1,z)+r c(z,r).
+F(z,r)=\max(1,z)+r c(z,r).
 $$
 
 For $a,s\ge0$, $0\le r\le1$, the following bound holds pointwise.
@@ -26,7 +25,7 @@ $$
 
 This holds at $r=0$ since $\max(1,z+a)\le\max(1,z)+a$. For $r>0$, $z+a\ge1$, the left side is $z+r$, bounded by $F(z,r)$ since $e^u\ge1+u$. Otherwise $z\le z+a<1$, and canceling common factors gives $1-a/r\le e^{-a/r}$.
 
-To justify expectation for arbitrary laws, sample all independent sizes and an independent policy seed in advance. Assume the rule is measurable in its observations and the seed. Give each item a coefficient $C_i$ equal to zero if it is never attempted and $c(z+a_i,r)$ just before insertion otherwise. This is a measurable function of the seed and the sizes other than $S_i$. Indeed, running the policy with the $i$th size fixed at zero gives exactly the same decision to attempt $i$ and the same state up to that time. Thus $C_i$ is independent of $S_i$. Summing the pointwise bounds along a run telescopes, assigning final potential zero after overflow and $F$ at a voluntary stop or exhaustion. The final potential dominates the sum of the synthetic values retained. The expected contribution from each correction is $\mathbb E C_i(a_i p_i-\mu_i)\le0$. All terms are bounded for a fixed finite instance. Therefore $\sum_i a_i b_i\le F(0,1)=C$, with $b_i$ the probability that $i$ was inserted and play ended without overflow.
+To justify expectation for arbitrary laws, sample all independent sizes and an independent policy seed in advance. Assume the rule is measurable in its observations and the seed. Give each item a coefficient $C_i$ equal to zero if it is never attempted and $c(z+a_i,r)$ just before insertion otherwise. This is a measurable function of the seed and the sizes other than $S_i$. Indeed, running the policy with the size of item $i$ fixed at zero gives exactly the same decision to attempt $i$ and the same state up to that time. Thus $C_i$ is independent of $S_i$. Summing the pointwise bounds along a run telescopes, assigning final potential zero after overflow and $F$ at a voluntary stop or exhaustion. The final potential dominates the sum of the synthetic values retained. The expected contribution from each correction is $\mathbb E C_i(a_i p_i-\mu_i)\le0$. All terms are bounded for a fixed finite instance. Therefore $\sum_i a_i b_i\le F(0,1)=C$, with $b_i$ the probability that $i$ was inserted and play ended without overflow.
 
 Since retention implies $S_i\le1$, $b_i\le p_i$. The vector $y_i=b_i/p_i$ for $p_i>0$, zero otherwise, lies in the unit cube, has cost $\sum_i \mu_i y_i=\sum_i a_i b_i\le C$, and has objective exactly $\sum_i v_i b_i$. Thus the expected payoff is at most $\Phi(C)$, and scaling $y$ by $1/C$ proves the result. Equivalently for any nonnegative dual prices $\lambda,u_i$ with $\lambda\mu_i+u_i\ge w_i$, the expected reward is at most $C\lambda+\sum_i u_i$. No duality theorem is needed.
 

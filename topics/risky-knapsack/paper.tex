@@ -1,0 +1,398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\AD}{\mathrm{ADAPT}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\title{A sharp linear programming bound for\\risky stochastic knapsack}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\enlargethispage{1.3\baselineskip}
+
+\begin{abstract}
+In risky stochastic knapsack, a policy learns each item's size only
+after inserting it. A single overflow destroys the entire reward.
+Barak and Talgam-Cohen conjectured that the optimal adaptive reward
+is at most $3/2$ times the value of a fractional knapsack benchmark.
+We prove the sharp factor $1+1/e$ for arbitrary independent size
+distributions. The proof assigns each item a value determined by
+its size law. A potential bounds the expected sum of these values
+on runs that end without overflow. This gives a feasible fractional
+solution at capacity $1+1/e$. We also give a sequence of finite instances approaching
+equality and derive a nonadaptive approximation factor below $5.795$.
+\end{abstract}
+
+\section{The question}
+
+Consider a knapsack of capacity one and a finite set of items.
+Item $i$ has a known value $v_i\ge0$ and a random size $S_i\ge0$.
+The sizes are independent. At each step a policy stops or inserts
+one unused item. It then observes the new load, so it can infer that
+item's size. When the load first exceeds one, play ends and the
+reward is zero. Otherwise the policy keeps the sum of the inserted
+values. Let $\AD$ be the supremum of expected reward over adaptive
+policies. We allow measurable policies with an independent random
+seed and arbitrary size laws, including sizes larger than one.
+
+A fractional benchmark due to Dean, Goemans and Vondr\'ak
+\cite[\S3, p.~950]{DGV} uses two statistics of each size law.
+An item can contribute only if it fits into the empty knapsack.
+Its effective value is therefore $w_i=v_i p_i$, where
+$p_i=\Pr(S_i\le1)$. Its cost is the mean truncated size
+$\mu_i=\E\min(S_i,1)$. For capacity $t\ge0$, set
+\begin{equation}\label{eq:lp}
+\Phi(t)=\max\left\{\sum_i w_i x_i \ \middle|\
+       0\le x_i\le1,\ \sum_i\mu_i x_i\le t\right\}.
+\end{equation}
+
+In the model where overflow loses only the last item, the sum of
+the realized truncated sizes of all attempted items is at most two.
+Dean, Goemans and Vondr\'ak use this fact and independence to show
+that the optimal expected reward is at most $\Phi(2)$
+\cite[Theorem~3.1]{DGV}. The same argument gives $\AD\le 2\Phi(1)$
+in the risky model, since scaling a feasible vector for $\Phi(2)$
+by $1/2$ makes it feasible for $\Phi(1)$.
+
+Barak and Talgam-Cohen \cite[\S4, Remark~2, p.~11]{BT}
+conjecture $\AD\le(3/2)\Phi(1)$ for risky stochastic knapsack.
+They identify this bound as a way to improve the comparison of
+limited and full adaptivity. We determine the best possible factor.
+
+\begin{theorem}\label{thm:main}
+Put $C=1+e^{-1}$. For every instance,
+\[
+               \AD\le\Phi(C)\le C\Phi(1).
+\]
+The supremum of $\AD/\Phi(1)$ over instances with $\Phi(1)>0$ is $C$.
+\end{theorem}
+
+The first inequality accounts for the cost of a failed run.
+Counting every attempted item would charge the entire cost even when
+the reward vanishes. Instead, we count an item only when it remains
+in the final reward. Section~\ref{sec:retained} converts this count
+into an LP solution. Section~\ref{sec:step} proves the required
+budget bound by tracking two quantities, accumulated value and
+remaining capacity. Section~\ref{sec:sharp} gives the matching
+family. Section~\ref{sec:alg} applies the theorem to a nonadaptive
+rule. The exact ratio between optimal adaptive and nonadaptive
+reward remains a separate question.
+
+\section{From retained items to the linear program}\label{sec:retained}
+
+Fix a policy. We say it \emph{retains} item $i$ if it inserts $i$
+and the run ends without overflow. Write $b_i$ for this probability.
+Since retention requires $S_i\le1$, we have $0\le b_i\le p_i$.
+Thus the natural fractional inclusion
+\[
+  y_i=\begin{cases}b_i/p_i & p_i>0,\\0 & p_i=0\end{cases}
+\]
+lies in $[0,1]$ and satisfies $w_i y_i=v_i b_i$. The LP objective
+equals the policy's expected reward exactly.
+
+To interpret the cost of $y$, assign the following auxiliary value
+to item $i$:
+\[
+  a_i=\begin{cases}\mu_i/p_i & p_i>0,\\0 & p_i=0.\end{cases}
+\]
+Then $\sum_i\mu_i y_i=\sum_i a_i b_i$ is the expected sum of the
+auxiliary values retained. Our only remaining obligation for the
+upper bound is to show that this expectation is at most $C$.
+Crucially, each attempted item offers a comparison with mean at most
+zero:
+\begin{equation}\label{eq:center}
+   D_i=a_i\ind_{\{S_i\le1\}}-\min(S_i,1), \qquad
+   \E D_i=a_i p_i-\mu_i\le0.
+\end{equation}
+When $p_i>0$ the mean is exactly zero. This is why the same
+normalization works both for the LP objective and for the potential.
+
+\section{A bound for one insertion}\label{sec:step}
+
+At any live history let $z$ be the accumulated auxiliary value
+and $r\in[0,1]$ the remaining capacity. If every item fit, then
+$z+r$ would change by $a_i-S_i=D_i$ on insertion. A failure can
+make that comparison invalid. For example, at $r=0$ an item
+worth $a=(1-p)/p$ with size zero with probability $p$ and size
+two otherwise has expected retained auxiliary value $1-p$ even from
+$z=0$. A uniform bound allowing such a gamble should reserve at
+least one unit even when $r=0$ and $z$ is small.
+
+For a bound $F$ we therefore start with $F(z,0)=\max(1,z)$.
+Here is a way to anticipate its dependence on $r$. Imagine an
+item that has size $r$ with small probability $h$ and zero otherwise.
+Its auxiliary value is $rh$. When $z+rh<1$, expected potential
+after insertion would be
+$(1-h)F(z+rh,r)+h$. Matching the coefficient of $h$ to zero suggests
+$r\,\partial_z F=F-1$ for $z<1$. Matching $z+r$ at $z=1$ gives
+the exponential below. This motivation does not require any
+smoothness assumption in the proof.
+
+Define, for $r\ge0$,
+\begin{equation}\label{eq:potential}
+  c(w,r)=\begin{cases}
+    \exp\!\bigl(\min\{0,(w-1)/r\}\bigr) & r>0,\\
+    1 & r=0,
+  \end{cases}
+  \qquad F(z,r)=\max(1,z)+r c(z,r).
+\end{equation}
+The potential dominates both $z$ and one. On overflow set the
+potential to zero.
+
+\begin{lemma}\label{lem:step}
+For $z,a,s\ge0$ and $0\le r\le1$,
+\begin{equation}\label{eq:step}
+\begin{cases}
+ F(z+a,r-s) & s\le r,\\ 0 & s>r
+\end{cases}
+\ \le\ F(z,r)+c(z+a,r)\bigl(a\ind_{\{s\le1\}}-\min(s,1)\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The correction on the right is at least $-1$ because
+$0\le c\le1$. Since $F(z,r)\ge1$, this proves the overflow case.
+Suppose $s\le r$. Then $s\le1$ and the correction is $c(z+a,r)(a-s)$.
+
+For fixed $w$, $c(w,t)$ is nondecreasing in $t$ on $(0,\infty)$.
+It is constant for $w\ge1$, and for $w<1$ the quotient $(w-1)/t$
+increases with $t$. Consequently
+\[
+ F(z+a,r-s)\le\max(1,z+a)+(r-s)c(z+a,r),
+\]
+also at $r=s$, where the last term vanishes. Subtracting the
+correction reduces the claim to
+\begin{equation}\label{eq:shift}
+     \max(1,z+a)+(r-a)c(z+a,r)\le F(z,r).
+\end{equation}
+For $r=0$ this follows from $\max(1,z+a)\le\max(1,z)+a$.
+
+Let $r>0$. When $z+a\ge1$, the left side of \eqref{eq:shift}
+is $z+r$. For $z\ge1$ this equals $F(z,r)$, and for $z<1$ the
+inequality $e^u\ge1+u$ gives
+\[
+           F(z,r)=1+r e^{(z-1)/r}\ge 1+r+(z-1)=z+r.
+\]
+When $z+a<1$, both maxima in \eqref{eq:shift} equal one.
+Cancel them and divide by $r e^{(z+a-1)/r}>0$. The result is
+$1-a/r\le e^{-a/r}$, the same elementary inequality.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Sample the independent sizes and the policy seed in advance.
+Put $L_i=0$ if the policy never attempts $i$. Otherwise set
+$L_i=c(z+a_i,r)$ with $z,r$ taken immediately before that attempt.
+This coefficient is independent of $S_i$. Indeed, replace the
+$i$th sampled size by zero and run the policy with the same seed.
+Until the decision to try $i$ the observations are unchanged.
+Thus the replacement preserves $L_i$, including the case when the
+decision never occurs. It expresses $L_i$ as a measurable function
+of the seed and the other sizes, since each decision and
+\eqref{eq:potential} are measurable and there are finitely many steps.
+
+Sum \eqref{eq:step} along the run, using each item at most once.
+The potentials telescope. If the policy stops or exhausts its items,
+the final potential dominates the total retained auxiliary value.
+On overflow both are zero. Thus
+\[
+ \sum_{i\ \mathrm{retained}} a_i
+ \ \le\ F(0,1)+\sum_i L_iD_i .
+\]
+All terms are bounded on a fixed finite instance, regardless of
+the tails of the size laws. Independence and \eqref{eq:center}
+give $\E[L_iD_i]=(\E L_i)(\E D_i)\le0$. Taking expectations yields
+\[
+     \sum_i \mu_i y_i=\sum_i a_i b_i\le F(0,1)=1+e^{-1}=C .
+\]
+The vector $y$ constructed above is feasible for $\Phi(C)$.
+Scaling any feasible vector at capacity $C$ by $1/C$ gives a
+feasible vector at capacity one. This proves both inequalities,
+including the case $\Phi(1)=0$. Since $e>2$, the stated conjecture
+follows.
+\end{proof}
+
+The same bound has a dual interpretation. For nonnegative prices
+$\lambda,u_i$ satisfying $\lambda\mu_i+u_i\ge w_i$, the expected
+reward is at most
+\[
+  \sum_i(\lambda\mu_i+u_i)y_i\le C\lambda+\sum_i u_i.
+\]
+Thus the extra factor applies only to the price of capacity.
+No LP duality theorem is needed.
+
+\section{Sharpness and the role of overflow}\label{sec:sharp}
+
+\begin{proof}[Proof of sharpness in Theorem~\ref{thm:main}]
+Fix an integer $k\ge2$ and put $p=1/k$, $q=1-p$.
+Use the $k+2$ independent items in the table.
+\begin{center}
+\begin{tabular}{lclc}
+\hline
+Type & Count & Size law & Value\\
+\hline
+Bernoulli & $k$ & $1$ with probability $p$, else $0$ & $p$\\
+Unit & $1$ & $1$ surely & $1$\\
+Gamble & $1$ & $0$ with probability $p$, else $2$ & $k-1$\\
+\hline
+\end{tabular}
+\end{center}
+For the gamble, $w_i=p(k-1)=q=\mu_i$. For each other item,
+$w_i=\mu_i$ as well. Hence $\Phi(1)=1$, attained by the unit item.
+
+Insert Bernoulli items until the first size one or exhaustion.
+If all $k$ sizes are zero, add the unit item and collect two.
+If the first one occurs at trial $j$, the accumulated value $jp$
+is at most one. Try the gamble and stop. Its conditional expected
+payoff, including the accumulated value when retained, is
+$p(k-1+jp)=q+jp^2$. The total expected reward is therefore
+\[
+       2q^k+\sum_{j=1}^k p q^{j-1}(q+jp^2)
+        =1+q^{k+1}.
+\]
+Indeed, $\sum_{j=1}^k p q^{j-1}=1-q^k$ and
+$\sum_{j=1}^k jp q^{j-1}=(1-q^k)/p-kq^k$ by summing the
+geometric series. Now $q^{k+1}\to e^{-1}$.
+\end{proof}
+
+The size-two outcome matters here. This construction does not
+assert sharpness if all sizes must lie in $[0,1]$.
+Barak and Talgam-Cohen \cite[Example~1, Proposition~1 and
+Appendix~A.1]{BT} report the same limiting constant using only
+identical Bernoulli items. The next calculation explains why we
+used a different family.
+
+\begin{proposition}\label{prop:identical}
+For $n\ge k$ identical Bernoulli items of the first type in the
+table, the optimal risky reward is
+\[
+                      q^{k-1}+2q^k-q^n .
+\]
+\end{proposition}
+
+\begin{proof}
+Before the first size one, another insertion is safe and pays $p$.
+After the first one, say at trial $t$, all subsequent successful
+insertions have size zero. A deterministic continuation is therefore
+equivalent to choosing a target count $u\in\{t,\ldots,n\}$, which
+pays $upq^{u-t}$ in expectation. Randomizing cannot improve the
+maximum. The ratio for increasing $u$ by one is $q(u+1)/u$,
+at least one exactly when $u\le k-1$. Hence $\max(k,t)$ is an
+optimal target.
+
+With this choice, exactly one size one among the first $k$ pays
+one and occurs with probability $kpq^{k-1}=q^{k-1}$. Two or more
+sizes one give zero. If all $k$ sizes are zero, the reward so far is
+one. The policy continues through the next size one or exhaustion.
+Its conditional expected extra value is
+$p\sum_{j=0}^{n-k-1}q^j=1-q^{n-k}$. Weighting by $q^k$ and adding
+the first contribution proves the formula.
+\end{proof}
+
+As $k\to\infty$ with $n/k\to\infty$, this last value tends to
+$3/e$. In the discussion leading to equation~(15) of
+\cite[Appendix~A.1, p.~32]{BT}, a threshold for stopping is treated
+as a count of insertions. After a first one before the threshold,
+a second one can end the run early and erase the full reward.
+Proposition~\ref{prop:identical} counts that event explicitly.
+
+\section{A nonadaptive consequence}\label{sec:alg}
+
+We include a concrete consequence for the three candidates of
+Barak and Talgam-Cohen \cite[Algorithm~1 and Theorem~1, pp.~12--14]{BT}.
+We use their three candidates with an explicit scoring rule based on
+lower bounds. Their comparison with $2\Phi(1)$ gives a factor $2\ph^3$, where
+$\ph=(1+\sqrt5)/2$. The next calculation recovers the comparison
+with $\Phi(1)$ directly and replaces the factor two by $C$.
+
+\begin{corollary}
+A nonadaptive policy chosen using the costs and effective values
+has expected reward at least $\AD/(C\ph^3)$, where
+$C\ph^3<5.795$.
+\end{corollary}
+
+\begin{proof}
+Order the items by decreasing $w_i/\mu_i$, placing items of zero cost
+first. A prefix of cost $m$ has effective value $W$ satisfying
+\[
+                        W\ge\min(1,m)\Phi(1).
+\]
+Indeed, the fractional optimum fills earlier items first, since
+moving cost from a later to an earlier item cannot decrease value.
+For $m\ge1$ the prefix contains this solution. For $0<m<1$
+all later densities are at most $W/m$, giving
+$\Phi(1)\le W+(1-m)W/m$. The case $m=0$ is immediate.
+
+Inserting the whole prefix gives expected reward at least $(1-m)W$.
+An overflow requires the sum of truncated sizes to be at least
+one, so its probability is at most $m$. On success the sum of
+nominal values is at least $W$. For a singleton use its exact
+expected reward $w_i$.
+
+Consider the longest prefix of cost at most $1/2$, the next item
+alone, and the prefix including that item. Choose the candidate
+with the largest of these lower bounds. If there is no next item,
+the whole list gives at least $\Phi(1)/2$.
+To see which cutoffs to use, try endpoints $u$ and $v=1-u$ around
+$1/2$. The bound $m(1-m)$ for a prefix is at least $uv$ between
+these endpoints. A jump across the interval that adds less than
+$uv$ times the benchmark leaves at least $v-uv$ times the
+benchmark in the shorter prefix. We want $v-uv=u$ so that multiplying
+by the success probability $v$ again gives $uv$.
+Set $u=\ph^{-2}$, $v=\ph^{-1}$ and $d=uv=\ph^{-3}$. Then
+$u+v=1$ and $v-d=u$. If either prefix has cost $m\in[u,v]$,
+its bound is at least $m(1-m)\Phi(1)\ge d\Phi(1)$. Otherwise the
+cost jumps from below $u$ to above $v$. Either the crossing item
+alone gives $d\Phi(1)$ or more, or the shorter prefix has effective
+value at least $(v-d)\Phi(1)=u\Phi(1)$. Its success probability
+is at least $1-u=v$. In every case the chosen bound is at least
+$d\Phi(1)$. Apply Theorem~\ref{thm:main}. For the numerical estimate,
+$e>\sum_{j=0}^7 1/j!=685/252$ and
+$\ph^3=2+\sqrt5<4.2361$, so $C\ph^3<(1+252/685)4.2361<5.795$.
+\end{proof}
+
+\section{Scope of verification and credits}
+
+The Lean theorem \texttt{Risky.resolution} proves \texttt{Risky.Claim}.
+For every adaptive decision tree it constructs a feasible fractional
+vector at capacity one whose objective, multiplied by $C$ or by
+$3/2$, bounds the expected payoff. The auxiliary theorem
+\texttt{Risky.fractional} gives the vector at capacity $C$.
+A node has a branch for every successful size and uses the original
+law of the chosen item. This is legitimate because the untried sizes
+remain independent of all observations. The retention probabilities
+at a node are the integrals of its continuation probabilities. This
+recursive formulation covers the deterministic adaptive policies of
+\cite[\S2]{BT}. Fixing and then averaging over a random seed extends
+the same bound to randomized policies on paper.
+
+The matching lower bound, the identical-item calculation and the
+nonadaptive application are mathematical proofs in this paper.
+They are outside the formal claim. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/931}{project record}
+links to the formal sources, an exact check of the examples and
+verification instructions. ProgramComputer used OpenAI Codex for
+research, writing and formalization. A separate Codex agent reviewed
+the anonymized argument and assessed its readability.
+
+\begin{thebibliography}{9}
+\bibitem{BT}
+Z.~Barak and I.~Talgam-Cohen.
+\emph{Stochastic Knapsack: Semi-Adaptivity Gaps and Improved Approximation}.
+\href{https://arxiv.org/abs/2602.24042v2}{arXiv:2602.24042v2},
+2 March 2026.
+\href{https://doi.org/10.48550/arXiv.2602.24042}{doi:10.48550/arXiv.2602.24042}.
+
+\bibitem{DGV}
+B.~C. Dean, M.~X. Goemans and J.~Vondr\'ak.
+Approximating the stochastic knapsack problem: The benefit of adaptivity.
+\emph{Mathematics of Operations Research} \textbf{33} (2008), 945--964.
+\href{https://api.crossref.org/works/10.1287/moor.1080.0330}{doi:10.1287/moor.1080.0330}.
+\end{thebibliography}
+\end{document}
