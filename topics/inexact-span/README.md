@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for [Conjecture 4.4](https://arxiv.org/pdf/2606.01505v2#page=19) of Aaron Zoll and Benjamin Grimmer.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25737338.svg)](https://doi.org/10.5281/zenodo.25737338)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof](proof.md) · [Lean theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 A method can use every gradient it has seen. We construct a convex objective and one fixed subgradient oracle that reveal at most one new coordinate per query. A different quadratic penalty on each mixing weight controls both the rate of disclosure and the required smoothness.
