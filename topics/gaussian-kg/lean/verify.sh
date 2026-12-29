@@ -23,4 +23,6 @@ build KGTail || rc=1
 build KGDynamics || rc=1
 build KGBlock || rc=1
 build KGThreshold || rc=1
+build KGCompare || rc=1
+build KGResolution || rc=1
 exit "$rc"
