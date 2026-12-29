@@ -19,4 +19,5 @@ build BookingClaim
 rc=0
 build Paths || rc=1
 build Surplus || rc=1
+build Reach || rc=1
 exit "$rc"
