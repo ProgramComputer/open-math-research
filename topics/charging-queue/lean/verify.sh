@@ -18,4 +18,5 @@ build EVClaim
 "$tools/leanexport" EVClaim -- EV.Claim > statement.ndjson
 rc=0
 build Bounds || rc=1
+build Drift || rc=1
 exit "$rc"

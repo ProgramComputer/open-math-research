@@ -1,4 +1,5 @@
 import EVClaim
+import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.Linarith
@@ -23,7 +24,7 @@ lemma cap_of_bound {C d : ℝ} (h : ∀ n, amount P f n ≤ (n : ℝ) * d + C) :
   exact (h n).trans (add_le_add_right (hN n hn) _)
 
 lemma no_smaller {d e C : ℝ} (he : cap P queue e)
-    (h : ∀ n, (n : ℝ) * d - C ≤ amount P queue n) : d ≤ e := by
+    (h : ∀ n : ℕ, (n : ℝ) * d - C ≤ amount P queue n) : d ≤ e := by
   by_contra! hlt
   have hp : 0 < (d-e)/2 := by linarith
   obtain ⟨N,hN⟩ := he _ hp
@@ -32,7 +33,7 @@ lemma no_smaller {d e C : ℝ} (he : cap P queue e)
   linarith only [hN n (le_max_right _ _),hM n (le_max_left _ _),h n]
 
 lemma joint_lower {e C : ℝ} (hb : cap P grid (7/8)) (he : cap P queue e)
-    (h : ∀ n, (n : ℝ) * 2 - C ≤ amount P queue n + amount P grid n) : 9/8 ≤ e := by
+    (h : ∀ n : ℕ, (n : ℝ) * 2 - C ≤ amount P queue n + amount P grid n) : 9/8 ≤ e := by
   by_contra! hlt
   have hp : 0 < (9/8-e)/3 := by linarith
   obtain ⟨N,hN⟩ := he _ hp
