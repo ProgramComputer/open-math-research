@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\mathrm{sgn}}
+\title{When the sensor index reveals the missing sign}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two sensors observe one real number each. A scheduler sees both readings and sends one of them, with its index, to a common receiver. We disprove the global optimality conjecture of Vasconcelos and Mitra. For independent standard normal readings, a change on a small square strictly improves on sending the larger absolute reading. More generally, for any joint density continuous and positive at the origin, every finite-risk estimator paired with that scheduler admits a joint improvement. The new rule is optimal on a uniform square, where we characterize all optimal pairs up to null sets. A second choice of constants gives expected squared error below $0.3022$ for the standard Gaussian pair.
+\end{abstract}
+
+\section{One packet, two decisions}
+
+A sensor index can carry information about a reading that never crosses the link. Sending the larger absolute reading tells the receiver a bound on the magnitude of the missing value. For independent centered Gaussian readings this leaves its sign unknown. We show how to convey that sign instead, using exactly the same packet format.
+
+Write $Z=(X,Y)$ for the two observations. A measurable scheduler $U:\R^2\to\{1,2\}$ selects one coordinate. A measurable estimator $E:\{1,2\}\times\R\to\R^2$ observes only $(U(Z),Z_{U(Z)})$. The loss and risk are
+\[
+ L_{U,E}(z)=\|z-E(U(z),z_{U(z)})\|_2^2,\qquad J(U,E)=\E L_{U,E}(Z).
+\]
+The max scheduler $M$ chooses 1 if $|x|\ge |y|$ and 2 otherwise. The mean estimator $E_0$ copies the transmitted value and reports zero for the other. Thus $L_{M,E_0}(x,y)=\min(x^2,y^2)$.
+
+For centered Gaussian readings of positive variance and correlation $0\le\rho<1$, Vasconcelos and Mitra~\cite[Problem 1 and Remark 3, pp.~234--235]{vm} conjectured global optimality of $(M,E_0)$ for independent readings and of $M$ with their soft estimator for equal variances. See also the earlier formulation~\cite[Remark 2]{pre}. The journal paper's Theorems 1 and 2 establish that changing either policy alone cannot help in the respective settings. We change both policies together. The equal-variance case includes $\rho=0$. Then the numerator of the soft estimate in~\cite[(14)]{vm} vanishes by oddness on a symmetric interval. The two estimators agree, taking zero for the missing coordinate also at a zero packet. One independent standard normal example therefore suffices for both conjectures.
+
+Vasconcelos and Zhang~\cite[Table I]{vz} reported lower validation costs with learned policies. At $\rho=0$ they give $0.363$ for the benchmark and $0.303$ for SoftPlus. The comparison below concerns the exact population expectation. It makes no claim to outperform a learned policy on its test sample. The common receiver is essential. With two separate receivers as in~\cite{two}, a receiver missing a reading need not see the other value.
+
+Boda and Narayan~\cite[Example 2, (24)]{bn} choose a bit to sample according to whether two bits agree. The sampled bit and the index recover both bits. We apply this rule to signs. The additional problem for continuous sources is how to switch between two protocols without sending a mode indicator, and how to control the squared error in the missing magnitude.
+
+\section{A square that the receiver can recognize}
+
+For $b,c>0$ put $Q_b=[-b,b]^2$ and set $\sgn(0)=1$. Start with $M$ and any estimator $E$. Keep both policies outside $Q_b$. Inside the square, use the following rule, with $t$ the value sent.
+\begin{center}
+\begin{tabular}{lll}
+\toprule Condition & Packet & Reconstruction\\
+\midrule
+$\sgn(x)=\sgn(y)$ & $(1,x)$ & $(t,c\,\sgn(t))$\\
+$\sgn(x)\ne\sgn(y)$ & $(2,y)$ & $(-c\,\sgn(t),t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The receiver uses this table exactly when $|t|\le b$. Indeed, outside the square the larger magnitude exceeds $b$, and inside both readings have magnitude at most $b$. This proves that the construction defines a pair of measurable policies with no additional message. For example, $b=1/4$ and $(x,y)=(1/5,-1/10)$ give packet $(2,-1/10)$. The receiver deduces that the first reading was positive.
+
+\begin{lemma}\label{lem:swap}
+Write $L'$ for the new loss. Its average for the uniform distribution on $Q_b$ is $b^2/12+(c-b/2)^2$.
+\end{lemma}
+\begin{proof}
+Let $f(t)=(|t|-c)^2$. Swapping the coordinates preserves sign agreement, so it preserves the selected index. The omitted values in the two orders are different coordinates. Hence
+\[
+ L'(x,y)+L'(y,x)=f(x)+f(y).
+\]
+Averaging gives $b^{-1}\int_0^b(t-c)^2\,dt=b^2/3-bc+c^2$.
+\end{proof}
+
+\begin{theorem}\label{thm:main}
+For independent standard normal readings, the rule with $b=1/4$, $c=1/8$ and exterior estimator $E_0$ improves on $(M,E_0)$ by at least $1/(6144\pi)$ in expected squared loss.
+\end{theorem}
+\begin{proof}
+On $Q_b$, the old loss is at least $x^2y^2/b^2$, since the larger square is at most $b^2$. The uniform average of this product bound is $b^2/9$. The joint density multiplied by $2\pi$ satisfies
+\[
+ 1\ge e^{-(x^2+y^2)/2}\ge 1-(x^2+y^2)/2\ge 15/16 .
+\]
+The factor $15/16$ exceeds $3/4$, the ratio of the new uniform cost to the product lower bound. This leaves room for the variation in the density. Use the lower density bound for the old loss and the upper bound for the new loss. Both losses are nonnegative and integrable, and they agree outside $Q_b$. Lemma~\ref{lem:swap} therefore gives a saving of at least
+\[
+ \frac{4b^4}{2\pi}\left(\frac{15}{16\cdot9}-\frac1{12}\right)
+ =\frac{1}{6144\pi}. \qedhere
+\]
+\end{proof}
+
+\section{Changing the density or the estimator}
+
+The restriction to max scheduling creates a loss even for the best possible decoder on a uniform square. This fact makes the argument insensitive to the particular Gaussian conditional mean.
+
+\begin{lemma}\label{lem:max}
+For uniform observations on $Q_b$, every estimator paired with $M$ has risk at least $b^2/6$. The estimator $E_0$ attains this value.
+\end{lemma}
+\begin{proof}
+For fixed first reading $x$, the first packet is sent when $-|x|\le y\le |x|$. Integrating $(y-a)^2$ over this symmetric interval gives the integral of $y^2$ plus $2|x|a^2$, for any estimate $a$. The analogous formula holds for the second packet, since the endpoints have measure zero. The transmitted coordinate contributes nonnegative error. Thus $E_0$ is optimal, and its risk is
+\[
+ \frac{2}{b^2}\int_0^b\int_0^x y^2\,dy\,dx=\frac{b^2}{6}.
+ \qedhere
+\]
+\end{proof}
+
+\begin{theorem}\label{thm:local}
+Let a joint density $p$ be continuous at the origin with $p(0,0)>0$. Every finite-risk pair $(M,E)$ admits a strict joint improvement on arbitrarily small squares. This includes every nonsingular Gaussian case in the conjecture.
+\end{theorem}
+\begin{proof}
+Choose any sufficiently small $b$ so that $0<m\le p\le B<2m$ on $Q_b$. For instance, keep the density within a quarter of its value at the origin. Replace the pair there with the sign rule at $c=b/2$. Lemmas~\ref{lem:swap} and~\ref{lem:max} give a saving of at least
+\[
+ 4b^4(m/6-B/12)>0 .
+\]
+The receiver can retain $E$ unchanged on all packets with $|t|>b$. The Gaussian densities in the question are positive and continuous since the covariance determinant is $\sigma_1^2\sigma_2^2(1-\rho^2)>0$. The soft estimate in~\cite[(13)--(14)]{vm} averages a value in $[-|t|,|t|]$, so the finite second moments imply finite risk. Its value at zero can be set to zero.
+\end{proof}
+
+\section{The optimum on a uniform square}
+
+The preceding proof compares two schedulers. For a uniform square we can compare with \emph{every} scheduler. The key is to count how much uncertainty a fixed packet must leave. A packet with first reading $x$ can correspond to a whole vertical section. For a given section length, centering an interval at the estimate minimizes its integrated error. We prove this special case of the bathtub principle~\cite[Theorem 1.14]{ll} directly.
+
+\begin{theorem}\label{thm:sharp}
+On the uniform square $Q_b$ the minimum risk is $b^2/12$. For every $t\ge0$, the sign rule with $c=b/2$ maximizes the probability that the Euclidean reconstruction error is at most $t$. That maximum is $\min(1,2t/b)$. Up to null sets, exactly two schedulers minimize expected squared loss, the sign rule and its reversal. Almost surely under the corresponding packet law, the optimal estimator copies the transmitted coordinate and uses the midpoint of the implied half interval for the other.
+\end{theorem}
+\begin{proof}
+First consider the probability statement. For a fixed first packet $(1,x)$, success requires that $y$ lie within $t$ of a single number. The vertical length contributing to success is at most $2t$. Integrating over $x$ and adding the analogous bound for the second packet gives area at most $8bt$. The sign rule leaves a uniform missing coordinate on a half interval of length $b$ for each packet, with its estimate at the midpoint. Thus its success probability is $\min(1,2t/b)$, as required.
+
+To characterize equality for squared loss, let $A\subseteq Q_b$ be the set on which the first sensor is sent. Write $v(x)$ for the length of the vertical section $A_x$ and $h(y)$ for the length of the horizontal section of $Q_b\setminus A$ at $y$. These are measurable by Tonelli's theorem and
+\[
+ \int_{-b}^b v(x)\,dx+\int_{-b}^b h(y)\,dy=4b^2 .
+\]
+For any measurable $S\subseteq[-b,b]$ of length $\ell$ and any estimate $a$, put $I=[a-\ell/2,a+\ell/2]$. The sets $S\setminus I$ and $I\setminus S$ have equal measure. Squared distance to $a$ is greater than $\ell^2/4$ on the former and at most $\ell^2/4$ on the latter. Hence
+\[
+ \int_S(t-a)^2\,dt\ge\int_I(t-a)^2\,dt=\ell^3/12,
+\]
+with equality only for $S=I$ up to a null set. Discard the nonnegative error in reproducing the transmitted coordinate and apply this bound on both families of sections. The average section length over the two copies of $[-b,b]$ is $b$. Strict convexity gives
+\[
+ J(U,E)\ge\frac{\int_{-b}^b v^3+\int_{-b}^b h^3}{48b^2}
+ \ge\frac{4b\cdot b^3}{48b^2}=\frac{b^2}{12}.
+\]
+Lemma~\ref{lem:swap} attains the bound at $c=b/2$.
+
+For equality, almost every section in either family is an interval of length $b$ up to null sets. Write $A_x=[a(x),a(x)+b]$ in this sense. The left endpoint is measurable since it is the missing-coordinate estimate minus $b/2$, and $-b\le a(x)\le0$ almost everywhere. For almost every $y\in(-b,0)$ the horizontal section of $A$ has length $b$. Fubini's theorem therefore gives
+\[
+ \big|\{x:a(x)\le y\}\big|=b
+ \quad\text{for almost every }-b<y<0.
+\]
+Let such $y$ decrease to $-b$ and increase to $0$ along monotone sequences. Continuity of finite measure gives
+\[
+ |\{a=-b\}|=b,\qquad |\{a<0\}|=b.
+\]
+Thus $|\{a=0\}|=b$, and $a$ takes only the two endpoint values almost everywhere. For almost every negative $y$, the horizontal section of the complement is $\{a=0\}$ up to null sets. For almost every positive $y$ it is $\{a=-b\}$. Both sets must therefore be intervals. Two complementary intervals of length $b$ split $[-b,b]$ at zero. These are exactly the two sign assignments. Equality also requires zero error on the transmitted coordinate and the center estimate on almost every section.
+\end{proof}
+
+For densities as in Theorem~\ref{thm:local}, dividing the new risk inside $Q_b$ by the infimum of the risk restricted to that square gives a ratio between $1$ and $B/m$. This follows by applying Theorem~\ref{thm:sharp} to the restriction of any competing pair and weighting its loss from below by $m$. Taking $m$ and $B$ to be the infimum and supremum on $Q_b$, the ratio tends to one as $b$ decreases to zero. This local comparison leaves the optimal Gaussian policy on the whole plane open.
+
+\clearpage\section{A quantitative Gaussian comparison}
+
+The small square makes the disproof short. To improve performance we enlarge it and move the estimate towards the origin, where the normal density is higher. The rational choices below simplify verification. We make no claim that they are optimal.
+
+\begin{proposition}\label{prop:cost}
+For independent standard normal readings, use $b=5/3$, $c=2/3$ and $E_0$ outside the square. The resulting risk is less than $0.3022$.
+\end{proposition}
+\begin{proof}
+The old risk equals $1-2/\pi$. Indeed,
+$\min(X^2,Y^2)=(X^2+Y^2-|X+Y||X-Y|)/2$, and $X+Y$ and $X-Y$ are independent centered normals of variance two, each with mean absolute value $2/\sqrt{\pi}$.
+
+By symmetry of the density and the swap identity, the saving is $2D/\pi$, where
+\[
+ D=\int_0^b\int_0^b
+ e^{-(x^2+y^2)/2}\big(\min(x^2,y^2)-(x-c)^2\big)\,dy\,dx.
+\]
+To bound $D$ from below, use the degree 11 Taylor polynomial of $e^{-t}$ at zero on the first loss and the degree 10 polynomial on the second, with $t=(x^2+y^2)/2$. Taylor's remainder has the required signs for every $t\ge0$. For a polynomial or integrable function $g$ let $M_{ij}(g)$ be the integral of $x^{2i}y^{2j}g$ over $[0,b]^2$. Splitting at the diagonal for the first loss and using $P_k=b^{k+1}/(k+1)$ for the second gives
+\begin{align*}
+ M_{ij}(\min(x^2,y^2))&=\frac{b^{2i+2j+4}}{2i+2j+4}
+ \left(\frac1{2i+3}+\frac1{2j+3}\right),\\
+ M_{ij}((x-c)^2)&=(P_{2i+2}-2cP_{2i+1}+c^2P_{2i})P_{2j}.
+\end{align*}
+In particular, with
+\[
+ T_n(g)=\sum_{k=0}^n\frac{(-1)^k}{2^k k!}
+ \sum_{i=0}^k\binom{k}{i}M_{i,k-i}(g),
+\]
+rational arithmetic gives
+$D\ge T_{11}(\min(x^2,y^2))-T_{10}((x-c)^2)>483/5000$.
+The accompanying script \texttt{review/compare.py} checks the two sums. Using $\pi<22/7$ gives $J=1-2(1+D)/\pi<0.3022$. For completeness, integrating $x^4(1-x)^4/(1+x^2)$ from zero to one by polynomial division gives $22/7-\pi>0$.
+\end{proof}
+
+\section{Verification and scope}
+
+The Lean statement \texttt{Sensor.Claim} asks for a measurable joint competitor with integrable weighted loss, an integrable benchmark and strictly smaller risk for independent standard normals. It uses the density and the original packet directly. The proof \texttt{Sensor.resolution} uses the small square of Theorem~\ref{thm:main}. The explicit numerical margin, the general density result, uniform optimality and Proposition~\ref{prop:cost} are paper results. The repository provides the separate specification, sources, build instructions and audit records.
+
+\paragraph{Credits.} ProgramComputer used OpenAI Codex for research, writing, formalization and agent-assisted review. The parity choice in the sign rule has the binary precedent in~\cite{bn}. The numerical evidence in~\cite{vz} predates this work.
+
+\clearpage\begin{thebibliography}{9}
+\bibitem{vm}
+M. M. Vasconcelos and U. Mitra,
+\emph{Observation-Driven Scheduling for Remote Estimation of Two Gaussian Random Variables},
+IEEE Transactions on Control of Network Systems 7 (2020), 232--244.
+doi:10.1109/TCNS.2019.2900864.
+\href{https://mullervasconcelos.github.io/Resources/ODSS.pdf\#page=4}{Remark 3, p.~235}, first online 21 February 2019.
+\bibitem{pre}
+M. M. Vasconcelos and U. Mitra,
+\emph{Observation-driven scheduling for remote estimation of two Gaussian sources},
+\href{https://arxiv.org/pdf/1804.01709v1\#page=6}{arXiv:1804.01709v1}, 5 April 2018, Remark 2.
+\bibitem{bn}
+V. P. Boda and P. Narayan,
+\emph{Sampling Rate Distortion},
+IEEE Transactions on Information Theory 63 (2017), 563--574.
+doi:10.1109/TIT.2016.2633256.
+\href{https://user.eng.umd.edu/~prakash/papers/Boda_Narayan_IT_2017.pdf\#page=5}{Example 2, pp.~567--568}.
+\bibitem{vz}
+M. M. Vasconcelos and Y. Zhang,
+\emph{Neuroscheduling for Remote Estimation}, Asilomar Conference on Signals, Systems, and Computers (2024), 1762--1767.
+doi:10.1109/IEEECONF60004.2024.10943108.
+\href{https://arxiv.org/pdf/2405.10892v1\#page=6}{arXiv:2405.10892v1}, 17 May 2024, Table I, p.~6.
+\bibitem{two}
+M. M. Vasconcelos, M. Gagrani, A. Nayyar and U. Mitra,
+\emph{Optimal Scheduling Strategy for Networked Estimation With Energy Harvesting},
+IEEE Transactions on Control of Network Systems 7 (2020).
+doi:10.1109/TCNS.2020.2997191.
+\href{https://arxiv.org/pdf/1908.06070v1\#page=5}{arXiv:1908.06070v1}, 16 August 2019, pp.~5--6.
+\bibitem{ll}
+E. H. Lieb and M. Loss,
+\emph{Analysis}, second edition, Graduate Studies in Mathematics 14, American Mathematical Society, 2001.
+doi:10.1090/gsm/014.
+\href{https://www.math.toronto.edu/almut/MAT1000/LL-1.pdf\#page=28}{Theorem 1.14, p.~28}.
+\end{thebibliography}
+\end{document}
