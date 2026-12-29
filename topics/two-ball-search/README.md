@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for existence of an optimal prefix law for two balls and every finite number of boxes with positive inspection costs.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25748188.svg)](https://doi.org/10.5281/zenodo.25748188)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Written proof](proof.md) · [Lean statement](lean/SearchClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Each inspection costs $c_i>0$ and removes one ball if possible. Success leaves the remaining contents unknown. The Searcher must find both balls. The Hider maximizes the expected total cost against a best response.
