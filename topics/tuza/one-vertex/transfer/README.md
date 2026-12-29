@@ -12,6 +12,7 @@ Here we require a maximum packing in $F-M$ with exactly two heads per triangle. 
 
 | Result | What it permits | Review |
 |---|---|---|
+| [Branch choices and safe switches](switches/README.md) | Adjacent active heads under a local four-cycle condition, including all triangle-free subcubic head graphs and all head graphs of girth at least five. Requires unchanged packing number after adjoining the new vertex to the graph without the matching. | [Branches](switches/branches-review/REVIEW.md) and [local condition](switches/five-review/REVIEW.md) |
 | [A vertex cut and two matchings](cut/README.md) | Independent active heads, with no restriction on the number of active heads or cycles. The rank after adding the new vertex to the graph without the matching stays fixed. Head triangles are allowed. | [Proof review](cut/global-review.md) and [tests](cut/global-stress.md) |
 | [A forest of contact labels](forest.md) | Arbitrary head graph when each owner sees at most one exterior contact label outside the matching. A more general two-label test is in the note. | [Proof and finite checks](forest-review.md) |
 | [Switching according to the boundary](potential-scope.md) | Independent active heads, with triangles among heads allowed, whenever a suitable set of bases can switch to legs. The [weight criterion](potential.md) gives a sufficient linear test. | [Proof and scope](potential-review.md) |
