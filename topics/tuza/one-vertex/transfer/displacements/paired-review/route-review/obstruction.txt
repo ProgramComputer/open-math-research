@@ -1,0 +1,3 @@
+ranks 17 17 17 sets 1296 orders 7776 orientations 0
+comparison 16 base 32 before 32 missed 2 two-edge repairs 9
+disjoint partners 11 12 shared partner repeats hx

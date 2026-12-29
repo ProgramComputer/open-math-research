@@ -12,6 +12,7 @@ Here we require a maximum packing in $F-M$ with exactly two heads per triangle. 
 
 | Result | What it permits | Review |
 |---|---|---|
+| [Minimum degree two in ordinary rows](displacements/README.md#minimum-degree-two-in-ordinary-rows) | Allows shared exterior labels and drops strict expansion. Retains one active leg at most per owner. | [Independent review](displacements/paired-review/degree-review/review.md) |
 | [Packed legs and paired dependencies](displacements/README.md#packed-legs-and-paired-dependencies) | Allows packed common legs and removes both pairing tests by an exchange and retirement of sources. Three local conditions remain. | [Packed legs](displacements/paired-review/packed-review/review.md) and [pairing tests](displacements/paired-review/retirement-review/review.md) |
 | [Paired supports and common legs](displacements/README.md#relaxing-the-local-exclusions) | Removes the paired-support exclusion. Gives local witness tests and allows arbitrary matching contacts at an idle receiver with a free common leg. | [Paired supports](displacements/paired-review/review.md) and [deferred choices](displacements/paired-review/joint-review/review.md) |
 | [Preserving every dropped base](displacements/README.md) | Reduces the two-head packing problem under the local exclusions to a subgraph of the head graph. No bound on orientation or deficiency. | [Independent review](displacements/review.md) |
