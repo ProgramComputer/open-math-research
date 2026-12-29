@@ -1,0 +1,49 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "f529328835c784c29f157e7388ad3107a571f612ed78527f6ed276ead16dfa2e",
+    "blind-review.md": "fbe4f47be9180ecf1fef49c278219e36e3fc8fabd59202a4129e8155e0fb2e71",
+    "export.json": "23c24cc47ad7237e784bf047c9403eddd3a6a11b0077b90884234ecb54ec1c21",
+    "lean/Bellman.lean": "d4e12436787419c404cd585160612c8c106a40af2c425d24062ab53868b5afc7",
+    "lean/Dynamics.lean": "ab430b44f0493ae78c25b633f18adb8326ed4a0b1721b4579292b6aca5d1d667",
+    "lean/Exchange.lean": "382d6ff130bafb25e3c37bbcc9545d2cf193864789f4383bb6e2aeaf5bce8420",
+    "lean/Expectation.lean": "d2d9c8eb747447e90544bdf4e73e5f9e9f10f190c20d3071c5918a754b244607",
+    "lean/Policies.lean": "4d745c247c2f9279d19a262e153bed22f08251fb9575b431b55113513801538d",
+    "lean/Resolution.lean": "e5a888aef8f78be51b2b253e3ad579a97afb9d5e2658c6a08e8eddb49ea0af21",
+    "lean/Threshold.lean": "c73f0a154c6f87b98875b014f5462b8adb7771548cabb9d91a08558d461b283f",
+    "lean/TurnpikeClaim.lean": "b8033e3c9ee0f50389d569b6756932518b157f76eb2160afd0ddee4eed99f4b9",
+    "lean/Underload.lean": "365e9d5262c288616b0deb107efca0ff026a55f0bbf26b0b168622615fec82b2",
+    "lean/verify.sh": "2b51c0b1bf404a566a2b160fff55d453ca9439bd4b2747e07a39e3c46351697b",
+    "proof.md": "ba2fd5ab4035ce83eab32af685331146d5ae971e59686d970ba3055237125eda",
+    "statement.txt": "bf3b0af2f166f328cd152cee6564cb79d300bf58656b8aa840015689caaad93d",
+    "verification.md": "cbf55057c7109f2695522cfa94f552f5589b6da70414c142666bbb01897dbb1b",
+    "verify.py": "3a44a30ca1f71ffdb1a3a28f4c0c03ae8644e5279dee8d2782f263333ace3557"
+  },
+  "files": {
+    "paper.pdf": "1d7f843c0e57feeaba0c7fb5ad9074fa04898ce06d4328b29895c75fe0c01451",
+    "paper.tex": "7ae550ab17419250abf32745c98ea17d94f6d6648178bbb85e639d9b1ffcbfa0"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Turnpike.resolution",
+    "Turnpike.Claim",
+    "Two-Atom.pdf",
+    "Borst",
+    "Coffman",
+    "S0269964800004708",
+    "\\label{thm:main}",
+    "\\label{lem:advance}",
+    "\\label{prop:sharp}",
+    "\\label{prop:table}",
+    "Turnpike.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

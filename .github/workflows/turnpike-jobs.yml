@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/turnpike-jobs-check/*.txt
             ${{ runner.temp }}/turnpike-jobs-check/*.log
             ${{ runner.temp }}/turnpike-jobs-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/turnpike-jobs/export.json "$RUNNER_TEMP/turnpike-jobs-check/summary.json"
+          cmp topics/turnpike-jobs/statement.txt "$RUNNER_TEMP/turnpike-jobs-check/statement.log"
