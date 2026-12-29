@@ -1,0 +1,320 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Largest-belief scheduling can lose throughput on seven channels},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\raggedbottom
+\title{Largest-belief scheduling can lose throughput\\on seven channels}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A scheduler starts a job on one of several unobserved two-state channels
+and must keep trying that channel until the job finishes. Which channel
+should it choose next? For seven identical negatively correlated channels
+we give a stationary rule with strictly higher expected average throughput
+than always taking the most likely available channel. The rule changes
+one decision at a recurring vector of beliefs. An integer certificate
+on the $128$ hidden states verifies a strict gain in continuation value.
+A word of fifteen observations turns that gain into a positive increase
+per slot. This disproves Conjecture~1 of Hira, Ayesta, Righter and Verloop.
+\end{abstract}
+
+\section{A local change with a lasting effect}
+
+In the infinite-backlog model of Hira, Ayesta, Righter and Verloop
+\cite[Sections 3--4, pp.~4--6]{HARV}, every completion earns one unit
+and frees the scheduler to choose again. In each slot every channel
+evolves independently, whether active or idle. The probability of going
+from on to off is $p$, and the probability of going from off to on is
+$q$. In an active slot, a channel that is on completes a job with
+probability $\mu$. An off channel cannot complete a job. The scheduler
+observes completions and knows its actions. After a failure it must
+continue the same job on the same channel.
+
+A channel's \emph{belief} is its conditional probability of being on.
+For identical channels, largest-belief scheduling (LBS) maximizes the
+probability of completing in the first slot of a job. Is it also best
+for long-run throughput? For $1-p-q<0$, waiting one slot reverses the
+order of the idle channels. Changing the service duration can therefore
+change which channels will be most attractive at the next decision.
+
+Hira et al.\ prove optimality for two such channels in Proposition~3.
+They report simulations through six channels and conjecture optimality
+for arbitrary numbers of identical negatively correlated channels
+\cite[Section 5.2, p.~11, Conjecture~1]{HARV}.
+
+\begin{theorem}\label{thm:main}
+Let the seven independent channels have
+\[
+ p=q=\frac{999}{1000},\qquad \mu=\frac34 .
+\]
+There is a stationary nonpreemptive policy whose limiting expected
+throughput exists and strictly exceeds that of LBS. The comparison holds
+from every history of previous completions in the belief model of
+\cite[Section 5.2]{HARV}.
+\end{theorem}
+
+We compute the future value of the order in which LBS will serve the
+channels. At one ranking, moving the second channel to the front
+increases that value even though it lowers the next success probability.
+One such improvement might disappear in a long-run average. We therefore
+show that a short word of failures and successes forces a fresh visit to
+the ranking. Dividing the gain by the mean return time then gives the
+exact rate increase. This proof makes no minimality claim for seven
+channels. In particular it leaves three through six undecided.
+
+\section{Ordering the observable state}
+
+Put $L=1-p=1/1000$, $U=q=999/1000$, and
+\[
+ T(u)=(1-p)u+q(1-u),\qquad
+ A(u)=T\left(\frac{(1-\mu)u}{1-\mu u}\right).
+\]
+Record the seven beliefs in a vector $b$ with the active channel first
+and the other six in decreasing order. A channel carries its identity
+when moved. Call the vector legal if it has this tail order and its
+entries belong to $[L,U]$. At a decision the scheduler first sorts
+all seven channels, chooses one and moves it to the front, leaving
+the others in order.
+
+\begin{lemma}[Updates in rank order]\label{lem:order}
+From a legal vector $b$, write $r(b)=\mu b_1$. With probability
+$1-r(b)$ the new vector is $F(b)$. With probability $r(b)$ the scheduler
+chooses afresh from the sorted vector $S(b)$, where
+\[
+ \begin{aligned}
+ F(b)&=(A(b_1),T(b_7),T(b_6),\ldots,T(b_2)),\\
+ S(b)&=(T(b_7),T(b_6),\ldots,T(b_2),L).
+ \end{aligned}
+\]
+Both vectors are legal. LBS leaves $S(b)$ unchanged.
+\end{lemma}
+
+\begin{proof}
+The hidden bits start independent. Each observation has a likelihood
+depending only on the active bit, so conditioning preserves the product
+law. Independent transitions then preserve it for the next slot. This
+induction works for history-dependent choices since the action is known
+when the observation arrives.
+
+Bayes' rule after failure gives conditional on-probability
+$(1-\mu)b_1/(1-\mu b_1)$ before the bit transition. Success certifies
+that the bit was on, so its next belief is $L$. Every idle belief passes
+through $T$, which decreases and takes $[0,1]$ into $[L,U]$. These are
+the updates in \cite[Section 4.1]{HARV}, expressed in the recorded order.
+In particular all beliefs after a previous completion are in $[L,U]$.
+Reverse the idle order even within ties and put a successful channel
+last. Equal beliefs give equal conditional bit laws, so any other tie
+order gives the same ordered belief and reward law.
+\end{proof}
+
+\section{An exact value for the order}
+
+We seek a bounded function $H$ and a constant $g$ satisfying
+\begin{equation}\label{eq:bias}
+ g+H(b)=r(b)+r(b)H(S(b))+(1-r(b))H(F(b)).
+\end{equation}
+The right side is the expected reward plus the expected value next slot
+under LBS. Thus $H$ measures the transient benefit of a starting state
+relative to a fixed rate $g$. The belief vector has infinitely many
+possible values. The order updates in Lemma~\ref{lem:order} nevertheless
+give just two permutations of the hidden bits. This reduces the search
+for $H$ to a linear system with $2^7$ rows.
+
+Write $x\in\{0,1\}^7$ for the bits in the current order. Before applying
+the bit transitions the failure and success orders are, respectively,
+\[
+ u_0(x)=(x_1,x_7,\ldots,x_2),\qquad
+ u_1(x)=(x_7,\ldots,x_2,x_1).
+\]
+Set $D=1000^7$ and $W(z,y)=999^{|\{i:z_i\ne y_i\}|}$.
+From a bit string $z$ the probability of the next string $y$ is
+$W(z,y)/D$, since each bit flips with probability $999/1000$.
+
+The file \texttt{certificate.txt} gives a positive denominator $c$,
+a numerator $G$ and the 128 integers $h_x$ in lexicographic order with
+$x_1$ most significant. Define
+\[
+ g=G/c,\qquad
+ H(b)=\frac1c\sum_x h_x\prod_{i:x_i=1} b_i\prod_{i:x_i=0}(1-b_i).
+\]
+These prices are used only in the analysis. Neither policy sees $x$.
+
+To specify the exceptional decision, let $w_{k}=T^k(1)$ be the belief
+$k$ slots after a success, with no subsequent activation. Subtracting
+the fixed point $1/2$ at each step gives
+$w_{k}=(1+(-998/1000)^k)/2$. Put
+\[
+ \begin{aligned}
+ \beta&=(w_{2},w_{4},w_{6},w_{8},w_{10},w_{12},w_{1}),\\
+ y_*&=(w_{4},w_{2},w_{6},w_{8},w_{10},w_{12},w_{1}).
+ \end{aligned}
+\]
+The entries of $\beta$ decrease strictly. For example, the first two
+are $0.998002$ and $0.996011984008$. Taking the second instead of the
+first sacrifices $\mu(w_{2}-w_{4})$ in immediate success probability.
+
+\begin{lemma}[Value certificate]\label{lem:price}
+The function $H$ satisfies \eqref{eq:bias} on legal vectors, with
+$0\le H\le40$. Furthermore
+\[
+ 0.59482255<g<0.59482256,\qquad
+ \frac{1}{15000}<\Delta:=H(y_*)-H(\beta)<\frac{1}{14000}.
+\]
+\end{lemma}
+
+\begin{proof}
+The integer checks for each of the 128 strings are $0\le h_x<40c$ and
+\begin{equation}\label{eq:integer}
+ 4D(G+h_x)=3x_1Dc+
+ \sum_y\big[(4-3x_1)W(u_0(x),y)+3x_1 W(u_1(x),y)\big]h_y.
+\end{equation}
+Indeed, conditional on $x$, the success probability is $3x_1/4$.
+Dividing \eqref{eq:integer} by $4Dc$ and taking the expectation over
+the product law at $b$ gives \eqref{eq:bias}. The price bound
+follows by averaging. The file was found by solving these equations with
+$h_{0000000}=0$. We use only the checked values.
+
+Here are instructions for verifying the arithmetic. Read the
+integers as $c,G,h_0,\ldots,h_{127}$. For each $x$ use the binary indices
+above to sum the right side of \eqref{eq:integer}. For a vector with entries
+$n_i/d_i$, start with the 128 prices and repeatedly replace adjacent
+pairs $v_0,v_1$ by $(d_i-n_i)v_0+n_i v_1$, in order $i=7,\ldots,1$.
+The first step sums over the last bit. Induction gives the numerator of
+$H$ with denominator $c\prod_i d_i$. Use
+$n_i=1000^k+(-998)^k$ and $d_i=2\cdot1000^k$ at age $k$.
+The two products of denominators agree. Subtract the numerators in
+the order $y_*,\beta$ and cross-multiply to check the two strict bounds.
+The bounds for $g$ use $G$ and $c$ alone.
+
+The supplied checker \texttt{check.py} performs these tests. It evaluates
+the sums against $W$ by successively applying the two-entry matrix with
+diagonal $1$ and off-diagonal $999$ in each coordinate. Expanding the
+seven factors gives exactly $W$. The independent calculation in
+\texttt{independent.py} checks the equations by direct summation.
+\end{proof}
+
+\section{A forced return}
+
+At a fresh decision, choose the second channel when the sorted vector
+is $\beta$ and the first in every other case. On failure keep serving.
+This is a stationary rule based on the observable beliefs alone.
+Call a success at $b$ with $S(b)=\beta$ a \emph{trigger}.
+After every trigger the new vector is $y_*$. A strict gain at a single
+point of a continuous state space would be of limited use if the process
+could miss that point forever. We exploit the fact that a completion
+resets one coordinate to a known value.
+
+\begin{lemma}[Waiting for a trigger]\label{lem:return}
+Under the new rule, let $J(b)$ be the expected number of slots
+up to and including the next trigger. For all legal $b$,
+\[
+ 1\le J(b)\le15/\delta,\qquad \delta=(1/4)^7(3/4000)^8.
+\]
+\end{lemma}
+
+\begin{proof}
+Consider the observation word $(FS)^7S$, where $F$ denotes failure
+and $S$ success. Until a trigger, each pair gives
+\[
+ S(F(b))=(T^2(b_2),T^2(b_3),\ldots,T^2(b_7),L).
+\]
+Its first entry is strictly below $w_{2}$ since $T^2$ is strictly
+increasing and $b_2\le U<1$. Thus no such pair triggers. Each pair
+drops the first entry and appends $L=w_{1}$. The preceding reset
+entries each age by two. The seven pairs leave
+\[
+ (w_{13},w_{11},w_{9},w_{7},w_{5},w_{3},w_{1}).
+\]
+The final success reverses the last six, adds one to each of their ages
+and places $L$ last, producing exactly $\beta$ before selection.
+
+Each conditional failure probability is at least $1/4$, and each
+conditional success probability is at least $\mu L=3/4000$. Hence the
+word has conditional probability at least $\delta$ in any block of 15
+slots. Given survival until a block, survival through it has probability
+at most $1-\delta$. Induction bounds the tail after $15m$ slots by
+$(1-\delta)^m$. Summing the tail in blocks gives the asserted bound.
+\end{proof}
+
+\section{Converting the gain to a rate}
+
+For a stationary policy write $P$ for the one-slot conditional expectation
+operator on functions of the recorded vector. The following direct
+telescoping argument avoids a recurrence assumption on the full process.
+
+\begin{lemma}[Bounded continuation value]\label{lem:bias}
+If $V$ is bounded on the legal states and $r+PV=\lambda+V$, the limit
+of expected completions divided by elapsed slots is $\lambda$, uniformly
+over legal starting vectors, provided the policy preserves legality.
+\end{lemma}
+
+\begin{proof}
+At slot $j$ the expected reward is $\E r(B_j)$, where $B_j$ is the
+recorded vector. This is $\lambda+\E V(B_j)-\E V(B_{j+1})$ by the given
+identity and conditioning. Summing and dividing by $n$ bounds the error
+from $\lambda$ by $2\sup|V|/n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:bias} applied to \eqref{eq:bias} gives LBS rate $g$.
+Now take $P$ to be the operator for the new policy, and let
+$a(b)=r(b)\ind_{\{S(b)=\beta\}}$ be the probability of a trigger.
+Because the successor differs only at triggers, we have
+\[
+ r+PH=g+H+a\Delta,\qquad
+ J=1+PJ-aJ(y_*).
+\]
+The second equation counts the current slot but removes the continuation
+after the trigger, when the wait ends. To cancel both occurrences of
+$a$, take $d=\Delta/J(y_*)$. Substituting $PJ=J-1+aJ(y_*)$ gives
+\[
+ r+P(H-dJ)=g+d+(H-dJ).
+\]
+Both $H$ and $J$ are bounded. Lemma~\ref{lem:bias} gives the new policy
+rate $g+d$, with $d>\delta/(15\cdot15000)>0$. The limits hold for any
+legal vector after the first choice, so the policies may make different
+initial choices. This proves strict improvement without a claim of a
+large practical effect or of optimality of the new policy.
+\end{proof}
+
+\section{Verification}
+The
+\href{https://github.com/ProgramComputer/open-math-research/tree/db20fe94e051d8d03c221850dda6380f376c101f/topics/seven-channels}{repository}
+snapshot contains the integer certificate, the first checker and the Lean proof. The companion file in the publication package supplies a second checker.
+For the finite calculations, place each script beside the certificate
+and run \texttt{python3 check.py} and \texttt{python3 independent.py}
+with Python 3.8 or newer and assertions enabled. Neither calculation needs a numerical tolerance.
+
+In Lean, \texttt{Channels.resolution} proves \texttt{Channels.Claim}
+from the observable belief recursion in Section~4.1 of \cite{HARV}.
+The proof clears the failure probability in \eqref{eq:bias}. The result
+is affine separately in the seven beliefs, so repeated interpolation
+extends the integer equalities to all legal vectors. Bounded truncated
+waiting times give the stopped equation by monotone convergence.
+The formal conclusion compares the two limiting rates strictly.
+The narrower numerical intervals in Lemma~\ref{lem:price} are additional
+rational checks.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the mathematical investigation,
+verification, exposition and separate agent-assisted reviews.
+The question, channel model and two-channel result are due to Hira,
+Ayesta, Righter and Verloop.
+
+\begin{thebibliography}{1}
+\bibitem{HARV}
+T. Hira, U. Ayesta, R. Righter and I. M. Verloop.
+The value of preemption and observability in time-varying channels.
+\emph{Probability in the Engineering and Informational Sciences}
+(2026), 1--32.
+\href{https://doi.org/10.1017/S0269964826100382}{doi:10.1017/S0269964826100382}.
+\end{thebibliography}
+\end{document}

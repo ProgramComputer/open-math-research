@@ -1,0 +1,52 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "3b1cb432fccbc6b3aad0834845de54ed4da9353ccf4db1da094001d9a516826c",
+    "blind-review.md": "991f451d20435231e2dda68f6fe5bb14456d419ce18293716763fe24985b7a61",
+    "certificate.txt": "ac11dd3161f63472e93592484890e19e847d702388eb5d0664ed6527183a50f7",
+    "check.py": "abd955c4383e5022d245198a7f85c4780a8b5d3d8b6ad7b0e72de7a38b3f3b5c",
+    "export.json": "832fa40f9130d304c34a5b73973abafa4593be7002dd96a841946aed837ad8d0",
+    "independent.py": "5d56e9b16030b20d9e4b66fb4d2e5af4a19dc09dafc7b0991e7b7d74a2a08b13",
+    "lean/Average.lean": "1f3fc9d1616b86af6a5a2380443af9946960483e2064d5df78887cfc86062b16",
+    "lean/ChannelClaim.lean": "6c07b4681ccc845973746d173febd2e677be1cb9e2f774cd8fcfdff80dc5cddc",
+    "lean/Expectation.lean": "de815a1e6d14c4c914469875e84176d33e3b6f53f11c995559e7186a1320da1d",
+    "lean/IntegerPrice.lean": "9debd6bd7cc6d5a88cc92d3d5e3cd30adc486f605d3ef9c14a5a88dc505f6b63",
+    "lean/Interpolation.lean": "a838b0462e3dd4827cbb7afcd35b09196071051b11b837e95c451d59a71c12fd",
+    "lean/Prices.lean": "dfa2bbfa9b26b5c9cacbd0a85de560815384f9c3f06220a409bfc2ac2a32f9ae",
+    "lean/Resolution.lean": "e764c6358764271a5b97610aa69cffb02d72074172599362805e09f5a1dfd78c",
+    "lean/ReturnTime.lean": "501cccf34d9121d5c4a3e5eb1089da6e5b80406a79a5c1fbf6f85639773ce9e3",
+    "lean/Sequence.lean": "1668c2be99842de6a5abd7cb7acc602939459cecdc59d8295be16b8f448ffe11",
+    "lean/SwapGain.lean": "de22cb7e641574a651725512969bdffe98526cada8a78499b5a5484884cc0727",
+    "lean/verify.sh": "d508abb02652c9ff5f6065c5de78af8f6f56135c38d96e767ecf35ed06d50159",
+    "proof.md": "eb1411bfb284c51063021423310fc4a0812271a5a2655eb7fe91c04907bc4788",
+    "statement.txt": "2d4f55c5427f483ce9d6fb61b4fe39436fd42c5af7d7e3e2ee91c4693da8ac8c",
+    "verification.md": "3dd0b3d5a22b06f2ed0aa1657a667adcf68567fad1ab25edf7f8927c8c1f2f56"
+  },
+  "files": {
+    "paper.pdf": "6286f830f1a769e48be4530a81710f3be729de598b5e7b57787500eeec84f173",
+    "paper.tex": "6a99e696510ad5e5dab925e7d63fcca412107d3ef908149ce2536be79b8a4e7f"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Channels.resolution",
+    "Channels.Claim",
+    "S0269964826100382",
+    "Hira",
+    "Verloop",
+    "Conjecture~1",
+    "\\label{lem:order}",
+    "\\label{lem:price}",
+    "\\label{lem:return}",
+    "\\label{lem:bias}",
+    "Channels.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

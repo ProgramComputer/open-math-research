@@ -1,0 +1,67 @@
+# Blind review of the seven-channel counterexample
+
+This was an independent, agent-assisted review in fresh context. I received the original claim, the primary source and anonymized materials. I recorded the mathematical judgment below before examining the Lean files.
+
+## Mathematical verdict
+
+**Pass.** The argument disproves Conjecture 1 in Thomas Hira, Urtzi Ayesta, Rhonda Righter and Ina Maria Verloop, [*The value of preemption and observability in time-varying channels*](https://doi.org/10.1017/S0269964826100382), §5.2, printed p. 11. The proposed instance has seven independent channels, identical parameters and strictly negative autocorrelation. The competing nonpreemptive policy has strictly higher limiting expected completions per slot than LBS. This suffices to refute the universal assertion. The example does not identify an optimal policy or decide any of the cases with three through six channels.
+
+## Comparison with the original model
+
+I inspected §§3, 4.1 and 5.2 on printed pp. 4–6 and 10–11. The ON to OFF and OFF to ON probabilities both equal $999/1000$. An active ON channel succeeds with probability $3/4$. A failed attempt leaves its channel active. Both rules use one channel at a time and make a fresh selection only at the beginning or immediately after a success. The extra option of idling in §3 is immaterial to an example using two admissible policies.
+
+Starting from independent channel states, each observed outcome multiplies the conditional mass by a factor involving only the active bit. The channel transitions then act independently. This inductive argument applies even with history-dependent decisions, since the chosen label is known given the observed history. An active failure updates its ON probability to $(1-\mu)b/(1-\mu b)$ before transition, as in the paper's equation (2). A success certifies ON. All unused channels follow equation (1). No hidden observation is used. At a fresh choice the exceptional ordered beliefs can also be recognized by the ages of the seven last completions.
+
+Each inactive belief strictly decreases as a function of its old value under one update. The updated successful channel has the smallest possible belief. Thus the ranked permutations are valid. For a literal conditional law given the hidden bits, use the indicated reversal also to order any ties. A different tie convention gives the same law of ranked *beliefs* and rewards, since the tied coordinates have identical conditional distributions. At the exceptional choice itself there is no tie.
+
+The earlier-activation convention in §5.2 poses no problem. As a concrete initialization, start each channel independently at its stationary ON probability $1/2$, serve the seven different labels in order and condition on seven immediate successes. All seven have now been activated, and this history has positive probability. Both policies can be compared from the resulting common decision epoch. The proof in fact works for any such post-completion history.
+
+## Independent reconstruction
+
+Run `python3 independent.py` beside `certificate.txt` using Python 3.8 or later. The script uses the standard library. I wrote and ran it before inspecting the supplied checker. It first follows the printed probability updates by fixed channel label, sorting the resulting probabilities to obtain the next ranks. It reproduces the exceptional history from the common initialization above.
+
+For an independent solution of the price equations I used products of the centered bits $z_j=2x_j-1$. Before reordering, a product indexed by a subset $A$ has next conditional mean $(-998/1000)^{|A|}\prod_{j\in A}z_j$. Multiplication by the success probability $3(1+z_1)/8$ introduces a second product with coordinate 1 toggled. These rules give a sparse rational system for the rate and the 127 nonconstant price coefficients. I solved it by exact elimination and then adjusted the constant so the all-OFF price was zero.
+
+Only then did I read the certificate. Every normalized price and the rate agree exactly. I also checked every equation by a direct sum over the 128 possible next bit strings in the old label order, followed by the new rankings, and checked both belief evaluations by products of Bernoulli masses. The supplied `python3 check.py` passed separately. The rounded LBS rate is $0.5948225544747$. The relative value improvement is $0.0000684132052992$. Exact rational inequalities confirm the stated intervals. This improvement measures a difference of continuation values. The per-slot throughput increase also depends on the return time.
+
+## Infinite-horizon check
+
+A failure-success pair applies two idle updates to each formerly inactive belief, drops the old active coordinate and appends the success reset. The leading value is strictly below the two-slot belief from a known ON state, so no such pair makes the exceptional choice. Seven pairs remove every original coordinate. The next success leaves exactly the advertised ages $2,4,6,8,10,12,1$ in decreasing belief order. A success probability of at least $3/4000$ and a failure probability of at least $1/4$ give the claimed uniform lower bound $\delta$ for the word. The resulting geometric tail bound uses conditional probabilities at block boundaries and requires no independence between blocks.
+
+The first-step equation for the waiting time counts the current slot and removes continuation exactly on the triggering success. Consequently $J$ is between $1$ and $15/\delta$. With $d=\Delta/J(y_{\ast})$ the two terms involving the trigger probability cancel in the drift equation for $H-dJ$. Both this function and $H$ are bounded. Summing each drift over a deterministic number of slots leaves an endpoint term bounded independently of the horizon. This proves existence of both limits in the expected-average definition on p. 5, with rates $g+d$ and $g$ and $d>0$. The argument does not rely on a finite-horizon improvement or on a stationary distribution of the continuous belief process.
+
+## Readability of the proposed argument
+
+The proposal gives the main idea before the algebra and separates the price calculation from the long-run comparison. The recurrence word and the full integer identities make the key checks reproducible. I found no substantive mathematical gap. For a standalone manuscript I recommend the following clarifications.
+
+1. Distinguish the post-selection vector from the fully sorted vector before selection. Use separate symbols for a vector of beliefs and a scalar indexed by elapsed slots. State the tie convention for conditional hidden-bit calculations.
+2. Explain why prices on just 128 bit strings suffice despite the continuum of beliefs. The two fixed permutations remove any dependence on the sizes of the ranked probabilities once the outcome is known.
+3. Illustrate how one failure-success pair discards the old active label, and show the resulting ages after seven pairs. Explain why a single improvement without a return estimate could disappear after dividing by the horizon.
+4. State the purpose of the waiting-time correction before using it. It converts a bonus at irregular times into a constant gain per slot. Separate the numerical relative value gain from the rigorous lower bound on average improvement.
+5. Organize the price identity, forced return and limiting comparison as named results. Keep the formalization details separate from the mathematical argument.
+
+## Formal scope review
+
+I inspected the anonymized Lean sources after the mathematical verdict. This was a source and statement review. I did not run a Lean build, audit the compiled axioms or replay the proof independently.
+
+The target in `Resolution.lean` is `Channels.resolution : Channels.Claim`. The model in `ChannelClaim.lean` directly specifies the controlled belief evolution of §4.1. Each state has seven coordinates. The first denotes the selected channel, with the remaining six in decreasing belief order. Failure keeps that channel first. Success ranks the updated channels and permits only a selection between ranks one and two. This is a sufficient subset of the admissible decisions for a disproof. The rival uses equality of the observable ranking with a fixed vector. The recursive `total` adds one completion on the success branch, weighted by the selected channel's conditional success probability, and uses one slot on either branch. This is the finite-horizon expectation in §3 written by first-step conditioning.
+
+The proof covers the legal-state invariant, the largest-belief requirement, the price identity over the entire legal domain, strict gain at the swap, the bounded waiting-time correction, and the expected-average limits. I checked the correspondence of the two scale and rate integers and all 128 price numerators with the certificate. The Boolean branches list true first, hence reverse lexical order. The proof uses exact natural-number checks and extends the defect identity one coordinate at a time. It derives the bounded stopped equation from monotone finite truncations. Thus the formal argument goes well beyond verifying the arithmetic. The rounded numerical intervals and the explicit numerical lower bound on the difference of rates are not conclusions of `Claim`. Strict improvement suffices. The model takes the paper's given belief transitions as definitions. It does not separately construct a probability space of labeled hidden paths or derive the supplied filtering formulas from conditional probability on that space.
+
+**Scope issue in the first copy.** The initial `Average` definition uses seven beliefs equal to $1/2$. They are valid stationary priors in §3. They cannot arise at a decision after all channels have completed before, since the most recent success resets one belief to $1/1000$. Section 5.2 assumes earlier activation for the two-channel theorem. To cover even a reading extending this convention to the conjecture, the formal statement should include decision epochs after prior completions. The written argument already does this. The bound `total_error` is general in the starting state, so the limit proof can quantify over all legal starting states after a permitted first choice. Another option is to exhibit a common sorted initial vector of ages $2,4,6,7,5,3,1$ after the seven consecutive successes above.
+
+**Resolution and revised verdict.** I inspected the revised `ChannelClaim.lean`, `Average.lean` and `Resolution.lean`. The new `Average` quantifies over every legal post-selection state with a single horizon bound for each tolerance. In `average_of_bias`, the bound comes from the uniform bias bound and applies `total_error` to the arbitrary starting state. The all-half vector remains only as a witness of a legal state with a maximal first coordinate. At a post-completion decision, either policy's selection yields a legal vector, so the revised limit comparison covers both policies from the same observable history even if they select different channels there. This resolves the scope issue. I judge the revised statement sufficient for the full disproof under the original paper's belief-state equations.
+
+## Independent manuscript and exposition review
+
+**Pass.** I checked the anonymous five-page manuscript as a standalone mathematical argument against the original source. Theorem 1 covers the post-completion histories in §5.2. The uniform limit estimate in Lemma 5 is consistent with the revised Lean statement, including the possibility of different first choices. The paper makes the distinction between the local improvement and the strict long-run gain explicit.
+
+The opening explains the scheduling tradeoff, the obstacle of rare returns and the proof strategy. Lemma 2 distinguishes the state after selection from the ranking at a decision, specifies the order within ties and motivates the two permutations. The numerical example makes the sacrifice in immediate success probability concrete. Lemma 3 describes the exact arithmetic and how the coordinate sums reproduce the desired expectation. Lemma 4 explains both the two-slot calculation and the seven-pair reset, including the source of the probability bound. Lemma 5 and the final cancellation explain why the rate comparison survives the infinite-horizon limit. The argument is understandable independently of Lean. The final section accurately separates the formal comparison from the extra numerical intervals.
+
+These changes address the substantive exposition concerns. One optional notation refinement is to write $w_k$ for the scalar belief at age $k$, keeping $b$ for the vector. The current use of $b(k)$ and $b_i$ is distinguishable by context. The reproduction paragraph would also benefit from stating the Python version requirement.
+
+I built the blind copy with Tectonic using cached resources and inspected all five rendered pages. The equations, indexing, references and section breaks were legible. The author credit and repository link were withheld for anonymity. My review excludes those publication details.
+
+## Response to review
+
+We adopted the uniform statement over every legal initial vector. Equation (1) and the rate argument are unchanged. The final manuscript uses $w_k$ for the belief at age $k$, specifies Python 3.8 or newer and links to the exact checked source commit. The independent program is [included here](independent.py). The [verification record](verification.md) reports the kernel replays separately.

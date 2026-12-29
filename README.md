@@ -16,6 +16,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Threshold and house monotonicity under quota and exact proportionality](topics/apportionment/README.md) | Disproof of joint feasibility for six parties | 🟩 Full · Lean 4.37.1 |
 | [Convexity of the unimodality region for two Bernoulli variables](topics/bernoulli-region/README.md) | Proof of Schlemm’s Problem 1 | 🟩 Full · Lean 4.37.1 |
 | [Optimal online peak control with on-peak recharging](topics/online-recharging/README.md) | Sharp factors and attaining policies for peak minimization and peak reduction without a peak forecast | 🟩 Full · Lean 4.37.1 |
+| [Largest-belief scheduling fails for seven negatively correlated channels](topics/seven-channels/README.md) | Disproof of Hira et al.’s Conjecture 1 | 🟩 Full · Lean 4.37.1 |
 | [Bisection for risk-sensitive Bahncard](topics/bahncard/README.md) | Proof for exact integration with equality detection and disproof for the fixed Euler mesh | 🟩 Full · Lean 4.37.1 |
 | [Online peak reduction with lossy storage and power limits](topics/lossy-peak-reduction/README.md) | Proof of the harmonic guarantee for both policies with retained-energy capacity and inclusive resets | 🟩 Full · Lean 4.37.1 |
 | [The Gaussian KG-index can abandon an improving arm](topics/gaussian-kg/README.md) | Disproof of index consistency and the relative bonus bound | 🟩 Full · Lean 4.37.1 |
