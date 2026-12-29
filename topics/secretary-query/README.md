@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the uniform improvement over $1/e$.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25746061.svg)](https://doi.org/10.5281/zenodo.25746061)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Written proof](proof.md) · [Lean statement](lean/QueryClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Soto and Valdevenito conjectured in [§2.5.2, p. 12](https://arxiv.org/pdf/2609.19016v1#page=12) that $1/e$ is the optimal success probability in SBOffAO1. An adversary fixes the order of all candidates before the algorithm draws a sample. The sample is unavailable for selection. The rest arrive in the induced order. A query gives the number of unseen candidates better than everyone seen so far.
