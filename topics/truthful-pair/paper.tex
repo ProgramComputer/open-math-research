@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={The exact social cost of truthful two-facility location at every population size},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SC}{\mathrm{SC}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lo}{\ell}
+\allowdisplaybreaks[1]
+\raggedbottom
+\title{The exact social cost of truthful two-facility location\\at every population size}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two different facilities must occupy distinct sites in a public finite set.
+Each agent reports a private location and pays her total distance to the
+facilities she publicly approves. We determine the best worst-case ratio of
+expected social cost to optimal social cost over universally strategyproof
+mechanisms in general metric spaces. For $n\ge2$ agents it is $4-4/n$ when
+$n$ is even and $4-(4n+2)/(n^2+1)$ when $n$ is odd. This answers the
+finite-population question of Kanellopoulos and Voudouris. We obtain
+the upper bound by accounting separately for each agent whose report
+selects a site. For the matching lower bound, four candidate sites suffice,
+with each agent approving just one facility and the two groups as equal
+in size as possible.
+\end{abstract}
+
+\section{The question and the sharp factor}
+
+Suppose two public services need separate locations. Some residents
+use both services and others use just one. A choice of sites that minimizes
+the sum of reported travel distances may give a resident a reason to
+misreport her location. How much extra travel is unavoidable if truthful
+reporting must be a best response, even after fixing all the mechanism's
+random choices?
+
+Kanellopoulos, Voudouris and Zhang~\cite{kvz} studied deterministic
+mechanisms for this problem on the line. Kanellopoulos and
+Voudouris~\cite[\S4.2.2, Theorems 4.11 and 4.12]{kv} gave a universally
+strategyproof mechanism with factor $4$ in general metric spaces and
+proved a lower bound approaching $4-4/n$ for even $n$. This determines
+the limiting constant. Their question in~\cite[\S5, p.~38]{kv} asks for
+the optimum at each finite population size. For small populations the
+distinction is substantial. For three agents we will obtain $13/5$.
+
+\paragraph{Model.}
+We use the definitions of~\cite[\S2, pp.~3--4]{kv}. Fix a metric space
+$(M,d)$ and a public set $C\subseteq M$ of $m\ge2$ candidate sites.
+The $n\ge2$ agents have private positions $x_i\in M$ and public nonempty
+approval sets $P_i\subseteq\{1,2\}$. A feasible outcome is an ordered
+pair $w=(w_1,w_2)$ of distinct elements of $C$. For a position profile $x$,
+define
+\[
+ C_i(x_i,w)=\sum_{j\in P_i}d(x_i,w_j),\qquad
+ \SC(x,w)=\sum_{i=1}^n C_i(x_i,w),\qquad
+ \OPT(x)=\min_{w\text{ feasible}}\SC(x,w).
+\]
+A deterministic rule $f$ is \emph{strategyproof} if
+$C_i(x_i,f(x))\le C_i(x_i,f(y))$ whenever $x$ and $y$ agree outside agent $i$.
+A \emph{universally strategyproof} mechanism draws a strategyproof
+deterministic rule from a distribution that may depend on all public
+data but is independent of the position reports. Truthfulness only in
+expectation is a weaker requirement and lies outside our question.
+
+\begin{theorem}\label{thm:main}
+Let $h=\lceil n/2\rceil$ and $\lo=\lfloor n/2\rfloor$. For each $n\ge2$,
+the least $R$ such that a universally strategyproof mechanism can guarantee
+$\E[\SC(x,w)]\le R\OPT(x)$ for every admissible instance with $n$ agents is
+\begin{equation}\label{eq:main}
+ R_n=3+2\frac{h\lo-n}{h^2+\lo^2}
+ =\begin{cases}
+ 4-4/n & \text{if $n$ is even},\\
+ 4-(4n+2)/(n^2+1) & \text{if $n$ is odd}.
+ \end{cases}
+\end{equation}
+The upper bound includes profiles with zero optimum. The lower bound
+holds already for four sites in a finite metric space.
+\end{theorem}
+
+\paragraph{Proof outline.}
+A serial rule asks one agent to choose the first site and another to choose
+from what remains. The first choice may occupy the best site for the
+second facility. Section~\ref{sec:charges} bounds the cost of this event.
+It also isolates a saving that matters at finite $n$. The agent choosing
+a site incurs no loss from moving to her own favorite among the available
+sites. The triangle-inequality estimate for everyone else would charge
+her for that move.
+
+If every approval is a singleton, we choose the order of the facilities
+to balance the resulting two cost bounds. When some agents approve
+both facilities we also let one such agent choose both sites.
+Sections~\ref{sec:single} and~\ref{sec:mixed} show that this third option
+keeps the guarantee at $R_n$. For the lower bound,
+Section~\ref{sec:voting} gives the precise voting consequence of
+strategyproofness that we need. Section~\ref{sec:lower} uses it on a
+four-site star. The weights on its test profiles balance the two possible
+outcomes at the central conflict, just as the probabilities of the two
+serial orders balance the upper bound.
+
+\section{How much does each choice cost?}\label{sec:charges}
+
+Let $A,B,D$ be the groups approving only facility 1, only facility 2 and
+both facilities, respectively. Write $a,b,c$ for their sizes, so that
+$n=a+b+c$. Fix any feasible comparison pair $(o_1,o_2)$ and abbreviate
+$d(x_i,t)$ by $d(i,t)$. Split the comparison cost into four terms
+\[
+ X=\sum_{i\in A}d(i,o_1),\qquad
+ Y=\sum_{i\in B}d(i,o_2),\qquad
+ Z_j=\sum_{i\in D}d(i,o_j)\quad (j=1,2).
+\]
+Write $S=X+Y+Z_1+Z_2$. We shall bound half the expected excess
+$(\E[\SC(x,w)]-S)/2$. This removes a common factor of two from the
+distance estimates. The desired coefficient of each comparison term is
+\begin{equation}\label{eq:L}
+ L_n=\frac{R_n-1}{2}=1+\frac{h\lo-n}{h^2+\lo^2}.
+\end{equation}
+
+Use the three components of Mixed-Dictator~\cite[\S4.2.2, p.~20]{kv},
+with a fixed order for ties. Each rule is used only when all its sampling
+groups are nonempty.
+\begin{itemize}
+\item $T_1$ draws a uniform agent $i$ from $A$ and places facility 1 at
+her nearest site. It independently draws a uniform $j$ from $B\cup D$
+and places facility 2 at her nearest remaining site.
+\item $T_2$ interchanges the two labels and the two singleton groups.
+\item $P$ draws a uniform agent $i$ from $D$ and takes her two nearest
+distinct sites. An independent fair coin assigns the labels.
+\end{itemize}
+Each fixed draw is strategyproof. A first serial representative cares only
+about the first site. The second representative faces a menu independent
+of her report. If she approves the first facility, its cost to her is
+already fixed. Under $P$ the representative minimizes her sum of distances,
+and she is indifferent to the assignment of labels. Unselected agents do
+not influence the outcome.
+
+\begin{lemma}[Representative savings]\label{lem:charges}
+Put $u_k=1-1/k$ for positive integers $k$. For each rule, half the expected
+excess is at most the dot product of its row with $(X,Y,Z_1,Z_2)$.
+\[
+\renewcommand{\arraystretch}{1.45}
+\begin{array}{c|cccc}
+ &X&Y&Z_1&Z_2\\ \hline
+ T_1 & (n+c-1)/a & u_{b+c}&0&u_{b+c}\\
+ T_2 & u_{a+c}&(n+c-1)/b&u_{a+c}&0\\
+ P &0&0&\dfrac{4c-4+3a+b}{4c}&\dfrac{4c-4+a+3b}{4c}
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For $T_1$, condition on the representatives $i,j$ and write
+$r=d(i,o_1)$ and $s=d(j,o_2)$. Since $i$ chooses her nearest site,
+$d(o_1,w_1)\le 2r$. She loses nothing relative to $o_1$, and each of the
+other $a+c-1$ approvers of facility 1 loses at most $2r$ on that facility.
+
+Agent $j$ can choose $o_2$ unless $w_1=o_2$. In that event $o_1$ is still
+available and $d(o_1,o_2)\le 2r$. Thus $d(j,w_2)\le s+2r$. The second
+representative loses at most $2r$ on facility 2. Each of the $b+c-1$
+others approving it loses at most $d(o_2,w_2)\le 2s+2r$. Half the total
+excess is therefore at most
+\[
+ (a+c-1)r+(b+c)r+(b+c-1)s.
+\]
+The first row follows from $\E r=X/a$ and $\E s=(Y+Z_2)/(b+c)$.
+Interchanging the labels gives the second row.
+
+For $P$, put $r=d(i,o_1)$ and $s=d(i,o_2)$. The sum of the two chosen
+distances from $i$ is at most $r+s$. The representative incurs no loss.
+For another member of $D$, the total increase is at most
+$d(o_1,w_1)+d(o_2,w_2)\le 2(r+s)$ by routing each distance through $i$.
+A member of $A$ loses at most $r+(r+s)/2$ on average over the two
+orientations. A member of $B$ loses at most $s+(r+s)/2$. Thus the expected
+excess conditional on $i$ is at most
+\[
+ 2(c-1)(r+s)+\frac{a(3r+s)+b(r+3s)}{2}.
+\]
+Divide by two and use $\E r=Z_1/c$ and $\E s=Z_2/c$.
+\end{proof}
+
+\section{Singleton approvals and two-agent instances}\label{sec:single}
+
+If only one facility has approvers, select a uniform agent and place that
+facility at her nearest site. Put the unused facility at any remaining
+site. Fixing the agent gives a strategyproof rule. As in
+Lemma~\ref{lem:charges}, the selected agent loses nothing and the other
+$n-1$ agents each lose at most twice her distance to the comparison site.
+Half the expected excess is at most $u_n S$. We have $u_n\le L_n$ because
+\[
+ n(h\lo-n)+(h^2+\lo^2)=(n-2)h\lo\ge0.
+\]
+
+Suppose now that $c=0$ and both $a,b$ are positive. Give $T_1$ probability
+$p$ and $T_2$ probability $1-p$. The two nonzero coefficients in the
+mixture are $(a-1+pb)/a$ and $(b-1+(1-p)a)/b$. One increases with $p$ and
+the other decreases. Equating them gives
+\begin{equation}\label{eq:serial}
+ p=\frac{a^2-a+b}{a^2+b^2},\qquad
+ 1-p=\frac{b^2-b+a}{a^2+b^2}.
+\end{equation}
+Both probabilities are positive. The common coefficient is
+$1+(ab-n)/(a^2+b^2)$. At fixed $n$ the fraction is nondecreasing in $ab$,
+since the derivative of $(t-n)/(n^2-2t)$ has numerator $n(n-2)$.
+The largest product of the two integer counts is $h\lo$, so both
+coefficients are at most $L_n$.
+
+For $n=2$ the target is $L_2=1/2$. If both agents approve both facilities,
+the last row in Lemma~\ref{lem:charges} suffices. If one approves both and
+the other approves just one, let the former choose her two nearest sites.
+The latter chooses which of the two gets her approved label. This is
+strategyproof because the former is indifferent to the labels and the
+latter has a fixed menu. Let $r,s$ denote the first agent's distances to
+the two comparison sites, with $r$ referring to the label approved by the
+second agent. The first loses nothing. Among the chosen sites is one at
+distance at most $\min(r,s)$ from the first agent. Comparing with that
+site, the second agent loses at most $r+\min(r,s)\le r+s$. The total
+cost is at most $2S$.
+
+\section{When some agents approve both facilities}\label{sec:mixed}
+
+For $c\ge1$ and $n\ge3$, our goal is to choose three nonnegative weights
+so that each of the four columns in Lemma~\ref{lem:charges} has weighted
+average at most $L_n$. These are four linear inequalities in the
+unnormalized weights. A feasible choice suffices. Section~\ref{sec:lower}
+will show that the singleton profiles alone already force the factor
+$R_n$.
+
+We retain the relative weights of the two serial rules
+from~\cite[equation~(7), p.~20]{kv} and change the weight of the pair
+rule. A factor of $a$ in the weight of $T_1$ cancels the denominator
+of its first coefficient. A factor of $c$ does the same for the pair
+rule. We include a term linear in $c$ to increase the share of this
+rule at small populations, where $L_n$ lies furthest below $3/2$.
+Give $T_1,T_2,P$ respective weights
+\begin{equation}\label{eq:weights}
+ U=4a(a+2c),\qquad V=4b(b+2c),\qquad W=3c(n+4c+4).
+\end{equation}
+Normalize by $T=U+V+W>0$. An empty first group has zero weight and its
+serial rule is omitted.
+
+\begin{lemma}[The four coefficient inequalities]\label{lem:mixture}
+For the mixture in~\eqref{eq:weights}, every applicable coefficient in
+Lemma~\ref{lem:charges} averages to at most $L_n$.
+\end{lemma}
+
+\begin{proof}
+Let $M_X,M_Y,M_1,M_2$ denote the four weighted column sums before
+normalization. By symmetry it suffices to check
+\begin{align*}
+ M_X &=4(a+2c)(n+c-1)+4b(b+2c)u_{a+c},\\
+ M_1 &=4b(b+2c)u_{a+c}+\tfrac34(n+4c+4)(4c-4+3a+b).
+\end{align*}
+For $a=0$ the term $X$ is zero, so even the displayed extension of $M_X$
+to this case is harmless.
+
+For $3\le n\le5$ the following table gives the maxima after division by
+$T$. To reproduce each row, take $c=1,\dots,n$ and $a=0,\dots,n-c$,
+set $b=n-a-c$, and substitute in the two formulas above. Interchanging
+$a$ and $b$ already occurs in these loops. The reported maxima also hold
+if absent singleton terms are omitted.
+\[
+\begin{array}{c|c|c|c|c}
+ n&\text{count triples}&\max\{M_X/T,M_1/T\}&\text{one maximizing }(a,b,c)&L_n\\\hline
+ 3&6&99/130&(2,0,1)&4/5\\
+ 4&10&9/10&(2,1,1)&1\\
+ 5&15&304/309&(2,2,1)&14/13
+\end{array}
+\]
+
+For larger populations we compare the weighted sums first with
+$3T/2$, the limiting target. We then show that the saving on each
+column covers the finite correction $(3/2-L_n)T$. Put $\Delta=a-b$.
+Equations~\eqref{eq:main}--\eqref{eq:L} and~\eqref{eq:weights} give
+\[
+ \frac32-L_n\le \frac2n+\frac1{n^2},\qquad
+ T=2n^2+7cn+6c^2+2\Delta^2+12c.
+\]
+Consequently, for $n\ge6$,
+\begin{align*}
+ (3/2-L_n)T
+ &\le 4n+2+14c+
+ \frac{12c^2+31c+4\Delta^2}{n}+
+ \frac{6c^2+12c+2\Delta^2}{n^2}\\
+ &\le 4n+2+20c+3c^2+\Delta^2=:H .
+\end{align*}
+Indeed, using $n\ge6$ in the two denominators bounds the coefficients
+of $c,c^2,\Delta^2$ by $39/2,13/6,13/18$, respectively.
+
+\paragraph{Singleton column.}
+Expansion gives
+\[
+ \tfrac32T-M_X =
+ 2\Delta^2+\tfrac12 cn+6c^2+26c+4a+\frac{4b(b+2c)}{a+c}.
+\]
+The last two terms sum to $4(n-c)+4b(c-\Delta)/(a+c)$. This is at
+least $4(n-c)-4|\Delta|$, since $b/(a+c)\le1$ whenever $\Delta>c$.
+It follows that
+\[
+ \tfrac32T-M_X-H
+ \ge \Delta^2-4|\Delta|+\tfrac12 cn+3c^2+2c-2
+ \ge -4+3+3+2-2>0 .
+\]
+
+\paragraph{Double-approval column.}
+For the first label the corresponding expansion is
+\begin{align*}
+ \tfrac32T-M_1
+ &=\tfrac{15}4 a^2+\tfrac54 b^2-3ab+\tfrac94 ac+\tfrac74 bc\\
+ &\qquad+\tfrac{15}2c^2-6a+21c+12+\frac{4b(b+2c)}{a+c}.
+\end{align*}
+The last term is at least $4b-a-c$ because the remainder after
+clearing the denominator is $(2b-a-c)^2+8bc$. Subtracting $H$ yields
+\[
+ \tfrac32T-M_1-H
+ \ge Q+\tfrac94 ac+\tfrac74 bc+\tfrac92 c^2-11a-4c+10,\qquad
+ Q=\tfrac{11}4a^2+\tfrac14b^2-ab.
+\]
+Since $c\ge1$, this is at least
+$Q-35a/4+7b/4+21/2$.
+If $b\le a$, then $Q-2a^2=(a-b)(3a-b)/4\ge0$, and
+$2a^2-35a/4\ge-1225/128>-21/2$.
+If $b\ge a$, then $Q-7a^2/4=(b-2a)^2/4\ge0$, and
+$7a^2/4-7a\ge-7$. This proves the second inequality and hence
+all four by symmetry.
+\end{proof}
+
+In each case half the expected excess is at most $L_n S$. Taking the
+comparison pair to be optimal gives the upper bound in
+Theorem~\ref{thm:main}, including the case $\OPT(x)=0$.
+
+\section{A voting lemma on the report domain}\label{sec:voting}
+
+For the lower bound we hold one group fixed and vary the positions of
+the agents in the other. When the latter group approves just one
+facility, its reports determine a single winning site. We need a weak
+consequence of the Gibbard--Satterthwaite theorem~\cite{gibbard,sat}.
+We give a direct proof because the inputs here are positions, and many
+positions may induce the same ranking.
+
+\begin{lemma}[A decisive voter for a pair]\label{lem:decisive}
+Consider a deterministic strategyproof choice of one site by a finite
+nonempty set of voters. Reports induce strict rankings of a finite set
+of sites, and each voter can independently realize any strict ranking.
+Let $E$ be the range and suppose $|E|\ge3$. If everyone puts $x$ first
+in $E$, then $x$ wins. Moreover, for each ordered pair of distinct sites
+$x,y\in E$, some voter $i$ can ensure that $x$ wins by putting $x$ first
+in $E$ whenever every other voter prefers $x$ to all sites in
+$E\setminus\{x,y\}$.
+\end{lemma}
+
+\begin{proof}
+Suppose the winner is $x$. Change a single report while preserving
+each comparison in which that voter put $x$ above a site in $E$. A
+change of winner to $y$ would require this voter to prefer
+$x$ to $y$ at the old report and $y$ to $x$ at the new report, by strategyproofness
+in both directions and strictness. This contradicts preservation. Applying
+this argument one voter at a time allows simultaneous changes with the
+same property. Starting at a profile that elects $x$ proves unanimity.
+Also, no site $z$ can win if everyone prefers $x\in E$ to $z$. Otherwise
+moving $x$ to first and $z$ to second for everyone preserves $z$, contrary
+to unanimity.
+
+For distinct $x,y\in E$, say that a coalition $S$ \emph{wins $x$ against
+$y$} if some profile elects $x$ although every voter outside $S$ prefers
+$y$ to $x$. There is no condition on reports inside $S$ in this definition.
+The full set wins and the empty set cannot win.
+
+The key consequence is that $y$ cannot be elected at \emph{any} profile
+where every voter in a winning $S$ prefers $x$ to $y$. To see this,
+fix a common target profile in which voters in $S$ rank $x,y$ first and
+second, and the others rank $y,x$ first and second. Moving to it from
+the witness to the win preserves $x$. Moving to the same target from
+a putative profile electing $y$ would preserve $y$. This is impossible.
+
+We next show how a singleton win changes when we replace one of the two
+sites by a third site $z\in E$. In all the profiles below, voters put
+the sites outside the displayed triple last.
+Suppose $\{i\}$ wins $x$ against $y$.
+\begin{itemize}
+\item Give $i$ the ranking $x\succ y\succ z$ and all others
+$y\succ z\succ x$. Site $y$ is blocked by the singleton win and
+$z$ is unanimously below $y$. Thus $x$ is elected, showing that
+$\{i\}$ wins $x$ against $z$.
+\item Give $i$ the ranking $z\succ x\succ y$ and all others
+$y\succ z\succ x$. Again $y$ is blocked, and $x$ is unanimously
+below $z$. Thus $\{i\}$ wins $z$ against $y$.
+\end{itemize}
+
+Now suppose $S$ wins $x$ against $y$. We prove that some singleton
+does so, by induction on $|S|$ for all ordered pairs. Since $S$ is
+nonempty, choose $i\in S$ and a third site $z\in E$. Use the profile
+\[
+ \begin{array}{c|c}
+ \text{voters}&\text{first three sites}\\ \hline
+ i&x\succ y\succ z\\
+ S\setminus\{i\}&z\succ x\succ y\\
+ \text{outside }S&y\succ z\succ x
+ \end{array}
+\]
+Site $y$ is blocked by $S$. If $x$ wins, every voter except $i$ prefers
+$z$ to $x$, so $\{i\}$ wins $x$ against $z$. The first replacement
+above changes the opponent to $y$. If $z$ wins, everyone outside
+$S\setminus\{i\}$ prefers $y$ to $z$. This smaller coalition wins
+$z$ against $y$, so by induction some singleton does too. The second
+replacement changes $z$ to $x$. No other site can win since all remaining
+sites are unanimously below $x$.
+
+Apply the induction to the full voter set. The resulting singleton
+blocks $y$ when its voter puts $x$ first, and under the stated condition
+on the other voters all remaining competitors
+are unanimously below $x$. This proves the lemma.
+\end{proof}
+
+\section{Four sites give a matching lower bound}\label{sec:lower}
+
+For every positive split $a+b=n$ with $c=0$, we prove that the ratio
+guaranteed by~\eqref{eq:serial} is optimal even with this approval
+pattern fixed. We adapt the star in~\cite[Theorem~4.12]{kv}. The idea
+is to force a conflict over the site nearest the center. In each
+deterministic rule one group can obtain that site against the other,
+and a single voter in this group can force a large cost. The probability
+weights on our tests must allow for either group having this power.
+
+\paragraph{A metric realizing the rankings.}
+Take a center $z$ and four candidate sites $q_0,q_1,q_2,q_3$. Set
+$d(z,q_j)=1+j\eps$ for $0<\eps<1/4$ and use the sum of the two radii
+between distinct sites. For each permutation $\pi$ of $\{0,1,2,3\}$,
+add a point $r_\pi$ where $\pi(j)$ represents the rank of $q_j$,
+starting at zero. Define
+\[
+ d(r_\pi,z)=4,\qquad d(r_\pi,q_j)=4+\frac{\pi(j)}4,\qquad
+ d(r_\pi,r_\sigma)=2\quad(\pi\ne\sigma).
+\]
+Use symmetry and set the diagonal to zero. This gives a 29-point metric.
+The old points form a star and the new points are equidistant. In any
+mixed triple of distinct points, the two distances between old and
+new points differ by at most $3/4$ and sum to at least $8$. The third
+distance lies in $[1,4)$, so all triangle inequalities hold.
+Every point induces a strict order of the sites, and the new points
+realize all such orders.
+
+\paragraph{Which group can obtain $q_0$?}
+Any mechanism with a finite guarantee must incur zero expected cost
+whenever all members of one group are at $q_0$ and all members of the
+other are at one site $q_k$, $k\in\{1,2,3\}$. At each of these six
+profiles the optimum is zero. Since costs are nonnegative, almost every
+deterministic draw assigns both groups their own sites on all six
+profiles. Fix one such draw.
+
+For each group, hold the opposite group at $q_0$. The site assigned
+to the varying group's facility is a strategyproof single-site choice
+because the varying agents care only about this facility. Its range
+contains $q_1,q_2,q_3$. At the profile with all agents at $q_0$, both
+groups have the order
+$q_0\succ q_1\succ q_2\succ q_3$. By Lemma~\ref{lem:decisive}, each
+rule chooses the top site of its range, either $q_0$ or $q_1$.
+The two sites must differ. Exactly one group's range therefore contains
+$q_0$. We call that group \emph{privileged} for this draw.
+
+\paragraph{A test for every voter.}
+In agent $i$'s test, put $i$ at $z$, the rest of her group at $q_2$,
+and the opposite group at $q_0$. Every outcome costs at least $1$ because
+the center is at least that far from all sites. Assigning $i$'s group to
+$q_2$ and the other to $q_0$ shows that the optimum is at most $1+2\eps$.
+The center ranks the sites in index order and the order at $q_2$ is
+$q_2\succ q_0\succ q_1\succ q_3$.
+\begin{itemize}
+\item For the privileged group, apply Lemma~\ref{lem:decisive} with
+$x=q_0$ and $y=q_2$. For at least one test, this group's facility takes
+$q_0$. Its other members pay at least $2$ each to travel from $q_2$ to
+$q_0$. Members of the opposite group live at $q_0$, but their facility
+must be elsewhere and hence costs them at least $2$ each.
+This test costs at least $1+2(n-1)$.
+\item For the other group, delete $q_0$ from both rankings since it
+lies outside the range. The center now puts $q_1$ first, while $q_2$
+puts itself first and $q_1$ second. Apply Lemma~\ref{lem:decisive} with
+$x=q_1$ and $y=q_2$. For at least one test, the group gets $q_1$.
+If its size is $g$, then $g-1$ agents travel from $q_2$ to $q_1$.
+This test costs at least $1+2(g-1)$.
+\end{itemize}
+
+\paragraph{Balancing the tests.}
+Give each test of group 1 mass $s$ and each test of group 2 mass $t$,
+where $as+bt=1$. Beyond the baseline of $1$ on every test, the two groups
+contribute at least $2(a-1)s$ and $2(b-1)t$, respectively.
+Privilege increases this bound by $2bs$ for group 1 or $2at$ for group 2.
+Equalizing the increases gives
+\[
+ bs=at,\qquad s=\frac{a}{a^2+b^2},\qquad t=\frac{b}{a^2+b^2}.
+\]
+Whichever group has the privilege, the weighted cost is at least
+\begin{equation}\label{eq:tests}
+ 1+2\bigl((a-1)s+(b-1)t+bs\bigr)
+ =3+2\frac{ab-n}{a^2+b^2}.
+\end{equation}
+For example, when $(a,b)=(2,1)$ the masses are $2/5,2/5,1/5$ and
+the bound is $13/5$. The matching upper bound uses $T_1$ with probability
+$3/5$ in~\eqref{eq:serial}.
+
+The test masses are independent of the draw. Averaging~\eqref{eq:tests}
+over the mechanism, any factor $r$ valid on all these metrics satisfies
+\[
+ r(1+2\eps)\ \ge\ 3+2\frac{ab-n}{a^2+b^2}.
+\]
+This holds for each positive $\eps<1/4$ even when the mechanism
+depends on the metric. Letting $\eps$ tend to zero proves optimality
+for the fixed split. Taking $a=h$ and $b=\lo$ proves the lower bound in
+Theorem~\ref{thm:main}.
+
+\section{Scope and verification}
+
+The exact guarantee concerns expected social cost in general metrics
+under universal strategyproofness. The maximum individual cost and the
+restriction to the line give separate optimization questions.
+
+The Lean statement \texttt{TwoFacility.Claim} uses the first formula
+in~\eqref{eq:main} and compares expected cost with the stated factor
+times the cost of every feasible pair. It uses finite lotteries.
+These suffice for the upper bound. On the lower-bound instances the
+profile and outcome sets are both finite, so any distribution of
+deterministic rules induces a distribution on finitely many distinct
+tables of outcomes. Thus restricting to finite lotteries loses no
+generality in the lower bound either. The theorem name is
+\texttt{TwoFacility.resolution}. The accompanying verification record
+gives build and audit details.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for literature research, proof
+development, exact arithmetic, Lean formalization and manuscript
+preparation. A separate agent reviewed the anonymized mathematical
+argument and wrote an independent checker.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{kv}
+Panagiotis Kanellopoulos and Alexandros A. Voudouris.
+\emph{Truthful Two-Facility Location with Candidate Locations in Metric
+Spaces}. Preprint, arXiv:2610.18006v1, 13 October 2026.
+\href{https://arxiv.org/abs/2610.18006v1}{doi:10.48550/arXiv.2610.18006}.
+See \S2, pp.~3--4, \S4.2.2, equation~(7) on p.~20, Theorems 4.11 and 4.12 on pp.~23--24, and
+\href{https://arxiv.org/pdf/2610.18006v1\#page=38}{\S5, p.~38}.
+
+\bibitem{kvz}
+Panagiotis Kanellopoulos, Alexandros A. Voudouris and Rongsen Zhang.
+\emph{Truthful two-facility location with candidate locations}.
+Theoretical Computer Science 1024, article 114913, January 2025.
+\href{https://api.crossref.org/works/10.1016/j.tcs.2024.114913}{doi:10.1016/j.tcs.2024.114913}.
+
+\bibitem{gibbard}
+Allan Gibbard. \emph{Manipulation of Voting Schemes: A General Result}.
+Econometrica 41(4), pp.~587--601, 1973.
+\href{https://api.crossref.org/works/10.2307/1914083}{doi:10.2307/1914083}.
+
+\bibitem{sat}
+Mark Allen Satterthwaite. \emph{Strategy-proofness and Arrow's conditions:
+Existence and correspondence theorems for voting procedures and social
+welfare functions}. Journal of Economic Theory 10(2), pp.~187--217, 1975.
+\href{https://api.crossref.org/works/10.1016/0022-0531(75)90050-2}{doi:10.1016/0022-0531(75)90050-2}.
+\end{thebibliography}
+\end{document}
