@@ -7,6 +7,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [No exact Hausdorff gauge for the class of planar Kakeya sets](topics/kakeya-exact/README.md) | Proof of nonexistence and a criterion for all gauges | 🟩 Full · Lean 4.37.1 |
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp asymptotic lower bound for inexactly smooth span methods](topics/inexact-span/README.md) | Proof of the leading constant | 🟩 Full · Lean 4.37.1 |
+| [When to start fresh jobs on parallel machines](topics/turnpike-jobs/README.md) | Proof of the many-machine turnpike conjecture | 🟩 Full · Lean 4.37.1 |
 | [FirstFit reassignments when appointments become fixed](topics/firstfit-freezing/README.md) | Proof of the $O(n\log^2 n)$ bound | 🟩 Full · Lean 4.37.1 |
 | [Whittle indexability fails for multistate monitoring with concave costs](topics/monitoring-index/README.md) | Disproof by a three-state source | 🟩 Full · Lean 4.37.1 |
 | [Finite history suffices for optimal odd-order threshold factors](topics/odd-threshold/README.md) | Proof of Ketcheson’s Conjecture 4.5.1 for every stage bound | 🟩 Full · Lean 4.37.1 |

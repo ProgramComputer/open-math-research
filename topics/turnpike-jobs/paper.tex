@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wt}{\mathrm{wt}}
+\title{When to start fresh jobs on parallel machines\\[4pt]
+\large A sharp turnpike for the two-point makespan problem}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider identical parallel machines and independent jobs of length $1$ or $k+1$. At each integer time the scheduler can preempt a job. Its first unit of processing reveals its length. We prove the turnpike conjecture of Borst, Bruno, Coffman and Phillips for every number $m\ge 2$ of machines. To minimize expected makespan, it is optimal to start $m$ fresh jobs whenever more than $k(m-1)$ remain. The cutoff is sharp as a uniform rule over short-job probabilities for every $k\ge 2$. A comparison of two Bellman values explains the factor $m-1$ and yields a stronger cutoff based on the observed residual lengths. For fixed $m,k$ and short-job probability, the optimal policy needs a table whose size is independent of the initial batch.
+\end{abstract}
+
+\section{The decision and its cost}
+
+Starting a job reveals whether it needs further service. If we wait too long to learn that a job is long, it may finish alone on an otherwise idle system. But the same danger arises when we delay a job already known to be long. Which of these risks should take priority?
+
+Borst, Bruno, Coffman and Phillips~\cite[\S3, Lemmas 3.3--3.4]{bbcp} proved that with two machines one can always start two fresh jobs if at least $k+1$ remain. Their first conjecture in \cite[\S4, p.~11 of the author manuscript]{bbcp} asks for an analogous rule on $m>2$ machines. The rule concerns an optimal next decision. A policy that follows it above the cutoff can change its behavior below it. This is the turnpike property in their question.
+
+The main idea comes from the exchange in their Lemma~3.4. Suppose a scheduler defers one unit of a known job to test a fresh job. How long can the scheduler be forced to carry this extra unit of known work? In each slot when the original schedule serves the known job, it can test at most $m-1$ others. Once it tests a job without serving the known job, the scheduler can use the advance test to recover the deferred unit. Our comparison counts how many tests remain in reserve. It works with simultaneous observations and uses only decisions in the original state space.
+
+We first specify the model and prove this comparison. We then apply it repeatedly in one slot. A boundary construction shows sharpness. Finally we give an exact policy that needs a finite table only when both the number of fresh jobs and the amount of known work are small.
+
+\section{Model and main result}
+
+Let $m\ge 2$ and $k\ge 1$ be integers. All jobs are available initially. Each job independently takes one slot with probability $p\in[0,1]$ and $k+1$ slots otherwise. At any integer time assign one unit of service to each of as many distinct unfinished jobs as possible, up to $m$. The next assignment may use different machines and jobs. Completions are observed at the end of each slot. The objective is the expected time until all jobs have finished.
+
+A fresh job has received no service. We call its first unit a \emph{test}. Its remaining length after the test is a random variable $Y$ with
+\[
+ \Pr(Y=0)=p,\qquad \Pr(Y=k)=1-p.
+\]
+The known residual lengths of jobs that have already run form a multiset $D$. Write $n$ for the number of fresh jobs, $d=\max(D\cup\{0\})$ for the largest known residual and $\wt(D)$ for their sum. Throughout, multiset addition $\uplus$ retains multiplicities and a zero residual is discarded. Write $[j]$ for a single residual $j$ with $[0]=\varnothing$. The state $(n,D)$ is exactly the state in \cite[\S2, p.~2]{bbcp} with $n=n_0$ and $n_i$ copies of $k+1-i$ in $D$ for each $1\le i\le k$.
+
+The least-accrued-time (LAT) decision selects jobs in order of increasing previous service. In particular it selects only fresh jobs when $n\ge m$. We use LAT for a decision and allow an optimal continuation.
+
+\begin{theorem}[Turnpike]\label{thm:main}
+For every $p$ there is a policy minimizing expected makespan from every state that makes the LAT decision whenever
+\begin{equation}\label{eq:cutoff}
+ n > d(m-1).
+\end{equation}
+In particular, if $n\ge k(m-1)+1$, starting $m$ fresh jobs is optimal. For $k=1$ the policy can follow LAT in every state.
+\end{theorem}
+
+The discrete conditional probability of completion at the next service can start at $p$, fall to zero and rise to one when $0<p<1$ and $k>1$. Thus the monotone-hazard scheduling result of Weber~\cite{weber} does not cover the general case.
+
+\subsection*{The Bellman equation}
+
+For $r\ge0$ let $T_r$ be the multiset of positive residuals from $r$ independent tests. In particular $T_0=\varnothing$. Each use of an additional test takes an independent draw. Let $A$ be a submultiset of $D$ selected for service, and let $D_A$ denote the result of reducing each selected residual by one. Write $|D|$ for the number of jobs in $D$. A feasible action has
+\[
+ 0\le r\le n,\qquad A\subseteq D,\qquad r+|A|=\min(m,n+|D|).
+\]
+Here and below the subset condition respects multiplicity. The value $V(n,D)$ equals zero at the empty state. In every other state,
+\begin{equation}\label{eq:bell}
+ V(n,D)=1+\min_{r,A}\E V(n-r,D_A\uplus T_r).
+\end{equation}
+Indeed the fresh jobs still have independent original laws. The next state has the distribution on the right, and the integer
+\[
+ H(n,D)=(k+1)n+\wt(D)
+\]
+decreases by at least one on every possible transition. A test adds at most $k$ units of residual work and removes a fresh job counted at $k+1$. Serving a known job removes one unit. Induction on $H$ now gives \eqref{eq:bell} and shows that picking a minimizing action in every state defines a single optimal policy. In particular, an extra label used to distinguish equal residuals in a proof is unnecessary in the policy.
+
+\section{An early test and a deferred unit}
+
+Suppose two states agree except that one has already tested a job, at the cost of leaving an extra unit on a marked known job. On the side with the early test the scheduler sees its outcome. In the comparison we average the optimal value over that outcome.
+
+\begin{lemma}[One test in advance]\label{lem:advance}
+Let $R$ be any multiset of known residuals. Suppose $0\le j<k$ and $n>j(m-1)$. Then
+\begin{equation}\label{eq:advance}
+ \E V(n-1,R\uplus[j+1]\uplus[Y])\ \le\ V(n,R\uplus[j]).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use strong induction on $H(n,R\uplus[j])$, the rank on the right. Call the residual $j$ the marked job, absent on the right if $j=0$. The extra unit on the left gives the marked job residual $j+1$. We keep the residual $[Y]$ separate even if it equals some other job's length.
+
+First suppose the right state has fewer than $m$ jobs. Then $j=0$, since $j\ge1$ implies $n\ge m$. The left state has at most one more job, hence at most $m$. Every job can run in every slot until completion. Couple the first fresh job on the right, of length $1+Y$, to the two residuals $[1]$ and $[Y]$ on the left. Their larger length is at most $1+Y$. Give all other jobs the same lengths. The remaining makespan on the left is at most the one on the right for each outcome.
+
+Now let the right state have at least $m$ jobs. Choose an optimal action there, with $r$ tests and selected jobs $A$ from $R$, possibly also serving the marked job. We compare to feasible full actions on the left. In these actions the scheduler can leave the early residual $[Y]$ untouched. Denote the new residuals from the right tests by $T_r$.
+
+\medskip
+\noindent\textbf{The right action serves the marked job.}
+Here $j\ge1$ and $r\le m-1$. Thus
+\[
+ n-r>(j-1)(m-1)\ge 0.
+\]
+There are enough fresh jobs to make the same $r$ tests on the left. Serve the marked job and $A$ there as well. For each realization of the new tests put $R'=R_A\uplus T_r$. The right and left successors have respective states
+\[
+ (n-r,R'\uplus[j-1]),\qquad
+ (n-r-1,R'\uplus[j]\uplus[Y]).
+\]
+The early outcome $Y$ is independent of $T_r$. Conditional on $T_r$, the induction hypothesis for $n-r,j-1,R'$ compares these successors. The rank of the right successor is strictly smaller because a slot has elapsed.
+
+\medskip
+\noindent\textbf{The right action skips the marked job and tests at least one job.}
+On the left, serve $A$ and the marked job and make $r-1$ tests. This uses exactly $m$ machines. The left successor has $n-r$ fresh jobs and known residuals
+\[
+ R_A\uplus[j]\uplus[Y]\uplus T_{r-1}.
+\]
+Averaging over the early test and the new independent tests gives precisely the right successor law, since $[Y]\uplus T_{r-1}$ has the law of $T_r$.
+
+\medskip
+\noindent\textbf{The right action serves only jobs in $R$.}
+Copy it on the left. There are no new tests. Apply induction with $n,j$ unchanged and $R$ replaced by $R_A$, whose weight has decreased by $m$.
+
+In each case the comparison uses actions available before any new outcome is seen. By \eqref{eq:bell} the optimal left value for each early outcome is bounded by the cost of the exhibited action with optimal continuation. Averaging and adding one slot on both sides gives \eqref{eq:advance}.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $D$ is empty the only action is LAT. Otherwise \eqref{eq:cutoff} gives $n\ge m$. Consider a minimizing action with $r<m$ tests, so some selected known job has residual $h$ with $1\le h\le d$. Exchange its unit of service for an additional test. Condition on the outcomes of the original $r$ tests. Write $R$ for all known residuals after the original action except the remaining $[h-1]$ of this job, retaining all newly observed tails.
+
+The original continuation value is $V(n-r,R\uplus[h-1])$. The new one, averaged over its extra test, is
+\[
+ \E V(n-r-1,R\uplus[h]\uplus[Y]).
+\]
+Since $r\le m-1$,
+\[
+ n-r > (d-1)(m-1)\ge(h-1)(m-1).
+\]
+Lemma~\ref{lem:advance} shows that the exchange cannot increase the expected continuation value. The exchange was chosen before any test outcome and is feasible because $r<m\le n$. Its action is again minimizing. Repeat until $r=m$.
+
+If $k=1$ and $n<m$, an action testing fewer than $n$ jobs necessarily serves a known job of residual one. The same exchange applies with $h=1$ since $n-r>0$. Continue until all fresh jobs are served. All known jobs tie for the remaining places. Finally choose the indicated minimizing action at every applicable state and any minimizing action elsewhere, as justified by \eqref{eq:bell}.
+\end{proof}
+
+\section{Where the rule can fail}
+
+\begin{proposition}[Sharpness]\label{prop:sharp}
+For each $m\ge2$ and $k\ge2$ there is a probability $0<p<1$ for which LAT is strictly suboptimal at $n=k(m-1)$ and $D=[k]$. The state occurs with positive probability from an initially fresh batch under every policy.
+\end{proposition}
+
+\begin{proof}
+Here $n\ge m$. If all remaining tests are short, a policy that runs the known job in each of the next $k$ slots can use the other $m-1$ machines to finish exactly $n$ jobs in that time. To specify this policy from state alone, select a longest known job whenever one is present. Fill the other machines with fresh jobs first, then with any remaining jobs. Along the all-short path there is only one known job until it finishes. LAT in the first slot forces completion of the known job no earlier than time $k+1$, regardless of continuation.
+
+On any outcome the priority policy uses at most $B=(k+1)n+k$ slots. The probability of any long fresh job is at most $n(1-p)$. The priority policy has expected makespan at most $k+Bn(1-p)$, strictly less than $k+1$ for $p=1-1/(2Bn)$. Start with $n+m$ fresh jobs. The first slot necessarily tests $m$ jobs, and exactly one is long with probability $m(1-p)p^{m-1}>0$. This gives the required state.
+\end{proof}
+
+For example, with three machines and $k=2$, four fresh jobs can exactly fill two slots on the other two machines while the known job runs. For a numerical illustration, take $p=2/3$. In the next slot, test all remaining fresh jobs and fill the other places with the longest known jobs. Then serve the longest jobs first. For all 16 length patterns this continuation attains the known-length bound of Lemma~\ref{lem:known} from the second slot on. To reproduce the calculation, suppose the first slot tests $r$ jobs, of which $a$ are long, and $b$ of the $4-r$ untested jobs are long. At the start of slot two the actual lengths are $r-1$ for the original known job, $a$ copies of $2$, $b$ copies of $3$ and $4-r-b$ copies of $1$. Taking the larger of their maximum and their total divided by three rounded up, and averaging over $b$, gives the following conditional continuation times.
+\[
+\begin{array}{c|cccc}
+& a=0&a=1&a=2&a=3\\\hline
+r=2 &19/9&23/9&28/9&--\\
+r=3 &7/3&7/3&3&10/3
+\end{array}
+\]
+Averaging over $a$ and including the first slot gives $277/81$ and $95/27$. Testing three jobs costs an extra $8/81$ in expectation.
+
+Now add a fifth fresh job. Suppose the first slot serves the known job and tests two fresh ones. The exchange replaces service on the known job by a third test. The right state of Lemma~\ref{lem:advance} then has three fresh jobs and $j=1$. As long as the marked job is being served it can overlap with at most two of the three remaining tests. At least one test must occur without it, which gives the new policy room to restore the deferred unit. This argument allows any combination of outcomes of the two tests common to the original and modified actions.
+
+\section{A table independent of the initial batch}
+
+Theorem~\ref{thm:main} bounds the number of fresh jobs at states requiring further decisions. The number of known jobs is still unbounded. Sufficient known work removes the need to optimize in those states as well. A comparable goal of representing optimal decisions independently of the job count occurs for nonpreemptive jobs with exponential running times on uniform processors in Coffman, Flatto, Garey and Weber~\cite{cfgw}.
+
+\begin{lemma}[Known lengths]\label{lem:known}
+When all jobs have known residuals $D$, serving the longest remaining jobs first finishes in $\max\{d,\lceil \wt(D)/m\rceil\}$ slots.
+\end{lemma}
+\begin{proof}
+Both terms are lower bounds. Let their maximum be $L>0$. At most $m$ jobs have length $L$, so all such jobs are served. Every remaining length is then at most $L-1$. With at least $m$ jobs the remaining work is at most $mL-m$. With fewer jobs the same bound follows from the new maximum. Induction on $L$, starting with the empty state, proves the assertion.
+\end{proof}
+
+This is the integer-slot form of the classical preemptive makespan bound associated with McNaughton~\cite{mcn}, and extends \cite[Lemma~2.1]{bbcp} to $m$ machines.
+
+\begin{proposition}\label{prop:table}
+When $\wt(D)\ge mk$, LAT followed at every slot finishes in the minimum time attainable with full knowledge of all lengths, for every outcome. Consequently, for fixed $m,k,p$, an optimal policy can use a table confined to
+\[
+ 0\le n\le k(m-1),\qquad \wt(D)<mk .
+\]
+\end{proposition}
+
+\begin{proof}
+Write $n=am+b$ with $0\le b<m$. The first $a$ full test slots preserve the initial known work. If $b>0$, test the last $b$ jobs and give $m-b$ assignments to known jobs of largest residual. At least $m$ known jobs were available because each has length at most $k$. This completes the tests without an idle machine. Let $s$ be the total number of slots spent testing.
+
+The remaining known work $W$ is at least $mk-(m-1)>m(k-1)$, even if all the tests were short. Every remaining length is at most $k$. LAT now selects the largest residuals, so by Lemma~\ref{lem:known} it takes exactly $\lceil W/m\rceil$ more slots. The total $s+\lceil W/m\rceil$ equals the lower bound from the realized workload $ms+W$.
+
+Use this rule whenever $\wt(D)\ge mk$, and Theorem~\ref{thm:main} whenever $n>k(m-1)$. Where they overlap both prescribe LAT. The remaining states have fewer than $mk$ known jobs with lengths from $1$ to $k$, so each of the $k$ residual counts lies between $0$ and $mk-1$. The number of entries is at most $(k(m-1)+1)(mk)^k$. To compute their optimal actions by \eqref{eq:bell}, successors with known work at least $mk$ can be valued directly by averaging the workload bound just proved. Other successors stay in the table and have lower rank. This bound counts decisions. It assumes exact comparisons of finitely many action costs at the specified $p$. Rational $p$ permits rational arithmetic. The count excludes the storage of the current state, whose job counters can be arbitrarily large.
+\end{proof}
+
+\section{Scope and credits}
+
+The result addresses the first question in \cite[\S4]{bbcp}. For lengths $a,b$ with $1<a<b$, a first unit need not reveal the length. Lemma~\ref{lem:advance} uses that revelation and leaves the separate question for $a,b$ open here.
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Turnpike.resolution} proves \texttt{Turnpike.Claim} for $m>2$, including the work horizon and the existence of a single optimal state policy with the uniform cutoff. The state-dependent refinement, sharpness and finite decision table are proved here on paper.
+
+ProgramComputer used OpenAI Codex to screen the literature, develop the Bellman comparison, check small states and prepare the manuscript and formalization. Separate Codex sessions reviewed the argument and verification scope. Borst, Bruno, Coffman and Phillips supplied the two-machine theorem, its early-test exchange and the conjectured cutoff. The proof above does not depend on the finite checks.
+
+\begin{thebibliography}{9}
+\bibitem{bbcp}
+S. Borst, J. Bruno, E. G. Coffman Jr and S. Phillips,
+Scheduling two-point stochastic jobs to minimize the makespan on two parallel machines,
+\emph{Probability in the Engineering and Informational Sciences} \textbf{11} (1997), 95--105.
+\href{https://doi.org/10.1017/S0269964800004708}{doi:10.1017/S0269964800004708}.
+Section, lemma and page references use the
+\href{https://www.ee.columbia.edu/~egc/webpapers/Two-Atom.pdf\#page=12}{author manuscript}
+(accessed 29 December 2026, conjecture on printed p.~11).
+
+\bibitem{cfgw}
+E. G. Coffman Jr, L. Flatto, M. R. Garey and R. R. Weber,
+Minimizing expected makespans on uniform processor systems,
+\emph{Advances in Applied Probability} \textbf{19} (1987), 177--201.
+\href{https://doi.org/10.2307/1427379}{doi:10.2307/1427379}.
+
+\bibitem{mcn}
+R. McNaughton, Scheduling with deadlines and loss functions,
+\emph{Management Science} \textbf{6} (1959), 1--12.
+\href{https://api.crossref.org/works/10.1287/mnsc.6.1.1}{doi:10.1287/mnsc.6.1.1}.
+
+\bibitem{weber}
+R. R. Weber, Scheduling jobs by stochastic processing requirements on parallel machines to minimize makespan or flowtime,
+\emph{Journal of Applied Probability} \textbf{19} (1982), 167--182.
+\href{https://doi.org/10.2307/3213926}{doi:10.2307/3213926}.
+\end{thebibliography}
+\end{document}
