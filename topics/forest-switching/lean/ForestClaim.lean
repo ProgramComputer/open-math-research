@@ -1,3 +1,4 @@
+import DelayClaim
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-! Van Oyen and Teneketzis (1994), §2 and §3.2. Deterministic unit
@@ -68,10 +69,13 @@ def upward (π : State → Node) : Prop :=
     (∀ i, i ≠ j → lengthAt s i = lengthAt t i) →
     π s = j → π t = j
 
-def Claim : Prop :=
+def FeeClaim : Prop :=
   0 < rate ∧ feasible start winner ∧ cost start winner = 83605/2048 ∧
   (∀ w, feasible start w → w ≠ winner → 83606/2048 ≤ cost start w) ∧
   ¬ ∃ (π : State → Node) (w : List Node), upward π ∧ feasible start w ∧
     follows π start w ∧ ∀ v, feasible start v → cost start w ≤ cost start v
+
+/-- A forced reversal for each objective, under one fixed start per objective. -/
+def Claim : Prop := FeeClaim ∧ Delay.Claim
 
 end Forest

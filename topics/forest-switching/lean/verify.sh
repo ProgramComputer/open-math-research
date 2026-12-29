@@ -14,12 +14,15 @@ build() {
     "$tools/lean" -DwarningAsError=true -s 64000 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a build.log
   done
 }
-build ForestClaim
+build DelayClaim ForestClaim
 "$tools/leanexport" ForestClaim -- Forest.Claim > statement.ndjson
 rc=0
 build Tree || rc=1
 build Choices || rc=1
 build Discount || rc=1
+build DelaySteps || rc=1
+build DelayTable || rc=1
+build DelayProof || rc=1
 build Resolution || rc=1
 if [[ $rc != 0 ]]; then exit "$rc"; fi
 
