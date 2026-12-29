@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\Span}{\mathrm{span}}
+\title{The sharp leading constant for subgradient span\\methods under inexact smoothness}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Zoll and Grimmer gave a first-order method for convex objectives whose quadratic upper model allows an additive tolerance. They asked whether the leading coefficient of its error bound can be improved. We prove their Conjecture~4.4 by constructing, for each horizon, a single function and oracle that force every subgradient span method to incur at least the proposed asymptotic error. The function is a maximum of affine functions with a quadratic penalty on the mixing weights. The penalty on each coordinate is small enough to hide later coordinates and large enough to give the required global upper model. An explicit finite-horizon factor tends to one uniformly over all exponents.
+\end{abstract}
+
+\section{How much can a method learn from past subgradients?}
+
+In a subgradient span method, each query adds at most one new direction to the space in which the method can move. This suggests a difficult objective. Make each query reveal only the next coordinate and keep the objective far above its minimum until all coordinates have been reached. A maximum of coordinate functions can do this, since an oracle may select just one of several active slopes. Smoothing such a maximum poses a problem. Its gradient can combine many slopes, revealing directions that were supposed to remain hidden.
+
+We control this effect by spacing the coordinate functions vertically and choosing how strongly to smooth each one. The spacing and the strength of smoothing must be balanced to recover the precise leading coefficient. We first state the model and the proposed coefficient.
+
+\paragraph{Model.}
+All norms are Euclidean. Fix $\kappa,D>0$ and $q\in[0,1]$. Following Zoll and Grimmer~\cite[(1.4), p.~2]{zg}, a convex function $f\colon\R^d\to\R$ is \emph{inexactly smooth} with $L(\delta)=\kappa/\delta^q$ if
+\begin{equation}\label{eq:model}
+ f(y)\le f(x)+\ip{z}{y-x}+\frac{\kappa}{2\delta^q}\norm{y-x}^2+\delta
+\end{equation}
+for every $x,y\in\R^d$, $z\in\partial f(x)$ and $\delta>0$. Here $z\in\partial f(x)$ means that $f(w)\ge f(x)+\ip{z}{w-x}$ for every $w$. At $q=0$ we also impose~\eqref{eq:model} at $\delta=0$ by continuity. For $q>0$ the coefficient at $\delta=0$ is infinite, with no further restriction. The oracle returns exact subgradients. The tolerance concerns only the upper model.
+
+Let $N\ge0$ be an integer and let $x_0$ be the starting point. A fixed oracle is a map $g$ with $g(x)\in\partial f(x)$ for every $x$. The span condition of~\cite[\S4, pp.~13--14]{zg} is
+\begin{equation}\label{eq:span}
+ x_n-x_0\in\Span\{g(x_i):0\le i<n\},\qquad 1\le n\le N.
+\end{equation}
+This permits arbitrary choices of coefficients at every step. The instance must admit a minimizer $x_*$ with $\norm{x_*-x_0}\le D$.
+
+\paragraph{Question.}
+Put $m=N+1$ and define
+\begin{equation}\label{eq:bench}
+ p=\frac{1-q}{1+q},\qquad
+ K_q=\frac{(1+q)^{-p}}{q^{q/(1+q)}},\qquad
+ B_m=K_q\,\frac{\kappa^{1/(1+q)}D^{2/(1+q)}}{m^{(2-q)/(1+q)}}.
+\end{equation}
+We use $0^0=1$ for powers of $q$ at $q=0$, as given by continuity. Zoll and Grimmer~\cite[Theorem~4.3, pp.~18--19]{zg} give a method with worst-case gap at most $(1+o(1))B_m$ for fixed parameters. In \href{https://arxiv.org/pdf/2606.01505v2\#page=19}{Conjecture~4.4} they ask whether for every $d\ge N+2$ and every $x_0$ there is one instance and oracle forcing a gap at least $(1+o(1))B_m$ for \emph{all} methods satisfying~\eqref{eq:span}.
+
+\begin{theorem}\label{thm:main}
+For every $\kappa,D>0$, $0\le q\le1$, $N\ge0$, $d\ge N+1$ and $x_0\in\R^d$, there are a convex function satisfying~\eqref{eq:model}, a minimizer $x_*$ at distance $D$ from $x_0$, and a fixed oracle $g$ such that every sequence satisfying~\eqref{eq:span} obeys
+\begin{equation}\label{eq:lb}
+ f(x_N)-f(x_*)\ \ge\
+ \frac{1-1/(2m)}{(1+1/\sqrt m)^2}\,B_m .
+\end{equation}
+\end{theorem}
+
+Call the factor multiplying $B_m$ in~\eqref{eq:lb} $R_m$. It tends to one independently of $q$. In the notation of the conjecture, the coefficient is $K_qR_m=K_q+K_q(R_m-1)$. The error term tends to zero uniformly since $q\log q\to0$ as $q\downarrow0$, so $K_q$ extends continuously to the compact interval $[0,1]$. Thus the theorem proves the proposed asymptotic lower bound in a dimension one smaller than required. It does not determine the exact optimum at a fixed horizon for $0<q<1$.
+
+\paragraph{Precedents and proof outline.}
+At $q=0$ Kim and Fessler~\cite[Theorem~2]{kf} gave the optimized gradient method and Drori~\cite[Theorem~3]{drori} gave a matching lower bound for deterministic first-order methods. In Drori's theorem the instance may depend on the method. Here one function and oracle must work for all span methods. At $q=1$, Zoll and Grimmer~\cite[Theorem~4.2, p.~17]{zg} give the exact bound $\sqrt\kappa D/\sqrt m$ for subgradients of diameter at most $\sqrt{2\kappa}$. Our contribution concerns the intermediate exponents. Smoothing a maximum by penalizing the maximizing variable goes back to Nesterov~\cite{nesterov}. Drori and Taylor~\cite[\S3, Theorem~3]{dt} give a simplex construction for smooth functions that reveal one coordinate at a time, also called zero-chains.
+
+We give a direct construction for~\eqref{eq:model}. Section~\ref{sec:chain} identifies the spacing needed to reveal at most one new coordinate. Section~\ref{sec:smooth} bounds the cost of satisfying~\eqref{eq:model} for every subgradient. Section~\ref{sec:profile} chooses the coefficients so that the two conditions fit together with the constant in~\eqref{eq:bench}.
+
+
+\section{A maximum that reveals one coordinate at a time}\label{sec:chain}
+
+Let $e_1,\ldots,e_m$ be the first $m$ coordinate vectors in $\R^d$. Choose slopes $a_i>0$, intercepts $b_i>0$ and penalties $t_i\ge0$, to be specified later. For a vector of weights $u$, put
+\[
+ S=\left\{u\in\R^m:u_i\ge0,\ \sum_{i=1}^m u_i\le1\right\},
+ \qquad Au=\sum_{i=1}^m a_i u_i e_i.
+\]
+We permit unused mass. Giving all mass to the unused part is equivalent to selecting a constant function of value zero. Set
+\begin{equation}\label{eq:maximum}
+ \Phi_x(u)=\ip{Au}{x-x_0}+
+ \sum_{i=1}^m\left(b_i u_i-\frac{t_i}{2}u_i^2\right),
+ \qquad f(x)=\max_{u\in S}\Phi_x(u).
+\end{equation}
+When every $t_i=0$ this is the maximum of zero and the $m$ coordinate functions. A positive penalty rewards splitting weight among several coordinates.
+
+The maximum exists and is finite because $S$ is compact and the objective is continuous. Each $\Phi_x(u)$ is affine in $x$ for fixed $u$, so $f$ is convex. If $u$ maximizes at $x$, then $f(y)\ge\Phi_y(u)=f(x)+\ip{Au}{y-x}$, hence $Au$ is a subgradient. Also $f\ge0$ by taking $u=0$. The point
+\begin{equation}\label{eq:min}
+ x_*=x_0-\sum_{i=1}^m\frac{b_i}{a_i}e_i
+\end{equation}
+cancels every linear term in $u$. It follows that $f(x_*)=0$.
+
+\begin{lemma}\label{lem:spacing}
+Suppose that
+\begin{equation}\label{eq:spacing}
+ b_i-b_{i+1}\ge t_i\qquad(1\le i<m).
+\end{equation}
+There is a single oracle such that every sequence satisfying~\eqref{eq:span} has $x_n-x_0$ supported on the first $n$ coordinates for $0\le n\le N$. In particular,
+\[
+ f(x_N)\ge b_m-t_m/2 .
+\]
+\end{lemma}
+
+\begin{proof}
+For each $x$, take the least $k\in\{1,\ldots,m\}$ such that $\ip{e_j}{x-x_0}=0$ for all $k\le j\le m$. Use $k=m$ if the set is empty. A maximizer supported on the first $k$ indices exists. For $k=m$ this holds by definition. For $k<m$, start from any maximizer $u$ and transfer the tail mass $R=\sum_{j>k}u_j$ to index $k$. The result is feasible. The affected coordinates of $x-x_0$ all vanish and the intercepts are nonincreasing, so the linear term gains at least $R(b_k-b_{k+1})$. Removing the tail penalties cannot hurt. The increase in penalty at $k$ is
+\[
+ \frac{t_k}{2}\big((u_k+R)^2-u_k^2\big)
+ =t_k R(u_k+R/2)\le t_k R ,
+\]
+since $u_k+R\le1$. Condition~\eqref{eq:spacing} covers this cost. The new weights therefore also maximize~\eqref{eq:maximum}.
+
+Choose one such maximizer $u(x)$ at each point once and for all. Set $g(x)=Au(x)$. If $x_i-x_0$ is supported on the first $i$ coordinates and $i<m$, then $k\le i+1$ at $x_i$. The oracle response is supported on the first $i+1$ coordinates. Starting with $x_0-x_0=0$, induction using~\eqref{eq:span} proves the support assertion. In particular, $\ip{e_m}{x_N-x_0}=0$ because $m=N+1$. Testing the weight vector with $u_m=1$ gives the stated lower bound.
+\end{proof}
+
+\section{A global upper model}\label{sec:smooth}
+
+The spacing condition puts an upper limit on each penalty. Smoothness puts a lower limit on it. We show that the unused margin $\delta$ in the upper model can cover a common shortfall of $\delta$ in every penalty. The key fact is that two feasible weight vectors have squared distance at most two, independently of $m$.
+
+\begin{lemma}\label{lem:model}
+Suppose that
+\begin{equation}\label{eq:cost}
+ \frac{\delta^q a_i^2}{\kappa}\le t_i+\delta
+ \qquad(1\le i\le m,\ \delta>0).
+\end{equation}
+Then~\eqref{eq:model} holds for every subgradient of~\eqref{eq:maximum}.
+\end{lemma}
+
+\begin{proof}
+If $u$ maximizes $\Phi_w$ on $S$ and $v\in S$, then
+\begin{equation}\label{eq:deficit}
+ \Phi_w(v)-\Phi_w(u)\le -\frac12\sum_i t_i(v_i-u_i)^2.
+\end{equation}
+Indeed, the quadratic in $\lambda$ given by $\Phi_w(u+\lambda(v-u))$ has its maximum on $[0,1]$ at zero. Its right derivative there is nonpositive. Its coefficient of $\lambda^2$ is the right side of~\eqref{eq:deficit}. Evaluating the expansion at one proves the inequality.
+
+Fix $x,y$ and $z\in\partial f(x)$, and put $h=y-x$. The slope selected in Lemma~\ref{lem:spacing} need not be the specified $z$. To compare them in the needed direction, move the query a small distance backwards. For $\varepsilon>0$ take $w=x-\varepsilon h$, and let $u$ and $v$ be maximizers at $w$ and $y$ respectively. The subgradient inequality at $x$ and the bound $f(x)\ge\Phi_x(u)$ give
+\[
+ \ip{z}{h}\ge \frac{f(x)-f(w)}{\varepsilon}\ge\ip{Au}{h}.
+\]
+Since $\Phi_y(u)=\Phi_x(u)+\ip{Au}{h}$, setting $r=v-u$ yields
+\begin{align*}
+ f(y)-f(x)-\ip{z}{h}
+ &\le \Phi_y(v)-\Phi_y(u)\\
+ &=\Phi_w(v)-\Phi_w(u)+(1+\varepsilon)\ip{Ar}{h}\\
+ &\le -\frac12\sum_i t_i r_i^2+
+ \frac{\delta^q}{2\kappa}\norm{Ar}^2+
+ \frac{(1+\varepsilon)^2\kappa}{2\delta^q}\norm{h}^2\\
+ &\le \frac{\delta}{2}\sum_i r_i^2+
+ \frac{(1+\varepsilon)^2\kappa}{2\delta^q}\norm{h}^2 .
+\end{align*}
+The third line uses~\eqref{eq:deficit} and the inequality $2\ip{a}{b}\le \eta\norm{a}^2+\norm{b}^2/\eta$ with $\eta=\delta^q/\kappa$. The fourth uses $\norm{Ar}^2=\sum_i a_i^2 r_i^2$ and~\eqref{eq:cost}. Both $u$ and $v$ have norm at most one, since their entries are nonnegative and sum to at most one. Their inner product is nonnegative, so $\sum_i r_i^2\le2$. This leaves an upper bound independent of the chosen maximizers. Let $\varepsilon$ tend to zero to obtain~\eqref{eq:model}. At $q=0$ also let $\delta$ tend to zero.
+\end{proof}
+
+
+\section{Balancing the intercepts and the penalties}\label{sec:profile}
+
+By~\eqref{eq:min} the squared distance to a minimizer is $\sum_i(b_i/a_i)^2$. Assigning an equal share of $D^2$ to each coordinate gives $a_i=\sqrt m\,b_i/D$. This leaves the intercepts to determine.
+
+For $0<q<1$, the smallest admissible $t_i$ in~\eqref{eq:cost} is
+\[
+ \sup_{\delta>0}\left(\frac{\delta^q a_i^2}{\kappa}-\delta\right)
+ =\frac{1-q}{q}\left(\frac{q a_i^2}{\kappa}\right)^{1/(1-q)}.
+\]
+Indeed the derivative vanishes at $\delta=(q a_i^2/\kappa)^{1/(1-q)}$ and changes sign from positive to negative there. Thus the required penalty is proportional to $b_i^{2/(1-q)}$. A power law $b_i=C i^{-p}$ gives a gap $b_i-b_{i+1}$ of order $i^{-1-p}$. Matching exponents suggests $1+p=2p/(1-q)$, which gives exactly $p$ in~\eqref{eq:bench}. For example, at $q=1/3$ the intercepts should decay like $i^{-1/2}$, since their gaps must accommodate a cost proportional to their cubes.
+
+The main difficulty with this power law is the first few gaps. Replacing $i$ by $r_i=s+i$ bounds every ratio $(r_i+1)/r_i$ by $1+1/s$. It also increases the last argument from $m$ to $m+s$, a factor of $1+s/m$. Taking $s=\sqrt m$ makes the two factors equal. Write their common value as $\alpha=1+1/\sqrt m$.
+
+For any $C>0$, set
+\begin{equation}\label{eq:profile}
+ b_i=C r_i^{-p},\qquad
+ a_i=\frac{\sqrt m}{D}b_i,\qquad
+ H_i=\frac{b_i}{(1+q)(r_i+1)},\qquad
+ t_i=(1-q)H_i=\frac{p b_i}{r_i+1}.
+\end{equation}
+The last expression is a lower estimate of the available gap. The form $(1-q)H_i$ lets us apply the weighted arithmetic--geometric mean inequality with weights $q$ and $1-q$ to check the upper model.
+
+\begin{lemma}\label{lem:profile}
+The coefficients in~\eqref{eq:profile} satisfy both~\eqref{eq:spacing} and~\eqref{eq:cost} when
+\begin{equation}\label{eq:scale}
+ C^{1+q}=\frac{\kappa D^2}{m q^q\big((1+q)\alpha\big)^{1-q}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\le p\le1$ the function $u^p$ is concave on the positive half-line. The tangent at one bounds the ratio of successive intercepts by
+\[
+ \frac{b_{i+1}}{b_i}=\left(1-\frac{1}{r_i+1}\right)^p
+ \le 1-\frac{p}{r_i+1}.
+\]
+This proves~\eqref{eq:spacing} including the constant and linear endpoints.
+
+To see the origin of~\eqref{eq:scale}, consider $0<q<1$. If $q^q a_i^2\le \kappa H_i^{1-q}$, then for every $\delta>0$
+\[
+ \frac{\delta^q a_i^2}{\kappa}
+ \le (\delta/q)^q H_i^{1-q}
+ \le q(\delta/q)+(1-q)H_i
+ =\delta+t_i .
+\]
+We can enforce the sufficient condition for every $i$ at once. Since $p(1+q)=1-q$,
+\begin{align*}
+ \frac{q^q a_i^2}{\kappa H_i^{1-q}}
+ &=\frac{m q^q}{\kappa D^2}\,b_i^{1+q}
+     \big((1+q)(r_i+1)\big)^{1-q}\\
+ &=\frac{m q^q C^{1+q}}{\kappa D^2}
+     \big((1+q)(1+1/r_i)\big)^{1-q}\\
+ &=\left(\frac{1+1/r_i}{\alpha}\right)^{1-q}\le1 .
+\end{align*}
+The last line uses~\eqref{eq:scale} and $r_i\ge s$. This ratio calculation also applies at $q=0$ and $q=1$. At zero it gives $a_i^2/\kappa\le H_i=t_i$. At one it gives $a_i^2/\kappa\le1$ and $t_i=0$. Each implies~\eqref{eq:cost}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use~\eqref{eq:profile} and~\eqref{eq:scale} in~\eqref{eq:maximum}. The point~\eqref{eq:min} is at distance $D$ by construction. Lemma~\ref{lem:profile} gives the two hypotheses needed for Lemmas~\ref{lem:spacing} and~\ref{lem:model}. Thus one fixed oracle gives the required support restriction, and the function satisfies the global upper model.
+
+It remains to account for both effects of the shift. Since $r_m=m\alpha$,
+\[
+ b_m=\left(\frac{\kappa D^2}{m q^q ((1+q)\alpha)^{1-q}}\right)^{1/(1+q)}
+       (m\alpha)^{-p}
+     = B_m\,\alpha^{-2p}.
+\]
+The exponent of $m$ is $-1/(1+q)-p=-(2-q)/(1+q)$. Each of $C$ and $r_m^{-p}$ contributes a factor of $\alpha^{-p}$. Lemma~\ref{lem:spacing} now gives
+\begin{align*}
+ f(x_N)-f(x_*)&\ge b_m-\tfrac12 t_m
+   =B_m\,\alpha^{-2p}\left(1-\frac{p}{2(r_m+1)}\right)\\
+ &\ge B_m\,\alpha^{-2}\left(1-\frac{1}{2m}\right).
+\end{align*}
+The last inequality uses $0\le p\le1$, $\alpha\ge1$ and $r_m+1\ge m$. This is~\eqref{eq:lb}.
+\end{proof}
+
+\section{Scope and verification}
+
+The lower bound and the upper bound in~\cite[Theorem~4.3]{zg} have the same leading coefficient for each fixed $q$. At $q=1$ our construction has $p=0$ and gives precisely $\sqrt\kappa D/\sqrt m$ before the final weakening in the proof. At $q=0$ the lower bound has leading term $\kappa D^2/m^2$.
+
+For $0<q<1$ a distinction between two classes matters. With $\kappa=(q/2)^q\beta^{2/(1+p)}$, functions satisfying $\norm{\nabla f(x)-\nabla f(y)}\le\beta\norm{x-y}^p$ belong to the class~\eqref{eq:model}. The reverse implication may require a strictly larger coefficient, as shown by~\cite[Proposition~2.1 and (2.2), pp.~3--4]{zg}. Our lower bound concerns~\eqref{eq:model}. It gives no matching lower bound for the smaller class with that fixed H\"older coefficient.
+
+\paragraph{Formal statement.}
+The Lean declaration \texttt{Inexact.resolution} has target \texttt{Inexact.Claim}. The statement asks for a factor tending to one, chosen before all problem parameters. For each admissible choice of the parameters, horizon, dimension and start, it asks for one objective, one oracle and a minimizer within distance $D$. It imposes the global model for every subgradient and the lower bound for every span sequence. The statement concerns the lower bound alone. The repository's verification record gives the build instructions, theorem comparison and audit details.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the mathematical construction, manuscript, Lean development and agent-assisted review. Zoll and Grimmer formulated the conjecture and supplied the proposed coefficient through their upper guarantee. The smooth and bounded subgradient diameter endpoints predate this work.
+
+\begin{thebibliography}{9}
+\bibitem{zg}
+A. Zoll and B. Grimmer,
+\emph{Inexactly Smooth Performance Estimation and New Optimized Gradient Methods},
+\href{https://doi.org/10.48550/arXiv.2606.01505}{arXiv:2606.01505}, version 2, 17 June 2026.
+\href{https://arxiv.org/pdf/2606.01505v2\#page=2}{Model (1.4)},
+\href{https://arxiv.org/pdf/2606.01505v2\#page=14}{span condition},
+\href{https://arxiv.org/pdf/2606.01505v2\#page=17}{Theorem 4.2},
+\href{https://arxiv.org/pdf/2606.01505v2\#page=18}{Theorem 4.3},
+\href{https://arxiv.org/pdf/2606.01505v2\#page=19}{Conjecture 4.4}.
+\bibitem{kf}
+D. Kim and J. A. Fessler,
+\emph{Optimized first-order methods for smooth convex minimization},
+Mathematical Programming 159 (2016), 81--107.
+\href{https://api.crossref.org/works/10.1007/s10107-015-0949-3}{doi:10.1007/s10107-015-0949-3}.
+\href{https://arxiv.org/pdf/1406.5468v4\#page=17}{Theorem 2, arXiv:1406.5468v4}, 11 February 2016.
+\bibitem{drori}
+Y. Drori,
+\emph{The exact information-based complexity of smooth convex minimization},
+Journal of Complexity 39 (2017), 1--16.
+\href{https://doi.org/10.1016/j.jco.2016.11.001}{doi:10.1016/j.jco.2016.11.001}.
+\href{https://arxiv.org/pdf/1606.01424v1\#page=17}{Theorem 3, arXiv:1606.01424v1}, 4 June 2016.
+\bibitem{nesterov}
+Yu. Nesterov,
+\emph{Smooth minimization of non-smooth functions},
+Mathematical Programming 103 (2005), 127--152.
+\href{https://api.crossref.org/works/10.1007/s10107-004-0552-5}{doi:10.1007/s10107-004-0552-5}.
+\bibitem{dt}
+Y. Drori and A. Taylor,
+\emph{On the oracle complexity of smooth strongly convex minimization},
+Journal of Complexity 68 (2022), article 101590.
+\href{https://doi.org/10.1016/j.jco.2021.101590}{doi:10.1016/j.jco.2021.101590}.
+\href{https://arxiv.org/pdf/2101.09740v2\#page=8}{Theorem 3, arXiv:2101.09740v2}, 14 June 2021.
+\end{thebibliography}
+\end{document}
