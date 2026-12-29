@@ -2,6 +2,8 @@
 
 🟩 **Full · Lean 4.37.1** for the connected three-color counterexample in Theorem 1 and the resulting disproof of universal existence.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25748895.svg)](https://doi.org/10.5281/zenodo.25748895)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Written proof](proof.md) · [Lean statement](lean/CutClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 Every player chooses one of three colors and earns one unit for each neighbor using a different color. A **strong equilibrium** excludes coordinated changes that strictly benefit every participant.
