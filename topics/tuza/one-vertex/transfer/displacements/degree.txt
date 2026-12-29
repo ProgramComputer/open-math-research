@@ -1,0 +1,29 @@
+local augmentations 7
+old cycles ranks 10 10 10 shapes - policies -
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 0 0 restored 0 base, spoke 21 17
+paired paths ranks 22 22 22 shapes paired policies skip
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 0 0 restored 0 base, spoke 42 44
+split paths ranks 23 23 23 shapes split policies skip
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 0 0 restored 0 base, spoke 43 47
+simple provisional ranks 16 16 16 shapes - policies simple
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 1 marked matches 0 0 restored 0 base, spoke 31 33
+unmarked permanent ranks 21 21 21 shapes - policies simple
+  permanent, marked permanent, free, waiting, provisional 1 0 0 0 0 marked matches 0 0 restored 0 base, spoke 41 43
+waiting with obligation ranks 31 31 31 shapes common policies defer
+  permanent, marked permanent, free, waiting, provisional 0 0 0 1 0 marked matches 0 0 restored 1 base, spoke 60 63
+waiting promoted ranks 36 36 36 shapes common policies defer
+  permanent, marked permanent, free, waiting, provisional 1 0 0 0 0 marked matches 0 0 restored 0 base, spoke 70 72
+free promotion ranks 26 26 26 shapes common policies defer
+  permanent, marked permanent, free, waiting, provisional 1 0 1 0 0 marked matches 0 0 restored 0 base, spoke 51 53
+three incoming ranks 11 11 11 shapes larger policies skip
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 0 0 restored 0 base, spoke 20 24
+four, split incoming ranks 12 12 12 shapes larger policies skip
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 0 0 restored 0 base, spoke 21 27
+four, active pairs ranks 17 17 17 shapes marked policies -
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 1 1 restored 0 base, spoke 33 33
+four, both rows live before marking ranks 11 11 11 shapes marked policies -
+  permanent, marked permanent, free, waiting, provisional 0 0 0 0 0 marked matches 2 2 restored 0 base, spoke 18 24
+simple into marked cycle ranks 20 20 20 shapes marked policies simple
+  permanent, marked permanent, free, waiting, provisional 1 1 0 0 0 marked matches 1 1 restored 0 base, spoke 36 44
+waiting into marked cycle ranks 26 26 26 shapes marked,paired policies defer
+  permanent, marked permanent, free, waiting, provisional 0 0 0 1 0 marked matches 0 1 restored 0 base, spoke 47 54

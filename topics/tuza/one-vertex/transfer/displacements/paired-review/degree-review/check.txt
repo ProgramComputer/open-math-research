@@ -1,0 +1,13 @@
+ordered four-set cases by (incoming, dirty) [((2, 0), 48), ((2, 1), 48), ((3, 1), 24), ((4, 1), 12), ((4, 2), 6)]
+local packing cases by (owners, gain) [((10, 1), 1), ((11, 1), 1), ((12, 1), 15), ((12, 2), 2), ((13, 1), 1), ((14, 1), 1)]
+degree examples (11, 11, 11) incoming bhj
+degree examples (12, 12, 12) incoming bhjk
+degree examples (17, 17, 17) incoming bhjk
+degree examples (20, 20, 20) incoming bhjk
+degree examples (26, 26, 26) incoming bhjk
+weak three-head case plain (13, 13, 13)
+weak three-head case kB (13, 13, 13)
+weak three-head case kzB (14, 14, 14)
+weak three-head case hJ (13, 13, 13)
+weak three-head case hzJ (14, 14, 14)
+weak receiver followed by two active opposites (13, 13, 13)

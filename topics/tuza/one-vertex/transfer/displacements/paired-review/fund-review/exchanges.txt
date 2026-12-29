@@ -1,0 +1,5 @@
+early rank gains 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1
+terminal rank gains 1 1 1 1 1
+shared cycle 2 rows 20 old triangles, rank 10
+shared cycle 3 rows 30 old triangles, rank 15
+shared cycle 4 rows 40 old triangles, rank 20

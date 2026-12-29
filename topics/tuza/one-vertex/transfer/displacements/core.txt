@@ -1,0 +1,18 @@
+forced reversals ranks 17 17 17 crown, residual matching, rows 2 0 0 shape -
+  restore - deficit, slack 0 4 base, spoke, comparison, head rank 32 32 16 0
+two rounds ranks 12 12 12 crown, residual matching, rows 0 4 2 shape -
+  restore as/au deficit, slack 0 4 base, spoke, comparison, head rank 24 20 11 0
+adjacent ranks 13 13 13 crown, residual matching, rows 0 4 2 shape -
+  restore asat deficit, slack 1 6 base, spoke, comparison, head rank 25 22 12 0
+permanent step ranks 15 15 15 crown, residual matching, rows 2 4 2 shape -
+  restore - deficit, slack 0 2 base, spoke, comparison, head rank 30 28 14 0
+paired paths, separate ranks 23 23 23 crown, residual matching, rows 0 8 4 shape separate
+  restore abakbcck deficit, slack 2 10 base, spoke, comparison, head rank 45 39 21 0
+paired paths, common native ranks 24 24 24 crown, residual matching, rows 0 4 2 shape paired
+  restore abakbcck deficit, slack 2 16 base, spoke, comparison, head rank 42 40 18 0
+saturate packing slack ranks 19 19 19 crown, residual matching, rows 0 4 2 shape -
+  restore asatauav deficit, slack 2 2 base, spoke, comparison, head rank 39 37 18 0
+need one more unit ranks 21 21 21 crown, residual matching, rows 0 4 2 shape -
+  restore asatauavaw deficit, slack 3 2 base, spoke, comparison, head rank 43 42 20 0
+reroute one step ranks 21 21 21 crown, residual matching, rows 0 4 2 shape -
+  restore - deficit, slack 0 2 base, spoke, comparison, head rank 42 40 20 0

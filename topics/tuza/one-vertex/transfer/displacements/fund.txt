@@ -1,0 +1,26 @@
+two cycles ranks 10 10 10 shapes - policies -
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 21 17 9 0
+paired ranks 22 22 22 shapes paired policies skip
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 42 44 21 0
+split ranks 23 23 23 shapes split policies skip
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 43 47 22 0
+same ranks 16 16 16 shapes - policies same
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 32 32 16 0
+idle only ranks 11 11 11 shapes - policies -
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 22 22 11 0
+provisional ranks 16 16 16 shapes - policies simple
+  permanent, free, waiting, provisional 0 0 0 1 obligations 0 base, spoke, comparison, head rank 31 33 16 0
+promote ranks 21 21 21 shapes - policies simple
+  permanent, free, waiting, provisional 1 0 0 0 obligations 0 base, spoke, comparison, head rank 41 43 21 0
+free ranks 26 26 26 shapes common policies defer
+  permanent, free, waiting, provisional 1 1 0 0 obligations 0 base, spoke, comparison, head rank 51 53 26 0
+waiting ranks 31 31 31 shapes common policies defer
+  permanent, free, waiting, provisional 0 0 1 0 obligations 1 base, spoke, comparison, head rank 60 63 30 1
+promoted waiting ranks 36 36 36 shapes common policies defer
+  permanent, free, waiting, provisional 1 0 0 0 obligations 0 base, spoke, comparison, head rank 70 72 35 0
+compress ranks 27 27 27 shapes common policies compress
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 53 54 27 0
+defer unused ranks 31 31 31 shapes common policies defer
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 62 62 31 0
+shared additional label ranks 14 14 14 shapes - policies -
+  permanent, free, waiting, provisional 0 0 0 0 obligations 0 base, spoke, comparison, head rank 28 28 14 0

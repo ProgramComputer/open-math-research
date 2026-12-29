@@ -1,0 +1,12 @@
+opposite              15 1 9 9 15 9
+two                   19 2 36 36 81 36
+dirty                 6 1 12 12 24 12
+joint                 9 4 16 16 144 96
+provisional           17 1 27 27 45 27
+permanent             19 1 81 81 135 81
+paired permanent      20 1 108 108 216 108
+unexposed reversal    5 1 3 3 5 3
+joint external        9 2 27 27 75 75
+blocked special       18 2 6561 6561 18225 10935
+joint displaced       15 4 432 432 3888 2592
+boundary              17 2 1296 0 5184 0

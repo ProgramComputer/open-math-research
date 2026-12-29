@@ -1,0 +1,7 @@
+both 57 10 9 9 111 115 56 0
+joint 47 8 7 7 91 95 46 0
+provisional 37 6 5 5 71 75 36 0
+chord 56 8 7 7 109 113 55 0
+common 52 8 6 6 100 105 50 2
+two pentagons 8 10 4
+non-idle receiver 10

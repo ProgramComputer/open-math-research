@@ -1,0 +1,6 @@
+ranks 17 17 17
+ordinary labels, hard designations, blocked, row edges 10 3 6 2
+clean requests abT cdT
+each admits one direction, both require opposite legs of bdT
+all valid prescribed leaf sets fail 1296
+comparison, base, spoke before repair, after repair 16 32 32 34

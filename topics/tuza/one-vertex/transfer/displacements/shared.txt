@@ -1,0 +1,3 @@
+early switches 20
+terminal augmentations 5
+shared cycles, contacts 10 labels 5 ranks 10 10 10
