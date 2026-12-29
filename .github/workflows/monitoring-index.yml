@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/monitoring-index-check/*.txt
             ${{ runner.temp }}/monitoring-index-check/*.log
             ${{ runner.temp }}/monitoring-index-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/monitoring-index/export.json "$RUNNER_TEMP/monitoring-index-check/summary.json"
+          cmp topics/monitoring-index/statement.txt "$RUNNER_TEMP/monitoring-index-check/statement.log"
