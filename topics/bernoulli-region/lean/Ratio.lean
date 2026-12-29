@@ -89,8 +89,9 @@ theorem ratio_anti :
     have hgap : 0 < X u - Q u := sub_pos.mpr ((Q_lt_one hu).trans (X_gt_one hu))
     have h := HyperAux.slope_lt_secant hu
     rw [HyperAux.slope, div_lt_div_iff₀ hgap hu1] at h
-    rw [(hd u hu).deriv]
-    simp only [Pi.sub_apply, sub_zero, zero_sub]
+    have hdv := (hd u hu).deriv
+    simp only [Pi.sub_apply, sub_zero, zero_sub] at hdv
+    rw [hdv]
     apply div_neg_of_neg_of_pos _ (sq_pos_of_pos hu1)
     have hel : L u = (X u - 1) / u := by
       rw [X]

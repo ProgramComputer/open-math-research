@@ -64,7 +64,7 @@ theorem absc_zero {s : ℝ} (hs : 0 < s) : absc 0 s = L s := by
 
 theorem absc_gap {a s : ℝ} (hs : 0 < s) :
     1 - absc a s = (J a - J s) / s := by
-  rw [absc, J s]
+  unfold absc J
   field_simp
   ring
 

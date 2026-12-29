@@ -49,7 +49,6 @@ theorem J_exp (hs : 0 < s) : J s = 2 * s / (exp (2 * s) - 1) := by
   rw [hj, cosh_sub_sinh, div_eq_div_iff hh.ne' he.ne', sinh_eq, exp_neg,
     show exp (2 * s) = exp s * exp s by rw [two_mul, exp_add]]
   field_simp
-  ring
 
 theorem Q_exp (hs : 0 < s) : Q s = J s ^ 2 * exp (2 * s) := by
   have he : 0 < exp (2 * s) - 1 := sub_pos.mpr (one_lt_exp_iff.mpr (by positivity))
@@ -103,6 +102,8 @@ private theorem centered_deriv (hs : 0 < s)
       2 * (K p q s * (1 - 1 / Z p q s) - log (Z p q s)) := by
   have he : 0 < exp (2 * s) - 1 := sub_pos.mpr (one_lt_exp_iff.mpr (by positivity))
   rw [raw_deriv (by positivity) hf, K_exp p q hs, Z, log_div hf.ne' (exp_pos _).ne', log_exp]
+  have h₁ := left_ne_zero_of_mul hf.ne'
+  have h₂ := right_ne_zero_of_mul hf.ne'
   field_simp
   unfold factor
   ring
