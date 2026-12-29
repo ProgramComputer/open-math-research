@@ -1,0 +1,3 @@
+triples of nonempty subsets 3375 without representatives 250
+missed ['abc', 'abd'] partners [['d'], ['d'], ['e']]
+selected abc, omitted Ra, spoke size 29 base size 27 comparison size 14

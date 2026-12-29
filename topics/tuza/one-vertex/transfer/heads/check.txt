@@ -1,0 +1,11 @@
+native 10 triangles 23 18 28 33 packing 10 10 10 13
+  exceptional ab ac head triangles abd acd
+  bipartite edges - p 0
+  center a, old and new sizes 0 1 new pairs 1 comparison pairs 0 comparison packing 10
+  initial, repaired and base cover costs 19 20 19
+native 25 triangles 52 44 69 77 packing 25 25 25 30
+  exceptional ab ac head triangles abd acd
+  bipartite edges ab-L ac-T ad-P ae-P bd-L cd-T p 3
+  center a, old and new sizes 1 2 new pairs 1 comparison pairs 2 comparison packing 22
+  initial, repaired and base cover costs 45 46 40
+  sink d, restored a-row, removed idle payment aL, cost 43

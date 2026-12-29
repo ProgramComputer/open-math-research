@@ -1,0 +1,21 @@
+two active
+  (triangles, packing, cover) for F, F-M, F-M+xU, F+xU [(11, 5, 5), (8, 5, 5), (13, 5, 6), (16, 6, 7)]
+  heads ['abc'] ordinary ['PTb', 'RSa'] on M ['PRb', 'SVa', 'TUe']
+  arrows [('ab', ['RS']), ('ad', ['RS']), ('bc', ['PT']), ('be', ['PT'])]
+  common ends [] distinct labels [] paired conflicts []
+one label
+  (triangles, packing, cover) for F, F-M, F-M+xU, F+xU [(14, 5, 5), (13, 5, 5), (18, 5, 6), (19, 6, 7)]
+  heads ['abc'] ordinary ['PRa', 'PRb', 'PRc'] on M ['VWa']
+  arrows [('ab', ['PR']), ('ad', ['PR']), ('ba', ['PR']), ('bc', ['PR']), ('cb', ['PR']), ('ce', ['PR'])]
+  common ends [('a', 'c', 'b')] distinct labels [] paired conflicts []
+paired failure
+  (triangles, packing, cover) for F, F-M, F-M+xU, F+xU [(8, 3, 4), (7, 3, 3), (10, 3, 4), (11, 4, 5)]
+  heads ['abc'] ordinary ['RSa'] on M ['PRb']
+  arrows [('ab', ['RS']), ('ac', ['RS'])]
+  common ends [] distinct labels [] paired conflicts [('a', 'b', 'c', 'T')]
+shared partner
+  (triangles, packing, cover) for F, F-M, F-M+xU, F+xU [(31, 14, 14), (24, 14, 14), (34, 14, 16), (41, 18, 18)]
+  heads ['abc', 'abd'] ordinary ['AEf', 'BJg', 'CDh', 'EIf', 'FJg', 'PTb', 'RSa', 'VWc'] on M ['ARb', 'BPc', 'CVa', 'DWe', 'EFy', 'IJz', 'STd']
+  arrows [('ab', ['RS']), ('ad', ['RS']), ('bc', ['PT']), ('bd', ['PT']), ('ca', ['VW']), ('ce', ['VW']), ('fb', ['AE']), ('fy', ['AE', 'EI']), ('fz', ['EI']), ('gc', ['BJ']), ('gy', ['FJ']), ('gz', ['BJ', 'FJ']), ('ha', ['CD']), ('he', ['CD'])]
+  common ends [('a', 'b', 'd')] distinct labels [('a', 'b', 'd')] paired conflicts []
+  restored ab. Repaired cover size 28 comparison packing size 14
