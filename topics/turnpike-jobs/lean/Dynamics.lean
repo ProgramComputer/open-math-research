@@ -38,7 +38,7 @@ lemma ok_add : valid k (A+B) ↔ valid k A ∧ valid k B := by
 lemma ok_mark (hj : j ≤ k) : valid k (mark j) := by
   cases j with
   | zero => simp [valid,mark]
-  | succ j => simpa [valid,mark] using hj
+  | succ j => simp [valid,mark]; omega
 
 lemma ok_serve (h : valid k D) : valid k (serve D) := by
   intro i hi
@@ -53,12 +53,14 @@ lemma card_serve (D : Jobs) : (serve D).card ≤ D.card := by
       Multiset.card_singleton]
     exact Nat.add_le_add (mark_card _) ih
 
-def Possible (k r : ℕ) (T : Jobs) := valid k T ∧ weight T ≤ k*r
+def Possible (k r : ℕ) (T : Jobs) := valid k T ∧ weight T ≤ k*r ∧ T.card ≤ r
 
 lemma possible_add (h : Possible k r T) : Possible k (r+1) (T+mark k) := by
-  refine ⟨ok_add.mpr ⟨h.1,ok_mark le_rfl⟩,?_⟩
-  rw [wt_add,wt_mark,Nat.mul_succ]
-  exact Nat.add_le_add_right h.2 _
+  refine ⟨ok_add.mpr ⟨h.1,ok_mark le_rfl⟩,?_,?_⟩
+  · rw [wt_add,wt_mark,Nat.mul_succ]
+    exact Nat.add_le_add_right h.2.1 _
+  · rw [Multiset.card_add]
+    exact Nat.add_le_add h.2.2 (mark_card k)
 
 lemma smaller (hm : 0 < m) (busy : 0 < n + D.card) (hd : valid k D)
     {a : Action} (ha : Legal m n D a) (ht : Possible k a.tests T) :
@@ -75,7 +77,7 @@ lemma smaller (hm : 0 < m) (busy : 0 < n + D.card) (hd : valid k D)
   rw [Nat.succ_mul k a.tests] at part
   rw [wt_add,wt_add]
   have := wt_serve a.working
-  have := ht.2
+  have := ht.2.1
   omega
 
 end Turnpike

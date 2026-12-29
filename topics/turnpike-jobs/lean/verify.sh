@@ -20,4 +20,5 @@ rc=0
 build Dynamics || rc=1
 build Expectation || rc=1
 build Bellman || rc=1
+build Underload || rc=1
 exit "$rc"

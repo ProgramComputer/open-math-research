@@ -18,7 +18,8 @@ lemma batch_le (hp : Prob p) (r : ℕ) {f g : Jobs → ℝ}
     apply add_le_add
     · apply mul_le_mul_of_nonneg_left _ hp.1
       apply ih
-      exact fun T hT => h T ⟨hT.1,hT.2.trans (Nat.mul_le_mul_left k (Nat.le_succ r))⟩
+      exact fun T hT => h T ⟨hT.1,hT.2.1.trans (Nat.mul_le_mul_left k (Nat.le_succ r)),
+        hT.2.2.trans (Nat.le_succ r)⟩
     · apply mul_le_mul_of_nonneg_left _ (sub_nonneg.mpr hp.2)
       apply ih
       exact fun T hT => h _ (possible_add hT)
