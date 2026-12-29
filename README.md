@@ -11,6 +11,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [The exact social cost of truthful two-facility location at every population size](topics/truthful-pair/README.md) | Exact optimal guarantee for every population | 🟩 Full · Lean 4.37.1 |
 | [Sharp price of anarchy of dominant strategies for quadratic congestion](topics/quadratic-dominance/README.md) | Exact bound and attaining game | 🟩 Full · Lean 4.37.1 |
 | [FirstFit reassignments when appointments become fixed](topics/firstfit-freezing/README.md) | Proof of the $O(n\log^2 n)$ bound | 🟩 Full · Lean 4.37.1 |
+| [A strict gap for online completion time with extra machines](topics/extra-machines/README.md) | No fixed machine count attains ratio one | 🟩 Full · Lean 4.37.1 |
 | [Greedy batch scheduling with small jobs](topics/small-batches/README.md) | Disproof of the small-volume bound | 🟩 Full · Lean 4.37.1 |
 | [Whittle indexability fails for multistate monitoring with concave costs](topics/monitoring-index/README.md) | Disproof by a three-state source | 🟩 Full · Lean 4.37.1 |
 | [Finite history suffices for optimal odd-order threshold factors](topics/odd-threshold/README.md) | Proof of Ketcheson’s Conjecture 4.5.1 for every stage bound | 🟩 Full · Lean 4.37.1 |

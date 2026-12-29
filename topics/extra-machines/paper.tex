@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=0.9in,bottom=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={A strict gap for online total completion time with extra machines},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\opt}{\mathrm{OPT}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\raggedbottom
+\title{A strict gap for online total completion time\\with extra machines}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a fixed number of identical machines let an online scheduler match
+one machine with advance knowledge of all arrivals? For nonpreemptive
+total completion time, Epstein and van Stee asked whether the competitive
+ratio can reach one. For each machine count $m$ we construct a finite
+family of inputs with the same job count $n$ and the same positive
+minimum and maximum processing times. Even given these parameters,
+every randomized online scheduler has expected cost greater than
+$1+1/n$ times the offline optimum on some fixed input. We also give
+a single distribution on the family that works against every scheduler.
+We choose future releases by counting the seeds that yield early
+starts, without observing the scheduler's random choices.
+\end{abstract}
+
+\section{What extra machines can buy}
+
+A scheduler must decide when to start a long job. Many short jobs
+might arrive a moment later. If service cannot be interrupted,
+a second machine can take the short jobs. The same dilemma can then
+recur on that machine. To force a loss, one must make waiting costly
+at every stage, even though a scheduler with spare machines can
+sometimes finish jobs much earlier than a single machine can.
+
+Epstein and van Stee \cite[Section 4.2, Theorems 8 and 9]{ES03}
+compare $m$ online machines with one offline machine. For total
+completion time they give an upper bound of $1+1/\sqrt m$ and
+lower bounds strictly above one for two and three machines.
+Immediately after Theorem~9 and again in Section~5, they ask whether
+any fixed machine count suffices for ratio one. We answer this question
+in the negative, allowing randomization and giving an explicit separation
+from one. Their question about the rate of approach to one remains open.
+We cite the dated manuscript for the precise question and theorem
+numbers. The conference and journal versions are \cite{ES01,ES06}.
+
+\paragraph{Why flow time matters.}
+For an input $x$ let $R(x)$ be the sum of its release dates.
+Total flow time $F$ and total completion time $T$ satisfy $T=R(x)+F$.
+Thus the deterministic flow-time lower bound of
+\cite[Section 3, Theorem 3]{ES03} already precludes an algorithm
+that always ties or beats the offline completion cost in that model.
+A flow-time ratio alone does not quantify the completion-time ratio,
+since $R(x)$ can dominate both costs. Moreover, the construction in
+that theorem releases jobs in response to actual starts and allows a
+terminal group of zero-length jobs.
+
+Geng, Sun, Yang and Zhang \cite[Section 8.2, Theorem 5]{GSYZ}
+give a randomized flow-time lower bound with $m$ machines on both
+sides. Their comparison schedule uses the parallel copies in
+Algorithm~7. Reducing the offline machine count from $m$ to one can
+increase that benchmark. Our construction controls the release sum
+and exhibits a serial comparison schedule on every input.
+It yields a positive gap uniform over the online policies, with the
+input fixed independently of the realized random choices.
+
+\section{Model and result}
+
+A job $j$ is identified by a pair of nonnegative integers. Its release
+date $a_j\ge0$ and processing time $d_j>0$ become known when it
+arrives. If the job starts at $s_j\ge a_j$, it occupies one unit-speed
+machine throughout $[s_j,s_j+d_j)$. Its completion time is $s_j+d_j$.
+A schedule is feasible on $m$ machines if at most $m$ such intervals
+cover any point. Indeed, one can assign the intervals in order of start
+time, reusing machines as soon as their jobs end. Ties can be processed
+in any order. A serial schedule has pairwise disjoint intervals.
+
+Write $T(x,s)=\sum_j(s_j+d_j)$ and let $\opt_1(x)$ be the minimum
+of $T(x,s)$ over serial schedules. For each order of the finite job set,
+starting each job as early as possible minimizes cost in that order.
+Taking the best of the finitely many orders gives the minimum.
+
+A policy may idle. It uses a common random seed $\omega$ from an
+arbitrary probability space. For each fixed seed and every admissible
+input $x$, it gives a feasible schedule $A_\omega(x)$. It must respect
+the following information constraint. If two inputs have identical
+job identities, release dates and lengths for all releases strictly
+before $t$, every start strictly before $t$ must be the same on both
+inputs, including the job identity. This allows the scheduler to
+react to arrivals at $t$ before choosing starts at $t$. We assume
+that $T(x,A_\omega(x))$ is measurable and integrable for each $x$.
+We need no measurability assumption on individual starts.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $m\ge1$. Set
+\[
+ N_{-1}=1,\qquad N_i=256N_{i-1}^{\,5}\quad(0\le i\le m),
+ \qquad n=2N_m .
+\]
+The admissible inputs have exactly $n$ jobs, minimum processing time
+$n^{-2}$ and maximum processing time $256^{-2}$. For every online
+policy on $m$ machines there exist an admissible input $x$ and
+a serial schedule $s$, both fixed before the seed is drawn, such that
+\[
+ (1+1/n)\,T(x,s)<\E_\omega T(x,A_\omega(x)).
+\]
+The input can be chosen from a finite family with rational data
+depending only on $m$.
+\end{theorem}
+
+In particular the ratio against $\opt_1(x)$ exceeds $1+1/n$ on
+that input. The policy may know $n$ and both extreme lengths in
+advance. The proof uses the policy only on the stated family,
+so revealing the family in advance also causes no difficulty.
+For a deterministic policy take a constant function of the seed.
+For fixed $m$ the number $1/n$ is positive, although very small.
+For instance, $N_0=2^8$ and $N_1=2^{48}$.
+
+\paragraph{Proof outline.}
+We release jobs in groups of decreasing lengths. At each stage the
+input can end with padding jobs, or a new group can arrive in a
+short time window. On the input with padding, delaying the entire
+current group is costly. Otherwise some short subinterval contains
+a start on a sufficiently large set of seeds. We place the next release at
+its right endpoint. Every earlier start that the argument uses
+survives this change. After $m$ such steps we have a set of seeds of
+positive outer probability on which all machines are occupied. The final group must then wait.
+
+\clearpage
+\section{A finite family of inputs}\label{sec:family}
+
+Call the jobs released together at a stage a batch. Each job still
+requires separate service. Give batch $i$ the labels $(i+1,h)$ for
+$0\le h<N_i$. Write
+\[
+ p_i=N_i^{-2}\quad(-1\le i\le m),\qquad
+ W_i=[r_i,r_i+p_{i-1}/8)\quad(0\le i\le m).
+\]
+The value $p_{-1}=1$ sets the first window length. Batch $i$
+consists of $N_i$ jobs of length $p_i$ released at $r_i$.
+This choice ensures that running the entire batch serially at
+release costs at most $N_i^2p_i=1$ in flow time, regardless of
+the number of jobs. Even a short delay of the whole batch can
+cost much more.
+
+Start with $r_0=0$. A node at depth $i$ fixes the first $i+1$
+batches. Associate to the node an input obtained by stopping here
+and releasing $n-\sum_{j=0}^iN_j$ padding jobs of length $n^{-2}$
+at time $2$. Give them labels $(0,h)$ with consecutive second
+coordinates starting at zero. The padding keeps the count and both extreme
+lengths the same on every input.
+
+If $i<m$, divide $W_i$ into
+\[
+ K_i=\frac{p_{i-1}}{2p_i}
+\]
+half-open intervals of width $p_i/4$, closed on the left.
+This is an integer because $N_i/N_{i-1}$ is even. There is a child
+for each interval. At the child, keep the earlier batches with
+their original labels and release batch $i+1$ at that interval's
+right endpoint,
+\[
+ r_{i+1}=r_i+k p_i/4,\qquad 1\le k\le K_i .
+\]
+The child has its own padding at time $2$. In particular, the
+parent and child inputs agree strictly before $r_{i+1}$.
+The short interval is useful because any job of batch $i$ started
+in it still has at least three quarters of its processing time left
+at the new release.
+
+For example, $W_0=[0,1/8)$ contains $2^{15}$ intervals of width
+$2^{-18}$. If a job starts in the first interval, the corresponding
+child releases the second batch at $2^{-18}$. That start must be
+preserved on the child input. A start exactly at $2^{-18}$ belongs
+to the next interval and need not be preserved on this child.
+
+\begin{lemma}\label{lem:cost}
+Every node gives an admissible input $x$. At depth $i$ there is a
+serial schedule $s$ satisfying
+\[
+ T(x,s)-R(x)\le6N_{i-1},\qquad T(x,s)\le3n .
+\]
+\end{lemma}
+\begin{proof}
+As $N_i\ge2N_{i-1}$, we have $\sum_{j=0}^iN_j<2N_i\le n$.
+Thus padding is always present. Batch zero gives the maximum length.
+Since $p_i\le p_{i-1}/4$, the right endpoint of $W_i$ is at most
+$\sum_{j=-1}^{i-1}p_j/8\le1/6$. All data are rational.
+
+Wait until $r_i$ and run the batches serially from newest to oldest.
+Their combined processing time is at most
+$\sum_{j=0}^i1/N_j\le2/256$, so they finish before time $2$.
+Run the padding starting at time $2$. Its workload is at most $1/n$,
+so every job finishes by time $3$. The newest batch contributes at
+most one unit of flow time and the padding at most $n^2 n^{-2}=1$.
+There are at most $2N_{i-1}$ older jobs, each contributing at most
+two. This also holds at $i=0$, when there are no older jobs. The sum
+is at most $2+4N_{i-1}\le6N_{i-1}$.
+\end{proof}
+
+\clearpage
+\section{From an early start to a forced delay}
+
+At each node of depth $i$ let $E_i$ be the set of seeds for which,
+on that node's input, each batch $j<i$ has at least one start in
+\[
+ [r_{j+1}-p_j/4,r_{j+1}).
+\]
+Write $D_i$ for the seeds on which no job of batch $i$ starts in $W_i$.
+
+\begin{lemma}\label{lem:overlap}
+On $E_i$, at least $i$ earlier jobs run throughout $W_i$. Hence $E_m\subseteq D_m$.
+\end{lemma}
+\begin{proof}
+For $j<i$ the designated start in batch $j$ occurs before
+$r_{j+1}\le r_i$. That job finishes no earlier than
+$r_{j+1}+3p_j/4$. The time from $r_{j+1}$ to the end of $W_i$
+is at most
+\[
+ r_i+p_{i-1}/8-r_{j+1}
+ \le \frac18\sum_{a=j}^{i-1}p_a
+ \le \frac{p_j}{6}<\frac{3p_j}{4}.
+\]
+The distinct batch labels give $i$ different jobs and hence $i$ occupied machines.
+\end{proof}
+
+Write $\Prob^*(B)$ for the infimum of the probabilities of
+measurable supersets of $B$. This outer probability is monotone
+and finitely subadditive. For the latter property, cover each set
+by a measurable superset arbitrarily close to its infimum and
+take the union. This lets us count seeds without assuming that
+the starts are measurable.
+
+\begin{lemma}\label{lem:step}
+Suppose $\Prob^*(E_i)\ge p_{i-1}$. On the current input the expected
+online flow time is at least $16N_{i-1}$, or $i<m$ and some child
+satisfies $\Prob^*(E_{i+1})\ge p_i$.
+\end{lemma}
+\begin{proof}
+Let $F=T(x,A_\omega(x))-R(x)$, a nonnegative measurable function.
+On $D_i$ every job in batch $i$ waits at least $p_{i-1}/8$.
+Hence $\{F\ge N_i p_{i-1}/8\}$ is a measurable superset of $D_i$.
+If $\Prob^*(D_i)\ge p_{i-1}/2$, we obtain
+\[
+ \E F\ \ge\ \frac{N_i p_{i-1}^2}{16}
+ =\frac{256N_{i-1}^{\,5}}{16N_{i-1}^{\,4}}
+ =16N_{i-1}.
+\]
+This calculation explains the fifth power. Two factors of $p_{i-1}$
+pay for the window length and the probability of delay. We need a
+remaining factor proportional to the number of older jobs. The
+constant $256$ gives room above the $6N_{i-1}$ of Lemma~\ref{lem:cost}.
+
+Otherwise Lemma~\ref{lem:overlap} gives $i<m$.
+For any seed in $E_i$ outside $D_i$, a batch-$i$ job starts in
+one of the $K_i$ intervals. On the corresponding child input
+that start and all earlier designated starts persist by the
+information constraint. The right endpoint was excluded from the
+interval precisely to make this inference valid. We have covered
+$E_i$ by $D_i$ and the $K_i$ child sets $E_{i+1}$. By subadditivity
+some child has outer probability greater than
+$p_{i-1}/(2K_i)=p_i$. This child depends on the policy, and its
+choice uses no observation of the seed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+At the root $E_0$ is the whole space and $p_{-1}=1$. Apply
+Lemma~\ref{lem:step} repeatedly. Depth cannot exceed $m$, so some
+node has expected online flow at least $16N_{i-1}$.
+For the serial schedule of Lemma~\ref{lem:cost} the common release
+sum cancels, giving
+\[
+ \E_\omega T(x,A_\omega(x))-T(x,s)
+ \ge 10N_{i-1}\ge10>3\ge T(x,s)/n .\qedhere
+\]
+\end{proof}
+
+If feasibility and prefix agreement hold almost surely, intersect the
+probability-one sets for the finitely many nodes and parent--child
+endpoints. The proof applies on this common set of full measure.
+
+\section{One distribution for all policies}
+
+A weighted sum over the tree gives a distribution independent of the policy.
+
+\begin{proposition}\label{prop:distribution}
+Give each node $v$ at depth $i$ weight
+$w_v=8/(N_i p_{i-1})$ and normalize the weights to sum to one.
+For an input $X$ drawn independently of the seed from this distribution,
+\[
+ \E_{X,\omega} T(X,A_\omega(X))>
+ (1+1/n)\,\E_X\opt_1(X).
+\]
+\end{proposition}
+\begin{proof}
+Write $F_v$ for the online flow time on the input at $v$.
+Fix a seed. Starting at the root, whenever the newest batch has
+a start in its window, take a child corresponding to such a start.
+By prefix agreement the seed stays in $E_i$ at each depth reached.
+Lemma~\ref{lem:overlap} forces the path to stop by depth $m$.
+At the stopping node $F_v\ge N_i p_{i-1}/8$. The reciprocal of
+this lower bound is the weight we chose, so $\sum_v w_v F_v\ge1$
+for every seed. Integrating this finite sum requires only measurable
+costs.
+
+There are $\prod_{j=0}^{i-1}K_j=1/(2^i p_{i-1})$ nodes at depth $i$,
+including one at the root by the empty product convention. Their
+total weight is $1/(32\cdot2^i N_{i-1})$. For each node use the
+serial schedule from Lemma~\ref{lem:cost}, of cost $T_v$ and
+release sum $R_v$. Then
+\[
+ \sum_v w_v\big((1+1/n)T_v-R_v\big)
+ \le\sum_{i=0}^m\frac{6N_{i-1}+3}{32\cdot2^i N_{i-1}}
+ \le\frac{9}{16}<1.
+\]
+Adding $\sum_v w_vR_v$ to both comparisons, dividing by the total
+weight and using $\opt_1\le T_v$ on each input proves the result.
+\end{proof}
+
+\section{Formal statement and scope}
+
+In Lean, \texttt{Extra.resolution} proves \texttt{Extra.Claim}, the strict
+comparison in Theorem~\ref{thm:main} against a serial schedule, with
+$\texttt{size}(i+1)=N_i$. It gives an input for each policy with the stated
+job count and extreme lengths. It assumes pointwise feasibility and prefix
+agreement and measurable, integrable costs. The common finite family,
+policies defined only on it, rational data, the distribution in
+Proposition~\ref{prop:distribution} and the almost-sure extension are
+proved on paper. The sharp rate remains open.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for the investigation, proof
+development, exposition and formalization. The scheduling research
+agent developed the finite family and the distribution argument.
+The coordinating agent developed the formulation using outer
+probability. The original question and the idea of forcing further
+arrivals during uninterrupted service come from Epstein and van Stee.
+
+\small
+\begin{thebibliography}{4}
+\bibitem{ES01}
+L. Epstein and R. van Stee.
+Optimal online flow time with resource augmentation.
+In \emph{Fundamentals of Computation Theory}, LNCS 2138 (2001),
+472--482.
+\href{https://api.crossref.org/works/10.1007/3-540-44669-9\_54}{doi:10.1007/3-540-44669-9\_54}.
+\bibitem{ES03}
+L. Epstein and R. van Stee.
+\emph{Optimal On-line Flow Time with Resource Augmentation}.
+Author manuscript, 14 November 2003.
+\href{https://math.haifa.ac.il/lea/flow.pdf\#page=17}{Sections 4.2 and 5,
+printed pp.~14--17}.
+\bibitem{ES06}
+L. Epstein and R. van Stee.
+Optimal on-line flow time with resource augmentation.
+\emph{Discrete Applied Mathematics} 154(4) (2006), 611--621.
+\href{https://api.crossref.org/works/10.1016/j.dam.2005.05.016}{doi:10.1016/j.dam.2005.05.016}.
+\bibitem{GSYZ}
+Y. Geng, E. Sun, Z. Yang and Y. Zhang.
+\emph{Online Flow Time Minimization: Tight Bounds for Non-Preemptive Algorithms}.
+\href{https://arxiv.org/pdf/2511.03485v3\#page=38}{arXiv:2511.03485v3},
+1 April 2026, Section~8.2, pp.~36--39.
+\end{thebibliography}
+\end{document}
