@@ -47,10 +47,10 @@ lemma upper_growth (init : ∀ b, Valid b → 0 ≤ K + F b)
     unfold bell at t
     split
     · rename_i he
-      rw [if_pos he] at t
+      rw [ite_eq_left he] at t
       linarith only [t,u]
     · rename_i he
-      rw [if_neg he] at t
+      rw [ite_eq_right he] at t
       linarith only [t,ih _ (advance_ok ok)]
 
 lemma lower_growth (init : ∀ b, Valid b → K + F b ≤ 0)
@@ -68,10 +68,10 @@ lemma lower_growth (init : ∀ b, Valid b → K + F b ≤ 0)
     unfold bell at t
     split
     · rename_i he
-      rw [if_pos he] at t
+      rw [ite_eq_left he] at t
       linarith only [t,u]
     · rename_i he
-      rw [if_neg he] at t
+      rw [ite_eq_right he] at t
       linarith only [t,ih _ (advance_ok ok)]
 
 lemma small (s : ℝ) {ε : ℝ} (he : 0 < ε) :
