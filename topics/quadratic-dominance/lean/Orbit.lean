@@ -18,18 +18,20 @@ def game (a b : K → I → Bool) (W : K → ℝ) (hw : ∀ k, 0 ≤ W k) :
     Game I (Resource I K) where
   allowed i x := x = orbit a i ∨ x = orbit b i
   coeff e j := if j = 2 then W e.1 else 0
-  nonneg e j := by dsimp; split; exact hw _; exact le_rfl
+  nonneg e j := by split; exact hw _; exact le_rfl
 
 def move (π : Equiv.Perm I) : Equiv.Perm (Resource I K) where
   toFun e := (e.1, π.symm.trans e.2)
   invFun e := (e.1, π.trans e.2)
   left_inv e := by
-    apply Prod.ext rfl
+    refine Prod.ext ?_ ?_
+    · rfl
     ext i
     change e.2 (π.symm (π i)) = e.2 i
     rw [Equiv.symm_apply_apply]
   right_inv e := by
-    apply Prod.ext rfl
+    refine Prod.ext ?_ ?_
+    · rfl
     ext i
     change e.2 (π (π.symm i)) = e.2 i
     rw [Equiv.apply_symm_apply]

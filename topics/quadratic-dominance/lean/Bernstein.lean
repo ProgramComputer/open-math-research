@@ -77,6 +77,7 @@ private lemma isolate_level (b : I → Bool) (s : Finset (I → Bool)) :
             rw [mul_pow]
             ring
           _ = 0 := by rw [h _ (mul_pos zero_lt_two hq), h q hq, mul_zero, sub_zero]
+    change f b * ((2 : ℝ) ^ count b - 2 ^ count a) = 0 at z
     have nz : (2 : ℝ) ^ count b - 2 ^ count a ≠ 0 :=
       sub_ne_zero.mpr fun e => hd ((pow_right_strictMono₀ (one_lt_two : (1 : ℝ) < 2)).injective e)
     exact (mul_eq_zero.mp z).resolve_right nz
@@ -87,7 +88,8 @@ private lemma isolate_level (b : I → Bool) (s : Finset (I → Bool)) :
     have z := h 1 one_pos
     simp only [one_pow, mul_one] at z
     rw [Finset.sum_eq_card_nsmul c, nsmul_eq_mul] at z
-    have hn : (s.card : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Finset.card_pos.mpr ⟨b, hb⟩).ne'
+    have hs : s.Nonempty := ⟨b, hb⟩
+    have hn : (s.card : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Finset.card_pos.mpr hs).ne'
     exact (mul_eq_zero.mp z).resolve_left hn
 
 variable [DecidableEq I]
