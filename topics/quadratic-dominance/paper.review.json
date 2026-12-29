@@ -1,0 +1,58 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "967bbcfda649c4db415e32d71eae90a8be5c7b8de7f8a8578b8b4dfac9aa12c7",
+    "blind-review.md": "9501cca683f49b7a0e2a1380c6897792b7b11f8e025f43689f3918fb5dbe3388",
+    "check.py": "71ad77163b9bf31f1c1e192049e8166f00563d945b5a376f4b75cf9490e2906d",
+    "export.json": "ab428d3fe7c74d351311c4b27ff66bf38846eda29a9654f1d2b5c1486e0a102f",
+    "independent.py": "6db715790e25b4cd167478df06c2fd3b522b95eaa831322d2e3bd3d085556bc7",
+    "lean/Aggregate.lean": "2ec414a54974eaabfe111336f68c194641687b9169327acc398d6394b99f4768",
+    "lean/Bernstein.lean": "c6aba6167f4270c466dc06af65fa19945221bf46fd8e4dd6d19a962804f65039",
+    "lean/CongestionClaim.lean": "86e7baf8358de982dc7590d01b16f12cbedb3f0e0be264686304c374dc4206aa",
+    "lean/Dominance.lean": "deebd5bc423f83e638ded5fb63cb659a6b41dbe4e0f76d27b9004720fd6a2c55",
+    "lean/Indifference.lean": "f16b1a9fa695b8fdca84c64a1112054081426083a09d1f453064e477813c626d",
+    "lean/Load.lean": "0b6cc4e56e872d319663d1f3c60670cc62b3c13583eb436a1331835867199f34",
+    "lean/Moments.lean": "7dccc465a5287edf106c5f40b4f9fb3c694910017a482026a09a63ccaf60a494",
+    "lean/Orbit.lean": "066830fe18ea76fc88f6583d12fbb5dd7e973a9c294b4eab60a8a8819a9f3bf0",
+    "lean/Patterns.lean": "c35f82716453abcd27d558ca7609ab557fc5d9286c09044595e5e5fce8e5ea6e",
+    "lean/Resolution.lean": "959db31fe31f2f26f94d1cd0bce3fd1659b166ba6e49f9aeaaf5d47c4011c57c",
+    "lean/Slack.lean": "096904d08bd6513e95af2f979b09f07ac16b8d40c3f5e7d5689e99d668c14444",
+    "lean/SlackDefs.lean": "b8f55e9715ea429b4d4cd013896a67027e7f1ea0768ed1e4884dae10d9bdf8ef",
+    "lean/SlackPoly.lean": "a1ba13f3a1bed0ca05734e2bb9997d995fb86dbdc422641dc5575d162b37d5eb",
+    "lean/Tests.lean": "f2b6cb1c6644700747c2b1860991bbd945e7d0ca59ba7347aaf999a3810fe882",
+    "lean/Upper.lean": "d04504fbc71ba9e163ed38f2aea061bfdeccd190d6eb3dbae350fbb859562c67",
+    "lean/Users.lean": "068f10086860e34923801b3a79b24dedd5ac87dfd8818cbe69b442f58131d248",
+    "lean/verify.sh": "2e049fb4ef7a59e1ea5980ee3f00fae90952847c4e5c11deb1aa95f69ee456a6",
+    "proof.md": "c3b2d77f1a845427ca0a55b9a976a2c2cfb3256103bb11da5a408d5fbdfc950f",
+    "short.py": "52720cecd9ea67dd86989bb87ba564f455626243fe071eadd9dab2cc12344310",
+    "statement.txt": "4f6805b44a24fc4c3fde67324035edd62b3baa3992f1accfa11b44b783287dff",
+    "verification.md": "8924f25c6a35ca0deb00198d0af4f038571fb902a9781cea3c1ea9e30e60582a"
+  },
+  "files": {
+    "paper.pdf": "f584dc2f7d1d349e90c2a63bcff1c4f6baf032445552ede337ef7e58eb886d02",
+    "paper.tex": "6a7b5b0b48fc4f5ed315fab6f043c689137304a99010330bc0ca5da7cc3cca50"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Congestion.resolution",
+    "Congestion.Claim",
+    "2841229",
+    "Christodoulou",
+    "Gairing",
+    "13972870",
+    "6233467",
+    "\\label{thm:main}",
+    "\\label{lem:deviation}",
+    "\\label{eq:main}",
+    "326"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
