@@ -1,0 +1,25 @@
+# Independent review of the isolated-contact condition
+
+29 December 2026 UTC. Agent-assisted mathematical review for [Tuza #343](https://github.com/ProgramComputer/open-math-research/issues/343). No Lean or Rocq verification.
+
+**Verdict.** Pass for [the contact-pair extension](contact-pairs.md), draft SHA-256 prefix b77df570fe4359a9 before link and display edits. I checked the two exchanges and their use in the [vertex-cut proof](obstructions/exposed-cut.md). The claim requires absence of the partner-column edge only for ordinary contacts isolated **in their own row**. The same exterior label can occur in other rows. The independence of active heads, three packing equalities and fixed packing of two-head triangles remain in force. This is a conditional result for the [stronger matching transfer](https://github.com/pappa211/ai-math-experiments/blob/c00eec628dfc4a61e1da1c8dee3baffce73221ba/problems/TUZA-29/B/transfer/question.md#L17).
+
+## First exchange
+
+Fix an ordinary contact $`aRS`$ with owners $`abR,ahS`$. A free witness $`aT`$ for $`ab`$ has $`T\ne R,S`$. Remove those owners and insert $`aRS,xah,abT`$ in $`K=(F-M)+xU`$. If $`bT`$ was packed, its auxiliary owner $`bdT`$ has $`d\ne a`$ by uniqueness of the base $`ab`$. Moving that owner through $`x`$ works unless $`d=h`$ because $`a,b,h`$ are distinct. Thus the fixed leg $`bT`$ must belong to $`bhT`$ for **every** partner of $`abR`$. This fixes $`h`$, and the unique owner of $`ah`$ fixes $`S`$. Since $`hT`$ exists and $`aT`$ is free, $`ah`$ also has the same free witness. Applying the first argument in the reverse direction shows that $`ahS`$ has no second contact in row $`a`$. This proves isolation at both ends. The hypothesis on isolated contacts now gives a contradiction.
+
+## Second exchange
+
+Let $`abT`$ be an alternate at $`acT`$ with free witness $`aV`$ for $`ac`$. The first exclusion prevents $`ac`$ from being either required base $`ab,ah`$. Thus $`R,S,T`$ are distinct, and $`aV`$ is free, giving a fourth tip. Neither $`bV`$ nor $`hV`$ exists because either would make a required base forbidden.
+
+The row replacements $`aRS,xah,abT,acV`$ after deleting the three owners use no further packed legs except possibly $`bT,cV`$. If $`cV`$ has auxiliary owner $`ceV`$, the preceding missing edges rule out $`e=b,h`$, and base uniqueness rules out $`e=a`$. If $`bT`$ has owner $`bdT`$, then $`d\ne a`$ by the same uniqueness and $`d\ne c`$ because $`acT`$ uses $`cT`$. Therefore the only remaining conflicts among spokes of $`xah,xbd,xce`$ arise from $`d=e`$ or $`d=h`$. The first coincidence, when both auxiliary owners occur, allows replacing $`xce`$ by $`cdT`$ on the same base, using freed legs $`cT,dT`$. These avoid $`aT,bT`$. The second coincidence must hold or the packing gains one.
+
+This forces $`bhT`$, and the same uniqueness reasoning fixes every partner of $`abR`$. Also $`ahT`$ is now an alternate of $`ah`$ at that same $`acT`$. Repeating the exchange with $`b,h`$ reversed proves isolation at the other end. This contradicts the stated hypothesis.
+
+## Remaining proof and boundary
+
+The [independent review of the cut and the two matchings](menger-review.md) applies without change once those exclusions hold. Every head triangle contains a column-to-column edge by independence of the rows. That edge is a packed base and can never be switched, so the cover pays for it. This proves the extension.
+
+The exceptional pairs cannot be excluded using the three ranks and independence alone. Take heads $`a,b,h`$, owners $`abR,ahS,bhV`$, extra edges $`RS,aV`$ and $`M=\varnothing`$. The only ordinary contact is $`aRS`$. The heads adjacent to $`V`$ supply both free alternates, and $`bh`$ is present. The old and augmented graphs both have packing number three. A packing of four in the augmented graph would need the ordinary contact and one triangle on each of the three bases, because every other triangle uses at least one base. After the contact the three bases can use only $`V`$ or $`x`$ as tip, each supporting at most one base triangle. The three owners attain the bound. Buying the bases and $`RS`$ covers all triangles. This witnesses failure of the first exclusion outside the hypothesis.
+
+There is a simple weakening for the second exclusion alone. Suppose only that no required base is forbidden. Whenever a directed path consists of a single arc from a required base to a forbidden one, the second exchange above forces the incoming alternate column leg to belong to a column-to-column owner $`bhT`$. This leg is different from every native column leg of a path slot at $`T`$. In the Hall check, assign weight one to a slot of a one-arc path and one half to each slot of every longer path. If $`k`$ slots at $`T`$ include a one-arc slot, their $`k`$ distinct native columns and this extra column give at least $`k`$ choices after one column is dropped. With no one-arc slot the original bound $`k/2`$ applies. Each path contributes weight at least one. Thus in this case direct arcs cause no loss of the matching bound. This observation is separate from my review of the submitted argument.

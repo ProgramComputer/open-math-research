@@ -1,0 +1,4 @@
+case q paths matching skipped cover choices double replaced unexposed shifted
+terminal 9 0 7 0 16 1 0 0 0 0
+six 42 6 21 6 63 512 0 0 0 1536
+mixed 47 4 15 4 62 1 1 1 2 2

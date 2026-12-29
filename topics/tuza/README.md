@@ -2,7 +2,7 @@
 
 **Status.** The general triangle packing–covering conjecture remains open in the sources searched. Independent agent-assisted reviews cover the reductions below. The scope of each formal check is specified below.
 
-The [matching transfer results](one-vertex/transfer/README.md) give sufficient conditions for a factor-two cover after adding a vertex and restoring a matching. They also give a twenty-triangle packing where a linear test fails but a direct choice of edges succeeds. These are reviewed partial results without formal verification.
+The [matching transfer results](one-vertex/transfer/README.md) give sufficient conditions for a factor-two cover after adding a vertex and restoring a matching. The [two-matching theorem](one-vertex/transfer/cut/README.md) handles arbitrary switching cycles under its packing, rank and head hypotheses. An odd-cycle construction rules out the earlier acyclicity test in general. These are reviewed partial results without formal verification.
 
 The [common head set theorem](one-vertex/apex/README.md) proves $\tau(G)\le2\nu(G)$ when every member of a maximum packing either lies in a set $U$ with pages on all three edges, or meets $U$ in a single edge with pages only on that edge and at least one such page. It allows unrelated page tips.
 

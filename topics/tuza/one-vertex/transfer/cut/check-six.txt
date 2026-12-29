@@ -1,0 +1,7 @@
+old vertices, edges, match edges 60 171 9
+triangles F,R,K,G 96 78 120 138
+F upper 42
+K pair packing numbers [14, 14, 14]
+all bases and exterior labels cover 57
+unsatisfied clauses and counts [(1, 12), (2, 33), (3, 12), (4, 6), (6, 1)]
+full number of switch sets excluded 262144
