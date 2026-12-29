@@ -12,6 +12,7 @@ open Finset
 
 variable {I K : Type} [Fintype I] [DecidableEq I]
 
+omit [DecidableEq I] in
 lemma count_permute (a : I → Bool) (π : Equiv.Perm I) :
     count (fun i => a (π i)) = count a := by
   have h := Fintype.sum_equiv π (fun i => bit (a (π i))) (fun i => bit (a i)) (fun i => rfl)
@@ -75,7 +76,8 @@ lemma b_count (k : T) : count (b k) = (y k).val :=
 lemma separate (k : T) (i : P) : both (a k) (b k) i = false := by
   have h : (x k).val + (y k).val ≤ 326 := by fin_cases k <;> decide
   by_cases hi : i < x k
-  · have hi' : i.rev ≥ y k := by rw [ge_iff_le,Fin.le_def,Fin.val_rev]; omega
+  · change i.val < (x k).val at hi
+    have hi' : i.rev ≥ y k := by rw [ge_iff_le,Fin.le_def,Fin.val_rev]; omega
     simp [both,a,b,low,not_lt.mpr hi']
   · simp [both,a,low,hi]
 
