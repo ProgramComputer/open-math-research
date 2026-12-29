@@ -1,10 +1,12 @@
-# A proposed upper bound for reassignments with frozen slots
+# An upper bound for reassignments with frozen slots
 
 **Theorem.** Suppose a finite sequence of unit jobs with arbitrary finite feasible slot sets results in $m$ acceptances. Previously accepted jobs stay scheduled. Feasible sets of old jobs may shrink between arrivals, provided the current assignment remains feasible. At each acceptance use a shortest augmenting path, with any rule for ties. For every integer $L\ge 0$ with $2^L\ge m$, the total number of reassignments is at most $mL(L+1)$.
 
 The same bound holds even if an adversary presents an arbitrary feasible assignment of the accepted jobs just before each arrival. As in malicious matching, count only the reassignments required by the augmentation.
 
 **Reduction to the theorem.** In the over-time model of Abels, Anapolska and Büsing retain every accepted job in the graph. Once its slot freezes, reduce that job's feasible set to its assigned singleton. Remove slots at or before the current time from all movable jobs' feasible sets. The current assignment remains feasible and old sets only shrink. The new job can use only future slots. Frozen jobs and expired empty slots are now unreachable from a new job. The possible augmenting paths are exactly those of Algorithm 1. Rejected jobs are discarded. This covers both BMT and ICBMT, including the earliest-terminal-slot requirement. With $m\le n$ and $L=\lceil\log_2 n\rceil$ for $n\ge1$ the total is $O(n\log^2 n)$.
+
+**Minimum changes and augmenting paths.** Let $M$ be the current assignment on $J$, and $M'$ any feasible assignment on $J\cup\lbrace v\rbrace$. Start at $v$, follow its $M'$ edge to a slot, and, if that slot is occupied under $M$, follow the old edge back to its owner. Continue in the same way. No slot can be the first repeated vertex by injectivity of $M'$. No job can be the first repeated vertex since $v$ has no $M$ edge and each old job can be entered only from its unique old slot. Thus the process ends at a free slot. Every old job on this path changes its assignment under $M'$. Conversely, moving along an augmenting path from the free end changes exactly the old jobs on the path. It follows both that an extension exists exactly when a path exists and that the minimum Hamming distance on the old jobs is the cost of a shortest augmenting path.
 
 **Idea.** At each path length scale, measure how tightly a subset of jobs competes for its slots. Shrinking neighborhoods only increases this measure of competition. An arrival that can leave the most congested region has a short path by expansion. A job confined inside that region increases the measure by a known amount. Feasibility limits the sum of those increases.
 
@@ -53,4 +55,4 @@ $$
 
 The theorem is proved.
 
-**Scope.** This answers the $O(n\log^2 n)$ question in §5 after Corollary 17 of the published article. It leaves open the tighter ordinary $O(n\log n)$ question and the dependence of the lower bound on tie-breaking. Theorem 1 of Baligács et al., arXiv:2608.22524v1, gives the matching order for the enlarged model allowing arbitrary pre-arrival assignments even without freezing. Their instance admits a perfect final matching, hence every prefix is matchable, and their symmetric-difference cost per augmentation is $2r+1$. The lower bound for an adversary replacing matchings does not apply to ordinary FirstFit.
+**Scope.** This answers the $O(n\log^2 n)$ question in §5 after Corollary 17 of the published article. It leaves open the tighter ordinary $O(n\log n)$ question. Theorem 1 of Baligács et al., arXiv:2608.22524v1, gives the matching order for the enlarged model allowing arbitrary pre-arrival assignments even without freezing. Their instance admits a perfect final matching, hence every prefix is matchable, and their symmetric-difference cost per augmentation is $2r+1$. The lower bound for an adversary replacing matchings does not apply to ordinary FirstFit.

@@ -1,0 +1,48 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "c492cb6356b8c9d194a035f201f39377d6034d84fc06cec45afe7942c21b14d0",
+    "blind-review.md": "1f1a75d275a75855870afa5311b810e19d1721edeebc5f928214560677a47cfe",
+    "export.json": "47c4997350c69f6d32febacd0d18ab870ae96dd5d86e2e19f36871305d5c4a3a",
+    "lean/BookingClaim.lean": "2312f807eafaf27ab2e4931e01f570d3c5d2e34eaca4448f6098425a42a2bee9",
+    "lean/Budget.lean": "aa0cda0453d077ea2a2a27f724fe60256e45e81e2cbcaeea60fc571fa367bfe5",
+    "lean/Paths.lean": "e467071e8937bbccc708b3498188f0fbddb70309842400150ffdac5a68b2334c",
+    "lean/Reach.lean": "d3147a40655d0ec4a27a565ee12b0b81135b0da1dc942b1a087355f115ff00aa",
+    "lean/Resolution.lean": "f7f2b62569afa0285fd3ed4013687662c89469d556f167934145344aa89710a6",
+    "lean/Surplus.lean": "e1ad459a5ca2380fd49bf4d9ba70f2e3378dede250cac842da98995ca7c10c07",
+    "lean/verify.sh": "07fac2daeebbafd05f805447ed83fd7f8124e2764c3af172921398bb5cb9b029",
+    "proof.md": "b22c8979e4041e663ab7bdacd36ef65084e40a900311e09c71e21bdf86cad22a",
+    "statement.txt": "12b18da776e05a82be52aee098341ae97c9601f8725b47f0f3be9add438963a5",
+    "verification.md": "f4c9d2f7a72bc4ce16384804bb2a6f991d334e4e2b17ef7254e1191b9cf8d969",
+    "verify.py": "94e642fb35400b21193083a2d0a20c11e1d8b130b9148db4c88692fda540798b"
+  },
+  "files": {
+    "paper.pdf": "cb858a4d85cec67c0d046b770fd702b5708668986f94699c55d6d255ba8353b4",
+    "paper.tex": "35b3e977c9f0cc33c0c399a96d9e54f107940d2de126fd82232a8b728d61bb01"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Booking.resolution",
+    "Booking.Claim",
+    "2402.18469v5",
+    "Abels",
+    "Anapolska",
+    "3344999",
+    "10.1007/s00236-026-00543-0",
+    "2608.22524v1",
+    "\\label{lem:expansion}",
+    "\\label{lem:short}",
+    "\\label{cor:bmt}",
+    "\\label{lem:tail}",
+    "shortest"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

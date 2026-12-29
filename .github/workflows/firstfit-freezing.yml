@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/firstfit-freezing-check/*.txt
             ${{ runner.temp }}/firstfit-freezing-check/*.log
             ${{ runner.temp }}/firstfit-freezing-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/firstfit-freezing/export.json "$RUNNER_TEMP/firstfit-freezing-check/summary.json"
+          cmp topics/firstfit-freezing/statement.txt "$RUNNER_TEMP/firstfit-freezing-check/statement.log"
