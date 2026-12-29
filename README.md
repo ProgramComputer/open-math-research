@@ -5,6 +5,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | Result | Outcome | Formal verification |
 |---|---|---|
 | [No exact Hausdorff gauge for the class of planar Kakeya sets](topics/kakeya-exact/README.md) | Proof of nonexistence and a criterion for all gauges | 🟩 Full · Lean 4.37.1 |
+| [Strong equilibrium in simple unweighted Max-3-Cut games](topics/strong-max-cut/README.md) | Disproof of universal existence by a connected graph on 1,255 vertices | 🟩 Full · Lean 4.37.1 |
 | [A planar Besicovitch set of zero logarithmic Hausdorff measure](topics/kakeya-gauge/README.md) | Proof of existence, even with the extra iterated logarithm | 🟩 Full · Lean 4.37.1 |
 | [Sharp asymptotic lower bound for inexactly smooth span methods](topics/inexact-span/README.md) | Proof of the leading constant | 🟩 Full · Lean 4.37.1 |
 | [Optimal hiding in two-ball multi-look search](topics/two-ball-search/README.md) | Proof for any number of boxes with arbitrary positive costs | 🟩 Full · Lean 4.37.1 |

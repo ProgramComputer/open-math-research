@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/strong-max-cut-check/*.txt
             ${{ runner.temp }}/strong-max-cut-check/*.log
             ${{ runner.temp }}/strong-max-cut-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/strong-max-cut/export.json "$RUNNER_TEMP/strong-max-cut-check/summary.json"
+          cmp topics/strong-max-cut/statement.txt "$RUNNER_TEMP/strong-max-cut-check/statement.log"

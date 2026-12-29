@@ -1,0 +1,517 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,booktabs}
+\usepackage{xcolor}
+\definecolor{inkblue}{RGB}{20,67,118}
+\usepackage[colorlinks=true,linkcolor=inkblue,urlcolor=inkblue,citecolor=inkblue]{hyperref}
+\hypersetup{pdftitle={Unweighted Max-k-Cut games without strong equilibria},
+            pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\raggedbottom
+\title{Unweighted Max-$k$-Cut games\\without strong equilibria}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the Max-$k$-Cut game, each vertex chooses a color and earns one unit
+for each neighbor of a different color. Does every finite simple graph
+have a coloring from which no coalition can change colors and strictly
+benefit every member? We give a negative answer for each $k\ge 3$.
+Our three-color graph has $1{,}255$ vertices. Large independent sets
+supply extra neighbors of prescribed colors. Their members are players
+too, so we must first force their colors using only the incentives of
+individuals and coalitions. A four-player deviation then excludes split
+colorings of two key groups. This leaves a single pattern in which
+50 players can move together and each gain one unit, even as the cut
+loses 70 edges.
+\end{abstract}
+
+\section{The existence question}
+
+Suppose neighboring transmitters prefer different channels. A channel
+assignment that maximizes the number of pairs of neighbors on different
+channels is stable against individual changes. A group can have a
+different incentive. Resolving a conflict within the group helps two
+members, while creating a new conflict with an outsider hurts just one
+member. Can one always find \emph{some} assignment, of any total value,
+that is stable against coordinated changes?
+
+Let $G$ be a finite simple undirected graph. The players are its
+vertices. Each may choose any of the same $k$ colors. For a coloring $s$,
+write $N(v)$ for the neighbors of $v$ and set
+\[
+  c_v(s)=|\{w\in N(v):s(w)=s(v)\}|,\qquad
+  u_v(s)=|N(v)|-c_v(s).
+\]
+We call $c_v$ the \emph{conflict count} of $v$. The player maximizes
+the payoff $u_v$, so a strict gain is exactly a strict reduction in
+conflict count. Every edge has weight one.
+
+A \emph{profitable deviation} from $s$ consists of a nonempty coalition
+$S$ and a coloring $t$ agreeing with $s$ outside $S$ such that
+$u_v(t)>u_v(s)$ for every $v\in S$. We may require every member to
+change color. Deleting unchanged members leaves both colorings and
+all gains intact, and at least one player must move for anyone to gain.
+A \emph{strong equilibrium} admits no profitable deviation. A
+\emph{Nash equilibrium} excludes deviations by one player.
+
+\begin{theorem}\label{thm:main}
+There is a connected simple unweighted graph on $1{,}255$ vertices
+whose Max-$3$-Cut game has no strong equilibrium.
+\end{theorem}
+
+The \emph{cut value} counts edges whose endpoints have different colors.
+A unilateral change alters the cut value by exactly the player's gain.
+Thus a maximum cut is a Nash equilibrium. With two colors every maximum
+cut is also a strong equilibrium~\cite[Theorem~2 and its application to
+Max-Cut]{gm09}. Indeed, each mover must flip colors, so edges between
+movers retain their status. Summing the gains of the movers counts the
+change in cut value exactly once. Our example shows that a third color
+changes the existence guarantee. Corollary~\ref{cor:all} extends the
+construction to every larger palette.
+
+\subsection{Earlier results}
+
+Gourv\`es and Monnot conjectured existence for edge-weighted
+graphs~\cite[\S6, p.~614]{gm09}, \cite[end of \S1]{gm10}.
+Shi~\cite[Theorems~3 and~6]{shi} gives weighted examples without
+strong equilibria for every $k\ge3$. His six-player game for three colors
+has a four-player deviation from its only Nash equilibrium up to color
+permutations. That pattern inspired the final move here. Unequal edge
+weights pose a difficulty in a simple unweighted graph. Parallel edges
+are unavailable, and each new vertex can choose its own color.
+
+Carosi, Fioravanti, Gual\`a and Monaco~\cite[\S\S2 and~7, pp.~5
+and~12 of the full version]{cfgm} distinguish the unweighted existence
+question. They show that every optimal coloring in this setting resists
+coalitions of size at most five~\cite[Theorem~4]{cfgm}. The stronger
+assertion that every optimum is a strong equilibrium, conjectured
+in~\cite[\S7]{cfgm} and stated in~\cite[Theorem~3.1]{prm}, is
+contradicted by Gogoi's examples~\cite[Theorem~2, p.~3]{gogoi}.
+
+Gogoi~\cite[\S4, p.~15]{gogoi} asks separately whether every game has
+a strong equilibrium and whether one can always choose an optimal
+coloring that is strong. The AFTD project~\cite{aftd} reports a
+182-vertex example for three colors in which no optimum is strong.
+A negative answer to the existence question requires us to rule out \emph{all} colorings
+of one graph, including those with smaller cuts.
+
+\subsection{Plan of the construction}
+
+We use a core of 55 players and three large independent sets called
+\emph{anchor parts}. Edges between different anchor parts form a
+complete tripartite graph. Gogoi~\cite[\S2.1 and Lemma~3]{gogoi}
+uses complete multipartite anchors to constrain colorings with few
+monochromatic edges. Here a proposed equilibrium may have many such
+edges. We prove directly that the anchors can force three distinct
+colors by threatening a joint recoloring.
+
+Once this is proved, connecting a core player to 19 anchors of one
+part imposes a cost of 19 for choosing that part's color. We use such
+costs to control the core. The hardest case arises when two large
+groups of core vertices both split between two colors. Three vertices
+of one group can then help one vertex of the other group to switch.
+All four benefit. The remaining cases force a pattern in which the
+two large groups exchange colors as part of a profitable move.
+
+\section{The graph}\label{sec:graph}
+
+Take eight disjoint independent sets with the following sizes. Within
+each set, number the vertices from zero. A complete join of two sets
+adds all edges between them.
+\[
+\begin{array}{c|ccccc|ccc}
+ \text{set} & A&B&C&D&E&X&Y&Z\\ \hline
+ \text{size} &20&6&20&4&5&400&400&400
+\end{array}
+\]
+The first five sets form the core. Construct the graph by the
+following rules, with no other edges.
+
+\begin{enumerate}
+\item Join the anchor parts $X,Y,Z$ completely to one another.
+\item Within the core, use complete joins
+      $AC, AB, BC, AE, BE, AD, DE$.
+\item Join $C_i$ to $E_j$ exactly when $i\bmod 5=j$. Join $B_i$ to
+      $D_j$ exactly when $i\bmod 2=j\bmod 2$.
+\item Join each vertex of $A,C,E$ to the first 50 vertices of $Z$,
+      each vertex of $B$ to the first 19 vertices of $Z$, and each
+      vertex of $D$ to $Z_0$.
+\end{enumerate}
+
+The graph is simple and connected, since every core player sees $Z_0$
+and the anchors induce a connected graph. Each residue class modulo
+five occurs four times in $C$. Each parity occurs three times in $B$
+and twice in $D$. These facts give the two incomplete joins in
+Table~\ref{tab:neighbors}.
+
+\begin{table}[ht]
+\centering
+\caption{Neighbors of one vertex in each core group. No core vertex
+has a neighbor in $X$ or $Y$. The last column counts only neighbors
+in the core.}\label{tab:neighbors}
+\begin{tabular}{c@{\qquad}rrrrr@{\qquad}r@{\qquad}r}
+\toprule
+Group & $A$ & $B$ & $C$ & $D$ & $E$ & $Z$ & Core degree\\
+\midrule
+$A$ & 0 & 6 &20 &4 &5 &50 &35\\
+$B$ &20 & 0 &20 &2 &5 &19 &47\\
+$C$ &20 & 6 & 0 &0 &1 &50 &27\\
+$D$ &20 & 3 & 0 &0 &5 & 1 &28\\
+$E$ &20 & 6 & 4 &4 &0 &50 &34\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The core has $(20\cdot35+6\cdot47+20\cdot27+4\cdot28+5\cdot34)/2
+=902$ edges. There are $45\cdot50+6\cdot19+4=2{,}368$ edges to $Z$
+and $3\cdot400^2=480{,}000$ edges among the anchors. This gives
+$483{,}270$ edges in all.
+
+\paragraph{Why these counts?}
+The 50 neighbors in $Z$ will exclude its color for $A,C,E$ because
+their core degrees are smaller than 50. The 19 neighbors of a player
+in $B$ serve a different purpose. The inequality $19<20<19+2$
+makes that color unattractive while the player's two neighbors in $D$
+use it, and attractive once they leave. This reversal will let $B$
+benefit from the final joint move.
+
+\section{Forcing the three anchor colors}\label{sec:anchor}
+
+An anchor's \emph{internal conflicts} are its same-colored neighbors
+among the anchors. A recoloring that gives each part a distinct single
+color eliminates every internal conflict. It might also cause new
+conflicts with the core. To persuade a coalition to make the change,
+we must protect anchors with too few internal conflicts to guarantee
+a strict gain.
+
+\begin{lemma}\label{lem:anchor}
+In any strong equilibrium, $X,Y,Z$ are monochromatic and use distinct
+colors.
+\end{lemma}
+
+\begin{proof}
+Call an anchor \emph{committed} if its internal conflict count is
+zero in $X$ or $Y$, or at most 55 in $Z$. The thresholds bound
+the total possible conflicts with the core. Say a part commits to a
+color when some committed vertex in that part uses it.
+
+A color committed in $X$ or $Y$ is absent from the other two parts.
+Consequently two different parts cannot commit to the same color.
+We show that no part can commit to two different colors either.
+
+Suppose $X$ commits to two colors. Then $Y$ and $Z$ both use only
+the third color. A vertex of $Y$ has at least 400 conflicts and could
+switch to whichever of the first two colors occurs at most 200 times
+in $X$. This contradicts Nash equilibrium. Interchanging $X$ and $Y$
+excludes two commitments in $Y$ as well.
+
+Suppose $Z$ commits to two colors. Each of them occurs at most 55
+times in $X$ and $Y$ combined. Thus each of $X,Y$ contains at least
+$400-110=290$ vertices of the third color. A vertex of $X$ with that
+color has at least 290 conflicts in $Y$. The other two colors occur
+at most $400+110=510$ times in $Y$ and $Z$ combined, so one offers
+at most 255 conflicts. This too contradicts Nash equilibrium. This
+comparison explains the choice of part size. A size $m$ satisfying
+$m-110>(m+110)/2$, or $m>330$, suffices.
+
+The commitments give an injective assignment of colors to some of
+the parts. Pair the remaining parts arbitrarily with the unused colors.
+Assign every anchor its part's color and keep the core fixed. Every
+anchor whose color changes was uncommitted. Each such vertex in $X$
+or $Y$ goes from positive conflict count to zero. Each such vertex in
+$Z$ loses more than 55 internal conflicts and pays at most 55 in total
+after the move. If any vertex changes color, the changed vertices form
+a profitable coalition. Hence every part already has its assigned color.
+\end{proof}
+
+\section{Forcing the core and defeating the remaining pattern}
+\label{sec:core}
+
+Assume we have a strong equilibrium and call the color of $Z$ blue.
+A blue vertex of $A,C,E$ would have at least 50 conflicts. Either
+other color would cost at most the corresponding core degree in
+Table~\ref{tab:neighbors}. Thus these three groups avoid blue.
+
+\begin{lemma}\label{lem:split}
+The groups $A$ and $C$ are monochromatic, and their colors differ.
+\end{lemma}
+
+\begin{proof}
+If one group is monochromatic, a player in the other group with the
+same color pays at least 20. Switching to the opposite nonblue color
+would cost at most $35-20=15$ for a vertex in $A$ or $27-20=7$
+for a vertex in $C$. Thus it suffices to exclude the case where both
+groups use both nonblue colors.
+
+Call a color used by at least ten vertices of $A$ red, and call the
+other nonblue color green. Write $r(v)$ and $g(v)$ for the numbers
+of red and green neighbors of $v$ before any change.
+All vertices in $A$ have the same neighborhood. Since some use red
+and others green, Nash equilibrium requires $r(p)=g(p)$ at every
+$p\in A$.
+
+For $C$, the one neighbor in $E$ can vary with the vertex.
+Choose a red $w\in C$ and a green $v\in C$. Nash equilibrium gives
+$r(w)-g(w)\le0$. Replacing one neighbor changes the difference of
+the red and green counts by at most two. Hence
+\[
+  r(v)-g(v)\le r(w)-g(w)+2\le2 .
+\]
+Three red vertices of $A$ can overcome this possible loss of two.
+Let them switch to green, and let $v$ switch to red. The three vertices
+of $A$ are mutually nonadjacent, and each sees $v$ leave green.
+In the new coloring $t$ the moving players pay
+\[
+ \begin{aligned}
+   c_p(t)&=g(p)-1=r(p)-1 &&\text{for each of the three movers in } A,\\
+   c_v(t)&=r(v)-3\le g(v)-1 &&\text{for the mover in } C .
+ \end{aligned}
+\]
+All four strictly gain, contradicting strong equilibrium.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemmas~\ref{lem:anchor} and~\ref{lem:split}, we can now name the
+color of $A$ red and the color of $C$ green, independently of the
+temporary names in the preceding proof. The remaining core groups
+are forced in the following order.
+
+\begin{enumerate}
+\item Each vertex of $E$ sees 20 red vertices in $A$. At most
+$6+4+4=14$ neighbors can be green, from $B,D,C$ respectively.
+Since blue is excluded, all of $E$ must be green.
+\item Each vertex of $D$ sees at least 20 red neighbors in $A$
+and five green neighbors in $E$. Blue costs at most four, from one
+anchor and three neighbors in $B$. Hence all of $D$ must be blue.
+\item Each vertex of $B$ now sees 20 red, $20+5=25$ green and
+$19+2=21$ blue neighbors. Thus all of $B$ must be red.
+\end{enumerate}
+
+Keep $E$ and all anchors fixed. Let the 50 vertices in $A,B,C,D$
+move together as shown below. Each entry in the last two columns gives
+the conflict count of a single player and the group causing it.
+\[
+\begin{array}{cccll}
+\toprule
+\text{Group} & \text{Old color} & \text{New color} &
+\text{Old conflicts} & \text{New conflicts}\\
+\midrule
+ A & \text{red}   & \text{green} & 6\text{ from }B  & 5\text{ from }E\\
+ B & \text{red}   & \text{blue}  &20\text{ from }A  &19\text{ from }Z\\
+ C & \text{green} & \text{red}   & 1\text{ from }E  &0\\
+ D & \text{blue}  & \text{red}   & 1\text{ from }Z  &0\\
+\bottomrule
+\end{array}
+\]
+In particular, $C$ and $D$ can take red together because there are
+no edges between them. Every mover gains exactly one. This rules out
+the only remaining pattern for a strong equilibrium.
+\end{proof}
+
+\paragraph{Why the cut shrinks.}
+Before the move there are $20\cdot6+20+4=144$ monochromatic edges.
+Afterward there are $20\cdot5+6\cdot19=214$. The cut loses 70 edges
+even though all 50 movers gain. Each of the 120 former conflicts
+between $A$ and $B$ affected two coalition members. Each new conflict
+affects one member and one outsider, in $E$ or $Z$.
+
+\section{Additional colors}\label{sec:more}
+
+A larger palette gives the core extra ways to escape its assigned
+costs. To exclude each additional color, we give it a large anchor
+part of its own. The next lemma permits connections from the core to
+several anchor parts. The proof uses the same joint recoloring as
+Lemma~\ref{lem:anchor}, but now even a color committed in one part may
+occur elsewhere.
+
+\begin{lemma}\label{lem:large}
+In a $k$-color game with $k\ge3$, suppose $k$ independent parts of
+size $T$ induce a complete $k$-partite graph. Suppose every vertex
+in these parts has at most $M$ neighbors outside their union. If
+$T>(4k-6)M$, then in every strong equilibrium the parts are
+monochromatic and use distinct colors.
+\end{lemma}
+
+\begin{proof}
+Fix a strong equilibrium. Call the vertices in these parts anchors.
+A part commits to a color
+if an anchor of that color in the part has at most $M$ internal
+conflicts. We will use the following counting observation. In any
+collection of parts, if a color occurs $n$ times across at least
+two parts, some occupied part contains at most $n/2$ of these
+occurrences. A vertex of that color there has at least $n/2$
+same-colored neighbors in the other parts of the collection.
+
+Suppose two parts commit to the same color. It occurs at most $2M$
+times among all anchors, since each of the two parts has at most
+$M$ occurrences outside it. Every anchor could therefore pay at
+most $3M$ by choosing this color, including possible conflicts
+outside the anchors. In a Nash equilibrium every anchor thus pays
+at most $3M$. By the observation, any color shared by parts occurs
+at most $6M<T$ times. A color confined to one part occurs at most
+$T$ times. Since the committed color is shared, the total falls
+strictly short of $kT$, a contradiction.
+
+Next suppose a part $P$ commits to two colors. Together these
+colors occur at most $2M$ times in the other $k-1$ parts.
+An anchor outside $P$ sees at most $T+2M$ anchors of those colors
+combined. Choosing the cheaper one gives a total cost at most
+\[
+  (T+2M)/2+M=T/2+2M .
+\]
+Nash equilibrium imposes this upper bound on every anchor outside $P$.
+Apply the observation to the $k-1$ parts other than $P$. Each remaining
+color occurring across two or more of these parts occurs at most
+$T+4M$ times in them, and a color confined to one occurs at most
+$T$ times. Counting all positions outside $P$ gives
+\[
+   (k-1)T\le 2M+(k-2)(T+4M),
+\]
+which implies $T\le(4k-6)M$.
+
+The commitments therefore extend to a bijection between parts and
+colors. Recoloring each part to its assigned color changes only
+vertices with more than $M$ internal conflicts. Each would then
+have at most $M$ conflicts in total. Strong equilibrium rules out
+any change.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+For each integer $k\ge3$ there is a connected simple unweighted graph
+on $55+k(400+220(k-3))$ vertices whose Max-$k$-Cut game has no strong
+equilibrium.
+\end{corollary}
+
+\begin{proof}
+Keep the core of Section~\ref{sec:graph}. Use $k$ anchor parts of
+size $T=400+220(k-3)$, joined completely across parts. Retain
+$X,Y,Z$ and their original connections to the core. Join every core
+vertex to the first 50 vertices of each additional part. These
+rules preserve simplicity and connectivity.
+
+Each anchor sees at most $M=55$ core vertices. Since
+$T=(4k-6)M+70$, Lemma~\ref{lem:large} forces a distinct color for
+each part in any strong equilibrium. Every extra color costs a core
+player at least 50. Either color of $X,Y$ costs at most the player's
+core degree, at most 47 by Table~\ref{tab:neighbors}. Hence no core
+player uses an extra color.
+
+For moves within the three colors of $X,Y,Z$, the added neighbors
+cause no conflicts. Thus all the core comparisons and both coalition
+moves in Section~\ref{sec:core} apply without changing any anchor's
+color. They again exclude a strong equilibrium.
+\end{proof}
+
+These examples answer the existence question for every palette of
+at least three colors. For a given $k$, the argument leaves open the smallest order of
+a counterexample. It also leaves open the least $q$ for which some
+unweighted game allows a profitable deviation by at most $q$ players
+from every coloring.
+
+\section{Verification and credits}\label{sec:verification}
+
+The proof does not require an exhaustive search over colorings. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/981}{project record}
+identifies the materials for the three-color construction. Use Python 3.10 or later with assertions enabled.
+Run the following commands from the directory containing the checkers.
+\begin{verbatim}
+python3 verify.py
+python3 reconstruct.py
+\end{verbatim}
+\noindent The first program constructs the edges and checks the stated
+counts and final gains. The second independently constructs the graph
+from an adjacency predicate. It also checks the anchor inequalities
+and the four-player move over the relevant local color counts.
+Both programs should report $1{,}255$ vertices and $483{,}270$ edges.
+The second should also report $80{,}601$ anchor count triples and
+$1{,}455$ local cases for the split groups.
+Corollary~\ref{cor:all} is a written extension.
+
+\paragraph{Formal verification.}
+The Lean theorem \texttt{CutGame.resolution} proves
+\texttt{CutGame.Claim}. It supplies the graph in Theorem~\ref{thm:main}
+and verifies its vertex count, a path of length at most two from
+every vertex to one fixed vertex, symmetry and absence of loops.
+For every coloring, a nonempty set of players can switch so that all
+its members strictly increase their numbers of differently colored
+neighbors while all nonmembers keep their colors.
+
+For the case in Lemma~\ref{lem:split} where both large groups split,
+Lean checks a different profitable move. Take a majority color $x$
+in $A$, breaking ties arbitrarily, and write $y$ for the other
+nonblue color. Change every $x$ in $A$ to $y$ and every $y$ in $C$
+to $x$. Each moving player in $A$ was indifferent between the two
+colors and now saves at least one conflict with $C$. A player of
+color $x$ in $C$ shows by its best response that
+$|A_y|+|B_y|+1\ge |A_x|+|B_x|\ge10$, where a subscript denotes the
+vertices of a given color. Thus each moving player in $C$ drops
+from at least nine conflicts to at most seven, from $B$ and its one
+neighbor in $E$. The rest of the proof uses the same forced pattern
+and final coalition.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex to investigate the problem, develop
+the construction and proofs, implement the checks and prepare this
+manuscript. A separate Codex agent reviewed the anonymous three-color
+argument and independently reconstructed the graph. The reviewer also checked the extension and the scope of the Lean proof.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{aftd}
+AFTD (Auto-Formalizing Theoretical Domains).
+Unweighted Max-$k$-Cut Games Do Not Always Admit Optimal Strong
+Equilibria: A 182-Vertex Counterexample for Three Colors.
+\href{https://rainwangphy.github.io/aftd-platform/blog/2026-10-27-op-89/}{Research
+Blog, OP-89}, 28 October 2026.
+
+\bibitem{cfgm}
+R.~Carosi, S.~Fioravanti, L.~Gual\`a and G.~Monaco.
+Coalition Resilient Outcomes in Max $k$-Cut Games.
+\emph{SOFSEM 2019}, 94--107.
+doi:10.1007/978-3-030-10801-4\_9.
+Full version, 22 October 2018,
+\href{https://arxiv.org/pdf/1810.09278v1\#page=12}{arXiv:1810.09278v1,
+\S7, p.~12}.
+
+\bibitem{gogoi}
+H.~Gogoi.
+Social Optimality Does Not Imply Coalitional Stability in Unweighted
+Max-$k$-Cut Games.
+\href{https://arxiv.org/pdf/2610.04948v1\#page=15}{arXiv:2610.04948v1,
+\S4, p.~15}, 4 October 2026.
+\href{https://doi.org/10.48550/arXiv.2610.04948}{doi:10.48550/arXiv.2610.04948}.
+
+\bibitem{gm09}
+L.~Gourv\`es and J.~Monnot.
+On Strong Equilibria in the Max Cut Game.
+\emph{Internet and Network Economics}, WINE 2009, 608--615.
+doi:10.1007/978-3-642-10841-9\_62.
+
+\bibitem{gm10}
+L.~Gourv\`es and J.~Monnot.
+The Max $k$-Cut Game and Its Strong Equilibria.
+\emph{Theory and Applications of Models of Computation}, TAMC 2010,
+234--246.
+doi:10.1007/978-3-642-13562-0\_22.
+
+\bibitem{prm}
+G.~Palma, A.~Rizzo and C.~Mocenni.
+Symbiosis as a systemic catalyst and the impossibility of coalitions
+in optimal networks.
+\href{https://arxiv.org/pdf/2606.07584v1\#page=8}{arXiv:2606.07584v1,
+Theorem~3.1}, 27 May 2026.
+\href{https://doi.org/10.48550/arXiv.2606.07584}{doi:10.48550/arXiv.2606.07584}.
+
+\bibitem{shi}
+Z.~Shi. Weighted Max-$k$-Cut Games Need Not Have Strong Equilibria.
+Zenodo, version 1, 6 December 2026.
+\href{https://doi.org/10.5281/zenodo.24887104}{doi:10.5281/zenodo.24887104}.
+
+\end{thebibliography}
+\end{document}
