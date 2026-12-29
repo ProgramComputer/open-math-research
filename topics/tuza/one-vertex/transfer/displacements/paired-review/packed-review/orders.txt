@@ -1,0 +1,24 @@
+idle rank 10 states 21 choices 8
+  0 1 0 0 0 1 1 1 10 (20,) 18 count 8
+active opposite rank 11 states 21 choices 8
+  0 1 0 0 0 1 1 1 11 (23,) 20 count 8
+active incoming rank 11 states 21 choices 8
+  0 0 0 1 0 0 0 0 10 (21,) 21 count 8
+promote rank 13 states 54 choices 40
+  1 0 0 0 0 0 0 0 12 (26,) 24 count 40
+release rank 15 states 69 choices 132
+  0 0 0 0 1 0 0 0 14 (28,) 27 count 120
+  0 0 1 0 1 0 0 0 14 (28,) 27 count 12
+double rank 20 states 984 choices 72576
+  0 2 0 0 0 2 2 2 20 (38,) 36 count 72576
+compete rank 20 states 296 choices 3360
+  0 1 0 0 0 1 1 1 20 (39,) 37 count 3360
+shared rank 20 states 279 choices 3360
+  0 2 0 0 0 2 2 1 19 (39,) 36 count 3360
+two wait rank 20 states 324 choices 4480
+  2 0 0 0 0 0 0 0 19 (41,) 37 count 4480
+plus ordinary rank 18 states 198 choices 1120
+  2 0 0 0 0 0 0 0 17 (37,) 33 count 1120
+bridge rank 22 states 2240 choices 725760
+  0 2 0 0 0 2 3 2 22 (42,) 40 count 725760
+total 810852

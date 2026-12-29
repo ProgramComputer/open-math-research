@@ -1,0 +1,21 @@
+opposite              28 28
+two opposite          24 24
+dirty                 42 84
+displaced             62 62
+target                86 86
+guard                 82 82
+guard and target      86 86
+no private            12 74
+unlisted center       30 30
+both listed           50 50
+unlisted leaf         50 50
+prior step            62 62
+stale                 62 62
+external              2 26
+waiting leaf          190 190
+paired waits          370 370
+joint promotion       302 302
+wait prescribed       192 192
+wait active           170 170
+graphs 19 runs 3932 {'retire': 1902, 'resolve': 2030}
+positive feature counts 37 3 553 24 94 584 952 318 246 481

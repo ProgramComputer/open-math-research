@@ -1,0 +1,2 @@
+exposed False ranks 9 9 9 miss Tah repaired 17
+exposed True ranks 9 9 9 miss Tah repaired 17
