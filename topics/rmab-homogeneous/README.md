@@ -4,6 +4,8 @@
 
 **Formal verification** 🟩 Full · Lean 4.37.1 for the counterexample. [Statement](lean/FixedClaim.lean) · [Proof](lean/FixedResolution.lean) · [Rebuild and replay](verification.md#clean-build-and-kernel-replay)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25735596.svg)](https://doi.org/10.5281/zenodo.25735596)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Blind review](blind-review.md) · [Related work](literature.md) · [Issue #830](https://github.com/ProgramComputer/open-math-research/issues/830)
 
 ## What goes wrong

@@ -45,3 +45,7 @@ The [statement](statement.txt) matched the first 29,858,819 bytes of the proof e
 ## Independent checks
 
 The [blind reviewer](blind-review.md) read the anonymized paper independently of the Lean files, then compared the formal result and the source. A second agent wrote the separate specification and reconstructed the [transition and drift checks](review/reproduce.py). Its [finite optimum review](review/finite-review.md) supplies a separate attainment argument and [exact finite tests](review/finite.py). Both reviews are agent-assisted. The coordinator reran the scripts, checked the eight rendered PDF pages and verified the manuscript links. See the [commands and expected outputs](README.md#reproduction).
+
+## Proof archive
+
+[Zenodo DOI 10.5281/zenodo.25735596](https://doi.org/10.5281/zenodo.25735596) archives the nine Lean sources at [publication commit b4f50dde](https://github.com/ProgramComputer/open-math-research/commit/b4f50dded6ca85caf4043b9040704d251dac317e). The [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/52427912713) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/52428238841) reproduced the hashes, axiom report and acceptance by all three kernels. The published ZIP was downloaded and compared with that commit. See the [archive review](archive-review.md) for checksums, contents and metadata.
