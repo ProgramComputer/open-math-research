@@ -1,0 +1,25 @@
+unexposed common owner ranks 7 7 7 old exclusions ['ac']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 1 6 0 7 14 14
+exposed common owner ranks 7 7 7 old exclusions ['ac']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 1 6 0 7 14 13
+hard label with idle partner ranks 8 8 8 old exclusions ['ac']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 1 6 0 8 16 15
+rank-nine boundary ranks 9 9 9 old exclusions ['ac']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base ((1, 1),) () 1 5 0 9 19 17
+extra head, no alternate ranks 7 7 7 old exclusions ['ac']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 0 6 0 7 13 13
+paired regression ranks 13 13 13 old exclusions []
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 0 12 0 12 22 26
+path regression ranks 25 25 25 old exclusions []
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () (1, 1, 1) 0 19 0 24 50 48
+exterior regression ranks 24 24 24 old exclusions []
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 0 18 0 22 43 49
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 0 20 0 22 41 49
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base () () 0 20 0 22 42 50
+early designation ranks 13 13 13 old exclusions ['ac']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base ((1, 0),) () 1 9 0 13 27 25
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base ((1, 1),) () 1 9 0 13 27 25
+two immediate steps ranks 18 18 18 old exclusions ['ac', 'ad']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base ((2, 0),) () 0 7 0 18 38 34
+reviewer simultaneous steps ranks 18 18 18 old exclusions ['ac', 'am']
+  forced (count, dual on entry), promotions, joint requests, dropped, claims, packing, spoke, base ((2, 2),) () 2 14 0 18 36 34

@@ -1,0 +1,23 @@
+boundary rank 9 states 21 complete choices 8
+  D 0 0 0 9 19 17 count 8
+early rank 13 states 123 complete choices 240
+  D 0 0 0 13 27 25 count 216
+  S 0 0 0 13 27 25 count 24
+two-single rank 18 states 81 complete choices 120
+  SS 0 0 0 18 38 34 count 120
+two-dual rank 18 states 984 complete choices 72576
+  DD 0 0 0 18 36 34 count 72576
+becomes-fixed rank 13 states 60 complete choices 92
+  P 0 0 0 13 27 25 count 80
+  S 1 0 0 13 27 25 count 12
+packed-second rank 14 states 69 complete choices 126
+  - 0 0 1 13 27 26 count 60
+  P 0 0 0 14 28 26 count 60
+  S 1 0 0 14 28 26 count 6
+compete rank 14 states 64 complete choices 80
+  D 0 1 0 14 29 27 count 30
+  D 0 2 0 14 29 27 count 40
+  S 0 1 0 14 29 27 count 10
+compete-live rank 18 states 308 complete choices 3360
+  D 0 1 0 18 37 35 count 2940
+  S 0 1 0 18 37 35 count 420

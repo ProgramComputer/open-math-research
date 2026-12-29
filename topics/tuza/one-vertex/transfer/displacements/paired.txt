@@ -1,0 +1,24 @@
+raw request failure ranks 3 3 3 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 0 0 0 0 3 5 5
+two listed, special ranks 7 7 7 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 1 1 1 0 7 13 13
+two listed, ordinary ranks 17 17 17 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 1 0 1 0 16 30 34
+sponsor ranks 13 13 13 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 1 0 0 0 0 1 0 12 22 26
+other witness ranks 15 15 15 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 0 0 0 0 14 26 30
+sponsor converted ranks 24 24 24 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base (1,) 0 1 0 1 0 1 0 23 43 47
+sponsor and provisional ranks 26 26 26 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base (1,) 0 1 1 1 0 1 0 25 47 50
+one displacement, special ranks 14 14 14 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base (1,) 0 0 0 1 1 1 0 14 26 26
+two displacements, special ranks 27 27 27 paired witnesses 1
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base (2,) 0 0 0 1 1 1 0 25 49 53
+path regression ranks 25 25 25 paired witnesses 0
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base (1, 1, 1) 0 0 0 0 0 0 0 24 50 48
+exterior regression ranks 24 24 24 paired witnesses 0
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 0 0 0 0 22 41 49
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 0 0 0 0 22 42 50
+  promotions, sponsors, conversions, provisional, double, special, unresolved, claims, packing, spoke, base () 0 0 0 0 0 0 0 22 43 49
