@@ -1,0 +1,891 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{link}{RGB}{17,70,112}
+\usepackage[colorlinks=true,allcolors=link,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdfauthor={ProgramComputer},pdftitle={The price of contiguous assignment for two nonpassing reclaimers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\pref}{\mathrm{PREF}}
+\newcommand{\third}{\tfrac13}
+\newcommand{\two}{\tfrac23}
+\newcommand{\four}{\tfrac43}
+\newcommand{\pos}[1]{[#1]_+}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title{The price of contiguous assignment\\for two nonpassing reclaimers}
+\author{ProgramComputer}
+\date{29 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two reclaimers move on one rail between two rows of stockpiles. They start
+and finish at opposite ends and cannot pass each other. How much time can
+it cost to give the left machine a prefix of each row and the right machine
+the rest? We prove the sharp factor $4/3$ for fixed
+stockpile positions, arbitrary service order and possibly empty prefixes.
+Two ways to delay a departure control interference on a short shared
+interval. For a longer interval, an uninterrupted service in a comparison
+schedule limits how much work the other machine can do nearby. The resulting
+schedule takes quadratic time to find in the arithmetic model. A three-job
+example disproves the same bound if the left machine must receive any work.
+This distinction matters for the cut indices in Conjecture~1 of Angelelli,
+Kalinowski, Kapoor and Savelsbergh.
+\end{abstract}
+
+\section{The question and the two cut conventions}\label{sec:intro}
+
+On each side of a rail, a row of stockpiles occupies a \emph{pad}.
+A natural assignment divides each row once. It leaves only two cuts
+to choose, but the machines can still get in each other's way. For
+instance, the last job assigned to the left machine on one pad can lie
+far to the right of the first job assigned to the right machine on
+the other pad. Even for fixed cuts, finding the fastest pair of routes
+is NP-hard \cite[Theorem~6, p.~16]{accepted}. We ask how well a small
+set of explicit routes can perform compared with the best schedule
+with no cuts imposed.
+
+\paragraph{Model.}
+We use the fixed-position model of \cite[\S\S4--4.1, pp.~6--8]{accepted}.
+The rail is $[0,L]$. Each job is an interval $[\ell,r]$ with
+$0\le\ell<r\le L$ on one of two pads. The $m_i$ jobs on pad $i$ are
+ordered from left to right, with disjoint interiors. Jobs on opposite
+pads can overlap. Put $n=m_1+m_2$. The source takes $L$ and the endpoints
+to be integers. The arguments also apply to real coordinates.
+
+Call the two machines left and right. Their home positions are $0$ and
+$L$, respectively. Each machine starts and finishes at home.
+Their positions are continuous piecewise linear functions of time.
+A machine may wait, travel empty at speed $s\ge1$, or serve one job
+at speed one. Each job requires a complete uninterrupted traversal by one
+machine in either direction. Changing pads takes no time. There are no
+precedence constraints. The left position must be at most the right
+position at all times, so the machines can meet. The makespan is the time
+by which both machines have finished and returned home. A machine that
+finishes early stays home.
+
+\paragraph{The question.}
+Angelelli, Kalinowski, Kapoor and Savelsbergh
+\cite{early,article,accepted,preprint} ask in Conjecture~1 whether the best
+contiguous makespan is at most $4/3$ times the unrestricted optimum. The
+question appears in \S5.1.2 on printed p.~15 of both the accepted
+manuscript and arXiv v2. All locations below for their results refer to
+these two texts. The journal reference is given in \cite{article}.
+We have not checked the typeset journal wording.
+
+For each pad $i$, assign the first $k_i$ jobs to the left machine and
+the last $m_i-k_i$ to the right. We call this a \emph{prefix assignment}.
+The cuts constrain ownership only. Either route can change direction
+several times. There are two readings of the index ranges in the question.
+\begin{itemize}
+\item Under the \emph{inclusive} convention, $0\le k_i\le m_i$.
+Either machine may remain idle. This convention accommodates Example~2
+of \cite[p.~15]{accepted}, where the second pad is empty. The feasibility
+conditions in \S4.1 do not prescribe a minimum workload per machine.
+\item Immediately before Example~2, the index ranges in the text
+are $1\le j\le m_1$ and $m_1+1\le j'\le n$. Taken literally on two
+populated pads, they require $k_1=j\ge1$ and $k_2=j'-m_1\ge1$.
+Section~4 also distinguishes using both machines from using just the
+left one. We therefore also examine the separate requirement that each
+machine serve at least one job.
+\end{itemize}
+The authors' split rule also gives evidence for allowing idling. For
+example, put one $[8,10]$ job on each pad, with $L=10$ and $s=2$.
+For $0\le x\le8$ their return times are $f(x)=x$ and $g(x)=12-x$.
+Thus their split at $x^*=6$ falls in a gap and assigns both jobs to
+right \cite[pp.~10--11, 13]{accepted}. Their proof of Theorem~5
+on p.~14 also considers both jobs assigned left. These observations
+do not determine the intended scope of the indices on p.~15.
+We state the results separately.
+
+\begin{theorem}[Inclusive cuts]\label{thm:main}
+Let $\OPT$ and $\pref$ be the infima of makespans over unrestricted
+schedules and over inclusive prefix schedules, respectively, with idling
+allowed in both classes. For every instance,
+\[
+                    \pref\le \four\,\OPT .
+\]
+In fact a feasible prefix schedule of makespan at most $\four\,\OPT$
+can be constructed with $O(n^2)$ arithmetic operations and comparisons.
+No smaller constant works for all instances.
+\end{theorem}
+
+\begin{proposition}[Compulsory work]\label{prop:negative}
+With both pads populated, the factor $4/3$ can fail even if the only
+additional restriction on the cuts is $k_1+k_2>0$. It fails in particular
+for the literal positive indices, and also if both machines must serve jobs
+in both the prefix and the unrestricted problem.
+\end{proposition}
+
+\paragraph{Related results.}
+The original authors give a quadratic algorithm for optimal contiguous
+unimodal schedules and a factor-two guarantee
+\cite[Theorems~4 and~5, pp.~13--15]{accepted}. We allow extra turns
+to finish some jobs before the machines share the rail. Related work
+includes the scheduling variant of Kalinowski, Kapoor and Savelsbergh
+\cite[abstract, p.~85]{kks}, which also studies given reclaiming
+sequences, and the model of Wang, Lu and Sitters
+\cite[\S2, pp.~599--600]{wls}, which places one reclaimer on each track.
+The guarantee here concerns two machines sharing one track in the stated
+model. It makes no prediction about measured terminal throughput.
+
+\paragraph{Proof outline.}
+Section~\ref{sec:examples} separates the conventions and recalls why
+$4/3$ is sharp. We then compare any feasible schedule with explicit
+prefix routes. Two individual travel bounds control how much work we may
+transfer. A separate bound controls interference. Averaging the costs of
+delaying one departure or the other identifies a threshold for the length
+of the shared interval (\S\ref{sec:routes}). If all relevant jobs are
+short, a sweep of the cuts suffices (\S\ref{sec:short}). Otherwise, a
+long service in the comparison schedule limits the time available to
+the opposite machine. Sections~\ref{sec:fixed} and~\ref{sec:long}
+use this restriction to choose cuts and, when necessary, to pay for
+extra turns. Section~\ref{sec:algorithm} removes the comparison schedule
+from the algorithm.
+
+\section{Two examples}\label{sec:examples}
+
+\begin{proof}[Proof of Proposition~\ref{prop:negative}]
+Take $L=200$, $s=20$. The first pad has jobs $[190,199]$ and $[199,200]$.
+The second has $[189,198]$. The following table lists consecutive
+breakpoints $(20t,x)$, with time in twentieths of a unit.
+\[
+\begin{array}{cl}
+\toprule
+\text{Machine}&\text{Breakpoints}\\
+\midrule
+\text{Left}&(0,0),\ (199,199),\ (219,200),\ (419,0)\\
+\text{Right}&(0,200),\ (11,189),\ (191,198),\ (193,200),\\
+            & (219,200),\ (220,199),\ (400,190),\ (410,200)\\
+\bottomrule
+\end{array}
+\]
+Left serves the last job of pad one toward $200$. Right serves pad two
+toward $198$, waits at home after returning, then serves the first job of
+pad one toward $190$. On the union of the breakpoint times, in increasing
+order, the right position minus the left position is
+\[
+               200,\ 178,\ 7,\ 7,\ 1,\ 0,\ 0,\ 171,\ 191,\ 200 .
+\]
+The gap is affine between those times. Thus both machines work and the
+unrestricted makespan is at most $419/20$.
+
+Any nonempty left prefix includes a job of length nine ending at $198$
+or farther. Left travels at least $2\cdot198$ in total, of which at
+least nine units require unit speed. Its time is at least
+\[
+  \frac{2\cdot198}{20}+\left(1-\frac1{20}\right)9
+          =\frac{567}{20}>\frac43\cdot\frac{419}{20}.
+\]
+This proves the claim for all the stated restrictions. With both cuts
+zero, right can serve pad one from $200$ to $190$, travel to $189$,
+serve pad two to $198$ and return home in $383/20$ time.
+\end{proof}
+
+\paragraph{Sharpness for inclusive cuts.}
+Consider Example~2 of \cite[p.~15]{accepted}. Take $L=6$ and put the
+five jobs
+\[
+           [0,1],\ [1,2],\ [2,4],\ [4,5],\ [5,6]
+\]
+on one pad. Leave the other empty. Write $q=1/s$. The possible left service
+lengths under a cut are $0,1,2,4,5,6$. One machine must serve at least
+four units. With service length $u$ on its side, it must travel at least
+$2u$ and takes at least $(1+q)u$ time. Cutting at $2$ attains $4+4q$
+by having each machine work away from home, then return empty.
+
+For comparison, right travels to $2$, serves $[2,4]$ toward $4$, travels
+to $5$ and serves $[5,6]$ homeward. Left waits $2q$, serves the first two
+jobs toward $2$, travels to $4$, serves $[4,5]$ toward $5$ and returns
+empty. Both reach $4$ at time $2+4q$. Until left reaches $2$, right stays
+at or above $2$. While left advances from $2$ to $4$ the gap decreases at
+speed $s-1$. From $4$ right advances at least as fast as left until left
+turns. The makespan is $3+9q$, so the ratio is at least
+$(4+4q)/(3+9q)$, tending to $4/3$ as $s\to\infty$.
+
+
+\section{Individual times and interference}\label{sec:routes}
+
+We first describe routes for any pair of cuts in the original units.
+Keep $q=1/s$ and put $p=1-q$. If we count all distance at cost $q$
+per unit, serving a job of length $w$ adds a \emph{charge} $pw$.
+The service itself takes $w$ units of time. For any assignment, define
+\[
+\begin{aligned}
+ U&=\max\bigl(\{0\}\cup\{r:\ [\ell,r]\text{ assigned left}\}\bigr),\\
+ V&=\min\bigl(\{L\}\cup\{\ell:\ [\ell,r]\text{ assigned right}\}\bigr),
+ &d&=U-V .
+\end{aligned}
+\]
+Let $W_L,W_R$ be the sums of charges assigned left and right. Put
+\begin{equation}\label{eq:budgets}
+             F=2qU+W_L,\qquad G=2q(L-V)+W_R .
+\end{equation}
+Each machine must reach its extreme and return. Hence $F,G$ are lower
+bounds on the individual times. This is the distance calculation in
+\cite[eq.~(1), p.~8]{accepted}, applied per machine. For prefix cuts it
+agrees with the return times in \cite[eqs.~(4)--(5), pp.~11--12]{accepted}
+where the indexed jobs exist. Both bounds are achievable separately.
+Each machine can serve its jobs on one pad while traveling to its extreme
+and the jobs on the other pad on its way home. All gaps are crossed empty.
+For $d\le0$ these routes stay in ordered intervals and can start together.
+
+Suppose now the assignment is by prefixes and $d>0$. Call the pad
+supplying $U$ pad $P$. It cannot also supply $V$, since all its right
+jobs start at or beyond $U$. Thus the other pad $Q$ supplies $V$ and
+all its left jobs end at or before $V$. In particular, each extreme
+has a unique supplying pad. Use the following charge notation.
+\[
+\begin{array}{c@{\qquad}cc@{\qquad}l}
+\toprule
+ &\text{Left}&\text{Right}&\text{Location restriction}\\
+\midrule
+ P & A & D &\text{Right jobs start at or beyond }U\\
+ Q & C & B &\text{Left jobs end at or before }V\\
+\bottomrule
+\end{array}
+\]
+Write $b$ for the part of $B$ from jobs ending at or before $U$.
+Two quantities will measure the time spent coordinating the machines,
+before we add the relevant charges. We use
+\[
+             N=q(L+2d),\qquad X=N+pd=qL+(1+q)d .
+\]
+Write $\pos{y}=\max(0,y)$.
+
+\begin{lemma}[Passage times]\label{lem:passage}
+For $d>0$ a prefix assignment admits a schedule of makespan
+\begin{equation}\label{eq:rightdelay}
+                     \max\{F,G,N+A+B\}.
+\end{equation}
+It also admits the following schedules. Start right immediately, go
+from $L$ to $V$ and back monotonically on each leg. Choose one row
+of the table, using $J$ for the charge on the way to $V$.
+\[
+\begin{array}{@{}lll@{}}
+\toprule
+  L\text{ to }V & V\text{ to }L & J\\
+\midrule
+ P & Q & D\\
+ Q\text{ jobs ending after }U &
+ Q\text{ jobs ending by }U,\ \text{then }P & B-b\\
+\bottomrule
+\end{array}
+\]
+Suppose a left route of duration $f$ stays at or below $V$ until a
+monotone passage from $V$ to $U$, and thereafter stays at or below $U$.
+If the time remaining on this route at every $x\in[V,U]$ on that
+passage is at most $U-x+qU+K$, an initial left delay gives makespan
+at most
+\begin{equation}\label{eq:leftdelay}
+                    \max\{f,G,X+J+K\}.
+\end{equation}
+The ordinary left route serving $P$ toward $U$ and $Q$ on the return
+has $f=F$ and $K=C$.
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:rightdelay}, use the pad order of
+\cite[Case~1, p.~12]{accepted}, placing any wait at home.
+Start the ordinary left route immediately.
+Right serves $P$ toward $V$ and $Q$ on the return. Its entire charge
+$D$ is incurred by the time it first reaches $U$. Delay its departure by
+\[
+                    \pos{qU+A-q(L-U)-D}.
+\]
+It reaches $U$ no earlier than left. Until then right stays at or above
+$U$. After reaching $U$, left returns empty at speed $s$ as far as $V$,
+so right cannot overtake it. Thereafter left stays at or below $V$.
+Adding the delay to $G$ gives $\max\{G,N+A+B\}$.
+
+For \eqref{eq:leftdelay}, the second row of the table is feasible because
+the remaining $Q$ jobs end by $U$ and all right $P$ jobs start at or
+beyond $U$. No job is split. In either row right takes time $G$.
+On its return it reaches $x\in[V,U]$ by time $q(L-V)+J+x-V$,
+since each unit of distance takes at most one unit of time. Adding
+the bound on the remaining left duration gives
+\[
+     q(L-V)+J+x-V+U-x+qU+K=X+J+K .
+\]
+Delay the entire left route to finish at the maximum
+in \eqref{eq:leftdelay}. During its passage from $V$ to $U$, left
+reaches each $x$ no earlier than right reaches $x$ on the return.
+Right stays at or beyond $x$ afterward, including when $x=L$.
+Outside this passage the assumptions on the left route give the same
+ordering. Finally, on the ordinary left route the rest of the trip to $U$
+takes at most $U-x$, followed by a return of duration $qU+C$.
+\end{proof}
+
+\paragraph{A delay calculation.}
+Take $L=6$, $s=2$, with $[0,4]$ assigned left and $[4,6]$ assigned right
+on $P$, and $[2,3]$ assigned right on $Q$. Left reaches $4$ at time four.
+Right serves $[4,6]$ toward $4$ in two time units, so it delays its start
+by two. It then travels from $4$ to $2$, serves $[2,3]$ and returns home.
+Its finish time is $2+11/2=15/2$. The placement of the $P$ service before
+the meeting accounts for the subtraction of $D$ in the delay.
+
+\begin{corollary}[Short overlap]\label{cor:short}
+When $d>0$, the ordinary routes, with one or the other start delayed,
+give a makespan at most
+\[
+             \max\left\{ F,G,\frac{F+G}{2}+\frac{1+q}{2}d\right\}.
+\]
+\end{corollary}
+\begin{proof}
+The ordinary service orders are the same in both schedules. The smaller
+of the two coordination terms $N+A+B$ and $X+D+C$ is at most their
+average. Use $F+G=2q(L+d)+A+B+C+D$ to obtain the formula.
+\end{proof}
+
+\section{Choosing cuts when the jobs are short}\label{sec:short}
+
+Take any feasible unrestricted schedule, called the \emph{reference}
+schedule. An empty instance is immediate. Otherwise divide times and
+positions by the positive reference makespan. This preserves speeds and
+order. Both machines now finish by time one. We may extend either route
+by waiting at home until time one. Select one complete service for each
+job if any traversals are repeated. On a machine these selected services
+have disjoint time interiors.
+
+Let $U_*,V_*$ be the extremes of the reference assignment as in
+\S\ref{sec:routes}. If $U_*\le V_*$, the reference assignment is already
+by prefixes and the disjoint routes have makespan at most one.
+Assume $U_*>V_*$. We keep certain jobs on their original machines.
+\begin{itemize}
+\item A job starting strictly before $V_*$ is \emph{fixed left}.
+It cannot have been assigned right in the reference schedule.
+\item A job ending strictly after $U_*$ is \emph{fixed right}.
+It cannot have been assigned left.
+\item All other jobs are \emph{flexible}. They lie in $[V_*,U_*]$.
+\end{itemize}
+The first two classes are disjoint, and on each pad the three classes
+occur in the order fixed left, flexible, fixed right. Keeping the fixed
+jobs on their machines ensures $U\le U_*$ and $V\ge V_*$. The total
+charge is invariant. Consequently
+\begin{equation}\label{eq:sum}
+ F+G\le 2q(U_*+L-V_*)+W_L+W_R\le 2 ,
+\end{equation}
+where the last inequality uses \eqref{eq:budgets} for the reference
+schedule. We call a cut pair \emph{balanced} if $F,G\le\four$.
+
+By Corollary~\ref{cor:short}, a balanced pair respecting the fixed jobs works whenever $d\le T$,
+where
+\begin{equation}\label{eq:T}
+                    T=\frac{2}{3(1+q)} .
+\end{equation}
+Indeed $(1+q)T/2=1/3$ is just the allowance above the reference makespan.
+This explains why the same threshold will occur in the job lengths.
+
+\begin{lemma}[Sweeping the cuts]\label{lem:sweep}
+Suppose every fixed left job ends by $V_*+T$, every fixed right job
+starts at or beyond $U_*-T$, and every flexible job has length at most
+$T$. Then some balanced cuts have $d\le T$.
+\end{lemma}
+\begin{proof}
+Initially give all flexible jobs to right. Move them to left one by one
+in order of increasing right endpoint, breaking ties arbitrarily. This
+respects both pad orders. For this sweep use the estimates
+\[
+          \widehat F=2qU_*+W_L,\qquad
+          \widehat G=2q(L-V_*)+W_R .
+\]
+These dominate $F,G$ and sum to at most two. Initially $\widehat F\le1$,
+since left has only its fixed jobs. At the end $\widehat G\le1$ by the
+same reasoning. Use the first cuts with $\widehat G\le\four$, including
+the initial ones if eligible. If a move was needed, $\widehat F<\two$
+just before it, and the move adds at most $pT\le\two$. Thus both
+estimates are at most $\four$.
+
+For $d>0$, a fixed job attaining either extreme implies $d\le T$ by the
+hypotheses and the bounds on $U,V$. If both extreme jobs are flexible,
+the one starting at $V$ remains on the right. Its right endpoint is at
+least $U$ by the sweep order. Its length is at most $T$, as required.
+\end{proof}
+
+
+\section{When a fixed job reaches far into the overlap}\label{sec:fixed}
+
+When service extends across the overlap, the machines cannot use the
+entire reference horizon independently. A visit to the far end by left
+forces right to postpone its visit to the near end, or vice versa.
+The next lemma turns this observation into a bound on $X$, the part
+of \eqref{eq:leftdelay} that depends only on the overlap and rail length.
+
+\begin{lemma}[Timing across an overlap]\label{lem:timing}
+Let $V<U$ and $V\le c<U$. Suppose a reference left job ending at $U$
+contains $[c,U]$. If $c>V$, suppose also that a reference right job
+starting at $V$ contains $[V,c]$. For $c=V$, it suffices that right visits
+$V$. Then
+\[
+                     X=qL+(1+q)(U-V)\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Mark the instant at $U$ in the specified left service and the instant at
+$V$ in the specified right service or visit. Reverse both paths in time
+on $[0,1]$ if necessary, so that the mark at $U$ comes first. This
+preserves the home positions, service requirements and nonpassing.
+
+By the mark at $V$, left is at or below $V$. Consider its first return
+to $c$ after the mark at $U$. By then left has traveled at least
+$U+(U-c)$, including service on $[c,U]$. This service occurred on the
+way to $U$ if the mark ended it, and on the way back if the mark began it.
+The return therefore takes place no earlier than
+\[
+                q\bigl(U+(U-c)\bigr)+p(U-c)=qU+(U-c).
+\]
+After this return we need at least $(c-V)+q(L-V)$ more time. For $c=V$
+this is just the trip home from the marked right visit. For a right
+service toward $V$, its uninterrupted segment from $c$ to $V$ cannot
+start before the left return to $c$. Otherwise right would be below
+$c$ while left was still above $c$ between the marks. For a right service
+away from $V$, left first needs at least $q(c-V)$ time to get down to
+$V$ or below by the mark at $V$. Right then serves from $V$ to $c$
+and needs at least $q(L-c)$ to return home. These durations give the
+same bound. Adding the two parts gives $qU+(U-V)+q(L-V)=X$.
+\end{proof}
+
+\begin{lemma}[Two jobs spanning the overlap]\label{lem:span}
+Suppose balanced cuts respect the fixed jobs, $d>0$, and both jobs
+attaining $U$ and $V$ contain $[V,U]$. If the job ending at $U$ was
+served by left in the reference schedule, a prefix route takes at most
+$\four$ time.
+\end{lemma}
+\begin{proof}
+We can assume $d>T$. Right visited $V$ in the reference schedule
+since $V\ge V_*$. Lemma~\ref{lem:timing} with $c=V$ gives $X\le1$.
+Use the ordinary left route and $J=D$ in \eqref{eq:leftdelay}. We
+need to bound $Y=X+C+D$. The two spanning jobs give $A+B\ge2pd$.
+On the other two parts of the pads, left $Q$ jobs fit in $[0,V]$
+and right $P$ jobs fit in $[U,L]$. Thus $C+D\le p(L-d)$. The first
+bound below uses \eqref{eq:sum}, and the second uses the available space.
+\begin{align*}
+ Y&\le X+2-2q(L+d)-2pd=2-qL-pd,\\
+ Y&\le X+p(L-d)=L+2qd .
+\end{align*}
+If $q\ge1/2$, then $qL\le1-(1+q)d<1/3$. Since $d\le L$, the second
+bound gives $Y\le(1/q+2)qL<4/3$. If $q<1/2$, add the first bound to
+$q$ times the second. This eliminates $L$ and yields
+\[
+  Y\le\frac{2}{1+q}+(2q-1)d
+    <\frac{2}{1+q}+(2q-1)T=\frac43 .
+\]
+\end{proof}
+
+\begin{lemma}[A long fixed job]\label{lem:fixed}
+If a fixed left job ends after $V_*+T$ or a fixed right job starts
+before $U_*-T$, some prefix schedule takes at most $\four$ time.
+\end{lemma}
+\begin{proof}
+Reflect the rail by $x\mapsto L-x$ and swap the machines if needed.
+This preserves prefix assignments with inclusive cuts. We can therefore
+assume the condition on a fixed left job.
+
+Give left exactly the fixed left jobs. Then $V=V_*$, since a job starting
+at $V_*$ is still on the right. The job ending at $U$ starts before $V$
+and $d>T$. We have $F\le1$, since left kept only reference left jobs.
+Moreover
+\[
+          F\ge2qU+pd\ge(1+q)d>\two .
+\]
+Thus $G<\four$ by \eqref{eq:sum}.
+
+Recall that the right $Q$ jobs ending by $U$ have charge $b$. If
+$b\le\third$, transfer all of them to left. They form the first part
+of the right suffix, and none is fixed right since $U\le U_*$. The
+extreme $U$ stays unchanged and $V$ can only increase. The cuts remain
+balanced. If an overlap remains, the right job starting at the new $V$
+extends beyond $U$. Both boundary jobs now span that overlap,
+so Lemma~\ref{lem:span} applies.
+
+If $b>\third$, keep the original cuts and take the better of the two
+right routes in Lemma~\ref{lem:passage}, using the ordinary left route.
+Their smaller coordination term is at most
+\begin{align*}
+ X+C+\frac{D+B-b}{2}
+  &= 2qU-qV+pd+C+\frac{G-b}{2}\\
+  &\le F+\frac{2-F-b}{2}\le\four .
+\end{align*}
+Here $A\ge pd$, and the last inequality uses $F\le1$ and $b>\third$.
+\end{proof}
+
+\section{A long flexible job}\label{sec:long}
+
+It remains to treat instances in which all fixed jobs satisfy
+Lemma~\ref{lem:sweep}'s endpoint conditions, but a flexible job is longer
+than $T$. Choose a longest flexible job. By reflection assume that left
+served it in the reference schedule. Write $P$ for its pad and $[a,U]$
+for its interval. We shall choose cuts making this job the last left job
+on $P$ and $U$ the actual left extreme. Define
+\[
+          w=U-a>T,\qquad H=1-(1+q)w .
+\]
+In the reference schedule left must traverse the length $w$ in service
+and cover at least that much distance again at cost at least $qw$.
+The second traversal may itself include service. By \eqref{eq:budgets}
+the total charge of \emph{other} reference left jobs is at most $H$.
+Thus $0\le H<1/3$. We will also use a restriction on the right machine.
+
+\begin{lemma}[Time outside the left excursion]\label{lem:excursion}
+During the reference schedule there is a time interval on which left
+goes from $a$ to $U$ and back to $a$, stays at or above $a$, and spends
+at least $(1+q)w$ time. If right serves a total positive length $r$
+strictly below $a$, counting portions of jobs, then
+\[
+                         r\le H-qw .
+\]
+\end{lemma}
+\begin{proof}
+For service from $a$ to $U$, include the first subsequent return to $a$.
+For service from $U$ to $a$, include the path from the last preceding
+visit to $a$. This gives the stated excursion, which may pass beyond $U$.
+All counted right service lies outside it by nonpassing. If some of this
+service precedes the excursion, right's initial trip to $a$ precedes
+it too. Otherwise use right's final trip from $a$ home after the excursion.
+Either trip is disjoint in time from the excursion and from the counted
+service, and takes at least $q(L-a)\ge qw$ time. Service at an endpoint
+accounts for zero length. This proves the bound.
+\end{proof}
+
+\subsection{The cuts and the transferable charge}
+
+Every fixed left $Q$ job ends by $V_*+T<U$. In fact \emph{every} $Q$
+job starting before $a$ ends strictly before $U$. For flexible jobs this
+follows from maximality of $w$. A fixed right job starts at or beyond
+$U_*-T\ge U-T>a$, so cannot start before $a$.
+
+On $P$, give left the prefix through $[a,U]$. On $Q$, give it all fixed
+left jobs and all jobs ending at or before $a$. Include also the job
+strictly straddling $a$ (meaning $\ell<a<r$) if it exists and belonged
+to left in the reference schedule. At most one such job exists on $Q$.
+These sets are prefixes. Indeed all jobs preceding a straddling job
+end by $a$, and the fixed left jobs themselves form a prefix. No fixed
+right job enters the left assignment, since all its jobs end by
+$U\le U_*$. The cuts therefore preserve the fixed jobs and have left
+extreme $U$.
+
+Write $h$ for the \emph{charge} of jobs transferred from right to left.
+Each ends by $a$. Except for endpoints, their entire reference service
+occurs below $a$ and hence outside the left excursion. Thus $h\le H$.
+The charge transferred from left to right is at most $H$ because the
+long job stays left. The travel terms in \eqref{eq:budgets} cannot
+increase relative to the reference assignment, so
+\begin{equation}\label{eq:Fbound}
+                  F\le1+h,\qquad G\le1+H .
+\end{equation}
+The cut pair is balanced. We may assume $d>T$.
+
+As in Lemma~\ref{lem:fixed}, transfer the right $Q$ jobs ending by $U$
+if $F+b\le\four$. If an overlap remains, the right job starting at the new
+$V$ on $Q$ ends after $U$. Its start must be at or beyond $a$ by the
+observation above. Thus the chosen left job and that right job span
+the remaining overlap. Lemma~\ref{lem:span} finishes this case.
+We may now assume the transfer is too expensive, so
+\begin{equation}\label{eq:b}
+         F+b>\four,\qquad b>\third-h,\qquad G-b<\two .
+\end{equation}
+The latter two inequalities follow from \eqref{eq:Fbound}
+and \eqref{eq:sum}, respectively.
+
+
+\subsection{Changing which jobs are left for the return}
+
+Put $E=A-pw$, the charge of the left $P$ jobs preceding $[a,U]$.
+We can shift work from the return to the outward trip by doing $Q$ first.
+From $0$ serve the left $Q$ jobs in increasing order to their last
+endpoint $y$, taking $y=0$ if there are none. Travel empty from $y$ to
+$a$, serve $[a,U]$ toward $U$, then serve the preceding $P$ jobs on
+the way home. This route adds distance $2\pos{y-a}$ to $2U$. Since
+$y\le V$, its duration is at most
+\[
+                           F+2q\pos{V-a}.
+\]
+Its detour, if any, stays at or below $V$. On the final outward passage
+from $V$ to $U$, the remaining time from $x$ is at most $U-x+qU+E$.
+These geometric facts hold for any prefix assignment with $d>0$ if
+$[a,U]$ is its last left job on $P$.
+
+\begin{lemma}[Two choices on each side]\label{lem:four}
+For the cuts under consideration the route serving $Q$ first satisfies
+$F+2q\pos{V-a}\le\four$. With the ordinary route as the other left
+choice, the smaller coordination term over the four pairs of routes in
+\eqref{eq:leftdelay} is at most
+\begin{equation}\label{eq:four}
+                         1+d-\frac{pw+b}{2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Only $V>a$ can cost extra travel. Since $w\le1/(1+q)$ and $d>T$,
+\[
+      2q(V-a)=2q(w-d)\le qT\le\third .
+\]
+This suffices if $h=0$. If $h>0$, the transferred jobs have positive
+service length below $a$. Lemma~\ref{lem:excursion} gives
+$h\le p(H-qw)\le p(\third-qT)$. Hence
+\[
+           h+2q(V-a)\le p/3+q^2T\le\third ,
+\]
+using $qT\le1/3$. Now apply \eqref{eq:Fbound}.
+
+Since all individual durations meet the target, we may minimize the
+two charges $K$ and $J$ in \eqref{eq:leftdelay} independently. Bounding
+each minimum by its average gives
+\begin{align*}
+ X+\min(C,E)+\min(D,B-b)
+   &\le X+\frac{C+E+D+B-b}{2}\\
+   &=\frac{F+G}{2}+d-\frac{pw+b}{2}
+     \le 1+d-\frac{pw+b}{2}.
+\end{align*}
+Here $A=E+pw$ and $F+G\le2$.
+\end{proof}
+
+\subsection{When the two boundary jobs meet inside the overlap}
+
+If \eqref{eq:four} is at most $4/3$, we are done. Suppose it is larger.
+Write $\delta=H-h\ge0$. This is the part of the allowance $H$ still
+available for extra left travel after the transfers. Using \eqref{eq:b} yields
+\[
+       \third-h<b<2d-pw-\two,
+       \qquad \delta=1-(1+q)w-h<2(d-w).
+\]
+In particular $z=d-w=a-V>0$. The first right $Q$ job starts at $V<a$,
+ends after $a$, and belonged to right in the reference schedule.
+Indeed, jobs ending by $a$ went left, as did any straddling job
+originally served by left. Lemma~\ref{lem:timing} with $c=a$ now gives
+\begin{equation}\label{eq:X}
+                           X\le1 .
+\end{equation}
+Thus \eqref{eq:leftdelay} and $G-b<2/3$ will suffice if we can make
+$K=0$. To do so, we want left to serve \emph{all} its jobs on the
+outward journey, with short returns along the way.
+
+\begin{lemma}[Allowance for extra travel]\label{lem:allowance}
+In this remaining case $p>0$ and
+\begin{equation}\label{eq:allowance}
+                   2q(E+C)\le 2q(H+h)<p\delta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+All left jobs other than $[a,U]$ either contributed to the reference
+allowance $H$ or came from right, so $E+C\le H+h$.
+Right's reference service below $a$ includes length $z$ of the
+straddling job in addition to the jobs transferred to left. These are
+distinct services even when the jobs overlap in space on opposite pads.
+By Lemma~\ref{lem:excursion},
+\[
+             H\ge qw+z,\qquad h\le p(H-qw-z).
+\]
+The first inequality uses the positive length $z$ and does not require
+division by $p$. Combining the second with $\delta<2z$ gives
+\begin{equation}\label{eq:delta}
+       \delta\ge q(H+pw)+pz,\qquad
+       (1+q)z>q(H+pw).
+\end{equation}
+It follows that
+\[
+  (1+q)H\ge (1+q)(qw+z)>(1+q)qw+q(H+pw)=qH+2qw .
+\]
+Thus $H>2qw$, or $1>(1+3q)w$. Since $w>2/(3(1+q))$, this forces
+$q<1/3$. In particular $p>2/3$ and $w>1/2$, so $pw>1/3>H$.
+Substituting the lower bound on $z$ into \eqref{eq:delta} gives
+\[
+                 (1+q)\delta>2q(H+pw)>4qH .
+\]
+Subtract $2q\delta$ from the outer terms. As $2H-\delta=H+h$, this is
+$p\delta>2q(H+h)$.
+\end{proof}
+
+\paragraph{The route with an empty final return.}
+Form the union of the left $Q$ jobs and the left $P$ jobs preceding
+$[a,U]$. All lie in $[0,a]$. Let $S$ be the sum of their lengths,
+counting jobs on opposite pads separately. The sum of the lengths of
+the connected components of the union is at most $S$.
+
+Travel from $0$ toward $a$, processing the components in order.
+At the start of a component containing $Q$ jobs, first serve those
+jobs in increasing order, traveling empty across any gaps. Turn at the
+last $Q$ endpoint of that component and return empty to the component's
+start. Then traverse the component toward $a$, serving all its $P$
+jobs. Skip the preliminary turn for a component containing no $Q$ job.
+After the components, continue to $a$, serve $[a,U]$ and return empty
+to $0$.
+
+Starting the extra trip at a component boundary avoids interrupting
+a $P$ service. Turning at its last $Q$ endpoint keeps the extra trip at
+or below $V$, even if the component extends farther. For example, a
+component formed by a $P$ job $[2,7]$ and a $Q$ job $[3,5]$ with
+$V=6<a$ has its extra trip from $2$ to $5$ and back. Left then serves
+$[2,7]$ without a break, passing $6$ only on this final advance.
+After the last extra trip, the passage across $[V,U]$ is monotone.
+Its remaining time at $x$ is at most $U-x+qU$, so $K=0$.
+
+The additional distance is at most $2S$, and the service charges do
+not change. In this case $pS=E+C$ and $p>0$, so by
+Lemma~\ref{lem:allowance} the individual duration is at most
+\[
+                   F+2qS<1+h+\delta=1+H<\four .
+\]
+Using the better right route in Lemma~\ref{lem:passage}, the coordination
+term is at most
+\[
+                 X+\min(D,B-b)\le 1+\frac{G-b}{2}<\four
+\]
+by \eqref{eq:X} and \eqref{eq:b}. This gives the required schedule in
+the last case.
+
+\section{Finding the schedule without a reference solution}\label{sec:algorithm}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+The case analysis used a reference schedule to locate suitable cuts and
+routes. To find a schedule we can instead score all cuts in the input
+units. The score of each candidate will be an upper bound on the makespan
+of an explicit schedule. The proof used exactly these upper bounds.
+
+Enumerate $0\le k_i\le m_i$ on the two pads. Consider both the original
+rail and its reflection with machines exchanged. In the reflected
+coordinates reverse the pad orders and replace $k_i$ by $m_i-k_i$.
+For $d\le0$ use the score $\max(F,G)$. For $d>0$ use
+\eqref{eq:rightdelay} and all scores
+\begin{equation}\label{eq:scores}
+               \max\{\bar f,G,X+J+K\},\qquad J\in\{D,B-b\},
+\end{equation}
+with $(\bar f,K)$ from the following table. As before, $[a,U]$ is
+the last left $P$ job, $E=A-p(U-a)$, and $S$ sums the lengths of
+the preceding left $P$ jobs and all left $Q$ jobs.
+\[
+\begin{array}{@{}llcc@{}}
+\toprule
+\text{Left route}&\text{Condition}&\bar f&K\\
+\midrule
+ P\text{ first, }Q\text{ on return}& d>0&F&C\\
+ Q\text{ first, preceding }P\text{ jobs on return}&d>0&F+2q\pos{V-a}&E\\
+ \text{Extra trips by component}&d>0,\ V<a&F+2qS&0\\
+\bottomrule
+\end{array}
+\]
+The geometry of these routes uses only the listed conditions. The
+reference assumptions were needed to show that some score is small.
+The table uses lengths for $S$, so it applies even when $p=0$. To realize
+a score in \eqref{eq:scores}, compute the selected left route's actual
+duration $f\le\bar f$ and delay it by the score minus $f$, leaving right
+undelayed. For \eqref{eq:rightdelay} use the right delay in
+Lemma~\ref{lem:passage}. Undo any reflection.
+
+For each reference makespan $M>0$, Sections~\ref{sec:short}--\ref{sec:long}
+exhibit a score at most $4/3$ in units scaled by $1/M$. All scores are
+homogeneous in distance and time, so the least input score is at most
+$4M/3$ for every feasible $M$. Taking the infimum gives the claimed
+schedule even without assuming an optimum is attained. The empty input
+has score zero. Sharpness was proved in \S\ref{sec:examples}.
+
+Constructing all routes by linear scans would take $O(n^3)$ operations.
+For a quadratic algorithm, store the cumulative job lengths on both pads.
+For every right endpoint on one pad, store the number of jobs on the other
+pad ending at or before that endpoint, using a merge of the two sorted
+lists. Do the same in the reflected order. For a given cut pair, the
+adjacent endpoints give $U,V$ and, for $d>0$, the identities of $P,Q$
+and the value of $a$. Prefix sums give all four charges and $S$. If
+$t$ jobs on $Q$ end by $U$, then $b$ is $p$ times the sum of the lengths
+from index $k_Q+1$ through $t$, taken as zero for $t\le k_Q$.
+Here $k_Q$ is the cut size on $Q$ in the current orientation. Thus
+each cut pair takes constant time to score.
+
+There are $(m_1+1)(m_2+1)$ pairs in each orientation. Retain just the
+best candidate and build its route with a final linear scan, merging the
+two job lists to obtain components if required. The total is $O(n^2)$
+arithmetic operations and comparisons with $O(n)$ auxiliary space.
+This is an approximation for the full problem. It does not compute the
+optimal routing for a prescribed pair of cuts.
+\end{proof}
+
+\paragraph{Scope and reproducibility.}
+The constructions use fixed positions, equal machine speeds, free pad
+changes and arbitrary job order. They do not address placement decisions,
+a prescribed reclaiming sequence or an imposed limit on the number of
+turns. The finite examples can be checked with
+\texttt{python3 check\_examples.py} using only the Python standard
+library. The checker tests the service intervals and speeds, the home
+positions, the gap at each breakpoint, and all five cuts giving left work
+in Proposition~\ref{prop:negative}. It also checks the delay calculation
+and the comparison schedule for Example~2 at $s=1,3/2,18,1000$.
+The proof for all inputs is independent of these computations.
+
+
+\section*{Formal verification of Proposition~\ref{prop:negative}}
+The Lean theorem \texttt{Yard.resolution} proves \texttt{Yard.Claim}
+for the three jobs in Section~\ref{sec:examples}. Times are measured
+in twentieths. Each route is a finite list of movements and waits
+together with the job served on any working leg. The formal statement
+checks both complete routes up to time $419$, including the final
+wait at home. It compares their interpolated positions at all real
+times. Each job is served once in this witness. The lower bound of $567$
+applies even to a left machine alone with a nonempty prefix on either pad,
+with repeated passes, arbitrary turns and slower off-service travel. The case of inclusive cuts in
+Theorem~\ref{thm:main} and the algorithm are proved on paper.
+The \href{https://github.com/ProgramComputer/open-math-research/issues/923}{project record}
+links the source files and build instructions.
+
+\clearpage
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for research, formalization and
+writing. An agent who independently reviewed the initial argument
+identified the correction to the first delay calculation and
+contributed the three-job example. Another agent reviewed the
+anonymous revised argument for correctness and readability.
+The sharpness family and the original travel estimates are due to
+Angelelli, Kalinowski, Kapoor and Savelsbergh.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{early}
+E.~Angelelli, T.~Kalinowski, R.~Kapoor and M.~W.~P.~Savelsbergh.
+\emph{Reclaimer scheduling: Complexity and algorithms}.
+\href{https://arxiv.org/pdf/1402.4178v1\#page=15}{arXiv:1402.4178v1},
+submitted 17 February 2014, pp.~14--15, Conjecture~1.
+See also the \href{https://optimization-online.org/wp-content/uploads/2014/02/4240.pdf\#page=15}{Optimization Online version}
+dated 18 February 2014, p.~15.
+
+\bibitem{article}
+E.~Angelelli, T.~Kalinowski, R.~Kapoor and M.~W.~P.~Savelsbergh.
+A reclaimer scheduling problem arising in coal stockyard management.
+\emph{Journal of Scheduling} \textbf{19} (2016), 563--582.
+DOI \href{https://api.crossref.org/works/10.1007/s10951-015-0436-y}{\mbox{\nolinkurl{10.1007/s10951-015-0436-y}}}.
+
+\bibitem{accepted}
+E.~Angelelli, T.~Kalinowski, R.~Kapoor and M.~W.~P.~Savelsbergh.
+\emph{A reclaimer scheduling problem arising in coal stockyard management}.
+\href{https://ndownloader.figshare.com/files/54422627\#page=16}{Accepted manuscript},
+University of Newcastle, file 54422627.
+Model on printed pp.~6--8. Conjecture~1 in \S5.1.2, printed p.~15
+(PDF p.~16 including the repository cover).
+
+\bibitem{preprint}
+E.~Angelelli, T.~Kalinowski, R.~Kapoor and M.~W.~P.~Savelsbergh.
+\emph{A reclaimer scheduling problem arising in coal stockyard management}.
+\href{https://arxiv.org/pdf/1402.4178v2\#page=15}{arXiv:1402.4178v2},
+submitted 1 January 2015, \S5.1.2, Conjecture~1, p.~15.
+
+\bibitem{kks}
+T.~Kalinowski, R.~Kapoor and M.~W.~P.~Savelsbergh.
+Scheduling reclaimers serving a stock pad at a coal terminal.
+\emph{Journal of Scheduling} \textbf{20} (2017), 85--101.
+DOI \href{https://api.crossref.org/works/10.1007/s10951-016-0495-8}{\mbox{\nolinkurl{10.1007/s10951-016-0495-8}}}.
+
+\bibitem{wls}
+C.~Wang, X.-w.~Lu and R.~Sitters.
+Scheduling reclaimer operations in the stockyard to minimize makespan.
+\emph{Acta Mathematicae Applicatae Sinica, English Series}
+\textbf{34} (2018), 597--609.
+DOI \href{https://api.crossref.org/works/10.1007/s10255-018-0758-6}{\mbox{\nolinkurl{10.1007/s10255-018-0758-6}}}.
+\end{thebibliography}
+\end{document}

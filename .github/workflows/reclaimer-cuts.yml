@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/reclaimer-cuts-check/*.txt
             ${{ runner.temp }}/reclaimer-cuts-check/*.log
             ${{ runner.temp }}/reclaimer-cuts-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/reclaimer-cuts/export.json "$RUNNER_TEMP/reclaimer-cuts-check/summary.json"
+          cmp topics/reclaimer-cuts/statement.txt "$RUNNER_TEMP/reclaimer-cuts-check/statement.log"

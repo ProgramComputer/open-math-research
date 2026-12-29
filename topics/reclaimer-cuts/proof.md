@@ -16,3 +16,7 @@ Left serves the second job on the first pad during ticks 199 to 219. Right serve
 Every prefix assignment with a nonempty left side sends left to at least 198 and requires a job of length nine. This uses at least $396+19\cdot9=567$ ticks. Since $3\cdot567>4\cdot419$, the factor $4/3$ fails. Both comparison routes serve jobs, so requiring both machines to work also fails.
 
 The zero-cut convention escapes the example. Right can do everything in 383 ticks. The general argument for that convention must allow empty cuts and coordinate the two machines when their assigned ranges overlap. This is a separate written result.
+
+## Inclusive cuts
+
+[Sections 3–6](paper.pdf#page=4) use individual travel budgets and then charge the delay from an overlap between the two working ranges. A sweep treats short jobs. Long jobs force additional time in a reference schedule, which pays for a different choice of cuts or for extra turns. [Section 7](paper.pdf#page=11) scores all cut pairs by prefix sums and reconstructs only the winning route. The general upper bound and the family proving sharpness are on paper. The [Lean verification](verification.md) covers the negative statement above.

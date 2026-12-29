@@ -1,0 +1,46 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "cc657e661e40267d06d95cc8f04f03d5c05a6f9e6b35a5e5dabacba78150c6ff",
+    "blind-review.md": "3dbe30bd202c510262b94bc530f3499eaf9b2af6401f2197752b1656fbb43e51",
+    "check_examples.py": "4da4b244a065da2b49996e12718fb615026d85624399928f12cbd5caf9fc07e4",
+    "export.json": "9d80e775b8b4389e98903d26deb3f435a97bb609456807ecefbe44f8247e3595",
+    "first-review.md": "34bdac1053ded64f10d66b3c8524f8fbe0fd47ba9f6865eeaa4a55cfb57a2494",
+    "lean/Lower.lean": "9da70befd00d6260ea7669183547eeba8489671bc7ee5c760cee9bfae471d8e7",
+    "lean/Resolution.lean": "b896be8437fb515a8bd77b884fc8dc327a4ed0813e6f4da59e3e605cb813a1a7",
+    "lean/Routes.lean": "0659072f7162053ee51e26c54b805b8f25e1f97f404de14495e9805fe1213509",
+    "lean/YardClaim.lean": "ed85b9ee8d77dfad448b6fd666eb01b33256f3a0f9e55657d9a9c2181059bb62",
+    "lean/verify.sh": "7cd3b50c03cba499d4e943def894097be74cf1f3368710b456c24ad000a8f694",
+    "proof.md": "cddb248293b0514286788cb2fbba162ac9f22027e167ca2057ff9b6fbdf9fdef",
+    "route_test.py": "09b3a56b0e5b56b80c232d3938be189c1efbfbf0533a402eb8a436cb4c977b26",
+    "statement.txt": "e7eb93a7e3a7062a99832caf88f2f37af9f0679b3d468191628bfe298feca45e",
+    "verification.md": "b2f31b8c4b97171d47d3776b8ea86d1d63b223ab3c4605dd11c7356c549bf964"
+  },
+  "files": {
+    "paper.pdf": "7b7012754e8b2e4ec796f255f24c95d6c52974511d81c2a10683bd7dfdc5420e",
+    "paper.tex": "f3f033fc85a7516e48e832f2d211eed13388e290b6bfcc6db022f3bf67d96b17"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Yard.resolution",
+    "Yard.Claim",
+    "Angelelli",
+    "Kalinowski",
+    "10.1007/s10951-015-0436-y",
+    "10.1007/s10951-016-0495-8",
+    "10.1007/s10255-018-0758-6",
+    "\\label{prop:negative}",
+    "\\label{sec:algorithm}",
+    "\\label{lem:passage}",
+    "Yard.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

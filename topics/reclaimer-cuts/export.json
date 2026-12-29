@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "0082aeb2f6f4bac4a3b1d148e37234231e7a8a7d40d7ffc701730b2a305c706b",
+  "declaration_count": 8195,
+  "reachable_declarations": 8195,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "Yard.resolution : Yard.Claim"
+}
