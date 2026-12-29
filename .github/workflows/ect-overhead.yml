@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/ect-overhead-check/*.txt
             ${{ runner.temp }}/ect-overhead-check/*.log
             ${{ runner.temp }}/ect-overhead-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/ect-overhead/export.json "$RUNNER_TEMP/ect-overhead-check/summary.json"
+          cmp topics/ect-overhead/statement.txt "$RUNNER_TEMP/ect-overhead-check/statement.log"
