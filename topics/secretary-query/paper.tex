@@ -1,0 +1,340 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={Beating 1/e with one secretary query against an offline adversary}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}[1]{\mathbf{1}\{#1\}}
+\raggedbottom
+\title{Beating $1/e$ with one secretary query\\against an offline adversary}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a single-choice secretary problem, an adversary fixes an arrival order
+before a random sample is drawn. The remaining candidates arrive in their
+induced order. A single query tells us how many candidates beat the
+sample maximum. We give an ordinal rule that selects the overall maximum
+with probability at least $0.36788>1/e$ for every population size and
+every fixed order. This disproves a conjecture of Soto and Valdevenito.
+The rule uses one bit from arrivals below the threshold when six
+candidates exceed it. A second chance when eight exceed it compensates
+for orders that suppress this bit.
+\end{abstract}
+
+\section{The question}
+
+A candidate below the sample maximum cannot win. Can observing such
+a candidate still improve a worst-case selection guarantee? In their
+study of interactive ordinal queries, Soto and Valdevenito~\cite{sv}
+identify the possibility that these arrivals reveal information about an
+adversary's order. Their example on p.~17 concerns a particular
+distribution of orders. Our aim is to use the information against
+\emph{every} order.
+
+We follow the single-choice model SBOffAO1 of~\cite[pp.~5--7]{sv}.
+There are $n\ge1$ candidates, with $n$ known. The adversary fixes distinct
+positive weights and a preliminary permutation before the algorithm
+draws any random bits. The algorithm chooses a possibly random sample
+size $s$. It receives a uniform subset of size $s$ that it can observe
+but cannot select from. The remaining candidates arrive one at a time
+in the order induced by the permutation. At each arrival the algorithm
+either accepts and stops, or rejects irrevocably. It wins if it selects
+the candidate of maximum weight.
+
+The algorithm can compare observed weights, count arrivals and use
+private randomness. Labels give no information. At most once, after
+sampling or between successive arrivals, the algorithm may ask how many unseen
+candidates beat the best observed so far. It must decide on the current
+candidate before it can ask an unused query.
+For an empty set the reference weight is zero.
+The competitive ratio is the largest success probability guaranteed
+uniformly over all sizes and instances.
+
+\section{Statement and strategy}
+
+Soto and Valdevenito conjecture that the optimal ratio in this model
+is $1/e$~\cite[\S2.5.2, p.~12]{sv}. Their Algorithm~2 (p.~8) achieves this
+ratio even if the adversary sees the sample before fixing the remaining
+order. Theorem~2.3 (p.~8) gives the matching upper bound for that stronger
+adversary. Against an offline adversary, Theorem~2.6 (p.~12) gives the same
+upper bound under a restriction that hides arrivals below the sample
+maximum. Without the restriction, Theorem~2.8 (p.~15) gives an upper bound of
+$0.3787$ for algorithms that query immediately after sampling.
+
+\begin{theorem}\label{thm:main}
+There is an ordinal algorithm for SBOffAO1 which uses at most one query,
+immediately after sampling, and selects the maximum with probability at
+least $9197/25000=0.36788>1/e$ for every $n\ge 1$ and every preliminary
+order.
+\end{theorem}
+
+Thus even an immediate query allows a strict improvement over the
+conjectured value. The exact optimum remains open, both with immediate
+queries and with unrestricted query timing.
+
+\paragraph{How to exploit a common order.}
+Call an arrival \emph{high} if it beats the sample maximum. Let $r$ be
+the number of high arrivals. Write $x_1,\ldots,x_n$ for the candidates in
+decreasing order of weight. These indices are for analysis only. When
+$r=k$, the high arrivals are precisely $x_1,\ldots,x_k$. Their order is
+fixed before the sample. The simplest strategy draws a uniform slot
+among these $k$ arrivals. Any change to the slot probabilities that
+helps one position of the maximum hurts another. We will pay for gains
+at one value of $r$ with adjustments at another.
+
+Suppose now that $n\ge9$. When $r=6$, rank seven is sampled. If rank eight arrives before
+all top six, its presence can leave a detectable trace between the
+highest two sampled weights. That trace suggests shifting probability
+from the first high arrival toward the last. The shift need not help in
+isolation. We pair it with the case $r=8$, in which rank eight is itself
+high. There we favor the middle slots. If the best comes last and rank
+eight comes too late to leave the trace at six, then in the eight-slot
+case rank eight follows a better arrival. It can safely be rejected,
+giving a second chance to pick the last slot.
+
+\paragraph{Example.}
+Suppose the top eight occur in the order
+$x_6,x_8,x_5,x_4,x_3,x_2,x_7,x_1$. When $r=6$, rank eight cannot be
+seen before the first high arrival $x_6$. When $r=8$, a plan to select
+slot two would accept $x_8$, already beaten by $x_6$. By redirecting
+that plan to slot eight we win instead. Moving $x_8$ to the very front
+would lose this particular second chance, but would reveal $x_8$ before
+the first high arrival whenever $r=6$ and $x_8$ is unsampled.
+
+\section{The rule}
+
+Let $p=7/19$ and $q=1-p=12/19$. The sampling probability $p$ is close
+to $1/e$, which optimizes the asymptotic guarantee of the uniform rule
+in~\cite[Algorithm~2 and Theorem~2.3]{sv}. A rational choice allows us
+to check the improvement by finite arithmetic.
+
+Draw $s$ from the binomial distribution with parameters $n,p$. A fixed
+subset of size $s$ is then sampled with probability
+$\binom ns p^s q^{n-s}/\binom ns=p^s q^{n-s}$. Thus the sample indicators
+of the individual ranks are independent with probability $p$ of inclusion.
+Query $r$ immediately, except when $s=0$ or $s=n$. In those cases
+we already know $r=n$ or $r=0$, respectively.
+If $r=0$ stop without selecting. Otherwise number the high arrivals
+from $1$ to $r$ as they appear. Ignore other arrivals for selection.
+
+Use fresh private randomness for each slot draw.
+The default rule draws a uniform slot and accepts that high arrival.
+Use it for all $n\le8$. For $n\ge9$, make only the following changes.
+
+\newpage
+\paragraph{Six high arrivals.}
+At the first high arrival, before deciding on it, let $Y=1$ if any
+earlier post-sample arrival had weight strictly between the two highest
+sampled weights, and $Y=0$ otherwise. If the sample contains just one
+candidate, use zero for the lower endpoint. Draw a slot with weights
+\begin{equation}\label{eq:six}
+(48-19Y,\ 36,\ 36,\ 36,\ 36,\ 36+19Y)
+\end{equation}
+divided by $228$. Accept the chosen high arrival. In particular the first
+slot is still available when the draw occurs.
+
+\paragraph{Eight high arrivals.}
+Draw a slot with weights
+\begin{equation}\label{eq:eight}
+(57,\ 85,\ 85,\ 85,\ 85,\ 85,\ 85,\ 9)
+\end{equation}
+divided by $576$. Accept the chosen arrival if it is a record, meaning
+that it beats all previous observations. Otherwise, if the chosen slot
+is earlier than the eighth, wait for and accept the eighth high arrival.
+If the eighth slot itself was chosen, accept it unconditionally.
+
+Both rows are nonnegative and have the stated totals. The rule is
+ordinal. In particular, the signal $Y$ requires no oracle call after
+the sample query.
+
+\section{Proof of the gain}
+
+Fix the preliminary permutation and suppose $n\ge9$. Write $J_k$ for
+the position of $x_1$ in the order restricted to $x_1,\ldots,x_k$.
+We record the four extreme positions by indicators
+\[
+ L=\ind{J_6=1},\quad I=\ind{J_6=6},\quad
+ B=\ind{J_8=1},\quad A=\ind{J_8=8}.
+\]
+Let $C$ indicate that $x_8$ precedes all top six in the permutation and
+put $D=A(1-C)$. Deleting ranks seven and eight preserves the order of
+the other six, so $B\le L$ and $A\le I$. Also $BC=0$ since rank eight
+cannot precede the best if the best comes first among eight.
+
+For $k=6,8$, define $\Delta_k$ to be the conditional success probability
+given $r=k$, minus $1/k$. The subtracted term is the success probability
+of the default rule. We first seek bounds on the two changes in terms
+of the \emph{same} indicators $A,B,D$.
+
+\begin{lemma}[What the lower arrivals reveal]\label{lem:six}
+The six-slot change satisfies
+\[
+ 228\Delta_6\ge -2+12pB+12(A-D).
+\]
+\end{lemma}
+
+\begin{proof}
+Conditional on $r=6$, the best sampled candidate is $x_7$, and ranks
+eight and nine still have their original independent sample indicators.
+Put $z=\Prob(Y=1\mid r=6)$. If $x_8$ is sampled, nothing lies between
+the two highest sampled weights, so $z\le q$.
+If $C=1$ and $x_8$ is unsampled, then it lies in the required interval
+and arrives before the first high candidate, so $C=1$ implies $z=q$.
+
+If $C=0$, a signal requires that both $x_8$ and $x_9$ be unsampled.
+Indeed, when $x_8$ is missed and $x_9$ sampled, only $x_8$ lies between
+the two highest sampled weights, and it arrives too late.
+Thus $C=0$ implies $z\le q^2$. This argument allows arbitrary placements
+and sample outcomes for every rank below nine.
+
+Uniform slots have weight $38$ on the scale of~\eqref{eq:six}, so
+\[
+ 228\Delta_6=-2+(12-19z)L+19z I .
+\]
+Both variable terms are nonnegative since $19q=12$. On $B=1$ we have
+$L=1$ and $C=0$, so the first term contributes at least
+$12-19q^2=12p$. On $A-D=1$ we have $I=C=1$, so the second contributes
+$19q=12$. This gives the bound.
+\end{proof}
+
+\begin{lemma}[The second chance]\label{lem:eight}
+The eight-slot change satisfies
+\[
+ 576\Delta_8\ge13-28B-76A+85D.
+\]
+\end{lemma}
+
+\begin{proof}
+Uniform slots have weight $72$ on the scale of~\eqref{eq:eight}. Before
+the second chance, the gain in those units is $13-28B-76A$. A nonrecord
+cannot win, so redirecting its slot never removes a success. If $D=1$,
+some top-six candidate precedes $x_8$, and $x_1$ comes last among the
+top eight. Thus $x_8$ is a nonrecord in a slot from two through seven.
+Choosing that slot now wins via the eighth slot. Its weight is $85$.
+\end{proof}
+
+\begin{lemma}[Pairing the two outcomes]\label{lem:pair}
+For every fixed preliminary order,
+$\Delta_6+q^2\Delta_8\ge1/4332$.
+\end{lemma}
+
+\begin{proof}
+Since $4332/228=19$ and $4332q^2/576=3$, Lemmas~\ref{lem:six}
+and~\ref{lem:eight} give
+\begin{align*}
+ 4332(\Delta_6+q^2\Delta_8)
+ &\ge 19(-2+12pB+12A-12D)\\
+ &\qquad +3(13-28B-76A+85D)\\
+ &=1+27D\ge1.
+\end{align*}
+The order is fixed before sampling, so all three indicators have identical
+values in the two bounds. This cancellation would fail if the order
+could depend on the sample.
+\end{proof}
+
+\paragraph{Choosing the two rows.}
+Here is a way to derive the numbers. For $k$ high slots shift mass
+$\lambda Y$ from the first to the last, after giving the first an extra
+$\lambda q$ funded equally by all $k$ slots. Pair this with $k+2$ slots.
+In the latter row take $\lambda/q$ from the last and $\lambda p/q$
+from the first, redistributing both equally to all slots. The paired
+gain weights this second row by $q^2$. Hence the losses at its endpoints
+cancel the two endpoint gains $\lambda q$ and $\lambda pq$ from the
+first row, provided that a successful retry compensates for a late
+rank $k+2$. The constant term left over is
+\[
+ \lambda q\left(\frac{1+p}{k+2}-\frac1k\right).
+\]
+It is positive when $kp>2$. At $p=7/19$ the first such $k$ is six.
+Taking $\lambda=1/12$ gives exactly~\eqref{eq:six} and~\eqref{eq:eight}.
+The middle-slot weight $85/576$ exceeds the required retry compensation
+$\lambda/q=76/576$. The proof above uses only the two displayed rows.
+
+\section{A bound for every population size}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $0\le k<n$, the event $r=k$ requires missing the best $k$ and
+sampling rank $k+1$, so it has probability $pq^k$. The sample is empty
+with probability $q^n$. The default success probability is therefore
+\[
+ b_n=p\sum_{k=1}^{n-1}\frac{q^k}{k}+\frac{q^n}{n}.
+\]
+Subtracting successive values gives
+$b_n-b_{n+1}=q^{n+1}/(n(n+1))>0$.
+For $1\le n\le8$, the rule achieves $b_n\ge b_8>9197/25000$.
+
+For $n\ge9$, both changes apply. The ratio of the probabilities of
+$r=8$ and $r=6$ is $q^2$, explaining the pairing in Lemma~\ref{lem:pair}.
+The success probability is
+\[
+ b_n+pq^6(\Delta_6+q^2\Delta_8)\ge b_n+\frac{pq^6}{4332}.
+\]
+For $n\ge23$, retain the first $22$ terms of the sum for $b_n$.
+For $9\le n<23$, use $b_n\ge b_{23}$ and the same truncation.
+It remains to compare three rational expressions. We have
+\[
+ p\sum_{k=1}^{22}\frac{q^k}{k}>\frac{367877}{10^6},\qquad
+ \frac{pq^6}{4332}>\frac5{10^6},\qquad
+ \frac{9197}{25000}\sum_{j=0}^{8}\frac1{j!}>1.
+\]
+Adding the first two lower bounds gives more than $9197/25000$. The last and the positive
+series for $e$ show that this guarantee exceeds $1/e$.
+\end{proof}
+
+\section{Reproduction}
+
+The proof does not rely on a computer search. As a separate check,
+run \mbox{\texttt{python3 verify.py}} in the directory of this manuscript
+with Python 3.9 or later. Only standard library modules are needed.
+The program checks the rational comparisons and loops over all $8!=40320$
+orders of the top eight. At six it distinguishes whether rank eight
+was sampled, whether only rank nine was sampled among those two, or
+whether both were missed. In the last case it allows the least favorable
+signal consistent with rank eight. At eight it determines every record
+and sums the successful slot weights including retries.
+The minimum paired gain should be $1/4332$.
+
+To build the manuscript, run \mbox{\texttt{tectonic paper.tex}} with
+Tectonic and its standard TeX bundle. The build should finish without
+unresolved citations or references. The arithmetic check is separate
+from the proof that the observations and decisions obey the model.
+
+\section*{Formal verification}
+The Lean theorem \texttt{Query.resolution} proves \texttt{Query.Claim}.
+It gives the strict comparison with $1/e$ and the uniform guarantee in
+Theorem~\ref{thm:main}. Both ranks and slots start at zero in the
+formalization. A fixed injective ordering key represents the preliminary
+permutation. Any permutation on the first $n$ ranks extends to such a
+key by leaving later ranks in their natural order.
+
+The sample law is a finite weighted sum over indicator sequences.
+The proof checks normalization and the probability of each specified
+subset. The only information used for the slot lottery is $n$, the
+query reply and the observed bit. In rank notation, an unsampled
+candidate below the best sample is above the second sample exactly
+when every rank from just below the best sample through the candidate
+is unsampled. This is the comparison defining the bit in the code.
+A retry uses the record status of the chosen arrival and the count
+of high arrivals. The
+\href{https://github.com/ProgramComputer/open-math-research/issues/954}{project record}
+links the proof modules and reproduction instructions.
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex to develop the algorithm, write
+the proof, formalize it and test its constants. A separate agent
+reviewed the anonymous manuscript for correctness and clarity.
+The model and uniform-slot baseline are due to Soto and Valdevenito.
+
+\begin{thebibliography}{9}
+\bibitem{sv} Jos\'e A. Soto and Felipe Valdevenito.
+\emph{Secretary Problems with Interactive Ordinal Queries}.
+arXiv:2609.19016v1, 20 July 2026.
+\href{https://doi.org/10.48550/arXiv.2609.19016}{doi:10.48550/arXiv.2609.19016}.
+\href{https://arxiv.org/pdf/2609.19016v1\#page=12}{Conjecture in \S2.5.2, p.~12}.
+\end{thebibliography}
+\end{document}

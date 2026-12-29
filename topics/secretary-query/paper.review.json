@@ -1,0 +1,48 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "d6433a9280276aab9ad86e2d2be4a2e493c6dd627df69bac5558d3dcebe84881",
+    "blind-review.md": "2cb846f614582412868570bbdbffce4f09bf951958d5b3d1e50adbcf72c15e45",
+    "export.json": "53b29edbbf4b28c535e22151b74d20b3523d98477a05840266b5f68eb3034ffa",
+    "lean/Baseline.lean": "00bfbed7481910925f99bc81faba46076d9df424f938ab288162af2cbd52dd59",
+    "lean/Drawing.lean": "015bf8cd25fab953b035ed7d1ad324b0ebb1960c8aa328b8146489251daf4b15",
+    "lean/Eight.lean": "2da3f12ee1cd12214cf1894fa432d40597fdf773b9b21b608f6f478c94883196",
+    "lean/Guarantee.lean": "dd054f9d53fadb7d30719f32b96b110dbf3c8e8dc49f60bf5d9d1234f9d2433d",
+    "lean/Policy.lean": "12d0b1c986e3ed9171ff8336cdb74c6c14ae02a2c31bde13622d71c90dc92634",
+    "lean/QueryClaim.lean": "f0511d623048176eb89e01ea0ec1ebc87f86e7e82f74fc74fa2ac6a6f5b16dfe",
+    "lean/Resolution.lean": "930fb50466f05816c2b9ba04cd34c5e0cd05201647e9890da82374221a01d8e4",
+    "lean/Sampling.lean": "786a0256e67929c3fa0739183f47adb6c1a99668b66fe2bacd87a36e4bd86f62",
+    "lean/Six.lean": "34fc9741468f7ef13469a308c910a90597610414536ebdaf03830c27eecdeda2",
+    "lean/verify.sh": "e664e9260445974da5e33c912cb42e6b720f64b87b9f2204924b879a4e22c7a5",
+    "proof.md": "3875e87e3b109f9cd985877fd21a83831a97482f1e614905342fdd7622729b7d",
+    "statement.txt": "98bc87508ad62168a8620d43c2a9501358a27fbfe6c9fdcfbce565e32c96b37d",
+    "verification.md": "fb8c73fa6bc3e1bbf42d10f5de47dda4678c7130758928620f36bc3bd89721b8",
+    "verify.py": "dd831b0166cd001f2d713998f1d2d3301fb69d6efda71e1222ff3a45c8d1099d"
+  },
+  "files": {
+    "paper.pdf": "0a68c433ca406db7fc685370f7aaec19b1c3429a77e97414f5f65953ab64482a",
+    "paper.tex": "bd728eca393dd0d28d581a7446d68097d45feb4120b712f10053559e94ab8d0e"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Query.resolution",
+    "Query.Claim",
+    "Soto",
+    "Valdevenito",
+    "10.48550/arXiv.2609.19016",
+    "2609.19016v1",
+    "\\label{lem:six}",
+    "\\label{eq:eight}",
+    "\\label{eq:six}",
+    "Query.resolution"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

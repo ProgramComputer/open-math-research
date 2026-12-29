@@ -2,7 +2,7 @@
 
 ## Claim
 
-Consider the single-choice SBOffAO1 model of Soto and Valdevenito, [*Secretary Problems with Interactive Ordinal Queries*, v1, §§2–2.2, pp. 5–7](https://arxiv.org/pdf/2609.19016v1#page=5). For every $n\ge1$, an ordinal algorithm with one count query immediately after sampling selects the maximum with probability at least $9197/25000=0.36788>1/e$ against every fixed preliminary order. This would disprove the [conjecture in §2.5.2, p. 12](https://arxiv.org/pdf/2609.19016v1#page=12). The exact optimal probability remains undetermined.
+Consider the single-choice SBOffAO1 model of Soto and Valdevenito, [*Secretary Problems with Interactive Ordinal Queries*, v1, §§2–2.2, pp. 5–7](https://arxiv.org/pdf/2609.19016v1#page=5). For every $n\ge1$, an ordinal algorithm with one count query immediately after sampling selects the maximum with probability at least $9197/25000=0.36788>1/e$ against every fixed preliminary order. This disproves the [conjecture in §2.5.2, p. 12](https://arxiv.org/pdf/2609.19016v1#page=12). The exact optimal probability remains undetermined.
 
 Write $x_1,\ldots,x_n$ in descending order of the distinct positive weights. These ranks are for analysis only. An adversary fixes a preliminary permutation before the random sample. The algorithm observes a uniform subset of its chosen size, then sees the remaining candidates in their induced order and may accept at most one irrevocably.
 
@@ -71,7 +71,7 @@ $$
 $$
 \begin{aligned}
 4332(\Delta_6+q^2\Delta_8)
-&\ge19(-2+12pB+12A-12D)+3(13-28B-76A+85D)\\
+&\ge19(-2+12pB+12A-12D)+3(13-28B-76A+85D)\cr
 &=1+27D\ge1.
 \end{aligned}
 $$
@@ -92,4 +92,4 @@ $$
 p\sum_{k=1}^{22}\frac{q^k}{k}+\frac{pq^6}{4332}>\frac{9197}{25000}.
 $$
 
-Both comparisons are finite rational inequalities. Finally $(9197/25000)\sum_{j=0}^8 1/j!>1$ gives the strict comparison with $1/e$. The exact checker in the manuscript package checks all constants exactly, the local order implications and the response to all legal signal bits on the top eight, with an adversarial lower tail.
+Both comparisons are finite rational inequalities. Finally $(9197/25000)\sum_{j=0}^8 1/j!>1$ gives the strict comparison with $1/e$. The [accompanying script](verify.py) checks all constants exactly, the local order implications and the response to all legal signal bits on the top eight, with an adversarial lower tail.
