@@ -21,4 +21,6 @@ build Dynamics || rc=1
 build Expectation || rc=1
 build Bellman || rc=1
 build Underload || rc=1
+build Exchange || rc=1
+build Threshold || rc=1
 exit "$rc"

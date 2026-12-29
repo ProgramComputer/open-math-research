@@ -40,4 +40,35 @@ lemma earlier (p : ℝ) (k t j : ℕ) (free : D.card + 1 ≤ m) :
     | succ j =>
       rw [mark,deterministic (by simp) (by simpa using free),serve_add,serve_one]
       exact add_le_add_right (ih j (Nat.succ_le_succ (card_serve D) |>.trans free)) _
+
+/-- If an additional machine is free, even the long result of the early
+test can be served in the same slot as the marked unit. -/
+lemma idle (hp : Prob p) (k t n : ℕ) (D : Jobs) (room : n+1+D.card < m) :
+    p * best p m k (t+1) n (D + {0}) +
+     (1-p) * best p m k (t+1) n (D + {0} + mark k) ≤ best p m k (t+1) (n+1) D := by
+  have e : serve (D + {0}) = serve D := by rw [serve_add,serve_one,mark,add_zero]
+  have sz := mark_card k
+  have goal : batch p k n (fun T => best p m k t 0 (serve (D+{0}+mark k)+T)) ≤
+      batch p k n (fun T => best p m k t 0 (serve D+(T+mark k))) := by
+    apply batch_le hp
+    intro T hT
+    rw [serve_add,e,add_right_comm,← add_assoc]
+    cases k with
+    | zero => simp [mark]
+    | succ j =>
+      rw [mark,serve_one]
+      apply earlier
+      rw [Multiset.card_add]
+      have := card_serve D
+      have := hT.2.2
+      omega
+  have a : (D+({0} : Jobs)).card = D.card+1 := by simp
+  have b : (D+({0} : Jobs)+mark k).card = D.card+1+(mark k).card := by
+    rw [Multiset.card_add,a]
+  rw [all_run (n := n) (D := D+{0}) (by omega) (by omega),
+      all_run (n := n) (D := D+{0}+mark k) (by omega) (by omega),
+      all_run (n := n+1) (D := D) (by omega) (by omega),batch]
+  rw [e]
+  linarith only [mul_le_mul_of_nonneg_left goal (sub_nonneg.mpr hp.2)]
+
 end Turnpike

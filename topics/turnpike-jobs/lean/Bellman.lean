@@ -39,9 +39,11 @@ lemma legal_mem : a ∈ actions m n D ↔ Legal m n D a := by
   refine ⟨And.right,fun h => ⟨?_,h⟩⟩
   obtain ⟨hr,e,_⟩ := h
   refine Finset.mem_image.mpr ⟨(a.tests,a.working,a.waiting),?_,rfl⟩
-  simp only [Finset.mem_product,Finset.mem_range,Multiset.mem_toFinset,Multiset.mem_powerset]
-  rw [← e]
-  exact ⟨Nat.lt_succ_of_le hr,Multiset.le_add_right _ _,Multiset.le_add_left _ _⟩
+  have hw : a.working ≤ D := by rw [← e]; exact Multiset.le_add_right _ _
+  have hb : a.waiting ≤ D := by rw [← e]; exact Multiset.le_add_left _ _
+  exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hr),
+    Finset.mem_product.mpr ⟨Multiset.mem_toFinset.mpr (Multiset.mem_powerset.mpr hw),
+      Multiset.mem_toFinset.mpr (Multiset.mem_powerset.mpr hb)⟩⟩
 
 lemma minimize (p : ℝ) (m k : ℕ) (V : Value) (n : ℕ) (D : Jobs) :
     ∃ a, Legal m n D a ∧ ∀ b, Legal m n D b → after p k V n a ≤ after p k V n b := by
