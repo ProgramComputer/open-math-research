@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/period-nine-check/*.txt
             ${{ runner.temp }}/period-nine-check/*.log
             ${{ runner.temp }}/period-nine-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/period-nine/export.json "$RUNNER_TEMP/period-nine-check/summary.json"
+          cmp topics/period-nine/statement.txt "$RUNNER_TEMP/period-nine-check/statement.log"

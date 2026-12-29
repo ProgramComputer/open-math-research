@@ -1,0 +1,78 @@
+# Independent blind review of the nine-step machine schedule
+
+29 December 2026. Agent-assisted mathematical and readability review. I read the anonymized manuscript and original sources without seeing a formal proof, the argument's authorship or another review. The reviewed anonymous TeX source has SHA-256 digest `3bdfc70eee7898409395d1cef0a8c6a2d31bcbbd31f4357360ebcca1556efbc6`.
+
+**Verdict.** Theorem 1 settles the exact optimality question for van der Laan's Example 7, for every initial distribution and every infinite word in the two allowed rules. Theorem 3 and Corollary 4 also pass. I found no gap in the mathematical proof. The randomized extension uses the usual meaning of an open-loop randomized policy. I recommend one clarification of independence below.
+
+## Comparison with the source
+
+The [Cambridge abstract](https://www.cambridge.org/core/journals/probability-in-the-engineering-and-informational-sciences/article/abs/optimal-mixing-of-markov-decision-rules-for-mdp-control/3E7FE3FF3948292C3012216927760A8B) of Dinard van der Laan, *Optimal mixing of Markov decision rules for MDP control*, 25(3), 307–342 (2011), [DOI](https://doi.org/10.1017/S0269964811000039), gives the conjecture and the precise ordered cycle of two rules. I could verify the abstract, including that sequence. I used the same author's 23 March 2010 Tinbergen discussion paper TI 2010-036/4 to check the concrete model. I could not compare the paywalled journal body line by line with that version.
+
+- [Printed pp. 5–7, §§2.1–2.2, equation (1)](https://papers.tinbergen.nl/10036.pdf#page=7) use the reward at the current state and action, followed by the state transition. The criterion takes the liminf of the expected cumulative reward divided by the horizon, starting from any initial distribution. The paper's first epoch is 1, corresponding to epoch 0 in the manuscript.
+- [Example 7, p. 11, equation (6)](https://papers.tinbergen.nl/10036.pdf#page=13) has states bad and good in that order. Rule 1 always works. It pays one in the good state even if failure follows in that step. The next good probability is $4x/5$ from current probability $x$. Rule 2 always repairs, pays zero, and gives next probability $3/10+7x/10$. Each pure chain has one absorbing recurrent state and is aperiodic. For any fixed rule word, initial probabilities differing by $d$ give differences in absolute expected reward at step $t$ bounded by $(4/5)^t |d|$. Thus even for a nonstationary word the average is independent of initialization.
+- [Section 4, p. 13](https://papers.tinbergen.nl/10036.pdf#page=15) identifies deterministic policies with all one-sided binary words. [Section 6.1, p. 27](https://papers.tinbergen.nl/10036.pdf#page=29) translates the candidate into $110101010$, or WWRWRWRWR. [Page 32](https://papers.tinbergen.nl/10036.pdf#page=34) reports a search for regular sequences with period at most 200. [Example 39, pp. 39–40](https://papers.tinbergen.nl/10036.pdf#page=41) uses a threshold assumption and an assumed maximum at density $5/9$. The new bound needs neither hypothesis. The two comparison values also agree with Examples 7 and 9 on pp. 12 and 14.
+
+## Arithmetic and proof
+
+Run `python3 reproduce.py` in this review directory with assertions enabled. The [independent calculation](reproduce.py) uses only the standard library. I ran it with Python 3.13.5. Before reading the supplied checker, I reconstructed the nine lines in reward units by rational elimination of 19 linear equations. For each phase and each of the two pure starting states I equated current value plus gain to the immediate reward plus the expected next phase value. I set the bad-state value at phase 0 to zero.
+
+- The gain is $1854185/5398383$. Direct iteration from both endpoints gives fixed point $2401425/3598922$. All nine stationary probabilities lie between $768456/1799461$ and that fixed point.
+- Adding the two lines of slopes $1$ and $17/5$ in reward units at the specified crossings reproduces every coefficient after scaling. For each of the thirteen other pairs I minimized the full maximum of eleven lines minus the transformed line over 57 distinct points, including endpoints and all pairwise crossings. This covers the interval because the difference is affine between successive points. The minimum is $24299/53983830$ at $(W,3)$ and $x=7/10$. The smaller subsets, crossings and all thirteen floors in the manuscript also check out. I then ran the supplied `python3 check.py` and obtained the same gain and minimum gap.
+- **Theorem 1.** The nine cycle identities and thirteen strict inequalities exhaust the 22 action and next-line pairs. Maximizing over the next line gives the one-step bound, and its intermediate terms cancel exactly. Following the specified phases directly gives equality with a bounded terminal correction, even if the phase line is below the maximum. The endpoint bounds give the stated constant 5 for both arguments. Averaging the finite inequalities over private randomness before taking a liminf is valid.
+- **Theorem 3.** A nonexceptional step forces the preceding phase uniquely. A run of such steps spells a cycle segment. An exception can affect at most ten windows. For the lower bound, a cut just after the first letter of each bad window splits every such window. Each remaining piece of length at least ten follows the cycle because its overlapping windows agree on nine letters and the nine rotations are distinct. Shorter pieces satisfy the lower bound by nonnegativity. These two estimates imply both directions even if the average has no prior limit. In particular a positive limsup of the fraction of bad windows forces a strict loss along a subsequence. The count discrepancy is bounded by nine times the number of pieces, and any periodically recurring bad block has positive lower density. The randomized criterion concerns the expected count and makes no almost-sure assertion.
+- **Corollary 4.** Keep the scale fixed and recompute the gain and nine phase lines. The period map remains a contraction and the denominator in the normalized slope formula stays positive locally. The maximum of finitely many continuous lines remains continuous as the parameters vary. Compactness in the starting probability preserves a common positive gap for the thirteen pairs with fixed auxiliary lines. The block proof therefore applies with altered constants. This proves persistence in some neighborhood without specifying its radius.
+
+## Readability and limits
+
+The short introduction explains why a longer cycle or an aperiodic word is a genuine issue. The one-step accounting, worked tight comparison and backward choice of phase are accessible to graduate readers. No extra machinery is needed. I rebuilt the anonymized source in a clean directory with Tectonic 0.17.0 using `tectonic --only-cached --keep-logs paper.tex`. There were no missing references or overfull boxes. All five pages matched the supplied PDF when rendered at the same resolution with Poppler. I inspected all five, including both tables.
+
+1. **Clarify the randomization hypothesis.** The phrase “independently of the machine's evolution” can suggest statistical independence of the word and the resulting trajectory. The word itself influences that trajectory. Suggested wording is “The original admissible policies are fixed sequences of the two rules. We also allow a private random choice of the word, independent of the initial state and the random draws used for transitions. No state or reward feedback is available.” Conditional on the chosen word the transition calculation then applies exactly.
+2. **Optional motivation for the constants.** The scale $269919150$ clears the denominators of all eleven lines. The extra right-hand line addresses a real failure just as the left-hand line does. At $x=1$, applying work to line 0 exceeds the nine-line maximum by $22559150$ scaled units. Mentioning this and the unscaled slopes $1$ and $17/5$ would make the table easier to reconstruct. The proof already verifies the choices.
+3. **Optional explanation of the backward proof.** One sentence before the recursion could say that a chosen next line either forces the preceding phase or costs a uniform gap. This explains the direction of the construction and why the terminal index is arbitrary.
+
+I reviewed the written argument and arithmetic only. The packet claims no Lean or Rocq verification. I did not assess formal coverage, priority, feedback policies, general partially observed control or a global threshold theorem.
+
+# Independent comparison with the Lean statement
+
+29 December 2026. Agent-assisted source review, performed after recording the blind verdict on the manuscript. I inspected the five Lean sources. The build, axiom report, export comparison and independent kernel replay are separate checks.
+
+**Verdict.** `Machine.resolution : Machine.Claim` covers the full original deterministic optimality claim in the two-state transition-matrix model of Example 7. It also bounds the expected reward of finite distributions on words at every horizon. I found no discrepancy in action timing, quantifiers, period or objective. The formalization uses the expected-reward recursion as its definition of performance. It does not separately construct a probability measure on trajectories. The statements on the structure of optimal schedules and local persistence remain written proofs.
+
+## Original rules and performance
+
+The [journal abstract, p. 307](https://doi.org/10.1017/S0269964811000039) states the period. For definitions I checked the public [Tinbergen version, pp. 5–7](https://papers.tinbergen.nl/10036.pdf#page=7), [Example 7, equation (6)](https://papers.tinbergen.nl/10036.pdf#page=13), [§4, p. 13](https://papers.tinbergen.nl/10036.pdf#page=15), [§6.1, p. 27](https://papers.tinbergen.nl/10036.pdf#page=29) and [Example 39, pp. 39–40](https://papers.tinbergen.nl/10036.pdf#page=41). The journal body remained unavailable to me.
+
+- `OpenClaim.lean` lines 10–14 make every policy a function from natural numbers to one of exactly two state-independent rules. This represents every one-sided word, including aperiodic words. There is no feedback, opponent or choice of action contingent on the current state or realized reward. The machine follows the fixed transition probabilities. Taking the initial probability before quantifying over policies permits comparison separately for each initial law.
+- Lines 16–38 encode both rows of the good column for each rule. The other column is determined by row sums of one. With initial row $(1-x,x)$, multiplying by the relevant transition matrix gives second coordinate `step a x`. The dot product with its immediate reward vector is `reward a x`. The recurrence `good p x i` starts with $x$ and applies just the first $i$ transitions. Thus `total p x n` sums the expected current-state rewards at source epochs $1,\ldots,n$, before applying each corresponding transition. This is the two-state distribution form of the source expectation. Example 7 explicitly specifies the performance problem by the two matrices and their immediate reward vectors.
+- Lines 40–44 set work at residues $0,1,3,5,7$ modulo nine, exactly WWRWRWRWR, and give the correct real quotient $1854185/5398383$.
+- Lines 58–69 take the set of all eventual lower bounds for the sequence of expected totals divided by horizon. Its least upper bound is the definition of the liminf, equivalently the supremum of the infima over tails. Including horizon zero in the index type cannot change the tails, since any witness can be increased to at least one. The expected averages for positive horizons are in $[0,1]$ by the probability invariant and the definitions, so the sets are nonempty and bounded. For competitors the statement only needs an upper bound for every eventual lower bound. For the candidate it gives the least upper bound itself. These are precisely the two directions of optimality under equation (1).
+
+## Proof coverage
+
+`Lines.lean` gives probability preservation, all eleven affine functions and their uniform range. `Bellman.lean` proves that the scaled excess plus each possible terminal line remains at most four times the scale after either choice, by induction for all horizons. This implies the upper bound with additive constant five. `Periodic.lean` checks each phase identity including the wrap from residue 8 to 0, then telescopes for every initial law to give the lower bound. The upper bound applies to the same periodic word. Both bounds hold for every horizon, including zero.
+
+In `Resolution.lean`, `cap` excludes any eventual lower average strictly above the gain by taking a sufficiently large positive horizon. `attainment` shows that every proposed upper bound strictly below the gain fails at the intervening midpoint. The final theorem bundles these conclusions and the finite bounds. This goes through the infinite-horizon objective without assuming a threshold policy, stationarity, periodicity of competitors, existence of an ordinary average for competitors, or a limit interchange.
+
+## Randomization and limits
+
+`OpenClaim.lean` lines 46–56 and `Resolution.lean` lines 8–13 use a normalized, nonnegative finite mixture of deterministic expected totals at each horizon. Horizon $n$ has only $2^n$ possible action prefixes. A private random schedule independent of initial state and transition draws can therefore be represented for this computation by assigning each prefix its probability and extending it by an arbitrary fixed tail. Temporal dependence within the word is harmless. The Lean upper bound even allows these distributions to be inconsistent as $n$ varies. It makes no assertion that inconsistent families are realizable schedules.
+
+The finite-mixture inequality is formal. The probabilistic interpretation by conditioning on prefixes, and the equivalence between trajectory-space expectations and the matrix recursion, are explained mathematically here. These five files contain no separate trajectory-space derivation or formal projection of a stochastic process to finite lotteries. They give no guarantee for feedback policies or random draws correlated with hidden machine randomness. The original deterministic word problem itself needs no lottery construction.
+
+The files prove the weak one-step bounds needed for Theorem 1. They do not establish the uniform positive margin in Lemma 2, the bad-block criteria, frequency or uniqueness assertions of Theorem 3, or the perturbation claim in Corollary 4. A formal verification label for this package should attach to the matrix-model optimality and finite bounds of Theorem 1.
+
+## Source identification
+
+SHA-256 digests of the inspected files follow.
+
+```
+8db89503e0042d700983b6d48063d8d0729916d0bc4d53669da4321281b072f3  OpenClaim.lean
+c90f93da408d32655e917fc57f06af41b0cc283022f1bb17cb49a2ef3bbe3399  Lines.lean
+1f30e7a24240d97bbd0a0d512ab5faabb0d843f84694110593ddaaee89d6cca9  Bellman.lean
+0acf5d8ecc2b2258c7578bda0b34bf51117b311347c6645aa3161abb519fb6c7  Periodic.lean
+a3447cc30a9c64a93ca8f8bdea4d488fb3a892432afcb71d7ed06278d77d89ea  Resolution.lean
+```
+
+## Author response and coordinator checks
+
+The revised text specifies that private randomization is independent of the initial state and transition draws, and distinguishes this extension from the original fixed sequences. It explains the integer scale, both endpoint failures of the nine-line maximum and the purpose of the backward recursion. The coordinator ran both checks, verified the source copies against the hosted export build, confirmed the three links and inspected the six rendered pages, including both tables.

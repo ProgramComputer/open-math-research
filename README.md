@@ -23,6 +23,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [A strict gap for online completion time with extra machines](topics/extra-machines/README.md) | No fixed machine count attains ratio one | 🟩 Full · Lean 4.37.1 |
 | [Csóka’s support lists for the Kikuta–Ruckle problem](topics/support-list/README.md) | Disproof of both lists on 37 sites | 🟩 Full · Lean 4.37.1 |
 | [First Fit Decreasing on repeated sorted lists](topics/sorted-passes/README.md) | Disproof of the additive bound | 🟩 Full · Lean 4.37.1 |
+| [The optimal period-nine cycle in open-loop machine maintenance](topics/period-nine/README.md) | Proof for all initial laws and arbitrary rule sequences | 🟩 Full · Lean 4.37.1 |
 | [First Fit on repeated bin-packing lists](topics/first-fit-copies/README.md) | Disproof of the absolute $11/8$ bound | 🟩 Full · Lean 4.37.1 |
 | [Greedy batch scheduling with small jobs](topics/small-batches/README.md) | Disproof of the small-volume bound | 🟩 Full · Lean 4.37.1 |
 | [Whittle indexability fails for multistate monitoring with concave costs](topics/monitoring-index/README.md) | Disproof by a three-state source | 🟩 Full · Lean 4.37.1 |
