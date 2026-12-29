@@ -1,0 +1,35 @@
+unexposed common owner ranks 7 7 7 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 7 14 14
+exposed common owner ranks 7 7 7 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 7 14 13
+hard label with idle partner ranks 8 8 8 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 8 16 15
+rank-nine boundary ranks 9 9 9 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 1 0 0 0 0 0 9 19 17
+extra head, no alternate ranks 7 7 7 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 7 13 13
+paired regression ranks 13 13 13 old exclusions []
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 12 22 26
+path regression ranks 25 25 25 old exclusions []
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 3 0 0 0 0 0 24 50 48
+exterior regression ranks 24 24 24 old exclusions []
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 22 41 49
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 22 42 50
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 22 43 49
+early designation ranks 13 13 13 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 1 0 0 0 0 0 13 27 25
+two immediate steps ranks 18 18 18 old exclusions ['ac', 'ad']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 2 0 0 0 0 0 18 38 34
+reviewer simultaneous steps ranks 18 18 18 old exclusions ['ac', 'am']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 2 0 0 0 0 0 18 36 34
+idle ranks 10 10 10 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 1 0 0 1 1 10 20 18
+active opposite ranks 11 11 11 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 1 0 0 1 1 11 23 20
+active incoming ranks 11 11 11 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 1 0 0 10 21 21
+waiting promotion ranks 13 13 13 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 1 0 0 0 0 0 12 26 24
+waiting release ranks 15 15 15 old exclusions ['ac']
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 0 0 0 0 14 28 27
+  permanent, waiting, released, active, extra, claims, packing, spoke, base 0 0 1 0 0 0 14 28 27

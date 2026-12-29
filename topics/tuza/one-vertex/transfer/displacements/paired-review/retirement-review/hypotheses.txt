@@ -1,0 +1,23 @@
+exchange triangles 7 8 edges 21 24
+opposite             15 1 1 0 0 0
+two opposite         19 1 2 0 0 0
+dirty                9 1 1 0 1 1
+displaced            15 1 1 0 0 0
+target               17 1 3 0 0 0
+guard                16 1 1 0 0 0
+guard and target     17 1 3 0 0 0
+no starter           9 0 0 1 1 1
+no private           11 0 0 1 1 1
+unlisted center      15 1 0 1 0 0
+both listed          19 1 0 1 0 0
+unlisted leaf        19 1 0 1 0 0
+prior step           22 1 0 1 0 0
+stale                22 1 0 1 0 0
+external             25 0 0 1 0 1
+waiting leaf         13 1 1 0 1 0
+waiting center       13 1 1 0 1 0
+paired waits         20 1 1 0 2 0
+joint promotion      18 1 1 0 1 0
+wait prescribed      17 1 1 0 0 0
+wait turns stale     17 1 0 1 1 0
+wait active          17 1 0 1 1 0

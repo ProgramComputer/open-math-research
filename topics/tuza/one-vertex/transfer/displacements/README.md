@@ -14,6 +14,16 @@ In particular a counterexample minimal by edge count cannot have this structure.
 
 The difficulty is that replacing a native triangle can consume a head edge needed for a later comparison. The new argument follows successive replacements as long as they release a useful leg. It separates the last provisional matching from the replacements used in the packing. This makes every dropped edge available at once, including all edges of a maximum packing in $H$.
 
+## Packed legs and paired dependencies
+
+The [strongest reduction in this folder](resolve.md) permits a common incoming leg that is already packed, without either of the earlier pairing safeguards. It retains the rank, native packing and one-leg assumptions and the three explicit local tests of its Section 1. The unrestricted matching transfer remains open.
+
+1. [Packed common legs](packed.md) uses a larger head graph for the comparison. A local pairing condition initially protects the leg. The [independent check](paired-review/packed-review/review.md) includes an example where simply deleting that condition breaks the cover.
+2. [Retiring a source](retirement.md) allows a single protected contact to cover a star of sources. A source that has already contributed to a comparison can lose its assignment without losing the base needed then.
+3. [Resolving the paired dependencies](resolve.md) uses an exchange of seven packed triangles for eight to prove the relevant partner has a single internal contact. Retirement can therefore handle that partner. The [independent check](paired-review/retirement-review/review.md) includes a rank-17 instance and all 972 orders of its designations.
+
+The [earlier collision analysis](obstructions.md) explains the problem that motivates the exchange. The two review records give reproduction commands. Both reviews were agent-assisted. No Lean or Rocq verification.
+
 ## Relaxing the local exclusions
 
 The three extensions below give the same inequality. They retain the three equal packing numbers, the packing by triangles with two heads and the one-leg hypothesis at exposed tips.

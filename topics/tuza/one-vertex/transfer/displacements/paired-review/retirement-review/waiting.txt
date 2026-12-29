@@ -1,0 +1,3 @@
+orders without wait, one request, two requests 720 36 216
+waiting False spoke 32 base 32 comparison 17
+waiting True spoke 32 base 31 comparison 17
