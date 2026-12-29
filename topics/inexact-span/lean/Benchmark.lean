@@ -34,6 +34,7 @@ theorem loss_tendsto_one : Tendsto loss atTop (𝓝 1) := by
   have hden : Tendsto (fun m : ℕ => 1 / Real.sqrt m) atTop (𝓝 0) :=
     (Real.tendsto_sqrt_atTop.comp hcast).const_div_atTop 1
   have h := (hnum.const_sub 1).div ((hden.const_add 1).pow 2) (by simp)
-  simpa only [loss, sub_zero, add_zero, one_pow, div_one] using h
+  simp only [sub_zero, add_zero, one_pow, div_one] at h
+  exact h
 
 end Inexact

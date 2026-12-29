@@ -74,8 +74,7 @@ theorem slope_bound {κ D q m α p r : ℝ} (hκ : 0 < κ) (hD : 0 < D)
     rw [Real.div_rpow hC.le (Real.rpow_nonneg hr.le p),
       scale_power hκ hD hq hm hα hpq, ← Real.rpow_mul hr.le,
       show p * (1 + q) = 1 - q from (eq_div_iff hd.ne').mp hpq,
-      Real.mul_rpow (mul_pos hd hα).le hr.le, div_div_eq_mul_div]
-    ring
+      Real.mul_rpow (mul_pos hd hα).le hr.le, div_div, mul_assoc (m * q ^ q)]
   have hb2 : b ^ 2 = b ^ (1 + q) * b ^ (1 - q) := by
     rw [← Real.rpow_add hb, show 1 + q + (1 - q) = (2 : ℝ) by ring, Real.rpow_two]
   change q ^ q * (b * Real.sqrt m / D) ^ 2 / κ ≤
@@ -89,7 +88,7 @@ theorem slope_bound {κ D q m α p r : ℝ} (hκ : 0 < κ) (hD : 0 < D)
         Real.div_rpow hb.le (mul_pos (mul_pos hd hα) hr).le]
       field_simp <;> ring
     _ ≤ _ := by
-      apply Real.rpow_le_rpow (by positivity) _ (sub_nonneg.mpr hq')
+      refine Real.rpow_le_rpow (by positivity) ?_ (sub_nonneg.mpr hq')
       apply div_le_div_of_nonneg_left hb.le (by positivity)
       rw [mul_assoc]
       exact mul_le_mul_of_nonneg_left hshift hd.le

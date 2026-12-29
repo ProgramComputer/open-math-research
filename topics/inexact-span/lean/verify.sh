@@ -14,8 +14,12 @@ build() {
     "$tools/lean" -DwarningAsError=true -s 64000 -o "$mod.olean" "$mod.lean" 2>&1 | tee -a build.log
   done
 }
-build Benchmark
+build InexactClaim
+"$tools/leanexport" InexactClaim -- Inexact.Claim > statement.ndjson
 rc=0
+build Benchmark || rc=1
 build ProfileShape || rc=1
 build ProfileScale || rc=1
+build Profiles || rc=1
+build OracleBasic || rc=1
 exit "$rc"
