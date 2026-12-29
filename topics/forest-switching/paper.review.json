@@ -1,0 +1,55 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "3d4ab0260045c4eb16c81b5d16414a31b59e12164e4bfbe420d13045d5fd5ee6",
+    "blind-review.md": "8876cdcf2354a98167917b6aa6e20b2ad90de4f383a969895940ebf113affafc",
+    "completion_audit.py": "48bbcb6feccbde452e6b463d1774c93e482b87e3dbe6118db9b482b5919e245b",
+    "delay.py": "2a5c4ac787f5c6da13e4522765fd817a0858768712708f0df78c4911e82883df",
+    "export.json": "f8a30f65d6e552dcbaf4af2b04d173c0036b924a8233172c8a8f05263158dd37",
+    "fixed.py": "40acba23f3cd4534e28ad1e9c43157f0a8ff7fa5f330157f089796ac308dac22",
+    "lean/Choices.lean": "a8203f202304132f62323974653d0e3729bfc09453d7cd2d48c4e586c4f4400d",
+    "lean/DelayClaim.lean": "117af1d12c18f9ce10deaa6aaec1ce4bc097a172cc9a40f374f54b036abeb0aa",
+    "lean/DelayProof.lean": "b0d0cccf3aa610e24c7886e2ee684c10009478efdf8e782f54d6aada3462dbce",
+    "lean/DelaySteps.lean": "5509c504de17f11b4d431d8d5a85b7a4cd5060360eb2a873cfda59b4f7cc7cee",
+    "lean/DelayTable.lean": "3917b6fc790f55e8482ac2c3efc610ef82b951890f5191b0efd843edb69d8bb7",
+    "lean/Discount.lean": "6a68fa5194a048d278c1e8282a3f2796805495a02c0f52ca9472dd8c893e5933",
+    "lean/ForestClaim.lean": "92182e7b55d928cb1f60f40065323688b9948595af1cc871c0b3b585a6c3bf0a",
+    "lean/Resolution.lean": "282a06c7960a9ccb15d1a75be64732f7c4a4bfd353c6ff6fe1e788d9fa2cc1ba",
+    "lean/Tree.lean": "2b2b6a3168b426c159b0ff780d13daaefcca70c905f08e57a24e48c10c67ff56",
+    "lean/verify.sh": "c0472fc631ecc37792492029a3116c9d55ffdc7398f86299e5929219f4c01da8",
+    "odd.py": "410a6311a1de0f28aa5bad88fb088536cd8307b15997a647812d313edb94fa99",
+    "proof.md": "a4a4320161db83f8e04e3c79fbba0d6c78325743ce7ae9d27128834b31cd4c52",
+    "statement.txt": "ed999bfe8ed59c35bdce463635f0dab3f1fc53e4f5f5d560e478cccd559d5477",
+    "table.py": "ee14f1a8a5b4c17dc1e7500ef698aceaac1d6277b99bc3366d7dea3ca839646e",
+    "trajectory.py": "b7b8342217a6b63d2c500970897766a1cf643256e76a4b089e76b85b41d4fa84",
+    "verification.md": "39d820e4a48135e9c19d3c1ea9a24367e1fc6ad75460c00dcd6635b6c935d2af",
+    "verify.py": "16fe6028528f7cda946ca70946b8a705c2c62f379743a66c069b0fff43e96f2a"
+  },
+  "files": {
+    "paper.pdf": "dff8a78dc42deb96c9c5b628d70526f9fab7cfd981de0186fe80bc43bed86d29",
+    "paper.tex": "178ccd4b1ed1a7be5ce1021f4a4455fea65916b717ba241d073bd3757c58a1ef"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "Forest.resolution",
+    "Forest.Claim",
+    "Van Oyen",
+    "Teneketzis",
+    "10.2307/1427447",
+    "10.1007/BF01151932",
+    "\\label{th:parity}",
+    "\\label{th:delay}",
+    "\\label{eq:two}",
+    "Forest.resolution",
+    "Delay.Claim"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

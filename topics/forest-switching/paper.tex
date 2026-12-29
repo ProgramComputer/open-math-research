@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdftitle={A longer queue can lose the optimal switch}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\word}[1]{\mathrm{#1}}
+\raggedbottom
+\title{A longer queue can lose the optimal switch}
+\author{ProgramComputer}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A single server clears a network of queues and pays a fee each time it
+enters a queue. Does a switch that is optimal at one destination length
+remain optimal as that length increases? We give a three-queue tandem
+with a unique optimal schedule. With $m$ jobs in the first queue
+and one in each other queue, this schedule forces opposite decisions
+on a single trajectory for every odd $m\ge3$. The server switches to a queue with one job but
+passes it over when it has three jobs, with all other lengths and
+the server location fixed. This disproves the destination threshold
+interpretation of a conjecture of Van Oyen and Teneketzis. In a second,
+undiscounted network, the optimal switch at a fixed time alternates
+with the parity of the destination length across initial states.
+A fourth queue gives a fixed-start reversal even when setups take
+time instead of incurring fees.
+\end{abstract}
+
+\section{The switching question}
+
+A large queue offers more opportunities to spread an entry fee over many
+services. But in a network, serving one queue can create work in another.
+A decision about when to enter a queue can therefore depend on how the
+jobs will fit into later visits.
+
+Van Oyen and Teneketzis~\cite[\S3.2, p.~482]{vt} suggest that the
+incentive to switch to a queue increases with its length. They conjecture
+\textquotedblleft that a threshold-type policy is optimal in general\textquotedblright{}
+and describe a switching curve for each queue depending on all the other
+lengths. They give no formal definition of the curve. We test the
+following implication for actual switching decisions.
+
+\medskip\noindent
+\textbf{Destination threshold.}
+Fix the most recently served queue $i$, another queue $j$, and all
+queue lengths except $x_j$. If the policy chooses $j$ at a positive
+length $x_j$, it chooses $j$ at every larger length.
+\medskip
+
+We allow different curves for different server locations and even for
+different initial states. For one fixed start the curves are stationary,
+so the same implication applies at different decision times. To exclude
+such a policy, it suffices to force two conflicting decisions along its
+own trajectory. Comparing unrelated starting states alone would leave
+this possibility open. In both fixed-start examples the current queue is empty. They
+test which queue to enter. They do not rule out a threshold governing
+only whether to interrupt a visit to a nonempty queue, as in the
+discussion of exhaustive service in~\cite[p.~483]{vt}.
+
+Section~\ref{sec:fixed} gives such a trajectory. A cost transformation
+lets us compare two ways of batching jobs for every odd starting size. Section~\ref{sec:parity} explains
+how batching can force an unbounded number of reversals when one rule
+must work across initial states. In Section~\ref{sec:delay} we
+use a finite recursion to test the same question for setup delays.
+
+\section{A reversal from one fixed start}\label{sec:fixed}
+
+\paragraph{Model.}
+In the switching cost problem of~\cite[\S2, pp.~476--477, (2.1)]{vt},
+each completed job moves to a specified successor queue or exits. No job
+can revisit a queue. There are no outside arrivals. One nonanticipating
+server works without idling or preemption. Service times are independent,
+positive, identically distributed within each queue and of finite mean.
+We take every service time to be one.
+
+Write $x_j(t)$ for the number of jobs at queue $j$, including any job in
+service, and $w_j$ for its holding rate per job. At integer time $t$ the
+server chooses a nonempty queue $u_t$ and pays $K_{u_t}>0$ immediately
+if $u_t\ne u_{t-1}$. Set $u_{-1}$ outside the network, so the first
+entry also costs a fee. For a feasible list of $T$ services the cost at
+discount rate $\alpha\ge0$ is
+\begin{equation}\label{eq:cost}
+ \sum_{t=0}^{T-1}
+ \left[
+ e^{-\alpha t} K_{u_t}\ind_{\{u_t\ne u_{t-1}\}}
+ + \left(\sum_j w_j x_j(t)\right)
+   \int_t^{t+1}e^{-\alpha s}\,ds
+ \right].
+\end{equation}
+The lengths stay constant during each open service interval. Every
+feasible list can be specified in advance. A randomized policy induces a
+distribution on these lists, so a unique minimum forces that list almost
+surely. Uniqueness throughout refers to queue choices, regardless of the
+order of individual jobs at a queue. A power of a service word
+means repeated concatenation.
+
+\begin{theorem}\label{thm:main}
+Take $A\to C\to B\to\mathrm{exit}$, with coordinates in the order
+$(A,C,B)$, and set
+\[
+ x(0)=(m,1,1),\qquad
+ \alpha=\log 2,\qquad
+ w=2\alpha(1,23,1),\qquad K=(1,1,13).
+\]
+For every integer $m\ge0$ the unique optimal list is
+\[
+  \word{C}(\word{BBACAC})^{\lfloor m/2\rfloor}
+  \begin{cases}
+     \word{BB}    & \text{if $m$ is even},\\
+     \word{ACBBB} & \text{if $m$ is odd}.
+  \end{cases}
+\]
+For every odd $m\ge3$ no optimal policy for this start obeys the
+destination threshold.
+\end{theorem}
+
+\paragraph{How the reversal occurs.}
+The large holding rate at $C$ favors processing each job from $A$
+quickly at $C$. The expensive entry to $B$ favors grouping departures. We chose
+the fee $13$ so that at $b=2$ the options are close enough for the
+absence of further jobs after the final visit to reverse the comparison.
+After the initial $C$, the state is $(m,0,2)$. A block $\word{BBACAC}$
+clears two jobs at $B$ and replaces them with two from $A$. The server
+is back at $C$ with exactly the same choice, except that $A$ is two
+jobs shorter. When just one job remains at $A$, it can join the two at
+$B$ in a single final visit. We will prove that this changes the optimal
+switch.
+
+\paragraph{Plan.}
+We first remove a holding cost common to all actions. Simple bounds on
+the remaining cost force service in blocks. Only two blocks compete at
+the critical state, and comparing them gives the stated list.
+
+\subsection{Reducing the decision to two blocks}
+
+At $x=(a,c,b)$ put $N=a+c+b$. The integral in~\eqref{eq:cost} is
+$2^{-t}/(2\alpha)$, so the holding charge for service starting at $t$
+is exactly $2^{-t}(N+22c)$. Write $F$ for the minimum cost from the
+current state, including the previous queue in that state and resetting
+the discount clock to zero. This reset multiplies all remaining charges
+by the same positive factor. A service at $j$ pays a fee $k$ equal to
+$K_j$ on entry and zero on continuation.
+
+If all $N$ jobs stayed forever at the base rate, their discounted holding
+cost would be $2N$. Subtract this baseline and write $Z=F-2N$.
+One step leaves $N'=N-\ind_{\{j=B\}}$ jobs. Thus the value of action
+$j$, followed by optimal service, is
+\begin{equation}\label{eq:z}
+ N+22c+k+\tfrac12(2N'+Z')-2N
+ =22c+k-\ind_{\{j=B\}}+\tfrac12 Z',
+\end{equation}
+where $Z'$ denotes the next normalized minimum. We minimize over
+nonempty queues, with value zero at termination. This recursion is
+finite since each service lowers $3a+2c+b$ by one.
+
+\begin{lemma}\label{lem:blocks}
+Along an optimal list the first service is $C$, every $A$ is immediately
+followed by $C$, and every visit to $B$ empties it.
+\end{lemma}
+\begin{proof}
+The immediate normalized charge in~\eqref{eq:z} is at least $-1$.
+Summing a geometric series gives $Z\ge-2$ everywhere.
+
+Whenever $c=0$, we also have $Z\le50/3$. To see this, process all
+remaining jobs at $A$ in pairs of services $\word{AC}$, then clear
+$B$. Clearing $B$ alone costs at most $13-1=12$ in normalized units
+because later charges are negative. A pair $\word{AC}$ costs at most
+$1+23/2=25/2$ and multiplies the subsequent cost by $1/4$. The bound
+$50/3$ is preserved on prepending a pair, since
+$25/2+(50/3)/4=50/3$.
+
+Initially or just after an $A$ served with $c=0$, we have $c=1$
+and the previous queue is outside the network or is $A$. Serving $C$
+costs at most $23+(50/3)/2=94/3$. If available, $B$ requires entry
+and costs at least $22+13-1-1=33$. Serving $A$ would leave $c=2$,
+where even the next action costs at least $44-1-1=42$ including its
+continuation. Thus $A$ costs at least $22+42/2=43$. This forces $C$.
+Starting with the initial $C$, no other way to reach positive $c$ can
+then occur along an optimal list.
+
+If a $B$ service leaves $b>0$, then $c=0$. Continuing at $B$ costs
+at most $-1+(50/3)/2=22/3$. Switching to $\word{AC}$ costs at least
+$25/2-2/4=12$. Thus the server clears $B$.
+\end{proof}
+
+\subsection{When to enter the last queue}
+
+Write $V(a,b)$ for $Z$ at $(a,0,b)$ just after $C$, where $b\ge1$.
+Let $U_a$ be $Z$ at $(a,0,0)$ after clearing $B$. The comparisons of
+Lemma~\ref{lem:blocks} apply from either of these states. At termination
+$U_0=0$. For $a\ge1$ the next pair after clearing $B$ must be
+$\word{AC}$, so
+\begin{equation}\label{eq:u}
+ U_a=\tfrac{25}{2}+\tfrac14 V(a-1,1).
+\end{equation}
+From $V(a,b)$ we can either process a pair or enter $B$ and clear its
+$b$ jobs. The latter block pays $13$ for entry, earns one unit per
+departure and discounts the remainder by $2^{-b}$. Its value is
+$13-\sum_{s=0}^{b-1}2^{-s}+2^{-b}U_a=11+2^{-b}(2+U_a)$. Therefore
+\begin{align}
+ V(0,b)&=11+2^{1-b},\label{eq:vb}\\
+ V(a,b)&=\min\left\{
+   \tfrac{25}{2}+\tfrac14 V(a-1,b+1),
+   \ 11+\tfrac{2+U_a}{2^b}
+ \right\}\qquad(a\ge1).\label{eq:v}
+\end{align}
+In particular,
+\begin{equation}\label{eq:bounds}
+ 11\le V(a,b)\le\tfrac{50}{3}\quad(a\ge0),\qquad
+ \tfrac{61}{4}\le U_a\le\tfrac{50}{3}\quad(a\ge1).
+\end{equation}
+The upper bounds follow from the schedule used in
+Lemma~\ref{lem:blocks}. For the lower bounds start with~\eqref{eq:vb},
+then use~\eqref{eq:u} and~\eqref{eq:v} in that order by induction on $a$.
+
+\begin{lemma}\label{lem:choice}
+For $a\ge1$ the unique minimizing block at $V(a,b)$ is $\word{AC}$
+if $b=1$ or $(a,b)=(1,2)$. In all other cases it clears $B$.
+\end{lemma}
+\begin{proof}
+The $\word{AC}$ option lies between $61/4$ and $50/3$
+by~\eqref{eq:bounds}. At $b=1$, clearing $B$ costs at least
+$11+(2+61/4)/2=157/8>50/3$. At $b\ge3$ it costs at most
+$11+(2+50/3)/8=40/3<61/4$.
+
+For $b=2$, a pair leads to $b=3$, where $B$ must be cleared, also
+when $a-1=0$. Substituting gives a strict preference for clearing $B$
+immediately precisely when
+\[
+ 11+\frac{2+U_a}{4}
+ < \frac{25}{2}+\frac14\left(11+\frac{2+U_{a-1}}{8}\right),
+ \qquad\text{or equivalently}\qquad
+ U_a<\frac{61}{4}+\frac{U_{a-1}}{8}.
+\]
+For $a=1$, $U_1=25/2+12/4=31/2>61/4$ and $U_0=0$.
+For $a\ge2$ the right side is at least $549/32>50/3\ge U_a$.
+Both comparisons are strict.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The forced initial $C$ leads to $V(m,2)$. At $V(a,2)$ with $a\ge2$,
+Lemma~\ref{lem:choice} forces $\word{BB}$, leading to $U_a$.
+A forced pair $\word{AC}$ then leads to $V(a-1,1)$. As $a-1\ge1$,
+the same lemma forces a second pair, returning to $V(a-2,2)$.
+Iterate until $a=0$ or $1$. The only list from $V(0,2)$ is $\word{BB}$.
+From $V(1,2)$ the unique optimum is $\word{ACBBB}$. This proves the
+formula and uniqueness.
+
+For odd $m\ge3$, the trajectory passes through both $V(3,2)$ and
+$V(1,2)$. In each state the server is at $C$, with $C$ empty and two
+jobs at $B$. At one job in $A$ it must switch to $A$. At three jobs
+in $A$ it must switch to $B$. No stationary destination threshold can
+make these two decisions.
+\end{proof}
+
+\paragraph{Example with five jobs.}
+Take $m=3$. The unique optimal list is $\word{CBBACACACBBB}$. The two
+decisions occur just after $\word{C}$ and just after $\word{CBBACAC}$.
+The second is close enough that using rounded costs could obscure it.
+For $V(1,2)$ the two alternatives in~\eqref{eq:v} cost
+\[
+  \frac{25}{2}+\frac{11+1/4}{4}=\frac{245}{16},
+  \qquad
+ 11+\frac{2+31/2}{4}=\frac{246}{16}.
+\]
+To evaluate the first decision, substitute the minimizing blocks from
+the proof into~\eqref{eq:u} and~\eqref{eq:v}. This gives
+\[
+ V(3,2)
+  =11+\frac{2}{4}+\frac{25}{8}+\frac{25}{32}+\frac{V(1,2)}{64}
+  =\frac{16021}{1024}.
+\]
+Restoring the initial baseline and the first $C$ gives
+$2\cdot5+23+V(3,2)/2=83605/2048$.
+Switching instead to $B$ at the second decision and then acting
+optimally adds $2^{-7}/16=1/2048$, since seven services precede it.
+This is the smallest possible positive difference. Every feasible list
+has $3\cdot3+2\cdot1+1=12$ services, and each summand in~\eqref{eq:cost}
+is an integer multiple of $2^{-11}$. Thus the second cost is
+$83606/2048$.
+
+\paragraph{Scope of the reversal.}
+The current queue is empty at both decisions. The question is which
+queue to enter. This example leaves open rules concerned only with
+whether to leave a nonempty queue. It also allows no conclusion about
+time- or history-dependent thresholds fitted separately to each start,
+or thresholds for eligibility with a separate choice among eligible
+queues. We treat the switching delay objective of~\cite[(2.2)]{vt}
+separately in Section~\ref{sec:delay}.
+
+\section{A switch that alternates with every job}\label{sec:parity}
+
+Could a small number of thresholds describe a single rule that works
+from every initial state? We now give a network in which the switch
+depends on parity. The reversals occur at the same decision time
+across starts.
+
+\begin{theorem}\label{th:parity}
+Let $A$ and $C$ feed $B$, with jobs leaving after service at $B$.
+Keep all service times equal to one. In
+the order $(A,C,B)$ take $w=(2,10,2)$, $K=(1,1,3)$ and $\alpha=0$.
+For every integer $m\ge1$ and initial state $(m,1,0)$, the unique
+optimal list is
+\[
+ \begin{cases}
+ \word{CABB}(\word{AABB})^{(m-1)/2} & \text{if $m$ is odd},\\
+ \word{CB}(\word{AABB})^{m/2} & \text{if $m$ is even}.
+ \end{cases}
+\]
+Its cost is $2m^2+9m+16$. At time one the server is at $C$ with
+lengths $(m,0,1)$ and must switch to $A$ exactly when $m$ is odd.
+\end{theorem}
+
+The single job at $C$ creates an initial job at $B$. Once $C$ empties,
+every job costs two per unit of time until it leaves. This makes the
+effect of a delayed departure easy to price. The two entry fees for a
+visit to $A$ followed by one to $B$ sum to four, favoring batches of
+two. Serving the initial job at $B$ alone saves one fee. Whether this
+saving is useful depends on whether the remaining jobs form pairs.
+
+\begin{lemma}\label{lem:structure}
+Every optimal list starts with $C$ and empties $B$ on each visit to $B$.
+\end{lemma}
+\begin{proof}
+Each job incurs a base rate of two up to its departure. The job at $C$
+incurs eight more per unit until it finishes there. Thus holding cost is
+twice the sum of departure times plus eight times the completion time
+at $C$.
+
+Suppose $s>0$ services precede $C$. Move $C$ to the front, preserving
+the order of all other services. Its output becomes available earlier,
+so the list stays feasible. At most $s$ departures are delayed by one,
+whereas completion at $C$ advances by $s$. Holding cost drops by at
+least $6s$. The unique $C$ entry still costs one, and deleting $C$ from
+its old position can only merge or preserve the other visits. The fee
+for the first queue was already due at time zero. Thus fees cannot rise.
+
+After $C$, suppose a visit to $B$ ends with positive backlog. An $A$
+block must follow, and a later $B$ visit must occur. Move the first
+service of that next $B$ visit to just before this $A$ block. The backlog
+makes this feasible, and the old visit can shorten or disappear without
+a new entry. One departure advances by the length of the block and no
+other departure moves. This strictly improves the cost.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:parity}]
+Reset time to zero just after $C$. Write $N=m+1$ for the number of
+departures still required. By Lemma~\ref{lem:structure}, it suffices to
+choose the successive positive sizes $b_1,\ldots,b_k$ of visits to $B$,
+with sum $N$. The first visit is preceded by $b_1-1$ services at $A$.
+Each later visit is preceded by $b_i$ such services since $B$ was empty.
+Conversely, these instructions give a feasible list for every such
+ordered composition of $N$.
+
+The $j$th departure requires at least $j-1$ services at $A$ and $j$
+at $B$. Its earliest time is $2j-1$, attained by serving the initial
+job at $B$ and then alternating $A,B$. Summing these times gives $N^2$.
+For the $\ell$th departure in a batch of size $b$, exactly $b-\ell$
+extra services at $A$ have already occurred, one for each later departure
+in this batch. Hence its delay beyond $2j-1$ is $b-\ell$, and the batch
+adds $2\sum_{\ell=1}^b(b-\ell)=b(b-1)$ in holding cost.
+
+We chose the two fees to sum to four because
+$b(b-1)+4=3b+(b-2)^2$. This separates a fixed contribution per
+job from a penalty for departing from pairs.
+The entry fees per batch are $1+3=4$ except when $b_1=1$, which
+saves the entry to $A$ associated with that batch. The cost after $C$ is therefore
+\begin{align*}
+ 2N^2+\sum_i \big(b_i(b_i-1)+4\big)-\ind_{\{b_1=1\}}
+ &=2N^2+3N+\sum_i(b_i-2)^2-\ind_{\{b_1=1\}} .
+\end{align*}
+The first square pays for any saved fee. Thus the last two terms together are nonnegative. They vanish only for all
+twos or for an initial one followed by twos. Exactly one of those choices
+fits the parity of $N$. Adding the initial holding and entry cost
+$2m+10+1$ gives the claimed total, and expanding the batches gives the
+two lists in the statement.
+\end{proof}
+
+For example, the optimal lists for $m=1,2$ are $\word{CABB}$ and
+$\word{CBAABB}$ with costs $27$ and $42$. In fact forcing the opposite
+switch at time one costs exactly one more. For even $N$, take two
+initial ones followed by twos. For odd $N\ge3$, take a three followed by
+twos. Each gives excess one, the smallest possible positive integer.
+Thus no finite union of intervals of $m$ describes the switch to $A$
+under a common optimal rule, even if the rule may use the time.
+
+\section{The same reversal with setup delays}\label{sec:delay}
+
+A setup can consume time instead of money. Its cost then depends on
+every job that waits through it. We give an example for the second
+objective of Van Oyen and Teneketzis~\cite[(2.2), p.~477]{vt}.
+Long setups for $B$ encourage grouping jobs there. Moving a job
+from $B$ to $D$, however, immediately makes it more expensive to hold.
+
+\begin{theorem}\label{th:delay}
+Use the tandem $A\to C\to B\to D\to\mathrm{exit}$, with coordinates
+in that order. Start at $(3,1,1,0)$ and take deterministic service times
+$p=(3,3,2,2)$, deterministic setup delays $d=(2,1,4,2)$, and holding
+rates $w=(2,3,1,5)$. There are no entry fees and no discount.
+The unique optimal service list is
+\[
+ \word{CBB\,DD\,AA\,CC\,A\,C\,BD\,BD\,BD}.
+\]
+Its cost is $447$. Every other list costs at least $448$.
+No optimal policy for this start has the destination threshold property.
+\end{theorem}
+
+\begin{proof}
+The setup delays are positive and finite. We charge the first setup,
+as in the initial block of~\cite[Remark~2, (3.13), p.~481]{vt}. As constants, they satisfy
+all the independence requirements. A switch commits the server to the
+new queue for setup and service. Queue lengths remain constant until
+service completes. Thus at state $(x,i)$, with $i$ the previous queue
+or an outside symbol at the start, choosing $j$ costs
+\[
+ g(x,i,j)=(w\cdot x)(p_j+d_j\ind_{\{i\ne j\}}).
+\]
+Write $S_j x$ for the lengths after serving $j$. It moves one job
+forward or, at $D$, removes it. The remaining service count
+$4x_A+3x_C+2x_B+x_D$ decreases by one.
+
+Here is a finite check of optimality. Store the least and second
+least costs of lists from each state, counting multiplicities. At
+the empty state store just $0$. At a nonempty state form
+\begin{equation}\label{eq:two}
+ \bigcup_{j:x_j>0}^{\mathrm{multiset}}
+ \{g(x,i,j)+v : v\text{ stored at }(S_j x,j)\}.
+\end{equation}
+Retain the two smallest entries, or the sole entry when there is only
+one. Lists starting at different queues are distinct. A discarded suffix
+already has two predecessors of no greater cost in its own branch,
+so discarding it preserves both minima. This proves the recursion by
+induction on the service count. For a count of all lists, start with
+one at the empty state and sum the child counts at each step.
+
+\newpage
+For reproducibility, the following pseudocode specifies the entire
+calculation. The lists of costs keep repetitions.
+\begin{verbatim}
+solve(x,i):
+    if x is zero: return ([0],1)
+    L = []; n = 0
+    for j in A,C,B,D with x[j] > 0:
+        (Y,k) = solve(S_j x,j)
+        append g(x,i,j) + y to L for each y in Y
+        n = n + k
+    return (first at most two entries of sorted L,n)
+\end{verbatim}
+From the stated start with the outside symbol this gives
+$([447,448],583440)$. The list displayed in the theorem costs $447$
+by direct addition. The following entries of the recursion give the
+cost of each possible next choice with an optimal continuation.
+\[
+\begin{array}{c|c|rr}
+ \text{services completed}&(x_A,x_C,x_B,x_D)& A&B\\ \hline
+ \word{C}&(3,0,2,0)&409&407\\
+ \word{CBBDDAACC}&(1,0,2,0)&148&149
+\end{array}
+\]
+For example the first setup and service cost $4(6+3+1)=40$,
+leaving $407$ to pay. In both rows the server is at $C$.
+Only the length of $A$ changes. Entering $A$ is forced at length
+one and excluded at length three.
+\end{proof}
+
+\section{Relation to prior work}\label{sec:scope}
+
+Van Oyen and Teneketzis~\cite[Theorem~1, p.~482]{vt} prove an
+exhaustive-service result under an ordering of reward rates along the
+arcs. Neither fee construction meets that ordering. With unit service times
+their rates in (3.5) and (3.12) are proportional, with a common positive
+factor, to $w_j-w_{\mathrm{successor}(j)}$, taking the exit rate to be
+zero. In Theorem~\ref{thm:main} this difference is negative at $A$ and
+positive at $C$. In Theorem~\ref{th:parity} it is zero at $A$ and
+positive at $B$. Both violate the required nonincrease. In the delay example,
+the undiscounted rates $(w_j-w_{\mathrm{successor}(j)})/p_j$
+in (3.12) also increase from $A$ to $C$. The restricted
+two-node result in~\cite[Theorem~2, p.~491]{vt} also does not apply.
+
+Example~1 of~\cite[p.~487]{vt} shows that optimal service can leave a
+queue before emptying it. That example does not compare switches at two
+lengths of the same destination. Duenyas and Van Oyen~\cite[pp.~429--430]{dv}
+report numerical evidence that the threshold for switching to a queue
+can vary nonmonotonically with the length of the \emph{other} queue
+in a parallel model with arrivals and preemption. Here the destination
+itself grows while the other lengths remain fixed.
+
+\section{Verification and reproduction}
+
+\paragraph{Formal scope.}
+The Lean theorem \texttt{Forest.resolution} proves
+\texttt{Forest.Claim}. It combines the $m=3$ case of
+Theorem~\ref{thm:main} with Theorem~\ref{th:delay}
+(\texttt{Delay.Claim}). For the former it evaluates the discounted
+integral, then prunes prefixes whose accumulated cost is already
+strictly greater than the proposed minimum. For the latter it checks
+lower bounds for 266 states in increasing order of dependence.
+At states along the winning list it checks that equality forces the
+stated suffix. Both arguments compare every feasible list and rule
+out a stationary upward choice rule for the respective fixed start.
+The other values of $m$, the parity result, counts of lists and
+attainment of the second costs are outside the formal statement.
+The \href{https://github.com/ProgramComputer/open-math-research/issues/962}{project record}
+links to the Lean sources and build instructions.
+
+\paragraph{Numerical checks.}
+
+The two proofs for entry fees apply to every indicated $m$ without
+enumeration. We give checks of particular instances using the original
+cost~\eqref{eq:cost} and the complete calculation for setup delays.
+The scripts require Python 3.10 or later and only its
+standard library. From the directory containing the scripts, run the
+following commands with assertions enabled.
+
+\begin{enumerate}
+\item Run \texttt{python3 fixed.py} for the tandem at $m=3$.
+The script minimizes cost by two methods. First, it multiplies
+costs by 2048 and computes the minimum suffix costs in order of the
+remaining service count $3a+2c+b$. Each action costs
+$2^{3a+2c+b-1}(a+23c+b+k)$ in these units and reduces the count by
+one. The optimal first action after $\word{C}$ must cost $26261$ for
+$B$ against $26443$ for $A$, including the remaining optimal services.
+After $\word{CBBACAC}$ the costs are $341$ for $A$ against $342$ for $B$.
+
+The script then enumerates feasible lists by prefix counts. If a
+prefix contains $p,q,s$ services of $A,C,B$, the lengths are
+$(3-p,1+p-q,1+q-s)$. Appending every nonempty choice until length
+12 generates every feasible list exactly once. The expected count is
+2,112 and the first two costs in units of $1/2048$ are $83605$ and
+$83606$. The optional command \texttt{python3 fixed.py --tex} prints
+the suffix table with a full entry fee for every candidate first
+service. Remove that fee for a continuation at the previous queue.
+
+\item Run \texttt{python3 verify.py} for the undiscounted network.
+It prints all feasible lists for $m=1,2$ in
+Theorem~\ref{th:parity}. It checks the costs, uniqueness and one-unit
+gaps by dynamic programming for $1\le m\le100$. Each step adds the
+holding charge $2a+10c+2b$ and the applicable entry fee to the optimum
+at the next state. Counting minimizing lists uses addition over all
+minimizing first actions, with one empty list at completion.
+\item Run \texttt{python3 delay.py} to reproduce~\eqref{eq:two}.
+Expect the two list costs $447,448$, the count $583440$, and a line
+for every decision on the minimizing list.
+\end{enumerate}
+
+\paragraph{Credits.}
+ProgramComputer used OpenAI Codex for discovery, formalization,
+computations and writing. A separate agent reviewed the anonymous
+argument and compared the formal claims with the source question.
+
+\begin{thebibliography}{9}
+\bibitem{vt} M.~P. Van Oyen and D.~Teneketzis.
+Optimal stochastic scheduling of forest networks with switching penalties.
+\emph{Advances in Applied Probability} \textbf{26} (1994), 474--497.
+\href{https://doi.org/10.2307/1427447}{doi:10.2307/1427447}.
+\href{https://web.eecs.umich.edu/~teneket/pubs/ForestNetworksWithSwitching-1994.pdf\#page=10}{Question on p.~482}.
+\bibitem{dv} I.~Duenyas and M.~P. Van Oyen.
+Stochastic scheduling of parallel queues with set-up costs.
+\emph{Queueing Systems} \textbf{19} (1995), 421--444.
+doi:10.1007/BF01151932.
+\href{https://vanoyen.engin.umich.edu/wp-content/uploads/sites/150/2021/03/Qctrl-2-polling-with-set-up-costs-Duenyas-Oyen1995.pdf\#page=9}{Discussion on p.~429}.
+\end{thebibliography}
+\end{document}
