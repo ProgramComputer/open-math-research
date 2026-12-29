@@ -26,4 +26,7 @@ build Users || rc=1
 build Tests || rc=1
 build Aggregate || rc=1
 build Upper || rc=1
+build Bernstein || rc=1
+build Indifference || rc=1
+build Orbit || rc=1
 exit "$rc"
