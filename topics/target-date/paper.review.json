@@ -1,0 +1,47 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "1e83ae338274b46065bf8ce7df0b207ed829a5fedebf5ea559bfbe78775fa3c4",
+    "blind-review.md": "0ebfaea237e82f0590467837a52bdf3c6f890e0dbd50d43742ab98c5b59aaa97",
+    "check.py": "293af0525861a90b4af14c99272cf3affa7a051c8e4f5ccd77714009ed525845",
+    "export.json": "497f185ecb7287036ff1721095cbac0394990d935df25b03aa7619d9afd65661",
+    "independent.py": "900eb03651570c90dd7bdbd8e627c376c809a72ac81d4d85e148bcf87e5fb3f7",
+    "lean/Chain.lean": "3a86822b458c11e586cdcd049890bd94745def3058c6c5309ecd60a624351e6d",
+    "lean/Downstream.lean": "580247ff2161fc50838393e61b7b689fd84d0432bec7096b74eb6dc0c21e735a",
+    "lean/Offline.lean": "883968900c5fe61a7af63d87303e04f0cfdef242138ac3dce64a80c7260517e4",
+    "lean/Resolution.lean": "99bac976ba4f9b46ab0e962727c56e6a037071ee245a4a7076f1efa0906db2e7",
+    "lean/TargetClaim.lean": "59b9868e93f4dc5da3acd684d47e54852ec77756b43c0f9e68abde5ced879e94",
+    "lean/Triples.lean": "568e378b682d9b9f7727cffbb39bb9be7a04fa2a28fc90a8b678aa771cd1eb2e",
+    "lean/Windows.lean": "02a63c58ea8330a26528d01433e6330613e310ea60e7ff54348b5d7536b55e9f",
+    "lean/verify.sh": "5922979dac48355013c7f2a1b044fee8c5e2ccff4ead9cb19bec2ebd30e2b606",
+    "proof.md": "c1f32dc199019998ed55204fb0007fcccb3058e1d468e9cb0dd031a778ea1474",
+    "statement.txt": "4bff155d211df1ac42c89622b5a02d9d27c7a3d42139d1ccd01182d018ba1482",
+    "verification.md": "86f4134fe3689b3ef0ae98e54af086be5b7f9de968333bead13da416e537c43a"
+  },
+  "files": {
+    "paper.pdf": "ce53d03d57aa346b336c959577f08cdabba8ccb07089cf9b6c593bea633ad2ee",
+    "paper.tex": "72e15e5aa4a3b159436286a6c9ae064ec7f11922b620ca6d9d491668f3d5b63e"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "TargetDate.resolution",
+    "TargetDate.Claim",
+    "Heinz",
+    "10.26481/umamet.2005056",
+    "10.1007/11671411\\_18",
+    "\\label{prop:family}",
+    "\\label{prop:uniform}",
+    "\\label{lem:transfer}",
+    "\\label{prop:block}",
+    "\\label{eq:order}"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

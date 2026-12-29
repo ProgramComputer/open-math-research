@@ -11,6 +11,7 @@ Reviewed proofs, disproofs, and partial theorems on established open problems. S
 | [Worst Fit in online maximum resource bin packing](topics/worst-fit/README.md) | Proof of the sharp ratio $3/2$ with and without additive slack | 🟩 Full · Lean 4.37.1 |
 | [Optimal hiding in two-ball multi-look search](topics/two-ball-search/README.md) | Proof for any number of boxes with arbitrary positive costs | 🟩 Full · Lean 4.37.1 |
 | [Ordering intervals under iid demand and fixed capacity](topics/iid-inventory/README.md) | Disproof of one interval and of monotone capacity-step differences in three periods | 🟩 Full · Lean 4.37.1 |
+| [No uniform improvement below two for PackFirstOrDelay](topics/target-date/README.md) | Disproof for a constant independent of window length | 🟩 Full · Lean 4.37.1 |
 | [Optimal admission in two-class routing with strict priorities](topics/threshold-routing/README.md) | Proof for discounted and long-run average reward | 🟩 Full · Lean 4.37.1 |
 | [Destination thresholds in forest queue scheduling](topics/forest-switching/README.md) | Disproof for actual switching decisions with entry fees and with setup delays | 🟩 Full · Lean 4.37.1 |
 | [One secretary query against an offline adversary](topics/secretary-query/README.md) | Disproof of the $1/e$ optimum by a uniform $9197/25000$ guarantee | 🟩 Full · Lean 4.37.1 |

@@ -1,0 +1,24 @@
+{
+  "meta": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "6be762c4573d467cf3159beda61a8e74cc269a36",
+      "version": "4.37.1"
+    }
+  },
+  "sha256": "a3b59e4f0d12bfd0c7e85201cb5ca1aaacc5aeed36ef21f2973a893b104d1a37",
+  "declaration_count": 8678,
+  "reachable_declarations": 8678,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "checked_type": "TargetDate.resolution : TargetDate.Claim"
+}
