@@ -15,7 +15,8 @@ build() {
   done
 }
 build IndependentRegular
-"$tools/leanexport" IndependentRegular -- IndependentRegular.Claim > statement.ndjson
+build AverageClaim
+"$tools/leanexport" AverageClaim -- AverageControl.Claim > statement.ndjson
 rc=0
 build RegularClaim || rc=1
 build Counting || rc=1
@@ -39,6 +40,8 @@ build Residual || rc=1
 build Optimization || rc=1
 build Reorder || rc=1
 build CompareRegular || rc=1
+build UniformOptimum || rc=1
+build BoundedMeans || rc=1
 build Resolution || rc=1
 if [[ $rc != 0 ]]; then exit "$rc"; fi
 
@@ -76,4 +79,4 @@ PYTHON
   grep -Eq '^checked [1-9][0-9]* declarations$' "${prefix}lean4lean.log"
   echo "PASS $theorem : $spec, Lean, Nanoda and Lean4Lean."
 }
-audit Resolution IndependentRegular.resolution IndependentRegular.Claim ""
+audit Resolution AverageControl.resolution AverageControl.Claim ""
