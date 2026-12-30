@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** verifies the deterministic schedule theorem, including the zero-phase formula, strict regularity of every block, convergence and optimality for the limit inferior.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25798331.svg)](https://doi.org/10.5281/zenodo.25798331)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Proof guide](proof.md) · [Lean statement](lean/AverageClaim.lean) · [Theorem](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 ## Result
