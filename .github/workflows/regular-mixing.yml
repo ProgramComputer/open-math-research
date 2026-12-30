@@ -41,3 +41,7 @@ jobs:
             ${{ runner.temp }}/regular-mixing-check/*.txt
             ${{ runner.temp }}/regular-mixing-check/*.log
             ${{ runner.temp }}/regular-mixing-check/*summary.json
+      - name: Compare both reference exports
+        run: |
+          cmp topics/regular-mixing/export.json "$RUNNER_TEMP/regular-mixing-check/summary.json"
+          cmp topics/regular-mixing/statement.txt "$RUNNER_TEMP/regular-mixing-check/statement.log"

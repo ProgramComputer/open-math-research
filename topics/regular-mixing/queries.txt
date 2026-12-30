@@ -1,0 +1,123 @@
+Search log for issue 994, 2026-12-30 UTC
+
+alphaXiv discovery
+Have regular schedules or threshold policies been proved to maximize expected average reward in blind two-state two-rule Markov decision processes with contracting affine transition laws of either sign? Include related or equivalent results on Markov mixing, multimodular optimization and Sturmian policies.
+Keywords: van der Laan; Markov decision rules; regular sequences; blind MDP; Sturmian; threshold policy; multimodular; Markovian decision rules; balanced sequences; two states; two actions
+
+Web and arXiv queries
+Numeric identifiers group searches submitted together. They are nonconsecutive because document reads and page checks are omitted. Retrieval was ranked and truncated. A term in a submitted group may receive no results of its own.
+
+004   Web             "optimal mixing of Markov decision rules" "van der Laan" threshold regular current later papers
+004   Web             "On the optimality of regularity in mixing Markovian decision rules" pdf updated
+004   Web             "van der Laan" "regular sequences" "Markov decision rules" MDP control schedule action optimality
+006   Web             "assigning multiple job types" "minor condition" pdf van der Laan Markov
+006   Web             "Markovian decision rules" "multimodularity" "regular sequences" mixing theorem proof
+007   Web             "two-state" "blind Markov decision process" threshold optimal control open loop
+007   Web             "unobservable Markov decision" "two states" "threshold" average cost optimal policy affine
+008   Web             "optimal" "mechanical words" "threshold policies" affine maps average cost restless bandits
+008   Web             "Sturmian" "threshold policies" affine deterministic optimal control fixed cost
+009   Web             "Multimodularity" "regular sequences" optimal convexity Hordijk pdf
+009   Web             "optimality" multimodularity "MDP" regular policies Hordijk
+010   Web             "regular sequences" "optimal policy" "two-state" Markov model regularity optimal policy
+010   Web             "optimal" Markov decision rule mixing two-state affine stochastic matrices "balanced"
+013   Web             "Multimodularity, Convexity, and Optimization Properties" pdf Hordijk INFORMS INRIA
+013   Web             "DiscreTE-Event Control" "Optimization" "Multimodularity" Gaujal regular sequence Altman pdf regular sequences convex
+014   Web             "mechanical words" "restless bandit" optimal "threshold" affine maps average cost 2026
+014   Web             "POMDP" "mechanical words" "threshold policy" optimal actions maps control
+015   Web             "optimal policy" "two-state Markov" no observation threshold open-loop "belief" finite arm restless bandit affine control averaging
+015   Web             "two-state restless bandit" "without observations" optimal threshold belief transition affine average reward deterministic dynamics
+017   Web             "unobservable" "restless bandits" no observations deterministic belief policy average reward threshold no feedback site:arxiv.org
+017   Web             "partially observable" "no feedback" restless bandits two state intervention threshold reward Markov health adherence
+018   Web             "blind" "sturmian" blind MDP unobservable deterministic transitions POMDP Sturmian sequence on arXiv
+018   Web             "unobserved" "blind" "Sturmian" MDP average reward two state nonexpansive blind game affine regular sequences
+019   Web             "threshold optimality" "partially observable" two-state POMDP "no information" no observation belief actions transition probability linear reward arbitrarily
+019   Web             "optimal" "two-state" POMDP "no observations" "threshold" actions control average cost
+026   Web             "Parrondo" "two-state" "optimal" pattern periodic sequences Markov games stochastic matrix
+026   Web             "Sturmian" "Parrondo" optimal sequence of games Markov two states rewards
+026   Web             "Parrondo" "van der Laan" two state Markov mixed Markov decision rule
+027   Web             "ergodic optimization" "affine" "Sturmian" contractions "maximizing" iterated functions affine maps symbols reward
+027   Web             "Sturmian" "average reward" "affine" optimal sequence two actions maps contracting optimising potential iterated function system
+028   Web             "multimodular" "MDP" "Markov decision rules" threshold two states sequence proof control
+028   Web             "regular sequences" "Markov decision rules" "Laan" further extension site:vu.nl after:2011-05-17
+029   Web             "threshold" "optimal policy" affine maps "restless bandit" deterministic state dynamics stationary discounted linear policy open loop arms dynamic
+029   Web             "threshold" "affine dynamics" deterministic restless bandit two action average optimal no feedback unobservable
+032   Web             "optimal mixing of Markov decision rules" "MDP control" pdf full-text repository after:2010-01-01 filetype:pdf
+032   Web             "S0269964811000039" pdf control Amsterdam "decision" 2011 filetype:pdf
+033   Web             "Sturmian" "maximizing" convex "Jenkinson" measures Bernoulli contractions interval generalized doubling affine increasing branches weighted cylinder balance
+033   Web             "Sturmian ground states" Hubbard convex repulsive lattice-gas fixed density Hamiltonian distances optimization
+041   arXiv full text "regular sequences" "Markov decision rules" mixing
+041   arXiv full text "mechanical words" threshold "restless bandit"
+041   arXiv full text "blind MDP" "two states" optimal policies thresholds
+042   arXiv full text "Sturmian" "ergodic optimization" generalizations contractions affine maps
+042   arXiv full text "contracting" "Sturmian" piecewise affine period-adding
+042   arXiv full text "multimodular" "balanced sequences" admission control Markov
+043   Web             "partially observable" restless bandit "no observations" "controlled restarts" deterministic unobservable arm Markov activation
+043   Web             "open-loop" two state Markov arm "restless" no observation threshold optimality use belief health care interventions
+044   Web             "sturmian" "period adding" contracting affine "itineraries" increasing decreasing branch Granados map linear parameter rotation threshold
+044   Web             "period adding" "contracting" piecewise "increasing" "decreasing" bifurcation incrementing cycles mixed linear maps stable
+045   Web             "sturmian" "ergodic optimization" "generalized" "doubling map" convex combinations maps generalized golden mean Sturmian measures two branches affine potentials sequences
+046   Web             "piecewise linear" maximizing "Sturmian measures" convex Jenkinson Bernoulli maps affine two branch optimization
+047   Web             "Markov decision" "van der Laan" "optimal mixing" 2020 after:2018-09-01
+047   Web             "van der Laan" "Markov decision" "optimal mixing" theory "balanced" after:2018-09-01
+050   Web             "satiation" "optimal" repeated "rebounding bandits" deterministic arm play balanced optimal schedules reward
+050   Web             "two" arms "optimal" "rebounding bandits" linear dynamics closed form periodic rewards optimal policy activation
+051   Web             "linear" "time average" threshold optimal geometrically decaying arm rewards fatigue actions periodic schedules sturmian optimal strategy
+051   Web             "satiation" "optimal" periodic sequences consumption variety model exponential decay preferences two goods infinite horizon optimal provider rewards
+052   Web             "contracting" "blind MDP" optimal average reward unobservable ergodic Markov adaptive stationary threshold action value solution
+053   arXiv full text "blind MDPs" "ergodic" optimal periodic strategies policy mean payoff POMDP approximation purity uniform value
+054   arXiv full text "blind Markov decision processes" average reward deterministic nonexpansive regular optimum open-loop sequence stochastic matrices policy
+055   arXiv full text "unobservable" "two states" hidden Markov bandit "threshold" average reward "no observation" threshold optimality
+056   arXiv full text "two-state" "two-action" "no observation" deterministic belief threshold average reward Markov decision sequence actions
+060   Web             "two-state" "unobservable MDPs" two-action threshold average reward optimization decidability policy existence
+060   Web             "two-state" "UMDPs" approximation policy Markov optimal average infinitely states
+060   Web             "two states" "unobservable Markov decision process" optimal policies two actions average rewards
+061   Web             "optimal policy" "unobservable MDP" long run average reward "approximation" ergodic unobservable MDPs site:arxiv.org
+061   Web             "Ergodic Unobservable MDPs" optimal action average reward approximation later papers extension decidability
+062   arXiv full text "unobservable MDPs" ergodic UMDPs "two states" linear "periodic" average reward POMDP stochastic matrices
+066   Web             "Uniform Value and Decidability" ergodic blind stochastic games authors journal 2405.12583
+066   Web             "Finite-Memory Strategies in POMDPs" long run average blind MDP journal DOI
+067   Web             "blind" "ergodic" "0-optimal" strategies Markov decision processes average deterministic Renault nonexpansive sequence
+067   Web             "0-optimal" "non expansive" optimal strategies long run deterministic policies uniform value optimal Renault commuting transitions
+068   Web             "threshold policy" "control" "two-state" "unobservable" "machine replacement" Markov chains no observations no information average cost
+068   Web             "optimal" "two state" "Markov" "unobservable" threshold policy no observations partially observable machine replacement inspection repair control decision processes
+072   Web             "most homogeneous" "strictly convex" Hubbard 1978 optimal "distances" ground state theorem lattice gas one-dimensional convex density proof Lemberger period
+072   Web             "most homogeneous" "convex" generalized Wigner lattice periodic balanced Hubbard Pokrovsky proof DOI
+073   Web             "universal optimality" "balanced" "circle" "equally spaced" "convex" integer distances subsets cyclic regular Sturmian sequences weighted correlations average geometric series
+074   Web             "ground states" "convex" "Wigner" "lattice gas" most homogeneous "Sturmian" theorem arXiv van Enter Hubbard Jędrzejewski
+074   Web             "Aubry" "Hubbard" "convex" "most homogeneous" lattice gas theorem ground state exponentially interaction arxiv
+075   Web             "optimal policy" "affine" two absolute slopes "Markov" "threshold" piecewise control two actions "average reward" deterministic dynamical systems piecewise affine maps interval contraction
+075   Web             "scheduling" "balanced words" "convex" control "maximum" return optimal policy discrete two component sequence affine reward
+076   Web             "van der Laan" "mixing decision rules" stochastic control Tinbergen Institute errata Amsterdam extension "MDP"
+076   Web             "van der Laan" "Conjecture" "Markov decision rules" threshold policy open-loop control mixture site:github.com OR site:x.com OR site:arxiv.org
+085   Web             "optimal mixing of Markov decision rules" van der Laan "Theorem" optimal threshold regular 2011 proof site:research.vu.nl OR site:hal.science OR site:tinbergen.nl
+085   Web             "van der Laan" "MDP control" 2011 "regular sequences" beyond van der Laan 2015 2018 "conjecture" -site:cambridge.org -site:researchgate.net
+086   Web             "van der Laan" "Markov" "S0269964811000039" DOI threshold Cambridge publisher erratum corrigendum addendum "MDP control"
+086   Web             "Dinard" "Markov decision rules" corrigendum update optimal van der Laan post 2020 revised numerical example two states regular sequences
+090   Web             "no feedback" "restless bandit" threshold policy "two-state" optimality deterministic belief "no observations" single arm static interventions control no signal
+090   Web             "No observation" "threshold policy" belief two-state POMDP no observations deterministic transition two Markov chains hidden state intervention reward threshold conditions open loop finite state
+091   Web             "unobservable" two state stochastic control "threshold policy" Markovian deterioration with no inspection restoration threshold optimal unobserved control interventions average infinite horizon
+091   Web             "unobservable" "control" "two state" "POMDP" "average cost" threshold optimal probabilistic maintenance Markov chain two states probability repair insufficient observation
+092   Web             "blind stochastic games" "optimal" "UMDP" periodic policy ergodic long-run payoff belief restrictions threshold
+092   Web             "blind MDP" conjuncture threshold mechanical words frequency two-state partially observable Markovian rules 2025 2026
+093   Web             "two-state" "open-loop" Markov chains average reward periodic policy Markov chain mixing decision rules dynamic scheduling
+093   Web             "optimal" "periodic" Markov chain reward control repair fatigue deterministic action no observation belief mixing cyclic average periodic open loop
+096   Web             "Optimal recommendation to users that react" extension reset "average" threshold policy "two" delayed recommendation belief authors
+096   Web             "single-arm" deterministic "affine" threshold "restless bandits" recommendation no feedback state-dependent arm saturation average reward periodic schedules state-independent last active
+097   Web             "On a class of restless multi-armed bandits with deterministic policies" site:arxiv.org reward imperfect observational no feedback reset
+097   Web             "Optimal Recommendation to Users that React" DOI recommendation Markov 2016 article accepted proceedings Meshram Gopalan
+098   Web             "Whittle Index" "meshram" "deterministic" recommendations action reset average reward theorem bandits stationary policy threshold partially observed arms belief systems
+099   Web             "restless bandits" "controlled restarts" unobservable average reward "threshold policy" unobserved state arms two states Markov activation no observation resets known vector
+102   Web             "2016" "Optimal recommendation to users that react" "10.1109" threshold bandit Meshram conference CDC doi pdf
+105   Web             "optimal" "general" "controlled restart" belief dynamics hidden Markov bandit reset single arm average reward geometric efficiency scheduling reset actions deterministic period
+106   Web             "Optimal Recommendation to Users that React" "users" recommendation after:2020 average "threshold" meshram hidden Markov bandits deterministic time since last review models arXiv scheduled recovery rewards
+109   Web             "On a Class of Restless Multi-armed Bandits with Deterministic Policies" abstract two-state 10.1109/spcom.2018.8724432
+109   Web             "Restless bandits that hide their hand" "threshold" recommendation system outcomes reset MaNjunath model
+110   Web             "optimal energy-efficient policies for data centers" "threshold" van der laan controls policy mixed
+111   Web             "10.1287/moor.2024.0839" ergodic "Uniform Value" published theorem first publication 2026 author pdf
+121   Web             "hidden Markov restless multi-armed bandit model for playout" average horizon threshold 978-3-319-67235-9_19 subsidy policy activation
+121   Web             "restless bandits that hide their hand" Markovian recommendation "threshold" policy reward general two state probability dynamics pdf
+
+Direct X search in Chrome, Latest, From anyone, Anywhere
+("van der Laan" "Markov decision rules") OR ("optimal mixing" MDP) OR "S0269964811000039" OR ("blind MDP" Sturmian) OR ("multimodularity" "regular sequences") OR ("mechanical words" "threshold policies") OR ("unobservable" "two-state" "threshold policy")
+
+GitHub CLI queries and returned URLs are in gh-check.sh and gh-log.txt.

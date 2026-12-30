@@ -1,0 +1,831 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,60,92}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Regular sequences and optimal thresholds for two Markov rules},
+  pdfauthor={ProgramComputer}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\cl}[1]{\lceil #1\rceil}
+\newcommand{\W}{\mathsf W}
+\newcommand{\R}{\mathsf R}
+\newcommand{\EE}{\mathbb E}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{2pt}
+\renewcommand{\topfraction}{.9}
+\raggedbottom
+\title{\vspace{-2em}\bfseries\color{ink}Regular sequences and optimal thresholds\\for two Markov rules}
+\author{ProgramComputer}
+\date{30 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A controller must choose between two fixed rules for a two-state Markov
+chain. Each rule specifies a transition matrix and a reward vector.
+Suppose that both updates of the state distribution are strict contractions.
+We prove that a single sequence of floor differences maximizes long-run
+expected average reward for every initial distribution. We also construct
+one stationary threshold policy on the space of distributions that is
+optimal from every point. The proof reduces the reward comparison to
+one sum on a periodic trajectory. With positive slopes, balanced spacing
+maximizes this sum at each prescribed frequency. When a slope is negative
+this property can fail. We then compare with periods containing a single
+occurrence of one rule, or with alternation. The sign of the slopes also
+determines how to implement an optimum by a threshold.
+\end{abstract}
+
+\section{Two ways to choose a rule}
+
+A manager may be able to select a mode of operation without observing
+the current condition of a machine. If a mode affects the distribution
+of future conditions, the order in which the modes are used matters.
+Two possible prescriptions are a fixed schedule and a decision based
+on the current probability of one condition. We ask when these can
+take particularly simple forms.
+
+Van der Laan \cite{laan,jour} studies mixing a restricted set of Markov
+decision rules. In the two-state case, Theorem~38 of the discussion paper
+\cite[pp.~37--39]{laan} gives sufficient conditions for the existence
+of an optimal regular schedule. Its hypotheses include nonnegative
+transition slopes less than one, an optimal threshold policy in the
+associated model, and a composition inequality for the regularity
+conclusion. Section~7.1 of that paper discusses establishing the threshold
+condition and weakening the additional assumptions. We examine the
+following extension. If each rule alone strictly contracts differences
+between distributions, does an optimal regular schedule exist, and can
+one also construct an optimal threshold policy?
+
+\subsection{Model and results}
+
+The states are $1,2$ and the rules are $d^1,d^2$. For $j=1,2$ fix a
+row-stochastic matrix $P_j$ and a real reward vector $r_j$ with two
+entries. If the current probability of state one is $p$, choosing $d^j$
+gives the next probability and the expected immediate reward
+\begin{equation}\label{eq:model}
+ T_j(p)=P_j(2,1)+s_jp,\qquad s_j=P_j(1,1)-P_j(2,1),\qquad
+ f_j(p)=r_j(2)+(r_j(1)-r_j(2))p .
+\end{equation}
+The current reward is evaluated before the transition. A rule can itself
+prescribe different actions in the two states. The selector chooses the
+rule without using the realized underlying state.
+
+For a deterministic word $w=(w_n)_{n\ge0}$ in $\{1,2\}$ let
+$p_0=p$, $p_{n+1}=T_{w_n}(p_n)$ and
+\[
+ S_N(p,w)=\sum_{n=0}^{N-1} f_{w_n}(p_n),\qquad
+ G(p,w)=\liminf_{N\to\infty}\frac{S_N(p,w)}{N}.
+\]
+Linearity of expectation makes this the objective of
+\cite[eq.~(1), p.~6]{laan}. A word is \emph{regular of density}
+$\theta\in[0,1]$ if the number of $d^1$ choices in every block of
+length $m\ge1$ differs from $m\theta$ by less than one
+\cite[Definition~27, p.~28]{laan}. We will use the particular regular
+word
+\begin{equation}\label{eq:floor}
+ \mathbf{1}_{\{w_n=1\}}=\fl{(n+1)\theta}-\fl{n\theta}.
+\end{equation}
+Summing the differences on any block gives either $\fl{m\theta}$ or
+$\cl{m\theta}$. This is the phase-zero version of
+\cite[eq.~(28), p.~29]{laan} with indices starting at zero.
+
+In the associated decision process the state is $p$ itself, observed
+by the selector. A policy $\pi$ may randomize and use the history of
+this process. Its successive choices form a possibly random word $w$.
+The transitions in \eqref{eq:model} are deterministic given the choices.
+The objective is
+\[
+ \liminf_{N\to\infty}\frac1N\EE^\pi_p S_N(p,w)
+ \qquad\text{\cite[eqs.~(9) and (16), pp.~17 and 20]{laan}.}
+\]
+A stationary deterministic \emph{threshold} assigns one rule to $p<c$
+and the other to $p\ge c$, or one to $p\le c$ and the other to $p>c$.
+Either rule can occupy either side. We allow $c=0,1$, so constant
+policies qualify. This is Definition~35 of \cite[p.~35]{laan} in one
+coordinate.
+
+\begin{theorem}\label{thm:main}
+Suppose $\rho=\max(|s_1|,|s_2|)<1$. There is a number $V$ such that
+for every $p\in[0,1]$ and every policy in the associated process,
+\[
+ \limsup_{N\to\infty}\frac1N\EE^\pi_p S_N(p,w)\le V .
+\]
+The following two conclusions hold simultaneously.
+\begin{enumerate}
+\item For some $\theta\in[0,1]$ the same word \eqref{eq:floor} has
+$S_N(p,w)/N\to V$ for every initial $p$.
+\item There is a stationary deterministic threshold under which
+$S_N(p,w)/N\to V$ from every initial $p$. In particular, Condition~36
+of \cite[p.~35]{laan} holds.
+\end{enumerate}
+\end{theorem}
+
+The threshold can produce different words from different initial
+distributions. The first conclusion gives a single schedule requiring
+no knowledge of the initial law. We make no assertion for a third rule,
+a larger state space, or slopes of absolute value one.
+
+\subsection{Idea of the proof and related results}
+
+Contraction lets us close a long prefix into a cycle at bounded total
+cost. On a cycle we can subtract a telescoping term from the rewards.
+This leaves one statistic measuring the effect of order. If both maps
+increase, the statistic is a constant minus a positively weighted sum of convex functions
+of sums of consecutive gap lengths. A regular sequence makes all those
+sums as even as possible at once. We then construct a threshold realizing
+the desired density. If exactly one slope is positive, we use a comparison that
+bounds a cycle by an average of cycles with constant gaps. If both
+maps are nonincreasing, a direct bound by pure rules and alternation
+suffices. We give the latter two cases first.
+
+The issue is the \emph{form} of an optimum. In two states, half the
+sum of the absolute differences between the two rows of $P_j$ equals
+$|s_j|$. Thus the Dobrushin coefficient in \cite[eq.~(19), p.~21]{laan}
+is at most $\rho$. Theorem~23 there applies with $N=1$ and
+$\gamma=\rho$, giving Conditions~12 and~13. Each deterministic word
+has a gain independent of the starting law and the law process has a
+stationary deterministic optimum. Theorem~14 and Corollary~15
+\cite[p.~18]{laan} therefore give a common optimal word.
+These conclusions leave its regularity and the threshold question open.
+
+Altman, Gaujal and Hordijk \cite{agh} studied balanced sequences in
+routing. For multimodular costs their book
+\cite[Section~1.3, Definition~2 and Theorems~6--7, pp.~21--26]{mm}
+studies optimality of floor-difference sequences under additional
+hypotheses. We prove the comparison directly by convexity of functions
+of consecutive gap sums. A negative slope can change the
+signs in this expansion. For a given threshold,
+van der Laan \cite[Theorem~33, pp.~33--35]{laan} uses a trapping interval
+and an order argument to obtain eventual regularity. We use the same
+idea to compare different trajectories. For increasing contractions,
+Dance and Silander \cite[Assumption~A2 and Theorems~12 and 14,
+pp.~24--28]{ds} describe threshold itineraries using mechanical words.
+Their threshold optimality theorem concerns a filtering model with its
+own assumptions. For the dynamics of piecewise maps with an increasing
+and a decreasing branch, see the survey of Granados, Alsed\`a and Krupa
+\cite{gak}. In our problem we must also select a schedule by comparing
+its reward with that of every other word, then enforce the optimal
+average from all initial laws. We give direct proofs of both steps.
+
+\section{Reduction to one statistic on a cycle}
+
+\begin{lemma}[Closing a word]\label{lem:closing}
+Every nonempty finite word has a unique periodic trajectory when
+repeated. Let $V$ be the supremum of the resulting cycle means and set
+$D_0=\max_j |r_j(1)-r_j(2)|$. Then for every length-$N$ word and
+initial $p$,
+\begin{equation}\label{eq:prefix}
+ S_N(p,w)\le NV+\frac{D_0}{1-\rho}.
+\end{equation}
+For any fixed infinite word, changing the initial probability changes
+each cumulative reward by at most $D_0/(1-\rho)$.
+\end{lemma}
+\begin{proof}
+The return map of an $N$-letter word maps $[0,1]$ into itself and has
+Lipschitz constant at most $\rho^N<1$. Its unique fixed point supplies
+the periodic initial law. Two initial probabilities following the same
+word are at distance at most $\rho^n$ before step $n$. Summing the
+reward differences gives the geometric bound. For \eqref{eq:prefix},
+use the periodic initial law as the second starting point.
+\end{proof}
+
+The means defining $V$ are bounded by the largest absolute reward.
+For any policy of the associated process, \eqref{eq:prefix} holds for
+each realization of the first $N$ choices. Taking expectations and
+dividing by $N$ proves the limsup assertion of Theorem~\ref{thm:main}.
+Consequently, to identify $V$ we need only bound all cycle means by a
+common number and attain that number as a limiting average. Finite
+initial transients do not affect such a limit.
+
+If the two maps have a common fixed point, start there. Every step
+pays at most the better of the two rewards at that point. Repeating
+the better rule attains this bound from every start by
+Lemma~\ref{lem:closing}. A pure rule gives both a regular word and a
+constant threshold. We henceforth assume distinct fixed points.
+
+\subsection{Normalization}
+
+Putting the two fixed points at zero and one makes each map multiply
+the displacement from its own fixed point by its slope. This is why
+both $x$ and $1-x$ will enter the argument.
+
+Label the rules $\W,\R$, initially $d^1,d^2$, and let their fixed
+points in probability coordinates be $u,v$, respectively. Set
+\[
+ x=\frac{p-u}{v-u},\qquad F(x)=ax,\qquad H(x)=1-b+bx .
+\]
+Here $F$ and $H$ are the updates under $\W$ and $\R$, with their
+original slopes $a,b$. The transformed probability interval $I$ is
+compact and contains $[0,1]$. Some initial coordinates can lie outside
+$[0,1]$, and $v-u$ may be negative. A rule choosing $\W$ for
+$x\ge z$, with $0<z<1$, always induces a threshold in the original
+model. Its cutoff is $u+(v-u)z$, and the comparison reverses if $v<u$.
+
+Write the rewards in $x$ as $A+s x$ and $B+h(x-1)$. The constants
+$A$ and $B$ are the pure-rule means. To eliminate dependence on the
+coordinate under $\R$, subtract $h(x'-x)/(b-1)$ from each reward,
+where $x'$ is the next coordinate. The new rewards are
+\begin{equation}\label{eq:reward}
+ \W:\ A+\lambda x,\qquad \R:\ B,\qquad
+ \lambda=s-\frac{1-a}{1-b}h .
+\end{equation}
+The subtraction has bounded cumulative effect since $x\in I$, and
+its sum on a cycle vanishes.
+
+\begin{lemma}[Cycle identities]\label{lem:sum}
+Consider a period with $k$ choices of $\W$ and $\ell$ of $\R$.
+Sum the coordinates immediately before the indicated choices, writing
+$S=\sum_{\W} x$ and $T=\sum_{\R}(1-x)$. The total reward is
+$kA+\ell B+\lambda S$, and
+\begin{align}
+ (1-a)S&=(1-b)T, \label{eq:linear}\\
+ 2(1-a)S&=(1-a^2)\sum_{\W}x^2+
+                (1-b^2)\sum_{\R}(1-x)^2 . \label{eq:quadratic}
+\end{align}
+In particular $S\ge0$.
+\end{lemma}
+\begin{proof}
+Sum the changes in $x$ to obtain \eqref{eq:linear}. The change in
+$x^2$ under $\W$ is $-(1-a^2)x^2$. Under $\R$ it is
+$2(1-b)(1-x)-(1-b^2)(1-x)^2$, by writing $H(x)=1-b(1-x)$.
+Summing and substituting \eqref{eq:linear} proves
+\eqref{eq:quadratic}. All squared terms have positive coefficients.
+\end{proof}
+
+If $\lambda\le0$, every cycle mean is at most $\max(A,B)$ by
+Lemma~\ref{lem:sum}, so a pure rule suffices. Assume $\lambda>0$.
+We may exchange the labels when convenient. This replaces $x$ by
+$1-x$, interchanges $(a,A)$ with $(b,B)$, and replaces $S$ by $T$.
+The new coefficient is $\lambda(1-b)/(1-a)>0$ by
+\eqref{eq:linear}. The normalization can thus be performed in either
+order.
+
+In the cases below we locate cycles inside smaller invariant intervals.
+For any such closed interval preserved by both maps, iteration of a
+word from that interval converges at period boundaries to the unique
+fixed point of the return map. The entire periodic trajectory therefore
+lies in the interval. This observation concerns the cycle only.
+We check separately that each constructed threshold works from all
+of $I$.
+
+\section{Cases with a nonpositive slope}
+
+\subsection{Two nonpositive slopes}
+
+\begin{proposition}\label{prop:alternating}
+If $a,b\le0$, put $M=(1-b)/(1-ab)$. Then
+\[
+ V=\max\left\{A,B,\frac{A+B+\lambda M}{2}\right\}.
+\]
+When the third entry is optimal, the threshold choosing $\W$ at
+$x\ge1/2$ attains it.
+\end{proposition}
+\begin{proof}
+As $M\ge1$, the interval $[aM,M]$ is invariant under $F$,
+whose image is $[aM,a^2M]$. Its image under $H$ has upper endpoint
+$H(aM)=M$ and lower endpoint satisfying
+\[
+ H(M)-aM=(1-b^2)(1-aM)>0.
+\]
+Thus $S\le kM$. Also \eqref{eq:linear} gives
+\[
+ S\le \ell\frac{1-b}{1-a}(1-aM)=\ell M .
+\]
+In an alternating pair the pre-$\W$ value is $M$ and the pre-$\R$
+value is $aM$. Hence a general period pays at most as much as
+$\min(k,\ell)$ such pairs together with $|k-\ell|$ copies of the more
+frequent rule at its pure mean. Division by the period length gives
+the asserted maximum.
+
+At $x\ge1/2$, $F(x)\le0$. Below $1/2$, $H(x)\ge1$. The proposed
+threshold therefore alternates immediately from any initial law.
+The word \eqref{eq:floor} at density $1/2$ gives an alternating schedule.
+\end{proof}
+
+\subsection{One nonpositive and one positive slope}
+
+Use the labeling $a\le0<b$. A period consisting of one $\W$ and
+$L$ copies of $\R$ has pre-$\W$ coordinate and mean
+\begin{equation}\label{eq:gap}
+ \phi(L)=\frac{1-b^L}{1-ab^L},\qquad
+ J(L)=\frac{A+LB+\lambda\phi(L)}{1+L},\qquad L=0,1,2,\ldots
+\end{equation}
+Indeed $\phi(L)$ is fixed by $H^L\circ F$. We show that allowing
+the gap lengths to vary cannot improve on all these means.
+
+The reset case is already known for schedules. If either slope is
+zero, van der Laan \cite[Theorem~25, pp.~26--27]{laan} gives a pure
+or constant-gap optimum. Both chains meet the unichain and aperiodicity
+hypotheses by Lemma~19 there, since their Dobrushin coefficients are
+less than one. A cyclic shift gives the phase-zero convention without
+changing the mean.
+
+For a concrete reset model, in the work of Meshram, Gopalan and
+Manjunath \cite[Theorem~2, eq.~(7)]{mgm}, take $x$ to be the complement
+of their low-interest probability. In their notation $q$ is the recovery
+probability, $\rho$ the low-interest reward and $\lambda$ the subsidy.
+Their expression for $k\ge1$ is \eqref{eq:gap} with
+$a=0$, $b=1-q$, $A=\rho$, $B$ equal to the subsidy and our coefficient
+of $x$ equal to $1-\rho$. If $a<0$, the state after $\W$ retains
+information about the previous gaps. The next comparison controls
+that dependence.
+
+\begin{lemma}[Comparison with repeated gaps]\label{lem:gaps}
+On a cycle containing $k>0$ choices of $\W$, let $x_i$ be the
+successive pre-$\W$ coordinates, indexed cyclically. Let $L_i$ count
+the $\R$ choices after the preceding $\W$ and before the $i$th one.
+For $a\le0<b$,
+\[
+ \sum_{i=1}^k x_i\le\sum_{i=1}^k \phi(L_i).
+\]
+\end{lemma}
+\begin{proof}
+Both maps preserve $[a,1]$. Put $u_i=b^{L_i}$,
+$\Delta_i=x_{i-1}-x_i$ and $\phi_i=\phi(L_i)$. The recurrence and its
+constant-gap fixed point give
+\begin{align}
+ x_i&=1-u_i+a u_i x_{i-1}, \label{eq:rec}\\
+ x_i-\phi_i&=\frac{a u_i}{1-a u_i}\Delta_i. \label{eq:diff}
+\end{align}
+Individual differences in \eqref{eq:diff} can have either sign. To
+exploit cancellation around the cycle, eliminate $u_i$ by
+$1-x_i=u_i(1-a x_{i-1})$. With $c=a/(1-a)$ this gives
+\[
+ x_i-\phi_i=\frac{c(1-x_i)\Delta_i}{1-c\Delta_i},\qquad
+ 1-c\Delta_i=\frac{(1-a x_{i-1})(1-a u_i)}{1-a}>0 ,
+\]
+where $a x_{i-1}\le a^2<1$. The linear term in $\Delta_i$ becomes a
+sum of squares because
+\[
+ 2(1-x_i)\Delta_i=(1-x_i)^2-(1-x_{i-1})^2+\Delta_i^2 .
+\]
+Expand $1/(1-c\Delta_i)=1+c\Delta_i/(1-c\Delta_i)$ and sum to obtain
+\begin{align*}
+ \sum_i(x_i-\phi_i)
+ &=\frac c2\sum_i\Delta_i^2+
+       c^2\sum_i\frac{(1-x_i)\Delta_i^2}{1-c\Delta_i}\\
+ &=\frac c2\sum_i\Delta_i^2
+   \frac{1+c(2-x_i-x_{i-1})}{1-c\Delta_i}.
+\end{align*}
+From \eqref{eq:rec}, $x_i-a x_{i-1}=(1-u_i)(1-a x_{i-1})\ge0$.
+Hence $x_i+x_{i-1}\ge(1+a)a$. Since $-a\ge0$,
+\[
+ 1+c(2-x_i-x_{i-1})
+ =\frac{1+a-a(x_i+x_{i-1})}{1-a}
+ \ge\frac{(1+a)(1-a^2)}{1-a}=(1+a)^2>0.
+\]
+Since $c\le0$, this proves the claim, including equality when $a=0$.
+\end{proof}
+
+\begin{proposition}\label{prop:mixed}
+For $a\le0<b$, the value is the largest of $B$ and the numbers
+$J(L)$ in \eqref{eq:gap}. Both conclusions of Theorem~\ref{thm:main}
+hold in this case.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:gaps}, the mean of any period containing $\W$
+is at most
+\[
+ \sum_{i=1}^k\frac{1+L_i}{k+\ell}\,J(L_i).
+\]
+These weights sum to one. Furthermore $J(0)=A$ and
+$J(L)\to B$ as $L\to\infty$, so adjoining $B$ gives a maximum.
+If a pure rule is optimal we are done. Otherwise choose a maximizing
+$L\ge1$ and put $m=L+1$. With $\W=d^1$ the floor word of density
+$1/m$ has one $\W$ per period. If the labels were exchanged,
+the word of density $(m-1)/m$ has one $\W$ per period. Rotating a
+period does not change its cycle mean.
+
+It remains to enforce exactly $L$ intervening $\R$ choices without a
+clock. Work with $y=1-x$ and choose $\W$ at $y\le D$. We seek
+$0<D<1$ so that every crossing from $y>D$ initiates a return of the
+prescribed length. Such a crossing by $\R$ places $y$ in $(bD,D]$.
+At the ensuing $\W$, $y$ changes to $1-a+a y$, a number in
+\[
+ [\,1-a+aD,\ 1-a+abD\,].
+\]
+Each subsequent $\R$ multiplies the complement by $b$. We require
+that even the smallest possible complement stays above $D$ after
+$L-1$ such steps and that even the largest reaches $D$ or below
+after $L$ steps. These requirements are
+\[
+ b^{L-1}(1-a+aD)>D,\qquad b^L(1-a+abD)\le D.
+\]
+Solving gives the choice
+\begin{equation}\label{eq:D}
+ \frac{b^L(1-a)}{1-a b^{L+1}}\le D<
+ \min\left\{1,\frac{b^{L-1}(1-a)}{1-a b^{L-1}}\right\}.
+\end{equation}
+This interval is nonempty. Comparing the two fractions reduces to
+$(1-b)(1+a b^L)>0$, and the lower endpoint is below one since
+$b^L(1-a(1-b))\le b(2-b)<1$.
+
+From $x\ge 1-D>0$ the action $\W$ sends $x$ to a nonpositive value.
+Below $1-D$ repeated $\R$ tends to one, so a first crossing always
+occurs. Every subsequent return obeys the same inequalities. The
+resulting tail repeats a single gap and has mean $J(L)$ by
+Lemma~\ref{lem:closing}.
+\end{proof}
+
+\begin{example}[Why the frequency cannot always be fixed]
+Take $T_{\W}(p)=(1-p)/2$, $T_{\R}(p)=(1+p)/2$ and rewards
+$(3p-1)/2$ and zero. Here $x=(3p-1)/2$, $a=-1/2$, $b=1/2$ and the
+reward under $\W$ is $x$. Write $1$ for $\W$ and $0$ for $\R$.
+The period $010111$ has pre-$\W$ coordinates
+$10/21,8/21,-4/21,2/21$ in cyclic order, whereas in the regular
+period $011011$ they are $4/7,-2/7,4/7,-2/7$.
+Thus the respective means are $8/63$ and $2/21$, with the irregular
+word strictly better at the same density $2/3$.
+At density $2/3$ every regular word has exactly two ones in each
+block of length three. Comparing consecutive blocks forces period
+three, so every such word has the second mean.
+Proposition~\ref{prop:mixed} allows the density to change.
+\end{example}
+
+\section{Positive slopes and balanced gap lengths}
+
+Suppose now $0<a,b<1$ and keep $\W=d^1$. We still assume
+$\lambda>0$. The pure-rule comparison already settles $\lambda\le0$.
+The sign matters because we will multiply an upper bound by $\lambda$. For $\theta\in(0,1]$
+put $\eta=(1-\theta)/\theta$, the number of $\R$ choices per
+$\W$ at that density. Let $g$ interpolate $g(h)=b^h$ linearly
+between successive nonnegative integers. This function is convex
+because the second differences are $(1-b)^2 b^h\ge0$. Define
+\begin{align}
+ X(\theta)&=1-(1-a)\sum_{r=1}^{\infty}a^{r-1}g(r\eta),\label{eq:X}\\
+ U(\theta)&=\theta A+(1-\theta)B+\lambda\theta X(\theta),
+ \qquad U(0)=B. \label{eq:U}
+\end{align}
+The use of linear interpolation records the exact effect of rounding
+each gap sum to an integer.
+
+\begin{lemma}[Upper bound at a given density]\label{lem:Jensen}
+The mean of a cycle of density $\theta$ is at most $U(\theta)$.
+The function $U$ attains a maximum on $[0,1]$.
+\end{lemma}
+\begin{proof}
+The pure $\R$ case is immediate. Otherwise use the cyclic notation
+of Lemma~\ref{lem:gaps}. The recurrence \eqref{eq:rec} holds for
+positive slopes too. In terms of complements it reads
+\[
+ 1-x_i=b^{L_i}\big((1-a)+a(1-x_{i-1})\big).
+\]
+Since the cycle lies in the invariant interval $[0,1]$, iterating
+$h$ times leaves a remainder bounded by $a^h$. Hence
+\begin{equation}\label{eq:series}
+ x_i=1-(1-a)\sum_{r\ge1}a^{r-1}b^{E_{i,r}},
+ \qquad E_{i,r}=\sum_{j=0}^{r-1} L_{i-j}.
+\end{equation}
+Each gap occurs $r$ times in the sum of $E_{i,r}$ over $i=1,\ldots,k$,
+even when $r>k$. Thus the mean exponent is $r\ell/k=r\eta$.
+Convexity gives
+\[
+ \frac1k\sum_{i=1}^k b^{E_{i,r}}
+ =\frac1k\sum_{i=1}^k g(E_{i,r})\ \ge\ g(r\eta).
+\]
+The weights being subtracted in \eqref{eq:series} are positive.
+The mean pre-$\W$ coordinate is therefore at most $X(\theta)$,
+which proves the reward bound.
+
+The tail after $h$ terms in \eqref{eq:X} is at most $a^h$, independent
+of $\theta$. Thus $X$ is continuous on $(0,1]$, lies in $[0,1]$,
+and vanishes at one. Formula \eqref{eq:U} is continuous also at zero
+because the multiplier $\theta$ tends to zero. Compactness gives
+a maximum.
+\end{proof}
+
+We next verify that a single balanced schedule realizes all the
+interpolation bounds simultaneously, even at irrational density.
+The following form will apply to the threshold policy as well.
+
+\begin{lemma}[Attainment by regular tails]\label{lem:balanced}
+If a word has a regular tail of density $\theta$, its average reward
+converges to $U(\theta)$ from every initial law.
+\end{lemma}
+\begin{proof}
+Discard the finite prefix and use Lemma~\ref{lem:closing} to start
+the tail at any point of $[0,1]$ in the $x$ coordinate. The endpoints
+$\theta=0,1$ give pure words. For $0<\theta<1$ let $n_i$ be the
+position of the $i$th $\W$ in the tail, numbering positions from zero.
+Prefix counts give $n_i=i/\theta+O(1)$ as $i$ grows. For $i>r$ put
+$d=n_i-n_{i-r}$. The open interval of positions between the two
+occurrences has $r-1$ choices of $\W$ in length $d-1$. The closed
+interval has $r+1$ in length $d+1$. Applying the strict discrepancy
+bound to each yields
+\[
+ (d-1)\theta<r<(d+1)\theta .
+\]
+For $d=1$ the open interval has length zero and the same inequality
+holds. Since $d$ is integral, the number of intervening $\R$ choices
+satisfies
+\[
+ E_{i,r}=d-r\in\{\fl{r\eta},\cl{r\eta}\}.
+\]
+For each fixed $r$, the mean of $d$ over $r<i\le K$ tends to $r/\theta$.
+Indeed
+\[
+ \sum_{i=r+1}^{K}(n_i-n_{i-r})
+   =\sum_{j=1}^r(n_{K-r+j}-n_j)=rK/\theta+O_r(1).
+\]
+The mean of $E_{i,r}$ thus tends to $r\eta$. On the interval spanned by
+its two possible integer values $g$ is affine, so the mean of
+$b^{E_{i,r}}$ tends to $g(r\eta)$.
+
+For a fixed truncation index $h$ and $i>h$, the first $h$ terms of
+\eqref{eq:series} approximate the pre-$\W$ coordinate with error at
+most $a^h$, by the same recurrence. The first $h$ occurrences contribute
+a vanishing fraction of the average. First let the number of occurrences
+increase, then let $h$ grow. This gives mean pre-$\W$ coordinate
+$X(\theta)$. The frequency of $\W$ tends to $\theta$ by regularity.
+Equation~\eqref{eq:reward} now gives the desired time average.
+\end{proof}
+
+By Lemmas~\ref{lem:closing}, \ref{lem:Jensen} and \ref{lem:balanced},
+\[
+ V=\max_{0\le\theta\le1}U(\theta).
+\]
+Indeed $V$ is bounded by the right side, while \eqref{eq:floor} at a
+maximizer has limiting average equal to that bound and thus at most $V$.
+This proves the fixed-schedule conclusion for positive slopes.
+
+\section{A threshold for any interior density with positive slopes}
+
+Fix $0<\theta<1$. We first place the cutoff so that one reference
+trajectory makes precisely the desired choices. We then compare other
+trajectories against all its shifts. This second step is necessary
+because applying a discontinuous threshold can separate trajectories
+even when both individual maps contract.
+
+\subsection{Locating the cutoff}
+
+Write $\{y\}=y-\fl y$. At phase $t\in[0,1)$ choose $\W$ if
+$t\ge1-\theta$ and $\R$ otherwise, then advance to $\{t+\theta\}$.
+From phase zero the choices give \eqref{eq:floor}. Extend the phase
+recursion backwards by subtracting $\theta$ modulo one.
+
+We use the elementary fact that for irrational $\theta$ the phases of
+every forward tail meet every open subinterval of $[0,1)$. Indeed,
+partitioning $[0,1)$ into $m$ equal intervals and comparing the first
+$m+1$ multiples of $\theta$ gives a positive integer $j$ for which
+$j\theta$ differs from an integer by a nonzero signed amount of absolute
+value $\delta<1/m$. Repeated steps of this size in the corresponding
+direction, up to $\fl{1/\delta}$ steps, leave no circular gap larger
+than $\delta$. The same argument starts at any phase.
+
+\begin{lemma}[Separation by past occurrences]\label{lem:phase}
+Let $x(t)$ be the pre-action coordinate determined by the entire past
+at phase $t$. Then $0<x(t)<1$, and with $z=x(1-\theta)$ one has
+\[
+ x(t)\ge z\quad\Longleftrightarrow\quad t\ge 1-\theta.
+\]
+\end{lemma}
+\begin{proof}
+Apply the last $j$ updates before phase $t$ to the whole interval
+$[0,1]$. These compact images are nested with diameter at most
+$\rho^j$, so their intersection is one point $x(t)$. Advancing this
+point by the prescribed action gives $x(\{t+\theta\})$.
+
+The $j$ preceding actions contain
+$\fl t-\fl{t-j\theta}=\cl{j\theta-t}$ choices of $\W$ by telescoping
+the phase increments. Thus the distance to the $r$th preceding $\W$
+is the least integer $j$ with $j\theta-t>r-1$, namely
+\[
+ j_r(t)=\left\lfloor\frac{r-1+t}{\theta}\right\rfloor+1 .
+\]
+To track $1-x$, each $\W$ sends the previous complement $y$ to $1-a+ay$, while each $\R$ sends it to $by$. The
+contribution from the $r$th preceding $\W$ passes through $r-1$
+later $\W$ choices and $j_r(t)-r$ later $\R$ choices. Consequently
+\begin{equation}\label{eq:phase}
+ 1-x(t)=(1-a)\sum_{r\ge1}a^{r-1} b^{j_r(t)-r}.
+\end{equation}
+The remaining term from an initial complement $j$ steps ago is at
+most $\rho^j$. Both actions occur in the past since $0<\theta<1$.
+Hence the sum in \eqref{eq:phase}, including its prefactor, is positive
+and strictly less than $(1-a)\sum_{r\ge1}a^{r-1}=1$.
+
+Each distance $j_r(t)$ is nondecreasing in $t$, so $x(t)$ is
+nondecreasing. To check strict separation below the cutoff, put
+$t_*=1-\theta$ and take $t<t_*$. Choose $j\ge1$ with
+$\{j\theta\}\in(t,t_*]$. For irrational $\theta$ this is possible by
+the preceding density argument. For $\theta=p_*/q$ in lowest terms,
+take $j=q-1$, giving $\{j\theta\}=t_*$. Then
+$\cl{j\theta-t}>\cl{j\theta-t_*}$, so at least one distance is
+strictly smaller at $t$ than at $t_*$. All coefficients in
+\eqref{eq:phase} are positive and $0<b<1$. Therefore $x(t)<x(t_*)$.
+\end{proof}
+
+In particular, the policy choosing $\W$ for $x\ge z$ generates the
+phase-zero reference schedule from $x(0)$. The equality choice matters
+for a periodic reference orbit.
+
+\subsection{Comparing all initial laws}
+
+We adapt the order comparison in the proof of
+\cite[Theorem~33, pp.~33--35]{laan} to two trajectories and to the
+specified density.
+
+\begin{lemma}[Count comparison]\label{lem:counts}
+Every threshold trajectory enters $K=[F(z),H(z)]$ in finite time
+and stays there. Any two length-$m$ blocks starting in $K$ have
+$\W$ counts differing by at most one.
+\end{lemma}
+\begin{proof}
+We have $F(z)<z<H(z)$. Below $F(z)$, repeated $H$ approaches one
+and the first crossing of $F(z)$ cannot exceed $H(z)$. Above $H(z)$,
+repeated $F$ approaches zero and the first crossing of $H(z)$ cannot
+undershoot $F(z)$. Within $K$ the lower branch raises points to at
+most $H(z)$ and the upper branch lowers them to at least $F(z)$.
+
+Run the two blocks in parallel. When their actions agree, the order
+of coordinates is preserved. When they disagree, the lower point
+takes $\R$ and the higher one takes $\W$. Their order reverses, since
+\[
+ H(F(z))-F(H(z))=(1-a)(1-b)>0.
+\]
+Thus at successive disagreements the trajectory contributing the
+extra $\W$ alternates. The absolute count difference is at most one.
+\end{proof}
+
+\begin{proposition}\label{prop:tail}
+Every trajectory of the threshold in Lemma~\ref{lem:phase} has a
+regular tail of density $\theta$.
+\end{proposition}
+\begin{proof}
+Discard initial steps until both the test trajectory and the reference
+have entered $K$. A reference block of length $m$ starting at phase
+$t$ has $\fl{t+m\theta}$ choices of $\W$. If $m\theta$ is not an
+integer, both $\fl{m\theta}$ and $\cl{m\theta}$ occur among reference
+blocks. For irrational density this follows from density of the phases.
+For reduced rational density $p_*/q$ the orbit visits every multiple
+of $1/q$ in $[0,1)$, including zero and $(q-1)/q$, in each period.
+A test block must differ from each of the two reference counts by at
+most one by Lemma~\ref{lem:counts}. Its count is therefore one of
+those same two integers. This finishes the irrational case.
+
+For $\theta=p_*/q$, a reference block of length $q$ always has count
+$p_*$. Each test block of that length has deviation $-1,0$ or $1$
+from $p_*$. A positive and a negative deviation cannot both occur,
+since the two test blocks would then differ by two. Fix a starting
+position modulo $q$ and consider consecutive disjoint blocks of length
+$q$ starting there. For each $k$, the sum of the deviations of the
+first $k$ such blocks has absolute value at most one, by comparison
+with a reference block of length $kq$. As all deviations have the
+same weak sign, at most one of the blocks can have a nonzero deviation.
+
+There are only $q$ starting residues. After the last exception, every
+length-$q$ block has count $p_*$, so a block of length $kq$ has
+count $kp_*$. The other lengths were already handled. This proves
+regularity of the tail.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+If the fixed points coincide or $\lambda\le0$, the pure rule chosen
+in Section~2 suffices. Propositions~\ref{prop:alternating} and
+\ref{prop:mixed} cover every case with a nonpositive slope. For two
+positive slopes choose a maximizer of \eqref{eq:U}. An endpoint again
+gives a pure rule. At an interior maximizer, Proposition~\ref{prop:tail}
+and Lemma~\ref{lem:balanced} give the optimal limiting average from
+every initial distribution under the same threshold. The floor word
+at that density has the same limiting average. The uniform upper
+bound was proved in Lemma~\ref{lem:closing}.
+\end{proof}
+
+\paragraph{Scope of the construction.}
+For two positive slopes the maximizing density is selected by a
+continuous function with a geometrically convergent series. This
+existence argument does not require the maximizer to be rational.
+For the other signs the comparison gives a periodic optimizer.
+Optimality here concerns the average reward. The construction does not
+attempt to characterize all optimal policies.
+
+\section*{An example and reproducibility notes}
+
+\begin{example}[A threshold tie on an optimal orbit]
+Let $F(p)=p/2$ and $H(p)=(1+p)/2$ with respective expected rewards
+$p$ and zero. The fixed points are zero and one, so $x=p$.
+Here $S=T$ by \eqref{eq:linear}. Applying the sum-of-squares bound
+separately to the two types of actions in \eqref{eq:quadratic}, any
+mixed cycle satisfies
+\[
+ S=\frac34\left(\sum_{\W}x^2+\sum_{\R}(1-x)^2\right)
+ \ \ge\ \frac34 S^2\left(\frac1k+\frac1\ell\right).
+\]
+Thus its mean $S/(k+\ell)$ is at most
+$4k\ell/[3(k+\ell)^2]\le1/3$, with the same bound if $S=0$.
+Both pure rewards in the limit are zero. The period $\R\W$ takes
+$1/3$ to $2/3$ and back. Its mean is $1/3$, so density $1/2$
+is optimal. In Lemma~\ref{lem:phase} the action $\W$ occurs at
+phase $1/2$ on this orbit. The resulting cutoff is $z=2/3$.
+Equality chooses $\W$, so the orbit itself follows the schedule.
+Proposition~\ref{prop:tail} gives the same limiting mean from every
+other starting probability.
+\end{example}
+
+\paragraph{Supplementary checks.}
+The proofs above use no computation. To test the identities with
+exact rational arithmetic, run \texttt{python3 test\_cycles.py} in
+the accompanying directory with assertions enabled. The script uses
+only the Python standard library. It compares all binary periods of
+lengths 1 through 12 on the slope grid
+$\{0,\pm1/3,\pm4/5,\pm99/100\}$, for a total of 401,310 cases.
+It also tests the normalization, the threshold at rational densities
+of reduced denominator at most 15, the endpoints of the crossing
+interval for gaps up to 20, and alternating steps. These tests cover only the stated finite samples.
+
+\section*{Formal verification and credits}
+
+The Lean theorem \texttt{AverageControl.resolution} proves
+\texttt{AverageControl.Claim}, the deterministic schedule assertion
+of Theorem~\ref{thm:main}. It includes \eqref{eq:floor}, strict block
+discrepancy and convergence from every initial law. The formal
+objective is the supremum of all eventual lower bounds on the
+sequence of expected averages, that is, its limit inferior.
+
+The key estimate holds simultaneously over all competing words.
+Given $\varepsilon>0$, one finite $C$ works for every initial law $p$,
+horizon $N$ and competing word $v$:
+\[
+ N(V-\varepsilon)-C\le S_N(p,w),\qquad
+ S_N(p,v)\le N(V+\varepsilon)+C .
+\]
+For positive $N$ divide by $N$ and use the upper bound also for $w$.
+Once $C/N<\varepsilon$, the average for $w$ differs from $V$ by
+less than $2\varepsilon$. No competitor can have an eventual lower
+bound above $V$, since $\varepsilon$ is arbitrary. Lean checks
+these deductions and attainment of the optimal limit inferior.
+
+For nonnegative slopes the formal proof avoids infinite sums by
+bounding finite windows and their terminal errors. A guide to that
+argument and the exact build instructions accompany the
+\href{https://github.com/ProgramComputer/open-math-research/issues/994}{research record}.
+The stationary threshold construction and the passage to expectations
+over randomized choices are mathematical arguments in this paper,
+outside the Lean claim.
+
+ProgramComputer directed the research. OpenAI Codex assisted with
+the mathematical arguments, computations, writing and formalization.
+Independent agent-assisted reviews included a blind reading of the
+paper and a separate statement written directly with stochastic kernels.
+These checks do not constitute journal peer review.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{agh}
+E. Altman, B. Gaujal and A. Hordijk.
+Balanced sequences and optimal routing.
+\emph{Journal of the ACM} \textbf{47} (2000), 752--775.
+\href{https://api.crossref.org/works/10.1145/347476.347482}{Crossref record}.
+doi:10.1145/347476.347482.
+
+\bibitem{mm}
+E. Altman, B. Gaujal and A. Hordijk.
+\emph{Discrete-Event Control of Stochastic Networks:
+Multimodularity and Regularity}. Springer, 2003.
+\href{https://www-sop.inria.fr/members/Eitan.Altman/PAPERS/bookmm.pdf}{Author manuscript},
+4 August 2003, pp.~21--26. doi:10.1007/b93837.
+
+\bibitem{ds}
+C. R. Dance and T. Silander.
+Optimal policies for observing time series and related restless bandit
+problems. \emph{Journal of Machine Learning Research} \textbf{20}
+(2019), no.~35, 1--93.
+\href{https://www.jmlr.org/papers/v20/17-185.html}{Journal article}.
+
+\bibitem{gak}
+A. Granados, L. Alsed\`a and M. Krupa.
+The period adding and incrementing bifurcations: From rotation theory
+to applications. \emph{SIAM Review} \textbf{59} (2017), 225--292.
+\href{https://arxiv.org/abs/1407.1895v3}{Preprint}.
+doi:10.1137/140996598.
+
+\bibitem{mgm}
+R. Meshram, A. Gopalan and D. Manjunath.
+Optimal recommendation to users that react: Online learning for a
+class of POMDPs. \href{https://arxiv.org/abs/1603.09233v1}{arXiv:1603.09233v1},
+30 March 2016.
+\emph{Proc.\ IEEE CDC}, 2016, 7210--7215.
+doi:10.1109/CDC.2016.7799381.
+
+\bibitem{laan}
+D. van der Laan.
+On the optimality of regularity in mixing Markovian decision rules
+for MDP control. Tinbergen Institute Discussion Paper 2010-036/4,
+23 March 2010.
+\href{https://papers.tinbergen.nl/10036.pdf}{Dated discussion paper}.
+All equation, definition and theorem numbers attributed to this paper
+refer to this version.
+
+\bibitem{jour}
+D. van der Laan.
+Optimal mixing of Markov decision rules for MDP control.
+\emph{Probability in the Engineering and Informational Sciences}
+\textbf{25} (2011), 307--342.
+\href{https://doi.org/10.1017/S0269964811000039}{doi:10.1017/S0269964811000039}.
+\end{thebibliography}
+\end{document}
