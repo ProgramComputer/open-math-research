@@ -1,0 +1,53 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "f626ab7aabf86f7cf50d81cc7251ffa8cd1e50a86ad89a83f44d9c501cdd73c4",
+    "blind-review.md": "732ab288e3f18c78ee8866dd1f383e4945b75b50d38ea5d47fe023608489c862",
+    "check.py": "f46111b092b6e044378408a29007310d67d67d71a3acbc118250a903e6748d89",
+    "ci-review.md": "4da59950b986aa51c36cba03c78d11b6bbc0afd713adfe0091d5f4eb7ab808a5",
+    "comparison.md": "6adaf433c88466aef3d06d67cd5a37979fee7b8257324b40f6e6793ed1096263",
+    "export.json": "aef16b953c6f88d860dc921dc0b229b9ed0a86c606488e708e192ac8d0ea5448",
+    "lean/AdmissionClaim.lean": "3a4b403364100e1588d315eec880e9b5479ebf907402316f0285a7e7925d3e06",
+    "lean/Arrival.lean": "707ce0ee7e4b8c8caffccc3397b6aaa146e27d814517e35c2148de0e4abd5e15",
+    "lean/Charges.lean": "43bbcc78e38c2aed76c0f45b1431f75ee7ac492acd78b8bcbb1198f461dbccd3",
+    "lean/Count.lean": "ef44faa08239799aed8ce83e6ac38dbee7e00134f9e087da293c22624614fb7a",
+    "lean/Frame.lean": "8810ea1b6c2b424aaa2bf5dcb5fcbc9d32f121c65ae9fb2c6d1ac0537018dd98",
+    "lean/Joint.lean": "9f39ae49b684c4c762772892c2956b004a7055ce12da9e76915d015247f50943",
+    "lean/Offline.lean": "872f9fcb3d9954c53c5e9591515c8fc735f361d90d69f3caf28bb2591139ebb9",
+    "lean/Resolution.lean": "9568eb1e256e664f1a1fd32865d77d702b436a55d433a9c3f9b68f59c924ca3a",
+    "lean/Start.lean": "3d982f88b99fc27d31e534c82f801882e06dd1f6982ffbae2717c52795ba8db8",
+    "lean/TestWindow.lean": "890488bd4c0a580fa44e9c354e3c31ffa65e30011521a3071d89f5c0be24136f",
+    "lean/Weights.lean": "6a122e3712631c7db19919fb77c5eedbb33104d9b55793f3950eb7465335bf2a",
+    "lean/verify.sh": "7833aeee5e2088ce52e7e8944a087f46f2b55b3ee75a46c9bd0066224f54e186",
+    "literature.md": "95d79719e47e003beea16db929813f4e8cc93b5b4910f307ef175e69f4f06737",
+    "statement.txt": "a6b0dab5ee246debaebd082b854cd7a38adb00e8e811d8a5ffd5cbd11eafaa68",
+    "verification.md": "ae9605bc479645895440142e8cf4db58d364046df7df5543036f5c0b83a828db"
+  },
+  "files": {
+    "paper.pdf": "cd96b9a12802ede3884f3f6095febf146c8a2c9f59e4957e79ddc97c82162e84",
+    "paper.tex": "0f11de07ed508e9e711d5d49c5fcde0cf3e846eabe7c808cc35ef9646b97097c"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "10.1145/3350755.3400271",
+    "10.1007/978-3-031-22698-4",
+    "10.1023/A:1022956425198",
+    "m\\ge576",
+    "1151/575",
+    "Jamalabadi",
+    "\\label{lem:test}",
+    "\\label{tab:rows}",
+    "2C-W=1",
+    "1578m",
+    "strictly increasing release times"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}

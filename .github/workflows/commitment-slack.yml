@@ -6,7 +6,7 @@ on:
       - 'shared/lean/release-4.37.1/**'
       - 'shared/lean/publication/audit_export.py'
       - 'topics/commitment-slack/lean/**'
-      - 'topics/commitment-slack/review/*.py'
+      - 'topics/commitment-slack/check.py'
       - 'topics/commitment-slack/*export.json'
       - 'topics/commitment-slack/*statement.txt'
       - '.github/workflows/commitment-slack.yml'
@@ -41,3 +41,9 @@ jobs:
             ${{ runner.temp }}/commitment-slack-check/*.txt
             ${{ runner.temp }}/commitment-slack-check/*.log
             ${{ runner.temp }}/commitment-slack-check/*summary.json
+      - name: Check all six rows independently
+        run: python3 topics/commitment-slack/check.py
+      - name: Compare both reference exports
+        run: |
+          cmp topics/commitment-slack/export.json "$RUNNER_TEMP/commitment-slack-check/summary.json"
+          cmp topics/commitment-slack/statement.txt "$RUNNER_TEMP/commitment-slack-check/statement.log"

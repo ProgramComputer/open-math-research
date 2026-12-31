@@ -1,0 +1,284 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,vmargin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{21,60,92}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Online load maximization with immediate commitment at unit slack},
+  pdfauthor={ProgramComputer}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\ON}{\mathrm{ON}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{1.5pt}
+\raggedbottom
+\title{\vspace{-2em}\bfseries\color{ink}Online load maximization with immediate\\commitment at unit slack}
+\author{ProgramComputer}
+\date{31 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+A scheduler must decide on arrival whether to accept a job and, if so,
+reserve a machine and a start time. Suppose each job has at least twice
+its processing time available before its deadline. We prove a lower bound
+of $1151/575=2+1/575$ on the deterministic competitive ratio. For
+$m\ge576$ identical machines this exceeds the conjectured optimum
+$2+1/m$ of Jamalabadi, Schwiegelshohn and Schwiegelshohn. Six possible
+continuations of a common input make every early reservation costly in
+a weighted sum. The bound allows an additive constant and holds even
+when release times are strictly increasing.
+\end{abstract}
+
+\section{The conjecture}
+
+A long deadline gives a scheduler room to move a job out of the way
+of later work. Immediate commitment requires the scheduler to choose
+that position before it knows where the later work will fit. Can a large
+pool of machines make the worst-case competitive ratio approach two
+when every job has at least twice the time it needs?
+
+In the model of \cite[Sections~1--2, pp.~339--342]{jss}, each job reveals
+its release time $r\ge0$, processing time $p>0$ and deadline $d$ on
+arrival. For a fixed slack parameter $0<\varepsilon\le1$ every job satisfies
+$d\ge r+(1+\varepsilon)p$. On release the policy irrevocably rejects the
+job or chooses one of $m$ identical machines and a real start time
+$s\in[r,d-p]$. The job runs without interruption on $[s,s+p)$.
+Intervals on the same machine may touch but cannot overlap.
+Decisions on any input prefix depend only on that prefix.
+
+The load is the sum of the processing times of accepted jobs.
+Write $\ON(I)$ for the policy's load on a finite input $I$ and $\OPT(I)$
+for the maximum feasible load with advance knowledge of $I$.
+We even allow a constant $B$ independent of the input in the guarantee
+\begin{equation}\label{eq:guarantee}
+             \OPT(I)\le \rho\,\ON(I)+B .
+\end{equation}
+The usual purely multiplicative guarantee takes $B=0$.
+
+Jamalabadi, C.~Schwiegelshohn and U.~Schwiegelshohn
+\cite[Section~1.1, p.~340]{jss} conjectured that their deterministic
+lower bound $c(\varepsilon,m)$ is optimal for every pair of parameters.
+Unit slack is the last endpoint $\varepsilon_{m,m}=1$, so $k=m$ and
+$f_m=(1+\varepsilon)/\varepsilon=2$. Thus \cite[eqs.~(4)--(7) and Theorem~1, p.~342]{jss}
+gives
+\[
+              c(1,m)=\frac{m f_m+1}{m}=2+\frac1m .
+\]
+
+\begin{theorem}\label{thm:main}
+Let $m\ge576$ and $\varepsilon=1$. For every deterministic policy,
+every $0\le \rho<1151/575$ and every real $B$, there is a finite input
+with strictly increasing release times on which \eqref{eq:guarantee}
+fails. In particular, no such policy attains $c(1,m)$.
+\end{theorem}
+
+\paragraph{Related work.}
+On a single machine, Goldwasser and Kerbikov
+\cite[Sections~1.1 and 3.3, Theorem~5]{gk} study immediate notification.
+For integer job data and positive patience
+$\kappa=\min (d-r-p)/p$, they give a $2+1/\kappa$ guarantee.
+Notification promises completion. Our argument uses the further
+requirement to fix the start time on arrival.
+
+Nileshwar and U.~Schwiegelshohn \cite[Section~2.1, pp.~32--34]{ns}
+analyze Greedy BestFit for jobs that each use one of $m$ machines.
+For minimum slack $0<\varepsilon\le1$, their Lemma~1 states a bound
+of $1+1/m+1/\varepsilon$ when all jobs arrive at time zero. This equals
+$2+1/m$ at unit slack. With general releases, their Lemma~2 and
+Theorem~1 add $0.3095$ to account for delayed execution.
+Our lower bound uses distinct releases and applies to every
+deterministic policy.
+
+\paragraph{Proof idea.}
+The adversary in \cite[Section~3, Lemma~1, p.~342]{jss} adapts processing
+times to keep accepted jobs running on a common interval. We apply
+this idea at seven possible times. Each initial reservation occupies
+a machine just before exactly one of them. Testing a single time may
+expose few reservations if the policy spreads them out. We give six
+continuations, each testing one to three times and leaving room for all
+initial jobs offline. Weighting them makes the cost of each reservation
+independent of its position.
+
+\section{From a reservation to a loss of capacity}
+
+Fix a deterministic policy and a scale $T>4$. Release $m$ jobs of length
+$T$ with deadline $7T$ at strictly increasing times in $(0,1)$.
+These jobs satisfy $r+2T<7T$. Let $A$ be the number accepted.
+
+A reservation starting at $s$ with length $p$ is \emph{active just before}
+$y$ if $s<y\le s+p$. Any finite family active just before $y$ overlaps
+on an open interval ending at $y$, so its size is at most $m$.
+For $1\le j\le7$ let $q_j$ count accepted initial jobs active just before
+$jT$. Such a job contributes to $q_j$ exactly when
+$(j-1)T\le s<jT$. The seven intervals partition
+$[0,7T)$ and cover all legal starts. A start at $6T$ contributes to
+$q_7$, since that job finishes at $7T$. Hence
+\begin{equation}\label{eq:count}
+                  \sum_{j=1}^7 q_j=A\le m .
+\end{equation}
+
+For integers $0\le t<j\le7$, a \emph{test} $(t,j)$ targets $jT$ with
+jobs of length close to $hT$, where $h=j-t$. The window
+$[tT+1,(2j-t)T]$ starts after all initial releases even for $t=0$.
+Varying the lengths slightly keeps accepted jobs overlapping even at
+extreme feasible starts.
+
+\begin{lemma}[One test]\label{lem:test}
+Suppose all previous releases are at or before $tT+1$. The adversary
+can offer exactly $2m$ jobs with strictly increasing releases in
+$(tT+1,tT+2)$ and deadlines inside the window. The policy gains at
+most $(m-q_j)hT$ from them. Offline, all $2m$ jobs fit in the window
+with total load greater than $2m(hT-3)$.
+\end{lemma}
+
+\begin{proof}
+Choose the release times in advance. During the test maintain a point
+$y\in(jT-1,jT]$, initially $jT$. We keep the $q_j$ initial reservations
+and all jobs already accepted in this test active just before $y$.
+
+For the next release $r$, choose $x\in(jT-1,y)$ greater than every
+start of a reservation active just before $y$. This is possible because
+there are finitely many such starts, all strictly below $y$. Each of
+these reservations is also active just before $x$. Offer the job
+\[
+                p=x-r,\qquad d=2x-r=r+2p .
+\]
+Its length satisfies $hT-3<p<hT$, so $p>1$. Its deadline is below
+$(2j-t)T$. We call $x$ its center, the midpoint of $[r,d]$.
+
+If the policy rejects the job, retain $y$. Otherwise the selected start
+$s$ satisfies $r\le s\le x$, and the finish satisfies $s+p\ge x$.
+If $s<x$, replace $y$ by $x$. If $s=x$, retain $y$ because
+$0<y-x<1<p$. In both cases all the required jobs are active just before
+the resulting point. After the last release these jobs occupy distinct
+machines. At most $m-q_j$ of them are new, proving the online bound.
+
+Offline, pair the jobs arbitrarily and assign one pair to each machine.
+For centers $x_1\le x_2$, start the first job at its own release $r_1$.
+It finishes at $x_1$. Start the second at $x_2$, after its release
+$r_2$. It finishes at $2x_2-r_2$, its deadline. This schedules the
+pair inside the window even when the release order differs from the
+order of the centers. Summing the length bounds proves the claim.
+\end{proof}
+
+\section{Six continuations}
+
+Each row of Table~\ref{tab:rows} follows the same initial jobs. If
+$(t',j')$ follows $(t,j)$, then $2j-t\le t'$, so the windows are disjoint
+and Lemma~\ref{lem:test} applies at every step. The initial decisions
+agree across rows by determinism and commitment. Later jobs depend on
+earlier decisions within their row. For the fixed policy this gives six
+finite inputs.
+
+\begin{table}[ht]
+\centering
+\caption{Each row leaves a free interval for the initial jobs offline.}
+\label{tab:rows}
+\smallskip
+\begin{tabular}{crllr}
+\toprule
+Row & Weight & Tests $(t,j)$ in order & Free interval & $\sum h$\\
+\midrule
+1 & 12 & $(0,1),\ (2,3),\ (4,5)$ & $[6T,7T]$ & 3\\
+2 & 36 & $(0,2),\ (5,7)$        & $[4T,5T]$ & 4\\
+3 & 20 & $(0,3)$                & $[6T,7T]$ & 3\\
+4 & 36 & $(0,1),\ (2,4)$        & $[6T,7T]$ & 3\\
+5 & 15 & $(1,5)$                & $[1,T+1]$ & 4\\
+6 & 24 & $(0,1),\ (3,6)$        & $[2T,3T]$ & 4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each free interval starts after all initial releases, ends by $7T$ and
+has interior disjoint from the test windows. For example, row~5 runs
+the initial jobs from $1$ to $T+1$, before its first test release.
+Only the initial jobs have deadline $7T$. Offline, run one initial job
+per machine in the gap. Lemma~\ref{lem:test} then fits all test jobs.
+
+\paragraph{Choosing the weights.}
+Compare the offline load with twice the online load. For a given
+prefix response, compare first the coefficients of $T$ in the bounds.
+We include the loss of less than $3$ per test job in the final calculation.
+A test contributes $2mh-2(m-q_j)h=2q_jh$ to the coefficient of the difference.
+Let $w_i$ be the weight of row $i$ and $W=\sum_i w_i$. We seek the
+same sum $C$ of weighted $h$ at every target $j$. Then the tests
+contribute $2CA$ by \eqref{eq:count} and the initial jobs contribute
+$W(m-2A)$. Their sum $W(m-A)+(2C-W)A$ is positive for every
+$0\le A\le m$ if $0<W<2C$.
+
+In Table~\ref{tab:rows}, targets $2,4,6$ each occur just once, so
+$2w_2=2w_4=3w_6=C$. Target $7$ repeats the equation for target $2$.
+Targets $1,3,5$ give, respectively,
+\[
+    w_1+w_4+w_6=C,\qquad w_1+3w_3=C,\qquad w_1+4w_5=C .
+\]
+Thus $w_1=C/6$, $w_3=5C/18$ and $w_5=5C/24$. Choosing $C=72$
+clears the denominators and gives the displayed weights, with
+$W=143$ and $2C-W=1$. The total weighted sum of $h$ is $7C=504$.
+The weighted number of tests is
+$12\cdot3+36\cdot2+20+36\cdot2+15+24\cdot2=263$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $I_i$ be the input of row $i$. Summing the online bounds gives
+\begin{align*}
+ \sum_{i=1}^6 w_i\,\ON(I_i)
+ &\le 143AT+504mT-72T\sum_{j=1}^7q_j\\
+ &=71AT+504mT\le575mT .
+\end{align*}
+Thus accepting fewer initial jobs cannot increase this upper bound.
+Offline, the total loss against length $hT$ is less than $3$ per
+test job, with $2m$ jobs per test. Consequently
+\[
+ \sum_{i=1}^6 w_i\,\OPT(I_i)
+ >143mT+2\cdot504mT-6\cdot263m
+ =1151mT-1578m .
+\]
+Fix $\rho$ and $B$ as in the theorem. Since $1151-575\rho>0$, choose
+$T>4$ large enough that
+\[
+               (1151-575\rho)mT>1578m+143B .
+\]
+Then $\sum_i w_i\bigl(\OPT(I_i)-\rho\,\ON(I_i)-B\bigr)>0$.
+At least one row violates \eqref{eq:guarantee}. For $m\ge576$ we can
+take $\rho=2+1/m<2+1/575$, as required.
+\end{proof}
+
+The argument rules out convergence of the optimal deterministic ratio
+to two at unit slack as $m$ grows. It leaves its exact value for
+$m\ge576$ undetermined. The construction uses the policy's actual
+reservations, so it gives no lower bound here for randomized policies
+against an oblivious adversary.
+
+\paragraph{Credits.}
+ProgramComputer directed the research. OpenAI Codex assisted with
+the construction, calculations, writing and formalization.
+See the \href{https://github.com/ProgramComputer/open-math-research/issues/1002}{repository record} for the scope of verification.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gk}
+M.~H. Goldwasser and B. Kerbikov.
+Admission control with immediate notification.
+\emph{Journal of Scheduling} \textbf{6} (2003), 269--285.
+\href{https://doi.org/10.1023/A:1022956425198}{doi:10.1023/A:1022956425198}.
+Theorem numbering follows the
+\href{https://cs.slu.edu/~goldwasser/publications/JOS2003b.pdf#page=9}{author preprint}.
+
+\bibitem{jss}
+S. Jamalabadi, C. Schwiegelshohn and U. Schwiegelshohn.
+Commitment and slack for online load maximization.
+\emph{Proceedings of the 32nd ACM Symposium on Parallelism in
+Algorithms and Architectures} (SPAA 2020), 339--348.
+\href{https://api.crossref.org/works/10.1145/3350755.3400271}{doi:10.1145/3350755.3400271}.
+\href{https://tildeweb.au.dk/~au672776/JSSspaa2020.pdf#page=2}{Section~1.1}.
+
+\bibitem{ns}
+G.~K. Nileshwar and U. Schwiegelshohn.
+AI-job scheduling on systems with renewable power sources.
+\emph{Job Scheduling Strategies for Parallel Processing} (JSSPP 2022),
+LNCS \textbf{13592}, Springer, 2023, 25--46.
+\href{https://doi.org/10.1007/978-3-031-22698-4_2}{doi:10.1007/978-3-031-22698-4\_2}.
+\end{thebibliography}
+\end{document}
