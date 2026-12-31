@@ -51,3 +51,11 @@ A [fresh blind reviewer](blind-review.md) read an anonymous manuscript and recon
 The coordinator reran the independent calculation, checked the source scope and inspected all four rendered pages. With Tectonic 0.17.0 the repository's clean build uses `SOURCE_DATE_EPOCH=1797897600` for reproducible PDF metadata. The [manuscript commands](README.md#reproduce-the-checks) compare the PDF byte for byte with the clean build and check the links and review record.
 
 The SPAA DOI resolver redirected to ACM, which returned HTTP 403 to the automated link checker. I confirmed the title, authors, DOI and pages in Crossref and the statement in the author-hosted PDF. The manuscript links the printed DOI to its Crossref entry and links §1.1 directly to that PDF.
+
+## Publication and proof archive
+
+The [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/52989496865) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/52989821901) reproduced the statement export, proof digest, dependency audit and all three kernel outcomes. The released sources correspond to [commit 56917916](https://github.com/ProgramComputer/open-math-research/commit/56917916a674ed4255b56bcf640f454bdc064c66).
+
+[Zenodo DOI 10.5281/zenodo.25838769](https://doi.org/10.5281/zenodo.25838769) archives the 11 Lean modules. The downloaded public ZIP contained exactly the local proof dependencies including the top theorem. Each file matched the published commit byte for byte. The archive SHA-256 is `8b6fafba134022131c3a82a9684832a6bf6917b3429066120cd71af54b02ab1d`. Use the pinned tools and commands above at that commit to rebuild the proof.
+
+An independent agent-assisted audit downloaded the public ZIP separately and checked all 11 modules against Git, including the import closure of `Resolution.lean`. The ZIP contains 29,335 bytes of Lean source and no other files. The coordinator checked the four commit-specific metadata links and confirmed in a browser that the DOI opens Zenodo version 1.0, credited to ProgramComputer.

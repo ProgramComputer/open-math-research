@@ -2,6 +2,8 @@
 
 **🟩 Full · Lean 4.37.1** checks the quantitative lower bound and the disproof of the conjectured optimal ratio at unit slack.
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25838769.svg)](https://doi.org/10.5281/zenodo.25838769)
+
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Formal statement](lean/AdmissionClaim.lean) · [Lean proof](lean/Resolution.lean) · [Verification](verification.md) · [Blind review](blind-review.md)
 
 ## Result
