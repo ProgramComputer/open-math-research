@@ -20,7 +20,7 @@ Here $\mathrm{OPT}$ is the maximum offline load and $\mathrm{ON}$ the scheduler'
 
 ## Why six inputs suffice
 
-The adversary offers the same initial jobs on every input. Each accepted job occupies a machine just before one of seven times. A [test at one time](paper.pdf#page=2) forces all new acceptances to overlap the earlier reservations there. Offline, two jobs fit on each machine because the scheduler can order them by the midpoints of their time windows.
+The adversary offers the same initial jobs on every input. Each accepted initial job occupies a machine just before exactly one of seven times. A [test targeting one of these times](paper.pdf#page=2) forces all the jobs accepted in that test to share a short interval with the initial reservations counted there. This common interval can move earlier as jobs arrive. Offline, two jobs fit on each machine because the scheduler can order them by the midpoints of their time windows.
 
 The [six continuations](paper.pdf#page=3) leave different free intervals for the initial jobs. Their weights charge every possible initial reservation equally. The [weighted sum](paper.pdf#page=4) shows that at least one continuation defeats the proposed guarantee. The construction uses the actual commitments, so it gives no conclusion here about randomized policies against an oblivious adversary.
 
