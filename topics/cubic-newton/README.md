@@ -4,6 +4,8 @@
 
 **Formal verification** 🟩 Full · Lean 4.37.1 · [Theorem](lean/Resolution.lean) · [Verification record](verification.md)
 
+[![Archived Lean proof sources](https://zenodo.org/badge/DOI/10.5281/zenodo.25870167.svg)](https://doi.org/10.5281/zenodo.25870167)
+
 [Paper (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Independent statement](comparison.md) · [Blind review](blind-review.md) · [Literature](literature.md) · [Issue #1014](https://github.com/ProgramComputer/open-math-research/issues/1014)
 
 ## The conjecture

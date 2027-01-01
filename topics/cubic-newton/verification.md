@@ -49,3 +49,11 @@ The Lean kernel accepted the export. Nanoda checked 12,171 declarations with no 
 A [fresh blind reviewer](blind-review.md) compared the anonymous paper to the original statement and independently reconstructed the example before reading the Lean sources. The reviewer also wrote the rational checker. All reviews were agent-assisted. The theorem name at the right margin of the first anonymous PDF was clipped. The revised formal section fits the line and distinguishes the existential statement from its specific witnesses. The Nesterov–Polyak DOI links directly to the publisher's HTTPS page to avoid a redirect through HTTP.
 
 The coordinator repeated the calculation and inspected all three rendered pages, including the revised paragraph. The [manuscript checks](README.md#reproduce-the-checks) compare a clean build with the published PDF byte for byte. The repository fixes `SOURCE_DATE_EPOCH=1797897600` for reproducible PDF metadata. The date on the title page is the manuscript date.
+
+## Publication and proof archive
+
+The [research run](https://github.com/ProgramComputer/open-math-research/actions/runs/53157505472) and [publication run](https://github.com/ProgramComputer/open-math-research/actions/runs/53157771088) reproduced the statement export, proof digest, dependency audit and all three kernel outcomes. The released sources correspond to [commit a0f86908](https://github.com/ProgramComputer/open-math-research/commit/a0f86908a06d1743ab0eed9f7bf3e8f0438a6e5e).
+
+[Zenodo DOI 10.5281/zenodo.25870167](https://doi.org/10.5281/zenodo.25870167) archives the 4 Lean modules. The downloaded public ZIP contained exactly the local proof dependencies including the top theorem. Each file matched the published commit byte for byte. The archive SHA-256 is `5a88c66ef92701c0de86c73ab66265dbd8d59f22325531afaf31262e202e89c7`. Use the pinned tools and commands above at that commit to rebuild the proof.
+
+An independent agent-assisted check retrieved the public archive separately and compared the four modules with the repository import closure of `Resolution.lean`. They total 7,875 bytes of Lean source. The coordinator checked the four commit-specific GitHub links in the metadata and confirmed in a browser that the DOI opens Zenodo version 1.0, credited to ProgramComputer.
