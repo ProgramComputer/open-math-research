@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{lmodern,microtype}
+\usepackage[unicode,colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={A planar counterexample to the proposed descent bound for cubic regularization of Newton's method},pdfauthor={ProgramComputer}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\raggedbottom
+\title{A planar counterexample to the proposed descent bound\\
+for cubic regularization of Newton's method}
+\author{ProgramComputer}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Rubbens, Bousselmi, Hendrickx and Glineur conjectured that their
+one-dimensional descent inequality for a cubic regularized Newton step
+extends to the gradient norm in every dimension. We give a polynomial
+in two variables with a globally $1$-Lipschitz Hessian for which the
+unique global minimizer of the model violates the proposed bound.
+A mixed cubic term contributes to the gradient perpendicular to the
+step even though it vanishes along the step.
+\end{abstract}
+
+\section{The one-step question}
+A descent inequality relates the decrease in the objective to the size
+of the gradient at the new point. Summing such an inequality gives a
+way to bound how many steps a method can take with a large gradient
+when the objective is bounded below. The question here is whether a
+fivefold improvement in the coefficient of the gradient term, obtained
+in one dimension, extends to several variables.
+
+Let $M>0$ and let $f\colon\R^d\to\R$ be twice differentiable with
+\[
+  \norm{\nabla^2 f(z)-\nabla^2 f(w)}_{\mathrm{op}}
+     \le M\norm{z-w}\qquad (z,w\in\R^d).
+\]
+We use the Euclidean norm and its induced operator norm. Given $x\in\R^d$,
+the next point $y$ is any global minimizer over $z\in\R^d$ of the model
+\begin{equation}\label{eq:model}
+ m_x(z)= f(x)+\langle\nabla f(x),s\rangle
+   +\tfrac12\langle s,\nabla^2 f(x)s\rangle
+   +\tfrac M6\norm{s}^3,\qquad s=z-x.
+\end{equation}
+This is the step of Nesterov and Polyak~\cite[pp.~180--181, (2.1), (2.4)]{np}
+with the model parameter equal to the Hessian Lipschitz bound.
+
+Rubbens, Bousselmi, Hendrickx and Glineur~\cite[\S5.1, p.~30, (CNM),
+Theorems~6 and~7, (47) and (49)]{rbhg} raise the coefficient $1/12$
+to $5/12$ in one dimension. In Remark~16 on p.~32 they ask whether
+every such step in every dimension satisfies
+\begin{equation}\label{eq:target}
+ f(x)-f(y)\ \ge\ \frac{5}{12\sqrt M}\norm{\nabla f(y)}^{3/2}.
+\end{equation}
+Bousselmi~\cite[Remark~10.47, p.~137]{thesis} also states this conjecture.
+
+\begin{theorem}\label{thm:main}
+For $d=2$, $M=1$ and $x=0$, there is a cubic polynomial $f$ satisfying
+the Hessian bound for which $e=(1,0)$ is the unique global minimizer of
+$m_0$ and
+\[
+ f(0)-f(e)=\frac{701}{2000}<
+ \frac5{12}\norm{\nabla f(e)}^{3/2},
+ \qquad \nabla f(e)=\bigl(-\tfrac45,\tfrac25\bigr).
+\]
+\end{theorem}
+
+\newpage
+\section{Choosing the step and the cubic}
+Restricting $f$ to the line of the step keeps the entire decrease.
+It retains only the component of the new gradient along that line.
+The numerical tests in Remark~16 of~\cite{rbhg} used cubic parts of
+the form $\sum_i a_i z_i^3$. We use a term in $u^2v$ for $z=(u,v)$.
+Along $v=0$ this term vanishes, yet its $v$-derivative at $e$ is
+nonzero. The difficulty is to add this derivative while keeping the
+Hessian bound in \emph{every} direction.
+
+We first fix the step through the quadratic Taylor polynomial at zero.
+We then add a homogeneous cubic, which leaves that Taylor polynomial
+unchanged. A matrix identity will certify the Hessian bound, leaving
+only the comparison at the endpoint.
+
+\subsection*{Fixing the model}
+Write $r=\norm{z}$. At $e$ the penalty $r^3/6$ has gradient $e/2$.
+To cancel it, start with $-u^2/4$. This gives equal model values at $e$
+and $-e$. Adding $a(u-1)^2/2$ with $a>0$ favors $e$ without changing
+the gradient there. Removing the constant $a/2$ gives
+\[
+ B(u,v)=-au+\tfrac12(a-\tfrac12)u^2.
+\]
+The perturbation adds $a/2$ to the drop from $0$ to $e$. We keep it
+small by taking $a=1/1000$.
+
+\begin{lemma}[Unique model minimum]\label{lem:model}
+If $f$ has quadratic Taylor polynomial $B$ at zero, then for $M=1$ the
+model $m_0$ has unique global minimizer $e$.
+\end{lemma}
+\begin{proof}
+By~\eqref{eq:model}, $m_0(z)=B(z)+r^3/6$. Substitute $u^2=r^2-v^2$
+in the term $-u^2/4$ and factor $2r^3-3r^2+1$ to obtain
+\[
+  m_0(z)-m_0(e)
+    =\tfrac a2(u-1)^2+\tfrac14v^2
+      +\frac{(r-1)^2(2r+1)}{12}.
+\]
+All terms are nonnegative. The first two vanish together only at $e$.
+\end{proof}
+
+\subsection*{Controlling the Hessian}
+We combine the real and imaginary parts of $(u+iv)^3$ to control both
+gradient components. Set
+\begin{equation}\label{eq:poly}
+ f(u,v)= B(u,v)+\tfrac16\bigl[c(u^3-3uv^2)+b(3u^2v-v^3)\bigr],
+ \qquad (c,b)=\bigl(-\tfrac35,\tfrac45\bigr).
+\end{equation}
+The rational unit vector $(c,b)$ gives both a negative contribution
+in the step direction and a positive transverse contribution. The
+identity $c^2+b^2=1$ controls the size of the Hessian increments.
+
+\begin{lemma}[Hessian increments]\label{lem:hess}
+For $f$ in~\eqref{eq:poly},
+$\norm{\nabla^2 f(w+z)-\nabla^2 f(w)}_{\mathrm{op}}=\norm{z}$
+for all $w,z\in\R^2$.
+\end{lemma}
+\begin{proof}
+The Hessian of $B$ is constant. Twice differentiating the cubic gives
+the increment
+\[
+ A(z)=\begin{pmatrix}
+ cu+bv & bu-cv\\ bu-cv & -cu-bv
+ \end{pmatrix}.
+\]
+The columns are orthogonal with squared length
+$(cu+bv)^2+(bu-cv)^2=(c^2+b^2)r^2=r^2$.
+Thus $A(z)^T A(z)=r^2 I$, so $\norm{A(z)h}=r\norm{h}$ for every $h$.
+\end{proof}
+
+\newpage
+\section{The strict violation}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $f$ from~\eqref{eq:poly}. Lemma~\ref{lem:hess} permits $M=1$.
+The cubic part has zero derivatives of orders one and two at zero
+and vanishes there. Lemma~\ref{lem:model} therefore gives the stated
+unique step. The initial gradient is $(-a,0)$.
+
+At $e$ the quadratic part has value $-1/4-a/2$ and gradient $(-1/2,0)$.
+The cubic part has value $c/6$ and gradient $(c/2,b/2)$. Consequently
+\begin{align*}
+  f(0)-f(e)&=\tfrac14+\tfrac a2-\tfrac c6
+              =\tfrac7{20}+\tfrac1{2000}=\tfrac{701}{2000},\\
+  \nabla f(e)&=\bigl((c-1)/2,b/2\bigr)
+              =\bigl(-\tfrac45,\tfrac25\bigr),\\
+  \norm{\nabla f(e)}^2&=\tfrac{16}{25}+\tfrac4{25}=\tfrac45.
+\end{align*}
+The two sides of~\eqref{eq:target} are positive. Taking fourth powers
+turns the gradient term into a rational multiple of the cube of its
+squared norm. Subtracting the fourth power of the actual decrease gives
+\[
+ \left(\frac5{12}\right)^4\left(\frac45\right)^3
+        -\left(\frac{701}{2000}\right)^4
+   =\frac{440529633119}{1296000000000000}>0.
+\]
+Thus the proposed lower bound strictly exceeds the decrease.
+\end{proof}
+
+\paragraph{Scope.}
+The example rules out the coefficient $5/12$ in the proposed
+multivariate extension of (49). It leaves the univariate result
+unchanged and does not determine the optimal multivariate coefficient.
+In fact $f(u,0)\to-\infty$ as $u\to+\infty$. The additional lower
+bound on $f$ in~\cite[Theorem~7, (50)]{rbhg} is absent from (49).
+This example gives no conclusion about the separate rate in (50).
+
+\section*{Formal statement}
+In Lean~4, \texttt{NewtonClaim.lean} defines the proposition
+\texttt{CubicStep.Claim}. It asks for a function on the plane,
+its gradient and Hessian, and two points witnessing a strict violation
+at a unique global model minimum with $M=1$. The derivative conditions
+use squared Euclidean remainder bounds. The Hessian condition tests
+every vector $h$. The proof of \texttt{CubicStep.resolution} supplies
+the polynomial~\eqref{eq:poly} and the points $0,e$ as witnesses.
+
+\paragraph{Contributions.}
+ProgramComputer used OpenAI Codex to develop the example, prepare the
+Lean formalization and write the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{thesis} Nizar Bousselmi.
+\emph{Performance analysis of primal-dual and second-order optimization methods}.
+Doctoral thesis, UCLouvain, version of August 11, 2025.
+\href{https://research.dial.uclouvain.be/server/api/core/bitstreams/3ede64bc-0372-44b1-aaf4-3dde6e873a5d/content\#page=147}{Remark~10.47, p.~137}.
+\bibitem{np} Yurii Nesterov and B.~T. Polyak.
+Cubic regularization of Newton method and its global performance.
+\emph{Mathematical Programming} \textbf{108} (2006), 177--205.
+\href{https://link.springer.com/article/10.1007/s10107-006-0706-8}{doi:10.1007/s10107-006-0706-8}.
+\bibitem{rbhg} Anne Rubbens, Nizar Bousselmi, Julien M. Hendrickx and
+Fran\c{c}ois Glineur. Performance Estimation of second-order
+optimization methods on classes of univariate functions.
+\href{https://arxiv.org/pdf/2506.22764v1\#page=30}{arXiv:2506.22764v1},
+June 28, 2025. \href{https://arxiv.org/pdf/2506.22764v1\#page=32}{Remark~16, p.~32}.
+\href{https://doi.org/10.48550/arXiv.2506.22764}{doi:10.48550/arXiv.2506.22764}.
+\end{thebibliography}
+\end{document}

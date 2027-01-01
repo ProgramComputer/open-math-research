@@ -1,0 +1,46 @@
+{
+  "landing": [
+    "README.md"
+  ],
+  "records": {
+    "README.md": "e20713a7f4927101f359b44491176b77c6c93ff320569f6e14bfb10a2a9c6dad",
+    "blind-review.md": "479e0d6961d67c772fc021d28d9d0b2c7bd523eb1de188cd0593a7da82ce2775",
+    "check.py": "22a8a50de6ce3638703d850daf54b333963ae26ea2f1cec465a7529742965ccc",
+    "ci-review.md": "917328963513012b6d240650261cf455daac72896231184f474db825d6062d60",
+    "comparison.md": "ea0ba23e676ca74b92f90750a6891f3e0a45924880410e571073bfd6f320c557",
+    "export.json": "d97a1ab392116b166f16e437e98dfa1129adb4f406c034eecebe197099240693",
+    "lean/Derivatives.lean": "ca33533651c1d3564cb9c4b0d3b68533c441d6a0da0406105b6a7d940e17baa2",
+    "lean/NewtonClaim.lean": "9a1dc8531861a04da7390f3381a7900964507d3b77162be557033a7055e05b8d",
+    "lean/Polynomial.lean": "40cd508832f0de919c5298644c85799578bd0f2b2d5c4d116f1d194f92a90e2b",
+    "lean/Resolution.lean": "ddf8c97673e2a26847a2c9548ff657a871b0a0983bca66cabc08e1df704315c8",
+    "lean/verify.sh": "5a9c1e02d319b04012bc5be420633bb5e03c9f88779f1054e25b08c1a2adff38",
+    "literature.md": "723d71061433fe31891b1cfda6d9f0d8fc47dfab1222e3fe2d8ba08650dcc659",
+    "statement.txt": "3ac098737646adc1b77a970bc2abf3a2d6b1e8ad1c437ab2da782d1ff1c5c286",
+    "verification.md": "44e10881aba9657fd737d651e922e06212744b4e4f2e7299fccbea6a86b57fa3"
+  },
+  "files": {
+    "paper.pdf": "cf4daf20486f04333ef1da55a81bffe43a9d35709a1cae7ce651e47c68bfa4cc",
+    "paper.tex": "9313121b1d60f2f25656724833cbe72e3b22d698137d6363be1cf3952992e7bc"
+  },
+  "required": [
+    "\\author{ProgramComputer}",
+    "\\label{thm:main}",
+    "OpenAI Codex",
+    "10.48550/arXiv.2506.22764",
+    "10.1007/s10107-006-0706-8",
+    "Rubbens",
+    "\\label{lem:model}",
+    "\\label{lem:hess}",
+    "\\label{eq:poly}",
+    "\\frac{701}{2000}",
+    "\\frac5{12}",
+    "CubicStep.resolution",
+    "Remark~16",
+    "(50)"
+  ],
+  "excluded": [
+    "verification pending",
+    "first proof",
+    "first disproof"
+  ]
+}
