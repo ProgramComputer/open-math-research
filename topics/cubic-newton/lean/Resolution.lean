@@ -12,7 +12,8 @@ private theorem difference (z : Vec) :
       (Real.sqrt (normSq z) - 1)^2 * (2 * Real.sqrt (normSq z) + 1) / 12 := by
   have hr := Real.sq_sqrt (nonneg z)
   have he : normSq e = 1 := by norm_num [normSq, e]
-  simp only [model, sub_zero, he, Real.sqrt_one, F, G, H, A, dot, act, e,
+  simp only [model, sub_zero, he, Real.sqrt_one]
+  simp only [F, G, H, A, dot, act, e,
     Prod.fst_zero, Prod.snd_zero]
   have h : Real.sqrt (normSq z) ^ 2 = z.1 ^ 2 + z.2 ^ 2 := hr
   linarith only [h]
@@ -37,8 +38,8 @@ theorem violation : F 0 - F e < (5 / 12 : ℝ) * Real.sqrt (Real.sqrt (normSq (G
   rw [hF, hg]
   let t := Real.sqrt (Real.sqrt (4 / 5))
   have ht : t ^ 4 = 4 / 5 := by
-    change (Real.sqrt (Real.sqrt ((4 : ℝ) / 5))) ^ 4 = _
-    rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, Real.sq_sqrt (Real.sqrt_nonneg _),
+    change (Real.sqrt (Real.sqrt ((4 : ℝ) / 5))) ^ (2 * 2 : ℕ) = _
+    rw [pow_mul, Real.sq_sqrt (Real.sqrt_nonneg _),
       Real.sq_sqrt (by norm_num)]
   have hp : (5 / 12 * t ^ 3) ^ 4 = (5 / 12 : ℝ) ^ 4 * (4 / 5) ^ 3 := by
     rw [← ht]
