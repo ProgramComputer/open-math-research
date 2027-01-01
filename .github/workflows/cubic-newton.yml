@@ -41,3 +41,9 @@ jobs:
             ${{ runner.temp }}/cubic-newton-check/*.txt
             ${{ runner.temp }}/cubic-newton-check/*.log
             ${{ runner.temp }}/cubic-newton-check/*summary.json
+      - name: Check the polynomial and strict comparison independently
+        run: python3 topics/cubic-newton/check.py
+      - name: Compare both reference exports
+        run: |
+          cmp topics/cubic-newton/export.json "$RUNNER_TEMP/cubic-newton-check/summary.json"
+          cmp topics/cubic-newton/statement.txt "$RUNNER_TEMP/cubic-newton-check/statement.log"
